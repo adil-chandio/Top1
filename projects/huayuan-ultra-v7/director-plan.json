@@ -1,0 +1,509 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "huayuan-ultra-v7",
+  "channel": "extinct-channel",
+  "format": "16:9_long",
+  "fps": 30,
+  "duration_s": 60.0,
+  "producer_brief": {
+    "topic_summary": "V7.0 Autonomous Ultra Monarch First-Minute Master on the ~512-million-year-old Huayuan soft-bodied biota of Hunan, southern China (Zeng et al., Nature s41586-025-10030-0): after the Sinsk mass extinction nearly erased soft-bodied marine life, rapid outer-shelf mud burial preserved 153 animal species across 16 major groups — including predators, spiny lobopodians, and delicate carbonized nervous tissue.",
+    "core_dramatic_question": "How did delicate soft-bodied ocean predators, spiny creatures, and microscopic nerve traces survive a mass extinction in solid rock for 512 million years?",
+    "target_emotion_arc": "Submerged wonder as Anomalocaris propels through sunlit Cambrian caustics -> visceral dread across the -240 dBFS vacuum into anoxic shallow-reef collapse -> physical awe during the 0%-HUD submarine turbidity mud-avalanche -> forensic discovery in the misty Hunan shale quarry -> deep-sea reverence in the outer-shelf refuge.",
+    "audience_takeaway": "Rapid fine-sediment burial in deeper outer-shelf waters of Huayuan, southern China (~512 Ma) locked over 150 species across 16 animal groups — down to fragile nervous tissue — into laminated black shale while scientists test whether deeper waters acted as an extinction refuge.",
+    "opening_hook_grammar": "in_medias_res_action",
+    "hook_lands_within_s": 2.4,
+    "seamless_loop": true,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "Zeng et al. (Nature, s41586-025-10030-0) report a ~512-million-year-old Cambrian soft-bodied biota from Huayuan County, Hunan, southern China preserving 153 animal species across 16 major animal groups.",
+        "Huayuan outer-shelf shales preserve non-biomineralized anatomy including radiodont predators, spiny lobopodians, sponges, digestive organs, and carbonized traces of nervous tissue."
+      ],
+      "scientific_inferences": [
+        "Soft-bodied organisms decay rapidly unless rapid fine-grained sediment deposition buries carcasses under low-oxygen conditions on the outer continental shelf.",
+        "Outer-shelf deeper marine settings may have served as an ecological refuge after the Sinsk mass extinction, an active hypothesis still being tested."
+      ],
+      "illustrative_abstractions": [
+        "Rigged 3D Anomalocaris, Opabinia, Hallucigenia, trilobites, and branching sponges are generalized Cambrian anatomical reconstructions rather than holotype Huayuan fossil scans.",
+        "Time-compressed shallow-reef anoxia, submarine turbidity mud-avalanche, and 105mm illuminated nerve-trace highlights visualize taphonomic processes and published fossil features."
+      ]
+    }
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W03_ABYSSAL_HYDROTHERMAL_DARK",
+    "staging_topology": "in_situ_natural_biome",
+    "primary_prop_anchor": "submerged_cambrian_continental_slope_and_misty_hunan_black_shale_quarry_bench",
+    "palette_family": "abyssal_indigo_pelagic_teal_caustic_gold_shale_graphite",
+    "dominant_sequence_pattern": "shallow_reef_wonder_to_turbidity_burial_to_quarry_split_and_deep_refuge",
+    "hud_philosophy": "H1_DOCUMENTARY_LOWER_THIRD",
+    "replaces_project_id": "extinct-karoo-ultra-v7",
+    "why_not_previous_template": "Replaces arid sunlit South African desert badlands (W02) and dark indoor turntables (W19) with a true Beer-Lambert underwater Cambrian marine column (animated sunlight caustics, hydrodynamic thrust-drag creatures, gravity-driven turbidity mud-avalanche) cross-cutting to a misty Hunan black-shale mountain quarry with a rigged human paleontologist and stereomicroscope.",
+    "user_explicit_template_override": false
+  },
+  "dramaturgy": {
+    "dominant_mode": "MYSTERY",
+    "beats": [
+      {
+        "beat_id": "B1_CAMBRIAN_OCEAN_WONDER",
+        "t0": 0.0,
+        "t1": 6.60,
+        "narrative_claim": "Over 500 million years ago, sunlit Cambrian seas teamed with alien predators and armored walkers.",
+        "audience_emotion": "Immediate underwater wonder and tactile hydrodynamic presence.",
+        "intensity_0_to_100": 64,
+        "visual_route": "LITERAL_SPECIMEN",
+        "audience_knows_vs_hidden": "Viewer witnesses living Cambrian fauna thriving in caustic light before knowing catastrophe is seconds away."
+      },
+      {
+        "beat_id": "B2_EXTINCTION_AND_TURBIDITY_BURIAL",
+        "t0": 6.60,
+        "t1": 19.8667,
+        "narrative_claim": "Extinction struck and soft bodies decay fast — only a rapid submarine sediment avalanche can bury and preserve them before they vanish.",
+        "audience_emotion": "Sudden acoustic shock across the -240 dBFS vacuum rising to monumental 0%-HUD physical burial.",
+        "intensity_0_to_100": 96,
+        "visual_route": "PROCESS_MECHANISM",
+        "audience_knows_vs_hidden": "Viewer sees gravity-driven silt bury soft anatomy under anoxic mud; where scientists found this lost chapter remains open."
+      },
+      {
+        "beat_id": "B3_HUAYUAN_QUARRY_WINDOW",
+        "t0": 19.8667,
+        "t1": 26.80,
+        "narrative_claim": "In Huayuan, southern China, paleontologists split laminated black shale to open a window into that lost post-extinction ocean.",
+        "audience_emotion": "Tactile geological discovery and human-scale scientific grounding.",
+        "intensity_0_to_100": 72,
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS",
+        "audience_knows_vs_hidden": "Steel chisel splits black Huayuan shale in misty Hunan hills, linking modern rock directly to the 512 Ma sea."
+      },
+      {
+        "beat_id": "B4_512MA_OUTER_SHELF_BIODIVERSITY",
+        "t0": 26.80,
+        "t1": 43.40,
+        "narrative_claim": "Approximately 512 million years old from a deeper ancient sea, Huayuan rocks reveal over 150 species across 16 major animal groups.",
+        "audience_emotion": "Expansive ecological awe across the deeper outer-shelf biome.",
+        "intensity_0_to_100": 80,
+        "visual_route": "LITERAL_SPECIMEN",
+        "audience_knows_vs_hidden": "Camera descends the continental slope into a thriving outer-shelf community of radiodonts, lobopodians, trilobites, and sponges."
+      },
+      {
+        "beat_id": "B5_NERVOUS_TISSUE_MACRO_PROOF",
+        "t0": 43.40,
+        "t1": 49.60,
+        "narrative_claim": "Even fragile carbonized traces of optic neuropils and ventral nervous tissue survived inside the Huayuan shale.",
+        "audience_emotion": "Precision forensic astonishment at microscopic preservation.",
+        "intensity_0_to_100": 84,
+        "visual_route": "LITERAL_SPECIMEN",
+        "audience_knows_vs_hidden": "105mm stereomicroscope macro reveals delicate branching nerve traces preserved in dark stone."
+      },
+      {
+        "beat_id": "B6_REFUGE_HYPOTHESIS_AND_LOOP",
+        "t0": 49.60,
+        "t1": 60.0,
+        "narrative_claim": "Huayuan may represent a deeper-water refuge after extinction — an active hypothesis — leaving us asking what other lost worlds lie beneath our feet.",
+        "audience_emotion": "Honest scientific humility and lingering deep-time curiosity.",
+        "intensity_0_to_100": 52,
+        "visual_route": "CONSEQUENCE_AFTERMATH",
+        "audience_knows_vs_hidden": "Refuge hypothesis framed transparently before rising back into the living Cambrian water column for seamless replay."
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "Articulated 512 Ma arthropod impression and branching nervous-tissue filaments locked inside laminated black Huayuan shale",
+        "hide_shot_id": "S03",
+        "reveal_shot_id": "S04",
+        "withholding_technique": "Submarine turbidity silt completely buries the organism in S03 before the paleontologist's steel chisel splits the compacted black shale open in S04 and S08."
+      },
+      {
+        "hidden_element": "Thriving 153-species outer-shelf deeper-water community below storm wave-base",
+        "hide_shot_id": "S02",
+        "reveal_shot_id": "S05",
+        "withholding_technique": "Shallow-water murk conceals survival in S02 until the camera descends down the continental slope into clear pelagic indigo waters in S05."
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "Undulating swimming lobes of Anomalocaris gliding through Beer-Lambert caustic shafts",
+        "planted_shot_id": "S01",
+        "callback_shot_id": "S10",
+        "meaning_shift": "Shifts from an unfamiliar primordial monster to a fragile survivor whose memory endured half a billion years in stone."
+      }
+    ]
+  },
+  "production_design": {
+    "world_description": "Dual-world physical production built 100% from rigged and PBR .glb assets: (1) ~512 Ma Cambrian continental margin spanning a sunlit shallow sponge-rock reef, a steep continental slope with gravity-driven turbidity mudflows, and a deep indigo outer-shelf benthic community (Anomalocaris, Opabinia, Hallucigenia, trilobites, Vauxia/Hazelia sponges, photoscanned boulders); (2) Misty Hunan mountain black-shale quarry & field examination bench with wooden-canvas shelter, rigged paleontologist researcher, binocular stereomicroscope, rock-splitting chisel, hammer, and cleaving Huayuan fossil slab.",
+    "lighting_paradigm": "6600K refracted solar water-surface caustic key + Beer-Lambert depth-attenuated 8800K pelagic indigo scatter in marine sets (8:1 contrast in deep outer-shelf); 5400K misty mountain overcast + 4200K ring-illuminator macro key in Hunan quarry set.",
+    "color_script": {
+      "base_hex": ["#06141F", "#12384A", "#2C5E68", "#2B2D30"],
+      "reserved_accent_hex": "#F4B942",
+      "accent_meaning": "Mineralized golden-amber carbon/pyrite trace illuminating preserved nervous tissue and fossil cleavage seams",
+      "act1_palette_mood": "Refracted aquamarine-teal sunlit reef shifting abruptly into oxygen-starved olive-charcoal crisis",
+      "act2_palette_mood": "Dense umber-slate turbidity mud-flow match-cutting to cool misty Hunan black-shale graphite and warm specimen light",
+      "act3_palette_mood": "Deep pelagic sapphire-indigo outer-shelf refuge pierced by #F4B942 golden nerve-trace macro detail"
+    },
+    "bruce_block_visual_arc": {
+      "climax_beat_id": "B2_EXTINCTION_AND_TURBIDITY_BURIAL",
+      "climax_visual_contrast_0_to_100": 94,
+      "resolution_visual_affinity_0_to_100": 76,
+      "space_progression": "Sunlit reef depth -> claustrophobic anoxic murk & slope avalanche -> tactile quarry bench -> deep outer-shelf cathedral.",
+      "tone_progression": "5:1 caustic reef key -> 11:1 dark turbidity burial -> 4:1 overcast quarry -> 8:1 pelagic twilight."
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "CAMBRIAN_SHALLOW_REEF",
+      "bounds_xyz_m": [28.0, 10.0, 32.0],
+      "key_light_direction_xyz": [-0.35, 0.86, 0.37],
+      "line_of_action_xz": [-4.0, 0.0, 4.0, 0.0],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "75cm rigged Anomalocaris, 18cm Opabinia, photoscanned seafloor boulders, and 60cm branching Vauxia sponge colonies"
+    },
+    {
+      "scene_id": "CONTINENTAL_SLOPE_AVALANCHE",
+      "bounds_xyz_m": [24.0, 12.0, 26.0],
+      "key_light_direction_xyz": [-0.28, 0.90, 0.33],
+      "line_of_action_xz": [-4.0, 0.0, 4.0, 0.0],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "Cascading fine-silt turbidity front overtaking 15cm soft-bodied Cambrian arthropod carcasses on inclined slope"
+    },
+    {
+      "scene_id": "HUAYUAN_QUARRY_SITE",
+      "bounds_xyz_m": [18.0, 8.0, 20.0],
+      "key_light_direction_xyz": [0.46, 0.72, 0.52],
+      "line_of_action_xz": [-3.0, 0.0, 3.0, 0.0],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "1.75m rigged paleontologist researcher, wooden quarry shelter, binocular stereomicroscope, steel chisel, 10mm scale bar, and 38cm black shale slab"
+    },
+    {
+      "scene_id": "OUTER_SHELF_DEEP_BIOME",
+      "bounds_xyz_m": [32.0, 14.0, 36.0],
+      "key_light_direction_xyz": [0.22, 0.92, 0.32],
+      "line_of_action_xz": [-5.0, 0.0, 5.0, 0.0],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "Multi-species outer-shelf assemblage: 75cm Anomalocaris, 7cm spiny Hallucigenia, 9cm trilobites, and 80cm barrel/branching sponges"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B1_CAMBRIAN_OCEAN_WONDER",
+      "scene_id": "CAMBRIAN_SHALLOW_REEF",
+      "t0": 0.0,
+      "t1": 6.60,
+      "subject_id": "anomalocaris_and_reef",
+      "subject_width_m": 2.40,
+      "shot_size": "MWS",
+      "camera_angle": "low_angle",
+      "camera_pos_xyz": [0.0, -1.15, 5.20],
+      "look_at_xyz": [0.0, -0.55, 0.0],
+      "lens_mm_equiv": 24,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Anchor viewer on a locked subsea housing as rigged Anomalocaris propels directly past the 24mm lens with real hydrodynamic thrust-glide pulses and shimmering seabed caustics.",
+      "reason": "Locked 24mm subsea frame maximizes physical creature speed, banking inertia, and caustic light play without artificial camera restlessness.",
+      "layers_fg_mg_bg": {
+        "fg": "Swaying branching sponge fronds and drifting marine snow motes catching caustic beams",
+        "mg": "Rigged Anomalocaris undulating lateral swimming flaps and raptorial appendages above Opabinia",
+        "bg": "Photoscanned Cambrian boulder ridge and refracted sunlit ocean surface"
+      },
+      "start_frame_desc": "Sunlit aquamarine Cambrian reef with Anomalocaris banking into foreground caustic shaft.",
+      "end_frame_desc": "Light dims sharply during the 230ms pre-extinction acoustic vacuum.",
+      "eye_trace_start_xy": [0.48, 0.48],
+      "eye_trace_end_xy": [0.52, 0.48],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": "Rejected empty green seafloor plane; dense photoscanned boulders, multi-species sponges, and volumetric caustic shafts establish a living ocean immediately."
+    },
+    {
+      "id": "S02",
+      "beat_id": "B2_EXTINCTION_AND_TURBIDITY_BURIAL",
+      "scene_id": "CAMBRIAN_SHALLOW_REEF",
+      "t0": 6.60,
+      "t1": 13.60,
+      "subject_id": "collapsing_shallow_reef",
+      "subject_width_m": 2.10,
+      "shot_size": "MS",
+      "camera_angle": "high_angle",
+      "camera_pos_xyz": [-2.95, 0.95, 3.85],
+      "look_at_xyz": [0.0, -0.85, 0.0],
+      "lens_mm_equiv": 35,
+      "dof_mode": "moderate",
+      "move": "push_in",
+      "ease": "easeInOutCubic",
+      "motivation": "APPROACH",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Visualize the Sinsk shallow-water extinction shock: solar caustics extinguish, olive-charcoal anoxic plumes roll across bleached sponges, and shallow fauna sink lifelessly onto silt.",
+      "reason": "38-degree angular shift and slow 35mm approach into the darkening reef compresses space as oxygen-starved murk closes in.",
+      "layers_fg_mg_bg": {
+        "fg": "Drifting flocculent organic ash and darkened sponge silhouettes",
+        "mg": "Bleaching chancelloriids and sinking Opabinia settling onto bare seabed",
+        "bg": "Thickening murky horizon swallowing the upper reef"
+      },
+      "start_frame_desc": "Sub-abyssal shockwave extinguishes sunlight across the shallow reef.",
+      "end_frame_desc": "Motionless soft-bodied remains exposed on silt on the brink of rapid decay.",
+      "eye_trace_start_xy": [0.50, 0.48],
+      "eye_trace_end_xy": [0.50, 0.54],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "EMOTION_51"
+    },
+    {
+      "id": "S03",
+      "beat_id": "B2_EXTINCTION_AND_TURBIDITY_BURIAL",
+      "scene_id": "CONTINENTAL_SLOPE_AVALANCHE",
+      "t0": 13.60,
+      "t1": 19.8667,
+      "subject_id": "turbidity_mud_avalanche",
+      "subject_width_m": 2.60,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [1.85, 0.35, 4.45],
+      "look_at_xyz": [0.0, -0.65, 0.0],
+      "lens_mm_equiv": 35,
+      "dof_mode": "deep",
+      "move": "tracking_follow",
+      "ease": "easeOutQuart",
+      "motivation": "FOLLOW",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "100% HUD-free pure cinema: track a gravity-driven submarine turbidity mud-avalanche roaring down the continental slope and sealing soft-bodied organisms beneath fine anoxic silt before decay.",
+      "reason": "Lateral-downslope 35mm tracking rig rides alongside the billowing 3D sediment front and escaping Minnaert bubbles for visceral Newtonian physics.",
+      "layers_fg_mg_bg": {
+        "fg": "Swirling silt eddies and rising pore-water micro-bubbles",
+        "mg": "Dense billowing turbidity mudflow blanketing soft-bodied Cambrian carcasses on the inclined slope",
+        "bg": "Steep continental-margin rock escarpment fading into pelagic dark"
+      },
+      "start_frame_desc": "Dense submarine sediment plume slumping down the continental slope.",
+      "end_frame_desc": "Fine dark mud settling into calm horizontal laminae sealing the buried organisms.",
+      "eye_trace_start_xy": [0.46, 0.52],
+      "eye_trace_end_xy": [0.50, 0.50],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "STORY_23",
+      "rejected_alternative": "Rejected flat bread-loaf oval diagram and striped boxes; real 3D slope geometry plus billowing multi-layer turbidity particles show physical burial."
+    },
+    {
+      "id": "S04",
+      "beat_id": "B3_HUAYUAN_QUARRY_WINDOW",
+      "scene_id": "HUAYUAN_QUARRY_SITE",
+      "t0": 19.8667,
+      "t1": 26.80,
+      "subject_id": "paleontologist_quarry_split",
+      "subject_width_m": 1.65,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [-1.25, 1.42, 3.65],
+      "look_at_xyz": [0.0, 0.92, 0.0],
+      "lens_mm_equiv": 50,
+      "dof_mode": "moderate",
+      "move": "truck_lateral",
+      "ease": "easeInOutCubic",
+      "motivation": "REVEAL",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Match-cut 512 million years forward from settling black sea-mud to laminated black Huayuan shale in misty Hunan hills as a rigged paleontologist splits open a fossil slab at the field bench.",
+      "reason": "50mm human-vision lateral truck past the stereomicroscope and quarry shelter reveals the upper shale plate lifting off to expose the 3D fossil.",
+      "layers_fg_mg_bg": {
+        "fg": "Binocular stereomicroscope, brass calipers, and 10mm scale bar on wooden examination table",
+        "mg": "Rigged paleontologist researcher, steel chisel, and cleaving black Huayuan shale fossil slab",
+        "bg": "Timber-and-canvas quarry shelter, layered Hunan shale cliff face, and drifting mountain mist"
+      },
+      "start_frame_desc": "Steel chisel poised on laminated black Huayuan shale slab in misty southern China quarry.",
+      "end_frame_desc": "Upper shale plate cleaved open and brushed clean, exposing mineralized Cambrian fossil relief.",
+      "eye_trace_start_xy": [0.50, 0.50],
+      "eye_trace_end_xy": [0.48, 0.52],
+      "cut_in_type": "MATCH_CUT_GEOMETRY",
+      "murch_cut_driver": "EYE_TRACE_7",
+      "rejected_alternative": "Rejected flat green map of China on black background; lived-in 3D Hunan shale quarry with rigged scientist and real tools grounds the discovery physically."
+    },
+    {
+      "id": "S05",
+      "beat_id": "B4_512MA_OUTER_SHELF_BIODIVERSITY",
+      "scene_id": "OUTER_SHELF_DEEP_BIOME",
+      "t0": 26.80,
+      "t1": 34.9333,
+      "subject_id": "outer_shelf_slope_panorama",
+      "subject_width_m": 4.20,
+      "shot_size": "WS",
+      "camera_angle": "high_angle",
+      "camera_pos_xyz": [-2.20, 2.35, 6.40],
+      "look_at_xyz": [0.0, -0.75, 0.0],
+      "lens_mm_equiv": 24,
+      "dof_mode": "deep",
+      "move": "pedestal_vertical",
+      "ease": "easeInOutCubic",
+      "motivation": "ORIENT",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Descend down the submerged 512 Ma outer continental shelf below storm wave-base, revealing a low-temperature pelagic sapphire-teal seascape teeming with benthic and nektonic life.",
+      "reason": "Vertical 24mm submersible descent physically demonstrates the transition into the deeper part of the ancient sea.",
+      "layers_fg_mg_bg": {
+        "fg": "Descending marine snow particles and tall tubular Hazelia sponges on upper ledge",
+        "mg": "Gliding Anomalocaris and Opabinia swimming above tiered outer-shelf rock outcrops",
+        "bg": "Deep Beer-Lambert sapphire water column with faint refracted surface shafts overhead"
+      },
+      "start_frame_desc": "Submersible camera descending past rocky shelf lip into deeper 512 Ma waters.",
+      "end_frame_desc": "Wide panorama of the thriving outer-shelf seafloor ecosystem.",
+      "eye_trace_start_xy": [0.48, 0.48],
+      "eye_trace_end_xy": [0.50, 0.50],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "STORY_23"
+    },
+    {
+      "id": "S06",
+      "beat_id": "B4_512MA_OUTER_SHELF_BIODIVERSITY",
+      "scene_id": "OUTER_SHELF_DEEP_BIOME",
+      "t0": 34.9333,
+      "t1": 39.3333,
+      "subject_id": "sponge_trilobite_opabinia_guild",
+      "subject_width_m": 2.15,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [2.45, -0.35, 4.10],
+      "look_at_xyz": [0.0, -0.85, 0.0],
+      "lens_mm_equiv": 35,
+      "dof_mode": "moderate",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Showcase ecological richness (>150 species across 16 major groups): branching sponges bending sequentially in a traveling bottom current while trilobites crawl and Opabinia probes the silt.",
+      "reason": "42-degree lateral angle shift onto a locked 35mm tripod lets multi-species interactions and current-wave propagation read clearly.",
+      "layers_fg_mg_bg": {
+        "fg": "Articulated Cambrian trilobites crawling over brachiopod-encrusted rock",
+        "mg": "Opabinia flexing its frontal proboscis amid swaying Vauxia and Chancelloria colonies",
+        "bg": "Schooling nektonic silhouettes in deep indigo water"
+      },
+      "start_frame_desc": "Composed benthic community frame as traveling current wave bends sponge fronds left-to-right.",
+      "end_frame_desc": "Opabinia turns smoothly past trilobite cluster in clear deep-shelf light.",
+      "eye_trace_start_xy": [0.50, 0.52],
+      "eye_trace_end_xy": [0.48, 0.52],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "RHYTHM_10"
+    },
+    {
+      "id": "S07",
+      "beat_id": "B4_512MA_OUTER_SHELF_BIODIVERSITY",
+      "scene_id": "OUTER_SHELF_DEEP_BIOME",
+      "t0": 39.3333,
+      "t1": 43.40,
+      "subject_id": "hallucigenia_and_predator",
+      "subject_width_m": 0.85,
+      "shot_size": "MCU",
+      "camera_angle": "low_angle",
+      "camera_pos_xyz": [-1.35, -0.82, 2.35],
+      "look_at_xyz": [0.0, -0.92, 0.0],
+      "lens_mm_equiv": 50,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Capture terrain-locked spiny Hallucigenia stepping across rippled outer-shelf silt in razor-sharp 50mm focus while shadowed Anomalocaris cruises overhead.",
+      "reason": "54-degree opposing camera angle and low seafloor perspective give miniature spiny lobopodians monumental presence and physical ground contact.",
+      "layers_fg_mg_bg": {
+        "fg": "Fine silt ripples and micro-plumes kicked up by Hallucigenia lobopod feet",
+        "mg": "Rigged Hallucigenia flexing dorsal spines and paired legs along seafloor contour",
+        "bg": "Large Anomalocaris silhouette gliding through soft bokeh above"
+      },
+      "start_frame_desc": "Seafloor-level close portrait of spiny Hallucigenia walking across silt ripples.",
+      "end_frame_desc": "Anomalocaris shadow passes overhead as Hallucigenia arches its dorsal spines.",
+      "eye_trace_start_xy": [0.48, 0.54],
+      "eye_trace_end_xy": [0.50, 0.50],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "EMOTION_51"
+    },
+    {
+      "id": "S08",
+      "beat_id": "B5_NERVOUS_TISSUE_MACRO_PROOF",
+      "scene_id": "HUAYUAN_QUARRY_SITE",
+      "t0": 43.40,
+      "t1": 49.60,
+      "subject_id": "fossil_nervous_tissue_slab",
+      "subject_width_m": 0.34,
+      "shot_size": "ECU",
+      "camera_angle": "high_angle",
+      "camera_pos_xyz": [0.18, 1.24, 0.92],
+      "look_at_xyz": [0.0, 0.90, 0.0],
+      "lens_mm_equiv": 105,
+      "dof_mode": "shallow",
+      "move": "probe_macro_glide",
+      "ease": "easeInOutCubic",
+      "motivation": "APPROACH",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Inspect the split black Huayuan shale fossil under 105mm stereomicroscope ring light as delicate #F4B942 carbonized optic neuropils and ventral nerve-cord traces illuminate sequentially.",
+      "reason": "105mm shallow-DoF macro glide across real micro-textured black shale replaces schematic spheres with authentic paleontological specimen inspection.",
+      "layers_fg_mg_bg": {
+        "fg": "Engraved 10mm brass-and-enamel metric scale bar edge in crisp macro",
+        "mg": "3D fossil arthropod relief in black shale with sequential #F4B942 optic-lobe and ventral nerve-cord trace highlights",
+        "bg": "Laminated carbonaceous shale grain falling into soft bokeh"
+      },
+      "start_frame_desc": "105mm overhead macro of fossil head shield and compound eyes on black Huayuan shale.",
+      "end_frame_desc": "Delicate branching ventral nerve-cord traces highlighted along the fossil axis.",
+      "eye_trace_start_xy": [0.50, 0.48],
+      "eye_trace_end_xy": [0.50, 0.50],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "STORY_23",
+      "rejected_alternative": "Rejected floating blue spheres and sticks; 3D carbonized nerve filaments embedded directly in normal-mapped black shale preserve scientific realism."
+    },
+    {
+      "id": "S09",
+      "beat_id": "B6_REFUGE_HYPOTHESIS_AND_LOOP",
+      "scene_id": "OUTER_SHELF_DEEP_BIOME",
+      "t0": 49.60,
+      "t1": 55.8667,
+      "subject_id": "deep_refuge_biota_sanctuary",
+      "subject_width_m": 3.40,
+      "shot_size": "WS",
+      "camera_angle": "low_angle",
+      "camera_pos_xyz": [0.35, -1.05, 5.80],
+      "look_at_xyz": [0.0, -0.45, 0.0],
+      "lens_mm_equiv": 35,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Frame the tranquil deep outer-shelf sanctuary from a low 35mm vantage while clearly stating on-screen and in narration that the deeper-water refuge hypothesis is still being tested.",
+      "reason": "Stillness on a wide low-angle marine tableau invites intellectual reflection and honors hold_for_text during the scientific caveat.",
+      "layers_fg_mg_bg": {
+        "fg": "Gently swaying sponge silhouettes and slow marine snow",
+        "mg": "Anomalocaris, Opabinia, and benthic trilobites coexisting along the calm outer-shelf terrace",
+        "bg": "Deep pelagic indigo water column glowing faintly toward the distant surface"
+      },
+      "start_frame_desc": "Calm outer-shelf refuge tableau bathed in deep pelagic sapphire light.",
+      "end_frame_desc": "Anomalocaris banks upward toward the sunlit upper water column.",
+      "eye_trace_start_xy": [0.50, 0.50],
+      "eye_trace_end_xy": [0.48, 0.46],
+      "cut_in_type": "L_CUT_AUDIO_TRAIL",
+      "murch_cut_driver": "EMOTION_51"
+    },
+    {
+      "id": "S10",
+      "beat_id": "B6_REFUGE_HYPOTHESIS_AND_LOOP",
+      "scene_id": "CAMBRIAN_SHALLOW_REEF",
+      "t0": 55.8667,
+      "t1": 60.0,
+      "subject_id": "anomalocaris_and_reef",
+      "subject_width_m": 2.40,
+      "shot_size": "MWS",
+      "camera_angle": "low_angle",
+      "camera_pos_xyz": [0.0, -1.15, 5.20],
+      "look_at_xyz": [0.0, -0.55, 0.0],
+      "lens_mm_equiv": 24,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Return seamlessly to the Frame-0 24mm Cambrian reef tableau on 'What other lost worlds are waiting beneath our feet?' with exact phase-locked creature trajectory, sponges, caustics, and marine snow.",
+      "reason": "Exact optical, lighting, creature-pose, caustic, and particle phase lock with S01 Frame 0 guarantees < 1.5 MAE seamless replay.",
+      "layers_fg_mg_bg": {
+        "fg": "Swaying branching sponge fronds and phase-locked marine snow",
+        "mg": "Rigged Anomalocaris aligning seamlessly into its Frame-0 glide above Opabinia",
+        "bg": "Photoscanned Cambrian boulder ridge and refracted sunlit ocean surface"
+      },
+      "start_frame_desc": "Aquamarine Cambrian reef re-emerging as Anomalocaris glides into hero position.",
+      "end_frame_desc": "Pixel-locked Frame-0 composition closing the 60.000s seamless loop.",
+      "eye_trace_start_xy": [0.48, 0.48],
+      "eye_trace_end_xy": [0.48, 0.48],
+      "cut_in_type": "LOOP_SEAM_MATCH",
+      "murch_cut_driver": "EYE_TRACE_7"
+    }
+  ],
+  "sound_dramaturgy": {
+    "acoustic_world_bed": "Zero-hiss sub-245Hz hydrostatic pink current + 4-act D-Dorian Karplus-Strong underwater harp-guitar, rosewood marimba, and bowed cello score + 1:1 Chion physical foley (hydrodynamic fin surges, Shepard suction into -240 dBFS vacuum, abyssal extinction shock, gravity-driven turbidity mud-avalanche with Minnaert bubbles, Hunan steel chisel shale cleavage, PhISEM brush sweep, and 105mm nerve-trace crystalline pings).",
+    "silence_before_climax_window_s": [6.56, 6.80],
+    "protected_hud_free_climax_windows_s": [[6.56, 6.84], [14.00, 19.86]],
+    "audio_lead_notes": "All 9 voice-02 phrases leveled via normalize_and_polish_vo_clip to 0.00 dB dry spread (1.36 dB full-mix spread) at exact 1.000x speed; 230ms -240 dBFS vacuum precedes 'Then, extinction struck'; 5.86s HUD-free window protects the submarine turbidity burial climax."
+  }
+}
