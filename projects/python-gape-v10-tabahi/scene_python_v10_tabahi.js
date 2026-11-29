@@ -560,6 +560,53 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
     }
   }
 
+  // ------------------------------------------------------------------------
+  // FIREFLIES — 260 warm points on a slow curl-noise drift. They are the only
+  // thing moving in the deep background, and motion in the background is what
+  // makes a static frame feel alive instead of photographed.
+  // ------------------------------------------------------------------------
+  const fireflies = { points: null, base: null, seeds: null };
+  {
+    const rand = mulberry32V10(5531);
+    const N = 420;
+    const pos = new Float32Array(N * 3);
+    const col = new Float32Array(N * 3);
+    const seeds = new Float32Array(N * 2);
+    for (let i = 0; i < N; i++) {
+      const a = rand() * TAU;
+      const r = 1.6 + rand() * 7.5;
+      pos[i * 3] = Math.cos(a) * r;
+      pos[i * 3 + 1] = 0.08 + Math.pow(rand(), 1.5) * 1.55;
+      pos[i * 3 + 2] = Math.sin(a) * r;
+      const warm = 0.55 + rand() * 0.45;
+      col[i * 3] = 1.0 * warm;
+      col[i * 3 + 1] = 0.78 * warm;
+      col[i * 3 + 2] = 0.28 * warm;
+      seeds[i * 2] = rand() * TAU;
+      seeds[i * 2 + 1] = 0.4 + rand() * 1.4;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const m = new THREE.PointsMaterial({
+      size: 0.055,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.92,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      sizeAttenuation: true,
+      map: createSoftRadialTexture('rgba(255, 236, 180, 0.95)', 64),
+      toneMapped: false,
+    });
+    const pts = new THREE.Points(g, m);
+    pts.frustumCulled = false;
+    swamp.add(pts);
+    fireflies.points = pts;
+    fireflies.base = pos.slice();
+    fireflies.seeds = seeds;
+  }
+
   // Volumetric sun is carried by the mist cards + rim light. (Additive plane "god rays" read as
   // a lens-flare streak when they graze the lens, which looked like a rendering artefact.)
   const sunShaftMat = { uniforms: { uTime: { value: 0 } } };
@@ -1439,6 +1486,7 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
     sparks,
     motes,
     mistCards,
+    fireflies,
     sunShaftMat,
     wetlandStage,
     heroStage,
@@ -1457,6 +1505,7 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
  * ==========================================================================*/
 
 export function createTabahiDirectorV10(world, camera, timeline) {
+  const motionVec = new THREE.Vector2(0, 0);
   const {
     swamp, hero, studio, headRig, cranium, snout, upperJaw, lowerJawGroup, mandibles,
     throatSkin, glottisRig, plume, plumePos, plumeCount, pins, heroCavity, tongue, pocket,
@@ -1525,6 +1574,23 @@ export function createTabahiDirectorV10(world, camera, timeline) {
   }
 
   function updateMist(timeSec, windX) {
+    // Fireflies: curl-drift plus a per-insect blink so the field never strobes in sync.
+    if (world.fireflies && world.fireflies.points) {
+      const p = world.fireflies.points.geometry.attributes.position;
+      const b = world.fireflies.base;
+      const sd = world.fireflies.seeds;
+      for (let i = 0; i < p.count; i++) {
+        const ph = sd[i * 2];
+        const sp = sd[i * 2 + 1];
+        p.array[i * 3] = b[i * 3] + Math.sin(timeSec * 0.27 * sp + ph) * 0.34;
+        p.array[i * 3 + 1] = b[i * 3 + 1] + Math.sin(timeSec * 0.41 * sp + ph * 1.7) * 0.16;
+        p.array[i * 3 + 2] = b[i * 3 + 2] + Math.cos(timeSec * 0.23 * sp + ph * 0.6) * 0.34;
+      }
+      p.needsUpdate = true;
+      const blink = 0.62 + 0.38 * Math.sin(timeSec * 2.4);
+      world.fireflies.points.material.opacity = 0.55 + 0.42 * blink;
+    }
+
     for (const c of mistCards) {
       c.mesh.position.x += Math.sin(timeSec * c.speed * 6.0 + c.phase) * 0.0015;
       c.mesh.rotation.y = 0.4 * Math.sin(timeSec * 0.2 + c.phase);
@@ -1995,6 +2061,29 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       camera.rotation.z += Math.sin(timeSec * 37.0) * cam.shake * 0.02;
     }
 
+    // Screen-space camera velocity for the 180-degree-shutter motion blur. Evaluated by
+    // projecting the same authored camera one frame ahead, so the blur magnitude is the
+    // true per-frame pixel displacement and not a hand-tuned constant.
+    camera.updateMatrixWorld();
+    if (!motionVec) motionVec = new THREE.Vector2(0, 0);
+    {
+      const uAhead = THREE.MathUtils.clamp(uBeat + 1.0 / Math.max(1, beat.f1 - beat.f0), 0, 1);
+      const shotB = camDirector.evaluateShotV9(spec, uAhead, timeSec + 1.0 / 30.0);
+      if (shotB && shotB.position && shotB.target) {
+        const p0 = new THREE.Vector3().copy(camera.position);
+        const p1 = shotB.position.clone();
+        const v = p0.clone().project(camera);
+        const cam2 = camera.clone();
+        cam2.position.copy(p1);
+        cam2.lookAt(shotB.target);
+        cam2.updateMatrixWorld();
+        cam2.updateProjectionMatrix();
+        const v2 = p1.clone().project(cam2);
+        // translate the projection delta into UV space (origin top-left for the quad)
+        motionVec.set((v2.x - v.x) * 0.5, -(v2.y - v.y) * 0.5);
+      }
+    }
+
 
     // Pins: the whole layer is off unless this beat declares a reveal.
     pinLayer.visible = Boolean(pinReveal);
@@ -2015,6 +2104,7 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       ratchetSteps: ratchet.stepCount,
       bolusNorm: st.norm,
       shake: cam.shake,
+      motionVec: { x: motionVec.x, y: motionVec.y },
     };
   }
 

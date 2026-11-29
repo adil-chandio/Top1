@@ -522,50 +522,50 @@
   },
   "audio_verification": {
     "normalization_mode": "pure_scalar_bs1770_sacred_vo_v9",
-    "pre_lufs": -15.72,
-    "applied_scalar_db": 1.72,
-    "post_lufs": -14.01,
+    "pre_lufs": -13.44,
+    "applied_scalar_db": -0.56,
+    "post_lufs": -14.02,
     "post_peak_dbfs": -1.2,
-    "integrated_lufs": -14.01,
+    "integrated_lufs": -14.02,
     "peak_dbfs": -1.2,
-    "post_master_vo_spread_lu": 0.29,
+    "post_master_vo_spread_lu": 0.98,
     "post_master_act_lufs": [
       [
         "VO_01",
-        -13.46
+        -13.25
       ],
       [
         "VO_02",
-        -13.64
+        -13.58
       ],
       [
         "VO_03",
-        -13.56
+        -13.26
       ],
       [
         "VO_04",
-        -13.54
+        -13.53
       ],
       [
         "VO_05",
-        -13.64
+        -14.02
       ],
       [
         "VO_06",
-        -13.75
+        -13.9
       ],
       [
         "VO_07",
-        -13.64
+        -13.04
       ],
       [
         "VO_08",
-        -13.73
+        -13.22
       ]
     ],
-    "stationary_radio_buzz_150_1200hz_db": -45.07,
-    "stationary_hiss_2500_8000hz_db": -57.21,
-    "low_mud_80_250hz_pct": 24.94,
+    "stationary_radio_buzz_150_1200hz_db": -45.85,
+    "stationary_hiss_2500_8000hz_db": -58.72,
+    "low_mud_80_250hz_pct": 23.0,
     "vacuum_db": null
   }
 }

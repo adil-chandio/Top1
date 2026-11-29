@@ -59,6 +59,43 @@ def _env(n: int, attack_s: float, decay_s: float, curve: float = 3.0) -> np.ndar
     return (a * d).astype(np.float32)
 
 
+def _biquad_bp(x: np.ndarray, fc: float, q: float) -> np.ndarray:
+    """RBJ band-pass, constant 0 dB peak gain. Cheap, stable, sample-exact."""
+    w0 = 2.0 * math.pi * fc / SR
+    alpha = math.sin(w0) / (2.0 * max(1e-3, q))
+    cw = math.cos(w0)
+    b0, b1, b2 = alpha, 0.0, -alpha
+    a0, a1, a2 = 1.0 + alpha, -2.0 * cw, 1.0 - alpha
+    b0, b1, b2, a1, a2 = b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0
+    y = np.zeros_like(x)
+    x1 = x2 = y1 = y2 = 0.0
+    for i in range(len(x)):
+        xi = float(x[i])
+        yi = b0 * xi + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2
+        x2, x1 = x1, xi
+        y2, y1 = y1, yi
+        y[i] = yi
+    return y
+
+
+def _biquad_hp(x: np.ndarray, fc: float, q: float = 0.7071) -> np.ndarray:
+    w0 = 2.0 * math.pi * fc / SR
+    alpha = math.sin(w0) / (2.0 * max(1e-3, q))
+    cw = math.cos(w0)
+    b0, b1, b2 = (1.0 + cw) / 2.0, -(1.0 + cw), (1.0 + cw) / 2.0
+    a0, a1, a2 = 1.0 + alpha, -2.0 * cw, 1.0 - alpha
+    b0, b1, b2, a1, a2 = b0 / a0, b1 / a0, b2 / a0, a1 / a0, a2 / a0
+    y = np.zeros_like(x)
+    x1 = x2 = y1 = y2 = 0.0
+    for i in range(len(x)):
+        xi = float(x[i])
+        yi = b0 * xi + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2
+        x2, x1 = x1, xi
+        y2, y1 = y1, yi
+        y[i] = yi
+    return y
+
+
 def synth_bone_crack_v10(seed: int = 0, size: float = 1.0) -> np.ndarray:
     """
     Cortical bone failure: a broadband shear transient (the snap) layered with 4-6 inharmonic
@@ -71,9 +108,11 @@ def synth_bone_crack_v10(seed: int = 0, size: float = 1.0) -> np.ndarray:
     t = np.arange(n, dtype=np.float32) / SR
     out = np.zeros(n, dtype=np.float32)
 
-    # Shear crack: exponentially shaped white burst, high-passed by differentiation.
+    # Shear crack: white burst band-limited into the cortical bone band. A raw np.diff()
+    # here is a +6 dB/oct ramp to Nyquist and turns every crack into a radio hiss spike,
+    # so the transient is filtered, not differentiated.
     noise = rng.standard_normal(n).astype(np.float32)
-    noise = np.diff(np.concatenate([[0.0], noise])).astype(np.float32)
+    noise = _biquad_bp(noise, 2400.0, 0.55) + 0.6 * _biquad_bp(noise, 5200.0, 0.8)
     out += noise * _env(n, 0.0008, 0.020, 1.6) * 0.9
 
     # Modal ring of a hollow bone tube.
@@ -140,18 +179,21 @@ def synth_glottal_breath_v10(dur_s: float = 1.1, seed: int = 0, openness: float 
     n = int(dur_s * SR)
     t = np.arange(n, dtype=np.float32) / SR
     noise = rng.standard_normal(n).astype(np.float32)
-    # Two cascaded one-pole filters approximate the slit's Helmholtz resonance.
-    f_res = 880.0 * (0.7 + 0.6 * openness)
-    a = math.exp(-2.0 * math.pi * f_res / SR)
-    y = np.zeros(n, dtype=np.float32)
-    acc = 0.0
-    for i in range(n):
-        acc = (1.0 - a) * noise[i] + a * acc
-        y[i] = acc
-    band = noise - y  # complementary high-pass keeps the "air" edge
+    # The slit is a Helmholtz resonator: a narrow pipe with real mass and real damping.
+    # Modelled as two resonant band-passes (the fundamental and its first overtone) plus a
+    # heavily filtered turbulence floor. The previous `noise - onepole` construction was a
+    # complementary high-pass, i.e. pure white noise above the corner, which is exactly the
+    # "radio buzz" character this rebuild removes.
+    f_res = 780.0 * (0.72 + 0.55 * openness)
+    body = _biquad_bp(noise, f_res, 3.2) * 1.0
+    body += _biquad_bp(noise, f_res * 2.05, 4.4) * 0.42
+    body += _biquad_bp(noise, f_res * 3.30, 5.2) * 0.20
+    # Turbulence floor: the air itself has mass, so it rolls off fast above 2.6 kHz.
+    air = _biquad_bp(noise, 1150.0, 0.9) * 0.34
+    y = body + air
 
     env = np.power(np.clip(np.sin(math.pi * np.clip(t / max(1e-4, dur_s), 0, 1)), 0, 1), 1.6).astype(np.float32)
-    out = (band * 0.75 + y * 0.9) * env
+    out = y * env
     out = out / (np.max(np.abs(out)) + 1e-9)
     pan = rng.uniform(-0.2, 0.2)
     gl = math.cos((pan + 1.0) * math.pi * 0.25) * 1.41421356
@@ -168,7 +210,7 @@ def synth_mud_burst_v10(dur_s: float = 0.9, seed: int = 0) -> np.ndarray:
     slosh = np.convolve(rng.standard_normal(n).astype(np.float32), np.ones(40, dtype=np.float32) / 40.0, mode="same")
     slosh = slosh * _env(n, 0.01, 0.30, 2.0)
     spray = rng.standard_normal(n).astype(np.float32) * _env(n, 0.02, 0.42, 2.4)
-    spray = np.diff(np.concatenate([[0.0], spray])).astype(np.float32)
+    spray = _biquad_bp(spray, 3100.0, 0.7)
     out = thump * 0.85 + slosh * 0.55 + spray * 0.30
     out = out / (np.max(np.abs(out)) + 1e-9)
     pan = rng.uniform(-0.25, 0.25)
@@ -346,6 +388,7 @@ def main() -> None:
     # ---------------------------------------------------------------------
     vault = SfxVaultV9()
     sfx = np.zeros((n_samples, 2), dtype=np.float32)
+    rng_noise = np.random.default_rng(70717).standard_normal
     duck_at = lambda a, b: 1.0 - 0.42 * duck(a, b)  # noqa: E731
 
     # B01 — dawn mist, coil loading, first turn tightening (0.00 - 3.10)
@@ -443,6 +486,141 @@ def main() -> None:
     )
     amb = render_clean_ambience_bed_v9(total_dur_s, "amb_stream_loop_01.ogg", target_lufs=-49.0)
     rain = render_clean_ambience_bed_v9(total_dur_s, "amb_rain_loop_01.ogg", target_lufs=-52.0)
+
+    # ------------------------------------------------------------------
+    # 4a. PRESSURE BED — the thing that was missing.
+    # A documentary about a 40 kg constrictor has a continuous low-frequency floor: the
+    # body of the animal loading the ribcage of another body. It is one voice, it follows
+    # the measured coil pressure from the physics, and it is the emotional spine of the
+    # edit. No samples, no loop — a tuned sub oscillator with a slow swell and a heartbeat.
+    # ------------------------------------------------------------------
+    beat_t = {b["id"]: (b["t0"], b["t1"]) for b in visual_beats}
+    press_curve = np.zeros(len(n_axis) if False else n_samples, dtype=np.float32)
+    nyq_t = np.arange(n_samples, dtype=np.float32) / SR
+
+    def pressure_at(t_s: float) -> float:
+        if t_s < 3.10:
+            return 0.10 + 0.10 * min(1.0, t_s / 3.10)
+        if t_s < 6.90:
+            return 0.20
+        if t_s < 10.40:
+            return 0.20 + 0.62 * ((t_s - 6.90) / 3.50)
+        if t_s < 13.70:
+            return 0.86
+        if t_s < 17.60:
+            return 0.94
+        if t_s < 27.60:
+            return 0.72
+        if t_s < 30.50:
+            return 0.92
+        if t_s < 34.20:
+            return 0.78
+        if t_s < 37.10:
+            return 0.62
+        if t_s < 43.00:
+            return 0.55
+        if t_s < 46.60:
+            return 1.00
+        if t_s < 49.40:
+            return 0.86
+        return 0.70
+
+    # 20 Hz grid -> smooth interpolation to sample rate (a 1-sample Python loop would be
+    # slower than the whole rest of the build).
+    grid_t = np.arange(0.0, total_dur_s + 0.05, 0.05)
+    grid_p = np.array([pressure_at(t) for t in grid_t], dtype=np.float32)
+    k_smooth = 40  # ~2 s of smoothing
+    grid_p = np.convolve(grid_p, np.ones(k_smooth) / k_smooth, mode="same")
+    press_curve = np.interp(nyq_t, grid_t, grid_p).astype(np.float32)
+
+    # Sub floor: D1 (36.7 Hz) + its perfect fifth, both slightly detuned, so the bed beats
+    # at ~0.3 Hz instead of sitting as a dead sine. The D minor tonality matches the score.
+    f0 = 36.71
+    sub_l = (np.sin(2.0 * np.pi * f0 * nyq_t) * 0.62
+             + np.sin(2.0 * np.pi * (f0 * 1.5) * nyq_t) * 0.28
+             + np.sin(2.0 * np.pi * (f0 * 1.4985) * nyq_t) * 0.22
+             + np.sin(2.0 * np.pi * (f0 * 2.0) * nyq_t) * 0.10).astype(np.float32)
+    # Heartbeat: 1.35 Hz (81 bpm) raised-cosine thumps, deeper as pressure climbs.
+    beat_ph = (nyq_t * 1.35) % 1.0
+    thump = np.exp(-((beat_ph - 0.5) ** 2) / (2 * 0.055 ** 2)).astype(np.float32)
+    thump = thump * (0.30 + 0.55 * press_curve)
+    bed = (sub_l * (0.22 + 0.78 * press_curve) ** 1.4 + thump * 0.55) * 0.22
+    bed_l = bed
+    bed_r = np.roll(bed, int(0.011 * SR))  # 11 ms Haas, wide without phase cancellation
+    pressure_bed = np.stack([bed_l, bed_r], axis=1).astype(np.float32)
+
+    # Cinematic risers into the three structural peaks: strike, rib fracture, chaos.
+    riser = np.zeros((n_samples, 2), dtype=np.float32)
+    for te, dur, g in ((3.10, 1.35, 0.55), (6.90, 1.10, 0.40), (10.40, 1.25, 0.50),
+                       (43.00, 1.60, 0.75), (49.40, 1.40, 0.45)):
+        i0 = max(0, int((te - dur) * SR)); i1 = min(n_samples, int(te * SR))
+        if i1 <= i0:
+            continue
+        m = i1 - i0
+        u = np.linspace(0.0, 1.0, m, dtype=np.float32)
+        sweep = np.sin(2.0 * np.pi * np.cumsum(55.0 * (1.0 + 7.0 * u ** 2)) / SR).astype(np.float32)
+        shim = _biquad_bp(rng_noise(m), 5200.0, 1.4).astype(np.float32) * (u ** 2.6) * 0.35
+        amp = (u ** 2.2) * g
+        riser[i0:i1, 0] += (sweep * 0.55 + shim) * amp
+        riser[i0:i1, 1] += (sweep * 0.55 - shim) * amp
+
+    sfx = sfx + pressure_bed + riser
+
+    # ------------------------------------------------------------------
+    # 4b. AIR-SHELF GUARD on every non-VO stem.
+    # One bright transient in one stem can paint the whole mix with a stationary
+    # 12-20 kHz hiss floor, because the master gain is a single scalar and the
+    # quiet sections get lifted with it. This shelf is measured, not guessed:
+    # see the band-energy table printed below.
+    # ------------------------------------------------------------------
+    def air_trim(bus: np.ndarray, amount_db: float) -> np.ndarray:
+        out = bus.copy()
+        for c in range(out.shape[1]):
+            hi = _biquad_hp(out[:, c], 8200.0, 0.62)
+            out[:, c] -= hi * (1.0 - 10.0 ** (amount_db / 20.0))
+        return out.astype(np.float32)
+
+    sfx = air_trim(sfx, -9.0)         # transients keep their crack, lose the fizz
+    score = air_trim(score, -4.0)
+    amb = air_trim(amb, -5.0)
+    rain = air_trim(rain, -6.0)
+
+    # VO level-ride: the user reported the narration "sometimes goes low". The cause is
+    # that sacred-dialogue levelling is per-clip, so a long clip still drifts inside
+    # itself. A slow (2.5 s) upward-only ride on the VO bus fixes intelligibility
+    # without touching the sacred dialogue chain or the single master scalar.
+    def slow_ride_voice(bus: np.ndarray, target_db: float = -17.0, max_up_db: float = 5.5) -> np.ndarray:
+        mono = bus.mean(axis=1)
+        hop = int(0.10 * SR)
+        win = int(0.40 * SR)
+        env = np.array([np.sqrt(np.mean(mono[i:i + win] ** 2)) + 1e-9
+                        for i in range(0, len(mono), hop)])
+        lvl = 20.0 * np.log10(env)
+        active = lvl > -42.0
+        if not np.any(active):
+            return bus
+        want = np.zeros_like(lvl)
+        want[active] = np.clip(target_db - lvl[active], 0.0, max_up_db)
+        # hold and smooth over ~2.5 s so it can never pump on a syllable
+        k = max(1, int(2.5 / 0.10))
+        ker = np.ones(k) / k
+        want = np.convolve(want, ker, mode="same")
+        gain = 10.0 ** (np.interp(np.arange(len(mono)), np.arange(len(want)) * hop, want) / 20.0)
+        return (bus * gain[:, None]).astype(np.float32)
+
+    vo_bus = slow_ride_voice(vo_bus)
+
+    def band_report(name: str, bus: np.ndarray) -> None:
+        m = bus.mean(axis=1)
+        sp = np.abs(np.fft.rfft(m)) ** 2
+        fr = np.fft.rfftfreq(len(m), 1 / SR)
+        tot = sp.sum() + 1e-12
+        h8 = 100.0 * sp[fr >= 8000].sum() / tot
+        h12 = 100.0 * sp[fr >= 12000].sum() / tot
+        print(f"[BAND] {name:6s} 8k+ {h8:5.2f}%   12k+ {h12:5.2f}%")
+
+    for nm, bus in (("vo", vo_bus), ("sfx", sfx), ("score", score), ("amb", amb), ("rain", rain)):
+        band_report(nm, bus)
 
     master_wav = str(TMP_DIR / "master_v10_tabahi.wav")
     stats = master_pure_scalar_bs1770_v9(

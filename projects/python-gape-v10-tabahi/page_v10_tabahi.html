@@ -80,14 +80,23 @@ function renderCompleteFrame(frame, hudOpts = { showCaptions: true }) {
     lastBeatId = state.beat.id;
   }
 
+  // Cinematic register. The post stack always supported a 180-degree-shutter motion
+  // blur and a per-frame grain phase; V10 simply never fed them, which is why every
+  // whip pan landed as a hard teleport and the film read as a render instead of
+  // photography. Motion vector is now measured by the director.
+  const mv = state.motionVec || { x: 0, y: 0 };
+  const mvLen = Math.hypot(mv.x, mv.y);
+  const shotEnergy = Math.min(1.0, mvLen / 0.055);        // 0 at rest, 1 at a hard whip
   hdrPost.render(1 / 30, {
     focusDist: state.focusDist ?? 1.0,
-    dofRange: 1.2,
-    maxBlur: 2.6,
-    bloomAmt: 0.34,
-    exposure: 1.02,
-    vignette: 0.30,
+    dofRange: 1.05,
+    maxBlur: 2.9,
+    bloomAmt: 0.30 + 0.30 * shotEnergy,
+    exposure: 1.04,
+    vignette: 0.34,
     look: 'agx_punchy',
+    loopPhase: (frame % 60) / 60,
+    motionVec: new THREE.Vector2(mv.x * 0.55, mv.y * 0.55),
   });
 
   const activeCue = hudOpts.showCaptions !== false
