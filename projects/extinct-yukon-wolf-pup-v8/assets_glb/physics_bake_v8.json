@@ -1,0 +1,438 @@
+{
+  "engine": "cannon-es-240Hz",
+  "fps": 30,
+  "substepsPerFrame": 8,
+  "gravity_mps2": -9.81,
+  "totalFloats": 205823,
+  "s02HydraulicThaw": {
+    "startS": 4.2333,
+    "frames": 120,
+    "clodCount": 72,
+    "floatsPerFrame": 506,
+    "floatOffset": 0,
+    "collisions": [
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.3125,
+        "speed": 2.54
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.3125,
+        "speed": 2.54
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.4083,
+        "speed": 3.259
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.4375,
+        "speed": 13.026
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.4541,
+        "speed": 1.412
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.4541,
+        "speed": 1.412
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.4666,
+        "speed": 4.948
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.5041,
+        "speed": 1.484
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.5041,
+        "speed": 1.484
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.5041,
+        "speed": 1.518
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.5041,
+        "speed": 1.763
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.5041,
+        "speed": 1.509
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.5291,
+        "speed": 3.136
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.5333,
+        "speed": 1.841
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.5708,
+        "speed": 6.692
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.575,
+        "speed": 5.502
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.5833,
+        "speed": 1.852
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.5833,
+        "speed": 1.498
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.5875,
+        "speed": 24.103
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.5916,
+        "speed": 1.461
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.6,
+        "speed": 4.993
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.6041,
+        "speed": 1.692
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.65,
+        "speed": 1.816
+      },
+      {
+        "type": "mud_clod_slump",
+        "tGlobal": 4.65,
+        "speed": 2.345
+      }
+    ]
+  },
+  "s05DenCollapse": {
+    "startS": 12.0333,
+    "frames": 99,
+    "blockCount": 96,
+    "floatsPerFrame": 672,
+    "floatOffset": 60720,
+    "collisions": [
+      {
+        "type": "den_keystone_crack",
+        "tGlobal": 12.6733,
+        "speed": 5.8
+      },
+      {
+        "type": "den_precursor_pebble",
+        "tGlobal": 12.6375,
+        "speed": 4.606
+      },
+      {
+        "type": "den_precursor_pebble",
+        "tGlobal": 12.7,
+        "speed": 6.087
+      },
+      {
+        "type": "den_precursor_pebble",
+        "tGlobal": 12.7125,
+        "speed": 4.131
+      },
+      {
+        "type": "den_roof_primary_slam",
+        "tGlobal": 12.7583,
+        "speed": 8.119
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.7583,
+        "speed": 8.119
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.7708,
+        "speed": 3.395
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.7708,
+        "speed": 3.395
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.7708,
+        "speed": 5.879
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.7958,
+        "speed": 20.779
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.7958,
+        "speed": 20.779
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.8083,
+        "speed": 4.997
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.8083,
+        "speed": 4.997
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.8125,
+        "speed": 5.114
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.8166,
+        "speed": 3.589
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.8166,
+        "speed": 5.36
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.8166,
+        "speed": 3.808
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.8208,
+        "speed": 5.618
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.8208,
+        "speed": 5.618
+      },
+      {
+        "type": "den_precursor_pebble",
+        "tGlobal": 12.8291,
+        "speed": 7.494
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.8291,
+        "speed": 7.494
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.8291,
+        "speed": 25.225
+      },
+      {
+        "type": "den_precursor_pebble",
+        "tGlobal": 12.8333,
+        "speed": 4.309
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.8375,
+        "speed": 7.089
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.8375,
+        "speed": 11.327
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.8416,
+        "speed": 3.592
+      },
+      {
+        "type": "den_loess_block_impact",
+        "tGlobal": 12.8416,
+        "speed": 15.914
+      },
+      {
+        "type": "den_precursor_pebble",
+        "tGlobal": 12.85,
+        "speed": 4.312
+      }
+    ]
+  },
+  "s08SalmonRiver": {
+    "startS": 19.9,
+    "frames": 125,
+    "cobbleCount": 44,
+    "floatsPerFrame": 315,
+    "floatOffset": 127248,
+    "collisions": [
+      {
+        "type": "salmon_bite_tug",
+        "tGlobal": 20.1208,
+        "speed": 2.9
+      },
+      {
+        "type": "salmon_bite_tug",
+        "tGlobal": 20.6833,
+        "speed": 2.9
+      },
+      {
+        "type": "salmon_bite_tug",
+        "tGlobal": 21.2625,
+        "speed": 2.9
+      },
+      {
+        "type": "salmon_bite_tug",
+        "tGlobal": 21.8833,
+        "speed": 2.9
+      },
+      {
+        "type": "salmon_bite_tug",
+        "tGlobal": 22.5208,
+        "speed": 2.9
+      },
+      {
+        "type": "salmon_bite_tug",
+        "tGlobal": 23.1833,
+        "speed": 2.9
+      },
+      {
+        "type": "salmon_bite_tug",
+        "tGlobal": 23.8542,
+        "speed": 2.9
+      }
+    ]
+  },
+  "s11IceCladeCleave": {
+    "startS": 27.1333,
+    "frames": 100,
+    "shardCount": 56,
+    "floatsPerFrame": 392,
+    "floatOffset": 166623,
+    "collisions": [
+      {
+        "type": "ice_clade_fracture_crack",
+        "tGlobal": 27.2733,
+        "speed": 5.6
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 27.425,
+        "speed": 2.354
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 27.425,
+        "speed": 2.354
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 27.6125,
+        "speed": 2.617
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 27.6125,
+        "speed": 2.617
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 27.625,
+        "speed": 2.917
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 27.625,
+        "speed": 2.917
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 27.7458,
+        "speed": 2.201
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 27.8208,
+        "speed": 4.332
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 27.8375,
+        "speed": 2.368
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 27.8375,
+        "speed": 2.368
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 27.9875,
+        "speed": 2.984
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 27.9875,
+        "speed": 2.984
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 28.0416,
+        "speed": 3.553
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 28.0416,
+        "speed": 3.553
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 28.1166,
+        "speed": 3.012
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 28.1208,
+        "speed": 3.126
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 28.1375,
+        "speed": 4.437
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 28.1375,
+        "speed": 4.437
+      },
+      {
+        "type": "ice_shard_ricochet",
+        "tGlobal": 28.175,
+        "speed": 5.25
+      }
+    ]
+  }
+}

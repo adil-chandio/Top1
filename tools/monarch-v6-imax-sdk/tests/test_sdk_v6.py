@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools/monarch-v6-imax-sdk/python"))
 
 import audio_imax_dsp as dsp
 import forensic_qa_sdk as fqa
+import word_aligner_v10 as wa10
 
 
 def test_repo_constitution_and_sdk_files_present():
@@ -27,6 +28,9 @@ def test_repo_constitution_and_sdk_files_present():
         "AGENTS.md",
         "CLAUDE.md",
         "docs/Master-3D-Animation-Video-Production-Prompt-V6-IMAX.md",
+        "docs/v6-imax-production-bible/05-V10.5-Hybrid-3D-Master-NLE-And-Kinetic-Typography.md",
+        "tools/director-producer-os/SKILL.md",
+        "tools/director-producer-os/references/07-v10-5-hybrid-3d-master-nle-and-kinetic-typography.md",
         "tools/monarch-v6-imax-sdk/bootstrap_v6_runtime.sh",
         "tools/monarch-v6-imax-sdk/index.js",
         "tools/monarch-v6-imax-sdk/core/pbr_shadow_sdk.js",
@@ -34,13 +38,70 @@ def test_repo_constitution_and_sdk_files_present():
         "tools/monarch-v6-imax-sdk/core/vfx_physics_sdk.js",
         "tools/monarch-v6-imax-sdk/core/sculpt_ik_rig_sdk.js",
         "tools/monarch-v6-imax-sdk/core/fonts_hud_sdk.js",
+        "tools/monarch-v6-imax-sdk/core/director_optics_sdk.js",
+        "tools/monarch-v6-imax-sdk/core/nle_compositor_v10_sdk.js",
+        "tools/monarch-v6-imax-sdk/core/kinetic_typography_v10_sdk.js",
+        "tools/monarch-v6-imax-sdk/js/monarch_ultra_rig_v7.js",
         "tools/monarch-v6-imax-sdk/cli/render_imax_ws.mjs",
         "tools/monarch-v6-imax-sdk/python/audio_imax_dsp.py",
+        "tools/monarch-v6-imax-sdk/python/audio_eargasm_v7.py",
+        "tools/monarch-v6-imax-sdk/python/word_aligner_v10.py",
         "tools/monarch-v6-imax-sdk/python/forensic_qa_sdk.py",
     ]
     for rel in required:
         full = os.path.join(ROOT, rel)
         assert os.path.isfile(full), f"Missing required SDK file: {rel}"
+
+
+def test_v10_5_hybrid_nle_kinetic_typography_and_word_aligner():
+    # 1. JS syntax + export contract check on V10.5 NLE & Kinetic Typography SDK
+    for js_rel in (
+        "tools/monarch-v6-imax-sdk/index.js",
+        "tools/monarch-v6-imax-sdk/core/nle_compositor_v10_sdk.js",
+        "tools/monarch-v6-imax-sdk/core/kinetic_typography_v10_sdk.js",
+    ):
+        subprocess.run(["node", "--check", os.path.join(ROOT, js_rel)], cwd=ROOT, check=True)
+
+    with open(os.path.join(ROOT, "tools/monarch-v6-imax-sdk/index.js"), "r", encoding="utf-8") as fh:
+        idx_src = fh.read()
+    assert "./core/nle_compositor_v10_sdk.js" in idx_src
+    assert "./core/kinetic_typography_v10_sdk.js" in idx_src
+
+    with open(
+        os.path.join(ROOT, "tools/director-producer-os/references/07-v10-5-hybrid-3d-master-nle-and-kinetic-typography.md"),
+        "r",
+        encoding="utf-8",
+    ) as fh:
+        ref_md = fh.read()
+    assert "Zero-Box Pure Cinema Law" in ref_md
+    assert "createGodLevelNleCompositorV10" in ref_md
+    assert "drawKineticTypographyV10" in ref_md
+
+    # 2. Functional DSP test of word_aligner_v10 (forced syllable-valley alignment + GPU envelopes + burial sweep)
+    sr = 48000
+    t = np.arange(sr * 2, dtype=np.float32) / sr
+    # Synthesize 4 distinct vocal-band syllable bursts separated by valleys
+    env = (
+        np.exp(-0.5 * ((t - 0.25) / 0.08) ** 2)
+        + np.exp(-0.5 * ((t - 0.65) / 0.09) ** 2)
+        + np.exp(-0.5 * ((t - 1.15) / 0.11) ** 2)
+        + np.exp(-0.5 * ((t - 1.62) / 0.09) ** 2)
+    ).astype(np.float32)
+    clip = (0.35 * np.sin(2.0 * np.pi * 240.0 * t) * env).astype(np.float32)
+    tokens = wa10.align_words_in_vo_clip(clip, "HER LAST MEAL COLLAPSED.", line_t0=10.0, sr=sr, line_id="L01")
+    assert len(tokens) == 4
+    assert [w["w"] for w in tokens] == ["HER", "LAST", "MEAL", "COLLAPSED."]
+    assert all(tokens[i]["t0"] < tokens[i]["t1"] for i in range(4))
+    assert all(tokens[i]["t1"] <= tokens[i + 1]["t0"] + 1e-4 for i in range(3))
+
+    stereo = np.stack([clip, clip], axis=1)
+    swept = stereo.copy()
+    wa10.apply_burial_lowpass_sweep(swept, 0.2, 1.4, sr=sr)
+    assert swept.shape == stereo.shape and np.isfinite(swept).all()
+    assert not np.allclose(swept, stereo)
+    frames_env = wa10.compute_frame_audio_envelopes(stereo, total_frames=60, fps=30.0, sr=sr)
+    assert len(frames_env) == 60
+    assert all(len(pair) == 2 and 0.0 <= pair[0] <= 1.0 and 0.0 <= pair[1] <= 1.0 for pair in frames_env)
 
 
 def test_sdk_end_to_end_30_frame_webgl_and_dolby_master():

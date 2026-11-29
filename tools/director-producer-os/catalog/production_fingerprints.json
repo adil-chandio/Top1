@@ -60,6 +60,32 @@
       "hud_philosophy": "H2_ARCHIVAL_FIELD_JOURNAL",
       "format": "9:16_short",
       "completed_date": "2026-11-28"
+    },
+    {
+      "project_id": "monarch-cam-hen-egg-ultra-v7",
+      "channel": "monarch-cam",
+      "archetype_id": "W10_SURGICAL_OPERATING_THEATER",
+      "staging_topology": "microscopic_or_cosmic_diegetic",
+      "primary_prop_anchor": "sunlit_timber_coop_straw_nest_living_hen_oviduct_lumen_and_medullary_femur_xray",
+      "palette_family": "warm_oat_straw_chestnut_pearl_mucosa_calcite_medullary_coral",
+      "opening_hook_grammar": "in_medias_res_action",
+      "dominant_sequence_pattern": "coop_specimen_to_factory_foil_to_oviduct_journey_to_medullary_bone_climax",
+      "hud_philosophy": "H2_DIEGETIC_IN_WORLD",
+      "format": "9:16_short",
+      "completed_date": "2026-11-28"
+    },
+    {
+      "project_id": "extinct-yukon-wolf-pup-v8",
+      "channel": "extinct-channel",
+      "archetype_id": "W07_CRYOGENIC_GLACIAL_WHITEOUT",
+      "staging_topology": "in_situ_natural_biome",
+      "primary_prop_anchor": "klondike_permafrost_ice_wedge_mummified_zhur_wolf_pup_hydraulic_water_monitor_and_spawning_salmon_river",
+      "palette_family": "glacial_permafrost_slate_ice_cyan_peat_silt_chinook_salmon_vermilion",
+      "opening_hook_grammar": "TEMPORAL_PRESERVATION_PARADOX",
+      "dominant_sequence_pattern": "permafrost_mummy_reveal_to_hydraulic_thaw_to_den_collapse_to_hair_isotope_salmon_pivot_to_vanished_clade_loop",
+      "hud_philosophy": "H5_EDITORIAL_CHAPTER_CARDS",
+      "format": "9:16_short",
+      "completed_date": "2026-11-28"
     }
   ]
 }
