@@ -1733,10 +1733,10 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       spec = {
         mode: 'low_angle_scale_monument',
         focalStart: 32,
-        posStart: new THREE.Vector3(1.45, 0.44, 1.28),
-        posEnd: new THREE.Vector3(1.22, 0.38, 1.06),
-        targetStart: new THREE.Vector3(0.10, 0.20, 0.22),
-        targetEnd: new THREE.Vector3(0.06, 0.18, 0.20),
+        posStart: new THREE.Vector3(1.62, 0.60, 1.44),
+        posEnd: new THREE.Vector3(1.36, 0.52, 1.20),
+        targetStart: new THREE.Vector3(0.09, 0.34, 0.20),
+        targetEnd: new THREE.Vector3(0.06, 0.32, 0.18),
         operatorMode: 'steadicam',
       };
     } else if (bid.startsWith('B02')) {
@@ -1745,10 +1745,10 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       spec = {
         mode: 'whip_pan_match',
         focalStart: 40,
-        posA: new THREE.Vector3(1.30, 0.42, 1.16),
-        posB: new THREE.Vector3(0.72, 0.24, 0.62),
-        targetA: new THREE.Vector3(0.10, 0.22, 0.22),
-        targetB: new THREE.Vector3(0.02, 0.19, 0.12),
+        posA: new THREE.Vector3(1.48, 0.62, 1.30),
+        posB: new THREE.Vector3(0.86, 0.48, 0.76),
+        targetA: new THREE.Vector3(0.10, 0.36, 0.20),
+        targetB: new THREE.Vector3(0.03, 0.34, 0.12),
         whipWindow: [0.02, 0.28],
         operatorMode: 'steadicam',
         impacts: [{ timeSec: beat.t0 - 0.02, intensity: 1.0, decay: 5.0 }],
@@ -1759,10 +1759,10 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       spec = {
         mode: 'low_angle_scale_monument',
         focalStart: 46,
-        posStart: new THREE.Vector3(0.88, 0.26, 0.80),
-        posEnd: new THREE.Vector3(0.70, 0.22, 0.64),
-        targetStart: new THREE.Vector3(0.05, 0.15, 0.08),
-        targetEnd: new THREE.Vector3(0.03, 0.14, 0.06),
+        posStart: new THREE.Vector3(1.00, 0.44, 0.92),
+        posEnd: new THREE.Vector3(0.80, 0.38, 0.74),
+        targetStart: new THREE.Vector3(0.05, 0.28, 0.08),
+        targetEnd: new THREE.Vector3(0.03, 0.26, 0.06),
         operatorMode: 'macro_slider',
       };
       pinReveal = { pin: pins.pinLoop, pos: new THREE.Vector3(0.18, 0.30, 0.16), window: [0.10, 0.34] };
