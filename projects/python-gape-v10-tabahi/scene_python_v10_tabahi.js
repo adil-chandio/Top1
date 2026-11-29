@@ -1220,8 +1220,8 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
   cageRig.scale.setScalar(1.35);
   studio.add(cageRig);
 
-  const spineMat = createOrganicTissueMaterialV9('ivory_bone', { color: '#e4d6bd', roughness: 0.40 });
-  const ribMat = createOrganicTissueMaterialV9('ivory_bone', { color: '#efe2c8', roughness: 0.34, clearcoat: 0.35 });
+  const spineMat = createOrganicTissueMaterialV9('ivory_bone', { color: '#a89478', roughness: 0.52, envMapIntensity: 0.35 });
+  const ribMat = createOrganicTissueMaterialV9('ivory_bone', { color: '#b8a184', roughness: 0.48, clearcoat: 0.22, clearcoatRoughness: 0.45, envMapIntensity: 0.35 });
   const lungMat = createOrganicTissueMaterialV9('oral_mucosa_wet', {
     color: '#b8515d',
     transparent: true,
@@ -1774,8 +1774,8 @@ export function createTabahiDirectorV10(world, camera, timeline) {
         focalStart: 44,
         focalEnd: 82,
         target: new THREE.Vector3(0.0, 0.30, 0.02),
-        offsetStart: new THREE.Vector3(0.62, 0.34, 0.72),
-        offsetEnd: new THREE.Vector3(0.16, 0.12, 0.24),
+        offsetStart: new THREE.Vector3(1.35, 0.62, 1.45),
+        offsetEnd: new THREE.Vector3(0.72, 0.34, 0.80),
         cutawayAuthoredAlpha: 0.0,
         operatorMode: 'macro_slider',
       };
@@ -1788,10 +1788,10 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       spec = {
         mode: 'whip_pan_match',
         focalStart: 58,
-        posA: new THREE.Vector3(0.52, 0.40, 0.72),
-        posB: new THREE.Vector3(-0.10, 0.30, 0.62),
-        targetA: new THREE.Vector3(0.02, 0.16, 0.06),
-        targetB: new THREE.Vector3(-0.06, 0.12, 0.02),
+        posA: new THREE.Vector3(1.42, 0.66, 1.52),
+        posB: new THREE.Vector3(0.62, 0.40, 0.86),
+        targetA: new THREE.Vector3(0.02, 0.22, 0.02),
+        targetB: new THREE.Vector3(-0.02, 0.18, 0.00),
         whipWindow: [0.03, 0.34],
         operatorMode: 'macro_slider',
       };
