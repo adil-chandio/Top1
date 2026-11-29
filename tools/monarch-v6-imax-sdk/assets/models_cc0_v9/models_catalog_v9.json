@@ -1,0 +1,159 @@
+{
+  "models": {
+    "anatomy/ScatteringSkull.glb": {
+      "bytes": 8959408,
+      "sha256": "88a385136eb874ca1b598965e0d673c055e2860e135408a8cd40b586e46f0c3a",
+      "license": "CC-BY-4.0 (Khronos)"
+    },
+    "creatures/fox_rigged.glb": {
+      "bytes": 118104,
+      "sha256": "b4aa9fdfeb70e248681a289da6fdee5bc0884ad42403222e95ec2303f48f2edb",
+      "license": "CC0-1.0"
+    },
+    "creatures/snake_anim_bite.glb": {
+      "bytes": 28320,
+      "sha256": "61e615ce18a0f3fc13bab4910c739c5790d9aa724c7d48287c345d9dd8eb7867",
+      "license": "CC0-1.0"
+    },
+    "creatures/snake_anim_coiled.glb": {
+      "bytes": 30608,
+      "sha256": "1e7817fe48b63bdb48061b5b052492d5e52d71d84cfd55d7011b992e85124552",
+      "license": "CC0-1.0"
+    },
+    "creatures/snake_anim_idle.glb": {
+      "bytes": 33272,
+      "sha256": "3f7f6343ec1232af5b364df8658c7953f990f7d647ec5a5ae919ce42d1157d2d",
+      "license": "CC0-1.0"
+    },
+    "creatures/snake_anim_sidewinding.glb": {
+      "bytes": 31180,
+      "sha256": "66aac3bac4e6d57c6f6d8d9b70bf89fafea6008467259a5fdf9634e8336d5459",
+      "license": "CC0-1.0"
+    },
+    "creatures/snake_rigged.glb": {
+      "bytes": 93000,
+      "sha256": "265ee01b665e21650ede581659fda432b7827ba59454cbac6975c2169f984091",
+      "license": "CC0-1.0"
+    },
+    "humans/anim_angry.glb": {
+      "bytes": 59040,
+      "sha256": "978b28846a2ca7fa61500fc1d78f7f3c477ca673f208321a4dfcf0fb45bcc05f",
+      "license": "CC0-1.0"
+    },
+    "humans/anim_confused.glb": {
+      "bytes": 68444,
+      "sha256": "20d0ba8de8aea5fbebfc164a508666472b17faed354ad6ae0fd970ec07a6b1de",
+      "license": "CC0-1.0"
+    },
+    "humans/anim_crouch-idle.glb": {
+      "bytes": 66396,
+      "sha256": "3a34c46805ac98ceefdda1181d42b466172c6ae55d9c667c8f672cf9c79ba26f",
+      "license": "CC0-1.0"
+    },
+    "humans/anim_crouch-walk.glb": {
+      "bytes": 63560,
+      "sha256": "2586c27cc4bc67b574ba35b5d95653493e6747a8f1275f65ad56a5ca8ba0ce4a",
+      "license": "CC0-1.0"
+    },
+    "humans/anim_idle-talking.glb": {
+      "bytes": 69116,
+      "sha256": "d955f598b772c2de5832ed33178d7106e7f15251db1a0ca425626325fe6492c9",
+      "license": "CC0-1.0"
+    },
+    "humans/anim_walk.glb": {
+      "bytes": 62692,
+      "sha256": "c961d6dd99856f597ef6f4d986260b5636fb55e8132ff6d0a3765cd8a34aeef1",
+      "license": "CC0-1.0"
+    },
+    "humans/fern_mannequin.glb": {
+      "bytes": 1356276,
+      "sha256": "9fefe4da6f3777634929227df04a1cbc8977c2bf1a1b0568e0c3e7c6fe960c68",
+      "license": "CC0-1.0"
+    },
+    "humans/human_base.glb": {
+      "bytes": 531468,
+      "sha256": "0f4d69ed8c9a8b7ff4a4567c1ef8aa192a791837d00fc2944d3b9a68d1a475a6",
+      "license": "CC0-1.0"
+    },
+    "humans/scientist_doctor.glb": {
+      "bytes": 338712,
+      "sha256": "48b53789b03ed2ac71759416a049791cb82c05bb85c0bc7095a59104a3344eb9",
+      "license": "CC0-1.0"
+    },
+    "city_roads/ambulancia.glb": {
+      "bytes": 40876,
+      "sha256": "01bbf2d25b4ec2d8ba61f03cb0043886608add2390bf5f80a47b4307b83c6056",
+      "license": "CC0-1.0"
+    },
+    "city_roads/arvores_mata.glb": {
+      "bytes": 18244,
+      "sha256": "26062c521e25735a19810081b08b3ba8405c0cad22a6415ae5c520d234b967ad",
+      "license": "CC0-1.0"
+    },
+    "city_roads/carro.glb": {
+      "bytes": 28332,
+      "sha256": "afa83ecff4816aa555eee328df47047e71816111bcb090a88502152341a481ca",
+      "license": "CC0-1.0"
+    },
+    "city_roads/carro_eletrico.glb": {
+      "bytes": 31720,
+      "sha256": "575034a0b4cc5e44c63b7877ad45b0bc1c7647f41b3e79fdd599b5adc5391fdd",
+      "license": "CC0-1.0"
+    },
+    "city_roads/centro_pesquisa.glb": {
+      "bytes": 66756,
+      "sha256": "e1277912147749a69f08606c5eac9652c96cb188771a93c46a684892f7b57279",
+      "license": "CC0-1.0"
+    },
+    "city_roads/centro_pesquisa_agua.glb": {
+      "bytes": 77324,
+      "sha256": "581f8744625a4c317459489ae6bdcdeac75eec44507d2bf3e341d2c3e83d655c",
+      "license": "CC0-1.0"
+    },
+    "city_roads/hospital.glb": {
+      "bytes": 78560,
+      "sha256": "38b1e309937f2110b8b0591df7359eddb2252f0c940a4737e022042c8e9e5f62",
+      "license": "CC0-1.0"
+    },
+    "city_roads/onibus.glb": {
+      "bytes": 39956,
+      "sha256": "68e48d3d9a555033a0713ee2ce024ab55f66ddb88c672f7e56f84732c05a980e",
+      "license": "CC0-1.0"
+    },
+    "city_roads/poste_energia.glb": {
+      "bytes": 21628,
+      "sha256": "ee1ef9fcef49e9ec03f0d2b2b76143df9985fce98518ebbdceeb9692327a470c",
+      "license": "CC0-1.0"
+    },
+    "city_roads/predio_alto.glb": {
+      "bytes": 67640,
+      "sha256": "47a0efdbaace00545c919848f76fdc8b345a6646a566bfbed1b16e493c43d805",
+      "license": "CC0-1.0"
+    },
+    "city_roads/asfalto_cruzamento.glb": {
+      "bytes": 31228,
+      "sha256": "74c246b13ad17d9bac21b9e20f380272098f2df27e98ec4ee3437c528f1420be",
+      "license": "CC0-1.0"
+    },
+    "city_roads/asfalto_curva.glb": {
+      "bytes": 32064,
+      "sha256": "112ea0fb1d0f7d6ddec132a94929c7d857e4e8e2d74efadfa08a01b746dd8b79",
+      "license": "CC0-1.0"
+    },
+    "city_roads/asfalto_faixa_pedestre.glb": {
+      "bytes": 16708,
+      "sha256": "ccea4173feb55d8486947c712c6d60e7cc5011269a94144f203f3765107d3d15",
+      "license": "CC0-1.0"
+    },
+    "city_roads/asfalto_ponta.glb": {
+      "bytes": 33636,
+      "sha256": "ecd7b2eb32717ae6fce79a2f1bda4d47dd9a26f0cd201d3cf148e8b1a5b17647",
+      "license": "CC0-1.0"
+    },
+    "city_roads/asfalto_reta.glb": {
+      "bytes": 11292,
+      "sha256": "bbfa414809f5297af3300ca377dc7e16463a0de4142075c2d4d9c97e4a496ecc",
+      "license": "CC0-1.0"
+    }
+  }
+}

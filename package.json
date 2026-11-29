@@ -11,8 +11,15 @@
     "render:demos": "node tools/render-demos.mjs"
   },
   "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
     "@fontsource-variable/dm-sans": "^5.3.0",
-    "@fontsource-variable/space-grotesk": "^5.3.0"
+    "@fontsource-variable/space-grotesk": "^5.3.0",
+    "gsap": "^3.15.1",
+    "n8ao": "^2.1.0",
+    "postprocessing": "^6.39.6",
+    "three-bvh-csg": "^0.0.19",
+    "three-mesh-bvh": "^0.10.0",
+    "troika-three-text": "^0.54.0"
   },
   "devDependencies": {
     "playwright-core": "^1.65.1",

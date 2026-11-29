@@ -1,0 +1,1049 @@
+{
+  "license": "CC0-1.0",
+  "source": "https://github.com/wyzowl/sfx-kit",
+  "sounds": {
+    "whoosh-fast-soft": {
+      "local_path": "wyzowl_sfx/whoosh-fast-soft.wav",
+      "category": "whooshes",
+      "duration": 0.25,
+      "sync": {
+        "at": 0.099,
+        "meets": "move-peak",
+        "how": "Ease-in-out: put the sync point at the middle of the move. Ease-out (fast start, slowing to a stop): about a quarter of the way in. Ease-in (slow start, fast exit): about three quarters of the way in."
+      },
+      "timing": {
+        "audible_start": 0.011,
+        "onset": 0.048,
+        "peak": 0.099,
+        "body_end": 0.178,
+        "audible_end": 0.238
+      },
+      "level": {
+        "lufs": -24,
+        "true_peak_dbtp": -13.5,
+        "tier": "soft"
+      },
+      "under_voiceover_db": -2,
+      "use_for": [
+        "Small icons or text sliding in",
+        "A line of text changing",
+        "Tooltips, chips and small UI panels moving",
+        "List items arriving one after another (at a lower gain)"
+      ],
+      "avoid_for": [
+        "Heavy objects",
+        "Big scene changes"
+      ],
+      "sha256": "ecc83a9cab2342eba9fa71dc321776156ffefbdcda2c672298fda385a4e0a103"
+    },
+    "whoosh-medium-soft": {
+      "local_path": "wyzowl_sfx/whoosh-medium-soft.wav",
+      "category": "whooshes",
+      "duration": 0.543,
+      "sync": {
+        "at": 0.229,
+        "meets": "move-peak",
+        "how": "Ease-in-out: put the sync point at the middle of the move. Ease-out (fast start, slowing to a stop): about a quarter of the way in. Ease-in (slow start, fast exit): about three quarters of the way in."
+      },
+      "timing": {
+        "audible_start": 0.02,
+        "onset": 0.1,
+        "peak": 0.229,
+        "body_end": 0.375,
+        "audible_end": 0.506
+      },
+      "level": {
+        "lufs": -24,
+        "true_peak_dbtp": -15.2,
+        "tier": "soft"
+      },
+      "under_voiceover_db": -2,
+      "use_for": [
+        "Panels sliding in",
+        "Gentle card reveals",
+        "Backgrounds shifting",
+        "Calm transitions between explainer scenes"
+      ],
+      "avoid_for": [
+        "Snappy, quick moves",
+        "Energetic edits"
+      ],
+      "sha256": "a114611a09e02ab26cfbd8d796279eac358b6df4c3923db3f269ac34c340eeac"
+    },
+    "whoosh-slow-soft": {
+      "local_path": "wyzowl_sfx/whoosh-slow-soft.wav",
+      "category": "whooshes",
+      "duration": 1.049,
+      "sync": {
+        "at": 0.452,
+        "meets": "move-peak",
+        "how": "Ease-in-out: put the sync point at the middle of the move. Ease-out (fast start, slowing to a stop): about a quarter of the way in. Ease-in (slow start, fast exit): about three quarters of the way in."
+      },
+      "timing": {
+        "audible_start": 0.048,
+        "onset": 0.205,
+        "peak": 0.452,
+        "body_end": 0.753,
+        "audible_end": 0.994
+      },
+      "level": {
+        "lufs": -24,
+        "true_peak_dbtp": -15.7,
+        "tier": "soft"
+      },
+      "under_voiceover_db": -2,
+      "use_for": [
+        "Slow camera drifts",
+        "Large shapes moving gently",
+        "Soft moves between calm scenes"
+      ],
+      "avoid_for": [
+        "Quick moves",
+        "Anything that needs energy"
+      ],
+      "sha256": "9eadf61f7476f2ca0a6d6acd95a7be26a2ac57ed6c0ea7e76473051a926a2baa"
+    },
+    "whoosh-medium-medium": {
+      "local_path": "wyzowl_sfx/whoosh-medium-medium.wav",
+      "category": "whooshes",
+      "duration": 0.517,
+      "sync": {
+        "at": 0.209,
+        "meets": "move-peak",
+        "how": "Ease-in-out: put the sync point at the middle of the move. Ease-out (fast start, slowing to a stop): about a quarter of the way in. Ease-in (slow start, fast exit): about three quarters of the way in."
+      },
+      "timing": {
+        "audible_start": 0.027,
+        "onset": 0.118,
+        "peak": 0.209,
+        "body_end": 0.348,
+        "audible_end": 0.499
+      },
+      "level": {
+        "lufs": -20.5,
+        "true_peak_dbtp": -10.5,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "use_for": [
+        "Standard scene transitions",
+        "Cards and screens sliding across",
+        "A device moving into frame",
+        "Titles moving into place"
+      ],
+      "avoid_for": [
+        "Tiny UI details",
+        "Very slow moves"
+      ],
+      "sha256": "f044a68bb41007a7c926b4d09c8755700c4770ac737a62a88f87af896c69a534"
+    },
+    "reverse-whoosh-short-soft": {
+      "local_path": "wyzowl_sfx/reverse-whoosh-short-soft.wav",
+      "category": "reverse-whooshes",
+      "duration": 0.509,
+      "sync": {
+        "at": 0.336,
+        "meets": "arrival",
+        "how": "Place it so its end (the sync point) lands on the moment of collapse, the cut or the hit: start = that moment \u2212 sync.at."
+      },
+      "timing": {
+        "audible_start": 0.048,
+        "onset": 0.183,
+        "peak": 0.336,
+        "body_end": 0.355,
+        "audible_end": 0.486
+      },
+      "level": {
+        "lufs": -24,
+        "true_peak_dbtp": -14,
+        "tier": "soft"
+      },
+      "under_voiceover_db": -3,
+      "use_for": [
+        "Something collapsing or shrinking into a point",
+        "The build into a hard cut, a hit or a reveal",
+        "An element pulled back into a button or icon",
+        "A quick suck-in transition"
+      ],
+      "avoid_for": [
+        "Moments that should land softly (it stops dead)",
+        "Big, energetic moments (use strong)"
+      ],
+      "sha256": "2fc7f9064b174d7d3be16797536f4bda51e4b3f497fe4558db190da2c555cb1d"
+    },
+    "reverse-whoosh-medium-soft": {
+      "local_path": "wyzowl_sfx/reverse-whoosh-medium-soft.wav",
+      "category": "reverse-whooshes",
+      "duration": 0.861,
+      "sync": {
+        "at": 0.679,
+        "meets": "arrival",
+        "how": "Place it so its end (the sync point) lands on the moment of collapse, the cut or the hit: start = that moment \u2212 sync.at."
+      },
+      "timing": {
+        "audible_start": 0.076,
+        "onset": 0.367,
+        "peak": 0.679,
+        "body_end": 0.706,
+        "audible_end": 0.839
+      },
+      "level": {
+        "lufs": -24,
+        "true_peak_dbtp": -15.9,
+        "tier": "soft"
+      },
+      "under_voiceover_db": -3,
+      "use_for": [
+        "Something collapsing or shrinking into a point",
+        "The build into a hard cut, a hit or a reveal",
+        "An element pulled back into a button or icon",
+        "A quick suck-in transition"
+      ],
+      "avoid_for": [
+        "Moments that should land softly (it stops dead)",
+        "Big, energetic moments (use strong)"
+      ],
+      "sha256": "200b74d413d51459fa3274b82616f70dc8ba6dc93430912a18d611e03dd5ae6d"
+    },
+    "move-zoom-in": {
+      "local_path": "wyzowl_sfx/move-zoom-in.wav",
+      "category": "bounce-spin-zoom",
+      "duration": 0.566,
+      "sync": {
+        "at": 0.489,
+        "meets": "arrival",
+        "how": "Put its end (the sync point) on the frame the zoom lands."
+      },
+      "timing": {
+        "audible_start": 0.034,
+        "onset": 0.184,
+        "peak": 0.489,
+        "body_end": 0.556,
+        "audible_end": 0.563
+      },
+      "level": {
+        "lufs": -22,
+        "true_peak_dbtp": -15,
+        "tier": "zoom-in"
+      },
+      "under_voiceover_db": -3,
+      "use_for": [
+        "Zooming into a detail or a screen",
+        "Pushing in on a scene",
+        "Focusing on one thing"
+      ],
+      "avoid_for": [
+        "Small, subtle moves (use a soft whoosh)"
+      ],
+      "sha256": "3e32c4e2d4c3fe42e777693aebc96ec59d81015e9ef9a95487a6ac396bd52a8e"
+    },
+    "move-zoom-out": {
+      "local_path": "wyzowl_sfx/move-zoom-out.wav",
+      "category": "bounce-spin-zoom",
+      "duration": 0.547,
+      "sync": {
+        "at": 0,
+        "meets": "action-start",
+        "how": "Start it with the move."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.02,
+        "body_end": 0.405,
+        "audible_end": 0.525
+      },
+      "level": {
+        "lufs": -22,
+        "true_peak_dbtp": -14.8,
+        "tier": "zoom-out"
+      },
+      "under_voiceover_db": -3,
+      "use_for": [
+        "Zooming out to the bigger picture",
+        "Pulling back from a scene",
+        "Revealing the whole"
+      ],
+      "avoid_for": [
+        "Small, subtle moves (use a soft whoosh)"
+      ],
+      "sha256": "6a3174fce27282cf1a08abe1f77860f04a6e78cc574364b3d7c6b7004f2566ac"
+    },
+    "swish-medium": {
+      "local_path": "wyzowl_sfx/swish-medium.wav",
+      "category": "swishes-and-zips",
+      "duration": 0.201,
+      "sync": {
+        "at": 0.076,
+        "meets": "move-peak",
+        "how": "Put the sync point where the move is fastest: the middle of an ease-in-out move."
+      },
+      "timing": {
+        "audible_start": 0.003,
+        "onset": 0.022,
+        "peak": 0.076,
+        "body_end": 0.118,
+        "audible_end": 0.189
+      },
+      "level": {
+        "lufs": -21,
+        "true_peak_dbtp": -10.1,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "use_for": [
+        "Text, icons or arrows flicked into place",
+        "Quick cuts, wipes and whip transitions",
+        "A line or pointer sweeping across"
+      ],
+      "avoid_for": [
+        "Slow, calm moves (use a whoosh)"
+      ],
+      "sha256": "41a97a849f311cdb0da2de185386fc88e74db2df54d214bc8d9ff931b5e83c9c"
+    },
+    "zip-in-medium": {
+      "local_path": "wyzowl_sfx/zip-in-medium.wav",
+      "category": "swishes-and-zips",
+      "duration": 0.349,
+      "sync": {
+        "at": 0.233,
+        "meets": "arrival",
+        "how": "Put the sync point (near the end) on the frame it arrives and stops: start = arrival \u2212 sync.at."
+      },
+      "timing": {
+        "audible_start": 0.009,
+        "onset": 0.089,
+        "peak": 0.233,
+        "body_end": 0.264,
+        "audible_end": 0.338
+      },
+      "level": {
+        "lufs": -21,
+        "true_peak_dbtp": -10.1,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "use_for": [
+        "Icons, labels or badges zipping in and stopping",
+        "A line drawing to its end",
+        "Arrows reaching a target (add a light impact)"
+      ],
+      "avoid_for": [
+        "Slow, calm moves (use a whoosh)",
+        "Things leaving (use zip out)"
+      ],
+      "sha256": "9df62ced1c90dc50943829c8fdd8e804a7add2d6e92b4b219a586f066dedf559"
+    },
+    "riser-1s-soft": {
+      "local_path": "wyzowl_sfx/riser-1s-soft.wav",
+      "category": "risers-and-fallers",
+      "duration": 1.19,
+      "sync": {
+        "at": 0.982,
+        "meets": "arrival",
+        "how": "Place it so its end (the sync point) lands on the reveal: start = reveal \u2212 sync.at."
+      },
+      "timing": {
+        "audible_start": 0.08,
+        "onset": 0.485,
+        "peak": 0.982,
+        "body_end": 1.083,
+        "audible_end": 1.167
+      },
+      "level": {
+        "lufs": -24,
+        "true_peak_dbtp": -18.1,
+        "tier": "soft"
+      },
+      "under_voiceover_db": -3,
+      "use_for": [
+        "Building up to a reveal: a logo, a product, a big number",
+        "Leading into a new section",
+        "A short lift before something appears"
+      ],
+      "avoid_for": [
+        "Reveals that land before the rise ends: the peak is at its end",
+        "Big, energetic moments (use strong)"
+      ],
+      "sha256": "fca1d503b69d4ac32cd7f307cf497fa36c2db8589b878b075c8d372ac3f4fe61"
+    },
+    "riser-2s-soft": {
+      "local_path": "wyzowl_sfx/riser-2s-soft.wav",
+      "category": "risers-and-fallers",
+      "duration": 2.189,
+      "sync": {
+        "at": 1.994,
+        "meets": "arrival",
+        "how": "Place it so its end (the sync point) lands on the reveal: start = reveal \u2212 sync.at."
+      },
+      "timing": {
+        "audible_start": 0.144,
+        "onset": 0.922,
+        "peak": 1.994,
+        "body_end": 2.082,
+        "audible_end": 2.165
+      },
+      "level": {
+        "lufs": -24,
+        "true_peak_dbtp": -17.4,
+        "tier": "soft"
+      },
+      "under_voiceover_db": -3,
+      "use_for": [
+        "Building up to a reveal: a logo, a product, a big number",
+        "Leading into a new section",
+        "A short lift before something appears"
+      ],
+      "avoid_for": [
+        "Reveals that land before the rise ends: the peak is at its end",
+        "Big, energetic moments (use strong)"
+      ],
+      "sha256": "ffe1d0975ce052a9eb3247e2b0bb492413d6e04cbb81f749cf3b074e2a5f4467"
+    },
+    "impact-light-firm": {
+      "local_path": "wyzowl_sfx/impact-light-firm.wav",
+      "category": "impacts",
+      "duration": 0.099,
+      "sync": {
+        "at": 0.011,
+        "meets": "instant",
+        "how": "Put the sync point (the moment of contact) exactly where the thing lands: usually the last frame of its move, or the first frame it's at rest."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.011,
+        "body_end": 0.052,
+        "audible_end": 0.077
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -11,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "use_for": [
+        "Small elements landing or snapping into place",
+        "Icons dropping into a grid",
+        "Labels and tags settling",
+        "Natural, everyday landings"
+      ],
+      "avoid_for": [
+        "Big, heavy moves"
+      ],
+      "sha256": "751a1ec3b67f4f11a90e410d0ada78c0f0e64859fb06352994181abe737725c5"
+    },
+    "impact-medium-soft": {
+      "local_path": "wyzowl_sfx/impact-medium-soft.wav",
+      "category": "impacts",
+      "duration": 0.21,
+      "sync": {
+        "at": 0.013,
+        "meets": "instant",
+        "how": "Put the sync point (the moment of contact) exactly where the thing lands: usually the last frame of its move, or the first frame it's at rest."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.013,
+        "body_end": 0.091,
+        "audible_end": 0.171
+      },
+      "level": {
+        "lufs": -22,
+        "true_peak_dbtp": -8.2,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -3,
+      "use_for": [
+        "Cards and panels landing",
+        "Objects dropping into frame",
+        "A title setting into place",
+        "Gentle, friendly landings"
+      ],
+      "avoid_for": [
+        "Tiny details",
+        "Moments that need a crisp edge"
+      ],
+      "sha256": "88fa4920ffef8f6295df929e9f0d671fafdfb6f9d5a7f82840b755adf9fb7d7f"
+    },
+    "impact-deep-hard": {
+      "local_path": "wyzowl_sfx/impact-deep-hard.wav",
+      "category": "impacts",
+      "duration": 1.205,
+      "sync": {
+        "at": 0.01,
+        "meets": "instant",
+        "how": "Put the sync point (the moment of contact) exactly where the thing lands: usually the last frame of its move, or the first frame it's at rest."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.01,
+        "body_end": 0.299,
+        "audible_end": 0.846
+      },
+      "level": {
+        "lufs": -19,
+        "true_peak_dbtp": -3.3,
+        "tier": "deep"
+      },
+      "under_voiceover_db": -7,
+      "use_for": [
+        "Big, weighty landings with real bass",
+        "A title or object slamming down",
+        "Moments that need to be felt",
+        "Crisp, confident landings"
+      ],
+      "avoid_for": [
+        "On top of speech: the bass masks it",
+        "Small elements",
+        "Calm, softly spoken films"
+      ],
+      "sha256": "dea74b82239476a68de92aea35c5609cbb23eaf40434fff315c294daf99036af"
+    },
+    "cinematic-drum-big": {
+      "local_path": "wyzowl_sfx/cinematic-drum-big.wav",
+      "category": "cinematic-hits",
+      "duration": 2.178,
+      "sync": {
+        "at": 0.011,
+        "meets": "instant",
+        "how": "Sync point on the frame of the hit: the title landing, the cut, the reveal. Let the hall ring out."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.011,
+        "body_end": 1.274,
+        "audible_end": 1.914
+      },
+      "level": {
+        "lufs": -20,
+        "true_peak_dbtp": -9.2,
+        "tier": "big"
+      },
+      "under_voiceover_db": -8,
+      "use_for": [
+        "Title slams and trailer beats",
+        "A logo or product landing with force",
+        "Dramatic reveals",
+        "Big moments: a title, a reveal, a turning point"
+      ],
+      "avoid_for": [
+        "On top of speech: the bass masks it",
+        "Calm, understated or friendly films",
+        "Small elements and UI"
+      ],
+      "sha256": "1f6f457da20a1ec5362d8823926a4faa8f70b3e5a61d18894642022442fafbd1"
+    },
+    "boom-hit-medium": {
+      "local_path": "wyzowl_sfx/boom-hit-medium.wav",
+      "category": "booms-and-bass",
+      "duration": 1.301,
+      "sync": {
+        "at": 0.038,
+        "meets": "instant",
+        "how": "Sync point on the frame of the reveal or the landing (it's at the very start). Leave the tail to ring out: the hall is part of it."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.038,
+        "body_end": 0.622,
+        "audible_end": 1.233
+      },
+      "level": {
+        "lufs": -24.5,
+        "true_peak_dbtp": -15.1,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -8,
+      "use_for": [
+        "A title card or logo landing with weight",
+        "A big statement or a key number",
+        "A scene change with impact"
+      ],
+      "avoid_for": [
+        "On top of speech: its low end masks it",
+        "Small elements and UI"
+      ],
+      "sha256": "8b5774f14c230aad4b7e826e60bfaca0af04d2ff285f3954418661a040781a4f"
+    },
+    "pop-small-in": {
+      "local_path": "wyzowl_sfx/pop-small-in.wav",
+      "category": "pops",
+      "duration": 0.04,
+      "sync": {
+        "at": 0.01,
+        "meets": "instant",
+        "how": "Put the sync point where the element reaches full size (pop in, bubble) or where it vanishes (pop out). For a scale-up with overshoot, the sync point at the peak of the overshoot."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.01,
+        "body_end": 0.025,
+        "audible_end": 0.038
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -7.6,
+        "tier": "small"
+      },
+      "under_voiceover_db": -2,
+      "use_for": [
+        "Elements appearing or scaling up into view",
+        "Icons, badges and stickers popping in",
+        "Points on a chart appearing",
+        "Small elements: dots, icons, badges"
+      ],
+      "avoid_for": [
+        "Things leaving the screen (use pop out)",
+        "Big shapes"
+      ],
+      "sha256": "917759c812aff57bca97627a3c89c7aa5f1b4be7c9494a352cd6ba1dc0984769"
+    },
+    "pop-medium-in": {
+      "local_path": "wyzowl_sfx/pop-medium-in.wav",
+      "category": "pops",
+      "duration": 0.06,
+      "sync": {
+        "at": 0.011,
+        "meets": "instant",
+        "how": "Put the sync point where the element reaches full size (pop in, bubble) or where it vanishes (pop out). For a scale-up with overshoot, the sync point at the peak of the overshoot."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.011,
+        "body_end": 0.034,
+        "audible_end": 0.057
+      },
+      "level": {
+        "lufs": -22.5,
+        "true_peak_dbtp": -6.5,
+        "tier": "medium"
+      },
+      "under_voiceover_db": -2,
+      "use_for": [
+        "Elements appearing or scaling up into view",
+        "Icons, badges and stickers popping in",
+        "Points on a chart appearing",
+        "Cards, buttons and labels"
+      ],
+      "avoid_for": [
+        "Things leaving the screen (use pop out)"
+      ],
+      "sha256": "0c92cb9be01b1b5a3b51d4a6bfe427947b228ea71bb95d5a0b6c8641b7eab511"
+    },
+    "appear-materialise": {
+      "local_path": "wyzowl_sfx/appear-materialise.wav",
+      "category": "appear-and-vanish",
+      "duration": 1.209,
+      "sync": {
+        "at": 0.026,
+        "meets": "action-start",
+        "how": "Start it as the element starts to appear; it settles at the end."
+      },
+      "timing": {
+        "audible_start": 0.026,
+        "onset": 0.12,
+        "peak": 0.967,
+        "body_end": 1.145,
+        "audible_end": 1.201
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -17.4,
+        "tier": "materialise"
+      },
+      "under_voiceover_db": -3,
+      "use_for": [
+        "An element appearing out of particles",
+        "A product or idea taking shape",
+        "Soft, magical entrances"
+      ],
+      "avoid_for": [
+        "Things that simply slide or fade (a whoosh suits those)"
+      ],
+      "sha256": "15508ba8c61f6b7fcf9a20b1b542b01cc11c62e6758fbd9c39f12d98c2f53311"
+    },
+    "mechanical-lock-light": {
+      "local_path": "wyzowl_sfx/mechanical-lock-light.wav",
+      "category": "mechanical",
+      "duration": 0.293,
+      "sync": {
+        "at": 0.21,
+        "meets": "instant",
+        "how": "Sync point (the bolt's clunk) on the frame the lock closes; the pins lead into it."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.21,
+        "body_end": 0.248,
+        "audible_end": 0.283
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -12.5,
+        "tier": "light"
+      },
+      "under_voiceover_db": -2,
+      "use_for": [
+        "Security and privacy moments: data locked, account secured",
+        "Unlocking a feature",
+        "A padlock icon closing"
+      ],
+      "avoid_for": [
+        "Big, heavy objects (use heavy)"
+      ],
+      "sha256": "6d66a3f19aa65ae1d3edff5bd936935ebb111fb2d4bfd5a119e8e9b4fbdc3fbe"
+    },
+    "mechanical-switch-heavy": {
+      "local_path": "wyzowl_sfx/mechanical-switch-heavy.wav",
+      "category": "mechanical",
+      "duration": 0.099,
+      "sync": {
+        "at": 0.021,
+        "meets": "instant",
+        "how": "Sync point on the frame it switches."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.021,
+        "body_end": 0.046,
+        "audible_end": 0.084
+      },
+      "level": {
+        "lufs": -22.5,
+        "true_peak_dbtp": -6.1,
+        "tier": "heavy"
+      },
+      "under_voiceover_db": -3,
+      "use_for": [
+        "A setting switched on",
+        "Lights or power coming on",
+        "A physical-feeling toggle"
+      ],
+      "avoid_for": [
+        "Small, delicate UI (use light)"
+      ],
+      "sha256": "8efa3f5ffb984eb05f381f39c21d6588c841f13941673657f0648e6511e81e17"
+    },
+    "click-tap-soft": {
+      "local_path": "wyzowl_sfx/click-tap-soft.wav",
+      "category": "interface",
+      "duration": 0.016,
+      "sync": {
+        "at": 0.009,
+        "meets": "instant",
+        "how": "Put the sync point on the frame the press lands."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.009,
+        "body_end": 0.015,
+        "audible_end": 0.016
+      },
+      "level": {
+        "lufs": -29,
+        "true_peak_dbtp": -8.7,
+        "tier": "soft"
+      },
+      "under_voiceover_db": -1,
+      "use_for": [
+        "Touchscreen taps in app demos",
+        "A finger tapping a card or tile",
+        "Selecting an item on a phone screen"
+      ],
+      "avoid_for": [
+        "Moments that need to be noticed over music",
+        "Mouse clicks (use mouse)"
+      ],
+      "sha256": "e870f882b03aed3036011235a06350e626ae69a92dd5c138eb370d87194c6784"
+    },
+    "data-countup-medium": {
+      "local_path": "wyzowl_sfx/data-countup-medium.wav",
+      "category": "data",
+      "duration": 1.222,
+      "sync": {
+        "at": 0,
+        "meets": "action-start",
+        "how": "Start it with the count-up and match its length; the ticks ease in and out like the number. Put a number-land at the end."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.496,
+        "body_end": 1.214,
+        "audible_end": 1.219
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -12,
+        "tier": "countup"
+      },
+      "under_voiceover_db": -2,
+      "use_for": [
+        "A statistic counting up to its value",
+        "A percentage climbing",
+        "A price or total adding up"
+      ],
+      "avoid_for": [
+        "Counts much longer than the run: use the next length or a count tick per step"
+      ],
+      "sha256": "32d01c7394f45ee8e8e0d54ae50dd3c6a3dfa2a57efa6eef5162cf30265dee49"
+    },
+    "data-number-land": {
+      "local_path": "wyzowl_sfx/data-number-land.wav",
+      "category": "data",
+      "duration": 0.233,
+      "sync": {
+        "at": 0.011,
+        "meets": "instant",
+        "how": "Sync point on the frame the final number appears."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.011,
+        "body_end": 0.091,
+        "audible_end": 0.215
+      },
+      "level": {
+        "lufs": -22,
+        "true_peak_dbtp": -8.9,
+        "tier": "land"
+      },
+      "under_voiceover_db": -2,
+      "use_for": [
+        "The final number of a count-up landing",
+        "A key figure appearing",
+        "A result confirmed"
+      ],
+      "avoid_for": [
+        "Things that aren't data (use whooshes, pops or shimmers)"
+      ],
+      "sha256": "5a8af582b3bea2dba401afa55b223cafa8d6a3d1259e72e57dc701b6fc0d82fa"
+    },
+    "shimmer-short-soft": {
+      "local_path": "wyzowl_sfx/shimmer-short-soft.wav",
+      "category": "shimmers",
+      "duration": 0.478,
+      "sync": {
+        "at": 0.012,
+        "meets": "instant",
+        "how": "Sync point near the start: put it on the frame the highlight or reveal appears; the shimmer trails after."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.012,
+        "body_end": 0.2,
+        "audible_end": 0.431
+      },
+      "level": {
+        "lufs": -25,
+        "true_peak_dbtp": -15.9,
+        "tier": "soft"
+      },
+      "under_voiceover_db": -3,
+      "use_for": [
+        "Gentle highlights: a feature, a benefit, a tick",
+        "Elements lighting up or being highlighted",
+        "A quick highlight"
+      ],
+      "avoid_for": [
+        "Negative or serious moments"
+      ],
+      "sha256": "c0cdc8cc61e6b1dd0b16732161ff3967ad6242e2f673957bef88a49805c6286e"
+    },
+    "tone-ding-mid": {
+      "local_path": "wyzowl_sfx/tone-ding-mid.wav",
+      "category": "tones",
+      "duration": 1.064,
+      "sync": {
+        "at": 0,
+        "meets": "instant",
+        "how": "Sync point on the frame the highlight appears."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.011,
+        "body_end": 0.48,
+        "audible_end": 0.972
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -17.6,
+        "tier": "ding"
+      },
+      "under_voiceover_db": -3,
+      "use_for": [
+        "Highlighting a key point, a feature or a benefit",
+        "A tick, an answer or a result appearing",
+        "An idea: the lightbulb moment"
+      ],
+      "avoid_for": [
+        "Errors or warnings"
+      ],
+      "sha256": "ee072e95a2634c39a0b54efb06a41e0cc337d4a502719d9b45e85474f6b32837"
+    },
+    "sting-warm-short": {
+      "local_path": "wyzowl_sfx/sting-warm-short.wav",
+      "category": "logo-stings",
+      "duration": 1.672,
+      "sync": {
+        "at": 0.107,
+        "meets": "instant",
+        "how": "Put the sync point (the hit) on the frame the logo appears or lands: start = that frame \u2212 sync.at. In a long sting the hit comes about a second in, after a lead-in, so the sound starts before the logo does."
+      },
+      "timing": {
+        "audible_start": 0,
+        "onset": 0,
+        "peak": 0.107,
+        "body_end": 0.809,
+        "audible_end": 1.517
+      },
+      "level": {
+        "lufs": -23,
+        "true_peak_dbtp": -16,
+        "tier": "warm"
+      },
+      "under_voiceover_db": -6,
+      "use_for": [
+        "Friendly, human brands",
+        "A logo at the end of an explainer",
+        "Warm, reassuring endings",
+        "A logo that appears at once"
+      ],
+      "avoid_for": [
+        "Mid-film transitions: a sting says 'ending' or 'brand moment'",
+        "On top of speech: time its hit to a pause in the voice"
+      ],
+      "sha256": "329c1a297186d212fd51fbe8730cd8075b9355e9f72011ea30f5b175962cb951"
+    }
+  },
+  "bio_foley": {
+    "bio_slime_01.ogg": {
+      "local_path": "bio_foley/bio_slime_01.ogg",
+      "sr": 48000,
+      "duration": 0.473,
+      "license": "CC0-1.0",
+      "source": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/40-cc0-water-splash-slime-sfx/slime_01.ogg"
+    },
+    "bio_slime_03.ogg": {
+      "local_path": "bio_foley/bio_slime_03.ogg",
+      "sr": 48000,
+      "duration": 0.571,
+      "license": "CC0-1.0",
+      "source": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/40-cc0-water-splash-slime-sfx/slime_03.ogg"
+    },
+    "bio_slime_06.ogg": {
+      "local_path": "bio_foley/bio_slime_06.ogg",
+      "sr": 48000,
+      "duration": 0.414,
+      "license": "CC0-1.0",
+      "source": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/40-cc0-water-splash-slime-sfx/slime_06.ogg"
+    },
+    "bio_slime_10.ogg": {
+      "local_path": "bio_foley/bio_slime_10.ogg",
+      "sr": 48000,
+      "duration": 0.585,
+      "license": "CC0-1.0",
+      "source": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/40-cc0-water-splash-slime-sfx/slime_10.ogg"
+    },
+    "bio_bubble_01.ogg": {
+      "local_path": "bio_foley/bio_bubble_01.ogg",
+      "sr": 48000,
+      "duration": 0.696,
+      "license": "CC0-1.0",
+      "source": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/40-cc0-water-splash-slime-sfx/bubble_01.ogg"
+    },
+    "bio_splash_02.ogg": {
+      "local_path": "bio_foley/bio_splash_02.ogg",
+      "sr": 48000,
+      "duration": 0.718,
+      "license": "CC0-1.0",
+      "source": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/40-cc0-water-splash-slime-sfx/splash_02.ogg"
+    },
+    "amb_stream_loop_01.ogg": {
+      "local_path": "bio_foley/amb_stream_loop_01.ogg",
+      "sr": 48000,
+      "duration": 3.38,
+      "license": "CC0-1.0",
+      "source": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/40-cc0-water-splash-slime-sfx/loop_water_01.ogg"
+    },
+    "amb_rain_loop_01.ogg": {
+      "local_path": "bio_foley/amb_rain_loop_01.ogg",
+      "sr": 48000,
+      "duration": 6.827,
+      "license": "CC0-1.0",
+      "source": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/40-cc0-water-splash-slime-sfx/loop_rain.ogg"
+    },
+    "bio_mud_squelch_01.ogg": {
+      "local_path": "bio_foley/bio_mud_squelch_01.ogg",
+      "sr": 48000,
+      "duration": 0.476,
+      "license": "CC0-1.0",
+      "source": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/25-CC0-mud-sfx/mud_01.ogg"
+    },
+    "bio_mud_squelch_04.ogg": {
+      "local_path": "bio_foley/bio_mud_squelch_04.ogg",
+      "sr": 48000,
+      "duration": 0.838,
+      "license": "CC0-1.0",
+      "source": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/25-CC0-mud-sfx/mud_04.ogg"
+    },
+    "organic_gentle_swish.wav": {
+      "local_path": "bio_foley/organic_gentle_swish.wav",
+      "sr": 44100,
+      "duration": 0.49,
+      "license": "CC0-1.0",
+      "source": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/Micro Pack - Organic Wooshes/Gentle Swish.wav"
+    },
+    "organic_classic_swish_01.wav": {
+      "local_path": "bio_foley/organic_classic_swish_01.wav",
+      "sr": 44100,
+      "duration": 0.369,
+      "license": "CC0-1.0",
+      "source": "https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/Micro Pack - Organic Wooshes/Classic Swish 1.wav"
+    }
+  },
+  "instruments": {
+    "piano": {
+      "INSPiano_Vel01_A2_01.ogg": "instruments/INSPiano_Vel01_A2_01.ogg",
+      "INSPiano_Vel01_B3_01.ogg": "instruments/INSPiano_Vel01_B3_01.ogg",
+      "INSPiano_Vel01_C1_01.ogg": "instruments/INSPiano_Vel01_C1_01.ogg",
+      "INSPiano_Vel01_C5_01.ogg": "instruments/INSPiano_Vel01_C5_01.ogg",
+      "INSPiano_Vel01_D2_01.ogg": "instruments/INSPiano_Vel01_D2_01.ogg",
+      "INSPiano_Vel01_E3_01.ogg": "instruments/INSPiano_Vel01_E3_01.ogg",
+      "INSPiano_Vel01_F4_01.ogg": "instruments/INSPiano_Vel01_F4_01.ogg",
+      "INSPiano_Vel01_G1_01.ogg": "instruments/INSPiano_Vel01_G1_01.ogg",
+      "INSPiano_Vel01_G5_01.ogg": "instruments/INSPiano_Vel01_G5_01.ogg",
+      "INSPiano_Vel02_A2_01.ogg": "instruments/INSPiano_Vel02_A2_01.ogg",
+      "INSPiano_Vel02_B3_01.ogg": "instruments/INSPiano_Vel02_B3_01.ogg",
+      "INSPiano_Vel02_C1_01.ogg": "instruments/INSPiano_Vel02_C1_01.ogg",
+      "INSPiano_Vel02_C5_01.ogg": "instruments/INSPiano_Vel02_C5_01.ogg",
+      "INSPiano_Vel02_D2_01.ogg": "instruments/INSPiano_Vel02_D2_01.ogg",
+      "INSPiano_Vel02_E3_01.ogg": "instruments/INSPiano_Vel02_E3_01.ogg",
+      "INSPiano_Vel02_F4_01.ogg": "instruments/INSPiano_Vel02_F4_01.ogg",
+      "INSPiano_Vel02_G1_01.ogg": "instruments/INSPiano_Vel02_G1_01.ogg",
+      "INSPiano_Vel02_G5_01.ogg": "instruments/INSPiano_Vel02_G5_01.ogg"
+    },
+    "nylon_guitar": {
+      "INSGuitarNylon_StringA_Vel01Finger_A2_01.ogg": "instruments/INSGuitarNylon_StringA_Vel01Finger_A2_01.ogg",
+      "INSGuitarNylon_StringA_Vel01Finger_B3_01.ogg": "instruments/INSGuitarNylon_StringA_Vel01Finger_B3_01.ogg",
+      "INSGuitarNylon_StringA_Vel01Finger_D3_01.ogg": "instruments/INSGuitarNylon_StringA_Vel01Finger_D3_01.ogg",
+      "INSGuitarNylon_StringA_Vel01Finger_G3_01.ogg": "instruments/INSGuitarNylon_StringA_Vel01Finger_G3_01.ogg",
+      "INSGuitarNylon_StringB_Vel01Finger_A4_01.ogg": "instruments/INSGuitarNylon_StringB_Vel01Finger_A4_01.ogg",
+      "INSGuitarNylon_StringB_Vel01Finger_E4_01.ogg": "instruments/INSGuitarNylon_StringB_Vel01Finger_E4_01.ogg",
+      "INSGuitarNylon_StringLowE_Vel01Finger_E2_01.ogg": "instruments/INSGuitarNylon_StringLowE_Vel01Finger_E2_01.ogg"
+    }
+  }
+}

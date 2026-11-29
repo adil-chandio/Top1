@@ -9,24 +9,31 @@ echo "[V6-IMAX-SDK] Checking /tmp/v6_runtime, /tmp/chromium, /tmp/sparticuz_libs
 
 mkdir -p /tmp/v6_runtime /tmp/sparticuz_libs /tmp/py
 
-# 1. Node / Three.js / Vite / Playwright / Fonts / Sparticuz Chromium
-if [ ! -d "/tmp/v6_runtime/node_modules/three" ] || [ ! -d "/tmp/v6_runtime/node_modules/@sparticuz/chromium" ]; then
-  echo "[V6-IMAX-SDK] Installing Node runtime packages into /tmp/v6_runtime..."
+# 1. Node / Three.js / Vite / Playwright / Fonts / Sparticuz Chromium / V9 Ultra 3D Arsenal
+if [ ! -d "/tmp/v6_runtime/node_modules/three" ] || [ ! -d "/tmp/v6_runtime/node_modules/@sparticuz/chromium" ] || [ ! -d "/tmp/v6_runtime/node_modules/three-bvh-csg" ] || [ ! -d "/tmp/v6_runtime/node_modules/postprocessing" ]; then
+  echo "[V6-IMAX-SDK] Installing Node & V9 Ultra 3D runtime packages into /tmp/v6_runtime..."
   cat > /tmp/v6_runtime/package.json <<'EOF'
 {
   "name": "monarch-v6-imax-runtime",
   "private": true,
   "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
     "@fontsource-variable/space-grotesk": "^5.2.0",
     "@fontsource/ibm-plex-mono": "^5.2.0",
     "@sparticuz/chromium": "^133.0.0",
+    "gsap": "^3.15.1",
+    "n8ao": "^2.1.0",
     "playwright-core": "^1.51.0",
+    "postprocessing": "^6.39.6",
     "three": "^0.174.0",
+    "three-bvh-csg": "^0.0.19",
+    "three-mesh-bvh": "^0.10.0",
+    "troika-three-text": "^0.54.0",
     "vite": "^6.2.0"
   }
 }
 EOF
-  npm install --prefix /tmp/v6_runtime --no-audit --no-fund --silent
+  npm install --prefix /tmp/v6_runtime --legacy-peer-deps --no-audit --no-fund --silent
 fi
 
 # 2. Extract @sparticuz/chromium + SwiftShader Vulkan + AL2023 shared libs + absolute ICD symlinks
@@ -128,10 +135,10 @@ for root, _, files in os.walk(out_root):
 PY
 fi
 
-# 3. Python Audio DSP & Video/FFmpeg Stack
-if ! PYTHONPATH=/tmp/py python3 -c "import numpy, scipy, soundfile, PIL, pytest, imageio_ffmpeg, jsonschema" >/dev/null 2>&1; then
-  echo "[V6-IMAX-SDK] Installing Python DSP & FFmpeg packages into /tmp/py..."
-  pip install --quiet --target /tmp/py numpy scipy soundfile Pillow pytest imageio-ffmpeg jsonschema
+# 3. Python Audio DSP & Video/FFmpeg Stack (including V9 Studio Pedalboard + PyLoudnorm + Soxr!)
+if ! PYTHONPATH=/tmp/py python3 -c "import numpy, scipy, soundfile, PIL, pytest, imageio_ffmpeg, jsonschema, pedalboard, pyloudnorm, soxr" >/dev/null 2>&1; then
+  echo "[V6-IMAX-SDK] Installing Python V9 Studio DSP & FFmpeg packages into /tmp/py..."
+  pip install --quiet --target /tmp/py numpy scipy soundfile Pillow pytest imageio-ffmpeg jsonschema pedalboard pyloudnorm soxr
 fi
 
 echo "[V6-IMAX-SDK] Bootstrap 100% READY (WebGL2 SwiftShader + Fonts + Audio DSP + FFmpeg)!"

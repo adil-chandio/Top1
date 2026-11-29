@@ -90,13 +90,19 @@ export function createGpuHudCompositor(renderer, width, height) {
     )
   );
 
+  let dirty = true;
+  let manualDirtyMode = false;
+  function markDirty() { manualDirtyMode = true; dirty = true; }
   function composite() {
-    tex.needsUpdate = true;
+    if (!manualDirtyMode || dirty) {
+      tex.needsUpdate = true;
+      dirty = false;
+    }
     renderer.setRenderTarget(null);
     renderer.render(scene, cam);
   }
 
-  return { canvas, ctx, composite };
+  return { canvas, ctx, composite, markDirty };
 }
 
 function roundRect(ctx, x, y, w, h, r) {
