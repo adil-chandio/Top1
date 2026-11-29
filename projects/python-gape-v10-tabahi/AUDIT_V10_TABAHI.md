@@ -233,7 +233,60 @@ Every one of these was found by rendering and looking, not by reading code:
 | 15 | skull cropped out of frame in B01–B03 (head raised to y 0.48) | all swamp cameras re-authored for the new head height |
 | 16 | rib-cage studio beat blown to pure white | bone albedo `#efe2c8` → `#b8a184`, roughness 0.34 → 0.48, envMapIntensity 0.35; B04/B05 lenses pulled to ≥ 0.7 m |
 
-## 7. Final master (verified)
+## 7. The round the user rejected the film, and what it actually taught us
+
+The first V10 master passed every technical gate — 1560/1560 frames, −14.1 LUFS,
+0 A/B spikes, 16/16 beats — and the user's verdict was still *"this is garbage,
+the earlier one was better."* They were right, and the gate list was the reason
+nobody caught it: **none of those checks measure whether an image is beautiful.**
+
+So the two films were decoded side by side and measured.
+
+| Measure | V9 (the one the user preferred) | V10 first master | Diagnosis |
+|---|---|---|---|
+| mean contrast (stddev) | **41 – 54** | **23 – 34** | ~35 % flatter |
+| mean saturation | **81 – 95** | **51 – 63** | ~30 % duller |
+| min luma | 8 – 20 (true black) | **59.8** | no black in the film at all |
+
+Three structural mistakes, each a deliberate "improvement" that went the wrong way:
+
+1. **The macro room was lifted into a teal wash.** V9's room was near-black
+   (`#0c151c`) behind a dense 1.05–5.6 m fog. V10 raised that to
+   `#1b2422 / #33443f` with a 0.55-opacity `#4a5a52` horizon haze — a flat plate
+   over the entire lower frame. Fixed back to `#050a0d / #16242b / #020507`,
+   haze to `#0d171c` at 0.82.
+2. **The fog was ten times too thin.** `Fog(2.4, 26.0)` on a 9 m dome means the
+   dome is *always* fully visible, so it stopped being atmosphere and became
+   wallpaper. Restored to `Fog('#20313a', 1.05, 5.6)`.
+3. **The key light was walked out to arm's length.** A directional light's
+   direction sets the look, but its *distance* sets shadow texel density. V9 had
+   a 2.2 m key with a 4.4 m shadow frustum; V10 had 8.4 m and 10.4 m, which
+   diluted every contact shadow about five-fold and erased the ground contact
+   that makes a subject sit on a surface.
+
+Plus one thing that was never built: **the studio had no rig of its own.** The
+surgical beats were lit by a low warm dawn sun aimed at a cyclorama that wants a
+high cool key. Added a dedicated `studioKey`/`studioFill` pair, cross-faded with
+the set alongside the environment map.
+
+### The composition failure
+
+Independent of colour, every swamp camera was authored for a distant observer of
+a large animal. B01 opened **2.2 m from a 0.62 m coil**; V9 opened **0.6 m from a
+1.7 m animal** — a 5.4× difference in subject-to-frame ratio. The python read as
+a stamp in a field. All of B01/B02/B03/B04/B14/B15/B16 were re-authored against
+that ratio, then preflighted frame by frame (the first two passes overshot in
+both directions — too close put the lens inside a coil; too far cropped the
+raised skull).
+
+**Lesson for the gate list:** a render can be frame-perfect, loudness-perfect,
+spike-free and still be worse than the last one. Contrast, saturation, black
+level and subject-to-frame ratio have to be measured on decoded frames and
+compared against the previous film *before* sign-off, not after.
+
+---
+
+## 8. Final master (verified)
 
 Sources frozen at `246447b`. Render: 1560 frames, `--workers 1 --chunk 120`, 13 chunks.
 
