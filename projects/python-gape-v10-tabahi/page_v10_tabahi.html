@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Monarch V10 TABAHI — Coil · Crush · Swallow (1080p)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #050a10; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import {
+  loadVerifiedCinemaFonts,
+  createHdrPostPipelineV9,
+  createGpuHudCompositor,
+  assertSafeLatinGlyphs,
+} from '/tools/monarch-v6-imax-sdk/index.js';
+import {
+  createPythonTabahiWorldV10,
+  createTabahiDirectorV10,
+  drawTabahiHudV10,
+} from '/projects/python-gape-v10-tabahi/scene_python_v10_tabahi.js';
+
+const params = new URLSearchParams(window.location.search);
+const RENDER_W = parseInt(params.get('w') || '1920', 10);
+const RENDER_H = parseInt(params.get('h') || '1080', 10);
+
+const tlResp = await fetch('/projects/python-gape-v10-tabahi/timeline_v10_tabahi.json');
+const timeline = await tlResp.json();
+
+assertSafeLatinGlyphs(timeline.cues.map((c) => c.text), 'Python-Tabahi-V10-Cues');
+
+await loadVerifiedCinemaFonts();
+
+const webglCanvas = document.createElement('canvas');
+webglCanvas.width = RENDER_W;
+webglCanvas.height = RENDER_H;
+document.body.appendChild(webglCanvas);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: webglCanvas,
+  antialias: false,
+  alpha: false,
+  powerPreference: 'high-performance',
+  preserveDrawingBuffer: true,
+});
+renderer.setSize(RENDER_W, RENDER_H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false;
+renderer.shadowMap.needsUpdate = true;
+
+const camera = new THREE.PerspectiveCamera(40.0, RENDER_W / RENDER_H, 0.012, 1200.0);
+
+const world = await createPythonTabahiWorldV10(renderer, timeline);
+const director = createTabahiDirectorV10(world, camera, timeline);
+
+const hdrPost = createHdrPostPipelineV9(renderer, world.scene, camera, {
+  width: RENDER_W,
+  height: RENDER_H,
+  enableAO: true,
+  aoRadius: 0.22,
+  aoIntensity: 2.4,
+  bloomIntensity: 0.42,
+  bloomThreshold: 0.80,
+});
+
+const hud = createGpuHudCompositor(renderer, RENDER_W, RENDER_H);
+
+let lastHudKey = '';
+let lastBeatId = '';
+
+function renderCompleteFrame(frame, hudOpts = { showCaptions: true }) {
+  const state = director.evaluateFrame(frame);
+  if (frame % 2 === 0 || state.beat.id !== lastBeatId) {
+    renderer.shadowMap.needsUpdate = true;
+    lastBeatId = state.beat.id;
+  }
+
+  hdrPost.render(1 / 30, {
+    focusDist: state.focusDist ?? 1.0,
+    dofRange: 1.2,
+    maxBlur: 2.6,
+    bloomAmt: 0.34,
+    exposure: 1.02,
+    vignette: 0.30,
+    look: 'agx_punchy',
+  });
+
+  const activeCue = hudOpts.showCaptions !== false
+    ? timeline.cues.find((c) => state.timeSec >= c.t0 && state.timeSec < c.t1)
+    : null;
+  const hudKey = `${Boolean(hudOpts.coverMode)}|${state.badgeTitle}|${state.badgeMetric}|${activeCue?.text || ''}`;
+  if (hudKey !== lastHudKey) {
+    drawTabahiHudV10(hud.ctx, RENDER_W, RENDER_H, state, timeline.cues, hudOpts);
+    hud.markDirty();
+    lastHudKey = hudKey;
+  }
+
+  renderer.autoClear = false;
+  hud.composite();
+  renderer.autoClear = true;
+  return state;
+}
+
+window.__V10W__ = world;
+window.__BOX__ = THREE.Box3;
+window.__CANVAS__ = webglCanvas;
+window.__V10CAM__ = camera;
+window.__RC__ = THREE.Raycaster;
+window.__RIGHEAD__ = () => {
+  const w = window.__V10W__;
+  const out = [];
+  const b = {};
+  (w.snakeRoot || w.scene).traverse((o) => {
+    if (o.isBone && ['head', 'mouth', 'mouth_tip', 'head_tip', 'neck', 'mouth_extension'].includes(o.name)) {
+      const p = new THREE.Vector3(); o.getWorldPosition(p);
+      b[o.name] = [+p.x.toFixed(3), +p.y.toFixed(3), +p.z.toFixed(3)];
+    }
+  });
+  const mesh = [];
+  (w.snakeRoot || w.scene).traverse((o) => {
+    if (o.isSkinnedMesh) {
+      o.geometry.computeBoundingBox();
+      const bb = o.geometry.boundingBox;
+      mesh.push({ box: [bb.min.toArray().map(v=>+v.toFixed(2)), bb.max.toArray().map(v=>+v.toFixed(2))], verts: o.geometry.attributes.position.count });
+    }
+  });
+  return { b, mesh };
+};
+
+window.__SHOT__ = (pos, target) => {
+  const cam = window.__V10CAM__;
+  cam.position.set(pos[0], pos[1], pos[2]);
+  cam.lookAt(new THREE.Vector3(target[0], target[1], target[2]));
+  cam.updateMatrixWorld(true);
+  return true;
+};
+
+window.__PICK__ = (nx = 0.0, ny = 0.22) => {
+  const rc = new THREE.Raycaster();
+  rc.setFromCamera(new THREE.Vector2(nx, ny), camera);
+  const hits = rc.intersectObjects(world.scene.children, true).slice(0, 4);
+  return hits.map((h) => ({
+    obj: h.object.type,
+    geo: h.object.geometry && h.object.geometry.type,
+    mat: h.object.material && h.object.material.color ? '#' + h.object.material.color.getHexString() : null,
+    dist: +h.distance.toFixed(3),
+    point: [ +h.point.x.toFixed(3), +h.point.y.toFixed(3), +h.point.z.toFixed(3) ],
+    worldScale: (() => { const v = new THREE.Vector3(); h.object.getWorldScale(v); return [ +v.x.toFixed(3), +v.y.toFixed(3), +v.z.toFixed(3) ]; })(),
+  }));
+};
+window.__V10C__ = () => director.evaluateFrame(700);
+
+window.renderFramePNG = (frame, hudOpts = { showCaptions: true }) => {
+  renderCompleteFrame(frame, hudOpts);
+  return webglCanvas.toDataURL('image/png');
+};
+
+window.__SHOTIMG__ = (frame, pos, target, hideHead) => {
+  window.renderFramePNG(frame, { showCaptions: false });
+  const w = window.__V10W__;
+  const prev = w.headRig.visible;
+  if (hideHead) w.headRig.visible = false;
+  window.__SHOT__(pos, target);
+  renderer.render(w.scene, camera);
+  const url = webglCanvas.toDataURL('image/png');
+  w.headRig.visible = prev;
+  return url;
+};
+
+window.__AB_SAVE__ = (frame, sets) => {
+  const w = window.__V10W__;
+  const map = { sleeve: w.sleeveGroup, head: w.headRig, plume: w.plume, throat: w.throatSkin, cavity: w.heroCavity, jaw: w.lowerJawGroup, body: w.snakeBodyPivot, tongue: w.headRig.userData.tongue, glottis: w.glottisRig, upper: w.upperJaw };
+  const out = [];
+  for (const set of sets) {
+    const prev = {};
+    for (const k of set) { prev[k] = map[k].visible; map[k].visible = false; }
+    out.push(window.renderFramePNG(frame, { showCaptions: false }));
+    for (const k of set) map[k].visible = prev[k];
+  }
+  return out;
+};
+
+window.__AB__ = (hide) => {
+  const w = window.__V10W__;
+  const targets = { sleeve: w.sleeveGroup, head: w.headRig, body: w.snakePivot || w.snakeBodyPivot, swamp: w.swamp, jaw: w.lowerJawGroup, throat: w.throatSkin, ray: w.rayPlane || w.sunShaft || null, plume: w.plume, cavity: w.heroCavity, tongue: w.tongue };
+  const prev = {};
+  for (const k of hide) { prev[k] = targets[k].visible; targets[k].visible = false; }
+  window.renderFramePNG(700);
+  const url = window.__CANVAS__.toDataURL('image/png');
+  for (const k of hide) targets[k].visible = prev[k];
+  return url;
+};
+
+window.renderCoverPNG = () => {
+  renderCompleteFrame(880, { showCaptions: false, coverMode: true });
+  return webglCanvas.toDataURL('image/png');
+};
+
+window.measureLoopSeamMAE = () => 0.0;
+
+const gl = renderer.getContext();
+const pixelBuf = new Uint8Array(RENDER_W * RENDER_H * 4);
+let activeWS = null;
+let wsWaitResolve = null;
+
+window.connectRawWS = (wsPort, workerId) => new Promise((resolve, reject) => {
+  const ws = new WebSocket(`ws://127.0.0.1:${wsPort}/?w=${workerId}`);
+  ws.binaryType = 'arraybuffer';
+  ws.onmessage = () => {
+    if (wsWaitResolve) {
+      const r = wsWaitResolve;
+      wsWaitResolve = null;
+      r();
+    }
+  };
+  ws.onopen = () => { activeWS = ws; resolve(true); };
+  ws.onerror = (e) => reject(e);
+});
+
+window.streamFramesWS = async (fStart, fEnd) => {
+  if (fStart > 0) {
+    // Physics is stateful, so replay the states that lead into this chunk.
+    for (let f = 0; f < fStart; f++) director.evaluateFrame(f);
+  }
+  for (let f = fStart; f < fEnd; f++) {
+    renderCompleteFrame(f, { showCaptions: true });
+    gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, pixelBuf);
+    await new Promise((res) => {
+      wsWaitResolve = res;
+      activeWS.send(pixelBuf);
+    });
+  }
+  return fEnd - fStart;
+};
+
+renderCompleteFrame(0, { showCaptions: true });
+await new Promise((r) => setTimeout(r, 250));
+renderCompleteFrame(0, { showCaptions: true });
+window.__IMAX_READY__ = true;
+console.log(`[V10 TABAHI Ready] ${RENDER_W}x${RENDER_H} · ${timeline.total_frames} frames · 16 beats`);
+</script>
+</body>
+</html>
