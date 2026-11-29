@@ -72,6 +72,9 @@ function parseArgs(argv) {
     else if (a === '--mode') opts.mode = argv[++i];
     else if (a === '--w') opts.w = Number(argv[++i]);
     else if (a === '--h') opts.h = Number(argv[++i]);
+    else if (a === '--out-w') opts.outW = Number(argv[++i]);
+    else if (a === '--out-h') opts.outH = Number(argv[++i]);
+    else if (a === '--crf') opts.crf = String(argv[++i]);
     else if (a === '--frames') opts.frames = Number(argv[++i]);
     else if (a === '--workers') opts.workers = Math.min(os.cpus().length, Number(argv[++i]));
     else if (a === '--chunk') opts.chunkSize = Number(argv[++i]);
@@ -120,61 +123,102 @@ function startRawWSServer(expectedBytes, onFrame) {
       `Sec-WebSocket-Accept: ${accept}\r\n\r\n`
     );
 
-    const msgOut = Buffer.allocUnsafe(expectedBytes);
+    const msgOut = Buffer.allocUnsafe(expectedBytes + 4096);
     let msgOffset = 0;
-    let recvBuf = Buffer.alloc(0);
+    let recvRing = Buffer.allocUnsafe(expectedBytes + 262144);
+    let recvLen = 0;
+    let draining = false;
 
-    socket.on('data', async (chunk) => {
-      recvBuf = recvBuf.length === 0 ? chunk : Buffer.concat([recvBuf, chunk]);
-      while (recvBuf.length >= 2) {
-        const b0 = recvBuf[0];
-        const b1 = recvBuf[1];
-        const fin = (b0 & 0x80) !== 0;
-        const opcode = b0 & 0x0f;
-        const masked = (b1 & 0x80) !== 0;
-        let len = b1 & 0x7f;
-        let hdr = 2;
-        if (len === 126) {
-          if (recvBuf.length < 4) return;
-          len = recvBuf.readUInt16BE(2);
-          hdr = 4;
-        } else if (len === 127) {
-          if (recvBuf.length < 10) return;
-          len = Number(recvBuf.readBigUInt64BE(2));
-          hdr = 10;
-        }
-        const maskOffset = hdr;
-        if (masked) hdr += 4;
-        if (recvBuf.length < hdr + len) return;
-        if (opcode === 0x08) { socket.end(); return; }
-
-        if (masked) {
-          const m0 = recvBuf[maskOffset], m1 = recvBuf[maskOffset + 1], m2 = recvBuf[maskOffset + 2], m3 = recvBuf[maskOffset + 3];
-          for (let i = 0; i < len; i++) {
-            const m = (i & 3) === 0 ? m0 : (i & 3) === 1 ? m1 : (i & 3) === 2 ? m2 : m3;
-            msgOut[msgOffset + i] = recvBuf[hdr + i] ^ m;
+    async function drainFrames() {
+      if (draining) return;
+      draining = true;
+      try {
+        while (recvLen >= 2) {
+          const b0 = recvRing[0];
+          const b1 = recvRing[1];
+          const fin = (b0 & 0x80) !== 0;
+          const opcode = b0 & 0x0f;
+          const masked = (b1 & 0x80) !== 0;
+          let len = b1 & 0x7f;
+          let hdr = 2;
+          if (len === 126) {
+            if (recvLen < 4) break;
+            len = recvRing.readUInt16BE(2);
+            hdr = 4;
+          } else if (len === 127) {
+            if (recvLen < 10) break;
+            len = Number(recvRing.readBigUInt64BE(2));
+            hdr = 10;
           }
-        } else {
-          recvBuf.copy(msgOut, msgOffset, hdr, hdr + len);
-        }
-        msgOffset += len;
-        recvBuf = recvBuf.subarray(hdr + len);
+          const maskOffset = hdr;
+          if (masked) hdr += 4;
+          if (recvLen < hdr + len) break;
+          if (opcode === 0x08) { socket.end(); return; }
 
-        if (fin && (opcode === 0x02 || opcode === 0x00)) {
-          socket.pause();
-          await onFrame(wid, msgOut.subarray(0, msgOffset));
-          msgOffset = 0;
-          socket.write(ACK_FRAME);
-          socket.resume();
+          if (opcode === 0x09) {
+            // Respond to WebSocket Ping (0x09) with Pong (0x0A)
+            const pong = Buffer.allocUnsafe(2 + len);
+            pong[0] = 0x8a; pong[1] = len;
+            for (let i = 0; i < len; i++) pong[2 + i] = masked ? (recvRing[hdr + i] ^ recvRing[maskOffset + (i & 3)]) : recvRing[hdr + i];
+            socket.write(pong);
+          } else if (opcode === 0x02 || opcode === 0x00) {
+            if (masked) {
+              const m0 = recvRing[maskOffset], m1 = recvRing[maskOffset + 1], m2 = recvRing[maskOffset + 2], m3 = recvRing[maskOffset + 3];
+              let i = 0;
+              const len4 = len - 3;
+              for (; i < len4; i += 4) {
+                msgOut[msgOffset + i]     = recvRing[hdr + i]     ^ m0;
+                msgOut[msgOffset + i + 1] = recvRing[hdr + i + 1] ^ m1;
+                msgOut[msgOffset + i + 2] = recvRing[hdr + i + 2] ^ m2;
+                msgOut[msgOffset + i + 3] = recvRing[hdr + i + 3] ^ m3;
+              }
+              for (; i < len; i++) {
+                const m = (i & 3) === 0 ? m0 : (i & 3) === 1 ? m1 : (i & 3) === 2 ? m2 : m3;
+                msgOut[msgOffset + i] = recvRing[hdr + i] ^ m;
+              }
+            } else {
+              recvRing.copy(msgOut, msgOffset, hdr, hdr + len);
+            }
+            msgOffset += len;
+          }
+
+          const consumed = hdr + len;
+          if (consumed < recvLen) {
+            recvRing.copy(recvRing, 0, consumed, recvLen);
+          }
+          recvLen -= consumed;
+
+          if (fin && (opcode === 0x02 || opcode === 0x00)) {
+            const fullLen = msgOffset;
+            msgOffset = 0;
+            await onFrame(wid, msgOut.subarray(0, fullLen));
+            socket.write(ACK_FRAME);
+          }
         }
+      } finally {
+        draining = false;
       }
+    }
+
+    socket.on('data', (chunk) => {
+      if (recvLen + chunk.length > recvRing.length) {
+        const grown = Buffer.allocUnsafe(Math.max(recvRing.length * 2, recvLen + chunk.length + 65536));
+        recvRing.copy(grown, 0, 0, recvLen);
+        recvRing = grown;
+      }
+      chunk.copy(recvRing, recvLen);
+      recvLen += chunk.length;
+      drainFrames();
     });
   });
 
   return new Promise((resolve) => srv.listen(0, '127.0.0.1', () => resolve(srv)));
 }
 
-function startRawFfmpegPipe(outMp4, W, H) {
+function startRawFfmpegPipe(outMp4, W, H, outW, outH) {
+  const vf = (outW && outH && (outW !== W || outH !== H))
+    ? `vflip,scale=${outW}:${outH}:flags=lanczos`
+    : 'vflip';
   const args = [
     '-y',
     '-f', 'rawvideo',
@@ -182,7 +226,7 @@ function startRawFfmpegPipe(outMp4, W, H) {
     '-s', `${W}x${H}`,
     '-r', '30',
     '-i', '-',
-    '-vf', 'vflip',
+    '-vf', vf,
     '-c:v', 'libx264',
     '-preset', 'veryfast',
     '-crf', '14',
@@ -327,7 +371,7 @@ async function runFullRender(vitePort, opts) {
       while (nextIdx < pendingChunks.length) {
         const { ci, a, b, outMp4 } = pendingChunks[nextIdx++];
         const pendingMp4 = `${outMp4}.pending.mp4`;
-        const ff = startRawFfmpegPipe(pendingMp4, opts.w, opts.h);
+        const ff = startRawFfmpegPipe(pendingMp4, opts.w, opts.h, opts.outW, opts.outH);
         activePipes.set(wid, ff);
 
         const SUB = 35;
@@ -370,11 +414,17 @@ async function runFullRender(vitePort, opts) {
     ffArgs.push(
       '-i', opts.audio,
       '-map', '0:v:0', '-map', '1:a:0',
-      '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-g', '30', '-bf', '2',
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', opts.crf || '16', '-g', '30', '-bf', '2',
       '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
-      '-af', 'alimiter=limit=0.708:level=false',
+      // AAC encoding can overshoot the PCM ceiling by ~0.7 dB, so the mux limiter sits at
+      // -1.8 dBFS to guarantee a decoded true peak under the -0.9 dBFS cinema gate without
+      // audibly touching the mastered body of the mix.
+      '-af', 'alimiter=limit=0.812:level=false:attack=4:release=60',
       '-c:a', 'aac', '-b:a', '320k', '-ar', '48000',
-      '-movflags', '+faststart', '-shortest', finalMp4
+      // NOTE: no `-shortest` here. Audio and video are authored to the exact same duration, and
+      // `-shortest` silently drops the final video frame when the two land on the same boundary
+      // (697 frames -> 696). Duration equality is enforced upstream by the audio builder.
+      '-movflags', '+faststart', finalMp4
     );
   } else {
     ffArgs.push(
@@ -393,7 +443,22 @@ async function main() {
     configFile: false,
     root: ROOT,
     optimizeDeps: { noDiscovery: true, include: [] },
-    resolve: { alias: { three: '/tmp/v6_runtime/node_modules/three' } },
+    resolve: {
+      alias: [
+        { find: /^three\/addons\/(.*)/, replacement: '/tmp/v6_runtime/node_modules/three/examples/jsm/$1' },
+        { find: 'three', replacement: '/tmp/v6_runtime/node_modules/three' },
+        // V9 3D / CSG / post-processing / SDF-text packages live in the /tmp runtime (repo root node_modules is empty)
+        { find: /^n8ao(\/.*)?$/, replacement: '/tmp/v6_runtime/node_modules/n8ao$1' },
+        { find: /^postprocessing(\/.*)?$/, replacement: '/tmp/v6_runtime/node_modules/postprocessing$1' },
+        { find: /^three-bvh-csg(\/.*)?$/, replacement: '/tmp/v6_runtime/node_modules/three-bvh-csg$1' },
+        { find: /^three-mesh-bvh(\/.*)?$/, replacement: '/tmp/v6_runtime/node_modules/three-mesh-bvh$1' },
+        { find: /^troika-three-text(\/.*)?$/, replacement: '/tmp/v6_runtime/node_modules/troika-three-text$1' },
+        { find: /^troika-three-utils(\/.*)?$/, replacement: '/tmp/v6_runtime/node_modules/troika-three-utils$1' },
+        { find: /^troika-worker-utils(\/.*)?$/, replacement: '/tmp/v6_runtime/node_modules/troika-worker-utils$1' },
+        { find: /^gsap(\/.*)?$/, replacement: '/tmp/v6_runtime/node_modules/gsap$1' },
+        { find: /^@dimforge\/rapier3d-compat(\/.*)?$/, replacement: '/tmp/v6_runtime/node_modules/@dimforge/rapier3d-compat$1' },
+      ],
+    },
     server: { port: 0, host: '127.0.0.1', fs: { allow: [ROOT, '/tmp/v6_runtime'] } },
     logLevel: 'error',
   });
