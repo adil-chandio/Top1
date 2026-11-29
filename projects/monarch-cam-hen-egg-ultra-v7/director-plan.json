@@ -1,0 +1,888 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "monarch-cam-hen-egg-ultra-v7",
+  "channel": "monarch-cam",
+  "format": "9:16_short",
+  "fps": 30,
+  "duration_s": 34.0,
+  "producer_brief": {
+    "one_sentence_premise": "A single hen's egg takes twenty-five hours to assemble inside one coiled oviduct \u2014 three hours wrapping egg white around the yolk and nearly twenty hours crystallizing a calcium shell so costly she dissolves part of her own medullary leg bones every day.",
+    "target_audience_persona": "Curious science and animal-biomechanics viewers scrolling mobile Shorts who see eggs every morning without suspecting the extreme 25-hour skeletal sacrifice inside a living hen.",
+    "core_viewer_feeling_at_end": "Quiet awe and newfound respect every time they hold an ordinary breakfast egg.",
+    "central_curiosity_paradox": "How does one soft biological tube build a mineralized shell requiring more calcium in twenty hours than a hen's gut can supply during overnight calcification \u2014 without breaking her skeleton?",
+    "opening_hook_grammar": "in_medias_res_action",
+    "hook_lands_within_s": 1.5,
+    "seamless_loop": true,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "In domestic laying hens (Gallus gallus domesticus), ovulation-to-oviposition takes ~24-26 hours along the single functional left oviduct.",
+        "Albumen (egg white) is secreted around the rotating yolk in the magnum over ~3 hours, whereas calcite (CaCO3) shell mineralization in the shell gland (uterus) takes ~18-20 hours.",
+        "One ~60g egg carries ~5.5-6.0g of CaCO3 (~2.0-2.3g elemental Ca); during peak shell calcification hens mobilize ~30-40% of shell calcium from labile medullary bone inside the femur and tibiotarsus via osteoclasts."
+      ],
+      "scientific_inferences": [
+        "Because sequential single-oviduct transit (~25 hours) and daily medullary-bone calcium turnover must replenish between cycles, biological laying output is bounded to roughly one egg per day."
+      ],
+      "illustrative_abstractions": [
+        "Retracting steel factory-stamper visual foil in S02, sagittal anatomical window on the hen's left flank, macro lumen camera flight through magnum and uterus, brass calcium balance scale in S08, and #D94E34 osteoclast calcium ion streams from femur medullary bone to the eggshell in S09."
+      ]
+    }
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W10_SURGICAL_OPERATING_THEATER",
+    "staging_topology": "microscopic_or_cosmic_diegetic",
+    "primary_prop_anchor": "sunlit_timber_coop_straw_nest_living_hen_oviduct_lumen_and_medullary_femur_xray",
+    "palette_family": "warm_oat_straw_chestnut_pearl_mucosa_calcite_medullary_coral",
+    "dominant_sequence_pattern": "coop_specimen_to_factory_foil_to_oviduct_journey_to_medullary_bone_climax",
+    "hud_philosophy": "H2_DIEGETIC_IN_WORLD",
+    "why_not_previous_template": "Breaks completely from both dark indoor synchrotron/wind-tunnel pedestals and arid desert dig trenches: stages a living chestnut hen in a warm 5200K morning timber coop before diving seamlessly through translucent skin into her 65cm coiled oviduct, hexagonal calcite palisades, and #D94E34 femur medullary bone."
+  },
+  "dramaturgy": {
+    "narrative_mode": "investigative_proof",
+    "beats": [
+      {
+        "beat_id": "B1_TWENTY_FIVE_HOUR_EGG_HOOK",
+        "t0": 0.0,
+        "t1": 6.8333,
+        "anchor_line": "This egg took twenty-five hours to build. Not inside a factory. Inside a hen.",
+        "dominant_emotion": "Tactile morning warmth shifting into crisp surprise as industrial machinery snaps away to reveal a living bird.",
+        "intensity_0_to_100": 62,
+        "viewer_knows": "A single ordinary egg required twenty-five hours of continuous construction inside a living hen rather than a steel factory.",
+        "viewer_must_not_know_yet": "Why almost twenty of those hours stall at the final millimeter of shell and force the hen to mine her own skeleton.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      },
+      {
+        "beat_id": "B2_ONE_TUBE_ALBUMEN_WRAP",
+        "t0": 6.8333,
+        "t1": 12.2333,
+        "anchor_line": "One tube does all of it. For three hours, egg white wraps the yolk.",
+        "dominant_emotion": "Mesmerized anatomical wonder watching active protein droplets and viscous albumen ribbons spiral around a golden yolk.",
+        "intensity_0_to_100": 74,
+        "viewer_knows": "A single coiled left oviduct wraps translucent egg white and chalazae around the yolk in just three hours.",
+        "viewer_must_not_know_yet": "That three hours is merely the rapid opening stage before an exhausting mineral bottleneck.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B3_WAIT_TWENTY_HOUR_SHELL",
+        "t0": 12.2333,
+        "t1": 18.8,
+        "anchor_line": "Wait. That was the fast part. The shell alone takes eighteen to twenty more hours.",
+        "dominant_emotion": "Neurological jolt across the -240 dBFS vacuum drop followed by microscopic awe at live calcite crystal nucleation.",
+        "intensity_0_to_100": 86,
+        "viewer_knows": "Crystallizing thousands of interlocking calcite columns in the shell gland consumes eighteen to twenty hours.",
+        "viewer_must_not_know_yet": "Where that massive surge of elemental calcium comes from when daily feed falls short.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B4_CALCIUM_DIETARY_DEFICIT",
+        "t0": 18.8,
+        "t1": 23.6667,
+        "anchor_line": "One shell costs more calcium than a hen can eat in a day.",
+        "dominant_emotion": "Sharp physical tension as pouring limestone feed pellets fail to balance a single mineralized eggshell.",
+        "intensity_0_to_100": 82,
+        "viewer_knows": "Instantaneous uterine shell calcification outstrips daily gut calcium delivery, creating an acute mineral deficit.",
+        "viewer_must_not_know_yet": "Which internal organ sacrifices its own mineral structure to close that gap.",
+        "visual_route": "PHYSICAL_ANALOGY"
+      },
+      {
+        "beat_id": "B5_MEDULLARY_BONE_SACRIFICE_CLIMAX",
+        "t0": 23.6667,
+        "t1": 26.7,
+        "anchor_line": "So she borrows it from her own bones.",
+        "dominant_emotion": "Visceral awe and biological reverence in 100% HUD-free pure cinema as #D94E34 medullary femur bone streams calcium into a helical shell vortex.",
+        "intensity_0_to_100": 98,
+        "viewer_knows": "Osteoclasts dissolve spongy medullary bone inside her femur and tibiotarsus, streaming calcium ions through her bloodstream to seal the shell.",
+        "viewer_must_not_know_yet": "How this skeletal debt enforces the hard biological ceiling of one egg per day.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B6_ONE_EGG_ONE_DAY_LOOP",
+        "t0": 26.7,
+        "t1": 34.0,
+        "anchor_line": "That is the limit. One egg. One day. This egg took twenty-five hours to build.",
+        "dominant_emotion": "Rhythmic staccato clarity ('One egg. One day.') resolving into hypnotic seamless loop closure on the morning nest.",
+        "intensity_0_to_100": 44,
+        "viewer_knows": "The twenty-five-hour oviduct pipeline and bone-calcium cycle set the real physical limit: one egg, one day.",
+        "viewer_must_not_know_yet": "Loop complete \u2014 the warm speckled egg in Frame 0 now reads as a monument of biological labor.",
+        "visual_route": "LITERAL_SPECIMEN"
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "Single coiled 65cm avian left oviduct tucked inside the hen's feathered body cavity",
+        "hide_shot_id": "S03",
+        "hide_method": "opaque_exterior_before_cutaway",
+        "reveal_shot_id": "S04",
+        "reveal_method": "sagittal_or_xray_section"
+      },
+      {
+        "hidden_element": "Labile #D94E34 medullary bone trabeculae dissolving inside the hen's hollow femur shaft",
+        "hide_shot_id": "S08",
+        "hide_method": "opaque_exterior_before_cutaway",
+        "reveal_shot_id": "S09",
+        "reveal_method": "light_sweep_or_ignition"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "Warm speckled brown-ivory egg cradled in golden oat straw beside a 25-hour brass pocket chronometer",
+        "planted_shot_id": "S01",
+        "callback_shot_id": "S14",
+        "meaning_shift": "Begins as a familiar breakfast object on a sunlit coop morning; returns as a 25-hour biological sculpture built partly from the hen's own skeleton."
+      }
+    ]
+  },
+  "production_design": {
+    "color_script": {
+      "base_hex": [
+        "#F2EAE0",
+        "#D5B483",
+        "#6E4228",
+        "#3B2B22"
+      ],
+      "reserved_accent_hex": "#D94E34",
+      "accent_meaning": "Osteoclast medullary-bone resorption and active calcium mobilization from the hen's femur into the calcifying eggshell",
+      "motif_hex": "#E8A938",
+      "act_progression": "Act 1 warm 5200K morning timber, oat straw, and ivory shell -> Act 2 pearlescent albumen and pearl-rose oviduct folds -> Act 3 deep skeletal X-ray pierced by #D94E34 medullary bone calcium streams -> warm sunlit morning nest affinity."
+    },
+    "bruce_block_visual_arc": {
+      "space_progression": "Medium-depth sunlit timber coop nest -> intimate tubular macro depth inside oviduct -> deep skeletal femur-to-uterus X-ray -> calm morning nest.",
+      "line_motif_progression": "Soft oval curves of straw and shell -> helical spiralling albumen ribbons -> sharp crystalline palisade columns and #D94E34 vascular bone arcs -> serene oval shell.",
+      "shape_silhouette_code": "Ovoid egg + organic hen silhouette contrasted briefly against rigid orthogonal factory steel in S02 and angular calcite prisms in S07.",
+      "tone_contrast_progression": "2.5:1 airy morning window sunbeams -> 4.5:1 rim-transilluminated oviduct macro -> 9:1 deep skeletal X-ray contrast at climax -> 2.5:1 warm morning affinity.",
+      "climax_beat_id": "B5_MEDULLARY_BONE_SACRIFICE_CLIMAX",
+      "climax_visual_contrast_0_to_100": 93,
+      "resolution_visual_affinity_0_to_100": 76
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "SUNLIT_COOP_AND_HEN_STAGE",
+      "world_unit_scale": "1.0 world unit = 1.0 meter (6cm egg, 38cm standing laying hen, 5.5cm brass pocket watch)",
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Hen faces screen-left-to-center (-X/+Z) with oviduct flow progressing anterior-to-posterior left-to-right (+X) while camera stays strictly on +Z side.",
+      "key_light_source_and_direction": "5200K morning sunbeams entering through timber coop slats from upper-right (+0.56, +0.62, +0.55) with 3800K warm oat-straw bounce fill",
+      "scale_reference_object": "5.5cm vintage brass 25-hour pocket chronometer, woven oat-straw stalks, oak feed scoop, and 38cm Rhode-Island-Red laying hen beside the 6.0cm speckled egg"
+    },
+    {
+      "scene_id": "OVIDUCT_AND_SKELETAL_INTERIOR",
+      "world_unit_scale": "1.0 world unit = 0.10 meter macro anatomical space (1 unit = 10cm; 6cm egg = 0.60 units)",
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Yolk and calcifying egg travel left-to-right (-X to +X) from magnum into shell gland; femur medullary calcium streams upward-right into uterine shell gland.",
+      "key_light_source_and_direction": "4800K organic subsurface transillumination from (+0.42, +0.72, +0.55) paired with #D94E34 osteoclast bioluminescent mineral accent in S09",
+      "scale_reference_object": "4.0cm golden avian yolk sphere, 0.35mm calcite palisade crystal columns, and hen femur cortical wall thickness"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B1_TWENTY_FIVE_HOUR_EGG_HOOK",
+      "scene_id": "SUNLIT_COOP_AND_HEN_STAGE",
+      "t0": 0.0,
+      "t1": 3.4,
+      "subject_id": "nest_egg_and_watch",
+      "subject_width_m": 0.34,
+      "shot_size": "MS",
+      "camera_angle": "low_angle_hero",
+      "camera_pos_xyz": [
+        0.0,
+        0.28,
+        0.96
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "push_in",
+      "ease": "easeOutQuart",
+      "motivation": "APPROACH",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Anchor Frame 0 on a freshly laid speckled egg steaming gently in sunlit oat straw beside a ticking 25-hour brass pocket chronometer while the living hen breathes behind it.",
+      "reason": "Low-angle 35mm approach past golden straw stalks gives an ordinary egg monument scale within 1.5s.",
+      "layers_fg_mg_bg": {
+        "fg": "Curved golden oat-straw blades and open brass 25-hour pocket chronometer on oak coop sill",
+        "mg": "Warm speckled brown-ivory egg resting in woven straw nest cup with faint morning warmth wisp",
+        "bg": "Living breathing chestnut laying hen and 5200K timber-slat sunbeams with floating dust motes"
+      },
+      "start_frame_desc": "Hero morning coop composition: speckled egg centered in sunlit straw nest with ticking brass watch left and breathing hen behind.",
+      "end_frame_desc": "Closer 35mm frame isolating subtle shell speckles and 25-hour watch dial hand.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected floating the egg on a black sci-fi void pedestal; staging inside a warm sunlit timber coop makes the everyday object immediately tangible.",
+      "pov_mode": "objective"
+    },
+    {
+      "id": "S02",
+      "beat_id": "B1_TWENTY_FIVE_HOUR_EGG_HOOK",
+      "scene_id": "SUNLIT_COOP_AND_HEN_STAGE",
+      "t0": 3.4,
+      "t1": 5.3667,
+      "subject_id": "factory_stamper_foil",
+      "subject_width_m": 0.42,
+      "shot_size": "MCU",
+      "camera_angle": "high_angle_vulnerable",
+      "camera_pos_xyz": [
+        -0.26,
+        0.52,
+        0.92
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Briefly frame rigid brushed-steel conveyor caliper jaws hovering around the egg before snapping open and retracting out of frame on 'Not inside a factory.'",
+      "reason": "Locked high-angle geometric frame sharpens the contrast between rigid orthogonal steel jaws and organic warm shell.",
+      "layers_fg_mg_bg": {
+        "fg": "Retracting brushed-steel industrial stamper ring",
+        "mg": "Unblemished warm speckled egg untouched on oak and straw",
+        "bg": "Sunlit timber coop slats reasserting warm natural daylight as steel jaws clear frame"
+      },
+      "start_frame_desc": "Rigid steel factory caliper jaws poised symmetrically around the egg under 6500K steel specular rim.",
+      "end_frame_desc": "Steel caliper arms retracted cleanly outward, leaving the warm organic egg in morning sun.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.46
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "story_23",
+      "pov_mode": "objective",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S03",
+      "beat_id": "B1_TWENTY_FIVE_HOUR_EGG_HOOK",
+      "scene_id": "SUNLIT_COOP_AND_HEN_STAGE",
+      "t0": 5.3667,
+      "t1": 6.8333,
+      "subject_id": "living_laying_hen",
+      "subject_width_m": 0.46,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        0.18,
+        0.34,
+        1.38
+      ],
+      "look_at_xyz": [
+        -0.04,
+        0.28,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Reveal the full sculpted chestnut laying hen blinking, breathing rhythmically, and tilting her combed head in golden morning sunbeams on 'Inside a hen.'",
+      "reason": "Composed 35mm portrait lets lifelike avian micro-motion (eyelid blink, thoracic breath, comb sway) command empathy before the cutaway.",
+      "layers_fg_mg_bg": {
+        "fg": "Woven oat-straw nest rim and speckled egg in lower foreground",
+        "mg": "Full high-poly sculpted chestnut hen blinking amber eyes and breathing gently",
+        "bg": "Slatted timber coop wall with 5200K volumetric sun shafts"
+      },
+      "start_frame_desc": "Chestnut laying hen standing alertly beside her straw nest in warm morning sunbeams.",
+      "end_frame_desc": "Hen completes a natural blink and gentle feather settle as camera prepares to section her left flank.",
+      "eye_trace_start_xy": [
+        0.46,
+        0.44
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.48
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "emotion_51",
+      "pov_mode": "objective",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S04",
+      "beat_id": "B2_ONE_TUBE_ALBUMEN_WRAP",
+      "scene_id": "SUNLIT_COOP_AND_HEN_STAGE",
+      "t0": 6.8333,
+      "t1": 9.0667,
+      "subject_id": "hen_oviduct_cutaway",
+      "subject_width_m": 0.44,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        -0.24,
+        0.32,
+        1.18
+      ],
+      "look_at_xyz": [
+        -0.02,
+        0.27,
+        0.0
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "medium",
+      "move": "truck_lateral",
+      "ease": "easeInOutCubic",
+      "motivation": "REVEAL",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Part the hen's feathered left flank in a clean anatomical cutaway to expose the single coiled ~65cm left oviduct glowing warm pearl-rose from ovary to shell gland.",
+      "reason": "Lateral 40mm parallax glide reveals the 3D spatial folding of all five oviduct zones inside her ribcage.",
+      "layers_fg_mg_bg": {
+        "fg": "Feathered cutaway bevel rim and curved avian ribs",
+        "mg": "Coiled translucent pearl-rose left oviduct carrying a golden yolk follicle at the infundibulum",
+        "bg": "Warm timber coop interior in soft background focus"
+      },
+      "start_frame_desc": "Feathered left flank parting smoothly to reveal curved ivory ribs and golden ovarian follicles.",
+      "end_frame_desc": "Complete coiled single oviduct illuminated end-to-end inside the living hen.",
+      "eye_trace_start_xy": [
+        0.48,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.46,
+        0.5
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "story_23",
+      "pov_mode": "objective",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S05",
+      "beat_id": "B2_ONE_TUBE_ALBUMEN_WRAP",
+      "scene_id": "OVIDUCT_AND_SKELETAL_INTERIOR",
+      "t0": 9.0667,
+      "t1": 12.2333,
+      "subject_id": "magnum_albumen_spiral",
+      "subject_width_m": 0.72,
+      "shot_size": "MACRO",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        -0.35,
+        0.18,
+        1.95
+      ],
+      "look_at_xyz": [
+        -0.1,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "shallow",
+      "move": "tracking_follow",
+      "ease": "easeInOutCubic",
+      "motivation": "FOLLOW",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Track alongside the rotating golden yolk inside the pleated magnum lumen as translucent albumen ribbons and twisted chalazae wrap around it over three hours.",
+      "reason": "85mm macro tracking glide matches the peristaltic helical rotation of the yolk so fluid wrapping physics read clearly.",
+      "layers_fg_mg_bg": {
+        "fg": "Translucent pleated mucosal ridges of the anterior magnum wall in shallow bokeh",
+        "mg": "Golden yolk sphere rotating as glossy layered albumen ribbons and white chalazae twist around it",
+        "bg": "Warm transilluminated oviduct lumen curving ahead toward the isthmus"
+      },
+      "start_frame_desc": "Bare golden yolk entering the glistening ridged magnum tunnel.",
+      "end_frame_desc": "Plump albumen-enveloped yolk and twisted chalazae arriving at the narrow isthmus neck.",
+      "eye_trace_start_xy": [
+        0.44,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.5
+      ],
+      "cut_in_type": "match_cut_shape",
+      "murch_cut_driver": "story_23",
+      "pov_mode": "objective",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S06",
+      "beat_id": "B3_WAIT_TWENTY_HOUR_SHELL",
+      "scene_id": "OVIDUCT_AND_SKELETAL_INTERIOR",
+      "t0": 12.2333,
+      "t1": 14.6667,
+      "subject_id": "uterus_soft_egg_arrival",
+      "subject_width_m": 0.78,
+      "shot_size": "MCU",
+      "camera_angle": "high_angle_vulnerable",
+      "camera_pos_xyz": [
+        0.18,
+        0.62,
+        2.15
+      ],
+      "look_at_xyz": [
+        0.32,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "medium",
+      "move": "dolly_zoom",
+      "ease": "easeOutQuart",
+      "motivation": "EXPRESSIVE",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Execute our sole Hitchcock Vertigo contra-zoom across the -240 dBFS vacuum drop ('Wait. That was the fast part.') as the uncalcified membrane egg halts inside the muscular shell gland.",
+      "reason": "Optical focal-length compression physically slams peristaltic forward motion into a twenty-hour mineral siege.",
+      "layers_fg_mg_bg": {
+        "fg": "Fibrous isthmus-uterus sphincter folds",
+        "mg": "Soft membrane-wrapped egg suspended inside the vascular uterine pouch",
+        "bg": "Deep ribbed uterine gland wall warping inward under contra-zoom compression"
+      },
+      "start_frame_desc": "Wider framing as sound drops to -240 dBFS digital zero and the soft egg enters the shell gland.",
+      "end_frame_desc": "Telephoto-compressed framing isolating the halted soft egg as sub-bass impact lands.",
+      "eye_trace_start_xy": [
+        0.52,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.48
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Reserved our single Vertigo dolly-zoom strictly for the 12.23s 'Wait.' time-bottleneck twist so no other shot dilutes its neurological shock.",
+      "pov_mode": "objective"
+    },
+    {
+      "id": "S07",
+      "beat_id": "B3_WAIT_TWENTY_HOUR_SHELL",
+      "scene_id": "OVIDUCT_AND_SKELETAL_INTERIOR",
+      "t0": 14.6667,
+      "t1": 18.8,
+      "subject_id": "calcite_palisade_crystals",
+      "subject_width_m": 0.55,
+      "shot_size": "ECU",
+      "camera_angle": "low_angle_hero",
+      "camera_pos_xyz": [
+        0.48,
+        -0.18,
+        1.45
+      ],
+      "look_at_xyz": [
+        0.35,
+        0.02,
+        0.0
+      ],
+      "lens_mm_equiv": 100,
+      "dof_mode": "shallow",
+      "move": "probe_macro_glide",
+      "ease": "easeInOutCubic",
+      "motivation": "APPROACH",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Glide at 100mm macro across the shell membrane as interlocking hexagonal calcite (CaCO3) palisade columns nucleate and grow upward for eighteen to twenty hours around open air pores.",
+      "reason": "100mm low-angle macro turns microscopic eggshell calcification into towering architectural stone columns.",
+      "layers_fg_mg_bg": {
+        "fg": "Woven white protein shell-membrane fibers on the curved egg base",
+        "mg": "Growing ivory calcite crystal columns interlocking vertically around breathable microscopic pore channels",
+        "bg": "Shimmering uterine fluid bathing the mineralizing shell dome"
+      },
+      "start_frame_desc": "Sparse mammillary crystal seeds dotting the woven white shell membrane.",
+      "end_frame_desc": "Dense 0.35mm palisade wall of interlocking ivory calcite columns nearing full thickness.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "story_23",
+      "pov_mode": "objective",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S08",
+      "beat_id": "B4_CALCIUM_DIETARY_DEFICIT",
+      "scene_id": "SUNLIT_COOP_AND_HEN_STAGE",
+      "t0": 18.8,
+      "t1": 23.6667,
+      "subject_id": "calcium_feed_balance_scale",
+      "subject_width_m": 0.48,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        0.06,
+        0.28,
+        1.24
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Stage a tactile brass balance scale on the oak coop bench: daily absorbed feed grit in the left pan lifts up short while a single mineralized eggshell slams the right pan down.",
+      "reason": "Locked symmetrical 40mm frame makes the daily dietary calcium shortfall unmistakable in one physical glance while respecting text reading.",
+      "layers_fg_mg_bg": {
+        "fg": "Carved oak bench edge and scattered limestone grit grains",
+        "mg": "Brass two-pan balance tipping decisively toward the heavier calcium demand of one eggshell",
+        "bg": "Standing chestnut hen in soft sunlit coop background"
+      },
+      "start_frame_desc": "Granular limestone feed ration pouring into left brass pan while eggshell sits on right pan.",
+      "end_frame_desc": "Right eggshell pan resting heavy on the oak stop block as left feed pan hangs high in deficit.",
+      "eye_trace_start_xy": [
+        0.48,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.54,
+        0.52
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "story_23",
+      "hold_for_text": [
+        [
+          19.0,
+          23.47
+        ]
+      ],
+      "rejected_alternative": "Rejected 2D bar-chart infographics; a physical brass scale tipping on the coop bench makes the calcium deficit tactile and diegetic.",
+      "pov_mode": "objective"
+    },
+    {
+      "id": "S09",
+      "beat_id": "B5_MEDULLARY_BONE_SACRIFICE_CLIMAX",
+      "scene_id": "OVIDUCT_AND_SKELETAL_INTERIOR",
+      "t0": 23.6667,
+      "t1": 26.7,
+      "subject_id": "femur_medullary_bone_stream",
+      "subject_width_m": 0.92,
+      "shot_size": "MS",
+      "camera_angle": "low_angle_hero",
+      "camera_pos_xyz": [
+        0.08,
+        -0.14,
+        2.35
+      ],
+      "look_at_xyz": [
+        0.16,
+        0.08,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "deep",
+      "move": "crane_arc",
+      "ease": "easeInOutCubic",
+      "motivation": "REVEAL",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "100% HUD-free climax: deep skeletal X-ray of the hen's femur and pelvis ignites #D94E34 spongy medullary bone trabeculae, streaming glowing calcium ions up vascular arcs to seal the uterine eggshell.",
+      "reason": "Low-angle 35mm crane arc links femur bone resorption directly to final eggshell mineralization inside one continuous anatomical frame.",
+      "layers_fg_mg_bg": {
+        "fg": "Sectioned cortical wall of the hen's femur exposing #D94E34 glowing medullary bone spicules",
+        "mg": "Luminous calcium mineral particles surging along #D94E34 vascular vessels into the calcifying eggshell",
+        "bg": "Translucent ghosted silhouette of the standing hen's spine, pelvis, and keel bone"
+      },
+      "start_frame_desc": "Femur shaft cross-section igniting #D94E34 as osteoclasts mobilize internal medullary bone.",
+      "end_frame_desc": "Glowing calcium stream locking the uterine eggshell into solid ivory mineral inside a 0%-HUD frame.",
+      "eye_trace_start_xy": [
+        0.46,
+        0.56
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.46
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "emotion_51",
+      "pov_mode": "objective",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S10",
+      "beat_id": "B6_ONE_EGG_ONE_DAY_LOOP",
+      "scene_id": "SUNLIT_COOP_AND_HEN_STAGE",
+      "t0": 26.7,
+      "t1": 28.3667,
+      "subject_id": "hen_and_single_egg_limit",
+      "subject_width_m": 0.5,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        -0.16,
+        0.34,
+        1.48
+      ],
+      "look_at_xyz": [
+        -0.02,
+        0.24,
+        0.0
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Return smoothly from skeletal X-ray into warm chestnut feathers as the hen stands alert over her nest ('That is the limit.').",
+      "reason": "Quiet locked 40mm portrait gives emotional weight and dignity to her daily physiological limit.",
+      "layers_fg_mg_bg": {
+        "fg": "Golden oat straw and 25-hour brass pocket chronometer on oak sill",
+        "mg": "Calm breathing chestnut hen standing beside her single freshly calcified egg",
+        "bg": "Warm 5200K morning sunbeams across timber coop boards"
+      },
+      "start_frame_desc": "Fading bone X-ray shimmer resolving into warm chestnut plumage over the nest.",
+      "end_frame_desc": "Composed stillness portrait of one hen and one finished egg in calm morning light.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "l_cut_audio_trail",
+      "murch_cut_driver": "emotion_51",
+      "hold_for_text": [
+        [
+          26.8,
+          28.27
+        ]
+      ],
+      "pov_mode": "objective",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S11",
+      "beat_id": "B6_ONE_EGG_ONE_DAY_LOOP",
+      "scene_id": "SUNLIT_COOP_AND_HEN_STAGE",
+      "t0": 28.3667,
+      "t1": 29.3667,
+      "subject_id": "nest_egg_and_watch",
+      "subject_width_m": 0.24,
+      "shot_size": "CU",
+      "camera_angle": "low_angle_hero",
+      "camera_pos_xyz": [
+        0.16,
+        0.22,
+        0.68
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.13,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "shallow",
+      "move": "push_in",
+      "ease": "easeOutQuart",
+      "motivation": "APPROACH",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Punch in on the single freshly mineralized speckled egg in golden straw directly on the staccato beat 'One egg.'",
+      "reason": "Crisp 50mm punch-in gives tactile weight to the 5.5g calcite shell built from bone and feed.",
+      "layers_fg_mg_bg": {
+        "fg": "Curved golden oat-straw blades in warm bokeh",
+        "mg": "Single warm speckled brown-ivory egg glowing softly in morning sun",
+        "bg": "Chestnut plumage of the laying hen behind the nest"
+      },
+      "start_frame_desc": "Tight 50mm hero frame isolating the single finished egg in straw.",
+      "end_frame_desc": "Micro-push locking onto speckled shell cuticle pores.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "rhythm_10",
+      "pov_mode": "objective",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S12",
+      "beat_id": "B6_ONE_EGG_ONE_DAY_LOOP",
+      "scene_id": "SUNLIT_COOP_AND_HEN_STAGE",
+      "t0": 29.3667,
+      "t1": 30.4333,
+      "subject_id": "brass_chronometer_macro",
+      "subject_width_m": 0.16,
+      "shot_size": "ECU",
+      "camera_angle": "high_angle_vulnerable",
+      "camera_pos_xyz": [
+        -0.28,
+        0.24,
+        0.58
+      ],
+      "look_at_xyz": [
+        -0.2,
+        0.08,
+        0.12
+      ],
+      "lens_mm_equiv": 65,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Cut directly to a 65mm macro of the ticking brass 25-hour pocket chronometer sweeping across its full daily arc on 'One day.'",
+      "reason": "Staccato visual match between 'One egg.' (S11) and 'One day.' (S12) locks the biological rate limit in memory.",
+      "layers_fg_mg_bg": {
+        "fg": "Polished brass pocket-watch bezel catching 5200K sun",
+        "mg": "Enamel 25-hour dial and sweeping blued-steel hand",
+        "bg": "Warm speckled egg rim and golden straw in shallow background focus"
+      },
+      "start_frame_desc": "Macro view of the 25-hour brass pocket chronometer dial.",
+      "end_frame_desc": "Blued-steel hand completing its daily 25-hour sweep.",
+      "eye_trace_start_xy": [
+        0.46,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.52
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "rhythm_10",
+      "pov_mode": "objective",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S13",
+      "beat_id": "B6_ONE_EGG_ONE_DAY_LOOP",
+      "scene_id": "SUNLIT_COOP_AND_HEN_STAGE",
+      "t0": 30.4333,
+      "t1": 31.9333,
+      "subject_id": "nest_egg_and_watch",
+      "subject_width_m": 0.26,
+      "shot_size": "CU",
+      "camera_angle": "high_angle_vulnerable",
+      "camera_pos_xyz": [
+        0.24,
+        0.38,
+        0.78
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Frame the speckled shell and breathing chestnut hen in a composed 50mm morning study on 'This egg...' right before returning to the exact opening hero lock.",
+      "reason": "Composed 50mm study bridges microscopic shell calcification back into the hero morning nest geometry.",
+      "layers_fg_mg_bg": {
+        "fg": "Brass pocket-watch bezel glinting in morning sun",
+        "mg": "Textured calcium-rich speckled brown-ivory egg nestled in golden straw",
+        "bg": "Softly focused chestnut plumage of the hen behind the nest"
+      },
+      "start_frame_desc": "Tactile high-angle close-up on microscopic shell pores and speckled cuticle sheen.",
+      "end_frame_desc": "Warm sunbeam sweep across the finished shell and ticking 25-hour brass dial.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "cut_in_type": "match_cut_shape",
+      "murch_cut_driver": "eye_trace_7",
+      "pov_mode": "objective",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S14",
+      "beat_id": "B6_ONE_EGG_ONE_DAY_LOOP",
+      "scene_id": "SUNLIT_COOP_AND_HEN_STAGE",
+      "t0": 31.9333,
+      "t1": 34.0,
+      "subject_id": "nest_egg_and_watch",
+      "subject_width_m": 0.34,
+      "shot_size": "MS",
+      "camera_angle": "low_angle_hero",
+      "camera_pos_xyz": [
+        0.0,
+        0.28,
+        0.96
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Hold exact Frame-0 hero coop composition ('This egg took twenty-five hours to build.') so camera, sunbeams, dust motes, watch hand, and hen breath lock seamlessly into Frame 0.",
+      "reason": "Exact optical, lighting, dust-phase, and breathing phase lock with S01 Frame 0 guarantees < 1.0 MAE infinite replay.",
+      "layers_fg_mg_bg": {
+        "fg": "Curved golden oat-straw blades and open brass 25-hour pocket chronometer on oak coop sill",
+        "mg": "Warm speckled brown-ivory egg resting in woven straw nest cup",
+        "bg": "Living breathing chestnut laying hen and 5200K timber-slat sunbeams with loop-locked dust motes"
+      },
+      "start_frame_desc": "Hero morning coop frame of the warm speckled egg in straw beside the 25-hour brass chronometer.",
+      "end_frame_desc": "Pixel-locked Frame-0 composition closing the 34.000s infinite loop.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "cut_in_type": "match_cut_shape",
+      "murch_cut_driver": "eye_trace_7",
+      "pov_mode": "objective",
+      "rejected_alternative": ""
+    }
+  ],
+  "sound_dramaturgy": {
+    "acoustic_world_signature": "Zero-hiss <245 Hz warm morning coop sub-air + 4-act Jaffe-Smith Karplus-Strong acoustic guitar/oud, rosewood marimba, and bowed cello score + 1:1 Chion synchresis foley (PhISEM oat-straw rustle, 4 Hz brass chronometer escapement ticks, retracting steel stamper latch, soft wing feather settle, viscous albumen fluid swirl, calcite crystal growth pings, limestone grit pour & brass scale tip, and medullary bone mineral clicks).",
+    "pre_twist_silence_window_s": [
+      12.225,
+      12.425
+    ],
+    "protected_hud_free_climax_windows_s": [
+      [
+        12.225,
+        12.456
+      ],
+      [
+        24.941,
+        26.71
+      ]
+    ],
+    "ticking_clock_or_pulse": "4 Hz brass 25-hour pocket-watch escapement ticks in S01/S11 paired with 52 bpm warm avian heartbeat in S04 and crystalline calcite ticks in S07.",
+    "j_l_cut_bridges": [
+      "Shepard curiosity riser swells across S05 and chokes cleanly at 12.225s into the -240 dBFS vacuum before S06 'Wait.'",
+      "Resonant crystalline shell-seal chord from S09 trails as an L-cut over the morning coop return in S10."
+    ]
+  }
+}

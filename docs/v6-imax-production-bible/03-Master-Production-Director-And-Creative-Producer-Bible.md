@@ -3,6 +3,8 @@
 > **Companion to:**
 > - `01-Monarch-Cam-03-Long-V6-Complete-Forensic-Case-Study.md` *(Forensic Execution Benchmark)*
 > - `02-Universal-Any-Topic-V6.2-Hollywood-IMAX-Master-Playbook.md` *(WebGL2 / Shader / Audio / Render Engine Architecture)*
+> - `04-Monarch-Autonomous-Ultra-3D.md` *(V7 Biomechanics, Eargasm Broadcast Leveler & Physical Foley)*
+> - `05-V10.5-Hybrid-3D-Master-NLE-And-Kinetic-Typography.md` *(V10.5 Dual-FBO GPU Master NLE, Zero-Box Pure Cinema Law, `tDepth` 3D Sculptures, `240 Hz` Sub-Frame Bullet-Time & Box-Free Luxury Kinetic Typography)*
 > - `tools/director-producer-os/` *(Executable Schemas, 24 World Archetypes, Anti-Clone Ledger, 32-Rule Linter & Three.js Optics SDK)*
 
 ---

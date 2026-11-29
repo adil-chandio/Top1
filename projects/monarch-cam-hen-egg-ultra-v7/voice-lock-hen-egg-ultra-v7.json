@@ -1,0 +1,583 @@
+{
+  "project": "monarch-cam-hen-egg-ultra-v7",
+  "edition": "V8.0-Autonomous-GLB-Physics",
+  "physics_engine": "cannon-es-240Hz",
+  "archetype_id": "W10_SURGICAL_OPERATING_THEATER",
+  "hud_philosophy": "H2_DIEGETIC_IN_WORLD",
+  "specimen": "Gallus gallus domesticus (~25h oviduct assembly & medullary femur bone calcification)",
+  "voice_id": "voice-00",
+  "time_stretch_applied": false,
+  "fps": 30,
+  "duration_s": 34.0,
+  "total_frames": 1020,
+  "vacuum_window_s": [
+    12.225,
+    12.425
+  ],
+  "vacuum_qa_window": [
+    12.255,
+    12.395
+  ],
+  "shell_seal_t": 26.15,
+  "shell_seal_f": 784,
+  "scale_tip_t": 21.212,
+  "scale_tip_f": 636,
+  "protected_climax_windows_s": [
+    [
+      12.225,
+      12.456
+    ],
+    [
+      24.941,
+      26.71
+    ]
+  ],
+  "audio_qa": {
+    "input_i": "-15.34",
+    "peak_db": -1.47,
+    "vacuum_db": -240.0,
+    "vo_line_spread_db": 0.0,
+    "stationary_hiss_floor_db": -55.94,
+    "vo_lines_db": [
+      [
+        "L01_HOOK",
+        -18.0
+      ],
+      [
+        "L02A_NOT_FACTORY",
+        -18.0
+      ],
+      [
+        "L02B_INSIDE_HEN",
+        -18.0
+      ],
+      [
+        "L03_ONE_TUBE",
+        -18.0
+      ],
+      [
+        "L04_EGG_WHITE",
+        -18.0
+      ],
+      [
+        "L05_WAIT",
+        -18.0
+      ],
+      [
+        "L06_FAST_PART",
+        -18.0
+      ],
+      [
+        "L07_SHELL_HOURS",
+        -18.0
+      ],
+      [
+        "L08_CALCIUM_COST",
+        -18.0
+      ],
+      [
+        "L09_BORROWS_BONES",
+        -18.0
+      ],
+      [
+        "L10A_THE_LIMIT",
+        -18.0
+      ],
+      [
+        "L10B_ONE_EGG",
+        -18.0
+      ],
+      [
+        "L10C_ONE_DAY",
+        -18.0
+      ],
+      [
+        "L11_LOOP_REPRISE",
+        -18.0
+      ]
+    ],
+    "mix_lines_db": [
+      [
+        "L01_HOOK",
+        -15.44
+      ],
+      [
+        "L02A_NOT_FACTORY",
+        -15.29
+      ],
+      [
+        "L02B_INSIDE_HEN",
+        -15.91
+      ],
+      [
+        "L03_ONE_TUBE",
+        -15.26
+      ],
+      [
+        "L04_EGG_WHITE",
+        -15.65
+      ],
+      [
+        "L05_WAIT",
+        -15.05
+      ],
+      [
+        "L06_FAST_PART",
+        -13.71
+      ],
+      [
+        "L07_SHELL_HOURS",
+        -15.19
+      ],
+      [
+        "L08_CALCIUM_COST",
+        -15.07
+      ],
+      [
+        "L09_BORROWS_BONES",
+        -13.68
+      ],
+      [
+        "L10A_THE_LIMIT",
+        -16.09
+      ],
+      [
+        "L10B_ONE_EGG",
+        -14.1
+      ],
+      [
+        "L10C_ONE_DAY",
+        -13.97
+      ],
+      [
+        "L11_LOOP_REPRISE",
+        -15.73
+      ]
+    ]
+  },
+  "lines": [
+    {
+      "id": "L01_HOOK",
+      "t0": 0.1,
+      "t1": 3.2655,
+      "f0": 3,
+      "f1": 98
+    },
+    {
+      "id": "L02A_NOT_FACTORY",
+      "t0": 3.4255,
+      "t1": 5.2507,
+      "f0": 103,
+      "f1": 158
+    },
+    {
+      "id": "L02B_INSIDE_HEN",
+      "t0": 5.4107,
+      "t1": 6.7166,
+      "f0": 162,
+      "f1": 201
+    },
+    {
+      "id": "L03_ONE_TUBE",
+      "t0": 6.8866,
+      "t1": 8.9308,
+      "f0": 207,
+      "f1": 268
+    },
+    {
+      "id": "L04_EGG_WHITE",
+      "t0": 9.0908,
+      "t1": 12.2008,
+      "f0": 273,
+      "f1": 366
+    },
+    {
+      "id": "L05_WAIT",
+      "t0": 12.4608,
+      "t1": 12.9989,
+      "f0": 374,
+      "f1": 390
+    },
+    {
+      "id": "L06_FAST_PART",
+      "t0": 13.1489,
+      "t1": 14.5486,
+      "f0": 394,
+      "f1": 436
+    },
+    {
+      "id": "L07_SHELL_HOURS",
+      "t0": 14.7186,
+      "t1": 18.6645,
+      "f0": 442,
+      "f1": 560
+    },
+    {
+      "id": "L08_CALCIUM_COST",
+      "t0": 18.8345,
+      "t1": 23.5211,
+      "f0": 565,
+      "f1": 706
+    },
+    {
+      "id": "L09_BORROWS_BONES",
+      "t0": 23.7011,
+      "t1": 26.5001,
+      "f0": 711,
+      "f1": 795
+    },
+    {
+      "id": "L10A_THE_LIMIT",
+      "t0": 26.7401,
+      "t1": 28.264,
+      "f0": 802,
+      "f1": 848
+    },
+    {
+      "id": "L10B_ONE_EGG",
+      "t0": 28.414,
+      "t1": 29.2426,
+      "f0": 852,
+      "f1": 877
+    },
+    {
+      "id": "L10C_ONE_DAY",
+      "t0": 29.3926,
+      "t1": 30.2611,
+      "f0": 882,
+      "f1": 908
+    },
+    {
+      "id": "L11_LOOP_REPRISE",
+      "t0": 30.4811,
+      "t1": 33.6466,
+      "f0": 914,
+      "f1": 1009
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "f0": 0,
+      "f1": 102,
+      "set": "COOP",
+      "lens_mm": 35,
+      "move": "push_in"
+    },
+    {
+      "id": "S02",
+      "f0": 102,
+      "f1": 161,
+      "set": "COOP",
+      "lens_mm": 35,
+      "move": "static"
+    },
+    {
+      "id": "S03",
+      "f0": 161,
+      "f1": 205,
+      "set": "COOP",
+      "lens_mm": 35,
+      "move": "static"
+    },
+    {
+      "id": "S04",
+      "f0": 205,
+      "f1": 272,
+      "set": "COOP",
+      "lens_mm": 40,
+      "move": "truck_lateral"
+    },
+    {
+      "id": "S05",
+      "f0": 272,
+      "f1": 367,
+      "set": "OVIDUCT",
+      "lens_mm": 50,
+      "move": "tracking_follow"
+    },
+    {
+      "id": "S06",
+      "f0": 367,
+      "f1": 440,
+      "set": "OVIDUCT",
+      "lens_mm": 50,
+      "move": "dolly_zoom"
+    },
+    {
+      "id": "S07",
+      "f0": 440,
+      "f1": 564,
+      "set": "OVIDUCT",
+      "lens_mm": 65,
+      "move": "probe_macro_glide"
+    },
+    {
+      "id": "S08",
+      "f0": 564,
+      "f1": 710,
+      "set": "COOP",
+      "lens_mm": 40,
+      "move": "static"
+    },
+    {
+      "id": "S09",
+      "f0": 710,
+      "f1": 801,
+      "set": "BONE",
+      "lens_mm": 35,
+      "move": "crane_arc"
+    },
+    {
+      "id": "S10",
+      "f0": 801,
+      "f1": 851,
+      "set": "COOP",
+      "lens_mm": 40,
+      "move": "static"
+    },
+    {
+      "id": "S11",
+      "f0": 851,
+      "f1": 881,
+      "set": "COOP",
+      "lens_mm": 50,
+      "move": "push_in"
+    },
+    {
+      "id": "S12",
+      "f0": 881,
+      "f1": 913,
+      "set": "COOP",
+      "lens_mm": 65,
+      "move": "static"
+    },
+    {
+      "id": "S13",
+      "f0": 913,
+      "f1": 958,
+      "set": "COOP",
+      "lens_mm": 50,
+      "move": "static"
+    },
+    {
+      "id": "S14",
+      "f0": 958,
+      "f1": 1020,
+      "set": "COOP",
+      "lens_mm": 35,
+      "move": "static"
+    }
+  ],
+  "captions": [
+    {
+      "id": "C01A",
+      "t0": 0.1,
+      "t1": 1.02,
+      "l1": "THIS EGG",
+      "l2": "RIGHT HERE",
+      "hi": "THIS EGG",
+      "accent": "#E8A938",
+      "stage": "00:00 / 25:00 HRS",
+      "text": "THIS EGG RIGHT HERE"
+    },
+    {
+      "id": "C01B",
+      "t0": 1.02,
+      "t1": 3.2655,
+      "l1": "TOOK 25 HOURS",
+      "l2": "TO BUILD",
+      "hi": "25 HOURS",
+      "accent": "#E8A938",
+      "stage": "25-HOUR CYCLE",
+      "text": "TOOK 25 HOURS TO BUILD"
+    },
+    {
+      "id": "C02A",
+      "t0": 3.4255,
+      "t1": 5.2507,
+      "l1": "NOT INSIDE",
+      "l2": "A STEEL FACTORY",
+      "hi": "NOT INSIDE",
+      "accent": "#D94E34",
+      "stage": "ZERO MACHINES",
+      "text": "NOT INSIDE A STEEL FACTORY"
+    },
+    {
+      "id": "C02B",
+      "t0": 5.4107,
+      "t1": 6.7166,
+      "l1": "INSIDE",
+      "l2": "A LIVING HEN",
+      "hi": "LIVING HEN",
+      "accent": "#E8A938",
+      "stage": "GALLUS GALLUS",
+      "text": "INSIDE A LIVING HEN"
+    },
+    {
+      "id": "C03",
+      "t0": 6.8866,
+      "t1": 8.9308,
+      "l1": "ONE SINGLE TUBE",
+      "l2": "DOES ALL OF IT",
+      "hi": "ONE SINGLE",
+      "accent": "#E8A938",
+      "stage": "65 CM LEFT OVIDUCT",
+      "text": "ONE SINGLE TUBE DOES ALL OF IT"
+    },
+    {
+      "id": "C04A",
+      "t0": 9.0908,
+      "t1": 10.4908,
+      "l1": "FOR THREE HOURS",
+      "l2": "IN THE MAGNUM",
+      "hi": "THREE HOURS",
+      "accent": "#E8A938",
+      "stage": "HR 01-03 \u00b7 MAGNUM",
+      "text": "FOR THREE HOURS IN THE MAGNUM"
+    },
+    {
+      "id": "C04B",
+      "t0": 10.4908,
+      "t1": 12.2008,
+      "l1": "EGG WHITE WRAPS",
+      "l2": "THE GOLDEN YOLK",
+      "hi": "EGG WHITE",
+      "accent": "#E8A938",
+      "stage": "HR 03 / 25 \u00b7 SPIRAL",
+      "text": "EGG WHITE WRAPS THE GOLDEN YOLK"
+    },
+    {
+      "id": "C05",
+      "t0": 12.4608,
+      "t1": 13.0389,
+      "l1": "WAIT.",
+      "l2": "HOLD EVERYTHING",
+      "hi": "WAIT.",
+      "accent": "#D94E34",
+      "stage": "PLOT TWIST",
+      "text": "WAIT. HOLD EVERYTHING"
+    },
+    {
+      "id": "C06",
+      "t0": 13.1489,
+      "t1": 14.5486,
+      "l1": "THAT WAS",
+      "l2": "THE FAST PART",
+      "hi": "FAST PART",
+      "accent": "#D94E34",
+      "stage": "ONLY 3 OF 25 HRS",
+      "text": "THAT WAS THE FAST PART"
+    },
+    {
+      "id": "C07A",
+      "t0": 14.7186,
+      "t1": 16.5186,
+      "l1": "THE SHELL ALONE",
+      "l2": "CALCITE ARMOR",
+      "hi": "SHELL ALONE",
+      "accent": "#E8A938",
+      "stage": "UTERINE SHELL GLAND",
+      "text": "THE SHELL ALONE CALCITE ARMOR"
+    },
+    {
+      "id": "C07B",
+      "t0": 16.5186,
+      "t1": 18.6645,
+      "l1": "TAKES 18 TO 20",
+      "l2": "MORE HOURS",
+      "hi": "18 TO 20",
+      "accent": "#E8A938",
+      "stage": "HR 05-25 \u00b7 CaCO3",
+      "text": "TAKES 18 TO 20 MORE HOURS"
+    },
+    {
+      "id": "C08A",
+      "t0": 18.8345,
+      "t1": 21.2145,
+      "l1": "ONE SHELL COSTS",
+      "l2": "MORE CALCIUM",
+      "hi": "MORE CALCIUM",
+      "accent": "#E8A938",
+      "stage": "2.2g+ Ca DEMAND",
+      "text": "ONE SHELL COSTS MORE CALCIUM"
+    },
+    {
+      "id": "C08B",
+      "t0": 21.2145,
+      "t1": 23.5211,
+      "l1": "THAN A HEN EATS",
+      "l2": "IN A SINGLE DAY",
+      "hi": "SINGLE DAY",
+      "accent": "#D94E34",
+      "stage": "DIETARY DEFICIT",
+      "text": "THAN A HEN EATS IN A SINGLE DAY"
+    },
+    {
+      "id": "C09",
+      "t0": 23.7011,
+      "t1": 24.921,
+      "l1": "SO SHE BORROWS IT",
+      "l2": "FROM HER OWN BONES",
+      "hi": "OWN BONES",
+      "accent": "#D94E34",
+      "stage": "FEMUR Ca RESERVE",
+      "text": "SO SHE BORROWS IT FROM HER OWN BONES"
+    },
+    {
+      "id": "C10A",
+      "t0": 26.7401,
+      "t1": 28.264,
+      "l1": "THAT IS",
+      "l2": "THE HARD LIMIT",
+      "hi": "HARD LIMIT",
+      "accent": "#D94E34",
+      "stage": "SKELETAL CEILING",
+      "text": "THAT IS THE HARD LIMIT"
+    },
+    {
+      "id": "C10B",
+      "t0": 28.414,
+      "t1": 29.2426,
+      "l1": "ONE EGG.",
+      "l2": "5.5g CALCITE SHELL",
+      "hi": "ONE EGG.",
+      "accent": "#E8A938",
+      "stage": "1 OVULATION",
+      "text": "ONE EGG. 5.5g CALCITE SHELL"
+    },
+    {
+      "id": "C10C",
+      "t0": 29.3926,
+      "t1": 30.2611,
+      "l1": "ONE DAY.",
+      "l2": "REBUILT EVERY CYCLE",
+      "hi": "ONE DAY.",
+      "accent": "#E8A938",
+      "stage": "25-HR BIORHYTHM",
+      "text": "ONE DAY. REBUILT EVERY CYCLE"
+    },
+    {
+      "id": "C11A",
+      "t0": 30.4811,
+      "t1": 31.4011,
+      "l1": "THIS EGG",
+      "l2": "RIGHT HERE",
+      "hi": "THIS EGG",
+      "accent": "#E8A938",
+      "stage": "25:00 / 25:00 HRS",
+      "text": "THIS EGG RIGHT HERE"
+    },
+    {
+      "id": "C11B",
+      "t0": 31.4011,
+      "t1": 33.6466,
+      "l1": "TOOK 25 HOURS",
+      "l2": "TO BUILD.",
+      "hi": "25 HOURS",
+      "accent": "#E8A938",
+      "stage": "INFINITE LOOP",
+      "text": "TOOK 25 HOURS TO BUILD."
+    }
+  ]
+}

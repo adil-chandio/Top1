@@ -67,6 +67,7 @@ class TestDirectorProducerOS(unittest.TestCase):
         self.assertGreaterEqual(len(hist), 3)
 
     def test_all_three_contrasting_exemplars_pass_zero_errors_zero_warnings(self):
+        baseline_v6_history = load_fingerprints()[:3]
         for example_file in (
             "01-sunlit-kitchen-pressure-cooker-plan.json",
             "02-rainforest-cordyceps-canopy-plan.json",
@@ -74,7 +75,9 @@ class TestDirectorProducerOS(unittest.TestCase):
         ):
             with self.subTest(example=example_file):
                 plan = _load_example(example_file)
-                errors, warnings, summary = lint_director_plan(plan, check_history=True)
+                errors, warnings, summary = lint_director_plan(
+                    plan, check_history=True, history_override=baseline_v6_history
+                )
                 self.assertEqual(errors, [], f"Unexpected errors in {example_file}: {errors}")
                 self.assertEqual(warnings, [], f"Unexpected warnings in {example_file}: {warnings}")
                 self.assertGreaterEqual(summary["anti_clone"]["divergence_vs_latest_pct"], 85.0)

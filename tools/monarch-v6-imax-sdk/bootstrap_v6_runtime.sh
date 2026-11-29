@@ -10,16 +10,20 @@ echo "[V6-IMAX-SDK] Checking /tmp/v6_runtime, /tmp/chromium, /tmp/sparticuz_libs
 mkdir -p /tmp/v6_runtime /tmp/sparticuz_libs /tmp/py
 
 # 1. Node / Three.js / Vite / Playwright / Fonts / Sparticuz Chromium
-if [ ! -d "/tmp/v6_runtime/node_modules/three" ] || [ ! -d "/tmp/v6_runtime/node_modules/@sparticuz/chromium" ]; then
+if [ ! -d "/tmp/v6_runtime/node_modules/three" ] || [ ! -d "/tmp/v6_runtime/node_modules/@sparticuz/chromium" ] || [ ! -d "/tmp/v6_runtime/node_modules/@fontsource-variable/montserrat" ]; then
   echo "[V6-IMAX-SDK] Installing Node runtime packages into /tmp/v6_runtime..."
   cat > /tmp/v6_runtime/package.json <<'EOF'
 {
   "name": "monarch-v6-imax-runtime",
   "private": true,
   "dependencies": {
+    "@fontsource-variable/montserrat": "^5.2.0",
+    "@fontsource-variable/playfair-display": "^5.2.0",
     "@fontsource-variable/space-grotesk": "^5.2.0",
+    "@fontsource/bebas-neue": "^5.2.0",
     "@fontsource/ibm-plex-mono": "^5.2.0",
     "@sparticuz/chromium": "^133.0.0",
+    "cannon-es": "^0.20.0",
     "playwright-core": "^1.51.0",
     "three": "^0.174.0",
     "vite": "^6.2.0"

@@ -1,0 +1,865 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "extinct-yukon-wolf-pup-v8",
+  "channel": "extinct-channel",
+  "format": "9:16_short",
+  "fps": 30,
+  "duration_s": 37.5,
+  "producer_brief": {
+    "one_sentence_premise": "A 57,000-year-old mummified female gray wolf pup (Zhur) melted out of Klondike permafrost with intact fur, lips, and milk teeth, revealing via hair-isotope forensics and ancient DNA that she ate spawning Yukon salmon before dying alone in a collapsed den from a vanished Beringian wolf lineage.",
+    "target_audience_persona": "Curious science, paleontology, and Ice Age history viewers scrolling mobile Shorts who expect ancient fossils to be dry stone bones rather than an intact sleeping seven-week-old puppy carrying forensic secrets in her hair.",
+    "core_viewer_feeling_at_end": "Haunting quiet tenderness and deep-time awe looking at a lone seven-week-old puppy frozen across fifty-seven millennia.",
+    "central_curiosity_paradox": "How did an intact seven-week-old Ice Age wolf pup survive 57,000 years with soft lips and fur in Yukon mud, why did her hair prove she ate river salmon instead of steppe bison, and why did her entire Beringian wolf lineage vanish?",
+    "opening_hook_grammar": "TEMPORAL_PRESERVATION_PARADOX",
+    "hook_lands_within_s": 1.3,
+    "seamless_loop": true,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "Specimen YG 605.1 (named Zhur by the Tr'ondek Hwech'in First Nation) was discovered in July 2016 in Klondike permafrost near Dawson City, Yukon by placer gold miner Neil Loveless using a hydraulic water cannon (Meachen et al., Current Biology 2020).",
+        "Radiocarbon, stratigraphic, and molecular clock analyses date the female Canis lupus pup to ~56,000-57,000 years BP (MIS 3), aged ~6-7 weeks at death (~41 cm body length, 670 g mummified weight) with intact pelage fur, lips, vibrissae, claws, deciduous milk teeth, and soft viscera.",
+        "Stable carbon and nitrogen isotope values (delta-13C, delta-15N) in Zhur's keratin hair and enamel indicate an aquatic diet dominated by spawning Chinook salmon rather than terrestrial steppe bison, and mitogenomic phylogeny places her in an ancient Beringian clade absent from modern North American wolf populations."
+      ],
+      "scientific_inferences": [
+        "Healthy body fat/muscle development, absence of skeletal predation trauma, and rapid anoxic permafrost freezing indicate instantaneous burial during a subterranean den roof collapse while her mother and littermates were absent from the chamber."
+      ],
+      "illustrative_abstractions": [
+        "3D hydraulic placer-wall slump reconstruction in S02, 240 Hz Newtonian loess-block den roof collapse in S05, illuminated keratin guard-hair isotope deflection comparison between Chinook salmon and steppe bison in S06-S07, living Ice Age Klondike riverbank feeding scene in S08-S09, and fracturing blue-ice clade spur opposite a modern gray wolf in S10-S11."
+      ]
+    }
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W07_CRYOGENIC_GLACIAL_WHITEOUT",
+    "staging_topology": "in_situ_natural_biome",
+    "primary_prop_anchor": "klondike_permafrost_ice_wedge_mummified_zhur_wolf_pup_hydraulic_water_monitor_and_spawning_salmon_river",
+    "palette_family": "glacial_permafrost_slate_ice_cyan_peat_silt_chinook_salmon_vermilion",
+    "dominant_sequence_pattern": "permafrost_mummy_reveal_to_hydraulic_thaw_to_den_collapse_to_hair_isotope_salmon_pivot_to_vanished_clade_loop",
+    "hud_philosophy": "H5_EDITORIAL_CHAPTER_CARDS",
+    "why_not_previous_template": "Replaces warm indoor timber coop biology (W10) and arid desert sandstone trenches (W02) with sub-zero 7200K Klondike blue-ice wedges, hydraulic permafrost mud walls, braided Ice Age Yukon salmon gravel bars, and stark polar snow ridges."
+  },
+  "dramaturgy": {
+    "narrative_mode": "MYSTERY",
+    "beats": [
+      {
+        "beat_id": "B1_FIFTY_SEVEN_THOUSAND_YEAR_PUP_DISCOVERY",
+        "t0": 0.0,
+        "t1": 12.0333,
+        "anchor_line": "This puppy is fifty-seven thousand years old. A miner found her melting out of frozen mud. Her fur, her lips, her teeth. All still there.",
+        "dominant_emotion": "Immediate disbelief and tactile wonder seeing soft fur, lips, and milk teeth preserved across fifty-seven millennia of frozen Yukon mud.",
+        "intensity_0_to_100": 66,
+        "viewer_knows": "A Klondike miner washed an intact 57,000-year-old mummified wolf pup out of melting permafrost mud with fur, lips, and milk teeth preserved.",
+        "viewer_must_not_know_yet": "How she was sealed so fast without decaying, what unexpected prey built her body, or that her entire lineage went extinct.",
+        "visual_route": "LITERAL_SPECIMEN"
+      },
+      {
+        "beat_id": "B2_DEN_ROOF_COLLAPSE_ENTOMBMENT",
+        "t0": 12.0333,
+        "t1": 14.8333,
+        "anchor_line": "She died when her den roof collapsed.",
+        "dominant_emotion": "Sudden visceral weight and shock as tons of frozen silt ceiling collapse to seal the burrow in an instant.",
+        "intensity_0_to_100": 80,
+        "viewer_knows": "A sudden underground den roof collapse buried and flash-froze her before scavengers or decay could touch her.",
+        "viewer_must_not_know_yet": "Why chemical clues locked inside her preserved hair contradict classic Ice Age big-game wolf diets.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B3_WAIT_HAIR_ISOTOPE_SALMON_TWIST",
+        "t0": 14.8333,
+        "t1": 19.9,
+        "anchor_line": "Wait. Look at her hair. Her last meal was salmon, not bison.",
+        "dominant_emotion": "Sharp forensic surprise across the -180 dBFS vacuum drop as a single strand of Pleistocene hair points to spawning river salmon instead of steppe bison.",
+        "intensity_0_to_100": 86,
+        "viewer_knows": "Stable isotopes inside her keratin hair prove her final weeks of nourishment came from aquatic Chinook salmon rather than land megafauna.",
+        "viewer_must_not_know_yet": "Whether her salmon-hunting Yukon pack gave rise to the gray wolves roaming North America today.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B4_ICE_AGE_YUKON_RIVER_AND_VANISHED_LINEAGE_CLIMAX",
+        "t0": 19.9,
+        "t1": 29.9667,
+        "anchor_line": "A wolf pup eating fish in Ice Age Yukon. And she is not the ancestor of today's wolves. Her line vanished. They did not.",
+        "dominant_emotion": "Vast Pleistocene awe on the Klondike salmon river shifting into stark evolutionary tragedy as her ancient Beringian branch fractures away.",
+        "intensity_0_to_100": 97,
+        "viewer_knows": "She lived beside spawning Ice Age Yukon rivers, yet ancient DNA proves her Beringian wolf clade died out completely and was replaced by modern wolves.",
+        "viewer_must_not_know_yet": "Why no mother or littermates were entombed beside her when the earth fell.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      },
+      {
+        "beat_id": "B5_ALONE_IN_THE_DEN_INFINITE_LOOP",
+        "t0": 29.9667,
+        "t1": 37.5,
+        "anchor_line": "She was alone in that den. This puppy is fifty-seven thousand years old.",
+        "dominant_emotion": "Quiet heartbreak in the empty dark burrow resolving into reverent stillness on her curled mummified form.",
+        "intensity_0_to_100": 46,
+        "viewer_knows": "Her mother and siblings were outside when the roof collapsed, leaving one lone puppy as the last physical witness of a vanished world.",
+        "viewer_must_not_know_yet": "Loop complete: Frame 0 now carries the full emotional weight of her solitary survival across 57,000 years.",
+        "visual_route": "LITERAL_SPECIMEN"
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "Marine-nitrogen delta-15N salmon signature locked inside Zhur's preserved keratin guard-hair shaft",
+        "hide_shot_id": "S03",
+        "hide_method": "opaque_exterior_before_cutaway",
+        "reveal_shot_id": "S06",
+        "reveal_method": "light_sweep_or_ignition"
+      },
+      {
+        "hidden_element": "Absence of mother and littermates inside the subterranean Ice Age burrow before roof failure",
+        "hide_shot_id": "S05",
+        "hide_method": "tight_framing_excludes_context",
+        "reveal_shot_id": "S12",
+        "reveal_method": "camera_pullback_context"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "Curled sleeping posture of the seven-week-old wolf pup beside translucent Klondike blue ice",
+        "planted_shot_id": "S01",
+        "callback_shot_id": "S13",
+        "meaning_shift": "Opens as a startling paleontological curiosity; returns after the empty burrow reveal as the quiet resting posture of a lone Ice Age pup whose entire lineage vanished."
+      }
+    ]
+  },
+  "production_design": {
+    "color_script": {
+      "base_hex": [
+        "#DCEAF2",
+        "#83B4CC",
+        "#3A332E",
+        "#1B3244"
+      ],
+      "reserved_accent_hex": "#D95D39",
+      "reserved_accent_purpose": "Spawning Chinook salmon flesh and high-delta-15N aquatic isotope signature inside Zhur's hair shaft.",
+      "motif_hex": "#F4EDE4"
+    },
+    "lighting_motivation": {
+      "primary_key_source": "7200K overcast sub-Arctic sky dome and refracted blue-ice wedge skylight (shifting to 5600K crisp Beringian river sun in S08-S09 and 4400K narrow burrow mouth shaft in S05/S12).",
+      "kelvin_key": 7200,
+      "kelvin_fill": 6500,
+      "contrast_ratio": "3.5:1",
+      "atmospheric_medium": "Sparse katabatic ice crystals in permafrost grotto and discrete hydraulic water mist in S02; clear crisp polar air on river gravel bar."
+    },
+    "bruce_block_visual_arc": {
+      "climax_beat_id": "B4_ICE_AGE_YUKON_RIVER_AND_VANISHED_LINEAGE_CLIMAX",
+      "climax_visual_contrast_0_to_100": 92,
+      "resolution_visual_affinity_0_to_100": 76,
+      "contrast_components_at_climax": [
+        "space_deep_glacial_valley_vs_fracturing_crevasse",
+        "color_chinook_vermilion_against_glacial_cyan_slate",
+        "movement_fracturing_beringian_ice_spur_vs_steadfast_modern_wolf",
+        "scale_tiny_seven_week_pup_against_immense_yukon_peaks"
+      ]
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "SET_PERMAFROST_ICE_ALCOVE",
+      "environment_summary": "Sub-zero Klondike blue-ice wedge alcove cradling mummified wolf pup Zhur on dark frozen peat-silt slate beside an engraved 10 cm steel paleontological scale bar.",
+      "bounds_xyz_m": [
+        14.0,
+        8.0,
+        14.0
+      ],
+      "key_light_direction_xyz": [
+        -0.38,
+        0.82,
+        0.42
+      ],
+      "line_of_action_xz": [
+        -8.0,
+        0.0,
+        8.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "Engraved 10 cm paleontological stainless-steel metric scale bar resting beside Zhur's forepaws"
+    },
+    {
+      "scene_id": "SET_KLONDIKE_HYDRAULIC_MUCK_WALL",
+      "environment_summary": "Open Dawson City placer goldfield cutbank where a Klondike miner operates a brass-and-iron hydraulic water monitor blasting thawing frozen mud.",
+      "bounds_xyz_m": [
+        22.0,
+        12.0,
+        20.0
+      ],
+      "key_light_direction_xyz": [
+        0.44,
+        0.78,
+        0.44
+      ],
+      "line_of_action_xz": [
+        -10.0,
+        0.0,
+        10.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "1.78 m Klondike placer miner operating the tripod-mounted hydraulic water cannon"
+    },
+    {
+      "scene_id": "SET_PLEISTOCENE_SUBTERRANEAN_DEN",
+      "environment_summary": "Underground Yukon permafrost-loess wolf burrow chamber lit by a single circular snow-rimmed entrance tunnel.",
+      "bounds_xyz_m": [
+        10.0,
+        6.0,
+        12.0
+      ],
+      "key_light_direction_xyz": [
+        -0.25,
+        0.62,
+        0.74
+      ],
+      "line_of_action_xz": [
+        -6.0,
+        0.0,
+        6.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "41 cm seven-week-old Beringian wolf pup curled beneath overhanging root tendrils"
+    },
+    {
+      "scene_id": "SET_HAIR_ISOTOPE_FORENSICS",
+      "environment_summary": "Precision macro paleodietary stage holding an illuminated Pleistocene keratin guard hair flanked by spawning Chinook salmon and steppe bison specimens.",
+      "bounds_xyz_m": [
+        8.0,
+        5.0,
+        8.0
+      ],
+      "key_light_direction_xyz": [
+        0.22,
+        0.86,
+        0.46
+      ],
+      "line_of_action_xz": [
+        -5.0,
+        0.0,
+        5.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "Precision stainless-steel micro-forceps jaws gripping the 90-micron guard hair shaft"
+    },
+    {
+      "scene_id": "SET_ICE_AGE_YUKON_RIVER_AND_RIDGE",
+      "environment_summary": "57,000 BP Beringian braided gravel riverbank with spawning Chinook salmon rising toward a fractured glacial crevasse ridge.",
+      "bounds_xyz_m": [
+        48.0,
+        24.0,
+        48.0
+      ],
+      "key_light_direction_xyz": [
+        -0.48,
+        0.68,
+        0.55
+      ],
+      "line_of_action_xz": [
+        -20.0,
+        0.0,
+        20.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "85 cm spawning Chinook salmon and adult 80 cm shoulder-height modern gray wolf"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B1_FIFTY_SEVEN_THOUSAND_YEAR_PUP_DISCOVERY",
+      "scene_id": "SET_PERMAFROST_ICE_ALCOVE",
+      "t0": 0.0,
+      "t1": 4.2333,
+      "dramatic_purpose": "Anchor the 57,000-year preservation paradox immediately on Zhur's intact curled body framed by Klondike blue ice and a physical 10 cm metric bar.",
+      "subject_id": "zhur_mummy_full",
+      "subject_width_m": 0.46,
+      "shot_size": "MS",
+      "camera_angle": "high_angle",
+      "lens_mm_equiv": 35,
+      "camera_pos_xyz": [
+        -0.06,
+        0.78,
+        1.88
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.14,
+        0.02
+      ],
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "Medium high-angle study of mummified wolf pup Zhur curled on frozen dark silt with 10 cm steel scale bar in lower foreground and translucent blue-ice wedge wall behind.",
+      "end_frame_desc": "Closer intimate framing isolating Zhur's frosted brown pelage coat, tucked forepaws, and folded ear against dark permafrost slate.",
+      "layers_fg_mg_bg": {
+        "fg": "Engraved 10 cm stainless metric scale bar and frosted silt rim at lower frame edge",
+        "mg": "Curled 41 cm mummified wolf pup Zhur resting on frozen Yukon peat-silt",
+        "bg": "Stratified Pleistocene blue-ice wedge crevasse wall catching 7200K polar skylight"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [
+        0.5,
+        0.54
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "held_stillness_beat": false,
+      "rejected_alternative": "Rejected rotating dark museum pedestal turntable because Zhur's story belongs in physical Klondike permafrost ice and frozen silt."
+    },
+    {
+      "id": "S02",
+      "beat_id": "B1_FIFTY_SEVEN_THOUSAND_YEAR_PUP_DISCOVERY",
+      "scene_id": "SET_KLONDIKE_HYDRAULIC_MUCK_WALL",
+      "t0": 4.2333,
+      "t1": 7.7333,
+      "dramatic_purpose": "Show the July 2016 Klondike gold miner blasting frozen mud with a brass hydraulic water monitor as 240 Hz slumping muck chunks uncover Zhur in the thawing bank.",
+      "subject_id": "klondike_miner_and_wall",
+      "subject_width_m": 2.35,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 28,
+      "camera_pos_xyz": [
+        -0.62,
+        1.48,
+        5.15
+      ],
+      "look_at_xyz": [
+        0.12,
+        1.12,
+        -0.35
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Locked 28mm medium-wide shot over the miner's hydraulic brass nozzle driving a pressurized water stream into the frozen Klondike mud wall.",
+      "end_frame_desc": "Locked 28mm medium-wide shot as thawing permafrost clods slump down the wet talus slope to expose Zhur's curled form in the recessed mud pocket.",
+      "layers_fg_mg_bg": {
+        "fg": "Klondike miner silhouette and tripod-mounted brass hydraulic monitor nozzle on left gravel bench",
+        "mg": "Pressurized water jet and 48 tumbling permafrost mud clods exposing Zhur in the thawing recess",
+        "bg": "Layered frozen Klondike muck cliff with exposed white Pleistocene ice wedges"
+      },
+      "dof_mode": "deep",
+      "eye_trace_start_xy": [
+        0.54,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.56,
+        0.48
+      ],
+      "held_stillness_beat": true,
+      "rejected_alternative": "Rejected fast handheld camera shake during the water blast so the real 240 Hz slumping mud physics reads with documentary clarity."
+    },
+    {
+      "id": "S03",
+      "beat_id": "B1_FIFTY_SEVEN_THOUSAND_YEAR_PUP_DISCOVERY",
+      "scene_id": "SET_PERMAFROST_ICE_ALCOVE",
+      "t0": 7.7333,
+      "t1": 10.7333,
+      "dramatic_purpose": "Prove soft-tissue preservation in macro across Zhur's dense frosted fur coat, intact dark upper lip, and gleaming deciduous milk canine teeth.",
+      "subject_id": "zhur_muzzle_macro",
+      "subject_width_m": 0.14,
+      "shot_size": "ECU",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 65,
+      "camera_pos_xyz": [
+        -0.22,
+        0.24,
+        0.78
+      ],
+      "look_at_xyz": [
+        -0.14,
+        0.16,
+        0.04
+      ],
+      "move": "truck_lateral",
+      "motivation": "REVEAL",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "65mm extreme close-up focused on Zhur's frosted guard-fur tufts along her cheek and snout.",
+      "end_frame_desc": "65mm extreme close-up settled on her preserved retracted upper lip and sharp ivory milk canine and premolar teeth.",
+      "layers_fg_mg_bg": {
+        "fg": "Out-of-focus frost crystals along tucked forepaw claws in lower corner",
+        "mg": "Sculpted guard-fur ridges, preserved dark lip margin, and ivory milk teeth in tack-sharp focus",
+        "bg": "Softly blurred dark glacial slate and refracted blue-ice bokeh"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [
+        0.52,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.5
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S04",
+      "beat_id": "B1_FIFTY_SEVEN_THOUSAND_YEAR_PUP_DISCOVERY",
+      "scene_id": "SET_PERMAFROST_ICE_ALCOVE",
+      "t0": 10.7333,
+      "t1": 12.0333,
+      "dramatic_purpose": "Hold stillness on Zhur's complete curled head and crossed forepaws so 'All still there.' lands with quiet observational weight.",
+      "subject_id": "zhur_head_and_paws",
+      "subject_width_m": 0.24,
+      "shot_size": "MCU",
+      "camera_angle": "high_angle",
+      "lens_mm_equiv": 50,
+      "camera_pos_xyz": [
+        0.24,
+        0.52,
+        1.18
+      ],
+      "look_at_xyz": [
+        -0.06,
+        0.15,
+        0.03
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Locked 50mm high-angle medium close-up of Zhur's complete head, folded ear, closed eyelid, and keratin-clawed forepaws.",
+      "end_frame_desc": "Locked 50mm high-angle medium close-up holding quiet stillness as faint hoarfrost motes drift above her snout.",
+      "layers_fg_mg_bg": {
+        "fg": "Tucked keratin claws and frosted silt grain in lower foreground",
+        "mg": "Zhur's intact mummified head, muzzle, and shoulder pelage",
+        "bg": "Translucent glacial blue-ice wall in soft background falloff"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [
+        0.48,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "held_stillness_beat": true
+    },
+    {
+      "id": "S05",
+      "beat_id": "B2_DEN_ROOF_COLLAPSE_ENTOMBMENT",
+      "scene_id": "SET_PLEISTOCENE_SUBTERRANEAN_DEN",
+      "t0": 12.0333,
+      "t1": 14.8333,
+      "dramatic_purpose": "Stage the sudden 240 Hz Newtonian permafrost-loess burrow roof collapse that instantaneously buried and sealed the seven-week-old pup away from decay.",
+      "subject_id": "living_pup_den_collapse",
+      "subject_width_m": 0.95,
+      "shot_size": "MS",
+      "camera_angle": "low_angle",
+      "lens_mm_equiv": 35,
+      "camera_pos_xyz": [
+        0.08,
+        0.42,
+        2.85
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.46,
+        -0.25
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Low burrow-level medium shot of the living seven-week-old wolf pup looking upward inside the root-lined earthen den as ceiling dust begins to trickle.",
+      "end_frame_desc": "Low burrow-level medium shot as 64 fractured frozen-silt and ice blocks plummet under 9.81 m/s^2 gravity to seal the foreground den arch in billowing earth dust.",
+      "layers_fg_mg_bg": {
+        "fg": "Collapsing angular permafrost earth blocks and root tendrils sealing the foreground arch",
+        "mg": "Living seven-week-old Beringian wolf pup curled inside the earthen chamber",
+        "bg": "Dark recessed permafrost burrow wall and fading sliver of polar sky"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "held_stillness_beat": true,
+      "rejected_alternative": "Rejected graphic crush close-up in favor of foreground arch blockage and earthen dust curtain, respecting forensic evidence of rapid intact burial."
+    },
+    {
+      "id": "S06",
+      "beat_id": "B3_WAIT_HAIR_ISOTOPE_SALMON_TWIST",
+      "scene_id": "SET_HAIR_ISOTOPE_FORENSICS",
+      "t0": 14.8333,
+      "t1": 16.8,
+      "dramatic_purpose": "Punctuate the -180 dBFS vacuum drop and 'Wait. Look at her hair.' with our single earned Vertigo dolly-zoom onto an illuminated Pleistocene guard hair igniting with #D95D39 marine nitrogen.",
+      "subject_id": "keratin_hair_shaft",
+      "subject_width_m": 0.16,
+      "shot_size": "MACRO",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 45,
+      "camera_pos_xyz": [
+        0.0,
+        0.28,
+        1.35
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.24,
+        0.0
+      ],
+      "move": "dolly_zoom",
+      "motivation": "EXPRESSIVE",
+      "ease": "easeOutQuart",
+      "start_frame_desc": "Wide-angle close proximity on stainless micro-forceps gripping a single imbricated Pleistocene wolf guard hair against dark glacial slate.",
+      "end_frame_desc": "Compressed telephoto framing keeping the glowing #D95D39 keratin isotope band constant in size while background ice facets loom inward.",
+      "layers_fg_mg_bg": {
+        "fg": "Polished stainless-steel micro-forceps tips holding the root end of the guard hair",
+        "mg": "Sculpted 3D imbricated keratin hair shaft with pulsing #D95D39 delta-15N dietary growth band",
+        "bg": "Refracted glacial prism facets compressing behind the focal plane"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S07",
+      "beat_id": "B3_WAIT_HAIR_ISOTOPE_SALMON_TWIST",
+      "scene_id": "SET_HAIR_ISOTOPE_FORENSICS",
+      "t0": 16.8,
+      "t1": 19.9,
+      "dramatic_purpose": "Contrast Zhur's marine-enriched hair isotope stream directly against terrestrial steppe bison (dimmed) versus spawning Yukon Chinook salmon (illuminated in #D95D39 vermilion).",
+      "subject_id": "salmon_vs_bison_isotope_foil",
+      "subject_width_m": 1.25,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 40,
+      "camera_pos_xyz": [
+        0.36,
+        0.62,
+        3.35
+      ],
+      "look_at_xyz": [
+        0.04,
+        0.34,
+        0.0
+      ],
+      "move": "truck_lateral",
+      "motivation": "RELATE",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "40mm medium shot showing the central glowing hair shaft flanked by a shadowed steppe bison skull on the right and a Chinook salmon on the left.",
+      "end_frame_desc": "40mm lateral truck settling on the crimson-and-silver Chinook salmon as #D95D39 delta-15N particles lock onto its spawning flank while the bison foil recedes into dark shadow.",
+      "layers_fg_mg_bg": {
+        "fg": "Central micro-forceps hair mount and #D95D39 isotope deflection arc",
+        "mg": "Sculpted crimson Chinook salmon illuminated on left vs dimmed Steppe Bison horn-skull foil on right",
+        "bg": "Sub-zero dark slate archive wall with faint glacial rim light"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.42,
+        0.52
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S08",
+      "beat_id": "B4_ICE_AGE_YUKON_RIVER_AND_VANISHED_LINEAGE_CLIMAX",
+      "scene_id": "SET_ICE_AGE_YUKON_RIVER_AND_RIDGE",
+      "t0": 19.9,
+      "t1": 21.8667,
+      "dramatic_purpose": "Bring Zhur alive at seven weeks old feeding on a freshly caught Chinook salmon on wet Klondike river cobbles with 240 Hz splash and pebble physics.",
+      "subject_id": "living_pup_feeding_salmon",
+      "subject_width_m": 0.62,
+      "shot_size": "MCU",
+      "camera_angle": "low_angle",
+      "lens_mm_equiv": 85,
+      "camera_pos_xyz": [
+        -0.38,
+        0.38,
+        3.45
+      ],
+      "look_at_xyz": [
+        -0.08,
+        0.22,
+        0.12
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Locked 85mm wildlife low-angle close-up of the living wolf pup bracing forepaws on wet gravel while tugging crimson Chinook salmon flesh.",
+      "end_frame_desc": "Locked 85mm wildlife close-up as the salmon tail jostles wet river cobbles and sends crisp water droplets glinting in 5600K polar sunlight.",
+      "layers_fg_mg_bg": {
+        "fg": "Out-of-focus wet glacial river cobbles and shimmering water surface in lower frame",
+        "mg": "Living seven-week-old Beringian wolf pup feeding on #D95D39 Chinook salmon on the gravel bar",
+        "bg": "Compressed rushing Klondike snowmelt current and sunlit spruce bank bokeh"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [
+        0.46,
+        0.54
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.54
+      ],
+      "held_stillness_beat": true
+    },
+    {
+      "id": "S09",
+      "beat_id": "B4_ICE_AGE_YUKON_RIVER_AND_VANISHED_LINEAGE_CLIMAX",
+      "scene_id": "SET_ICE_AGE_YUKON_RIVER_AND_RIDGE",
+      "t0": 21.8667,
+      "t1": 23.5667,
+      "dramatic_purpose": "Open into 100% HUD-free pure cinema revealing the tiny wolf pup feeding beside a vast braided Ice Age Yukon river framed by glaciated Klondike peaks.",
+      "subject_id": "yukon_river_valley_reveal",
+      "subject_width_m": 3.4,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 24,
+      "camera_pos_xyz": [
+        0.45,
+        1.35,
+        6.2
+      ],
+      "look_at_xyz": [
+        -0.05,
+        0.55,
+        -0.8
+      ],
+      "move": "crane_arc",
+      "motivation": "REVEAL",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "24mm river-bank framing of the wolf pup and crimson salmon beside rushing glacial shallows and driftwood.",
+      "end_frame_desc": "Elevated 24mm wide crane reveal placing the tiny pup and braided Klondike salmon river beneath towering snow-mantled Ice Age Yukon mountains.",
+      "layers_fg_mg_bg": {
+        "fg": "Weathered spruce deadfall log and frosted river boulders in lower foreground",
+        "mg": "Living wolf pup with Chinook salmon along the rushing turquoise-slate Klondike riverbank",
+        "bg": "Glaciated Pleistocene Yukon mountain range under crisp high-latitude sky"
+      },
+      "dof_mode": "deep",
+      "eye_trace_start_xy": [
+        0.48,
+        0.56
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S10",
+      "beat_id": "B4_ICE_AGE_YUKON_RIVER_AND_VANISHED_LINEAGE_CLIMAX",
+      "scene_id": "SET_ICE_AGE_YUKON_RIVER_AND_RIDGE",
+      "t0": 23.5667,
+      "t1": 27.1333,
+      "dramatic_purpose": "Stage the phylogenetic split in 100% HUD-free pure cinema: Beringian pup Zhur on a lower ice spur separated across a deep crevasse from a tall adult modern gray wolf.",
+      "subject_id": "beringian_vs_modern_wolf_ridge",
+      "subject_width_m": 2.2,
+      "shot_size": "MWS",
+      "camera_angle": "low_angle",
+      "lens_mm_equiv": 40,
+      "camera_pos_xyz": [
+        -0.28,
+        1.08,
+        5.85
+      ],
+      "look_at_xyz": [
+        0.04,
+        1.15,
+        -0.2
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Locked 40mm low-angle two-shot across a deep blue-ice crevasse: tiny Beringian pup on the left foreground spur and tall adult modern gray wolf on the higher right granite-ice ridge.",
+      "end_frame_desc": "Locked 40mm low-angle two-shot as polar wind sweeps snow mist through the crevasse separating the two distinct wolf lineages.",
+      "layers_fg_mg_bg": {
+        "fg": "Fractured blue-ice crevasse lip and blowing spindrift in lower frame",
+        "mg": "Left Beringian wolf pup spur separated by a chasm from the elevated right modern gray wolf ridge",
+        "bg": "Stark polar slate sky and distant Yukon icefield horizon"
+      },
+      "dof_mode": "deep",
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.54,
+        0.46
+      ],
+      "held_stillness_beat": true,
+      "rejected_alternative": "Rejected flat 2D family-tree diagram so the evolutionary separation plays out physically between sculpted 3D wolves across a real glacial chasm."
+    },
+    {
+      "id": "S11",
+      "beat_id": "B4_ICE_AGE_YUKON_RIVER_AND_VANISHED_LINEAGE_CLIMAX",
+      "scene_id": "SET_ICE_AGE_YUKON_RIVER_AND_RIDGE",
+      "t0": 27.1333,
+      "t1": 29.9667,
+      "dramatic_purpose": "Visualize 'Her line vanished. They did not.' as 36 crystalline ice blocks cleave off the ancient Beringian spur under 240 Hz gravity while camera pushes toward the enduring modern gray wolf.",
+      "subject_id": "modern_wolf_endures",
+      "subject_width_m": 0.95,
+      "shot_size": "MS",
+      "camera_angle": "low_angle",
+      "lens_mm_equiv": 50,
+      "camera_pos_xyz": [
+        0.22,
+        1.24,
+        4.35
+      ],
+      "look_at_xyz": [
+        0.38,
+        1.38,
+        -0.35
+      ],
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "50mm medium shot capturing the left Beringian ice spur fracturing and dropping into polar mist while the adult modern wolf stands steady on the right ridge.",
+      "end_frame_desc": "Tighter 50mm low-angle portrait of the adult modern gray wolf standing unbroken on solid granite-ice as warm breath vapor rises from its muzzle.",
+      "layers_fg_mg_bg": {
+        "fg": "Falling fractured blue-ice clade shards dropping into lower left chasm mist",
+        "mg": "Adult modern North American gray wolf standing firm on solid ridge rock",
+        "bg": "High-latitude polar sky clearing along the mountain crest"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [
+        0.54,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.5
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S12",
+      "beat_id": "B5_ALONE_IN_THE_DEN_INFINITE_LOOP",
+      "scene_id": "SET_PLEISTOCENE_SUBTERRANEAN_DEN",
+      "t0": 29.9667,
+      "t1": 32.0667,
+      "dramatic_purpose": "Deliver the quiet emotional gut-punch 'She was alone in that den.' by pulling back inside the quiet burrow to reveal empty earthen space where mother and littermates would have slept.",
+      "subject_id": "lone_pup_empty_burrow",
+      "subject_width_m": 0.55,
+      "shot_size": "MCU",
+      "camera_angle": "high_angle",
+      "lens_mm_equiv": 40,
+      "camera_pos_xyz": [
+        -0.04,
+        0.56,
+        1.62
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.16,
+        0.02
+      ],
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "Intimate 40mm high-angle view of the tiny wolf pup curling down onto her side in the dim burrow light.",
+      "end_frame_desc": "Wider burrow framing revealing the empty dirt floor around her solitary curled body while snow drifts past the distant tunnel mouth.",
+      "layers_fg_mg_bg": {
+        "fg": "Fine overhanging permafrost root fibers at upper frame margin",
+        "mg": "Solitary seven-week-old wolf pup curled in the exact posture of her mummified preservation",
+        "bg": "Empty dark earthen den floor and faint polar light at the distant burrow entrance"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.54
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S13",
+      "beat_id": "B5_ALONE_IN_THE_DEN_INFINITE_LOOP",
+      "scene_id": "SET_PERMAFROST_ICE_ALCOVE",
+      "t0": 32.0667,
+      "t1": 37.5,
+      "dramatic_purpose": "Match-cut from her solitary sleeping curl in the Ice Age den back to exact Frame-0 mummified stillness in Klondike blue ice for a <1.0 MAE seamless infinite loop.",
+      "subject_id": "zhur_mummy_loop_lock",
+      "subject_width_m": 0.46,
+      "shot_size": "MS",
+      "camera_angle": "high_angle",
+      "lens_mm_equiv": 35,
+      "camera_pos_xyz": [
+        -0.06,
+        0.78,
+        1.88
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.14,
+        0.02
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Exact Frame-0 high-angle medium study of mummified Zhur curled on frozen dark silt beside the 10 cm steel scale bar and blue-ice wedge wall.",
+      "end_frame_desc": "Exact Frame-0 geometry, lighting, and loop-locked katabatic frost motes closing the 57,000-year circle seamlessly into S01.",
+      "layers_fg_mg_bg": {
+        "fg": "Engraved 10 cm stainless metric scale bar and frosted silt rim at lower frame edge",
+        "mg": "Curled 41 cm mummified wolf pup Zhur resting on frozen Yukon peat-silt",
+        "bg": "Stratified Pleistocene blue-ice wedge crevasse wall catching 7200K polar skylight"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [
+        0.5,
+        0.54
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.54
+      ],
+      "held_stillness_beat": true
+    }
+  ],
+  "sound_dramaturgy": {
+    "silence_drop_timestamp_s": 14.823,
+    "silence_drop_duration_ms": 195,
+    "silence_drop_target_dbfs": -180,
+    "silence_dramatic_reason": "Complete digital Villeneuve vacuum right after the burrow roof collapse ('She died when her den roof collapsed.') so 'Wait. Look at her hair.' pivots the film from tragedy into forensic discovery.",
+    "protected_hud_free_climax_windows_s": [
+      [
+        21.867,
+        27.133
+      ]
+    ],
+    "foley_anchors": [
+      {
+        "t_s": 4.583,
+        "sound": "Pressurized hydraulic water-jet hiss-free low-mid surge and heavy wet permafrost mud slump impacts",
+        "motivates_visual": "Klondike hydraulic monitor stream dislodging 48 frozen mud clods in S02"
+      },
+      {
+        "t_s": 12.383,
+        "sound": "Deep subterranean earth crack, 55 Hz seismic sub-drop, and cascading frozen-loess block impacts",
+        "motivates_visual": "240 Hz cannon-es den roof arch failure and 64 falling earth blocks in S05"
+      },
+      {
+        "t_s": 15.183,
+        "sound": "Sub-bass 48 Hz harmonic pulse + crystalline glass resonance lock on 'Wait.'",
+        "motivates_visual": "Vertigo dolly-zoom onto illuminated #D95D39 keratin guard hair band in S06"
+      },
+      {
+        "t_s": 20.25,
+        "sound": "Crisp river gravel crunch and discrete low-splashing Klondike water droplets",
+        "motivates_visual": "Living seven-week-old wolf pup feeding on spawning Chinook salmon in S08"
+      },
+      {
+        "t_s": 27.483,
+        "sound": "Glacial ice-crevasse tension fracture and deep resonant ice-block drop",
+        "motivates_visual": "36 Beringian clade ice blocks cleaving off the left spur in S11"
+      }
+    ],
+    "musical_arc_summary": "4-act D-minor sub-Arctic score: sparse bowed contrabass and crystalline glass harmonics over Zhur's permafrost reveal (Act 1), tense tectonic pulse into the -180 dBFS vacuum drop (Act 2), open fifth cello + plucked acoustic warmth across the Ice Age Yukon salmon river and modern wolf ridge (Act 3), resolving to solitary solo cello harmonic matching Frame 0 (Act 4)."
+  }
+}
