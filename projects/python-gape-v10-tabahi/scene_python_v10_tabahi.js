@@ -578,10 +578,10 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
   // head reads as a separate object floating next to the coil.
   const swampNeck = (() => {
     const pts = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.055, 0.150, -0.010),
-      new THREE.Vector3(0.030, 0.255, 0.055),
-      new THREE.Vector3(0.020, 0.330, 0.130),
-      new THREE.Vector3(0.045, 0.352, 0.196),
+      new THREE.Vector3(0.055, 0.205, -0.030),
+      new THREE.Vector3(0.032, 0.330, 0.045),
+      new THREE.Vector3(0.024, 0.435, 0.135),
+      new THREE.Vector3(0.050, 0.492, 0.205),
     ]);
     const geo = new THREE.TubeGeometry(pts, 44, 0.052, 20, false);
     const neckAlbedo = pyTex.pythonAlbedo.clone();
@@ -659,7 +659,7 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
   // --------------------------------------------------------------------------
   const headRig = new THREE.Group();
   headRig.scale.setScalar(1.35);
-  headRig.position.set(0.045, 0.330, 0.170);
+  headRig.position.set(0.050, 0.480, 0.185);
   headRig.rotation.set(0.30, Math.PI * 1.06, 0.0);
   // Owned by the scene (not by `swamp`) so the same jaw rig can be re-staged for macro beats.
   scene.add(headRig);
@@ -1532,7 +1532,7 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       heroDeerPivot.visible = false;
     } else {
       headRig.scale.setScalar(1.55);
-      headRig.position.set(0.045, 0.330, 0.185);
+      headRig.position.set(0.050, 0.480, 0.200);
       headRig.rotation.set(0.34, Math.PI * 1.06, 0.0);
       heroDeerPivot.visible = false;
     }
