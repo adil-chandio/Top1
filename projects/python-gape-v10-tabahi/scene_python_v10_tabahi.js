@@ -314,34 +314,63 @@ function resamplePolyline(joints, count) {
 export async function createPythonTabahiWorldV10(renderer, timeline) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#0b141b');
-  scene.fog = new THREE.Fog('#22333c', 2.4, 26.0);
+  scene.fog = new THREE.Fog('#20313a', 1.05, 5.6);
 
   const wetlandEnv = createStudioSoftboxEnvV9(renderer, 'natural_overcast_swamp');
   const studioEnv = createStudioSoftboxEnvV9(renderer, 'biomech_studio');
   scene.environment = wetlandEnv;
 
   // Dawn key: low, warm, long shadows. This is the whole "sunrise on a swamp" look.
-  const sunLight = new THREE.DirectionalLight('#ffb877', 3.6);
-  sunLight.position.set(5.2, 2.1, -6.4);
+  // NOTE: a directional light's *direction* is what casts the look, but its *distance*
+  // sets the shadow texel density. The V9 benchmark key sat 2.2 m from the subject with a
+  // 4.4 m shadow frustum; V10 first parked it 8.4 m out with a 10.4 m frustum, which
+  // diluted every shadow into a 5x-coarser, flatter wrap. Pulled back in to match.
+  const sunLight = new THREE.DirectionalLight('#ffd9a8', 3.15);
+  sunLight.position.set(2.45, 1.90, -2.55);
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.set(2048, 2048);
-  sunLight.shadow.camera.near = 0.5;
-  sunLight.shadow.camera.far = 26.0;
-  const dCam = 5.2;
+  sunLight.shadow.camera.near = 0.3;
+  sunLight.shadow.camera.far = 16.0;
+  const dCam = 2.3;
   sunLight.shadow.camera.left = -dCam;
   sunLight.shadow.camera.right = dCam;
   sunLight.shadow.camera.top = dCam;
   sunLight.shadow.camera.bottom = -dCam;
-  sunLight.shadow.bias = -0.0006;
-  sunLight.shadow.normalBias = 0.02;
+  sunLight.shadow.bias = -0.0004;
+  sunLight.shadow.normalBias = 0.012;
   scene.add(sunLight);
 
-  const skyFill = new THREE.HemisphereLight('#9fc4d8', '#2a2118', 0.85);
+  // Fill must stay *under* the key or the whole frame goes milky. V9 used 0.7.
+  const skyFill = new THREE.HemisphereLight('#a7c9d9', '#33261a', 0.62);
   scene.add(skyFill);
 
-  const rimLight = new THREE.DirectionalLight('#78c8ff', 1.5);
-  rimLight.position.set(-4.0, 2.4, 5.0);
+  const rimLight = new THREE.DirectionalLight('#7fd7ff', 1.30);
+  rimLight.position.set(-2.1, 1.7, 2.7);
   scene.add(rimLight);
+
+  // ---- Surgical studio rig (B04/B05). A cyclorama wants a high, broad, cool-white key
+  // and a soft front fill, not a low warm dawn sun. Kept on the same object handles so
+  // the director can cross-fade rigs with the set instead of re-lighting per beat.
+  const studioKey = new THREE.DirectionalLight('#eaf4ff', 3.0);
+  studioKey.position.set(1.9, 3.4, 2.6);
+  studioKey.castShadow = true;
+  studioKey.shadow.mapSize.set(2048, 2048);
+  studioKey.shadow.camera.near = 0.3;
+  studioKey.shadow.camera.far = 16.0;
+  const sCam = 2.3;
+  studioKey.shadow.camera.left = -sCam;
+  studioKey.shadow.camera.right = sCam;
+  studioKey.shadow.camera.top = sCam;
+  studioKey.shadow.camera.bottom = -sCam;
+  studioKey.shadow.bias = -0.0004;
+  studioKey.shadow.normalBias = 0.012;
+  studioKey.visible = false;
+  scene.add(studioKey);
+
+  const studioFill = new THREE.DirectionalLight('#cfe2f2', 0.85);
+  studioFill.position.set(-1.4, 1.2, 3.2);
+  studioFill.visible = false;
+  scene.add(studioFill);
 
   const loader = createUniversalGltfLoaderV8(renderer);
   const [deerGltf, logGltf, treeGltf, shrubGltf, skullGltf, snakeRigGltf, snakeCoilGltf] = await Promise.all([
@@ -373,11 +402,11 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
   const hideMat = createOrganicTissueMaterialV9('reptile_dermal_scale', {
     map: pyTex.pythonAlbedo,
     normalMap: pyTex.pythonNormal,
-    normalScale: new THREE.Vector2(1.6, 1.6),
-    color: '#f4eee1',
-    roughness: 0.30,
-    clearcoat: 0.62,
-    clearcoatRoughness: 0.20,
+    normalScale: new THREE.Vector2(1.9, 1.9),
+    color: '#fdfdf7',
+    roughness: 0.26,
+    clearcoat: 0.70,
+    clearcoatRoughness: 0.16,
     side: THREE.DoubleSide,
   });
   pyTex.pythonAlbedo.repeat.set(3.2, 1.5);
@@ -596,10 +625,10 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
       map: neckAlbedo,
       normalMap: neckNormal,
       normalScale: new THREE.Vector2(1.5, 1.5),
-      color: '#efe3c6',
-      roughness: 0.34,
-      clearcoat: 0.55,
-      clearcoatRoughness: 0.24,
+      color: '#fdfdf7',
+      roughness: 0.27,
+      clearcoat: 0.68,
+      clearcoatRoughness: 0.17,
     }));
     mesh.castShadow = true;
     mesh.receiveShadow = true;
@@ -632,10 +661,10 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
       map: coilAlbedo,
       normalMap: coilNormal,
       normalScale: new THREE.Vector2(1.5, 1.5),
-      color: '#efe3c6',
-      roughness: 0.34,
-      clearcoat: 0.55,
-      clearcoatRoughness: 0.24,
+      color: '#fdfdf7',
+      roughness: 0.27,
+      clearcoat: 0.68,
+      clearcoatRoughness: 0.17,
       side: THREE.DoubleSide,
     });
     coilMesh = new THREE.Mesh(tubeGeo, coilMat);
@@ -676,12 +705,12 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
 
   const mucosaMat = createOrganicTissueMaterialV9('oral_mucosa_wet', {
     map: pyTex.mucosaTex,
-    color: '#4a1018',
-    roughness: 0.34,
-    clearcoat: 0.72,
-    clearcoatRoughness: 0.12,
+    color: '#6e1a24',
+    roughness: 0.30,
+    clearcoat: 0.78,
+    clearcoatRoughness: 0.10,
   });
-  const boneMat = createOrganicTissueMaterialV9('ivory_bone', { color: '#f2ead6', roughness: 0.22, clearcoat: 0.7 });
+  const boneMat = createOrganicTissueMaterialV9('ivory_bone', { color: '#e4d9bf', roughness: 0.28, clearcoat: 0.62 });
   const eyeMat = createOrganicTissueMaterialV9('wet_cornea_eye', { color: '#8a5a12' });
   const pupilMat = new THREE.MeshBasicMaterial({ color: '#050303' });
 
@@ -1035,16 +1064,19 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
     const domeGeo = new THREE.SphereGeometry(9.0, 44, 26);
     const p = domeGeo.attributes.position;
     const cols = new Float32Array(p.count * 3);
-    // Dark macro room: the subject is lit, the room falls away. This is what premium macro
-    // photography looks like and it also stops the seam geometry from being legible.
-    const cLow = new THREE.Color('#1b2422');
-    const cMid = new THREE.Color('#33443f');
-    const cTop = new THREE.Color('#080d10');
+    // Dark macro room: the subject is lit, the room falls away. V9's benchmark room was
+    // #0c151c / #20313a with a dense near-fog; V10's first pass lifted that to a flat
+    // teal wash and destroyed both the blacks and the saturation. These values put the
+    // room back under the subject: deep near-black at the base, a cold slate band at the
+    // horizon, and true black overhead.
+    const cLow = new THREE.Color('#050a0d');
+    const cMid = new THREE.Color('#16242b');
+    const cTop = new THREE.Color('#020507');
     const tmp = new THREE.Color();
     for (let i = 0; i < p.count; i++) {
       const y = Math.max(0.0, p.getY(i) / 9.0);
-      if (y < 0.30) tmp.copy(cLow).lerp(cMid, y / 0.30);
-      else tmp.copy(cMid).lerp(cTop, Math.pow((y - 0.30) / 0.70, 0.85));
+      if (y < 0.16) tmp.copy(cLow).lerp(cMid, Math.pow(y / 0.16, 0.75));
+      else tmp.copy(cMid).lerp(cTop, Math.pow((y - 0.16) / 0.84, 0.62));
       cols[i * 3] = tmp.r; cols[i * 3 + 1] = tmp.g; cols[i * 3 + 2] = tmp.b;
     }
     domeGeo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
@@ -1061,7 +1093,7 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
     const hazeGeo = new THREE.CircleGeometry(8.6, 56).rotateX(-Math.PI * 0.5);
     const haze = new THREE.Mesh(
       hazeGeo,
-      new THREE.MeshBasicMaterial({ color: '#4a5a52', transparent: true, opacity: 0.55, depthWrite: false, fog: false })
+      new THREE.MeshBasicMaterial({ color: '#0d171c', transparent: true, opacity: 0.82, depthWrite: false, fog: false })
     );
     haze.position.set(0, -0.055, -0.16);
     haze.renderOrder = -9;
@@ -1210,8 +1242,8 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
   studio.visible = false;
   scene.add(studio);
   const studioStage = createDocumentaryStageSetV9('surgical_biomech_studio', {
-    wallHex: '#123043',
-    tableHex: '#11161c',
+    wallHex: '#12364a',
+    tableHex: '#1b222a',
   });
   studio.add(studioStage.group);
 
@@ -1413,6 +1445,10 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
     studioStage,
     envs: { wetlandEnv, studioEnv },
     sunLight,
+    swampKey: sunLight,
+    swampRim: rimLight,
+    studioKey,
+    studioFill,
   };
 }
 
@@ -1537,6 +1573,15 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       heroDeerPivot.visible = false;
     }
     world.scene.environment = inStudio ? world.envs.studioEnv : world.envs.wetlandEnv;
+
+    // The surgical stage is a lit room, not a dawn landscape. The swamp key is low and
+    // warm from behind; under it the cyclorama goes to mud. Swap the rig with the set.
+    if (world.studioKey) {
+      world.studioKey.visible = inStudio;
+      world.studioFill.visible = inStudio;
+      world.swampKey.visible = !inStudio;
+      world.swampRim.visible = !inStudio;
+    }
 
     // ======================= PHYSICS SOLVES (always running) =================
     // Coil pressure: 0 at the reveal, ramps to the kill, releases at the pullback.
@@ -1732,11 +1777,11 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       badgeMetric = 'DAWN · COIL LOADING';
       spec = {
         mode: 'low_angle_scale_monument',
-        focalStart: 32,
-        posStart: new THREE.Vector3(1.62, 0.60, 1.44),
-        posEnd: new THREE.Vector3(1.36, 0.52, 1.20),
-        targetStart: new THREE.Vector3(0.09, 0.34, 0.20),
-        targetEnd: new THREE.Vector3(0.06, 0.32, 0.18),
+        focalStart: 38,
+        posStart: new THREE.Vector3(1.12, 0.400, 0.99),
+        posEnd: new THREE.Vector3(0.95, 0.350, 0.84),
+        targetStart: new THREE.Vector3(0.06, 0.330, 0.16),
+        targetEnd: new THREE.Vector3(0.04, 0.315, 0.14),
         operatorMode: 'steadicam',
       };
     } else if (bid.startsWith('B02')) {
@@ -1745,10 +1790,10 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       spec = {
         mode: 'whip_pan_match',
         focalStart: 40,
-        posA: new THREE.Vector3(1.48, 0.62, 1.30),
-        posB: new THREE.Vector3(0.86, 0.48, 0.76),
-        targetA: new THREE.Vector3(0.10, 0.36, 0.20),
-        targetB: new THREE.Vector3(0.03, 0.34, 0.12),
+        posA: new THREE.Vector3(1.22, 0.520, 1.07),
+        posB: new THREE.Vector3(0.98, 0.455, 0.86),
+        targetA: new THREE.Vector3(0.07, 0.370, 0.18),
+        targetB: new THREE.Vector3(0.03, 0.355, 0.11),
         whipWindow: [0.02, 0.28],
         operatorMode: 'steadicam',
         impacts: [{ timeSec: beat.t0 - 0.02, intensity: 1.0, decay: 5.0 }],
@@ -1758,11 +1803,11 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       badgeMetric = 'COIL PRESSURE: ' + Math.round(coilPressure * 100) + '%';
       spec = {
         mode: 'low_angle_scale_monument',
-        focalStart: 46,
-        posStart: new THREE.Vector3(1.00, 0.44, 0.92),
-        posEnd: new THREE.Vector3(0.80, 0.38, 0.74),
-        targetStart: new THREE.Vector3(0.05, 0.28, 0.08),
-        targetEnd: new THREE.Vector3(0.03, 0.26, 0.06),
+        focalStart: 54,
+        posStart: new THREE.Vector3(1.02, 0.395, 0.93),
+        posEnd: new THREE.Vector3(0.90, 0.355, 0.82),
+        targetStart: new THREE.Vector3(0.04, 0.300, 0.07),
+        targetEnd: new THREE.Vector3(0.02, 0.285, 0.05),
         operatorMode: 'macro_slider',
       };
       pinReveal = { pin: pins.pinLoop, pos: new THREE.Vector3(0.18, 0.30, 0.16), window: [0.10, 0.34] };
@@ -1771,11 +1816,11 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       badgeMetric = 'FAILURES: ' + fracture.brokenCount + ' / 14';
       spec = {
         mode: 'infinite_medical_zoom',
-        focalStart: 44,
-        focalEnd: 82,
-        target: new THREE.Vector3(0.0, 0.30, 0.02),
-        offsetStart: new THREE.Vector3(1.35, 0.62, 1.45),
-        offsetEnd: new THREE.Vector3(0.72, 0.34, 0.80),
+        focalStart: 40,
+        focalEnd: 58,
+        target: new THREE.Vector3(0.0, 0.235, 0.02),
+        offsetStart: new THREE.Vector3(1.55, 0.70, 1.62),
+        offsetEnd: new THREE.Vector3(1.05, 0.480, 1.10),
         cutawayAuthoredAlpha: 0.0,
         operatorMode: 'macro_slider',
       };
@@ -1905,11 +1950,11 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       badgeMetric = 'COIL FORCE: PEAK';
       spec = {
         mode: 'whip_pan_match',
-        focalStart: 36,
-        posA: new THREE.Vector3(0.60, 0.20, 0.60),
-        posB: new THREE.Vector3(1.05, 0.32, 0.92),
-        targetA: new THREE.Vector3(0.04, 0.13, 0.10),
-        targetB: new THREE.Vector3(0.02, 0.18, 0.16),
+        focalStart: 42,
+        posA: new THREE.Vector3(0.78, 0.275, 0.74),
+        posB: new THREE.Vector3(1.18, 0.385, 1.05),
+        targetA: new THREE.Vector3(0.03, 0.150, 0.10),
+        targetB: new THREE.Vector3(0.02, 0.195, 0.15),
         whipWindow: [0.04, 0.30],
         operatorMode: 'steadicam',
         impacts: [{ timeSec: beat.t0 + 0.02, intensity: 1.0, decay: 4.0 }],
@@ -1919,11 +1964,11 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       badgeMetric = 'COIL DIAMETER: 0.62 M';
       spec = {
         mode: 'isometric_diorama_glide',
-        focalStart: 44,
-        posStart: new THREE.Vector3(1.28, 0.52, 1.16),
-        posEnd: new THREE.Vector3(1.72, 0.74, 1.56),
-        targetStart: new THREE.Vector3(0.10, 0.18, 0.14),
-        targetEnd: new THREE.Vector3(0.04, 0.14, 0.08),
+        focalStart: 48,
+        posStart: new THREE.Vector3(0.74, 0.315, 0.70),
+        posEnd: new THREE.Vector3(1.02, 0.425, 0.94),
+        targetStart: new THREE.Vector3(0.07, 0.205, 0.13),
+        targetEnd: new THREE.Vector3(0.03, 0.160, 0.08),
         operatorMode: 'steadicam',
       };
     } else {
@@ -1931,11 +1976,11 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       badgeMetric = 'STILL PUMPING';
       spec = {
         mode: 'infinite_medical_zoom',
-        focalStart: 60,
-        focalEnd: 92,
-        target: new THREE.Vector3(0.0, 0.046, 0.070),
-        offsetStart: new THREE.Vector3(0.62, 0.30, 0.72),
-        offsetEnd: new THREE.Vector3(0.40, 0.185, 0.470),
+        focalStart: 52,
+        focalEnd: 74,
+        target: new THREE.Vector3(0.0, 0.052, 0.062),
+        offsetStart: new THREE.Vector3(0.44, 0.225, 0.510),
+        offsetEnd: new THREE.Vector3(0.300, 0.150, 0.355),
         cutawayAuthoredAlpha: 0.0,
         operatorMode: 'macro_slider',
       };
