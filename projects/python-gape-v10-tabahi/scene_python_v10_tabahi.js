@@ -1183,6 +1183,7 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
     const neck = new THREE.Mesh(geo, headMat);
     neck.castShadow = true;
     neck.receiveShadow = true;
+    neck.name = 'heroNeck';
     headRig.add(neck);
   }
 
@@ -1511,6 +1512,10 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       bid.startsWith('B09') || bid.startsWith('B10') || bid.startsWith('B11') ||
       bid.startsWith('B12') || bid.startsWith('B13') || bid.startsWith('B16');
     swamp.visible = !inStudio && !inHero;
+    // The long tapered neck is authored for the macro set only; in the wide set the head is met
+    // by the swamp neck coming up out of the coil.
+    const heroNeckObj = headRig.getObjectByName('heroNeck');
+    if (heroNeckObj) heroNeckObj.visible = inHero;
     studio.visible = inStudio;
     hero.visible = inHero;
 
