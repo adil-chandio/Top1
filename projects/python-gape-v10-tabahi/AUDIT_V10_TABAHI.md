@@ -230,5 +230,24 @@ Every one of these was found by rendering and looking, not by reading code:
 
 ---
 
-*Audit produced against `a31b96a`. Render: 1560 frames, `--workers 1 --chunk 120`,
-`verify_imax_mp4(..., expected_frames=1560)`.*
+| 15 | skull cropped out of frame in B01–B03 (head raised to y 0.48) | all swamp cameras re-authored for the new head height |
+| 16 | rib-cage studio beat blown to pure white | bone albedo `#efe2c8` → `#b8a184`, roughness 0.34 → 0.48, envMapIntensity 0.35; B04/B05 lenses pulled to ≥ 0.7 m |
+
+## 7. Final master (verified)
+
+Sources frozen at `246447b`. Render: 1560 frames, `--workers 1 --chunk 120`, 13 chunks.
+
+| Check | Result |
+|---|---|
+| decodes | **1560 / 1560** frames |
+| container | H.264 High, 1920×1080, 30 fps, 52.00 s, AAC 320 kb/s 48 kHz |
+| file | **71.00 MiB** (`Python-Gape-V10-Tabahi.mp4`) |
+| A/B spikes | **0** |
+| integrated loudness | **−14.1 LUFS** |
+| true peak | **−1.5 dBFS** |
+| min luma | 59.8 (no crushed blacks) |
+| 16-beat cut list | all 16 cut points present, 0 false positives |
+
+Every one of the 16 beats was individually decoded and inspected at 1080p before
+sign-off (B01 swamp coil → B16 payoff), plus the two chunk-boundary plates that
+had failed in earlier runs.
