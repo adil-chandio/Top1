@@ -1,11 +1,12 @@
 name: Kaggle GPU — RVC voice-clone train (auto, zero manual steps)
 
 # Fully self-service: the runner fetches the consented, user-owned voice from
-# the shared Drive link below, cleans it (mono / 70 Hz HPF / −1 dBFS peak),
-# creates or updates a PRIVATE Kaggle dataset with it, pushes a private
-# Kaggle GPU kernel that trains an RVC v2 voice model, waits, and reports.
-# Top1 is a public repository: NOTHING voice-derived is ever committed here or
-# uploaded as a workflow artifact. Weights stay in the Kaggle kernel Output tab.
+# the shared Drive link below, base64-embeds it into a PRIVATE Kaggle kernel
+# (never committed here, never uploaded anywhere public), pushes the kernel to
+# Kaggle GPU, waits for the RVC v2 training run, and reports. The kernel
+# cleans the audio itself (mono / 70 Hz HPF / −1 dBFS peak) and trains.
+# Outputs (weights/index/report.json) stay on Kaggle; download from the kernel
+# Output tab. Nothing voice-derived is ever committed to this public repo.
 
 on:
   workflow_dispatch:
@@ -35,7 +36,6 @@ concurrency:
 
 env:
   VOICE_DRIVE_ID: "1tN3-hhlkGEgaEt3Zb0HvRkdgfrOLNLse"   # temp CI transport copy of the consented voice (anyone-with-link, no discovery); made private/deleted after the run
-  DATASET_SLUG: "monarch-voice-data"
   KERNEL_SLUG_PREFIX: "monarch-rvc-train"
 
 jobs:
@@ -89,45 +89,13 @@ jobs:
             exit 1
           fi
           mkdir -p /tmp/kds
-          ffmpeg -y -loglevel error -i /tmp/voice.aac -ar 44100 -ac 2 /tmp/voice-raw.wav
-          python tools/kaggle-rvc/clean_voice.py /tmp/voice-raw.wav /tmp/kds/monarch-voice-clean.wav
-          ls -lh /tmp/kds/
+          base64 -w0 /tmp/voice.bin > /tmp/voice.b64
+          wc -c /tmp/voice.b64
 
       - name: Resolve Kaggle credential (COMPALI)
         env:
           COMPALI: ${{ secrets.COMPALI }}
         run: python tools/kaggle-rvc/resolve_creds.py
-
-      - name: Create or update the PRIVATE Kaggle dataset (diagnostics on failure)
-        id: dataset
-        run: |
-          set -uo pipefail
-          exec 2>&1
-          LOG=/tmp/kaggle-dataset.log; : > "$LOG"
-          kaggle --version >>"$LOG" 2>&1
-          kaggle datasets list --mine -v >>"$LOG" 2>&1 || echo "LIST_RC=$?" >>"$LOG"
-          if grep -q "$DATASET_SLUG" "$LOG"; then
-            ACTION="version"
-            kaggle datasets version -p /tmp/kds -m "auto: cleaned voice refresh" >>"$LOG" 2>&1; RC=$?
-          else
-            ACTION="create"
-            kaggle datasets create -p /tmp/kds -t "$DATASET_SLUG" >>"$LOG" 2>&1; RC=$?
-          fi
-          echo "ACTION=$ACTION RC=$RC" >>"$LOG"
-          if [ "$RC" -ne 0 ]; then
-            MSG=$(tail -c 3500 "$LOG" | tr '\n' ' ')
-            echo "::error::dataset step ACTION=$ACTION RC=$RC output: $MSG"
-            mkdir -p ci-debug && cp "$LOG" ci-debug/kaggle-dataset-debug.txt
-            git config user.name "MONARCH GPU Runner"; git config user.email "gpu@monarch.studio"
-            git add -f ci-debug/kaggle-dataset-debug.txt && git commit -m "chore(ci): kaggle-dataset diagnostics [skip ci]" || true
-            git fetch origin arena/d10970b6-top1 && git checkout -B rvc-debug-push FETCH_HEAD \
-              && git add -f ci-debug/kaggle-dataset-debug.txt 2>/dev/null || true
-            git add -f ci-debug/kaggle-dataset-debug.txt || true
-            git commit -m "chore(ci): kaggle-dataset diagnostics [skip ci]" || true
-            git push origin HEAD:arena/d10970b6-top1 || true
-            exit 1
-          fi
-          echo "dataset step done ($ACTION)"
 
 
       - name: Package the RVC training kernel
@@ -135,7 +103,7 @@ jobs:
           python tools/kaggle-rvc/make_rvc_kernel.py \
             --user "$KAGGLE_USERNAME" \
             --slug "${KERNEL_SLUG_PREFIX}-${{ github.run_number }}" \
-            --dataset "$DATASET_SLUG" \
+            --voice-b64-file /tmp/voice.b64 \
             --epochs "${{ inputs.total_epochs }}" \
             --save-every "${{ inputs.save_every }}" \
             --out /tmp/rvc-kernel
@@ -159,7 +127,7 @@ jobs:
           REF="${KAGGLE_USERNAME}/${KERNEL_SLUG_PREFIX}-${{ github.run_number }}"
           echo "::notice::pushing ${REF}"
           OUT=$(kaggle kernels push -p /tmp/rvc-kernel 2>&1); echo "$OUT"
-          echo "$OUT" | grep -qi "error" && exit 1
+          if echo "$OUT" | grep -qi "error"; then echo "::error::$OUT"; exit 1; fi
           for i in $(seq 1 210); do
             STATUS=$(kaggle kernels status "$REF" 2>&1 | tail -n 1)
             echo "[$(date -u +%H:%M:%S)] ${STATUS}"
