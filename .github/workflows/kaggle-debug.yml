@@ -39,9 +39,10 @@ jobs:
           OUT=$(kaggle datasets create -p /tmp/probe 2>&1); RC=$?; printf 'create rc=%s bytes=%s\n' "$RC" "${#OUT}" >>/tmp/probe.log
           printf 'create out: %s\n' "$(echo "$OUT" | head -c 2000)" >>/tmp/probe.log
           echo "=== annotate head ===" | tee -a /tmp/probe.log
-          echo "::error::probe rc=$RC head: $(echo "$OUT" | head -c 100 | tr '\n' ' ')"
-          echo "::error::probe tail: $(echo "$OUT" | tail -c 100 | tr '\n' ' ')"
-          echo "PROBE_SUMMARY bytes=$(wc -c < /tmp/probe.log)"
+          echo "::error::probe bytes=${#OUT} rc=$RC: [$(echo "$OUT" | tr '\n' ' ' | head -c 90)]"
+          echo "::error::probe end: [$(echo "$OUT" | tr '\n' ' ' | tail -c 90)]"
+          echo "::error::list_out: [$(kaggle datasets list --mine 2>&1 | tr '\n' ' ' | head -c 200)]"
+          exit 1
       - name: Cleanup probe dataset if it was created
         if: always()
         run: |
