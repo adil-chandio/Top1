@@ -34,7 +34,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  VOICE_DRIVE_ID: "18THZ1R1_Yob3ujxwuC2pgPeXzpPEIXWq"   # user's own shared-with-link voice file; revoke share after use if desired
+  VOICE_DRIVE_ID: "1tN3-hhlkGEgaEt3Zb0HvRkdgfrOLNLse"   # temp CI transport copy of the consented voice (anyone-with-link, no discovery); made private/deleted after the run
   DATASET_SLUG: "monarch-voice-data"
   KERNEL_SLUG_PREFIX: "monarch-rvc-train"
 
