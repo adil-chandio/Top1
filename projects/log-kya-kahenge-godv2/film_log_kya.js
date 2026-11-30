@@ -1,5 +1,9 @@
 import * as THREE from 'three';
 import {
+  CinematicCurves,
+  evaluatePhysicalCameraRig,
+} from '/tools/monarch-v6-imax-sdk/index.js';
+import {
   drawGodV2SpatialCallout,
   drawGodV2KineticTypography,
   drawGodV2PosterCover,
@@ -9,199 +13,265 @@ import {
   TOTAL_FRAMES,
 } from './film_log_kya_world.js';
 
-export const SHOTS = [
-  { id: 'S01_CHHAT_RAIN_HOOK',             f0: 0,   f1: 41,   setId: 'SET_DESI_CHHAT_COURTYARD',   fov: 38, focusDist: 3.05, aperture: 0.0020 },
-  { id: 'S02_CHHAT_CHAI_SAWAL',            f0: 41,  f1: 118,  setId: 'SET_DESI_CHHAT_COURTYARD',   fov: 32, focusDist: 2.35, aperture: 0.0026 },
-  { id: 'S03_SHAADI_PUPPET_STAGE',         f0: 118, f1: 160,  setId: 'SET_SHAADI_PUPPET_STAGE',    fov: 40, focusDist: 3.45, aperture: 0.0018 },
-  { id: 'S04_FATHER_CHILD_DREAMS',         f0: 160, f1: 195,  setId: 'SET_FAMILY_STUDY_ROOM',      fov: 36, focusDist: 3.10, aperture: 0.0022 },
-  { id: 'S05_DECADES_CORRIDOR_WALK',       f0: 195, f1: 258,  setId: 'SET_DECADES_CLOCKWORK_HALL', fov: 40, focusDist: 3.55, aperture: 0.0018 },
-  { id: 'S06_SHADOW_LOG_POINTING',         f0: 258, f1: 326,  setId: 'SET_DECADES_CLOCKWORK_HALL', fov: 44, focusDist: 3.40, aperture: 0.0016 },
-  { id: 'S07_ELDER_REMBRANDT_EYES',        f0: 326, f1: 429,  setId: 'SET_DESI_CHHAT_COURTYARD',   fov: 28, focusDist: 1.82, aperture: 0.0032 },
-  { id: 'S08_SMOKED_MIRROR_VACUUM',        f0: 429, f1: 508,  setId: 'SET_VORONOI_MONOLITH_ARENA', fov: 36, focusDist: 3.85, aperture: 0.0020 },
-  { id: 'S09_VORONOI_SHATTER_BULLET_TIME', f0: 508, f1: 587,  setId: 'SET_VORONOI_MONOLITH_ARENA', fov: 42, focusDist: 3.45, aperture: 0.0018 },
-  { id: 'S10_SILENT_PHONE_2AM_HAND',       f0: 587, f1: 650,  setId: 'SET_DESI_CHHAT_COURTYARD',   fov: 32, focusDist: 1.55, aperture: 0.0030 },
-  { id: 'S11_3AM_BILLS_HEAD_IN_HANDS',     f0: 650, f1: 777,  setId: 'SET_FAMILY_STUDY_ROOM',      fov: 38, focusDist: 2.95, aperture: 0.0022 },
-  { id: 'S12_SOLITARY_MONSOON_RAIN',       f0: 777, f1: 860,  setId: 'SET_DESI_CHHAT_COURTYARD',   fov: 44, focusDist: 4.15, aperture: 0.0016 },
-  { id: 'S13_EMPTY_CHAIR_MOURNERS',        f0: 860, f1: 972,  setId: 'SET_DESI_CHHAT_COURTYARD',   fov: 34, focusDist: 2.85, aperture: 0.0024 },
-  { id: 'S14_JANAZAH_FAJR_INNA_LILLAHI',   f0: 972, f1: 1140, setId: 'SET_DESI_CHHAT_COURTYARD',   fov: 38, focusDist: 3.05, aperture: 0.0020 },
+export const SHOT_TEMPLATES = [
+  { id: 'S01_CHHAT_RAIN_HOOK',             f0: 0,   f1: 39,   setId: 'SET_DESI_CHHAT_COURTYARD',   fov: 38, aperture: 0.0019, breathe: 0.0040 },
+  { id: 'S02_CHHAT_CHAI_SAWAL',            f0: 39,  f1: 112,  setId: 'SET_DESI_CHHAT_COURTYARD',   fov: 32, aperture: 0.0024, breathe: 0.0045 },
+  { id: 'S03_SHAADI_PUPPET_STAGE',         f0: 112, f1: 154,  setId: 'SET_SHAADI_PUPPET_STAGE',    fov: 40, aperture: 0.0018, breathe: 0.0038 },
+  { id: 'S04_FATHER_CHILD_DREAMS',         f0: 154, f1: 188,  setId: 'SET_FAMILY_STUDY_ROOM',      fov: 36, aperture: 0.0021, breathe: 0.0042 },
+  { id: 'S05_DECADES_CORRIDOR_WALK',       f0: 188, f1: 246,  setId: 'SET_DECADES_CLOCKWORK_HALL', fov: 40, aperture: 0.0018, breathe: 0.0050 },
+  { id: 'S06_SHADOW_LOG_POINTING',         f0: 246, f1: 315,  setId: 'SET_DECADES_CLOCKWORK_HALL', fov: 43, aperture: 0.0016, breathe: 0.0055 },
+  { id: 'S07_ELDER_REMBRANDT_EYES',        f0: 315, f1: 414,  setId: 'SET_DESI_CHHAT_COURTYARD',   fov: 26, aperture: 0.0032, breathe: 0.0028 },
+  { id: 'S08_SMOKED_MIRROR_VACUUM',        f0: 414, f1: 492,  setId: 'SET_VORONOI_MONOLITH_ARENA', fov: 36, aperture: 0.0020, breathe: 0.0030 },
+  { id: 'S09_VORONOI_SHATTER_BULLET_TIME', f0: 492, f1: 557,  setId: 'SET_VORONOI_MONOLITH_ARENA', fov: 42, aperture: 0.0018, breathe: 0.0045 },
+  { id: 'S10_SILENT_PHONE_2AM_HAND',       f0: 557, f1: 612,  setId: 'SET_DESI_CHHAT_COURTYARD',   fov: 29, aperture: 0.0030, breathe: 0.0025 },
+  { id: 'S11_3AM_BILLS_HEAD_IN_HANDS',     f0: 612, f1: 727,  setId: 'SET_FAMILY_STUDY_ROOM',      fov: 37, aperture: 0.0022, breathe: 0.0052 },
+  { id: 'S12_SOLITARY_MONSOON_RAIN',       f0: 727, f1: 814,  setId: 'SET_DESI_CHHAT_COURTYARD',   fov: 43, aperture: 0.0016, breathe: 0.0040 },
+  { id: 'S13_EMPTY_CHAIR_MOURNERS',        f0: 814, f1: 910,  setId: 'SET_DESI_CHHAT_COURTYARD',   fov: 33, aperture: 0.0025, breathe: 0.0000 },
+  { id: 'S14_JANAZAH_FAJR_INNA_LILLAHI',   f0: 910, f1: 1140, setId: 'SET_DESI_CHHAT_COURTYARD',   fov: 38, aperture: 0.0020, breathe: 0.0000 },
 ];
 
-// 6 GOD V2 Dual-FBO Shader Seam Transitions (`Modes 1..6` in `god_v2_postfx_sdk.js`)
-export const SEAM_TRANSITIONS = [
-  { cutFrame: 118, halfSpan: 5, mode: 1, outIdx: 1,  inIdx: 2,  whipDir: [1.0, 0.0] }, // Whip-Shear + Kodak 2383 Halation into Shaadi!
-  { cutFrame: 195, halfSpan: 5, mode: 2, outIdx: 3,  inIdx: 4,  zoomSign: 1.0 },       // Z-Depth Radial Tunnel Punch into Decades Corridor!
-  { cutFrame: 429, halfSpan: 5, mode: 3, outIdx: 6,  inIdx: 7 },                       // Crystalline Luma Melt into Smoked Mirror!
-  { cutFrame: 508, halfSpan: 4, mode: 5, outIdx: 7,  inIdx: 8 },                       // Time-Shatter Voronoi Prism Wipe!
-  { cutFrame: 650, halfSpan: 5, mode: 4, outIdx: 9,  inIdx: 10 },                      // Vertical Gravity Crush into 3AM Bills!
-  { cutFrame: 860, halfSpan: 7, mode: 6, outIdx: 11, inIdx: 12, flashTint: 0xffcf86 }, // Tear-Film Bokeh Dissolve into Empty Chair!
-];
+export function buildShotsAndSeams(voiceLock = null) {
+  const shots = SHOT_TEMPLATES.map((tpl, idx) => {
+    const vlShot = voiceLock && voiceLock.shots && voiceLock.shots[idx];
+    return {
+      ...tpl,
+      f0: vlShot ? vlShot.f0 : tpl.f0,
+      f1: vlShot ? vlShot.f1 : tpl.f1,
+    };
+  });
 
-export function findShotIndex(frame) {
-  const f = THREE.MathUtils.clamp(frame, 0, TOTAL_FRAMES - 1);
-  for (let i = 0; i < SHOTS.length; i++) {
-    if (f >= SHOTS[i].f0 && f < SHOTS[i].f1) return i;
-  }
-  return SHOTS.length - 1;
+  // 6 GOD V2 Dual-FBO Shader Seam Transitions (`Modes 1..6` in `god_v2_postfx_sdk.js`)
+  const seams = [
+    { cutFrame: shots[2].f0,  halfSpan: 5, mode: 1, outIdx: 1,  inIdx: 2,  whipDir: [1.0, 0.0] },
+    { cutFrame: shots[4].f0,  halfSpan: 5, mode: 2, outIdx: 3,  inIdx: 4,  zoomSign: 1.0 },
+    { cutFrame: shots[7].f0,  halfSpan: 5, mode: 3, outIdx: 6,  inIdx: 7 },
+    { cutFrame: shots[8].f0,  halfSpan: 4, mode: 5, outIdx: 7,  inIdx: 8 },
+    { cutFrame: shots[10].f0, halfSpan: 5, mode: 4, outIdx: 9,  inIdx: 10 },
+    { cutFrame: shots[12].f0, halfSpan: 7, mode: 6, outIdx: 11, inIdx: 12, flashTint: 0xffcf86 },
+  ];
+
+  return { shots, seams };
 }
 
-export function computeShotCamera(shotIdx, frame) {
-  const shot = SHOTS[shotIdx];
-  const u = THREE.MathUtils.clamp((frame - shot.f0) / Math.max(1, shot.f1 - shot.f0 - 1), 0, 1);
-  const su = u * u * (3 - 2 * u);
+export function findShotIndex(shots, frame, totalFrames = TOTAL_FRAMES) {
+  const f = THREE.MathUtils.clamp(frame, 0, totalFrames - 1);
+  for (let i = 0; i < shots.length; i++) {
+    if (f >= shots[i].f0 && f < shots[i].f1) return i;
+  }
+  return shots.length - 1;
+}
 
-  const pos = new THREE.Vector3();
-  const look = new THREE.Vector3();
+export function computeShotCamera(shots, shotIdx, frame, impacts = [], totalFrames = TOTAL_FRAMES) {
+  const shot = shots[shotIdx];
+  const u = THREE.MathUtils.clamp((frame - shot.f0) / Math.max(1, shot.f1 - shot.f0 - 1), 0, 1);
+
+  const basePos = new THREE.Vector3();
+  const baseLook = new THREE.Vector3();
+  const focusTarget = new THREE.Vector3();
   let fov = shot.fov;
+  let rollDeg = 0.0;
 
   switch (shot.id) {
     case 'S01_CHHAT_RAIN_HOOK': {
-      // Exact Frame 0 canonical anchor: [0.42, 1.36, 3.12] -> [0.0, 1.04, 0.05]
-      const snap = 1.0 - Math.pow(1.0 - u, 2.4);
-      pos.set(
-        THREE.MathUtils.lerp(0.42, 0.06, snap),
-        THREE.MathUtils.lerp(1.36, 1.26, snap),
-        THREE.MathUtils.lerp(3.12, 2.38, snap)
+      // Exact Frame 0 canonical anchor: [0.42, 1.36, 3.12] -> [0.0, 0.92, 0.22]
+      // Clearly frames the Elder Father's forward-draped knees, cream Shalwar Kameez, Sadri waistcoat & steaming chai!
+      const e = CinematicCurves.outOfCut(u);
+      basePos.set(
+        THREE.MathUtils.lerp(0.42, 0.08, e),
+        THREE.MathUtils.lerp(1.36, 1.20, e),
+        THREE.MathUtils.lerp(3.12, 2.46, e)
       );
-      look.set(0.0, THREE.MathUtils.lerp(1.04, 1.12, snap), 0.08);
+      baseLook.set(0.0, THREE.MathUtils.lerp(0.92, 0.96, e), THREE.MathUtils.lerp(0.22, 0.26, e));
+      focusTarget.set(0.0, 0.98, 0.24);
       break;
     }
     case 'S02_CHHAT_CHAI_SAWAL': {
-      // Over-the-chai-table 38mm framing: steaming chai cup in lower-right foreground, Elder Father on left!
-      pos.set(
-        THREE.MathUtils.lerp(0.96, 0.80, su),
-        THREE.MathUtils.lerp(0.92, 0.96, su),
-        THREE.MathUtils.lerp(2.14, 1.94, su)
+      // Over-the-steaming-chai-table medium portrait: hot chai wisps in right FG, Father seated anatomically on left!
+      const e = CinematicCurves.inShot(u);
+      basePos.set(
+        THREE.MathUtils.lerp(0.92, 0.76, e),
+        THREE.MathUtils.lerp(0.96, 1.00, e),
+        THREE.MathUtils.lerp(2.26, 2.02, e)
       );
-      look.set(0.18, 0.86, 0.42);
+      baseLook.set(0.18, 0.82, 0.44);
+      focusTarget.set(0.06, 0.94, 0.26);
       break;
     }
     case 'S03_SHAADI_PUPPET_STAGE': {
-      // Starts framing Groom & Bride seated on crimson velvet sofa, tilts up to expose overhead brass strings & giant pointing hands!
-      pos.set(
-        THREE.MathUtils.lerp(-0.24, 0.22, su),
-        THREE.MathUtils.lerp(1.18, 1.48, su),
-        THREE.MathUtils.lerp(3.48, 3.18, su)
+      // Starts framing Groom & Bride seated anatomically on the crimson bridal sofa, tilts up to expose overhead strings & giant hands!
+      const e = CinematicCurves.inShot(u);
+      basePos.set(
+        THREE.MathUtils.lerp(-0.22, 0.18, e),
+        THREE.MathUtils.lerp(1.24, 1.54, e),
+        THREE.MathUtils.lerp(3.62, 3.28, e)
       );
-      look.set(0.0, THREE.MathUtils.lerp(1.24, 1.72, su), -0.26);
+      baseLook.set(0.0, THREE.MathUtils.lerp(1.18, 1.72, e), -0.22);
+      focusTarget.set(0.0, 1.24, -0.24);
       break;
     }
     case 'S04_FATHER_CHILD_DREAMS': {
-      // Warm Desi study room framing boxed guitar/trunk in left FG & Father guiding his seated Son at the desk!
-      pos.set(
-        THREE.MathUtils.lerp(-0.52, -0.32, su),
-        THREE.MathUtils.lerp(1.24, 1.18, su),
-        THREE.MathUtils.lerp(3.15, 2.82, su)
+      // Warm Desi study room: boxed guitar/trunk in FG, Father's hand on his seated Schoolboy Son's shoulder!
+      const e = CinematicCurves.arrive(u);
+      basePos.set(
+        THREE.MathUtils.lerp(-0.56, -0.34, e),
+        THREE.MathUtils.lerp(1.26, 1.18, e),
+        THREE.MathUtils.lerp(3.18, 2.84, e)
       );
-      look.set(-0.04, 0.92, -0.18);
+      baseLook.set(-0.04, 0.90, -0.24);
+      focusTarget.set(-0.04, 0.98, -0.38);
       break;
     }
     case 'S05_DECADES_CORRIDOR_WALK': {
       // Tracking ahead of walking Father down the sandstone colonnade while 2.5m Roman clock hands spin behind!
-      pos.set(
-        THREE.MathUtils.lerp(0.62, -0.38, su),
-        THREE.MathUtils.lerp(1.38, 1.32, su),
-        THREE.MathUtils.lerp(3.55, 3.85, su)
+      const e = CinematicCurves.travel(u);
+      basePos.set(
+        THREE.MathUtils.lerp(0.58, -0.36, e),
+        THREE.MathUtils.lerp(1.36, 1.30, e),
+        THREE.MathUtils.lerp(3.55, 3.85, e)
       );
-      look.set(0.0, 1.24, -0.45);
+      baseLook.set(0.0, 1.18, -0.35);
+      focusTarget.set(0.0, 1.24, 0.0);
       break;
     }
     case 'S06_SHADOW_LOG_POINTING': {
-      // Low wide diagonal push revealing all 4 pointing "Log" figures encircling the bowed Father!
-      pos.set(
-        THREE.MathUtils.lerp(-0.58, 0.42, su),
-        THREE.MathUtils.lerp(1.02, 1.12, su),
-        THREE.MathUtils.lerp(3.65, 3.18, su)
+      // Low wide diagonal push with slight psychological Dutch tension (-1.8 deg) as 4 "Log" figures point inward!
+      const e = CinematicCurves.inShot(u);
+      basePos.set(
+        THREE.MathUtils.lerp(-0.56, 0.40, e),
+        THREE.MathUtils.lerp(1.04, 1.12, e),
+        THREE.MathUtils.lerp(3.68, 3.22, e)
       );
-      look.set(0.0, 1.12, -0.22);
+      baseLook.set(0.0, 1.08, -0.18);
+      focusTarget.set(0.0, 1.18, 0.25);
+      rollDeg = THREE.MathUtils.lerp(-1.8, 0.8, e);
       break;
     }
     case 'S07_ELDER_REMBRANDT_EYES': {
-      // Intimate 85mm Deakins Rembrandt portrait as Elder Father lifts his weathered eyes straight into the lens!
-      pos.set(
-        THREE.MathUtils.lerp(0.18, -0.06, su),
-        THREE.MathUtils.lerp(1.26, 1.30, su),
-        THREE.MathUtils.lerp(1.96, 1.74, su)
+      // Intimate 85mm (fov=26) Deakins Rembrandt portrait as Elder Father lifts his weathered eyes straight into the lens!
+      const e = CinematicCurves.intoCut(u);
+      basePos.set(
+        THREE.MathUtils.lerp(0.16, -0.04, e),
+        THREE.MathUtils.lerp(1.16, 1.20, e),
+        THREE.MathUtils.lerp(2.04, 1.80, e)
       );
-      look.set(0.0, 1.24, 0.26);
+      baseLook.set(0.0, 1.12, 0.20);
+      focusTarget.set(0.0, 1.16, 0.20);
       break;
     }
     case 'S08_SMOKED_MIRROR_VACUUM': {
-      // Architectural reveal: backlit Father facing the thin dark smoked-obsidian mirror in brass arch as gold cracks ignite!
-      pos.set(
-        THREE.MathUtils.lerp(-0.58, -0.22, su),
-        THREE.MathUtils.lerp(1.42, 1.52, su),
-        THREE.MathUtils.lerp(5.45, 4.78, su)
+      // Backlit Father facing the thin dark smoked-obsidian mirror in brass arch as molten gold veins build into silence!
+      const e = CinematicCurves.intoCut(u);
+      basePos.set(
+        THREE.MathUtils.lerp(-0.58, -0.22, e),
+        THREE.MathUtils.lerp(1.42, 1.50, e),
+        THREE.MathUtils.lerp(5.45, 4.78, e)
       );
-      look.set(0.0, 1.38, 0.15);
+      baseLook.set(0.08, 1.34, 0.22);
+      focusTarget.set(0.0, 1.40, 0.0);
       break;
     }
     case 'S09_VORONOI_SHATTER_BULLET_TIME': {
-      // 75-degree Bullet-Time orbital sweep past all 36 flying dark mirror & gold shards + brass arch!
-      const ang = THREE.MathUtils.lerp(-0.38, 0.82, su);
-      const rad = THREE.MathUtils.lerp(4.95, 5.45, su);
-      pos.set(Math.sin(ang) * rad, THREE.MathUtils.lerp(1.52, 1.72, su), Math.cos(ang) * rad);
-      look.set(0.0, 1.42, 0.0);
+      // 75-degree Bullet-Time orbital sweep past all 36 flying dark mirror & gold shards + physical shatter shake!
+      const e = CinematicCurves.outOfCut(u);
+      const ang = THREE.MathUtils.lerp(-0.36, 0.80, e);
+      const rad = THREE.MathUtils.lerp(4.92, 5.42, e);
+      basePos.set(Math.sin(ang) * rad, THREE.MathUtils.lerp(1.50, 1.70, e), Math.cos(ang) * rad);
+      baseLook.set(0.0, 1.38, 0.0);
+      focusTarget.set(0.0, 1.42, 0.0);
       break;
     }
     case 'S10_SILENT_PHONE_2AM_HAND': {
-      // 2 AM veranda side-table: untouched smartphone, brass spectacles, water glass & 2 empty cane chairs behind!
-      pos.set(
-        THREE.MathUtils.lerp(-0.56, 0.12, su),
-        THREE.MathUtils.lerp(1.16, 1.24, su),
-        THREE.MathUtils.lerp(2.18, 2.34, su)
+      // Wong Kar-Wai 2 AM tabletop insert: silent smartphone, folded brass spectacles & stone-cold chai cup!
+      const e = CinematicCurves.inShot(u);
+      basePos.set(
+        THREE.MathUtils.lerp(-0.54, 0.08, e),
+        THREE.MathUtils.lerp(1.10, 1.18, e),
+        THREE.MathUtils.lerp(2.06, 2.22, e)
       );
-      look.set(-0.18, 0.68, 0.42);
+      baseLook.set(-0.20, 0.64, 0.56);
+      focusTarget.set(-0.22, 0.62, 0.65);
       break;
     }
     case 'S11_3AM_BILLS_HEAD_IN_HANDS': {
-      // 3 AM Desi study: crashing 240Hz stones in brass scale on left (x=-0.54), Father head-in-hands on right (x=+0.22), walkers outside window!
-      pos.set(
-        THREE.MathUtils.lerp(-0.42, 0.12, su),
-        THREE.MathUtils.lerp(1.30, 1.22, su),
-        THREE.MathUtils.lerp(3.38, 2.98, su)
+      // 3 AM Desi study: crashing 240Hz stones in brass scale on left, Father anatomically seated head-in-hands on right!
+      const e = CinematicCurves.inShot(u);
+      basePos.set(
+        THREE.MathUtils.lerp(-0.40, 0.12, e),
+        THREE.MathUtils.lerp(1.26, 1.18, e),
+        THREE.MathUtils.lerp(3.32, 2.94, e)
       );
-      look.set(-0.08, 0.94, -0.18);
+      baseLook.set(-0.06, 0.88, -0.22);
+      focusTarget.set(0.18, 0.96, -0.32);
+      rollDeg = -1.2;
       break;
     }
     case 'S12_SOLITARY_MONSOON_RAIN': {
-      // High-wide Deakins monsoon courtyard pullback: lone standing Father upright on wet bricks surrounded by empty chairs!
-      pos.set(
-        THREE.MathUtils.lerp(0.05, 0.42, su),
-        THREE.MathUtils.lerp(2.18, 2.68, su),
-        THREE.MathUtils.lerp(3.95, 4.75, su)
+      // High-wide Deakins monsoon courtyard pullback: lone Father wrapped in Kashmiri shawl surrounded by empty chairs!
+      const e = CinematicCurves.travel(u);
+      basePos.set(
+        THREE.MathUtils.lerp(0.05, 0.40, e),
+        THREE.MathUtils.lerp(2.14, 2.64, e),
+        THREE.MathUtils.lerp(3.92, 4.72, e)
       );
-      look.set(0.0, 1.02, 0.20);
+      baseLook.set(0.0, 1.00, 0.22);
+      focusTarget.set(0.0, 1.18, 0.25);
       break;
     }
     case 'S13_EMPTY_CHAIR_MOURNERS': {
-      // Quiet morning after storm: empty wooden chair draped with his wool shawl, white-kurta mourners gathered behind!
-      pos.set(
-        THREE.MathUtils.lerp(-0.72, 0.18, su),
-        THREE.MathUtils.lerp(1.18, 1.26, su),
-        THREE.MathUtils.lerp(2.75, 2.55, su)
+      // Ozu low-horizon pillow shot of absence: empty wooden chair holding his folded shawl, 4 bowed mourners inside courtyard!
+      const e = CinematicCurves.settle(u);
+      basePos.set(
+        THREE.MathUtils.lerp(-0.48, 0.14, e),
+        THREE.MathUtils.lerp(1.24, 1.28, e),
+        THREE.MathUtils.lerp(2.92, 2.74, e)
       );
-      look.set(0.0, 0.78, -0.05);
+      baseLook.set(0.0, 0.88, -0.18);
+      focusTarget.set(0.06, 0.62, 0.28);
+      fov = 38;
       break;
     }
     case 'S14_JANAZAH_FAJR_INNA_LILLAHI':
     default: {
       // Reverent Fajr dawn crane over rose-covered Janazah bier + mosque horizon, converging in final 38f to exact Frame 0!
-      const loopT = THREE.MathUtils.smoothstep(frame, TOTAL_FRAMES - 40, TOTAL_FRAMES - 1);
-      const midX = THREE.MathUtils.lerp(0.36, -0.22, Math.min(1.0, u * 1.3));
-      const midY = THREE.MathUtils.lerp(1.48, 1.82, Math.min(1.0, u * 1.3));
-      const midZ = THREE.MathUtils.lerp(2.95, 3.25, Math.min(1.0, u * 1.3));
-      pos.set(
+      const loopT = THREE.MathUtils.smoothstep(frame, totalFrames - 40, totalFrames - 1);
+      const craneU = CinematicCurves.inShot(Math.min(1.0, u * 1.25));
+      const midX = THREE.MathUtils.lerp(0.36, -0.20, craneU);
+      const midY = THREE.MathUtils.lerp(1.46, 1.80, craneU);
+      const midZ = THREE.MathUtils.lerp(2.92, 3.22, craneU);
+      basePos.set(
         THREE.MathUtils.lerp(midX, 0.42, loopT),
         THREE.MathUtils.lerp(midY, 1.36, loopT),
         THREE.MathUtils.lerp(midZ, 3.12, loopT)
       );
-      look.set(0.0, THREE.MathUtils.lerp(0.86, 1.04, loopT), THREE.MathUtils.lerp(0.0, 0.08, loopT));
+      baseLook.set(0.0, THREE.MathUtils.lerp(0.76, 0.92, loopT), THREE.MathUtils.lerp(0.04, 0.22, loopT));
+      focusTarget.set(0.0, THREE.MathUtils.lerp(0.68, 0.98, loopT), THREE.MathUtils.lerp(0.05, 0.24, loopT));
       fov = 38;
       break;
     }
   }
 
-  return { pos, look, fov, focusDist: shot.focusDist, aperture: shot.aperture, shot };
+  const rig = evaluatePhysicalCameraRig({
+    frame,
+    totalFrames,
+    fps: FPS,
+    pos: basePos,
+    look: baseLook,
+    fov,
+    rollDeg,
+    breathe: shot.breathe,
+    impacts,
+    focusTarget,
+  });
+
+  return {
+    pos: rig.pos,
+    look: rig.look,
+    fov: rig.fov,
+    rollRad: rig.rollRad,
+    focusDist: rig.focusDist,
+    aperture: shot.aperture,
+    shot,
+  };
 }
 
 const _fwdDir = new THREE.Vector3();
@@ -212,11 +282,11 @@ export function configure3DBackgroundMonument(title3D, shotId, frame, activeCam,
     return;
   }
   const MAP = {
-    S01_CHHAT_RAIN_HOOK:             { text: '40 SAAL',     sub: 'ZINDAGI KA HISAB', dist: 1.55, yOff: 0.64, scale: 0.40, col: '#F8FAFC', acc: '#FFB703' },
-    S03_SHAADI_PUPPET_STAGE:         { text: 'KATHPUTLI',   sub: 'DUNIYA KI DOR',    dist: 1.35, yOff: 0.56, scale: 0.39, col: '#FFF8E7', acc: '#FFD166' },
-    S05_DECADES_CORRIDOR_WALK:       { text: '1986 - 2026', sub: 'WAQT GUZAR GAYA',  dist: 1.35, yOff: 0.86, scale: 0.38, col: '#F8FAFC', acc: '#F59E0B' },
+    S01_CHHAT_RAIN_HOOK:             { text: '40 SAAL',     sub: 'ZINDAGI KA HISAB', dist: 1.55, yOff: 0.72, scale: 0.40, col: '#F8FAFC', acc: '#FFB703' },
+    S03_SHAADI_PUPPET_STAGE:         { text: 'KATHPUTLI',   sub: 'DUNIYA KI DOR',    dist: 1.35, yOff: 0.58, scale: 0.39, col: '#FFF8E7', acc: '#FFD166' },
+    S05_DECADES_CORRIDOR_WALK:       { text: '1986 - 2026', sub: 'WAQT GUZAR GAYA',  dist: 1.35, yOff: 0.88, scale: 0.38, col: '#F8FAFC', acc: '#F59E0B' },
     S09_VORONOI_SHATTER_BULLET_TIME: { text: '0 LOG',       sub: 'KHAMOSH SACH',     dist: -1.15, yOff: 0.62, scale: 0.42, col: '#FFFFFF', acc: '#FFB703' },
-    S11_3AM_BILLS_HEAD_IN_HANDS:     { text: 'BOJH',        sub: 'UNDEKHA DARD',     dist: 1.35, yOff: 0.46, scale: 0.38, col: '#E2E8F0', acc: '#93C5FD' },
+    S11_3AM_BILLS_HEAD_IN_HANDS:     { text: 'BOJH',        sub: 'UNDEKHA DARD',     dist: 1.35, yOff: 0.52, scale: 0.38, col: '#E2E8F0', acc: '#93C5FD' },
     S12_SOLITARY_MONSOON_RAIN:       { text: 'TANHA',       sub: 'KOI SATH NAHI',    dist: 1.65, yOff: 0.76, scale: 0.44, col: '#E0F2FE', acc: '#7DD3FC' },
   };
   const cfg = MAP[shotId];
@@ -272,82 +342,61 @@ export function buildLogKyaKineticBeats(wordTokens) {
     };
   };
 
-  const l10Start = wordTokens[87] ? wordTokens[87].t0 - 0.03 : 32.47;
+  const l10Start = wordTokens[87] ? wordTokens[87].t0 - 0.03 : 30.35;
+  const l10End = wordTokens[92] ? Math.max(wordTokens[92].t1 + 1.85, l10Start + 4.8) : 35.8;
 
   const beats = [
-    // S01: LOG KYA KAHENGE?
-    makeBeat([[tok(0, W_GOLD), tok(1, W_GOLD), tok(2, W_GOLD)]], 0.785),
-    // S02: YEH SAWAL NA UNSE JAAKE POOCHNA,
+    makeBeat([[tok(0, W_GOLD), tok(1, W_GOLD), tok(2, W_GOLD)]], 0.795),
     makeBeat([
       [tok(3), tok(4, W_SERIF, 'Sawal'), tok(5)],
       [tok(6), tok(7), tok(8, W_SERIF, 'Poochna,')],
     ], 0.79),
-
-    // S03: JINKI SHAADI HOGAI,
-    makeBeat([[tok(9), tok(10, W_GOLD), tok(11)]], 0.79),
-    // S04: JINKE BACHE HEN,
+    makeBeat([[tok(9), tok(10, W_GOLD), tok(11)]], 0.795),
     makeBeat([[tok(12), tok(13, W_SERIF, 'Bache'), tok(14)]], 0.79),
-    // S05: JINKI SAARI ZINDAGI GUZAR GAI
     makeBeat([
       [tok(15), tok(16), tok(17, W_GOLD)],
       [tok(18), tok(19)],
     ], 0.79),
-    // S06: UNHI LOGON KI BAAT MAAN MAAN KAR.
     makeBeat([
       [tok(20), tok(21, W_CRUSH), tok(22), tok(23)],
       [tok(24, W_STRIKE), tok(25, W_STRIKE), tok(26)],
     ], 0.79),
-
-    // S07 (85mm Close-Up — Face-Dodge yNorm = 0.82!): AB AGAR AAP UNSE SAWAL KAROGE NA, LOG KYA KAHENGE?
+    // S07 (85mm Close-Up — Face-Dodge yNorm = 0.825!):
     makeBeat([
       [tok(27), tok(28), tok(29), tok(30)],
       [tok(31, W_SERIF, 'Sawal'), tok(32), tok(33)],
-    ], 0.82),
-    makeBeat([[tok(34, W_GOLD), tok(35, W_GOLD), tok(36, W_GOLD)]], 0.82),
-
-    // S08 (Smoked Mirror Pre-Vacuum): UNKA JAWAB PATA HA KYA HOGA? ME BATATA HUN.
+    ], 0.825),
+    makeBeat([[tok(34, W_GOLD), tok(35, W_GOLD), tok(36, W_GOLD)]], 0.825),
     makeBeat([
       [tok(37), tok(38, W_SERIF, 'Jawab'), tok(39), tok(40)],
       [tok(41, W_GOLD), tok(42, W_GOLD)],
     ], 0.79),
     makeBeat([[tok(43), tok(44, W_CYAN, 'Batata'), tok(45)]], 0.79),
-
-    // S09 (Voronoi Shatter Bullet-Time!): DEKH BHAI, KOI KUCH NAHI KEHTA.
     makeBeat([
       [tok(46), tok(47, W_SERIF, 'Bhai,')],
       [tok(48, W_GOLD), tok(49, W_GOLD), tok(50, W_CRUSH), tok(51, W_GOLD)],
     ], 0.79),
-
-    // S10 (Silent 2AM Phone): KOI NAHI KEHTA, TU KESA HA?
     makeBeat([
       [tok(52), tok(53, W_STRIKE), tok(54)],
       [tok(55), tok(56, W_CYAN, 'Kesa'), tok(57, W_CYAN, 'Ha?')],
     ], 0.795),
-
-    // S11 (3AM Bills & Burden Stones): KOI NAHI KEHTA, BATA KIS TENSION ME HE, KIS PROBLEM ME HE?
     makeBeat([
       [tok(58), tok(59, W_STRIKE), tok(60), tok(61)],
       [tok(62), tok(63, W_CRUSH), tok(64), tok(65)],
     ], 0.79),
     makeBeat([[tok(66), tok(67, W_CRUSH), tok(68), tok(69)]], 0.79),
-
-    // S12 (Solitary Monsoon Rain): KOI NAHI KEHTA, ME TERE SATH KHARA HUN.
     makeBeat([
       [tok(70), tok(71, W_STRIKE), tok(72)],
       [tok(73), tok(74), tok(75), tok(76, W_CYAN, 'Khara'), tok(77)],
     ], 0.79),
-
-    // S13 (Empty Chair & Mourners): AKHIR ME SAB YEHI KEHTE HEN, ACHA INSAN THA.
     makeBeat([
       [tok(78, W_SERIF, 'Akhir'), tok(79), tok(80)],
       [tok(81), tok(82), tok(83)],
     ], 0.79),
     makeBeat([[tok(84, W_GOLD), tok(85, W_SERIF, 'Insan'), tok(86, W_GOLD)]], 0.79),
-
-    // S14 (Sacred Fajr Climax — Authentic Vocalized 24K Gold Arabic Calligraphy!):
     {
       t0: l10Start,
-      t1: 36.45,
+      t1: Math.min(36.35, l10End),
       yNorm: 0.77,
       sacredArabic: 'إِنَّا لِلَّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ',
       romanSub: "Inna lillahi wa inna ilayhi raji'un",
@@ -363,19 +412,31 @@ export function buildLogKyaKineticBeats(wordTokens) {
 }
 
 export function createLogKyaDirectorV12(renderer, world, composer, camera, voiceLock, W = 1080, H = 1920) {
+  const totalF = voiceLock && voiceLock.total_frames ? voiceLock.total_frames : TOTAL_FRAMES;
+  const { shots, seams } = buildShotsAndSeams(voiceLock);
   const beats = buildLogKyaKineticBeats(voiceLock.word_tokens);
   const camAux = camera.clone();
   const prevCamPos = new THREE.Vector3(0.42, 1.36, 3.12);
   let lastFrame = -999;
-  const shatterF = voiceLock.shatter_f || 510;
+
+  const shatterF = voiceLock.shatter_f || 493;
+  const stoneDropF = voiceLock.stone_drop_f || 650;
+  const cameraImpacts = [
+    { frame: shatterF, amp: 0.95, decay: 0.19, durationFrames: 24 },
+    { frame: stoneDropF, amp: 0.62, decay: 0.24, durationFrames: 18 },
+  ];
 
   function renderShotIntoTarget(targetRT, shotIdx, frame, tSec, activeCam, hideTitle3D = false) {
-    const camCfg = computeShotCamera(shotIdx, frame);
+    const camCfg = computeShotCamera(shots, shotIdx, frame, cameraImpacts, totalF);
     activeCam.fov = camCfg.fov;
     activeCam.near = 0.12;
     activeCam.far = 42.0;
+    activeCam.up.set(0, 1, 0);
     activeCam.position.copy(camCfg.pos);
     activeCam.lookAt(camCfg.look);
+    if (Math.abs(camCfg.rollRad) > 1e-5) {
+      activeCam.rotateZ(camCfg.rollRad);
+    }
     activeCam.updateProjectionMatrix();
     activeCam.updateMatrixWorld(true);
 
@@ -400,7 +461,7 @@ export function createLogKyaDirectorV12(renderer, world, composer, camera, voice
   }
 
   function render3DFrame(frameIndex, opts = {}) {
-    const f = THREE.MathUtils.clamp(Math.round(frameIndex), 0, TOTAL_FRAMES - 1);
+    const f = THREE.MathUtils.clamp(Math.round(frameIndex), 0, totalF - 1);
     const tSec = f / FPS;
     const env = voiceLock.frame_audio_env[f] || [0.0, 0.0];
     const audioTrans = env[0] || 0.0;
@@ -408,7 +469,7 @@ export function createLogKyaDirectorV12(renderer, world, composer, camera, voice
     const hideTitle3D = !!opts.hideTitle3D;
 
     let seam = null;
-    for (const st of SEAM_TRANSITIONS) {
+    for (const st of seams) {
       if (f >= st.cutFrame - st.halfSpan && f <= st.cutFrame + st.halfSpan) {
         seam = st;
         break;
@@ -448,7 +509,7 @@ export function createLogKyaDirectorV12(renderer, world, composer, camera, voice
           gtaoStrength: 0.46,
           focusDist: primaryCamCfg.focusDist,
           aperture: primaryCamCfg.aperture,
-          bloomStrength: 0.40,
+          bloomStrength: 0.38,
           exposure: 1.08,
           time: tSec,
           vignette: 0.26,
@@ -463,11 +524,11 @@ export function createLogKyaDirectorV12(renderer, world, composer, camera, voice
         }
       );
     } else {
-      const sIdx = findShotIndex(f);
+      const sIdx = findShotIndex(shots, f, totalF);
       primaryCamCfg = renderShotIntoTarget(composer.rtA, sIdx, f, tSec, camera, hideTitle3D);
 
       const motionVec = [0.0, 0.0];
-      if (lastFrame === f - 1 && f < TOTAL_FRAMES - 2) {
+      if (lastFrame === f - 1 && f < totalF - 2) {
         motionVec[0] = THREE.MathUtils.clamp((primaryCamCfg.pos.x - prevCamPos.x) * 0.14, -0.022, 0.022);
         motionVec[1] = THREE.MathUtils.clamp((primaryCamCfg.pos.y - prevCamPos.y) * 0.10, -0.018, 0.018);
       }
@@ -475,7 +536,7 @@ export function createLogKyaDirectorV12(renderer, world, composer, camera, voice
       lastFrame = f;
 
       const vorPulse = f >= shatterF && f <= shatterF + 28 ? Math.exp(-(f - shatterF) * 0.11) : 0.0;
-      const isLoopEdge = f === 0 || f >= TOTAL_FRAMES - 38;
+      const isLoopEdge = f === 0 || f >= totalF - 38;
       const isRainShot = (
         primaryCamCfg.shot.setId === 'SET_DESI_CHHAT_COURTYARD' &&
         primaryCamCfg.shot.id !== 'S13_EMPTY_CHAIR_MOURNERS' &&
@@ -487,18 +548,18 @@ export function createLogKyaDirectorV12(renderer, world, composer, camera, voice
         gtaoStrength: 0.46,
         focusDist: primaryCamCfg.focusDist,
         aperture: primaryCamCfg.aperture,
-        bloomStrength: 0.34 + vorPulse * 0.24,
+        bloomStrength: 0.33 + vorPulse * 0.24,
         exposure: 1.08 + vorPulse * 0.18,
         time: isLoopEdge ? 0.0 : tSec,
         vignette: 0.25,
-        grain: (f === 0 || f === TOTAL_FRAMES - 1) ? 0.0 : 0.010,
+        grain: (f === 0 || f === totalF - 1) ? 0.0 : 0.010,
         chromatic: 0.0012 + vorPulse * 0.0028,
         motionVec: isLoopEdge ? [0.0, 0.0] : motionVec,
         audioSub: isLoopEdge ? 0.0 : audioSub,
         audioTrans: isLoopEdge ? 0.0 : audioTrans,
-        rainAmount: isRainShot ? 0.22 : 0.0,
+        rainAmount: isRainShot ? 0.20 : 0.0,
         warmMemoryMix: (
-          primaryCamCfg.shot.id === 'S03_SHAADI_PUPPET_STAGE' ? 0.52 :
+          primaryCamCfg.shot.id === 'S03_SHAADI_PUPPET_STAGE' ? 0.50 :
           primaryCamCfg.shot.id === 'S04_FATHER_CHILD_DREAMS' ? 0.34 : 0.0
         ),
         scopeCrop: 0.0,
@@ -538,9 +599,10 @@ export function createLogKyaDirectorV12(renderer, world, composer, camera, voice
 
     // 1. Zero-Box Spatial 3D Hairline Callout in S10 (Silent 2AM Phone)
     if (state.shotId === 'S10_SILENT_PHONE_2AM_HAND') {
+      const s10 = shots[9];
       const pAlpha = (
-        THREE.MathUtils.smoothstep(state.frame, 592, 604) *
-        (1.0 - THREE.MathUtils.smoothstep(state.frame, 636, 646))
+        THREE.MathUtils.smoothstep(state.frame, s10.f0 + 5, s10.f0 + 16) *
+        (1.0 - THREE.MathUtils.smoothstep(state.frame, s10.f1 - 14, s10.f1 - 4))
       );
       if (pAlpha > 0.02) {
         drawGodV2SpatialCallout(
@@ -569,9 +631,26 @@ export function createLogKyaDirectorV12(renderer, world, composer, camera, voice
     );
   }
 
+  function runAllShotsBiomechanicsAudit() {
+    const allReports = [];
+    for (let i = 0; i < shots.length; i++) {
+      const midF = Math.floor((shots[i].f0 + shots[i].f1) * 0.5);
+      render3DFrame(midF, { hideTitle3D: true });
+      const reps = world.auditVisibleCharacters(shots[i].id);
+      allReports.push(...reps);
+    }
+    // Also audit exact loop-closure seated return at totalF - 5!
+    render3DFrame(totalF - 5, { hideTitle3D: true });
+    allReports.push(...world.auditVisibleCharacters('S14_LOOP_RETURN_SEATED'));
+    return allReports;
+  }
+
   return {
     render3DFrame,
     drawHudOverlays,
+    runAllShotsBiomechanicsAudit,
+    shots,
+    seams,
     beats,
   };
 }

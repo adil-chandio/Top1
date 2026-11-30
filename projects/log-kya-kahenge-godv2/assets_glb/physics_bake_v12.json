@@ -6,343 +6,343 @@
   "totalFloats": 39480,
   "voronoiShatter": {
     "offsetFloats": 0,
-    "startFrame": 488,
-    "triggerFrame": 510,
+    "startFrame": 472,
+    "triggerFrame": 494,
     "frames": 135,
     "bodyCount": 36,
     "collisions": [
       {
         "shard": 9,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 3.02,
         "x": -0.244,
         "z": -0.004
       },
       {
         "shard": 0,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 3.02,
         "x": -0.604,
         "z": -0.002
       },
       {
         "shard": 9,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.75,
         "x": -0.244,
         "z": -0.004
       },
       {
         "shard": 0,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.75,
         "x": -0.604,
         "z": -0.002
       },
       {
         "shard": 9,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 3.05,
         "x": -0.244,
         "z": -0.004
       },
       {
         "shard": 0,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 3.05,
         "x": -0.604,
         "z": -0.002
       },
       {
         "shard": 9,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 3.31,
         "x": -0.244,
         "z": -0.004
       },
       {
         "shard": 0,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 3.31,
         "x": -0.604,
         "z": -0.002
       },
       {
         "shard": 7,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.88,
         "x": -0.478,
         "z": 0.003
       },
       {
         "shard": 8,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.88,
         "x": -0.565,
         "z": 0.001
       },
       {
         "shard": 7,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.91,
         "x": -0.478,
         "z": 0.003
       },
       {
         "shard": 8,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.91,
         "x": -0.565,
         "z": 0.001
       },
       {
         "shard": 7,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.55,
         "x": -0.478,
         "z": 0.003
       },
       {
         "shard": 8,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.55,
         "x": -0.565,
         "z": 0.001
       },
       {
         "shard": 7,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.52,
         "x": -0.478,
         "z": 0.003
       },
       {
         "shard": 8,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.52,
         "x": -0.565,
         "z": 0.001
       },
       {
         "shard": 17,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.31,
         "x": -0.241,
         "z": 0.003
       },
       {
         "shard": 8,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.31,
         "x": -0.565,
         "z": 0.001
       },
       {
         "shard": 17,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.2,
         "x": -0.241,
         "z": 0.003
       },
       {
         "shard": 8,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.2,
         "x": -0.565,
         "z": 0.001
       },
       {
         "shard": 4,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 1.65,
         "x": -0.508,
         "z": 0.004
       },
       {
         "shard": 3,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 1.65,
         "x": -0.486,
         "z": -0.002
       },
       {
         "shard": 4,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.34,
         "x": -0.508,
         "z": 0.004
       },
       {
         "shard": 3,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.34,
         "x": -0.486,
         "z": -0.002
       },
       {
         "shard": 4,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.3,
         "x": -0.508,
         "z": 0.004
       },
       {
         "shard": 3,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.3,
         "x": -0.486,
         "z": -0.002
       },
       {
         "shard": 4,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 1.61,
         "x": -0.508,
         "z": 0.004
       },
       {
         "shard": 3,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 1.61,
         "x": -0.486,
         "z": -0.002
       },
       {
         "shard": 12,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 1.99,
         "x": -0.164,
         "z": -0.003
       },
       {
         "shard": 3,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 1.99,
         "x": -0.486,
         "z": -0.002
       },
       {
         "shard": 12,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 1.98,
         "x": -0.164,
         "z": -0.003
       },
       {
         "shard": 3,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 1.98,
         "x": -0.486,
         "z": -0.002
       },
       {
         "shard": 12,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 3.73,
         "x": -0.164,
         "z": -0.003
       },
       {
         "shard": 3,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 3.73,
         "x": -0.486,
         "z": -0.002
       },
       {
         "shard": 12,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 3.74,
         "x": -0.164,
         "z": -0.003
       },
       {
         "shard": 3,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 3.74,
         "x": -0.486,
         "z": -0.002
       },
       {
         "shard": 11,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.83,
         "x": -0.115,
         "z": 0.003
       },
       {
         "shard": 3,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.83,
         "x": -0.486,
         "z": -0.002
       },
       {
         "shard": 11,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 3.46,
         "x": -0.115,
         "z": 0.003
       },
       {
         "shard": 3,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 3.46,
         "x": -0.486,
         "z": -0.002
       },
       {
         "shard": 11,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 3.38,
         "x": -0.115,
         "z": 0.003
       },
       {
         "shard": 3,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 3.38,
         "x": -0.486,
         "z": -0.002
       },
       {
         "shard": 11,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.75,
         "x": -0.115,
         "z": 0.003
       },
       {
         "shard": 3,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 2.75,
         "x": -0.486,
         "z": -0.002
       },
       {
         "shard": 5,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 3.24,
         "x": -0.47,
         "z": -0.001
       },
       {
         "shard": 4,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 3.24,
         "x": -0.508,
         "z": 0.004
       },
       {
         "shard": 5,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 3.01,
         "x": -0.47,
         "z": -0.001
       },
       {
         "shard": 4,
-        "tGlobal": 17,
+        "tGlobal": 16.4667,
         "v": 3.01,
         "x": -0.508,
         "z": 0.004
@@ -351,174 +351,174 @@
   },
   "burdenStones": {
     "offsetFloats": 34020,
-    "startFrame": 669,
+    "startFrame": 631,
     "frames": 130,
     "bodyCount": 6,
     "collisions": [
       {
         "stone": 0,
-        "tGlobal": 22.8333,
+        "tGlobal": 21.5667,
         "v": 4.78,
         "x": -0.912,
         "z": 0.002
       },
       {
         "stone": 1,
-        "tGlobal": 23.1667,
+        "tGlobal": 21.9,
         "v": 5.26,
         "x": -0.724,
         "z": 0.015
       },
       {
         "stone": 1,
-        "tGlobal": 23.2,
+        "tGlobal": 21.9333,
         "v": 3.19,
         "x": -0.678,
         "z": 0.064
       },
       {
         "stone": 1,
-        "tGlobal": 23.5,
+        "tGlobal": 22.2333,
         "v": 4.78,
         "x": -0.729,
         "z": 0.155
       },
       {
         "stone": 2,
-        "tGlobal": 23.5,
+        "tGlobal": 22.2333,
         "v": 4.78,
         "x": -0.924,
         "z": 0.139
       },
       {
         "stone": 1,
-        "tGlobal": 23.5,
+        "tGlobal": 22.2333,
         "v": 4.79,
         "x": -0.729,
         "z": 0.155
       },
       {
         "stone": 2,
-        "tGlobal": 23.5,
+        "tGlobal": 22.2333,
         "v": 4.79,
         "x": -0.924,
         "z": 0.139
       },
       {
         "stone": 1,
-        "tGlobal": 23.5,
+        "tGlobal": 22.2333,
         "v": 4.87,
         "x": -0.729,
         "z": 0.155
       },
       {
         "stone": 2,
-        "tGlobal": 23.5,
+        "tGlobal": 22.2333,
         "v": 4.87,
         "x": -0.924,
         "z": 0.139
       },
       {
         "stone": 1,
-        "tGlobal": 23.5,
+        "tGlobal": 22.2333,
         "v": 1.66,
         "x": -0.725,
         "z": 0.154
       },
       {
         "stone": 2,
-        "tGlobal": 23.5,
+        "tGlobal": 22.2333,
         "v": 3.48,
         "x": -0.929,
         "z": 0.138
       },
       {
         "stone": 0,
-        "tGlobal": 23.5,
+        "tGlobal": 22.2333,
         "v": 3.48,
         "x": -1.013,
         "z": 0.027
       },
       {
         "stone": 1,
-        "tGlobal": 23.8333,
+        "tGlobal": 22.5667,
         "v": 5.89,
         "x": -0.721,
         "z": 0.14
       },
       {
         "stone": 3,
-        "tGlobal": 23.8333,
+        "tGlobal": 22.5667,
         "v": 5.89,
         "x": -0.723,
         "z": 0.162
       },
       {
         "stone": 3,
-        "tGlobal": 23.8667,
+        "tGlobal": 22.6,
         "v": 2.19,
         "x": -0.652,
         "z": 0.2
       },
       {
         "stone": 2,
-        "tGlobal": 24,
+        "tGlobal": 22.7333,
         "v": 2.38,
         "x": -0.945,
         "z": 0.295
       },
       {
         "stone": 3,
-        "tGlobal": 24.1667,
+        "tGlobal": 22.9,
         "v": 3.92,
         "x": -0.729,
         "z": 0.2
       },
       {
         "stone": 4,
-        "tGlobal": 24.1667,
+        "tGlobal": 22.9,
         "v": 3.92,
         "x": -0.918,
         "z": 0.272
       },
       {
         "stone": 3,
-        "tGlobal": 24.1667,
+        "tGlobal": 22.9,
         "v": 2.98,
         "x": -0.725,
         "z": 0.198
       },
       {
         "stone": 1,
-        "tGlobal": 24.1667,
+        "tGlobal": 22.9,
         "v": 2.98,
         "x": -0.715,
         "z": 0.13
       },
       {
         "stone": 3,
-        "tGlobal": 24.1667,
+        "tGlobal": 22.9,
         "v": 1.22,
         "x": -0.725,
         "z": 0.198
       },
       {
         "stone": 1,
-        "tGlobal": 24.1667,
+        "tGlobal": 22.9,
         "v": 1.22,
         "x": -0.715,
         "z": 0.13
       },
       {
         "stone": 4,
-        "tGlobal": 24.1667,
+        "tGlobal": 22.9,
         "v": 3.51,
         "x": -0.954,
         "z": 0.288
       },
       {
         "stone": 2,
-        "tGlobal": 24.1667,
+        "tGlobal": 22.9,
         "v": 3.51,
         "x": -0.947,
         "z": 0.304

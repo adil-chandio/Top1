@@ -67,10 +67,8 @@ renderer.autoClear = false;
 
 const camera = new THREE.PerspectiveCamera(38, RENDER_W / RENDER_H, 0.12, 42.0);
 
-const [voiceLock, world] = await Promise.all([
-  fetch('/projects/log-kya-kahenge-godv2/voice-lock-log-kya-v12.json').then((r) => r.json()),
-  createLogKyaWorldV12(renderer, RENDER_W, RENDER_H),
-]);
+const voiceLock = await fetch('/projects/log-kya-kahenge-godv2/voice-lock-log-kya-v12.json').then((r) => r.json());
+const world = await createLogKyaWorldV12(renderer, RENDER_W, RENDER_H, voiceLock);
 
 const composer = createGodV2CinemaComposer(renderer, RENDER_W, RENDER_H);
 const director = createLogKyaDirectorV12(renderer, world, composer, camera, voiceLock, RENDER_W, RENDER_H);
@@ -97,12 +95,14 @@ window.renderCoverPNG = () => {
   return webglCanvas.toDataURL('image/png');
 };
 
-window.inspectSilhouettePreflight = (frames = [15, 150, 265, 400, 505, 558, 645, 740, 835, 925, 1030]) => {
+window.inspectSilhouettePreflight = (frames = [15, 130, 265, 365, 460, 515, 585, 665, 765, 860, 1000]) => {
   return frames.map((f) => {
     renderCompleteFrame(f, { showCaptions: true });
     return { frame: f, ...inspectFrameSilhouetteGate(gl, RENDER_W, RENDER_H) };
   });
 };
+
+window.runAllShotsBiomechanicsAudit = () => director.runAllShotsBiomechanicsAudit();
 
 window.measureLoopSeamMAE = () => {
   const b0 = new Uint8Array(RENDER_W * RENDER_H * 4);

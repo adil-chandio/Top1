@@ -7,6 +7,12 @@ import {
   BUILTIN_HUMAN_GLBS,
   loadRiggedHumanActor,
   createGroundContactAO,
+  poseCharacterSeatedIK,
+  poseCharacterStandingIK,
+  auditActorBiomechanicsWorld,
+  attachSkinnedCulturalGarments,
+  createThermalSteamWisps,
+  createShaadiMarigoldBackdrop,
 } from '/tools/monarch-v6-imax-sdk/index.js';
 import {
   makeGodV2Material,
@@ -30,7 +36,6 @@ export const TOTAL_FRAMES = 1140; // 38.000s exact (locked to voice-lock-log-kya
 
 /**
  * Custom 3D Atmospheric Sky Dome Shader (Monsoon Twilight <-> Warm Shaadi <-> Rose-Gold Fajr Dawn)
- * Eliminates flat black void backgrounds and creates genuine cinematic horizon depth.
  */
 function createAtmosphericSkyDome() {
   const mat = new THREE.ShaderMaterial({
@@ -79,24 +84,24 @@ function createAtmosphericSkyDome() {
 }
 
 /**
- * Smoothly tailors `homeowner.glb`'s 2048x2048 civilian texture (`NoColorSpace` -> zero double-gamma!),
- * preserving 100% of bare warm-brown South Asian skin, eyes, lips, hands, and organic dark hairline,
- * while recoloring ONLY the navy-charcoal garment pixels into seamless Desi kurtas & sherwanis!
+ * Tailors `homeowner.glb`'s 2048x2048 base skin/underlayer atlas (`NoColorSpace` -> zero double-gamma!),
+ * keeping warm-brown South Asian skin, eyes, lips, and bare hands 100% organic while matching underlayer sleeves
+ * seamlessly to the multi-bone SkinnedMesh cultural garments (`attachSkinnedCulturalGarments`)!
  */
 function recolorHumanAtlasTexture(actor, preset = 'elder') {
   const cMain = new THREE.Color(
-    preset === 'elder' ? '#635345' :
-    preset === 'groom' ? '#c99e48' :
+    preset === 'elder' ? '#b8ad9b' :
+    preset === 'groom' ? '#d8c59e' :
     preset === 'bride' ? '#8f192a' :
-    preset === 'child' ? '#7c9ab8' :
-    preset === 'mourner' ? '#c8c3b8' : '#263042'
+    preset === 'child' ? '#607d9c' :
+    preset === 'mourner' ? '#4a5260' : '#263042'
   );
   const cLower = new THREE.Color(
-    preset === 'elder' ? '#57493c' :
-    preset === 'groom' ? '#bf9542' :
+    preset === 'elder' ? '#afa38f' :
+    preset === 'groom' ? '#cfb98e' :
     preset === 'bride' ? '#801524' :
-    preset === 'child' ? '#2c3648' :
-    preset === 'mourner' ? '#bfbab0' : '#1b2230'
+    preset === 'child' ? '#263244' :
+    preset === 'mourner' ? '#3d4452' : '#1b2230'
   );
 
   actor.root.traverse((obj) => {
@@ -104,7 +109,6 @@ function recolorHumanAtlasTexture(actor, preset = 'elder') {
     const mat = obj.material;
     const uMapObj = mat.uniforms && mat.uniforms.uMap ? mat.uniforms.uMap.value : mat.map;
     if (!uMapObj || !uMapObj.image) {
-      // Match `IMAX_PBR_FRAG`'s `tex * tex` squared intensity (~0.58x linear) so waist seam is 100% invisible!
       if (mat.uniforms && mat.uniforms.uBaseColor) {
         mat.uniforms.uBaseColor.value.set(cLower.r * 0.58, cLower.g * 0.58, cLower.b * 0.58);
       } else if (mat.color) {
@@ -129,37 +133,34 @@ function recolorHumanAtlasTexture(actor, preset = 'elder') {
     for (let p = 0; p < d.length; p += 4) {
       const r = d[p], g = d[p + 1], b = d[p + 2];
 
-      // 1. Warm brown South Asian skin (face, neck, ears, bare hands): 100% untouched organic gradients!
+      // 1. Warm brown South Asian skin (face, neck, ears, bare hands): untouched organic gradients!
       const isSkin = (r > g) && ((r - b) > 16) && (r > 58);
       if (isSkin) {
-        d[p] = Math.min(255, r * 1.05);
-        d[p + 1] = Math.min(255, g * 1.03);
-        d[p + 2] = Math.min(255, b * 1.01);
+        d[p] = Math.min(255, r * 1.04);
+        d[p + 1] = Math.min(255, g * 1.02);
+        d[p + 2] = Math.min(255, b * 1.00);
         continue;
       }
 
-      // 2. Deep jet-black hair, eyebrows, eyelashes (`r,g,b < 24`): keep natural hairline (soft charcoal-silver on Elder)!
+      // 2. Hair, eyebrows, eyelashes: soft salt-and-pepper temple hair on Elder
       if (r < 24 && g < 24 && b < 27) {
         if (preset === 'elder') {
           const px = (p >> 2) % w;
           const py = Math.floor((p >> 2) / w);
-          // Only soften scalp hair islands inside center face region, keeping eyebrows/eyes crisp dark
           if (px > w * 0.14 && px < w * 0.56 && py > h * 0.36 && py < h * 0.84 && r < 14 && b < 16) {
             const grn = ((px * 73 + py * 37) & 15);
-            d[p] = 56 + grn;
-            d[p + 1] = 59 + grn;
-            d[p + 2] = 65 + grn;
+            d[p] = 74 + grn;
+            d[p + 1] = 77 + grn;
+            d[p + 2] = 84 + grn;
           }
         }
         continue;
       }
 
-      // 3. Navy-charcoal shirt & trousers (`b >= r - 8 && r < 115`): smooth luminance-preserving garment recolor!
+      // 3. Underlayer shirt/sleeves recolored cleanly to match outer SkinnedMesh Kameez/Sherwani/Choli!
       if (b >= r - 10 && r < 120) {
         const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255.0;
-        // Map original dark navy [0.08..0.34] smoothly to [0.68..1.04] so cloth folds look rich and soft!
-        const shade = 0.66 + Math.min(0.42, lum * 1.35);
-        // Smooth blend near skin boundary so collar/wrist edges have zero jagged pixels
+        const shade = 0.64 + Math.min(0.40, lum * 1.30);
         const clothWeight = Math.min(1.0, Math.max(0.0, (b - r + 14) / 22.0));
         d[p] = Math.round(r * (1 - clothWeight) + Math.min(255, mr * shade) * clothWeight);
         d[p + 1] = Math.round(g * (1 - clothWeight) + Math.min(255, mg * shade) * clothWeight);
@@ -184,83 +185,24 @@ function recolorHumanAtlasTexture(actor, preset = 'elder') {
   });
 }
 
-function buildDesiRiggedCharacter(actor, heightM = 1.74, preset = 'elder') {
+function buildDesiRiggedCharacter(actor, heightM = 1.74, preset = 'elder', fabricNormal = null, label = preset) {
   actor.resetAll();
   recolorHumanAtlasTexture(actor, preset);
   actor.root.scale.setScalar(heightM);
-  // Correct Mixamo Hips +90deg Y rest rotation so wrapper +Z = Character Forward!
+  // Align Mixamo Armature (+X front) -> Wrapper +Z = Character Forward!
   actor.root.rotation.set(0, -Math.PI * 0.5, 0);
 
   const rig = new THREE.Group();
+  rig.name = `CharRig_${label}`;
   rig.add(actor.root);
-  return { rig, actor, heightM };
+
+  const charObj = { rig, actor, heightM, preset, label, currentPoseMode: 'standing', currentFloorY: 0.0 };
+  // V13.0 Multi-Bone Skinned Cultural Garments (Shalwar, Kameez/Sherwani/Lehenga, Sadri, Shawl/Dupatta, Beard, Topi/Pagri, Chappals)!
+  attachSkinnedCulturalGarments(charObj, preset, { fabricNormalMap: fabricNormal });
+  return charObj;
 }
 
-function poseElderSeated(charObj, breath = 0, headPitch = 0.14, headYaw = 0.0) {
-  const a = charObj.actor;
-  a.resetAll();
-  a.setBoneDelta('Spine', 0.10 + breath * 0.4, 0.0, 0.0);
-  a.setBoneDelta('Spine1', 0.08 + breath * 0.4, 0.0, 0.0);
-  a.setBoneDelta('Neck', headPitch * 0.45, headYaw * 0.4, 0.0);
-  a.setBoneDelta('Head', headPitch * 0.55, headYaw * 0.6, 0.0);
-  // Natural seated forearms resting clasped over lap (ZERO T-pose!)
-  a.setBoneDelta('LeftArm', 1.16, 0.22, 0.18);
-  a.setBoneDelta('RightArm', 1.16, -0.22, -0.18);
-  a.setBoneDelta('LeftForeArm', 0.15, 0.0, 0.72);
-  a.setBoneDelta('RightForeArm', 0.15, 0.0, -0.72);
-  // Exact 82-deg seated knee bend: thighs horizontal on charpai (y=0.43m), soles flat on floor (y=0.00m)!
-  a.setBoneDelta('LeftUpLeg', -1.42, 0.06, -0.04);
-  a.setBoneDelta('RightUpLeg', -1.42, -0.06, 0.04);
-  a.setBoneDelta('LeftLeg', 1.42, 0.0, 0.0);
-  a.setBoneDelta('RightLeg', 1.42, 0.0, 0.0);
-  a.setBoneDelta('LeftFoot', -0.08, 0.0, 0.0);
-  a.setBoneDelta('RightFoot', -0.08, 0.0, 0.0);
-  // Exact kinematic hip drop so thighs rest cleanly ON TOP OF the charpai jute weave (y=0.44m)!
-  a.root.position.set(0, -0.37, 0);
-}
-
-function poseElderStanding(charObj, breath = 0, walkPhase = null, headPitch = 0.16) {
-  const a = charObj.actor;
-  a.resetAll();
-  const stride = walkPhase !== null ? Math.sin(walkPhase) : 0.0;
-  const kneeL = walkPhase !== null ? Math.max(0, -Math.cos(walkPhase)) * 0.45 : 0.05;
-  const kneeR = walkPhase !== null ? Math.max(0, Math.cos(walkPhase)) * 0.45 : 0.05;
-
-  a.setBoneDelta('Spine', 0.12 + breath * 0.3, 0.0, 0.0);
-  a.setBoneDelta('Spine1', 0.10, 0.0, 0.0);
-  a.setBoneDelta('Neck', headPitch * 0.45, 0.0, 0.0);
-  a.setBoneDelta('Head', headPitch * 0.55, 0.0, 0.0);
-  a.setBoneDelta('LeftArm', 1.22, 0.04, -0.06 + stride * 0.24);
-  a.setBoneDelta('RightArm', 1.22, -0.04, 0.06 - stride * 0.24);
-  a.setBoneDelta('LeftForeArm', 0.18, 0.0, 0.22);
-  a.setBoneDelta('RightForeArm', 0.18, 0.0, -0.22);
-  a.setBoneDelta('LeftUpLeg', stride * 0.34, 0.0, -0.02);
-  a.setBoneDelta('RightUpLeg', -stride * 0.34, 0.0, 0.02);
-  a.setBoneDelta('LeftLeg', kneeL, 0.0, 0.0);
-  a.setBoneDelta('RightLeg', kneeR, 0.0, 0.0);
-  a.root.position.set(0, 0.0, 0); // Soles planted firmly at y = 0.000m!
-}
-
-function poseHeadInHandsDesk(charObj, breath = 0) {
-  const a = charObj.actor;
-  a.resetAll();
-  // Deeply bowed 3 AM grief over bills: elbows on desk (y=0.72m), hands cradling forehead!
-  a.setBoneDelta('Spine', 0.36 + breath * 0.5, 0.0, 0.0);
-  a.setBoneDelta('Spine1', 0.28, 0.0, 0.0);
-  a.setBoneDelta('Neck', 0.24, 0.0, 0.0);
-  a.setBoneDelta('Head', 0.32, 0.0, 0.0);
-  a.setBoneDelta('LeftArm', 0.42, 0.38, 0.72);
-  a.setBoneDelta('RightArm', 0.42, -0.38, -0.72);
-  a.setBoneDelta('LeftForeArm', 0.28, 0.0, 1.48);
-  a.setBoneDelta('RightForeArm', 0.28, 0.0, -1.48);
-  a.setBoneDelta('LeftUpLeg', -1.42, 0.05, -0.03);
-  a.setBoneDelta('RightUpLeg', -1.42, -0.05, 0.03);
-  a.setBoneDelta('LeftLeg', 1.42, 0.0, 0.0);
-  a.setBoneDelta('RightLeg', 1.42, 0.0, 0.0);
-  a.root.position.set(0, -0.46, 0);
-}
-
-export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920) {
+export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920, voiceLock = null) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x091020);
 
@@ -318,20 +260,20 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
     }),
     loadGodV2Glb(`${ASSETS}/voronoi_monolith_36_shards.glb`, {
       ObsidianMirrorGlassMat: {
-        color: '#09111f',
-        specular: '#e0f2fe',
-        specPower: 0.96,
-        rimTint: '#93c5fd',
-        rimStrength: 0.52,
-        subsurface: 0.08,
+        color: '#080e1a',
+        specular: '#38527d',
+        specPower: 0.42,
+        rimTint: '#7dd3fc',
+        rimStrength: 0.48,
+        subsurface: 0.04,
         subsurfaceColor: '#38bdf8',
         emissive: '#ff9500',
       },
       BrassShardMat: {
-        color: '#a16814',
-        specular: '#fffbeb',
-        specPower: 0.92,
-        rimTint: '#ffe28a',
+        color: '#382610',
+        specular: '#ffd166',
+        specPower: 0.54,
+        rimTint: '#ffd166',
         rimStrength: 0.48,
         emissive: '#ff9500',
       },
@@ -348,7 +290,6 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
       WarmWindowMat: { color: '#ffbe55', emissive: '#ff9e2c', emissiveStrength: 0.85 },
     }),
     loadGodV2Glb(`${ASSETS}/janazah_kafan_bier_and_roses.glb`, {
-      // Properly toned cotton shroud (#ada89e) so grazing Fajr dawn shadows carve crisp 3D pleats without white blowout!
       PureCottonKafanMat: {
         normalMap: fabricNormal,
         normalScale: 0.65,
@@ -378,26 +319,27 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
       },
       LobanBrassMat: { color: '#d49b35', specular: '#fff0b3', specPower: 0.86 },
     }),
-    // Real 49-joint anatomical South Asian human cast (`homeowner.glb` = bare brown hands, zero surgical gloves!)
     loadRiggedHumanActor(BUILTIN_HUMAN_GLBS.homeowner, { scale: 1.0, rimTint: '#8ab4f8', rimStrength: 0.26 }),
     loadRiggedHumanActor(BUILTIN_HUMAN_GLBS.homeowner, { scale: 1.0, rimTint: '#ffb703', rimStrength: 0.32 }),
     loadRiggedHumanActor(BUILTIN_HUMAN_GLBS.homeowner, { scale: 1.0, rimTint: '#ffb703', rimStrength: 0.32 }),
     loadRiggedHumanActor(BUILTIN_HUMAN_GLBS.homeowner, { scale: 1.0, rimTint: '#ffd166', rimStrength: 0.26 }),
-    loadRiggedHumanActor(BUILTIN_HUMAN_GLBS.homeowner, { scale: 1.0, rimTint: '#93c5fd', rimStrength: 0.26 }),
-    loadRiggedHumanActor(BUILTIN_HUMAN_GLBS.homeowner, { scale: 1.0, rimTint: '#93c5fd', rimStrength: 0.26 }),
-    loadRiggedHumanActor(BUILTIN_HUMAN_GLBS.homeowner, { scale: 1.0, rimTint: '#93c5fd', rimStrength: 0.26 }),
-    loadRiggedHumanActor(BUILTIN_HUMAN_GLBS.homeowner, { scale: 1.0, rimTint: '#93c5fd', rimStrength: 0.26 }),
+    loadRiggedHumanActor(BUILTIN_HUMAN_GLBS.homeowner, { scale: 1.0, rimTint: '#93c5fd', rimStrength: 0.24 }),
+    loadRiggedHumanActor(BUILTIN_HUMAN_GLBS.homeowner, { scale: 1.0, rimTint: '#93c5fd', rimStrength: 0.24 }),
+    loadRiggedHumanActor(BUILTIN_HUMAN_GLBS.homeowner, { scale: 1.0, rimTint: '#93c5fd', rimStrength: 0.24 }),
+    loadRiggedHumanActor(BUILTIN_HUMAN_GLBS.homeowner, { scale: 1.0, rimTint: '#93c5fd', rimStrength: 0.24 }),
     loadPhysicsBakeV12(ASSETS),
   ]);
 
-  // Build Desi-wardrobe 49-bone characters (zero primitive cylinders/spheres — 100% skinned glTF meshes!)
-  const elderChar = buildDesiRiggedCharacter(rawElder, 1.74, 'elder');
-  const groomChar = buildDesiRiggedCharacter(rawGroom, 1.74, 'groom');
-  const brideChar = buildDesiRiggedCharacter(rawBride, 1.61, 'bride');
-  const childChar = buildDesiRiggedCharacter(rawChild, 1.24, 'child');
+  // Build V13.0 Desi-wardrobe 49-bone characters with multi-bone SkinnedMesh garments!
+  const elderChar = buildDesiRiggedCharacter(rawElder, 1.74, 'elder', fabricNormal, 'ElderFather');
+  const groomChar = buildDesiRiggedCharacter(rawGroom, 1.74, 'groom', fabricNormal, 'YoungGroom');
+  const brideChar = buildDesiRiggedCharacter(rawBride, 1.61, 'bride', fabricNormal, 'YoungBride');
+  const childChar = buildDesiRiggedCharacter(rawChild, 1.26, 'child', fabricNormal, 'SchoolboySon');
   const crowdChars = [rawCrowd0, rawCrowd1, rawCrowd2, rawCrowd3].map((rc, idx) =>
-    buildDesiRiggedCharacter(rc, 1.73 - (idx % 2) * 0.04, 'mourner')
+    buildDesiRiggedCharacter(rc, 1.72 - (idx % 2) * 0.04, 'mourner', fabricNormal, `EnsembleLog_${idx}`)
   );
+
+  const allCharacters = [elderChar, groomChar, brideChar, childChar, ...crowdChars];
 
   // Depth-Occluded 3D Monumental Background Sculpture (`tDepth`-occluded!)
   const title3D = createDepthOccluded3DTitleGodV2(renderer, {
@@ -449,7 +391,6 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
   }
 
   setChhat.add(chhatGlb.root);
-  // Rooftop mumty stairwell + water tank + city & mosque skyline + warm apartment window panes!
   const rooftopSkyline = skyStudyGlb.byName.RooftopMumtyAndSkyline;
   const warmWindows = stonesGlb.byName.CrowdSilhouetteWalker;
   setChhat.add(rooftopSkyline, warmWindows);
@@ -481,14 +422,14 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
   bulbGroup.add(bulbGlass, bulbCord, bulbCone);
   setChhat.add(bulbGroup);
 
-  // Circle of 4 veranda cane chairs + side table with silent phone, spectacles & water glass
+  // Circle of 4 veranda cane chairs + side table with silent phone, spectacles & untouched cold chai cup!
   const verandaPropsGroup = new THREE.Group();
   const chairTemplate = chairsGlb.byName.VerandaChair;
   const chairSpots = [
-    [-1.38, -0.52, 0.48],
-    [1.38, -0.52, -0.48],
-    [-1.48, 0.82, 1.08],
-    [1.48, 0.82, -1.08],
+    [-1.42, -0.58, 0.48],
+    [1.42, -0.58, -0.48],
+    [-1.52, 0.84, 1.08],
+    [1.52, 0.84, -1.08],
   ];
   for (const [cx, cz, ry] of chairSpots) {
     const ch = chairTemplate.clone();
@@ -497,7 +438,7 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
     verandaPropsGroup.add(ch);
   }
 
-  // Hero Empty Father's Chair for S13 ("Acha insan tha") with naturally folded Kashmiri wool shawl on seat!
+  // Hero Empty Father's Chair for S13 ("Acha insan tha") — Ozu pillow shot of absence with folded Kashmiri wool shawl!
   const heroEmptyChairGroup = new THREE.Group();
   const heroChairMesh = chairTemplate.clone();
   const drapedShawlMesh = skyStudyGlb.byName.DrapedWoolShawlProp;
@@ -506,21 +447,21 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
   drapedShawlMesh.scale.set(0.75, 0.62, 0.35);
   drapedShawlMesh.position.set(0.02, 0.46, 0.02);
   heroEmptyChairGroup.add(heroChairMesh, drapedShawlMesh);
-  heroEmptyChairGroup.position.set(0.06, 0.0, 0.28);
-  heroEmptyChairGroup.rotation.y = -0.22;
+  heroEmptyChairGroup.position.set(0.08, 0.0, 0.34);
+  heroEmptyChairGroup.rotation.y = -0.20;
   setChhat.add(heroEmptyChairGroup);
 
   // Foreground Steaming Chai Side-Table for S02 ("Yeh sawal na unse jaake poochna")
   const s02ChaiTableGroup = new THREE.Group();
   const s02TableMesh = chairsGlb.byName.SideTable.clone();
   const s02CupClone = chhatGlb.byName.CeramicChaiCup.clone();
-  // CeramicChaiCup native coords are around (0.84, 0.30, 0.58) — center on SideTable top (y=0.59m)!
-  s02CupClone.position.set(-0.84, 0.295, -0.58);
+  // CeramicChaiCup native center is (+0.88, 0.406, +0.52) -> shift (-0.88, +0.24, -0.52) to sit centered on SideTable top (y=0.58m)!
+  s02CupClone.position.set(-0.88, 0.24, -0.52);
   s02ChaiTableGroup.add(s02TableMesh, s02CupClone);
-  s02ChaiTableGroup.position.set(0.56, 0.0, 0.96);
+  s02ChaiTableGroup.position.set(0.54, 0.0, 0.94);
   setChhat.add(s02ChaiTableGroup);
 
-  // Side table with smartphone + faint cool lockscreen bezel + folded spectacles + water glass
+  // Side table with silent face-up smartphone + folded brass spectacles + untouched COLD ceramic chai cup (S10 & S13)!
   const phoneTableGroup = new THREE.Group();
   const phoneScreenInset = new THREE.Mesh(
     new THREE.PlaneGeometry(0.072, 0.152),
@@ -528,11 +469,14 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
   );
   phoneScreenInset.rotation.x = -Math.PI * 0.5;
   phoneScreenInset.position.set(-0.08, 0.593, 0.04);
+  const coldChaiCup = chhatGlb.byName.CeramicChaiCup.clone();
+  coldChaiCup.position.set(-0.88 - 0.18, 0.24, -0.52 - 0.05);
   phoneTableGroup.add(
     chairsGlb.byName.SideTable.clone(),
     chairsGlb.byName.SilentSmartphone.clone(),
     phoneScreenInset,
-    chairsGlb.byName.FoldedSpectacles.clone()
+    chairsGlb.byName.FoldedSpectacles.clone(),
+    coldChaiCup
   );
   phoneTableGroup.position.set(-0.18, 0, 0.65);
   verandaPropsGroup.add(phoneTableGroup);
@@ -542,6 +486,14 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
   const janazahGroup = new THREE.Group();
   janazahGroup.add(janazahGlb.root);
   setChhat.add(janazahGroup);
+
+  // V13.0 Stateful Thermal Steam Wisps:
+  //   - Hot steaming chai in S01 & S02 (`intensity = 1.0`)
+  //   - Stone-cold untouched chai in S10 & S13 (`intensity = 0.0`!)
+  //   - Sacred loban incense wisps in S14 (`intensity = 0.85`)
+  const chaiSteamWisps = createThermalSteamWisps({ count: 26, color: '#fff8eb', maxHeight: 0.30, radius: 0.026, seed: 701 });
+  const lobanSteamWisps = createThermalSteamWisps({ count: 32, color: '#e2e8f0', maxHeight: 0.58, radius: 0.045, seed: 709 });
+  scene.add(chaiSteamWisps.mesh, lobanSteamWisps.mesh);
 
   // =========================================================================
   // SET 2: `SET_SHAADI_PUPPET_STAGE` (S03)
@@ -555,31 +507,15 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
   );
   shaadiFloor.rotation.x = -Math.PI * 0.5;
   shaadiFloor.receiveShadow = true;
-  setShaadi.add(shaadiFloor, shaadiGlb.root);
 
-  // Seat Groom & Bride side-by-side on the crimson velvet bridal sofa (seat y=0.58m, stage y=0.20m)!
-  groomChar.rig.position.set(-0.32, 0.0, -0.24);
-  groomChar.rig.rotation.y = 0.08;
-  brideChar.rig.position.set(0.32, 0.0, -0.26);
-  brideChar.rig.rotation.y = -0.10;
-  brideChar.actor.resetAll();
-  brideChar.actor.setBoneDelta('Spine', 0.08, 0.0, 0.0);
-  brideChar.actor.setBoneDelta('Head', 0.22, -0.08, 0.0);
-  brideChar.actor.setBoneDelta('LeftArm', 1.18, 0.24, 0.20);
-  brideChar.actor.setBoneDelta('RightArm', 1.18, -0.24, -0.20);
-  brideChar.actor.setBoneDelta('LeftForeArm', 0.16, 0.0, 0.78);
-  brideChar.actor.setBoneDelta('RightForeArm', 0.16, 0.0, -0.78);
-  brideChar.actor.setBoneDelta('LeftUpLeg', -1.38, 0.04, -0.03);
-  brideChar.actor.setBoneDelta('RightUpLeg', -1.38, -0.04, 0.03);
-  brideChar.actor.setBoneDelta('LeftLeg', 1.38, 0.0, 0.0);
-  brideChar.actor.setBoneDelta('RightLeg', 1.38, 0.0, 0.0);
-  brideChar.actor.root.position.set(0, -0.20, 0);
-  setShaadi.add(groomChar.rig, brideChar.rig);
+  // V13.0 Authentic South Asian Marigold (`Gainda`) Floral Garlands + Deep Crimson-Plum Pleated Velvet Backdrop!
+  const marigoldBackdrop = createShaadiMarigoldBackdrop();
+  setShaadi.add(shaadiFloor, marigoldBackdrop, shaadiGlb.root, groomChar.rig, brideChar.rig);
 
-  // Hanging warm fairy-light curtain behind shaadi arch
+  // Warm fairy-light curtain behind shaadi arch
   const fairyLights = new THREE.InstancedMesh(
-    new THREE.SphereGeometry(0.028, 8, 8),
-    new THREE.MeshBasicMaterial({ color: 0xffcf5c, transparent: true, opacity: 0.86, depthWrite: false }),
+    new THREE.SphereGeometry(0.026, 8, 8),
+    new THREE.MeshBasicMaterial({ color: 0xffcf5c, transparent: true, opacity: 0.84, depthWrite: false }),
     96
   );
   fairyLights.renderOrder = 20;
@@ -587,7 +523,7 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
   let fi = 0;
   for (let col = 0; col < 12; col++) {
     for (let row = 0; row < 8; row++) {
-      dm.position.set(-2.2 + col * 0.40, 0.45 + row * 0.36, -1.55);
+      dm.position.set(-2.2 + col * 0.40, 0.45 + row * 0.36, -1.32);
       dm.scale.setScalar(1.0);
       dm.updateMatrix();
       fairyLights.setMatrixAt(fi++, dm.matrix);
@@ -608,7 +544,6 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
   studyFloor.rotation.x = -Math.PI * 0.5;
   studyFloor.receiveShadow = true;
 
-  // Authentic Desi Interior Study Room Walls + Framed Night Street Window (`z = -1.38`)!
   const studyRoomArch = new THREE.Group();
   const plasterWallMat = makeGodV2Material({
     color: '#211c19',
@@ -622,7 +557,6 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
     specular: '#ffb703',
     specPower: 0.44,
   });
-  // Lower wainscot wall below window (y = 0..0.92m), upper header above window (y = 2.48..4.2m), left/right pillars
   const wallDado = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.92, 0.14), plasterWallMat);
   wallDado.position.set(0, 0.46, -1.38);
   const wallHeader = new THREE.Mesh(new THREE.BoxGeometry(7.2, 1.8, 0.14), plasterWallMat);
@@ -631,7 +565,6 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
   wallLeft.position.set(-2.45, 1.70, -1.38);
   const wallRight = new THREE.Mesh(new THREE.BoxGeometry(2.3, 1.62, 0.14), plasterWallMat);
   wallRight.position.set(2.45, 1.70, -1.38);
-  // Teak window frame & Desi iron grille mullions across the 2.6m x 1.56m night street window!
   const winSill = new THREE.Mesh(new THREE.BoxGeometry(2.74, 0.06, 0.22), trimWoodMat);
   winSill.position.set(0, 0.92, -1.38);
   const winTop = new THREE.Mesh(new THREE.BoxGeometry(2.74, 0.07, 0.22), trimWoodMat);
@@ -646,13 +579,13 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
   studyRoomArch.add(wallDado, wallHeader, wallLeft, wallRight, winSill, winTop, crossMull);
 
   const studyDeskMesh = skyStudyGlb.byName.StudyDeskAndFiles;
-  studyDeskMesh.position.set(0.22, 0.0, 0.0);
+  studyDeskMesh.position.set(0.24, 0.0, 0.0);
   const dreamsTrunkMesh = skyStudyGlb.byName.SacrificedDreamsTrunk;
-  dreamsTrunkMesh.position.set(0.18, 0.0, 0.48); // Foreground-left boxed guitar & dreams trunk!
+  dreamsTrunkMesh.position.set(0.18, 0.0, 0.52);
   const studyChairMesh = chairTemplate.clone();
-  studyChairMesh.position.set(0.22, 0.0, -0.44);
+  studyChairMesh.position.set(0.24, 0.0, -0.50);
   const studyScaleClone = clockGlb.byName.IronBurdenScale.clone();
-  const SCALE_X_SHIFT = 0.28; // Shifts scale tray from x=-0.82 to x=-0.54 inside 9:16 frame!
+  const SCALE_X_SHIFT = 0.28;
   studyScaleClone.position.set(SCALE_X_SHIFT, 0.0, 0.0);
   const deskLampCone = createVolumetricSpotlightCone({
     height: 1.35,
@@ -661,26 +594,9 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
     color: '#ffc266',
     intensity: 0.16,
   });
-  deskLampCone.position.set(0.40, 0.56, 0.0);
+  deskLampCone.position.set(0.42, 0.56, 0.0);
   setStudy.add(studyFloor, studyRoomArch, studyDeskMesh, dreamsTrunkMesh, studyChairMesh, studyScaleClone, deskLampCone, childChar.rig);
 
-  // Pose Schoolboy Son seated naturally at study desk in S04 (`height = 1.24m`)
-  childChar.rig.position.set(0.22, 0.0, -0.34);
-  childChar.rig.rotation.y = -0.18;
-  childChar.actor.resetAll();
-  childChar.actor.setBoneDelta('Spine', 0.12, 0.0, 0.0);
-  childChar.actor.setBoneDelta('Head', -0.14, -0.22, 0.0); // Looking warmly toward his father!
-  childChar.actor.setBoneDelta('LeftArm', 0.85, 0.18, 0.25);
-  childChar.actor.setBoneDelta('RightArm', 0.85, -0.18, -0.25);
-  childChar.actor.setBoneDelta('LeftForeArm', 0.22, 0.0, 0.72);
-  childChar.actor.setBoneDelta('RightForeArm', 0.22, 0.0, -0.72);
-  childChar.actor.setBoneDelta('LeftUpLeg', -1.40, 0.04, -0.03);
-  childChar.actor.setBoneDelta('RightUpLeg', -1.40, -0.04, 0.03);
-  childChar.actor.setBoneDelta('LeftLeg', 1.40, 0.0, 0.0);
-  childChar.actor.setBoneDelta('RightLeg', 1.40, 0.0, 0.0);
-  childChar.actor.root.position.set(0, -0.28, 0);
-
-  // 6 Dynamic 240Hz Basalt Burden Stones inside Study/3AM set (`S11`)
   const stoneMeshes = [];
   for (let i = 0; i < 6; i++) {
     const sm = stonesGlb.byName[`BurdenStone_0${i}`].clone();
@@ -734,19 +650,18 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
   monolithSpot.position.set(0, 1.65, 0);
   setVoronoi.add(shockRing.mesh, monolithSpot);
 
-  // Shared hero & ensemble actors placed directly on scene so they seamlessly inhabit active sets!
   scene.add(elderChar.rig);
   for (const cc of crowdChars) scene.add(cc.rig);
 
   // =========================================================================
-  // GOD V2 3D CURL-NOISE VOLUMETRIC FIELDS (Rain, Chai/Loban Incense Wisps, Mist, Rose Petals)
+  // GOD V2 3D CURL-NOISE VOLUMETRIC FIELDS (Rain, Mist, Crimson Rose Petals)
   // =========================================================================
   const rainField = createCurlNoiseVolumetricField({
     count: 135,
     bounds: [5.8, 4.2, 5.2],
     center: [0, 1.9, 0.5],
     color: 0xbfd8ff,
-    opacity: 0.25,
+    opacity: 0.24,
     size: 0.08,
     riseSpeed: 1.60,
     swirlAmp: 0.08,
@@ -758,47 +673,37 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
     bounds: [6.4, 2.6, 5.4],
     center: [0, 1.1, -0.4],
     color: 0x9bb8e8,
-    opacity: 0.10,
+    opacity: 0.09,
     size: 0.55,
     riseSpeed: 0.08,
     swirlAmp: 0.35,
     mode: 'mist',
     seed: 1202,
   });
-  const incenseField = createCurlNoiseVolumetricField({
-    count: 42,
-    bounds: [0.55, 1.15, 0.55],
-    center: [0.84, 0.78, 0.58],
-    color: 0xe2e8f0,
-    opacity: 0.20,
-    size: 0.16,
-    riseSpeed: 0.26,
-    swirlAmp: 0.14,
-    mode: 'incense',
-    seed: 1209,
-  });
   const petalField = createCurlNoiseVolumetricField({
-    count: 64,
+    count: 68,
     bounds: [3.8, 2.8, 3.4],
     center: [0, 1.35, 0.2],
     color: 0xe11d48,
-    opacity: 0.88,
+    opacity: 0.90,
     size: 0.062,
     riseSpeed: 0.24,
     swirlAmp: 0.42,
     mode: 'petals',
     seed: 1203,
   });
-  scene.add(rainField.mesh, mistField.mesh, incenseField.mesh, petalField.mesh);
+  scene.add(rainField.mesh, mistField.mesh, petalField.mesh);
 
   const voronoiFloats = physBake.floats.subarray(physBake.meta.voronoiShatter.offsetFloats);
   const stoneFloats = physBake.floats.subarray(physBake.meta.burdenStones.offsetFloats);
   const _tmpPos = new THREE.Vector3();
   const _tmpQuat = new THREE.Quaternion();
+  const _camPosFallback = new THREE.Vector3(0.42, 1.36, 3.12);
 
   const volumetrics = [
     skyDome.mesh, bulbCone, deskLampCone, monolithSpot, shockRing.mesh,
-    rainField.mesh, mistField.mesh, incenseField.mesh, petalField.mesh,
+    rainField.mesh, mistField.mesh, petalField.mesh,
+    chaiSteamWisps.mesh, lobanSteamWisps.mesh,
     title3D.mesh, fairyLights,
   ];
   const shadowRig = createTexelSnappedShadowRig(renderer, {
@@ -827,6 +732,8 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
     SHARED_LIGHT_UNIFORMS.uShadowStrength.value = 0.66;
   }
 
+  const totalF = voiceLock && voiceLock.total_frames ? voiceLock.total_frames : TOTAL_FRAMES;
+
   function activateSet(setId, state = {}) {
     setChhat.visible = setId === 'SET_DESI_CHHAT_COURTYARD';
     setShaadi.visible = setId === 'SET_SHAADI_PUPPET_STAGE';
@@ -837,17 +744,31 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
     const tSec = state.tSec ?? 0;
     const frame = state.frame ?? 0;
     const shotId = state.shotId ?? 'S01_CHHAT_RAIN_HOOK';
+    const camPos = state.camPos || _camPosFallback;
 
-    // Default hide ensemble actors unless used by active shot
+    // Default visibility reset for cast & shawl
     elderChar.rig.visible = false;
+    groomChar.rig.visible = false;
+    brideChar.rig.visible = false;
+    childChar.rig.visible = false;
+    if (elderChar.garments && elderChar.garments.shawlMesh) {
+      elderChar.garments.shawlMesh.visible = false;
+    }
     for (const cc of crowdChars) cc.rig.visible = false;
 
-    const loopPhase = (frame / (TOTAL_FRAMES - 1)) * Math.PI * 2.0;
-    const breath = Math.sin(loopPhase * 12.0) * 0.025;
-    bulbGroup.rotation.z = Math.sin(loopPhase * 6.0) * 0.030;
+    const isExactLoopWindow = (frame === 0 || frame >= totalF - 34);
+    const loopPhase = (frame / (totalF - 1)) * Math.PI * 2.0;
+    // Zero micro-breathing drift on exact Frame 0 / Frame totalF-1 so Loop-Seam MAE === 0.000!
+    const lifeTime = isExactLoopWindow ? 0.0 : tSec;
+    const lifeAmp = isExactLoopWindow ? 0.0 : 1.0;
+    bulbGroup.rotation.z = Math.sin(loopPhase * 6.0) * 0.028;
+
+    let chaiSteamOrigin = null;
+    let chaiSteamIntensity = 0.0;
+    let lobanSteamIntensity = 0.0;
 
     // -----------------------------------------------------------------------
-    // LIGHTING & SKY DOME CHOREOGRAPHY PER WORLD
+    // PSYCHOLOGICAL COLOR-SCRIPT & WORLD LIGHTING PER ACT
     // -----------------------------------------------------------------------
     if (setId === 'SET_SHAADI_PUPPET_STAGE') {
       setSkyPreset('#1c0d08', '#381910', '#5c2b16', '#ffb703', 0.65);
@@ -866,9 +787,9 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
       setSkyPreset('#060a14', '#0f182b', '#1b263d', '#60a5fa', 0.25);
       applyWorldLighting({
         keyDir: [0.34, 0.82, 0.44],
-        keyCol: is3AM ? '#ffb35c' : '#ffd085',
-        keyInt: is3AM ? 0.98 : 1.08,
-        fillCol: '#3f5d8a',
+        keyCol: is3AM ? '#fdba74' : '#ffd085',
+        keyInt: is3AM ? 0.94 : 1.08,
+        fillCol: is3AM ? '#385682' : '#4a6491',
         rimCol: '#7ca6f5',
         skyCol: '#243554',
         gndCol: '#241812',
@@ -886,9 +807,22 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
         gndCol: '#2b2420',
         fogCol: '#0f1a30',
       });
+    } else if (shotId === 'S10_SILENT_PHONE_2AM_HAND' || shotId === 'S12_SOLITARY_MONSOON_RAIN') {
+      // Wong Kar-Wai / Fincher 2 AM-4 AM cyan-slate isolation grade!
+      setSkyPreset('#040914', '#0d1b36', '#1c2c4c', '#60a5fa', 0.30);
+      applyWorldLighting({
+        keyDir: [-0.28, 0.86, 0.42],
+        keyCol: '#9ec5fe',
+        keyInt: 0.96,
+        fillCol: '#3b5988',
+        rimCol: '#7dd3fc',
+        skyCol: '#243b61',
+        gndCol: '#1b1820',
+        fogCol: '#08101f',
+      });
     } else if (shotId === 'S13_EMPTY_CHAIR_MOURNERS' || shotId === 'S14_JANAZAH_FAJR_INNA_LILLAHI') {
       const loopBlend = shotId === 'S14_JANAZAH_FAJR_INNA_LILLAHI'
-        ? THREE.MathUtils.smoothstep(frame, TOTAL_FRAMES - 40, TOTAL_FRAMES - 1)
+        ? THREE.MathUtils.smoothstep(frame, totalF - 40, totalF - 1)
         : 0.0;
       const zCol = new THREE.Color('#0d1c38').lerp(new THREE.Color('#070d1c'), loopBlend);
       const mCol = new THREE.Color('#2b4770').lerp(new THREE.Color('#162747'), loopBlend);
@@ -902,7 +836,6 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
       const skyFajr = new THREE.Color('#5274a8').lerp(new THREE.Color('#2d4673'), loopBlend);
       const gndFajr = new THREE.Color('#3b2a23').lerp(new THREE.Color('#2a1c17'), loopBlend);
       const fogFajr = new THREE.Color('#1d2f4d').lerp(new THREE.Color('#0d1526'), loopBlend);
-      // Grazing Fajr dawn key direction [-0.68, 0.54, 0.50] converging to exact Frame 0 [-0.32, 0.84, 0.44]!
       const kx = THREE.MathUtils.lerp(-0.68, -0.32, loopBlend);
       const ky = THREE.MathUtils.lerp(0.54, 0.84, loopBlend);
       const kz = THREE.MathUtils.lerp(0.50, 0.44, loopBlend);
@@ -917,7 +850,7 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
         fogCol: fogFajr,
       });
     } else {
-      // Monsoon Dusk Chhat & Clockwork Hall (`Frame 0` canonical state!)
+      // Canonical Frame 0 Monsoon Dusk Chhat & Clockwork Hall
       setSkyPreset('#070d1c', '#162747', '#3b2b3d', '#d98245', 0.55);
       applyWorldLighting({
         keyDir: [-0.32, 0.84, 0.44],
@@ -932,11 +865,11 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
     }
 
     // -----------------------------------------------------------------------
-    // SHOT-SPECIFIC ACTOR & PROP STAGING (ZERO FLOATING / ZERO CLIPPING!)
+    // V13.0 WORLD-SPACE TWO-BONE IK STAGING PER SHOT (ZERO BACKWARD KNEES!)
     // -----------------------------------------------------------------------
     if (setChhat.visible) {
       const loopReturn = shotId === 'S14_JANAZAH_FAJR_INNA_LILLAHI'
-        ? THREE.MathUtils.smoothstep(frame, TOTAL_FRAMES - 38, TOTAL_FRAMES - 1)
+        ? THREE.MathUtils.smoothstep(frame, totalF - 38, totalF - 1)
         : 0.0;
 
       heroEmptyChairGroup.visible = shotId === 'S13_EMPTY_CHAIR_MOURNERS';
@@ -945,38 +878,61 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
       warmWindows.visible = shotId !== 'S14_JANAZAH_FAJR_INNA_LILLAHI' || loopReturn > 0.4;
 
       if (shotId === 'S12_SOLITARY_MONSOON_RAIN') {
-        // Real standing upright pose with feet planted at y=0.00m!
         chhatGlb.byName.CharpaiWoodFrame.visible = false;
         chhatGlb.byName.CharpaiJuteWeave.visible = false;
         chhatGlb.byName.CeramicChaiCup.visible = false;
         janazahGroup.visible = false;
         verandaPropsGroup.visible = true;
-        phoneTableGroup.position.set(-0.65, 0.0, 0.92);
+        phoneTableGroup.position.set(-0.68, 0.0, 0.92);
 
         elderChar.rig.visible = true;
-        elderChar.rig.position.set(0.0, 0.0, 0.25);
-        elderChar.rig.rotation.y = 0.0;
-        poseElderStanding(elderChar, breath, null, 0.20);
+        if (elderChar.garments && elderChar.garments.shawlMesh) {
+          elderChar.garments.shawlMesh.visible = true;
+        }
+        elderChar.currentPoseMode = 'standing';
+        elderChar.currentFloorY = 0.0;
+        poseCharacterStandingIK(elderChar, {
+          standPosWorld: new THREE.Vector3(0.0, 0.0, 0.25),
+          facingYaw: 0.0,
+          spineLean: 0.14,
+          timeSec: tSec,
+          breathAmp: 1.15,
+          gazeTargetWorld: new THREE.Vector3(0.0, 1.32, 2.8),
+          leftHandWorld: new THREE.Vector3(-0.08, 1.15, 0.44),
+          rightHandWorld: new THREE.Vector3(0.08, 1.15, 0.44),
+        });
       } else if (shotId === 'S13_EMPTY_CHAIR_MOURNERS') {
         chhatGlb.byName.CharpaiWoodFrame.visible = false;
         chhatGlb.byName.CharpaiJuteWeave.visible = false;
         chhatGlb.byName.CeramicChaiCup.visible = false;
         janazahGroup.visible = false;
         verandaPropsGroup.visible = true;
-        phoneTableGroup.position.set(-0.56, 0.0, 0.36);
+        phoneTableGroup.position.set(-0.54, 0.0, 0.38);
+        // Untouched cup on phoneTableGroup has GONE COLD -> chaiSteamIntensity = 0.0!
+        chaiSteamIntensity = 0.0;
 
-        // 4 solemn white-kurta neighbors standing respectfully further back ("Acha insan tha")
-        const spots = [[-1.12, -1.78, 0.28], [-0.38, -2.05, 0.10], [0.44, -2.02, -0.12], [1.14, -1.75, -0.28]];
+        // 4 dignified draped mourners standing respectfully INSIDE the courtyard (`z = -1.20 .. -1.45m`, in front of parapet!)
+        const spots = [
+          [-1.06, -1.22, 0.28],
+          [-0.38, -1.44, 0.10],
+          [0.42, -1.42, -0.12],
+          [1.08, -1.20, -0.28],
+        ];
         for (let i = 0; i < 4; i++) {
           const cc = crowdChars[i];
           cc.rig.visible = true;
-          cc.rig.position.set(spots[i][0], 0.0, spots[i][1]);
-          cc.rig.rotation.y = spots[i][2];
-          poseElderStanding(cc, 0.0, null, 0.26);
-          cc.actor.setBoneDelta('LeftArm', 1.12, 0.26, 0.22);
-          cc.actor.setBoneDelta('RightArm', 1.12, -0.26, -0.22);
-          cc.actor.setBoneDelta('LeftForeArm', 0.20, 0.0, 0.92);
-          cc.actor.setBoneDelta('RightForeArm', 0.20, 0.0, -0.92);
+          cc.currentPoseMode = 'standing';
+          cc.currentFloorY = 0.0;
+          poseCharacterStandingIK(cc, {
+            standPosWorld: new THREE.Vector3(spots[i][0], 0.0, spots[i][1]),
+            facingYaw: spots[i][2],
+            spineLean: 0.14,
+            timeSec: tSec,
+            phaseOffset: i * 1.4,
+            breathAmp: 0.65,
+            claspedHands: true,
+            gazeTargetWorld: new THREE.Vector3(0.08, 0.55, 0.34), // Bowed toward the empty chair!
+          });
         }
       } else if (shotId === 'S14_JANAZAH_FAJR_INNA_LILLAHI') {
         chhatGlb.byName.CharpaiWoodFrame.visible = true;
@@ -985,12 +941,27 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
         verandaPropsGroup.visible = false;
         janazahGroup.visible = loopReturn < 0.55;
 
-        // Open Fajr mosque horizon behind the rose-covered Janazah bier, then seamless Frame 0 convergence!
-        if (loopReturn >= 0.55) {
+        if (loopReturn < 0.55) {
+          lobanSteamIntensity = (1.0 - loopReturn / 0.55) * 0.90;
+        } else {
+          // Converge seamlessly back to exact Frame 0 living Elder Father seated on the dusk charpai!
           elderChar.rig.visible = true;
-          elderChar.rig.position.set(0.0, 0.0, 0.26);
-          elderChar.rig.rotation.y = 0.0;
-          poseElderSeated(elderChar, breath, 0.16, 0.0);
+          elderChar.currentPoseMode = 'seated';
+          elderChar.currentFloorY = 0.0;
+          poseCharacterSeatedIK(elderChar, {
+            seatPosWorld: new THREE.Vector3(0.0, 0.0, 0.16),
+            seatHeightY: 0.44,
+            floorY: 0.0,
+            facingYaw: 0.0,
+            seatFrontOffset: 0.40,
+            stanceHalfWidth: 0.165,
+            spineLean: 0.08,
+            timeSec: lifeTime,
+            breathAmp: lifeAmp,
+            gazeTargetWorld: new THREE.Vector3(0.0, 1.24, 2.85),
+          });
+          chaiSteamOrigin = new THREE.Vector3(0.88, 0.48, 0.52);
+          chaiSteamIntensity = THREE.MathUtils.smoothstep(loopReturn, 0.55, 0.92);
         }
       } else if (shotId === 'S10_SILENT_PHONE_2AM_HAND') {
         chhatGlb.byName.CharpaiWoodFrame.visible = false;
@@ -999,8 +970,10 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
         janazahGroup.visible = false;
         verandaPropsGroup.visible = true;
         phoneTableGroup.position.set(-0.18, 0.0, 0.65);
+        // 2 AM untouched chai cup is STONE COLD (0.0 steam)!
+        chaiSteamIntensity = 0.0;
       } else {
-        // S01, S02, S07: Living Elder Father seated on front half of charpai (z=+0.26 -> knees drape cleanly over front rail!)
+        // S01, S02, S07: Living Elder Father seated anatomically on front half of charpai (thighs +Z, shins -Y, feet flat at y=0.0)!
         chhatGlb.byName.CharpaiWoodFrame.visible = true;
         chhatGlb.byName.CharpaiJuteWeave.visible = true;
         chhatGlb.byName.CeramicChaiCup.visible = shotId !== 'S02_CHHAT_CHAI_SAWAL';
@@ -1008,42 +981,100 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
         verandaPropsGroup.visible = false;
 
         elderChar.rig.visible = true;
-        elderChar.rig.position.set(0.0, 0.0, 0.26);
-        elderChar.rig.rotation.y = 0.0;
+        elderChar.currentPoseMode = 'seated';
+        elderChar.currentFloorY = 0.0;
 
-        let headPitch = 0.16;
-        let headYaw = 0.0;
+        let gazeTarget = new THREE.Vector3(0.0, 1.24, 2.85);
+        let leftHand = null;
         if (shotId === 'S02_CHHAT_CHAI_SAWAL') {
-          headYaw = 0.16 * THREE.MathUtils.smoothstep(tSec, 1.5, 3.6);
-          headPitch = 0.10;
+          const lookShift = THREE.MathUtils.smoothstep(tSec, 1.4, 3.4);
+          gazeTarget.set(
+            THREE.MathUtils.lerp(0.08, 0.46, lookShift),
+            THREE.MathUtils.lerp(1.18, 0.88, lookShift),
+            THREE.MathUtils.lerp(2.40, 1.20, lookShift)
+          );
+          // Subtle conversational gesture on the +X knee side nearest the steaming chai cup!
+          leftHand = new THREE.Vector3(0.21, 0.58 + 0.025 * Math.sin(tSec * 2.4), 0.50);
+          chaiSteamOrigin = new THREE.Vector3(0.54, 0.72, 0.94);
+          chaiSteamIntensity = 1.0;
         } else if (shotId === 'S07_ELDER_REMBRANDT_EYES') {
-          // Slow piercing head lift from bowed (0.22) to direct eye contact (-0.04)!
-          headPitch = THREE.MathUtils.lerp(0.22, -0.04, THREE.MathUtils.smoothstep(tSec, 11.1, 13.5));
+          // Slow piercing head lift from bowed reflection straight into the 85mm camera lens!
+          const lift = THREE.MathUtils.smoothstep(tSec, 10.6, 13.0);
+          gazeTarget.set(
+            THREE.MathUtils.lerp(0.0, camPos.x, lift),
+            THREE.MathUtils.lerp(0.88, camPos.y - 0.01, lift),
+            THREE.MathUtils.lerp(1.55, camPos.z, lift)
+          );
+          chaiSteamOrigin = new THREE.Vector3(0.88, 0.48, 0.52);
+          chaiSteamIntensity = 0.75;
+        } else {
+          // S01 Hook (exact Frame 0 canonical pose!)
+          chaiSteamOrigin = new THREE.Vector3(0.88, 0.48, 0.52);
+          chaiSteamIntensity = isExactLoopWindow ? 0.85 : 1.0;
         }
-        poseElderSeated(elderChar, breath, headPitch, headYaw);
+
+        poseCharacterSeatedIK(elderChar, {
+          seatPosWorld: new THREE.Vector3(0.0, 0.0, 0.16),
+          seatHeightY: 0.44,
+          floorY: 0.0,
+          facingYaw: 0.0,
+          seatFrontOffset: 0.40,
+          stanceHalfWidth: 0.165,
+          spineLean: 0.08,
+          timeSec: lifeTime,
+          breathAmp: lifeAmp,
+          gazeTargetWorld: gazeTarget,
+          leftHandWorld: leftHand,
+        });
       }
     }
 
-    // S03 Shaadi Stage Puppet Strings Choreography
+    // S03 Shaadi Stage Puppet Strings + Seated Groom & Bride World-Space IK (`floorY = 0.40m` stage!)
     if (setShaadi.visible) {
       const pull = Math.sin(tSec * 2.8);
       const hands = shaadiGlb.byName.GiantPointingHands;
       const strings = shaadiGlb.byName.BrassPuppetStrings;
-      if (hands) hands.position.y = 0.05 * pull;
-      if (strings) strings.rotation.z = 0.035 * pull;
+      if (hands) hands.position.y = 0.045 * pull;
+      if (strings) strings.rotation.z = 0.030 * pull;
 
-      groomChar.actor.resetAll();
-      groomChar.actor.setBoneDelta('Spine', 0.06, 0.0, 0.0);
-      groomChar.actor.setBoneDelta('Head', 0.14 + 0.05 * Math.cos(tSec * 2.2), 0.05, 0.0);
-      groomChar.actor.setBoneDelta('LeftArm', 0.88 - 0.12 * pull, 0.16, 0.18);
-      groomChar.actor.setBoneDelta('RightArm', 0.88 + 0.12 * pull, -0.16, -0.18);
-      groomChar.actor.setBoneDelta('LeftForeArm', 0.25, 0.0, 0.88 + 0.16 * pull);
-      groomChar.actor.setBoneDelta('RightForeArm', 0.25, 0.0, -0.88 + 0.16 * pull);
-      groomChar.actor.setBoneDelta('LeftUpLeg', -1.38, 0.05, -0.04);
-      groomChar.actor.setBoneDelta('RightUpLeg', -1.38, -0.05, 0.04);
-      groomChar.actor.setBoneDelta('LeftLeg', 1.38, 0.0, 0.0);
-      groomChar.actor.setBoneDelta('RightLeg', 1.38, 0.0, 0.0);
-      groomChar.actor.root.position.set(0, -0.21, 0);
+      groomChar.rig.visible = true;
+      groomChar.currentPoseMode = 'seated';
+      groomChar.currentFloorY = 0.40;
+      poseCharacterSeatedIK(groomChar, {
+        seatPosWorld: new THREE.Vector3(-0.27, 0.0, -0.28),
+        seatHeightY: 0.775,
+        floorY: 0.40,
+        facingYaw: 0.06,
+        seatFrontOffset: 0.35,
+        stanceHalfWidth: 0.13,
+        spineLean: 0.08,
+        timeSec: tSec,
+        breathAmp: 0.9,
+        // Marionette strings tug the groom's wrists slightly upward from his lap while his gaze stays bowed!
+        leftHandWorld: new THREE.Vector3(-0.42, 1.02 + 0.06 * pull, -0.02),
+        rightHandWorld: new THREE.Vector3(-0.12, 1.02 - 0.06 * pull, -0.02),
+        gazeTargetWorld: new THREE.Vector3(-0.20, 0.96, 1.60),
+      });
+
+      brideChar.rig.visible = true;
+      brideChar.currentPoseMode = 'seated';
+      brideChar.currentFloorY = 0.40;
+      poseCharacterSeatedIK(brideChar, {
+        seatPosWorld: new THREE.Vector3(0.27, 0.0, -0.28),
+        seatHeightY: 0.775,
+        floorY: 0.40,
+        facingYaw: -0.06,
+        seatFrontOffset: 0.33,
+        stanceHalfWidth: 0.11,
+        spineLean: 0.10,
+        timeSec: tSec,
+        phaseOffset: 1.2,
+        breathAmp: 0.85,
+        // Bride's hands folded gracefully in her lap over her crimson lehenga
+        leftHandWorld: new THREE.Vector3(0.22, 0.84, -0.04),
+        rightHandWorld: new THREE.Vector3(0.30, 0.84, -0.04),
+        gazeTargetWorld: new THREE.Vector3(0.20, 0.88, 1.40),
+      });
     }
 
     // S04 Father+Son Study Room & S11 3AM Bills + 240Hz Burden Stones
@@ -1056,26 +1087,68 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
 
       elderChar.rig.visible = true;
       if (!is3AM) {
-        // S04 ("jinke Bache hen"): Father standing warmly right beside his seated son at the study desk!
-        elderChar.rig.position.set(-0.26, 0.0, -0.34);
-        elderChar.rig.rotation.y = 0.28;
-        poseElderStanding(elderChar, breath, null, 0.18);
-        elderChar.actor.setBoneDelta('RightArm', 0.78, -0.22, -0.42);
-        elderChar.actor.setBoneDelta('RightForeArm', 0.18, 0.0, -0.48);
-      } else {
-        // S11 ("bata kis tension me he"): Seated at 3AM desk (x=+0.22) clutching forehead next to crashing scale (x=-0.54)!
-        elderChar.rig.position.set(0.22, 0.0, -0.36);
-        elderChar.rig.rotation.y = 0.0;
-        poseHeadInHandsDesk(elderChar, breath);
+        // S04 ("jinke Bache hen"): Schoolboy Son seated anatomically at study desk, Father standing warmly beside him!
+        childChar.currentPoseMode = 'seated';
+        childChar.currentFloorY = 0.04;
+        poseCharacterSeatedIK(childChar, {
+          seatPosWorld: new THREE.Vector3(0.24, 0.0, -0.48),
+          seatHeightY: 0.435,
+          floorY: 0.04,
+          facingYaw: -0.10,
+          seatFrontOffset: 0.28,
+          stanceHalfWidth: 0.10,
+          spineLean: 0.12,
+          timeSec: tSec,
+          phaseOffset: 0.8,
+          leftHandWorld: new THREE.Vector3(0.14, 0.76, -0.18),
+          rightHandWorld: new THREE.Vector3(0.34, 0.76, -0.16),
+          gazeTargetWorld: new THREE.Vector3(-0.22, 1.38, -0.34), // Looking warmly up at his father!
+        });
 
-        // Indifferent real rigged human walkers strolling past outside the night window (`z = -1.85m`) without looking!
-        for (let i = 0; i < 3; i++) {
+        elderChar.currentPoseMode = 'standing';
+        elderChar.currentFloorY = 0.0;
+        poseCharacterStandingIK(elderChar, {
+          standPosWorld: new THREE.Vector3(-0.30, 0.0, -0.36),
+          facingYaw: 0.34,
+          spineLean: 0.12,
+          timeSec: tSec,
+          rightHandWorld: new THREE.Vector3(0.10, 0.89, -0.44), // Father's hand resting warmly on his son's shoulder!
+          gazeTargetWorld: new THREE.Vector3(0.24, 0.94, -0.44),
+        });
+      } else {
+        // S11 ("bata kis tension me he"): Father seated anatomically at 3AM desk cradling bowed forehead in both hands!
+        elderChar.currentPoseMode = 'seated';
+        elderChar.currentFloorY = 0.0;
+        poseCharacterSeatedIK(elderChar, {
+          seatPosWorld: new THREE.Vector3(0.24, 0.0, -0.50),
+          seatHeightY: 0.435,
+          floorY: 0.0,
+          facingYaw: 0.0,
+          seatFrontOffset: 0.38,
+          stanceHalfWidth: 0.14,
+          spineLean: 0.38,
+          timeSec: tSec,
+          breathAmp: 1.35,
+          leftHandWorld: new THREE.Vector3(0.15, 1.03, -0.20),
+          rightHandWorld: new THREE.Vector3(0.33, 1.03, -0.20),
+          gazeTargetWorld: new THREE.Vector3(0.24, 0.74, -0.05),
+        });
+
+        // Distant indifferent night-street walkers far outside the window (`z = -2.45m`)
+        for (let i = 0; i < 2; i++) {
           const cc = crowdChars[i];
           cc.rig.visible = true;
-          const xWalk = -1.9 + ((tSec * 0.85 + i * 1.35) % 3.8);
-          cc.rig.position.set(xWalk, 0.0, -1.88 - (i % 2) * 0.34);
-          cc.rig.rotation.y = Math.PI * 0.5;
-          poseElderStanding(cc, 0.0, tSec * 4.6 + i * 1.7, 0.06);
+          cc.currentPoseMode = 'standing';
+          cc.currentFloorY = 0.0;
+          const xWalk = -2.1 + ((tSec * 0.78 + i * 1.85) % 4.2);
+          poseCharacterStandingIK(cc, {
+            standPosWorld: new THREE.Vector3(xWalk, 0.0, -2.45 - i * 0.35),
+            facingYaw: Math.PI * 0.5,
+            walkPhase: tSec * 4.2 + i * 1.9,
+            strideLength: 0.20,
+            spineLean: 0.06,
+            timeSec: tSec,
+          });
         }
       }
 
@@ -1091,7 +1164,7 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
       }
     }
 
-    // S05 Walking Decades Corridor & S06 Shadowy Pointing "Log" Figures!
+    // S05 Walking Decades Corridor & S06 Accusatory Pointing "Log" Figures!
     if (setClockwork.visible) {
       const hands = clockGlb.byName.ClockHandsPivot;
       const pend = clockGlb.byName.ClockPendulum;
@@ -1101,42 +1174,65 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
 
       const isPointing = shotId === 'S06_SHADOW_LOG_POINTING';
       elderChar.rig.visible = true;
-      elderChar.rig.rotation.y = 0.0;
+      elderChar.currentPoseMode = 'standing';
+      elderChar.currentFloorY = 0.0;
+
       if (!isPointing) {
-        // S05: Walking forward down the colonnade as decades race behind him!
-        const zWalk = THREE.MathUtils.lerp(-0.55, 0.45, THREE.MathUtils.clamp((tSec - 6.5) / 2.1, 0, 1));
-        elderChar.rig.position.set(0.0, 0.0, zWalk);
-        poseElderStanding(elderChar, breath, tSec * 4.4, 0.18);
+        const zWalk = THREE.MathUtils.lerp(-0.55, 0.45, THREE.MathUtils.clamp((tSec - 6.2) / 2.0, 0, 1));
+        poseCharacterStandingIK(elderChar, {
+          standPosWorld: new THREE.Vector3(0.0, 0.0, zWalk),
+          facingYaw: 0.0,
+          walkPhase: tSec * 4.2,
+          strideLength: 0.22,
+          spineLean: 0.14,
+          timeSec: tSec,
+          gazeTargetWorld: new THREE.Vector3(0.0, 1.32, zWalk + 2.2),
+        });
       } else {
-        // S06: Bowed under 4 judgmental "Log" figures arranged in an accusatory semi-circle inside 9:16!
-        elderChar.rig.position.set(0.0, 0.0, 0.28);
-        poseElderStanding(elderChar, breath, null, 0.34);
+        // Bowed Father encircled by 4 judgmental pointing "Log" figures!
+        poseCharacterStandingIK(elderChar, {
+          standPosWorld: new THREE.Vector3(0.0, 0.0, 0.30),
+          facingYaw: 0.0,
+          spineLean: 0.26,
+          timeSec: tSec,
+          claspedHands: true,
+          gazeTargetWorld: new THREE.Vector3(0.0, 0.65, 1.35),
+        });
 
         const pSpots = [
-          [-0.86, -0.58, 0.72],
-          [-0.44, -1.05, 0.35],
-          [0.44, -1.05, -0.35],
-          [0.86, -0.58, -0.72],
+          [-0.92, -0.62, 0.72],
+          [-0.48, -1.12, 0.36],
+          [0.48, -1.12, -0.36],
+          [0.92, -0.62, -0.72],
         ];
         for (let i = 0; i < 4; i++) {
           const cc = crowdChars[i];
           cc.rig.visible = true;
-          cc.rig.position.set(pSpots[i][0], 0.0, pSpots[i][1]);
-          cc.rig.rotation.y = pSpots[i][2];
-          poseElderStanding(cc, 0.0, null, 0.12);
-          // Raised accusatory arm pointing straight inward at the bowed father!
-          if (i < 2) {
-            cc.actor.setBoneDelta('RightArm', 0.25, -0.15, -1.15);
-            cc.actor.setBoneDelta('RightForeArm', 0.05, 0.0, -0.08);
-          } else {
-            cc.actor.setBoneDelta('LeftArm', 0.25, 0.15, 1.15);
-            cc.actor.setBoneDelta('LeftForeArm', 0.05, 0.0, 0.08);
-          }
+          cc.currentPoseMode = 'standing';
+          cc.currentFloorY = 0.0;
+          const sx = pSpots[i][0];
+          const sz = pSpots[i][1];
+          // Point accusatory hand halfway from shoulder toward the bowed Father's chest (0, 1.26, 0.30)!
+          const pointHand = new THREE.Vector3(
+            THREE.MathUtils.lerp(sx, 0.0, 0.56),
+            1.34,
+            THREE.MathUtils.lerp(sz, 0.30, 0.56)
+          );
+          poseCharacterStandingIK(cc, {
+            standPosWorld: new THREE.Vector3(sx, 0.0, sz),
+            facingYaw: pSpots[i][2],
+            spineLean: 0.08,
+            timeSec: tSec,
+            phaseOffset: i * 0.9,
+            rightHandWorld: i < 2 ? pointHand : null,
+            leftHandWorld: i >= 2 ? pointHand : null,
+            gazeTargetWorld: new THREE.Vector3(0.0, 1.32, 0.30),
+          });
         }
       }
     }
 
-    // S08 & S09 Sleek Thin Dark Smoked-Obsidian Mirror + 240Hz Bullet-Time Shatter!
+    // S08 & S09 Sleek Dark Smoked-Obsidian Mirror + 240Hz Bullet-Time Shatter!
     if (setVoronoi.visible) {
       const vMeta = physBake.meta.voronoiShatter;
       const trigF = vMeta.triggerFrame;
@@ -1144,13 +1240,17 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
         ? 20.0
         : THREE.MathUtils.clamp(21.55 + (frame - trigF) * 0.064, 20.0, vMeta.frames - 1.001);
 
-      // In S08 (pre-shatter), Elder Father stands backlit on the wet marble gazing up at the giant Smoked Mirror!
-      if (shotId === 'S08_SMOKED_MIRROR_VACUUM' && frame < trigF - 2) {
-        elderChar.rig.visible = true;
-        elderChar.rig.position.set(0.46, 0.0, 1.45);
-        elderChar.rig.rotation.y = Math.PI - 0.26;
-        poseElderStanding(elderChar, breath, null, -0.08);
-      }
+      // Elder Father stands grounded in 3/4 profile watching the Smoked Mirror crack (S08) and explode (S09)!
+      elderChar.rig.visible = true;
+      elderChar.currentPoseMode = 'standing';
+      elderChar.currentFloorY = 0.0;
+      poseCharacterStandingIK(elderChar, {
+        standPosWorld: new THREE.Vector3(0.60, 0.0, 1.48),
+        facingYaw: Math.PI - 0.52,
+        spineLean: 0.05,
+        timeSec: tSec,
+        gazeTargetWorld: new THREE.Vector3(0.0, 1.55, 0.0),
+      });
 
       const crackGlow = shotId === 'S08_SMOKED_MIRROR_VACUUM'
         ? 0.04 + Math.pow(THREE.MathUtils.smoothstep(frame, trigF - 58, trigF - 1), 1.6) * 0.42
@@ -1162,7 +1262,6 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
         sm.position.copy(_tmpPos);
         sm.quaternion.copy(_tmpQuat);
         if (sm.material && sm.material.uniforms && sm.material.uniforms.uEmissive) {
-          // Subtle glowing fracture veins only on accent shards so dark mirror stays deep obsidian!
           const g = crackGlow * (i % 4 === 0 ? 0.65 : 0.14);
           sm.material.uniforms.uEmissive.value.set(g * 1.0, g * 0.56, g * 0.08);
         }
@@ -1184,26 +1283,55 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
       shockRing.trigger({ progress: -1 });
     }
 
+    // Update Stateful Thermal Steam Wisps (`Chai` hot vs 0.0 cold, `Loban` incense)
+    if (chaiSteamOrigin && chaiSteamIntensity > 0.01) {
+      chaiSteamWisps.update(chaiSteamOrigin, camPos, isExactLoopWindow ? 0.5 : tSec, chaiSteamIntensity);
+    } else {
+      chaiSteamWisps.update(_tmpPos.set(0, -10, 0), camPos, 0.0, 0.0);
+    }
+    lobanSteamWisps.update(new THREE.Vector3(0.84, 0.56, 0.58), camPos, tSec, lobanSteamIntensity);
+
     // Atmospheric Curl-Noise Visibility
     const isRainy = (
       setId === 'SET_DESI_CHHAT_COURTYARD' &&
       shotId !== 'S13_EMPTY_CHAIR_MOURNERS' &&
-      (shotId !== 'S14_JANAZAH_FAJR_INNA_LILLAHI' || frame >= TOTAL_FRAMES - 32)
+      (shotId !== 'S14_JANAZAH_FAJR_INNA_LILLAHI' || frame >= totalF - 32)
     );
     rainField.mesh.visible = isRainy;
     mistField.mesh.visible = true;
-    incenseField.mesh.visible = shotId === 'S14_JANAZAH_FAJR_INNA_LILLAHI' && frame < TOTAL_FRAMES - 30;
     petalField.mesh.visible = (
       shotId === 'S13_EMPTY_CHAIR_MOURNERS' ||
-      (shotId === 'S14_JANAZAH_FAJR_INNA_LILLAHI' && frame < TOTAL_FRAMES - 28)
+      (shotId === 'S14_JANAZAH_FAJR_INNA_LILLAHI' && frame < totalF - 28)
     );
 
-    const isExactLoopWindow = (frame === 0 || frame >= TOTAL_FRAMES - 32);
     const curlTime = isExactLoopWindow ? Math.sin(loopPhase) * 2.4 : tSec;
-    rainField.update(curlTime, state.camPos);
-    mistField.update(curlTime, state.camPos);
-    if (incenseField.mesh.visible) incenseField.update(tSec, state.camPos);
-    if (petalField.mesh.visible) petalField.update(tSec, state.camPos);
+    rainField.update(curlTime, camPos);
+    mistField.update(curlTime, camPos);
+    if (petalField.mesh.visible) petalField.update(tSec, camPos);
+  }
+
+  /**
+   * Gate 3.5 Automated World-Space Biomechanical Auditor across all visible actors in the active shot!
+   */
+  function auditVisibleCharacters(shotId = '') {
+    scene.updateMatrixWorld(true);
+    const reports = [];
+    for (const ch of allCharacters) {
+      const parentVisible = !ch.rig.parent || ch.rig.parent.visible;
+      if (!ch.rig.visible || !parentVisible) continue;
+      const rep = auditActorBiomechanicsWorld(
+        ch,
+        ch.currentPoseMode || 'standing',
+        ch.currentFloorY ?? 0.0
+      );
+      reports.push({
+        shotId,
+        character: ch.label,
+        preset: ch.preset,
+        ...rep,
+      });
+    }
+    return reports;
   }
 
   function updateShadowPass(focusPoint) {
@@ -1216,6 +1344,9 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
     title3D,
     activateSet,
     updateShadowPass,
+    auditVisibleCharacters,
     phoneWorldAnchor: new THREE.Vector3(-0.26, 0.60, 0.69),
+    chaiSteamWisps,
+    lobanSteamWisps,
   };
 }

@@ -267,8 +267,8 @@ def main() -> None:
         polished_clips.append((t0, pol_st))
         cursor_s = t1 + spec["gap_after_s"]
 
-    # Snap total duration cleanly to an integer multiple of 1.0s (30 frames) for exact seamless loop!
-    TOTAL_FRAMES = int(math.ceil(cursor_s * FPS / 15.0) * 15)
+    # Lock total duration cleanly to 38.0s (1,140 frames @ 30fps) for reverent Fajr dawn stillness & exact seamless loop!
+    TOTAL_FRAMES = max(1140, int(math.ceil(cursor_s * FPS / 30.0) * 30))
     DURATION_S = round(TOTAL_FRAMES / float(FPS), 3)
     total_samples = int(round(DURATION_S * SR))
 

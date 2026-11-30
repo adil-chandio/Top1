@@ -76,7 +76,8 @@ export async function loadGodV2Glb(url, matOverrides = {}) {
       const srcMat = obj.material;
       const baseCol = srcMat && srcMat.color ? srcMat.color.clone() : new THREE.Color(0xcccccc);
       const mName = (srcMat && srcMat.name) || obj.name || '';
-      const ov = matOverrides[mName] || matOverrides[obj.name] || matOverrides.default || {};
+      const cleanMatName = mName.replace(/_\d+$/, '');
+      const ov = matOverrides[mName] || matOverrides[cleanMatName] || matOverrides[obj.name] || matOverrides.default || {};
 
       // Bake vertex COLOR_0 cavity AO directly into vertex color if present, or modulate nicely
       const hasCol = !!obj.geometry.getAttribute('color');

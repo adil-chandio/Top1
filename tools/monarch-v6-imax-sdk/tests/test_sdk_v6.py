@@ -31,6 +31,7 @@ def test_repo_constitution_and_sdk_files_present():
         "docs/v6-imax-production-bible/05-V10.5-Hybrid-3D-Master-NLE-And-Kinetic-Typography.md",
         "tools/director-producer-os/SKILL.md",
         "tools/director-producer-os/references/07-v10-5-hybrid-3d-master-nle-and-kinetic-typography.md",
+        "tools/director-producer-os/references/09-v13-invincible-biomechanics-ik-garments-camera-physics-and-color-science.md",
         "tools/monarch-v6-imax-sdk/bootstrap_v6_runtime.sh",
         "tools/monarch-v6-imax-sdk/index.js",
         "tools/monarch-v6-imax-sdk/core/pbr_shadow_sdk.js",
@@ -41,6 +42,8 @@ def test_repo_constitution_and_sdk_files_present():
         "tools/monarch-v6-imax-sdk/core/director_optics_sdk.js",
         "tools/monarch-v6-imax-sdk/core/nle_compositor_v10_sdk.js",
         "tools/monarch-v6-imax-sdk/core/kinetic_typography_v10_sdk.js",
+        "tools/monarch-v6-imax-sdk/core/biomechanics_ik_garment_sdk.js",
+        "tools/monarch-v6-imax-sdk/core/cinematic_camera_env_sdk.js",
         "tools/monarch-v6-imax-sdk/js/monarch_ultra_rig_v7.js",
         "tools/monarch-v6-imax-sdk/cli/render_imax_ws.mjs",
         "tools/monarch-v6-imax-sdk/python/audio_imax_dsp.py",
@@ -102,6 +105,73 @@ def test_v10_5_hybrid_nle_kinetic_typography_and_word_aligner():
     frames_env = wa10.compute_frame_audio_envelopes(stereo, total_frames=60, fps=30.0, sr=sr)
     assert len(frames_env) == 60
     assert all(len(pair) == 2 and 0.0 <= pair[0] <= 1.0 and 0.0 <= pair[1] <= 1.0 for pair in frames_env)
+
+
+def test_v13_invincible_biomechanics_ik_garments_and_camera_physics():
+    subprocess.run(["bash", "tools/monarch-v6-imax-sdk/bootstrap_v6_runtime.sh"], cwd=ROOT, check=True)
+    for js_rel in (
+        "tools/monarch-v6-imax-sdk/core/biomechanics_ik_garment_sdk.js",
+        "tools/monarch-v6-imax-sdk/core/cinematic_camera_env_sdk.js",
+    ):
+        subprocess.run(["node", "--check", os.path.join(ROOT, js_rel)], cwd=ROOT, check=True)
+
+    # Verify Law-of-Cosines Two-Bone IK, Bezier Shot Curves, Loop-Seam Camera Rig & Stateful Steam in Node!
+    node_script = """
+import { createRequire } from 'node:module';
+const req = createRequire('/tmp/v6_runtime/package.json');
+const THREE = req('three');
+import { solveTwoBoneIKPositions } from './tools/monarch-v6-imax-sdk/core/biomechanics_ik_garment_sdk.js';
+import { cubicBezier, CinematicCurves, evaluatePhysicalCameraRig, createThermalSteamWisps } from './tools/monarch-v6-imax-sdk/core/cinematic_camera_env_sdk.js';
+
+// 1. Seated leg IK: hip=(0,0.44,0.16), ankle=(0,0.05,0.56), pole=(0,0.55,1.20) -> knee MUST be forward (+Z)!
+const hip = new THREE.Vector3(0, 0.44, 0.16);
+const ankle = new THREE.Vector3(0, 0.05, 0.56);
+const pole = new THREE.Vector3(0, 0.55, 1.20);
+const { midPos, endPos } = solveTwoBoneIKPositions(hip, ankle, 0.46, 0.42, pole);
+if (!(midPos.z > hip.z + 0.25)) throw new Error('Expected forward seated knee, got z=' + midPos.z);
+if (!(endPos.y < midPos.y - 0.25)) throw new Error('Expected descending shin, got end.y=' + endPos.y);
+
+// 2. Monotonic cubic-bezier cinema shot curves
+if (Math.abs(CinematicCurves.inShot(0)) > 1e-6 || Math.abs(CinematicCurves.inShot(1) - 1) > 1e-6) {
+  throw new Error('Bezier boundary error');
+}
+if (!(CinematicCurves.outOfCut(0.25) > CinematicCurves.intoCut(0.25))) {
+  throw new Error('Expected outOfCut fast-start > intoCut slow-start at u=0.25');
+}
+
+// 3. Loop-seam camera rig guarantees ZERO drift at f=0 and f=totalFrames-1!
+const basePos = new THREE.Vector3(0.42, 1.36, 3.12);
+const baseLook = new THREE.Vector3(0.0, 1.04, 0.08);
+const c0 = evaluatePhysicalCameraRig({ pos: basePos, look: baseLook, fov: 38, frame: 0, totalFrames: 1140, breathe: 0.015 });
+const cLast = evaluatePhysicalCameraRig({ pos: basePos, look: baseLook, fov: 38, frame: 1139, totalFrames: 1140, breathe: 0.015 });
+if (c0.pos.distanceTo(cLast.pos) > 1e-7) throw new Error('Loop seam camera drift!');
+
+// 4. Stateful hot vs cold steam wisps
+const steam = createThermalSteamWisps({ count: 16 });
+steam.update(new THREE.Vector3(0.5, 0.6, 0.8), basePos, 1.0, 0.0);
+if (steam.mesh.visible !== false) throw new Error('Cold tea cup must emit zero steam!');
+steam.update(new THREE.Vector3(0.5, 0.6, 0.8), basePos, 1.0, 1.0);
+if (steam.mesh.visible !== true) throw new Error('Hot tea cup must emit visible steam!');
+console.log('V13_MATH_OK');
+"""
+    res = subprocess.run(
+        ["node", "--input-type=module", "-e", node_script],
+        cwd=ROOT,
+        env={**os.environ, "NODE_PATH": "/tmp/v6_runtime/node_modules"},
+        capture_output=True,
+        text=True,
+    )
+    # Note: bare 'three' import inside SDK resolves in Vite; let's verify via Vite or NODE_PATH ESM loader if needed!
+    if res.returncode != 0 and "ERR_MODULE_NOT_FOUND" in res.stderr:
+        # Run with custom --import data-url resolver mapping 'three' -> '/tmp/v6_runtime/node_modules/three/build/three.module.js'
+        loader = "import { register } from 'node:module'; register('data:text/javascript,' + encodeURIComponent(`export async function resolve(s, c, n){ if(s==='three') return {url:'file:///tmp/v6_runtime/node_modules/three/build/three.module.js', shortCircuit:true}; return n(s,c); }`));"
+        res = subprocess.run(
+            ["node", "--import", f"data:text/javascript,{loader}", "--input-type=module", "-e", node_script],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+    assert res.returncode == 0 and "V13_MATH_OK" in res.stdout, f"V13 test failed: {res.stderr}"
 
 
 def test_sdk_end_to_end_30_frame_webgl_and_dolby_master():

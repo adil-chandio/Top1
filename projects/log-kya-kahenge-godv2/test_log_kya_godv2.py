@@ -121,8 +121,8 @@ def test_05_decoded_mp4_forensic_qa_and_proof_sheet():
         lk = json.load(f)
 
     shot_cuts = {int(s["f0"]) for s in lk["shots"] if int(s["f0"]) > 0}
-    # Include Dual-FBO GPU seam transition spans around [118, 195, 429, 508, 650, 860]
-    for cf, hs in ((118, 5), (195, 5), (429, 5), (508, 4), (650, 5), (860, 7)):
+    # Include Dual-FBO GPU seam transition spans around V13.0 cuts [112, 188, 414, 492, 612, 814]
+    for cf, hs in ((112, 5), (188, 5), (414, 5), (492, 4), (612, 5), (814, 7)):
         for df in range(-hs - 1, hs + 2):
             shot_cuts.add(cf + df)
 
@@ -137,12 +137,12 @@ def test_05_decoded_mp4_forensic_qa_and_proof_sheet():
         max_line_spread_db=3.5,
         max_hiss_floor_db=-55.0,
     )
-    print("\n[LOG KYA KAHENGE GOD-V2 FORENSIC METRICS]", json.dumps(metrics, indent=2))
+    print("\n[LOG KYA KAHENGE V13.0 FORENSIC METRICS]", json.dumps(metrics, indent=2))
     assert -14.8 <= metrics["lufs"] <= -13.6, f"Post-AAC LUFS out of target: {metrics['lufs']}"
     assert metrics["true_peak_dbfs"] <= -1.0, f"Post-AAC True Peak > -1.0 dBTP: {metrics['true_peak_dbfs']}"
 
     ffmpeg = find_ffmpeg()
-    sample_frames = [18, 75, 138, 176, 226, 292, 378, 472, 514, 548, 616, 712, 818, 918, 1020, 1139]
+    sample_frames = [16, 72, 132, 170, 218, 282, 370, 456, 500, 532, 584, 675, 770, 862, 965, 1139]
     select_expr = "+".join(f"eq(n\\,{f})" for f in sample_frames)
     tmp_dir = "/tmp/log_kya_kahenge_v12/decoded_proof_v12"
     os.makedirs(tmp_dir, exist_ok=True)
@@ -180,3 +180,25 @@ def test_06_workspace_non_git_footprint_under_126mb():
     total_mib = total_bytes / (1024 * 1024)
     print(f"[WORKSPACE FOOTPRINT] {total_mib:.2f} MiB / 126.00 MiB cap")
     assert total_mib < 126.0, f"Workspace exceeded 126 MiB cap: {total_mib:.2f} MiB"
+
+
+def test_07_v13_biomechanics_ik_garments_and_camera_contract():
+    with open(f"{PROJ}/film_log_kya_world.js", "r", encoding="utf-8") as f:
+        world_src = f.read()
+    with open(f"{PROJ}/film_log_kya.js", "r", encoding="utf-8") as f:
+        film_src = f.read()
+
+    # Forbid legacy manual bone-local leg Euler bends (-1.42/+1.42) and verify World-Space IK + SkinnedMesh garments!
+    assert "LeftUpLeg" not in world_src and "RightUpLeg" not in world_src
+    for sym in (
+        "poseCharacterSeatedIK",
+        "poseCharacterStandingIK",
+        "auditActorBiomechanicsWorld",
+        "attachSkinnedCulturalGarments",
+        "createThermalSteamWisps",
+        "createShaadiMarigoldBackdrop",
+    ):
+        assert sym in world_src, f"Missing V13.0 symbol {sym} in film_log_kya_world.js"
+    for sym in ("CinematicCurves", "evaluatePhysicalCameraRig", "runAllShotsBiomechanicsAudit"):
+        assert sym in film_src, f"Missing V13.0 camera/audit symbol {sym} in film_log_kya.js"
+
