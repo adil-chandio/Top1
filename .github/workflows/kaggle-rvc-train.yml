@@ -98,17 +98,34 @@ jobs:
           COMPALI: ${{ secrets.COMPALI }}
         run: python tools/kaggle-rvc/resolve_creds.py
 
-      - name: Create or update the PRIVATE Kaggle dataset
+      - name: Create or update the PRIVATE Kaggle dataset (diagnostics on failure)
+        id: dataset
         run: |
-          set -euo pipefail
-          mkdir -p /tmp/kds
-          if kaggle datasets list --mine --search "$DATASET_SLUG" -v 2>/dev/null | grep -q "$DATASET_SLUG"; then
-            echo "dataset exists — uploading new version"
-            kaggle datasets version -p /tmp/kds -m "auto: cleaned voice refresh"
+          set -uo pipefail
+          exec 2>&1
+          LOG=/tmp/kaggle-dataset.log; : > "$LOG"
+          kaggle --version >>"$LOG" 2>&1
+          kaggle datasets list --mine -v >>"$LOG" 2>&1 || echo "LIST_RC=$?" >>"$LOG"
+          if grep -q "$DATASET_SLUG" "$LOG"; then
+            ACTION="version"
+            kaggle datasets version -p /tmp/kds -m "auto: cleaned voice refresh" >>"$LOG" 2>&1; RC=$?
           else
-            echo "creating private dataset $DATASET_SLUG"
-            kaggle datasets create -p /tmp/kds -t "$DATASET_SLUG"
+            ACTION="create"
+            kaggle datasets create -p /tmp/kds -t "$DATASET_SLUG" >>"$LOG" 2>&1; RC=$?
           fi
+          echo "ACTION=$ACTION RC=$RC" >>"$LOG"
+          if [ "$RC" -ne 0 ]; then
+            mkdir -p ci-debug && cp "$LOG" ci-debug/kaggle-dataset-debug.txt
+            git config user.name "MONARCH GPU Runner"; git config user.email "gpu@monarch.studio"
+            git add -f ci-debug/kaggle-dataset-debug.txt && git commit -m "chore(ci): kaggle-dataset diagnostics [skip ci]" || true
+            for attempt in 1 2 3; do
+              git pull --rebase origin arena/d10970b6-top1 && git push origin HEAD:arena/d10970b6-top1 && break
+              sleep 5
+            done
+            exit 1
+          fi
+          echo "dataset step done ($ACTION)"
+
 
       - name: Package the RVC training kernel
         run: |
