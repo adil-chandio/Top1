@@ -222,13 +222,45 @@ export function applyProceduralHumanLife(
 }
 
 /**
- * Ensures `handL` and `handR` match the character's anatomical left/right shoulders unless `allowCrossedArms` is set!
+ * Ensures explicit hand targets match anatomical near-side shoulders (`Left` vs `Right`)
+ * WITHOUT ever swapping a side's default rest target onto the opposite arm across the ribcage!
  */
-function resolveAnatomicalHandTargets(shL, shR, handL, handR, allowCrossedArms = false) {
-  if (!handL || !handR || allowCrossedArms) return [handL, handR];
-  const dDirect = shL.distanceToSquared(handL) + shR.distanceToSquared(handR);
-  const dSwapped = shL.distanceToSquared(handR) + shR.distanceToSquared(handL);
-  return dSwapped + 0.002 < dDirect ? [handR, handL] : [handL, handR];
+function resolveAnatomicalHandTargets(shL, shR, explicitL, explicitR, defL, defR, allowCrossedArms = false) {
+  if (allowCrossedArms) {
+    return [explicitL || defL, explicitR || defR];
+  }
+  // Single explicit hand target: route to whichever shoulder is anatomically closer, keep the other arm at its OWN default!
+  if (explicitL && !explicitR) {
+    return shR.distanceToSquared(explicitL) + 0.008 < shL.distanceToSquared(explicitL)
+      ? [defL, explicitL]
+      : [explicitL, defR];
+  }
+  if (!explicitL && explicitR) {
+    return shL.distanceToSquared(explicitR) + 0.008 < shR.distanceToSquared(explicitR)
+      ? [explicitR, defR]
+      : [defL, explicitR];
+  }
+  if (!explicitL && !explicitR) {
+    return [defL, defR];
+  }
+  const dDirect = shL.distanceToSquared(explicitL) + shR.distanceToSquared(explicitR);
+  const dSwapped = shL.distanceToSquared(explicitR) + shR.distanceToSquared(explicitL);
+  return dSwapped + 0.002 < dDirect ? [explicitR, explicitL] : [explicitL, explicitR];
+}
+
+function measureBindHipsLocalY(charObj) {
+  if (charObj._bindHipsLocalY !== undefined) return charObj._bindHipsLocalY;
+  const actor = charObj.actor;
+  const rig = charObj.rig;
+  actor.resetAll();
+  actor.root.position.set(0, 0, 0);
+  rig.position.set(0, 0, 0);
+  rig.rotation.set(0, 0, 0);
+  rig.updateMatrixWorld(true);
+  charObj._bindHipsLocalY = actor.bones.Hips
+    ? actor.bones.Hips.getWorldPosition(new THREE.Vector3()).y
+    : 0.56 * (charObj.heightM || 1.72);
+  return charObj._bindHipsLocalY;
 }
 
 /**
@@ -261,13 +293,13 @@ export function poseCharacterSeatedIK(
   const actor = charObj.actor;
   const rig = charObj.rig;
   const hScale = charObj.heightM || 1.72;
+  const bindHipsWorldY = measureBindHipsLocalY(charObj);
 
   actor.resetAll();
   rig.position.set(seatPosWorld.x, floorY, seatPosWorld.z);
   rig.rotation.set(0, yaw, 0);
 
-  const desiredHipsLocalY = (seatHeightY - floorY) + 0.072 * hScale;
-  const bindHipsWorldY = 0.584 * hScale;
+  const desiredHipsLocalY = (seatHeightY - floorY) + 0.068 * hScale;
   actor.root.position.set(0, desiredHipsLocalY - bindHipsWorldY, 0);
 
   applyProceduralHumanLife(charObj, timeSec, {
@@ -332,20 +364,22 @@ export function poseCharacterSeatedIK(
   let [targetHandL, targetHandR] = resolveAnatomicalHandTargets(
     shL,
     shR,
-    leftHandWorld || defaultHandL,
-    rightHandWorld || defaultHandR,
+    leftHandWorld,
+    rightHandWorld,
+    defaultHandL,
+    defaultHandR,
     allowCrossedArms
   );
 
-  // If hands are raised toward face/desk (e.g. S11 3AM head-in-hands), drop elbow poles DOWN & FORWARD onto desk!
+  // If hands are raised toward face/desk (e.g. S11 3AM head-in-hands or S03 puppet cuffs), keep elbow poles forward & outward!
   const highL = targetHandL.y > shL.y - 0.22;
   const highR = targetHandR.y > shR.y - 0.22;
   const elbowPoleL = highL
-    ? shL.clone().addScaledVector(fwd, 0.34).addScaledVector(latDirL, 0.12).add(new THREE.Vector3(0, -0.34, 0))
-    : shL.clone().addScaledVector(fwd, -0.10).addScaledVector(latDirL, 0.24).add(new THREE.Vector3(0, -0.34, 0));
+    ? shL.clone().addScaledVector(fwd, 0.30).addScaledVector(latDirL, 0.16).add(new THREE.Vector3(0, -0.30, 0))
+    : shL.clone().addScaledVector(fwd, -0.06).addScaledVector(latDirL, 0.26).add(new THREE.Vector3(0, -0.32, 0));
   const elbowPoleR = highR
-    ? shR.clone().addScaledVector(fwd, 0.34).addScaledVector(latDirL, -0.12).add(new THREE.Vector3(0, -0.34, 0))
-    : shR.clone().addScaledVector(fwd, -0.10).addScaledVector(latDirL, -0.24).add(new THREE.Vector3(0, -0.34, 0));
+    ? shR.clone().addScaledVector(fwd, 0.30).addScaledVector(latDirL, -0.16).add(new THREE.Vector3(0, -0.30, 0))
+    : shR.clone().addScaledVector(fwd, -0.06).addScaledVector(latDirL, -0.26).add(new THREE.Vector3(0, -0.32, 0));
 
   solveActorLimbIKWorld(charObj, 'leftArm', targetHandL, elbowPoleL, { alignFootFlat: false });
   solveActorLimbIKWorld(charObj, 'rightArm', targetHandR, elbowPoleR, { alignFootFlat: false });
@@ -389,7 +423,9 @@ export function poseCharacterStandingIK(
   rig.position.set(standPosWorld.x, floorY, standPosWorld.z);
   rig.rotation.set(0, yaw, 0);
 
-  const bobY = walkPhase !== null ? -Math.abs(Math.cos(walkPhase)) * 0.020 * hScale : -0.008 * hScale;
+  const bobY = walkPhase !== null
+    ? (-0.036 - Math.abs(Math.sin(walkPhase)) * 0.042) * hScale
+    : -0.014 * hScale;
   actor.root.position.set(0, bobY, 0);
 
   applyProceduralHumanLife(charObj, timeSec, {
@@ -455,13 +491,17 @@ export function poseCharacterStandingIK(
   const [handL, handR] = resolveAnatomicalHandTargets(
     shL,
     shR,
-    leftHandWorld || defHandL,
-    rightHandWorld || defHandR,
+    leftHandWorld,
+    rightHandWorld,
+    defHandL,
+    defHandR,
     allowCrossedArms
   );
 
-  const elbowPoleL = shL.clone().addScaledVector(fwd, -0.18).addScaledVector(latDirL, 0.24).add(new THREE.Vector3(0, -0.28, 0));
-  const elbowPoleR = shR.clone().addScaledVector(fwd, -0.18).addScaledVector(latDirL, -0.24).add(new THREE.Vector3(0, -0.28, 0));
+  const reachFwdL = handL.clone().sub(shL).dot(fwd) > 0.14 ? 0.08 : -0.14;
+  const reachFwdR = handR.clone().sub(shR).dot(fwd) > 0.14 ? 0.08 : -0.14;
+  const elbowPoleL = shL.clone().addScaledVector(fwd, reachFwdL).addScaledVector(latDirL, 0.26).add(new THREE.Vector3(0, -0.26, 0));
+  const elbowPoleR = shR.clone().addScaledVector(fwd, reachFwdR).addScaledVector(latDirL, -0.26).add(new THREE.Vector3(0, -0.26, 0));
 
   solveActorLimbIKWorld(charObj, 'leftArm', handL, elbowPoleL, { alignFootFlat: false });
   solveActorLimbIKWorld(charObj, 'rightArm', handR, elbowPoleR, { alignFootFlat: false });
@@ -505,6 +545,24 @@ export function auditActorBiomechanicsWorld(charObj, modeOrOpts = 'seated', floo
   } else if (mode === 'standing') {
     if (kneeFwdL < -0.06) violations.push(`Left knee hyperextended backward while standing (${kneeFwdL.toFixed(3)}m)`);
     if (kneeFwdR < -0.06) violations.push(`Right knee hyperextended backward while standing (${kneeFwdL.toFixed(3)}m)`);
+  }
+
+  // Sagittal Elbow/Forearm-vs-Torso Midline Penetration Check!
+  if (actor.bones.Spine1 && actor.bones.LeftForeArm && actor.bones.RightForeArm) {
+    const pSpine = actor.bones.Spine1.getWorldPosition(new THREE.Vector3());
+    const shL = actor.bones.LeftArm.getWorldPosition(new THREE.Vector3());
+    const shR = actor.bones.RightArm.getWorldPosition(new THREE.Vector3());
+    const latAxisL = shL.clone().sub(shR);
+    latAxisL.y = 0;
+    if (latAxisL.lengthSq() > 1e-6) {
+      latAxisL.normalize();
+      const elbL = actor.bones.LeftForeArm.getWorldPosition(new THREE.Vector3());
+      const elbR = actor.bones.RightForeArm.getWorldPosition(new THREE.Vector3());
+      const latElbL = elbL.clone().sub(pSpine).dot(latAxisL);
+      const latElbR = elbR.clone().sub(pSpine).dot(latAxisL);
+      if (latElbL < -0.04) violations.push(`Left elbow crossed spine midline into torso (${latElbL.toFixed(3)}m)`);
+      if (latElbR > 0.04) violations.push(`Right elbow crossed spine midline into torso (${latElbR.toFixed(3)}m)`);
+    }
   }
 
   if (pAnkleL.y < floorY - 0.03) violations.push(`Left ankle clipped below floor (${pAnkleL.y.toFixed(3)} < ${floorY})`);
@@ -1527,3 +1585,1184 @@ export function attachSkinnedCulturalGarments(actorOrChar, preset = 'elder') {
   }
   return garments;
 }
+
+// ============================================================================
+// V15.0 PRESTIGE PBR SOUTH ASIAN CAST ENGINE (`actor_desi_rig_v15.glb`)
+// ============================================================================
+
+const _v15GlbPromiseCache = new Map();
+let _v15AstrakhanNorm = null;
+let _v15BeardMaps = null;
+let _v15ZariBorderTex = null;
+
+function getV15AstrakhanNormal() {
+  if (_v15AstrakhanNorm) return _v15AstrakhanNorm;
+  const S = 256;
+  const cv = document.createElement('canvas');
+  cv.width = S;
+  cv.height = S;
+  const ctx = cv.getContext('2d');
+  const rng = mulberry32(9917);
+  ctx.fillStyle = '#787878';
+  ctx.fillRect(0, 0, S, S);
+  for (let i = 0; i < 1600; i++) {
+    const x = rng() * S;
+    const y = rng() * S;
+    const r = 1.6 + rng() * 2.8;
+    ctx.strokeStyle = `rgba(${Math.round(165 + rng() * 75)},${Math.round(165 + rng() * 75)},${Math.round(165 + rng() * 75)},0.55)`;
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.arc(x, y, r, rng() * Math.PI, rng() * Math.PI + 4.2);
+    ctx.stroke();
+  }
+  _v15AstrakhanNorm = buildNormalFromCanvas(cv, 2.2, S);
+  _v15AstrakhanNorm.repeat.set(4, 3);
+  return _v15AstrakhanNorm;
+}
+
+function getV15BeardMaps(isSaltPepper = true) {
+  const key = isSaltPepper ? 'sp' : 'dark';
+  if (!_v15BeardMaps) _v15BeardMaps = {};
+  if (_v15BeardMaps[key]) return _v15BeardMaps[key];
+
+  const S = 512;
+  const cvCol = document.createElement('canvas');
+  cvCol.width = S;
+  cvCol.height = S;
+  const ctxC = cvCol.getContext('2d');
+  const cvH = document.createElement('canvas');
+  cvH.width = S;
+  cvH.height = S;
+  const ctxH = cvH.getContext('2d');
+  const rng = mulberry32(isSaltPepper ? 5103 : 5109);
+
+  ctxC.fillStyle = isSaltPepper ? '#3e3a37' : '#1b1613';
+  ctxC.fillRect(0, 0, S, S);
+  ctxH.fillStyle = '#787878';
+  ctxH.fillRect(0, 0, S, S);
+
+  for (let i = 0; i < 4800; i++) {
+    const x = rng() * S;
+    const y = rng() * S;
+    const len = 14 + rng() * 22;
+    const silver = isSaltPepper && rng() < 0.42;
+    const lum = silver ? Math.round(122 + rng() * 46) : Math.round(34 + rng() * 26);
+    ctxC.strokeStyle = `rgba(${lum},${Math.round(lum * 0.97)},${Math.round(lum * 0.94)},0.68)`;
+    ctxC.lineWidth = silver ? 1.15 : 1.35;
+    ctxC.beginPath();
+    ctxC.moveTo(x, y);
+    ctxC.lineTo(x + (rng() - 0.5) * 3.0, y + len);
+    ctxC.stroke();
+
+    const hl = Math.round(90 + rng() * 145);
+    ctxH.strokeStyle = `rgba(${hl},${hl},${hl},0.65)`;
+    ctxH.lineWidth = 1.2;
+    ctxH.beginPath();
+    ctxH.moveTo(x, y);
+    ctxH.lineTo(x + (rng() - 0.5) * 2.0, y + len);
+    ctxH.stroke();
+  }
+
+  const colTex = new THREE.CanvasTexture(cvCol);
+  colTex.wrapS = colTex.wrapT = THREE.RepeatWrapping;
+  colTex.colorSpace = THREE.SRGBColorSpace;
+  const normTex = buildNormalFromCanvas(cvH, 1.65, S);
+  normTex.repeat.set(1.8, 1.8);
+  colTex.repeat.set(1.8, 1.8);
+  _v15BeardMaps[key] = { colTex, normTex };
+  return _v15BeardMaps[key];
+}
+
+function getV15ZariDupattaTexture() {
+  if (_v15ZariBorderTex) return _v15ZariBorderTex;
+  const S = 256;
+  const cv = document.createElement('canvas');
+  cv.width = S;
+  cv.height = S;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#6f0b1b';
+  ctx.fillRect(0, 0, S, S);
+  // Gold zari embroidered border & subtle motifs
+  ctx.fillStyle = '#e6b44c';
+  ctx.fillRect(0, S - 26, S, 20);
+  ctx.fillRect(0, 6, S, 10);
+  ctx.fillStyle = '#ffd97d';
+  for (let x = 8; x < S; x += 24) {
+    ctx.beginPath();
+    ctx.moveTo(x, S - 28);
+    ctx.lineTo(x + 8, S - 40);
+    ctx.lineTo(x + 16, S - 28);
+    ctx.closePath();
+    ctx.fill();
+  }
+  const rng = mulberry32(8831);
+  for (let i = 0; i < 95; i++) {
+    ctx.fillStyle = 'rgba(255, 214, 112, 0.78)';
+    ctx.beginPath();
+    ctx.arc(rng() * S, 28 + rng() * (S - 68), 2.1, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  _v15ZariBorderTex = tex;
+  return tex;
+}
+
+function buildKarakuliJinnahTopiV15(hairHex = '#565c66') {
+  // Exact Head-local frame: +rotation.x tilts +Y crown FORWARD (+Z) onto forehead!
+  const grp = new THREE.Group();
+  const rings = 16;
+  const segs = 40;
+  const pos = [];
+  const uvs = [];
+  const idx = [];
+  for (let r = 0; r <= rings; r++) {
+    const v = r / rings;
+    const y = THREE.MathUtils.lerp(0.104, 0.220, Math.pow(v, 0.85));
+    const crownClose = v > 0.88 ? Math.max(0.0, 1.0 - (v - 0.88) / 0.12) : 1.0;
+    const taper = (1.0 - 0.19 * Math.pow(v, 1.25)) * crownClose;
+    const rx = 0.106 * taper;
+    const rz = 0.136 * taper;
+    const zCenter = 0.016 - v * 0.006;
+    for (let s = 0; s <= segs; s++) {
+      const u = s / segs;
+      const th = u * Math.PI * 2.0;
+      const boatCrease = 1.0 - 0.08 * Math.pow(Math.abs(Math.cos(th)), 6.0) * v;
+      const x = Math.sin(th) * rx * boatCrease;
+      const z = zCenter + Math.cos(th) * rz;
+      pos.push(x, y, z);
+      uvs.push(u * 2.5, v * 1.5);
+    }
+  }
+  const stride = segs + 1;
+  for (let r = 0; r < rings; r++) {
+    for (let s = 0; s < segs; s++) {
+      const a = r * stride + s;
+      const b = a + 1;
+      const c = a + stride;
+      const d = c + 1;
+      idx.push(a, c, b, b, c, d);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+
+  const capMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#1f1c1a'),
+    normalMap: getV15AstrakhanNormal(),
+    normalScale: new THREE.Vector2(1.15, 1.15),
+    roughness: 0.84,
+    metalness: 0.02,
+    sheen: 0.34,
+    sheenColor: new THREE.Color('#9ca3af'),
+  });
+  const capMesh = new THREE.Mesh(geo, capMat);
+  capMesh.castShadow = true;
+  capMesh.receiveShadow = true;
+  capMesh.position.set(0, -0.004, 0.004);
+  capMesh.rotation.x = 0.15;
+  grp.add(capMesh);
+
+  // Clean groomed silver/charcoal hair cap underneath the Jinnah Topi (covers temples, sides & nape seamlessly!)
+  const underHair = buildYouthShortHairCapV15(hairHex);
+  grp.add(underHair);
+  return grp;
+}
+
+function buildYouthShortHairCapV15(hairColorHex = '#171311') {
+  // Clean sculpted hair cap derived from skull crown (`Head`-local eyes are at y=0.087, brow at y=0.108 -> keep front y >= 0.124!)
+  const geo = new THREE.SphereGeometry(0.099, 32, 24);
+  const pos = geo.getAttribute('position');
+  for (let i = 0; i < pos.count; i++) {
+    let x = pos.getX(i);
+    let y = pos.getY(i);
+    let z = pos.getZ(i);
+    x *= 0.96;
+    z = z * 1.15 + 0.006;
+    y = y * 0.90 + 0.118;
+    // Carve face opening cleanly above eyebrows (when z > 0.012, lift bottom edge to y = 0.126!)
+    if (z > 0.012 && Math.abs(x) < 0.085) {
+      const frontBlend = THREE.MathUtils.smoothstep(z, 0.012, 0.062) * (1.0 - Math.pow(Math.abs(x) / 0.087, 2.0));
+      const minFrontY = THREE.MathUtils.lerp(0.048, 0.128, frontBlend);
+      if (y < minFrontY) {
+        y = minFrontY;
+        z *= 0.95;
+      }
+    }
+    if (y < 0.036) y = 0.036;
+    const wave = 0.0016 * Math.sin(x * 80.0 + z * 55.0);
+    pos.setXYZ(i, x + wave, y + wave * 0.5, z);
+  }
+  pos.needsUpdate = true;
+  geo.computeVertexNormals();
+  const { normTex } = getV15BeardMaps(false);
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(hairColorHex),
+    normalMap: normTex,
+    normalScale: new THREE.Vector2(0.65, 0.65),
+    roughness: 0.74,
+    metalness: 0.02,
+    sheen: 0.28,
+    sheenColor: new THREE.Color('#64748b'),
+  });
+  const m = new THREE.Mesh(geo, mat);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  return m;
+}
+
+function buildRoyalPagriTurbanV15() {
+  const grp = new THREE.Group();
+  const clothNorm = getClothNormalMap();
+  const maroonMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#6b0f1e'),
+    roughness: 0.62,
+    metalness: 0.04,
+    sheen: 0.78,
+    sheenRoughness: 0.35,
+    sheenColor: new THREE.Color('#ffb703'),
+    normalMap: clothNorm,
+    normalScale: new THREE.Vector2(0.55, 0.55),
+  });
+  const goldBandMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#dfb048'),
+    roughness: 0.24,
+    metalness: 0.88,
+    clearcoat: 0.35,
+  });
+
+  for (let i = 0; i < 5; i++) {
+    const u = i / 4;
+    const tor = new THREE.Mesh(new THREE.TorusGeometry(0.089 + Math.sin(u * Math.PI) * 0.014, 0.020, 14, 36), maroonMat);
+    tor.rotation.x = Math.PI * 0.5 + (i % 2 === 0 ? 0.02 : -0.02);
+    tor.rotation.y = (i - 2) * 0.05;
+    tor.scale.set(1.0, 1.18, 0.95);
+    tor.position.set(0.0, 0.142 + i * 0.019, 0.008);
+    tor.castShadow = true;
+    grp.add(tor);
+  }
+  const crown = new THREE.Mesh(new THREE.SphereGeometry(0.086, 24, 16), maroonMat);
+  crown.scale.set(0.96, 0.62, 1.12);
+  crown.position.set(0.0, 0.214, 0.008);
+  grp.add(crown);
+
+  // Diagonal 24K zari band + kalgi brooch at forehead crest
+  const band = new THREE.Mesh(new THREE.TorusGeometry(0.098, 0.007, 10, 32), goldBandMat);
+  band.rotation.x = Math.PI * 0.5 + 0.08;
+  band.rotation.y = 0.22;
+  band.scale.set(0.98, 1.16, 1.0);
+  band.position.set(0.0, 0.166, 0.010);
+  grp.add(band);
+
+  const kalgi = new THREE.Mesh(new THREE.OctahedronGeometry(0.016, 1), goldBandMat);
+  kalgi.scale.set(0.85, 1.45, 0.55);
+  kalgi.position.set(0.0, 0.168, 0.118);
+  grp.add(kalgi);
+  return grp;
+}
+
+function buildGoldSpectaclesV15() {
+  // Exact Head-local eyes: (±0.030, +0.087, +0.091), nose bridge z=+0.112
+  const grp = new THREE.Group();
+  const goldMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#d8b058'),
+    metalness: 0.92,
+    roughness: 0.20,
+    clearcoat: 0.4,
+  });
+  const lensMat = new THREE.MeshStandardMaterial({
+    color: new THREE.Color('#cfe4ff'),
+    metalness: 0.0,
+    roughness: 0.42,
+    transparent: true,
+    opacity: 0.05,
+    depthWrite: false,
+  });
+  for (const sx of [-1, 1]) {
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.0195, 0.0017, 10, 28), goldMat);
+    rim.scale.set(1.12, 0.92, 1.0);
+    rim.position.set(sx * 0.0315, 0.0865, 0.106);
+    grp.add(rim);
+
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(0.0185, 24), lensMat);
+    lens.scale.set(1.12, 0.92, 1.0);
+    lens.position.set(sx * 0.0315, 0.0865, 0.1065);
+    grp.add(lens);
+
+    // Temple arm back to ear
+    const temple = new THREE.Mesh(new THREE.CylinderGeometry(0.0013, 0.0011, 0.105, 8), goldMat);
+    temple.rotation.x = Math.PI * 0.5;
+    temple.position.set(sx * 0.054, 0.088, 0.054);
+    grp.add(temple);
+  }
+  const bridge = new THREE.Mesh(new THREE.TorusGeometry(0.010, 0.0016, 8, 16, Math.PI), goldMat);
+  bridge.position.set(0.0, 0.089, 0.108);
+  grp.add(bridge);
+  return grp;
+}
+
+function buildTopologyConformingScalpHairSkinnedMesh(headMesh, isSaltPepper = true, hairColorHex = '#2a2d34') {
+  const srcGeo = headMesh.geometry;
+  const posAttr = srcGeo.getAttribute('position');
+  const nrmAttr = srcGeo.getAttribute('normal');
+  const jntAttr = srcGeo.getAttribute('skinIndex');
+  const wgtAttr = srcGeo.getAttribute('skinWeight');
+  const idxAttr = srcGeo.getIndex();
+  if (!posAttr || !idxAttr) return null;
+
+  // Bind-pose landmarks of Actor_Head: eyes y=1.726, brow y=1.745, crown y=1.833, ears x=±0.088 y=1.67..1.72
+  const vCount = posAttr.count;
+  const inScalp = new Uint8Array(vCount);
+  const hairlineCurveY = (ax) => {
+    const templePeak = isSaltPepper ? 0.011 * Math.exp(-Math.pow((ax - 0.045) / 0.020, 2.0)) : 0.004 * Math.exp(-Math.pow((ax - 0.045) / 0.022, 2.0));
+    return (isSaltPepper ? 1.766 : 1.756) + templePeak;
+  };
+
+  for (let i = 0; i < vCount; i++) {
+    const x = posAttr.getX(i);
+    const y = posAttr.getY(i);
+    const z = posAttr.getZ(i);
+    const ax = Math.abs(x);
+
+    const isEar = ax > 0.079 && y < 1.726 && z > -0.032 && z < 0.035;
+    if (isEar) continue;
+
+    // Include slightly lower forehead buffer (`-0.024m`) so the fragment shader clips a 100% smooth sub-pixel curve!
+    const frontHairlineY = hairlineCurveY(ax) - 0.024;
+    const isTopCrown = y >= frontHairlineY;
+    const isSideTemple = z <= 0.055 && z >= -0.020 && ax >= 0.056 && y >= 1.694;
+    const isBackSkull = z < 0.005 && y >= 1.624 && (z < -0.022 || ax >= 0.048 || y >= 1.720);
+
+    if (isTopCrown || isSideTemple || isBackSkull) {
+      inScalp[i] = 1;
+    }
+  }
+
+  const remap = new Int32Array(vCount).fill(-1);
+  const outPos = [];
+  const outBind = [];
+  const outNrm = [];
+  const outUv = [];
+  const outJnt = [];
+  const outWgt = [];
+  const outIdx = [];
+
+  function ensureVert(vi) {
+    if (remap[vi] >= 0) return remap[vi];
+    const ni = outPos.length / 3;
+    remap[vi] = ni;
+    const px = posAttr.getX(vi);
+    const py = posAttr.getY(vi);
+    const pz = posAttr.getZ(vi);
+    const nx = nrmAttr.getX(vi);
+    const ny = nrmAttr.getY(vi);
+    const nz = nrmAttr.getZ(vi);
+    const distAboveHairline = THREE.MathUtils.clamp((py - hairlineCurveY(Math.abs(px))) / 0.020, 0.0, 1.0);
+    const crownFactor = THREE.MathUtils.clamp((py - 1.72) / 0.11, 0.0, 1.0);
+    const thick = 0.0014 + distAboveHairline * (0.0020 + crownFactor * 0.0032);
+    const crownLift = crownFactor * 0.0042 * distAboveHairline;
+    outPos.push(px + nx * thick, py + ny * thick + crownLift, pz + nz * thick);
+    outBind.push(px, py, pz);
+    outNrm.push(nx, ny, nz);
+    outUv.push(px * 5.0 + 0.5, (pz + 0.12) * 5.0);
+    outJnt.push(jntAttr.getX(vi), jntAttr.getY(vi), jntAttr.getZ(vi), jntAttr.getW(vi));
+    outWgt.push(wgtAttr.getX(vi), wgtAttr.getY(vi), wgtAttr.getZ(vi), wgtAttr.getW(vi));
+    return ni;
+  }
+
+  for (let t = 0; t < idxAttr.count; t += 3) {
+    const a = idxAttr.getX(t);
+    const b = idxAttr.getX(t + 1);
+    const c = idxAttr.getX(t + 2);
+    if (inScalp[a] && inScalp[b] && inScalp[c]) {
+      outIdx.push(ensureVert(a), ensureVert(b), ensureVert(c));
+    }
+  }
+  if (outIdx.length === 0) return null;
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(outPos, 3));
+  geo.setAttribute('aBindScalp', new THREE.Float32BufferAttribute(outBind, 3));
+  geo.setAttribute('normal', new THREE.Float32BufferAttribute(outNrm, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(outUv, 2));
+  geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(outJnt, 4));
+  geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(outWgt, 4));
+  geo.setIndex(outIdx);
+  geo.computeVertexNormals();
+
+  const { colTex, normTex } = getV15BeardMaps(isSaltPepper);
+  const mat = new THREE.MeshStandardMaterial({
+    color: new THREE.Color(isSaltPepper ? '#eef2f7' : hairColorHex),
+    map: isSaltPepper ? colTex : null,
+    normalMap: normTex,
+    normalScale: new THREE.Vector2(0.85, 0.85),
+    roughness: 0.72,
+    metalness: 0.04,
+  });
+  const baseHairY = isSaltPepper ? 1.766 : 1.756;
+  const peakAmp = isSaltPepper ? 0.012 : 0.005;
+  mat.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute vec3 aBindScalp;\nvarying vec3 vBindScalp;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvBindScalp = aBindScalp;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vBindScalp;')
+      .replace(
+        '#include <clipping_planes_fragment>',
+        `#include <clipping_planes_fragment>
+        float axH = abs(vBindScalp.x);
+        float templeRecess = ${peakAmp.toFixed(4)} * exp(-pow((axH - 0.044) / 0.019, 2.0));
+        float hairlineY = ${baseHairY.toFixed(4)} + templeRecess + 0.0012 * sin(vBindScalp.x * 260.0);
+        if (vBindScalp.z > 0.016 && axH < 0.062 && vBindScalp.y < hairlineY) discard;`
+      );
+  };
+  mat.customProgramCacheKey = () => `v15-scalp-hair-${isSaltPepper ? 'sp' : 'dk'}`;
+
+  const sm = new THREE.SkinnedMesh(geo, mat);
+  sm.castShadow = true;
+  sm.receiveShadow = true;
+  sm.frustumCulled = false;
+  sm.bind(headMesh.skeleton, headMesh.bindMatrix);
+  return sm;
+}
+
+function buildTopologyConformingBeardSkinnedMesh(headMesh, _headBone, isSaltPepper = true) {
+  const srcGeo = headMesh.geometry;
+  const posAttr = srcGeo.getAttribute('position');
+  const nrmAttr = srcGeo.getAttribute('normal');
+  const jntAttr = srcGeo.getAttribute('skinIndex');
+  const wgtAttr = srcGeo.getAttribute('skinWeight');
+  const idxAttr = srcGeo.getIndex();
+  if (!posAttr || !idxAttr) return null;
+
+  // Filter directly in raw bind-pose space of Actor_Head (`y ∈ [1.5206..1.8331]`, nose tip y=1.693 z=0.147, eyes y=1.726)!
+  const vCount = posAttr.count;
+  const inBeard = new Uint8Array(vCount);
+
+  for (let i = 0; i < vCount; i++) {
+    const x = posAttr.getX(i);
+    const y = posAttr.getY(i);
+    const z = posAttr.getZ(i);
+    const ax = Math.abs(x);
+    // Mouth opening/lips sit at y ∈ [1.630..1.656], ax < 0.024, z > 0.104 -> leave lips uncovered while bridging beard around mouth corners!
+    const isMouthLips = y > 1.630 && y < 1.656 && ax < 0.023 && z > 0.104;
+    const isChinJaw = y >= 1.548 && y <= 1.660 && z >= 0.022 && ax <= 0.080 && (y <= 1.636 || ax >= 0.023);
+    const isSideburn = y > 1.630 && y <= 1.712 && ax >= 0.046 && ax <= 0.090 && z >= -0.004 && z <= 0.102;
+    const isMoustache = y >= 1.655 && y <= 1.676 && ax <= 0.035 && z >= 0.098;
+    if (!isMouthLips && (isChinJaw || isSideburn || isMoustache)) {
+      inBeard[i] = 1;
+    }
+  }
+
+  const remap = new Int32Array(vCount).fill(-1);
+  const outPos = [];
+  const outBind = [];
+  const outNrm = [];
+  const outUv = [];
+  const outJnt = [];
+  const outWgt = [];
+  const outIdx = [];
+
+  function ensureVert(vi) {
+    if (remap[vi] >= 0) return remap[vi];
+    const ni = outPos.length / 3;
+    remap[vi] = ni;
+    const px = posAttr.getX(vi);
+    const py = posAttr.getY(vi);
+    const pz = posAttr.getZ(vi);
+    const nx = nrmAttr.getX(vi);
+    const ny = nrmAttr.getY(vi);
+    const nz = nrmAttr.getZ(vi);
+    const thick = py < 1.615 ? (isSaltPepper ? 0.0042 : 0.0024) : 0.0022;
+    const chinDrop = py < 1.595 && pz > 0.065 ? (isSaltPepper ? -0.0060 : -0.0015) : 0.0;
+    outPos.push(px + nx * thick, py + ny * thick + chinDrop, pz + nz * thick);
+    outBind.push(px, py, pz);
+    outNrm.push(nx, ny, nz);
+    outUv.push(px * 6.0 + 0.5, (py - 1.60) * 6.0 + 0.5);
+    outJnt.push(jntAttr.getX(vi), jntAttr.getY(vi), jntAttr.getZ(vi), jntAttr.getW(vi));
+    outWgt.push(wgtAttr.getX(vi), wgtAttr.getY(vi), wgtAttr.getZ(vi), wgtAttr.getW(vi));
+    return ni;
+  }
+
+  for (let t = 0; t < idxAttr.count; t += 3) {
+    const a = idxAttr.getX(t);
+    const b = idxAttr.getX(t + 1);
+    const c = idxAttr.getX(t + 2);
+    if (inBeard[a] && inBeard[b] && inBeard[c]) {
+      outIdx.push(ensureVert(a), ensureVert(b), ensureVert(c));
+    }
+  }
+  if (outIdx.length === 0) return null;
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(outPos, 3));
+  geo.setAttribute('aBindBeard', new THREE.Float32BufferAttribute(outBind, 3));
+  geo.setAttribute('normal', new THREE.Float32BufferAttribute(outNrm, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(outUv, 2));
+  geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(outJnt, 4));
+  geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(outWgt, 4));
+  geo.setIndex(outIdx);
+  geo.computeVertexNormals();
+
+  const { colTex, normTex } = getV15BeardMaps(isSaltPepper);
+  const mat = new THREE.MeshStandardMaterial({
+    map: colTex,
+    normalMap: normTex,
+    normalScale: new THREE.Vector2(0.88, 0.88),
+    roughness: 0.78,
+    metalness: 0.02,
+  });
+  mat.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute vec3 aBindBeard;\nvarying vec3 vBindBeard;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvBindBeard = aBindBeard;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vBindBeard;')
+      .replace(
+        '#include <clipping_planes_fragment>',
+        `#include <clipping_planes_fragment>
+        float axB = abs(vBindBeard.x);
+        float maxCheekY = axB < 0.031 ? 1.673 : (1.630 + smoothstep(0.028, 0.068, axB) * 0.078);
+        if (vBindBeard.y > maxCheekY) discard;`
+      );
+  };
+  mat.customProgramCacheKey = () => `v15-beard-${isSaltPepper ? 'sp' : 'dk'}`;
+
+  const sm = new THREE.SkinnedMesh(geo, mat);
+  sm.castShadow = true;
+  sm.receiveShadow = true;
+  sm.frustumCulled = false;
+  sm.bind(headMesh.skeleton, headMesh.bindMatrix);
+  return sm;
+}
+
+function buildBridalVeilAndJewelryV15() {
+  const grp = new THREE.Group();
+  const goldMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#ffd166'),
+    metalness: 0.94,
+    roughness: 0.18,
+    clearcoat: 0.5,
+  });
+
+  // 1. Sleek parted dark bridal hair dome + chignon bun so ZERO bald scalp is ever visible!
+  const hairMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#130f0e'),
+    roughness: 0.52,
+    metalness: 0.03,
+    sheen: 0.45,
+    sheenColor: new THREE.Color('#475569'),
+  });
+  const hairDome = new THREE.Mesh(new THREE.SphereGeometry(0.097, 28, 20, 0, Math.PI * 2, 0, Math.PI * 0.62), hairMat);
+  hairDome.scale.set(0.96, 1.02, 1.16);
+  hairDome.rotation.x = -0.22;
+  hairDome.position.set(0.0, 0.106, 0.008);
+  grp.add(hairDome);
+
+  const bun = new THREE.Mesh(new THREE.SphereGeometry(0.048, 20, 16), hairMat);
+  bun.position.set(0.0, 0.068, -0.096);
+  grp.add(bun);
+
+  // 2. Maang-Tikka forehead pendant + chain along central hair parting
+  const pendant = new THREE.Mesh(new THREE.OctahedronGeometry(0.011, 1), goldMat);
+  pendant.scale.set(0.9, 1.15, 0.45);
+  pendant.position.set(0.0, 0.128, 0.116);
+  grp.add(pendant);
+
+  // 3. Gold Jhumka bell earrings on both ears
+  for (const sx of [-1, 1]) {
+    const jhumka = new THREE.Mesh(new THREE.ConeGeometry(0.012, 0.024, 14, 1, true), goldMat);
+    jhumka.position.set(sx * 0.088, 0.032, 0.008);
+    grp.add(jhumka);
+  }
+
+  // 4. Closed-Crown Crimson-Gold Zari Bridal Dupatta Veil (`ghoonghat`) draping smoothly from top of head over shoulders!
+  const rings = 20;
+  const segs = 36;
+  const pos = [];
+  const uvs = [];
+  const idx = [];
+  for (let r = 0; r <= rings; r++) {
+    const v = r / rings;
+    // r=0 closes cleanly at crown apex (y=0.208), then hoods over head (v=0.18) and drapes down over shoulders (y=-0.28)
+    const y = v < 0.16
+      ? THREE.MathUtils.lerp(0.208, 0.168, v / 0.16)
+      : THREE.MathUtils.lerp(0.168, -0.28, (v - 0.16) / 0.84);
+    const crownRadiusScale = v < 0.16 ? Math.sin((v / 0.16) * Math.PI * 0.5) : (1.0 + Math.pow((v - 0.16) / 0.84, 1.25) * 1.55);
+    for (let s = 0; s <= segs; s++) {
+      const u = s / segs;
+      const openSpan = v < 0.16 ? Math.PI : THREE.MathUtils.lerp(Math.PI * 0.92, Math.PI * 0.78, (v - 0.16) / 0.84);
+      const ang = THREE.MathUtils.lerp(-openSpan, openSpan, u) + Math.PI;
+      const pleat = 0.006 * Math.sin(u * Math.PI * 14.0) * Math.max(0, v - 0.15);
+      const rx = (0.102 * crownRadiusScale) + pleat;
+      const rz = (0.122 * (v < 0.16 ? crownRadiusScale : (1.0 + (v - 0.16) * 0.65))) + pleat;
+      const x = Math.sin(ang) * rx;
+      const z = Math.cos(ang) * rz + 0.014;
+      pos.push(x, y, z);
+      uvs.push(u * 2.0, v);
+    }
+  }
+  const stride = segs + 1;
+  for (let r = 0; r < rings; r++) {
+    for (let s = 0; s < segs; s++) {
+      const a = r * stride + s;
+      const b = a + 1;
+      const c = a + stride;
+      const d = c + 1;
+      idx.push(a, b, c, b, d, c);
+    }
+  }
+  const veilGeo = new THREE.BufferGeometry();
+  veilGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  veilGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  veilGeo.setIndex(idx);
+  veilGeo.computeVertexNormals();
+
+  const veilMat = new THREE.MeshPhysicalMaterial({
+    map: getV15ZariDupattaTexture(),
+    normalMap: getClothNormalMap(),
+    normalScale: new THREE.Vector2(0.45, 0.45),
+    roughness: 0.44,
+    metalness: 0.08,
+    sheen: 0.88,
+    sheenRoughness: 0.30,
+    sheenColor: new THREE.Color('#ffd166'),
+    transparent: true,
+    opacity: 0.94,
+    side: THREE.DoubleSide,
+  });
+  const veil = new THREE.Mesh(veilGeo, veilMat);
+  veil.castShadow = true;
+  veil.receiveShadow = true;
+  grp.add(veil);
+  return grp;
+}
+
+function buildBridalSeatedLehengaSkirtV15(hipsBone) {
+  // Richly pleated Crimson-Gold Zari Bridal Lehenga draping over seated/standing hips, lap, and shins!
+  const rings = 16;
+  const segs = 40;
+  const pos = [];
+  const uvs = [];
+  const idx = [];
+  for (let r = 0; r <= rings; r++) {
+    const v = r / rings;
+    // In Hips-local space: snug high waist at y=+0.135, seated knees forward at z=+0.42 y=-0.04, ankles at z=+0.44 y=-0.48
+    const y = THREE.MathUtils.lerp(0.135, -0.49, Math.pow(v, 1.08));
+    const zFwd = Math.sin(Math.min(1.0, Math.max(0.0, (v - 0.10) * 1.75)) * Math.PI * 0.5) * 0.48;
+    const rx = THREE.MathUtils.lerp(0.142, 0.42, Math.pow(v, 0.68));
+    const rz = THREE.MathUtils.lerp(0.112, 0.36, Math.pow(v, 0.72));
+    for (let s = 0; s <= segs; s++) {
+      const u = s / segs;
+      const th = u * Math.PI * 2.0;
+      const pleat = 0.012 * Math.sin(u * Math.PI * 24.0) * v;
+      const x = Math.sin(th) * (rx + pleat);
+      const z = zFwd * Math.max(0.0, Math.cos(th) * 0.65 + 0.35) + Math.cos(th) * (rz + pleat);
+      pos.push(x, y, z);
+      uvs.push(u * 3.0, v);
+    }
+  }
+  const stride = segs + 1;
+  for (let r = 0; r < rings; r++) {
+    for (let s = 0; s < segs; s++) {
+      const a = r * stride + s;
+      const b = a + 1;
+      const c = a + stride;
+      const d = c + 1;
+      idx.push(a, c, b, b, c, d);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  const mat = new THREE.MeshPhysicalMaterial({
+    map: getV15ZariDupattaTexture(),
+    normalMap: getClothNormalMap(),
+    normalScale: new THREE.Vector2(0.65, 0.65),
+    roughness: 0.48,
+    metalness: 0.06,
+    sheen: 0.85,
+    sheenRoughness: 0.32,
+    sheenColor: new THREE.Color('#ffd166'),
+    side: THREE.DoubleSide,
+  });
+  const skirt = new THREE.Mesh(geo, mat);
+  skirt.castShadow = true;
+  skirt.receiveShadow = true;
+  hipsBone.add(skirt);
+  return skirt;
+}
+
+function attachMandarinSherwaniCollarV15(neckBone, colorHex) {
+  if (!neckBone) return null;
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(colorHex),
+    normalMap: getClothNormalMap(),
+    normalScale: new THREE.Vector2(0.55, 0.55),
+    roughness: 0.72,
+    sheen: 0.35,
+  });
+  const collar = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.064, 0.072, 0.044, 28, 1, true, Math.PI * 0.12, Math.PI * 1.76),
+    mat
+  );
+  collar.scale.set(0.96, 1.0, 1.08);
+  collar.position.set(0, 0.018, 0.006);
+  collar.rotation.y = Math.PI;
+  collar.material.side = THREE.DoubleSide;
+  collar.castShadow = true;
+  neckBone.add(collar);
+  return collar;
+}
+
+function morphHeadForFemaleBride(headMesh) {
+  headMesh.geometry = headMesh.geometry.clone();
+  const pos = headMesh.geometry.getAttribute('position');
+  for (let i = 0; i < pos.count; i++) {
+    let x = pos.getX(i);
+    let y = pos.getY(i);
+    let z = pos.getZ(i);
+    // Bind world head y ∈ [1.52..1.83]; jaw/chin is y ∈ [1.55..1.68]
+    if (y > 1.54 && y < 1.70) {
+      const jawT = 1.0 - Math.abs(y - 1.61) / 0.09;
+      x *= 1.0 - 0.13 * Math.max(0, jawT);
+    }
+    pos.setXYZ(i, x, y, z);
+  }
+  pos.needsUpdate = true;
+  headMesh.geometry.computeVertexNormals();
+}
+
+function attachMarionetteWristCuffsV15(actor) {
+  const cuffMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#d8a63a'),
+    metalness: 0.92,
+    roughness: 0.22,
+    clearcoat: 0.45,
+  });
+  const cuffs = {};
+  for (const side of ['Left', 'Right']) {
+    const handBone = actor.bones[`${side}Hand`];
+    if (!handBone) continue;
+    const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.036, 0.0065, 10, 24), cuffMat);
+    cuff.rotation.x = Math.PI * 0.5;
+    cuff.position.set(0, -0.015, 0);
+    cuff.castShadow = true;
+    handBone.add(cuff);
+    cuffs[side.toLowerCase()] = cuff;
+  }
+  return cuffs;
+}
+
+function buildDrapedPashminaShoulderShawlV15(spineBone) {
+  // Smooth draped Pashmina shawl wrapping around upper back & shoulders (zero pectoral chest bulge!)
+  const clothNorm = getClothNormalMap();
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#4a3326'),
+    normalMap: clothNorm,
+    normalScale: new THREE.Vector2(0.75, 0.75),
+    roughness: 0.84,
+    metalness: 0.02,
+    sheen: 0.55,
+    sheenRoughness: 0.55,
+    sheenColor: new THREE.Color('#b08d74'),
+    side: THREE.DoubleSide,
+  });
+  const rings = 14;
+  const segs = 28;
+  const pos = [];
+  const uvs = [];
+  const idx = [];
+  for (let r = 0; r <= rings; r++) {
+    const v = r / rings;
+    const y = THREE.MathUtils.lerp(0.16, -0.24, v);
+    const rx = THREE.MathUtils.lerp(0.19, 0.26, Math.sin(v * Math.PI * 0.75));
+    const rz = THREE.MathUtils.lerp(0.13, 0.17, v);
+    for (let s = 0; s <= segs; s++) {
+      const u = s / segs;
+      const th = u * Math.PI * 2.0;
+      const fold = 0.006 * Math.sin(u * Math.PI * 12.0) * v;
+      pos.push(Math.sin(th) * (rx + fold), y, Math.cos(th) * (rz + fold) + 0.01);
+      uvs.push(u * 2.0, v);
+    }
+  }
+  const stride = segs + 1;
+  for (let r = 0; r < rings; r++) {
+    for (let s = 0; s < segs; s++) {
+      const a = r * stride + s;
+      const b = a + 1;
+      const c = a + stride;
+      const d = c + 1;
+      idx.push(a, c, b, b, c, d);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  spineBone.add(mesh);
+  return mesh;
+}
+
+/**
+ * Loads & tailors a Substance-Painter normal-mapped V15.0 South Asian character (`elder`, `groom`, `bride`, `child`, `phantom`, `mourner`).
+ */
+export async function loadV15PrestigeDesiActor(
+  glbUrl,
+  preset = 'elder',
+  {
+    heightM = 1.72,
+    withShawl = false,
+    withSpectacles = false,
+    withPuppetCuffs = false,
+  } = {}
+) {
+  const [{ GLTFLoader }, SkeletonUtils] = await Promise.all([
+    import('three/examples/jsm/loaders/GLTFLoader.js'),
+    import('three/examples/jsm/utils/SkeletonUtils.js'),
+  ]);
+  if (!_v15GlbPromiseCache.has(glbUrl)) {
+    const loader = new GLTFLoader();
+    _v15GlbPromiseCache.set(glbUrl, loader.loadAsync(glbUrl));
+  }
+  const srcGltf = await _v15GlbPromiseCache.get(glbUrl);
+  const root = SkeletonUtils.clone(srcGltf.scene);
+
+  const bones = {};
+  const restQuats = {};
+  const restPos = {};
+  const meshes = {};
+
+  root.traverse((o) => {
+    if (o.isBone) {
+      const clean = o.name.replace(/^mixamorig:?/, '');
+      bones[clean] = o;
+      restQuats[clean] = o.quaternion.clone();
+      restPos[clean] = o.position.clone();
+    }
+    if (o.isMesh) {
+      o.castShadow = true;
+      o.receiveShadow = true;
+      o.frustumCulled = false;
+      meshes[o.name] = o;
+    }
+  });
+
+  // Base bind height of actor_desi_rig_v15 is 1.833m crown (1.86m with headwear)
+  const scaleY = heightM / 1.835;
+  const widthFactor = preset === 'bride' ? 0.89 : (preset === 'child' ? 0.94 : 1.0);
+  root.scale.set(scaleY * widthFactor, scaleY, scaleY * widthFactor);
+
+  const PALETTES = {
+    elder: {
+      skin: '#c89b7b',
+      coat: '#d9cfbe',
+      shirt: '#e3dacb',
+      waistcoat: '#362318',
+      trousers: '#d4cab8',
+      shoes: '#221610',
+      buttons: '#b88b3a',
+      hair: '#686b72',
+      showWaistcoat: true,
+      coatRough: 0.82,
+      wcRough: 0.76,
+    },
+    groom: {
+      skin: '#ce9f7e',
+      coat: '#e6dcc6',
+      shirt: '#efe7d6',
+      waistcoat: '#630d1c',
+      trousers: '#e2d7c1',
+      shoes: '#3a1812',
+      buttons: '#ffd166',
+      hair: '#1a1614',
+      showWaistcoat: true,
+      coatRough: 0.48,
+      wcRough: 0.52,
+    },
+    bride: {
+      skin: '#d6a686',
+      coat: '#7a0c1e',
+      shirt: '#8f1126',
+      waistcoat: '#9e142b',
+      trousers: '#6e0a1a',
+      shoes: '#8c6224',
+      buttons: '#ffd166',
+      hair: '#161210',
+      showWaistcoat: true,
+      coatRough: 0.46,
+      wcRough: 0.42,
+    },
+    child: {
+      skin: '#cfa180',
+      coat: '#b8cde2',
+      shirt: '#d6e4f2',
+      waistcoat: '#1e2c42',
+      trousers: '#1a2436',
+      shoes: '#181a1f',
+      buttons: '#cbd5e1',
+      hair: '#181412',
+      showWaistcoat: false,
+      coatRough: 0.72,
+      wcRough: 0.72,
+    },
+    phantom: {
+      // Iconic Faceless Smoked-Obsidian Chiaroscuro "Log" Judgment Archetype!
+      skin: '#1b202b',
+      coat: '#11151e',
+      shirt: '#171c28',
+      waistcoat: '#0d1018',
+      trousers: '#0f131b',
+      shoes: '#090b10',
+      buttons: '#475569',
+      hair: '#0d1017',
+      showWaistcoat: true,
+      coatRough: 0.58,
+      wcRough: 0.52,
+      faceless: true,
+    },
+    mourner: {
+      skin: '#b5896b',
+      coat: '#cbc4b8',
+      shirt: '#d4cec2',
+      waistcoat: '#272b34',
+      trousers: '#c4bdb0',
+      shoes: '#1b1816',
+      buttons: '#64748b',
+      hair: '#2b2d33',
+      showWaistcoat: true,
+      coatRough: 0.84,
+      wcRough: 0.78,
+    },
+  };
+  const pal = PALETTES[preset] || PALETTES.elder;
+  const clothNorm = getClothNormalMap();
+
+  function upgradeMeshPBR(meshObj, {
+    colorHex,
+    roughness = 0.72,
+    metalness = 0.02,
+    sheen = 0.25,
+    sheenColor = '#f1e8dc',
+    clearcoat = 0.0,
+    keepBaseMap = true,
+    extraNormal = null,
+  }) {
+    if (!meshObj) return;
+    const oldM = Array.isArray(meshObj.material) ? meshObj.material[0] : meshObj.material;
+    const map = keepBaseMap && oldM && oldM.map ? oldM.map : null;
+    if (map) map.colorSpace = THREE.SRGBColorSpace;
+    const normalMap = (oldM && oldM.normalMap) || extraNormal || null;
+    const roughnessMap = (oldM && oldM.roughnessMap) || null;
+    meshObj.material = clearcoat > 0.05
+      ? new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color(colorHex),
+          map,
+          normalMap,
+          normalScale: new THREE.Vector2(0.85, 0.85),
+          roughnessMap,
+          roughness,
+          metalness,
+          sheen,
+          sheenRoughness: 0.55,
+          sheenColor: new THREE.Color(sheenColor),
+          clearcoat,
+          clearcoatRoughness: 0.25,
+        })
+      : new THREE.MeshStandardMaterial({
+          color: new THREE.Color(colorHex),
+          map,
+          normalMap,
+          normalScale: new THREE.Vector2(0.85, 0.85),
+          roughnessMap,
+          roughness,
+          metalness,
+        });
+  }
+
+  // 1. Skin (`Actor_Head` & `Actor_Body`)
+  const isFaceless = !!pal.faceless;
+  for (const mName of ['Actor_Head', 'Actor_Body']) {
+    if (meshes[mName]) {
+      upgradeMeshPBR(meshes[mName], {
+        colorHex: pal.skin,
+        roughness: isFaceless ? 0.36 : 0.54,
+        metalness: isFaceless ? 0.22 : 0.0,
+        sheen: isFaceless ? 0.08 : 0.24,
+        sheenColor: isFaceless ? '#64748b' : '#eba586',
+        clearcoat: isFaceless ? 0.38 : 0.05,
+        keepBaseMap: !isFaceless,
+      });
+    }
+  }
+
+  // 2. Eyes & Teeth
+  for (const eName of ['EyeLeft', 'EyeRight']) {
+    if (meshes[eName]) {
+      if (isFaceless) {
+        meshes[eName].visible = false;
+      } else {
+        const oldE = meshes[eName].material;
+        if (oldE && oldE.map) oldE.map.colorSpace = THREE.SRGBColorSpace;
+        meshes[eName].material = new THREE.MeshPhysicalMaterial({
+          color: new THREE.Color('#e8e0d8'),
+          map: oldE ? oldE.map : null,
+          roughness: 0.08,
+          metalness: 0.0,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.02,
+        });
+      }
+    }
+  }
+  if (meshes.Wolf3D_Teeth) {
+    meshes.Wolf3D_Teeth.visible = !isFaceless;
+  }
+
+  // 3. Always hide original cowboy-hat side-curls (`Actor_Hair`) — we attach full cultural headwear/hair per preset!
+  if (meshes.Actor_Hair) {
+    meshes.Actor_Hair.visible = false;
+  }
+
+  // 4. Tailored Substance-Painter Garments (`Actor_SherwaniCoat`, `Actor_Shirt`, `Actor_Waistcoat`, `Actor_Buttons`, `Actor_Trousers`, `Actor_Shoes`)
+  const coatHex = withShawl ? '#4a3222' : pal.coat;
+  upgradeMeshPBR(meshes.Actor_SherwaniCoat, {
+    colorHex: coatHex,
+    roughness: withShawl ? 0.86 : pal.coatRough,
+    sheen: withShawl ? 0.48 : (preset === 'groom' || preset === 'bride' ? 0.65 : 0.32),
+    sheenColor: withShawl ? '#c2a282' : (preset === 'groom' || preset === 'bride' ? '#ffd166' : '#f1ece1'),
+    extraNormal: withShawl ? clothNorm : null,
+  });
+  upgradeMeshPBR(meshes.Actor_Shirt, {
+    colorHex: pal.shirt,
+    roughness: 0.74,
+    sheen: 0.25,
+  });
+  if (meshes.Actor_Waistcoat) {
+    meshes.Actor_Waistcoat.visible = !!pal.showWaistcoat;
+    upgradeMeshPBR(meshes.Actor_Waistcoat, {
+      colorHex: pal.waistcoat,
+      roughness: pal.wcRough,
+      sheen: 0.52,
+      sheenColor: preset === 'groom' || preset === 'bride' ? '#ffd166' : '#8d7768',
+    });
+  }
+  if (meshes.Actor_Buttons) {
+    meshes.Actor_Buttons.visible = !!pal.showWaistcoat;
+    meshes.Actor_Buttons.material = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(pal.buttons),
+      metalness: 0.88,
+      roughness: 0.24,
+      clearcoat: 0.35,
+    });
+  }
+  upgradeMeshPBR(meshes.Actor_Trousers, {
+    colorHex: pal.trousers,
+    roughness: 0.78,
+    sheen: 0.28,
+  });
+  if (meshes.Actor_Trousers && preset === 'bride') {
+    meshes.Actor_Trousers.visible = false;
+  }
+  upgradeMeshPBR(meshes.Actor_Shoes, {
+    colorHex: pal.shoes,
+    roughness: 0.38,
+    metalness: 0.08,
+    clearcoat: 0.32,
+    keepBaseMap: false,
+  });
+
+  // 5. Cultural Headwear, Jawline Beard, Spectacles, Bridal Dupatta & Wrist Cuffs
+  let beardMesh = null;
+  let headAccessory = null;
+  let spectaclesGroup = null;
+  let shawlMesh = null;
+  let lehengaSkirt = null;
+  let wristCuffs = null;
+
+  if (bones.Neck && preset !== 'child') {
+    attachMandarinSherwaniCollarV15(bones.Neck, coatHex);
+  }
+
+  if ((preset === 'elder' || preset === 'groom') && meshes.Actor_Head && bones.Head) {
+    root.updateMatrixWorld(true);
+    beardMesh = buildTopologyConformingBeardSkinnedMesh(meshes.Actor_Head, bones.Head, preset === 'elder');
+    if (beardMesh && meshes.Actor_Head.parent) {
+      meshes.Actor_Head.parent.add(beardMesh);
+    }
+  }
+
+  if ((preset === 'elder' || preset === 'mourner' || preset === 'child') && meshes.Actor_Head && meshes.Actor_Head.parent) {
+    root.updateMatrixWorld(true);
+    headAccessory = buildTopologyConformingScalpHairSkinnedMesh(
+      meshes.Actor_Head,
+      preset === 'elder',
+      preset === 'child' ? '#181412' : '#24272e'
+    );
+    if (headAccessory) {
+      meshes.Actor_Head.parent.add(headAccessory);
+    }
+  } else if (preset === 'groom' && bones.Head) {
+    headAccessory = buildRoyalPagriTurbanV15();
+    bones.Head.add(headAccessory);
+  } else if (preset === 'bride' && bones.Head && meshes.Actor_Head) {
+    morphHeadForFemaleBride(meshes.Actor_Head);
+    headAccessory = buildBridalVeilAndJewelryV15();
+    bones.Head.add(headAccessory);
+    if (bones.Hips) {
+      lehengaSkirt = buildBridalSeatedLehengaSkirtV15(bones.Hips);
+    }
+  }
+
+  if (withSpectacles && bones.Head) {
+    spectaclesGroup = buildGoldSpectaclesV15();
+    bones.Head.add(spectaclesGroup);
+  }
+
+  function setBoneDelta(name, rx = 0, ry = 0, rz = 0, order = 'XYZ') {
+    const b = bones[name];
+    if (!b || !restQuats[name]) return;
+    const dq = new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, order));
+    b.quaternion.copy(restQuats[name]).multiply(dq);
+  }
+
+  function resetAll() {
+    for (const k of Object.keys(bones)) {
+      bones[k].quaternion.copy(restQuats[k]);
+      bones[k].position.copy(restPos[k]);
+    }
+  }
+
+  const actor = { root, bones, restQuats, restPos, setBoneDelta, resetAll, meshes };
+  if (withPuppetCuffs) {
+    wristCuffs = attachMarionetteWristCuffsV15(actor);
+  }
+
+  const rig = new THREE.Group();
+  rig.add(root);
+
+  return {
+    rig,
+    actor,
+    heightM,
+    preset,
+    garments: {
+      beardMesh,
+      headCapMesh: headAccessory,
+      spectaclesGroup,
+      shawlMesh,
+      wristCuffs,
+    },
+  };
+}
+

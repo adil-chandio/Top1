@@ -62,6 +62,9 @@ const renderer = new THREE.WebGLRenderer({
 renderer.setSize(RENDER_W, RENDER_H, false);
 renderer.setPixelRatio(1);
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.BasicShadowMap;
 renderer.sortObjects = true;
 renderer.autoClear = false;
 
@@ -70,7 +73,7 @@ const camera = new THREE.PerspectiveCamera(38, RENDER_W / RENDER_H, 0.12, 42.0);
 const voiceLock = await fetch('/projects/log-kya-kahenge-godv2/voice-lock-log-kya-v12.json').then((r) => r.json());
 const world = await createLogKyaWorldV12(renderer, RENDER_W, RENDER_H, voiceLock);
 
-const composer = createGodV2CinemaComposer(renderer, RENDER_W, RENDER_H);
+const composer = createGodV2CinemaComposer(renderer, RENDER_W, RENDER_H, { linearHdrScene: true });
 const director = createLogKyaDirectorV12(renderer, world, composer, camera, voiceLock, RENDER_W, RENDER_H);
 const hud = createGpuHudCompositor(renderer, RENDER_W, RENDER_H);
 const gl = renderer.getContext();

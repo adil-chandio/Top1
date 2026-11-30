@@ -36,12 +36,71 @@ export function enableSurgicalCrossSectionOnMaterial(
   } = {}
 ) {
   mat.side = THREE.DoubleSide;
-  mat.uniforms.uSliceEnabled = { value: enabled };
-  mat.uniforms.uSliceNormal = { value: normal.clone().normalize() };
-  mat.uniforms.uSliceConst = { value: constant };
-  mat.uniforms.uSliceCapColor = { value: new THREE.Color(capColor) };
-  mat.uniforms.uSliceGlowColor = { value: new THREE.Color(glowColor) };
-  mat.uniforms.uSliceEdgeWidth = { value: edgeWidth };
+  const sliceU = {
+    uSliceEnabled: { value: enabled },
+    uSliceNormal: { value: normal.clone().normalize() },
+    uSliceConst: { value: constant },
+    uSliceCapColor: { value: new THREE.Color(capColor) },
+    uSliceGlowColor: { value: new THREE.Color(glowColor) },
+    uSliceEdgeWidth: { value: edgeWidth },
+  };
+  mat.userData = mat.userData || {};
+  mat.userData.v14SliceUniforms = sliceU;
+
+  // Support both Three.js Physical/Standard PBR materials (`onBeforeCompile`) and legacy `ShaderMaterial`!
+  if (mat.isMeshStandardMaterial || mat.isMeshPhysicalMaterial) {
+    mat.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, sliceU);
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vV14WorldPos;')
+        .replace(
+          '#include <worldpos_vertex>',
+          `#include <worldpos_vertex>
+          vec4 v14Wp = vec4(transformed, 1.0);
+          #ifdef USE_INSTANCING
+            v14Wp = instanceMatrix * v14Wp;
+          #endif
+          vV14WorldPos = (modelMatrix * v14Wp).xyz;`
+        );
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          '#include <common>',
+          `#include <common>
+          varying vec3 vV14WorldPos;
+          uniform float uSliceEnabled;
+          uniform vec3 uSliceNormal;
+          uniform float uSliceConst;
+          uniform vec3 uSliceCapColor;
+          uniform vec3 uSliceGlowColor;
+          uniform float uSliceEdgeWidth;`
+        )
+        .replace(
+          'void main() {',
+          `void main() {
+            float sliceSignedDist = 999.0;
+            if (uSliceEnabled > 0.5) {
+              sliceSignedDist = uSliceConst - dot(vV14WorldPos, normalize(uSliceNormal));
+              if (sliceSignedDist < 0.0) discard;
+            }`
+        )
+        .replace(
+          '#include <dithering_fragment>',
+          `#include <dithering_fragment>
+          if (uSliceEnabled > 0.5) {
+            if (!gl_FrontFacing) {
+              gl_FragColor.rgb = uSliceCapColor * 0.85;
+            }
+            float sliceEdge = 1.0 - smoothstep(0.0, max(0.0005, uSliceEdgeWidth), sliceSignedDist);
+            gl_FragColor.rgb += uSliceGlowColor * sliceEdge * 2.4;
+          }`
+        );
+    };
+    mat.customProgramCacheKey = () => 'v14_slice_pbr';
+    mat.needsUpdate = true;
+    return mat;
+  }
+
+  Object.assign(mat.uniforms, sliceU);
 
   if (!mat.fragmentShader.includes('uSliceEnabled')) {
     mat.fragmentShader = mat.fragmentShader
@@ -92,10 +151,11 @@ export function enableSurgicalCrossSectionOnMaterial(
 }
 
 export function updateSurgicalCrossSection(mat, { normal, constant, enabled } = {}) {
-  if (!mat || !mat.uniforms || !mat.uniforms.uSliceConst) return;
-  if (normal) mat.uniforms.uSliceNormal.value.copy(normal).normalize();
-  if (constant !== undefined) mat.uniforms.uSliceConst.value = constant;
-  if (enabled !== undefined) mat.uniforms.uSliceEnabled.value = enabled ? 1.0 : 0.0;
+  const u = (mat && mat.userData && mat.userData.v14SliceUniforms) || (mat && mat.uniforms);
+  if (!u || !u.uSliceConst) return;
+  if (normal) u.uSliceNormal.value.copy(normal).normalize();
+  if (constant !== undefined) u.uSliceConst.value = constant;
+  if (enabled !== undefined) u.uSliceEnabled.value = enabled ? 1.0 : 0.0;
 }
 
 // ============================================================================
@@ -121,16 +181,89 @@ export function enableBlueprintScanWaveOnMaterial(
     enabled = 1.0,
   } = {}
 ) {
+  const scanU = {
+    uScanEnabled: { value: enabled },
+    uScanAxis: { value: scanAxis.clone().normalize() },
+    uScanCoord: { value: scanCoord },
+    uScanBand: { value: bandWidth },
+    uGridScale: { value: gridScale },
+    uGridWidth: { value: gridLineWidth },
+    uBlueprintBg: { value: new THREE.Color(blueprintBgColor) },
+    uBlueprintLine: { value: new THREE.Color(blueprintLineColor) },
+    uScanFrontCol: { value: new THREE.Color(scanFrontColor) },
+  };
+  mat.userData = mat.userData || {};
+  mat.userData.v14ScanUniforms = scanU;
+
+  if (mat.isMeshStandardMaterial || mat.isMeshPhysicalMaterial) {
+    mat.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, scanU);
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vV14ScanPos;\nvarying vec3 vV14ScanNrm;')
+        .replace(
+          '#include <worldpos_vertex>',
+          `#include <worldpos_vertex>
+          vec4 v14Sp = vec4(transformed, 1.0);
+          #ifdef USE_INSTANCING
+            v14Sp = instanceMatrix * v14Sp;
+          #endif
+          vV14ScanPos = (modelMatrix * v14Sp).xyz;
+          vV14ScanNrm = normalize(mat3(modelMatrix) * objectNormal);`
+        );
+      shader.fragmentShader = shader.fragmentShader
+        .replace(
+          '#include <common>',
+          `#include <common>
+          varying vec3 vV14ScanPos;
+          varying vec3 vV14ScanNrm;
+          uniform float uScanEnabled;
+          uniform vec3 uScanAxis;
+          uniform float uScanCoord;
+          uniform float uScanBand;
+          uniform float uGridScale;
+          uniform float uGridWidth;
+          uniform vec3 uBlueprintBg;
+          uniform vec3 uBlueprintLine;
+          uniform vec3 uScanFrontCol;
+
+          float v14GridAxis(float coord, float width) {
+            float cell = abs(fract(coord - 0.5) - 0.5);
+            float deriv = max(fwidth(coord), 0.0001);
+            float hw = width * 0.5;
+            float band = max(hw, deriv);
+            float ln = 1.0 - smoothstep(band - deriv, band + deriv, cell);
+            return ln * min(1.0, hw / band);
+          }
+          float v14TriplanarGrid(vec3 wp, vec3 wn, float scale, float width) {
+            vec3 c = wp * scale;
+            vec3 w = wn * wn;
+            w /= max(w.x + w.y + w.z, 0.0001);
+            float gx = max(v14GridAxis(c.y, width), v14GridAxis(c.z, width));
+            float gy = max(v14GridAxis(c.x, width), v14GridAxis(c.z, width));
+            float gz = max(v14GridAxis(c.x, width), v14GridAxis(c.y, width));
+            return gx * w.x + gy * w.y + gz * w.z;
+          }`
+        )
+        .replace(
+          '#include <dithering_fragment>',
+          `#include <dithering_fragment>
+          if (uScanEnabled > 0.5) {
+            float proj = dot(vV14ScanPos, normalize(uScanAxis));
+            float pbrReveal = 1.0 - smoothstep(uScanCoord - uScanBand, uScanCoord + uScanBand, proj);
+            float frontPulse = exp(-pow((proj - uScanCoord) / max(0.02, uScanBand * 0.42), 2.0));
+            float grid = v14TriplanarGrid(vV14ScanPos, normalize(vV14ScanNrm), uGridScale, uGridWidth);
+            vec3 bpCol = uBlueprintBg + uBlueprintLine * (grid * 1.35 + 0.18);
+            gl_FragColor.rgb = mix(bpCol, gl_FragColor.rgb, pbrReveal) + uScanFrontCol * frontPulse * (1.2 + grid * 0.9);
+          }`
+        );
+    };
+    mat.customProgramCacheKey = () => 'v14_scan_pbr';
+    mat.needsUpdate = true;
+    return mat;
+  }
+
   mat.extensions = { ...(mat.extensions || {}), derivatives: true };
-  mat.uniforms.uScanEnabled = { value: enabled };
-  mat.uniforms.uScanAxis = { value: scanAxis.clone().normalize() };
-  mat.uniforms.uScanCoord = { value: scanCoord };
-  mat.uniforms.uScanBand = { value: bandWidth };
-  mat.uniforms.uGridScale = { value: gridScale };
-  mat.uniforms.uGridWidth = { value: gridLineWidth };
-  mat.uniforms.uBlueprintBg = { value: new THREE.Color(blueprintBgColor) };
-  mat.uniforms.uBlueprintLine = { value: new THREE.Color(blueprintLineColor) };
-  mat.uniforms.uScanFrontCol = { value: new THREE.Color(scanFrontColor) };
+  Object.assign(mat.uniforms, scanU);
 
   if (!mat.fragmentShader.includes('uScanEnabled')) {
     mat.fragmentShader = mat.fragmentShader
@@ -169,7 +302,6 @@ export function enableBlueprintScanWaveOnMaterial(
         'gl_FragColor = vec4(sqrt(clamp(color, 0.0, 1.0)), uOpacity);',
         `if (uScanEnabled > 0.5) {
           float proj = dot(vWorldPos, normalize(uScanAxis));
-          // pbrReveal = 1 behind scan wave (solid PBR), 0 ahead of scan wave (investigative wireframe blueprint!)
           float pbrReveal = 1.0 - smoothstep(uScanCoord - uScanBand, uScanCoord + uScanBand, proj);
           float frontPulse = exp(-pow((proj - uScanCoord) / max(0.02, uScanBand * 0.42), 2.0));
           float grid = v14TriplanarGrid(vWorldPos, normalize(vWorldNormal), uGridScale, uGridWidth);
@@ -185,9 +317,10 @@ export function enableBlueprintScanWaveOnMaterial(
 }
 
 export function updateBlueprintScanWave(mat, scanCoord, enabled = true) {
-  if (!mat || !mat.uniforms || !mat.uniforms.uScanCoord) return;
-  mat.uniforms.uScanCoord.value = scanCoord;
-  mat.uniforms.uScanEnabled.value = enabled ? 1.0 : 0.0;
+  const u = (mat && mat.userData && mat.userData.v14ScanUniforms) || (mat && mat.uniforms);
+  if (!u || !u.uScanCoord) return;
+  u.uScanCoord.value = scanCoord;
+  u.uScanEnabled.value = enabled ? 1.0 : 0.0;
 }
 
 // ============================================================================
