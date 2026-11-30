@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""Kaggle GPU kernel: fine-tune an RVC v2 timbre model from a consented voice.
+"""Kaggle GPU kernel: fine-tune an RVC v2 voice model from a consented voice.
 
-Runs the Retrieval-based-Voice-Conversion-WebUI training pipeline headless on
-Kaggle (P100 / T4 x2): preprocess -> f0 (rmvpe) -> HuBERT features -> train ->
-retrieval index -> collect outputs. Voice data arrives ONLY via a private
-dataset attached to the kernel (mounted at /kaggle/input/<dataset>).
-
-Nothing voice-derived is printed beyond file NAMES and sizes. Errors fail the
-kernel with a non-zero exit so the CI step reports the failure.
+The consented audio arrives INSIDE this (private) kernel as a base64 payload —
+never committed to the public Top1 repo, never uploaded to any public dataset.
+Pipeline: decode -> ffmpeg -> clean (mono/70 Hz HPF/-1 dBFS peak) -> RVC v2
+preprocess / f0 / HuBERT / train / index -> outputs in /kaggle/working.
 """
+import base64
 import glob
 import json
 import os
@@ -16,6 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+VOICE_B64 = "__VOICE_B64__"
 TOTAL_EPOCHS = int(os.environ.get("RVC_TOTAL_EPOCHS", "60"))
 SAVE_EVERY   = int(os.environ.get("RVC_SAVE_EVERY", "15"))
 BATCH_SIZE   = int(os.environ.get("RVC_BATCH_SIZE", "8"))
@@ -23,6 +22,7 @@ SAMPLE_RATE  = "40000"
 EXP          = "monarch-voice"
 REPO         = Path("/kaggle/working/Retrieval-based-Voice-Conversion-WebUI")
 OUT          = Path("/kaggle/working/monarch-voice-clone")
+WORK         = Path("/kaggle/working/voice-dataset")
 
 def run(cmd, check=True, cwd=None, env=None):
     print(">>", cmd if isinstance(cmd, str) else " ".join(cmd), flush=True)
@@ -31,31 +31,41 @@ def run(cmd, check=True, cwd=None, env=None):
         raise SystemExit(f"command failed ({r.returncode}): {cmd}")
     return r
 
-def wav_path():
-    hits = sorted(glob.glob("/kaggle/input/**/*.wav", recursive=True)) + \
-           sorted(glob.glob("/kaggle/input/**/*.flac", recursive=True))
-    if not hits:
-        raise SystemExit("no .wav/.flac found under /kaggle/input — attach the private voice dataset")
-    total = sum(os.path.getsize(h) for h in hits)
-    print(f"voice inputs: {len(hits)} file(s), {total/1e6:.1f} MB", flush=True)
-    for h in hits:
-        print(f"  {h}  {os.path.getsize(h)/1e6:.1f} MB", flush=True)
-    return hits[0] if len(hits) == 1 else hits  # preprocess takes a folder
+def decode_voice():
+    WORK.mkdir(parents=True, exist_ok=True)
+    audio_in = Path("/tmp/voice.mp3")
+    audio_in.write_bytes(base64.b64decode(VOICE_B64))
+    print("voice bytes:", audio_in.stat().st_size, flush=True)
+    run("ffmpeg -y -loglevel error -i /tmp/voice.mp3 -ar 44100 -ac 2 /tmp/voice-raw.wav")
+    run("python -m pip install --no-cache-dir -q numpy scipy soundfile")
+    clean = '''
+import numpy as np, soundfile as sf
+from scipy import signal
+import os
+x, sr = sf.read("/tmp/voice-raw.wav", always_2d=True)
+mono = x.mean(axis=1)
+sos = signal.butter(4, 70, "highpass", fs=sr, output="sos")
+y = signal.sosfilt(sos, mono)
+peak = float(np.max(np.abs(y)))
+if peak > 0:
+    y = y * (10 ** (-1 / 20) / peak)
+WORK = "/kaggle/working/voice-dataset"
+os.makedirs(WORK, exist_ok=True)
+sf.write(WORK + "/monarch-voice-clean.wav", (y * 32767).astype(np.int16), sr, subtype="PCM_16")
+print("clean wav written, samples =", len(y))
+'''
+    run([sys.executable, "-c", clean])
 
 def main():
     run("nvidia-smi")
-    src = wav_path()
-    train_dir = "/kaggle/input"
-    if isinstance(src, list):
-        train_dir = os.path.dirname(src[0])
+    decode_voice()
+    print("voice dataset ready:", os.listdir(WORK), flush=True)
 
-    OUT.mkdir(parents=True, exist_ok=True)
     os.chdir("/kaggle/working")
     run("git clone --depth 1 https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI")
 
-    reqs = ["requirments_cu118_py312.txt", "requirments_cu128_py312.txt"]
     ok = False
-    for req in reqs:
+    for req in ["requirments_cu118_py312.txt", "requirments_cu128_py312.txt"]:
         try:
             run(f"python -m pip install --no-cache-dir -r {req}", cwd=REPO)
             ok = True
@@ -74,7 +84,7 @@ def main():
     run(f"hf download lj1995/VoiceConversionWebUI mute.zip --revision main --local-dir {REPO}/.model-downloads")
     run(f"python -m zipfile -e {REPO}/.model-downloads/mute.zip {REPO}/logs")
 
-    run(f'python train/preprocess.py "{train_dir}" {SAMPLE_RATE} 4 logs/{EXP} True 3.7', cwd=REPO)
+    run(f'python train/preprocess.py "{WORK}" {SAMPLE_RATE} 4 logs/{EXP} True 3.7', cwd=REPO)
     run(f"python train/dataset/extract_f0.py cpu logs/{EXP} 4 rmvpe", cwd=REPO)
     run(f"python train/dataset/extract_hubert_feature.py cuda 1 0 0 logs/{EXP} v2 True", cwd=REPO)
     run(f"python train/train.py -e {EXP} -sr 40k -f0 1 -bs {BATCH_SIZE} -g 0 "
@@ -83,10 +93,11 @@ def main():
         f"-l 1 -c 0 -sw 1 -v v2", cwd=REPO)
     run(f"python train/train_index.py {EXP} v2 assets/indices 4 auto", cwd=REPO)
 
+    import glob as g
     for pattern, dest in [(f"{REPO}/assets/weights/*.pth", OUT / "weights"),
                           (f"{REPO}/assets/indices/*.index", OUT / "indices")]:
         dest.mkdir(parents=True, exist_ok=True)
-        for p in glob.glob(pattern):
+        for p in g.glob(pattern):
             Path(p).rename(dest / Path(p).name)
     cfg = REPO / "logs" / EXP / "config.json"
     if cfg.exists():

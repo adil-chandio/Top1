@@ -19,19 +19,27 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--user", required=True, help="Kaggle handle of the dataset owner")
     ap.add_argument("--slug", default="monarch-rvc-train")
-    ap.add_argument("--dataset", required=True, help="private dataset slug, e.g. monarch-voice-data")
+    ap.add_argument("--voice-b64-file", required=False,
+                    help="file with the base64 voice payload to embed in the kernel (private kernel only)")
+    ap.add_argument("--dataset", required=False, help="DEPRECATED: kernel now embeds the voice")
     ap.add_argument("--epochs", type=int, default=60)
     ap.add_argument("--save-every", type=int, default=15)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
     src = KERNEL.read_text()
+    if args.voice_b64_file:
+        payload = pathlib.Path(args.voice_b64_file).read_text().strip()
+        assert payload and '"' not in payload and '\n' not in payload
+        src = src.replace('"__VOICE_B64__"', '"' + payload + '"')
+    else:
+        src = src.replace('"__VOICE_B64__"', '""')
     src = src.replace('TOTAL_EPOCHS = int(os.environ.get("RVC_TOTAL_EPOCHS", "60"))',
                       f'TOTAL_EPOCHS = {args.epochs}')
     src = src.replace('SAVE_EVERY   = int(os.environ.get("RVC_SAVE_EVERY", "15"))',
                       f'SAVE_EVERY   = {args.save_every}')
+    assert '__VOICE_B64__' not in src, 'payload substitution failed'
     tree = ast.parse(src)  # refuse broken kernels
-    assert '__PAYLOAD__' not in src and '{USER}' not in src
 
     out = pathlib.Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -47,7 +55,7 @@ def main() -> int:
         "is_private": True,
         "enable_gpu": True,
         "enable_internet": True,
-        "dataset_sources": [f"{args.user}/{args.dataset}"],
+        "dataset_sources": [],
         "competition_sources": [],
         "kernel_sources": [],
     }
