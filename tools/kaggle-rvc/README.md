@@ -1,16 +1,14 @@
-# Kaggle RVC training (headless, Top1 public repo)
+# Kaggle RVC training (fully automated, Top1 public repo)
 
-Files:
-- `rvc_train_kernel.py` — the Kaggle GPU kernel: preprocess → F0 (rmvpe) → HuBERT → RVC v2 train → retrieval index → outputs. Voice audio comes ONLY from a private dataset mounted at `/kaggle/input` — never embedded, never committed.
-- `make_rvc_kernel.py` — packages the kernel + `kernel-metadata.json` (`is_private: true`, `enable_gpu: true`, `enable_internet: true`, dataset attached).
-- `resolve_creds.py` — turns the `COMPALI` repo secret (KGAT_ access token) into `~/.kaggle/kaggle.json` + `GITHUB_ENV` (`KAGGLE_USERNAME`). Values are masked (`::add-mask::`) and never printed; a names-only `kaggle-rvc-cred-report.json` records status.
-- Workflow: `.github/workflows/kaggle-rvc-train.yml` — **manual trigger only**.
+Zero manual steps. Workflow `.github/workflows/kaggle-rvc-train.yml` (manual trigger only,
+triggered on purpose — running it consumes Kaggle GPU quota):
 
-One-time prerequisites (owner, in Kaggle UI):
-1. Account phone-verified (enables GPU + Internet for private kernels).
-2. Private dataset `monarch-voice-data` containing the consented `.wav` (upload `voice/monarch-voice-clean.wav`). Visibility: Private.
+1. Fetches the user's consented voice from the shared Drive link (`VOICE_DRIVE_ID`).
+2. Cleans it in the runner (`clean_voice.py`): mono, 70 Hz HPF, −1 dBFS peak PCM16.
+3. Authenticates Kaggle via the `COMPALI` repo secret (`resolve_creds.py`) — values never printed, only masked.
+4. Creates/updates the **private** Kaggle dataset `monarch-voice-data` with the cleaned wav.
+5. Pushes a private GPU kernel (`make_rvc_kernel.py`, RVC v2, 40 kHz) that trains the voice model.
+6. Waits, prints the kernel link + log tail on failure. Nothing voice-derived is ever committed or uploaded as an artifact.
 
-Run: Actions → "Kaggle GPU — RVC voice-clone train (manual)" → Run workflow.
-Outputs (stay on Kaggle, not uploaded here): `monarch-voice-clone/weights/*.pth`, `indices/*.index`, `clone-test.wav`, `report.json` — download from the kernel's Output tab.
-
-Top1 is a **public** repository: the workflow deliberately sets no artifact upload and writes nothing from training into git. Keep the weights private; disclose synthetic voice on-platform.
+Outputs stay in the Kaggle kernel Output tab (private): `monarch-voice-clone/weights/*.pth`,
+`indices/*.index`, `report.json`. Top1 is a public repo — the voice never enters git.

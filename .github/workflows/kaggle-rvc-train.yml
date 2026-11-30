@@ -1,16 +1,17 @@
-name: Kaggle GPU — RVC voice-clone train (manual)
+name: Kaggle GPU — RVC voice-clone train (auto, zero manual steps)
 
-# Manual-trigger ONLY. A run consumes Kaggle GPU quota (~30 h/week free tier).
-# Voice data never enters this public repo: the kernel mounts a PRIVATE Kaggle
-# dataset at runtime, and outputs (weights/index/test) stay on Kaggle —
-# download them from the kernel's Output tab. Nothing voice-derived is uploaded
-# here as an artifact (public repo).
+# Fully self-service: the runner fetches the consented, user-owned voice from
+# the shared Drive link below, cleans it (mono / 70 Hz HPF / −1 dBFS peak),
+# creates or updates a PRIVATE Kaggle dataset with it, pushes a private
+# Kaggle GPU kernel that trains an RVC v2 voice model, waits, and reports.
+# Top1 is a public repository: NOTHING voice-derived is ever committed here or
+# uploaded as a workflow artifact. Weights stay in the Kaggle kernel Output tab.
 
 on:
   workflow_dispatch:
     inputs:
       total_epochs:
-        description: "Training epochs (60 sensible default; 80-100 if under-fit)"
+        description: "Training epochs (60 sensible default)"
         required: true
         default: "60"
         type: string
@@ -24,16 +25,6 @@ on:
         required: true
         default: "8"
         type: string
-      dataset_slug:
-        description: "PRIVATE Kaggle dataset holding the consented .wav(s)"
-        required: true
-        default: "monarch-voice-data"
-        type: string
-      slug_prefix:
-        description: "Kernel slug prefix"
-        required: true
-        default: "monarch-rvc-train"
-        type: string
 
 permissions:
   contents: read
@@ -42,8 +33,13 @@ concurrency:
   group: kaggle-rvc-train
   cancel-in-progress: false
 
+env:
+  VOICE_DRIVE_ID: "18THZ1R1_Yob3ujxwuC2pgPeXzpPEIXWq"   # user's own shared-with-link voice file; revoke share after use if desired
+  DATASET_SLUG: "monarch-voice-data"
+  KERNEL_SLUG_PREFIX: "monarch-rvc-train"
+
 jobs:
-  train-on-kaggle:
+  train:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -53,35 +49,75 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install Kaggle CLI
-        run: python -m pip install --disable-pip-version-check -q -U kaggle six requests
+      - name: Install tooling (ffmpeg, python libs, Kaggle CLI)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python -m pip install --disable-pip-version-check -q -U kaggle numpy scipy soundfile six requests
+
+      - name: Fetch consented voice from shared Drive link + clean it
+        run: |
+          set -euo pipefail
+          for url in \
+            "https://drive.usercontent.google.com/download?id=${VOICE_DRIVE_ID}&export=download&confirm=t" \
+            "https://drive.google.com/uc?export=download&id=${VOICE_DRIVE_ID}" \
+            "https://drive.google.com/uc?id=${VOICE_DRIVE_ID}&export=download"; do
+            echo "trying $url"
+            code=$(curl -L --retry 3 -s -o /tmp/voice.aac -w "%{http_code}" "$url") || continue
+            size=$(stat -c%s /tmp/voice.aac || echo 0)
+            echo "http=$code size=${size}"
+            if [ "$code" = "200" ] && [ "$size" -gt 500000 ] && ffprobe -v error /tmp/voice.aac; then
+              echo "download OK"; break
+            fi
+          done
+          ffprobe -v error /tmp/voice.aac            # hard fail if still not audio
+          ffmpeg -y -loglevel error -i /tmp/voice.aac -ar 44100 -ac 2 /tmp/voice-raw.wav
+          python tools/kaggle-rvc/clean_voice.py /tmp/voice-raw.wav /tmp/kds/monarch-voice-clean.wav
+          ls -lh /tmp/kds/
 
       - name: Resolve Kaggle credential (COMPALI)
-        id: creds
         env:
           COMPALI: ${{ secrets.COMPALI }}
         run: python tools/kaggle-rvc/resolve_creds.py
 
+      - name: Create or update the PRIVATE Kaggle dataset
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/kds
+          if kaggle datasets list --mine --search "$DATASET_SLUG" -v 2>/dev/null | grep -q "$DATASET_SLUG"; then
+            echo "dataset exists — uploading new version"
+            kaggle datasets version -p /tmp/kds -m "auto: cleaned voice refresh"
+          else
+            echo "creating private dataset $DATASET_SLUG"
+            kaggle datasets create -p /tmp/kds -t "$DATASET_SLUG"
+          fi
+
       - name: Package the RVC training kernel
-        id: pack
-        env:
-          STAMP: ${{ github.run_number }}
         run: |
           python tools/kaggle-rvc/make_rvc_kernel.py \
-            --user "${KAGGLE_USERNAME}" \
-            --slug "${{ inputs.slug_prefix }}-${STAMP}" \
-            --dataset "${{ inputs.dataset_slug }}" \
+            --user "$KAGGLE_USERNAME" \
+            --slug "${KERNEL_SLUG_PREFIX}-${{ github.run_number }}" \
+            --dataset "$DATASET_SLUG" \
             --epochs "${{ inputs.total_epochs }}" \
             --save-every "${{ inputs.save_every }}" \
             --out /tmp/rvc-kernel
 
+      - name: Patch kernel batch size input
+        run: |
+          python3 - <<'PY'
+          import re
+          p = '/tmp/rvc-kernel/rvc_train_kernel.py'
+          s = open(p).read()
+          s = s.replace('BATCH_SIZE   = int(os.environ.get("RVC_BATCH_SIZE", "8"))',
+                        'BATCH_SIZE   = ${{ inputs.batch_size }}')
+          open(p, 'w').write(s)
+          print('patched batch_size =', '${{ inputs.batch_size }}')
+          PY
+
       - name: Push kernel and wait for GPU
         id: gpu
-        env:
-          SLUG_PREFIX: ${{ inputs.slug_prefix }}
         run: |
           set -uo pipefail
-          REF="${KAGGLE_USERNAME}/${SLUG_PREFIX}-${{ github.run_number }}"
+          REF="${KAGGLE_USERNAME}/${KERNEL_SLUG_PREFIX}-${{ github.run_number }}"
           echo "::notice::pushing ${REF}"
           OUT=$(kaggle kernels push -p /tmp/rvc-kernel 2>&1); echo "$OUT"
           echo "$OUT" | grep -qi "error" && exit 1
@@ -109,9 +145,13 @@ jobs:
           echo "::endgroup::"
           exit 1
 
-      - name: Where to get the model
-        if: success()
+      - name: Report
+        if: always()
         run: |
-          echo "## Monarch voice clone trained on Kaggle" >> "$GITHUB_STEP_SUMMARY"
-          echo "Kernel output (private): https://www.kaggle.com/code/${KAGGLE_USERNAME}/${{ inputs.slug_prefix }}-${{ github.run_number }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "Weights + index + report.json live in its Output tab. Top1 is a public repo, so nothing voice-derived is copied here." >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "## RVC voice-clone run"
+            echo "Kernel: https://www.kaggle.com/code/${KAGGLE_USERNAME:-unknown}/${KERNEL_SLUG_PREFIX}-${{ github.run_number }}"
+            echo "Status: ${{ steps.gpu.outcome }}"
+            echo "Outputs (private, in the kernel's Output tab): monarch-voice-clone/weights/*.pth, indices/*.index, report.json"
+            echo "Nothing voice-derived is committed to this (public) repository."
+          } >> "$GITHUB_STEP_SUMMARY"
