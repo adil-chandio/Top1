@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       kernel_ref:
-        description: "Kernel ref to inspect, e.g. compali/monarch-rvc-train-13"
+        description: "Kernel ref, e.g. compali/monarch-rvc-train-13"
         required: true
         type: string
 
@@ -30,15 +30,30 @@ jobs:
         env:
           COMPALI: ${{ secrets.COMPALI }}
         run: python tools/kaggle-rvc/resolve_creds.py
-      - name: Kernel status + output snapshot
+      - name: Dump kernel status + output tail (annotations)
         run: |
           set +e
           REF="${{ inputs.kernel_ref }}"
           S=$(kaggle kernels status "$REF" 2>&1 || true)
           echo "::error::status: $(echo "$S" | tr '\n' ' ' | head -c 110)"
-          ls -la /tmp/kout 2>/dev/null || true
-          rm -rf /tmp/kout && kaggle kernels output "$REF" -p /tmp/kout >>/tmp/kout.log 2>&1 || true
-          echo "::error::output cmd: $(cat /tmp/kout.log | tr '\n' ' ' | head -c 110)"
-          echo "::error::files: $(ls /tmp/kout 2>&1 | tr '\n' ' ' | head -c 110)"
-          python3 tools/kaggle-rvc/dump_kernel_log.py /tmp/kout/*.log 2>&1 | head -c 400
+          rm -rf /tmp/kout && mkdir -p /tmp/kout
+          kaggle kernels output "$REF" -p /tmp/kout >/tmp/kout.log 2>&1 || true
+          echo "::error::out: $(tr '\n' ' ' </tmp/kout.log | head -c 110)"
+          python3 - <<'PY'
+          import json, glob
+          log = sorted(glob.glob('/tmp/kout/**/*.log', recursive=True))
+          print('::error::logfiles: ' + ', '.join(log)[:110])
+          for p in log:
+              raw = open(p, errors='ignore').read()
+              try:
+                  items = json.loads(raw)
+                  blob = ''.join(str(i.get('data','')) for i in items if isinstance(i, dict))
+              except Exception:
+                  blob = raw
+              lines = [l for l in blob.splitlines() if l.strip()]
+              print('::error::lines=%d' % len(lines))
+              tail = ' | '.join(lines[-12:])
+              for i in range(0, min(len(tail), 2400), 120):
+                  print('::error::T%02d: %s' % (i//120, tail[i:i+120]))
+          PY
           exit 1
