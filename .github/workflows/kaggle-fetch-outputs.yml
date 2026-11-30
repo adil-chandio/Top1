@@ -1,0 +1,78 @@
+name: Kaggle — fetch clone outputs to private dataset (manual)
+
+# Pulls the private kernel's Output tab into a PRIVATE Kaggle dataset so the
+# trained weights never touch this public repo or any public artifact.
+
+on:
+  workflow_dispatch:
+    inputs:
+      kernel_ref:
+        description: "Kernel ref, e.g. compali/monarch-rvc-train-13"
+        required: true
+        default: "compali/monarch-rvc-train-13"
+        type: string
+      dataset_slug:
+        description: "Private dataset to receive the weights"
+        required: true
+        default: "monarch-voice-clone"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-fetch-outputs
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Kaggle CLI
+        run: python -m pip install --disable-pip-version-check -q -U kaggle six requests
+
+      - name: Resolve Kaggle credential (COMPALI)
+        env:
+          COMPALI: ${{ secrets.COMPALI }}
+        run: python tools/kaggle-rvc/resolve_creds.py
+
+      - name: Pull kernel outputs
+        run: |
+          set +e
+          rm -rf /tmp/kout && mkdir -p /tmp/kout
+          kaggle kernels output "${{ inputs.kernel_ref }}" -p /tmp/kout 2>&1 | tail -n 20
+          echo "::notice::files: $(ls -laR /tmp/kout 2>&1 | tr '\n' ' ' | head -c 200)"
+          if [ -z "$(ls -A /tmp/kout 2>/dev/null)" ]; then
+            echo "::error::kernel output is empty — kernel not complete yet (or still queued)"
+            exit 1
+          fi
+
+      - name: Package into private dataset
+        run: |
+          set +e
+          mkdir -p /tmp/clone && find /tmp/kout -type f \( -name '*.pth' -o -name '*.index' -o -name 'report.json' -o -name 'config.json' \) -exec cp {} /tmp/clone/ \;
+          printf '{"id": "%s/%s", "title": "Monarch Voice Clone", "licenses": [{"name": "CC0-1.0"}]}\n' "$KAGGLE_USERNAME" "${{ inputs.dataset_slug }}" > /tmp/clone/dataset-metadata.json
+          ls -lh /tmp/clone
+          if kaggle datasets list --mine -v 2>&1 | grep -q "${{ inputs.dataset_slug }}"; then
+            kaggle datasets version -p /tmp/clone -m "weights from ${{ inputs.kernel_ref }}" 2>&1 | tail -n 5
+          else
+            kaggle datasets create -p /tmp/clone 2>&1 | tail -n 5
+          fi
+          echo "::notice::private dataset: https://www.kaggle.com/datasets/${KAGGLE_USERNAME}/${{ inputs.dataset_slug }}"
+
+      - name: Report
+        if: always()
+        run: |
+          {
+            echo "## Clone outputs fetched"
+            echo "Source kernel: https://www.kaggle.com/code/${{ inputs.kernel_ref }}"
+            echo "Private dataset: https://www.kaggle.com/datasets/${KAGGLE_USERNAME:-unknown}/${{ inputs.dataset_slug }}"
+            echo "Nothing voice-derived is committed to this (public) repository."
+          } >> "$GITHUB_STEP_SUMMARY"
