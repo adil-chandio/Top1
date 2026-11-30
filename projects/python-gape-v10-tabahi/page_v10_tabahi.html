@@ -15,6 +15,8 @@ import {
   loadVerifiedCinemaFonts,
   createUltraOpticalPassV8,
   createRaymarchedChaosVolumeV8,
+  createVolumetricLightBlade,
+  evalOperatorFloatV8,
   createGpuHudCompositor,
   assertSafeLatinGlyphs,
 } from '/tools/monarch-v6-imax-sdk/index.js';
@@ -95,12 +97,29 @@ const chaosVolume = createRaymarchedChaosVolumeV8({
   boxMin: new THREE.Vector3(-2.6, -0.10, -2.6),
   boxMax: new THREE.Vector3(2.6, 1.05, 2.6),
   sunDir: new THREE.Vector3(0.52, 0.34, -0.78).normalize(),
-  densityGain: 0.052,
-  extinction: 0.90,
+  densityGain: 0.017,
+  extinction: 0.34,
   initialFrontZ: 2.4,
   slopeDrop: 0.02,
 });
 optical.addPreOpticPass(chaosVolume.preOpticPass);
+
+// Volumetric light blade — three stacked additive sheets lying on the ground
+// plane, fanning away from the sun azimuth. The scene had rim and key lights
+// but no visible medium for them to cut through, so the swamp was lit but the
+// light itself was invisible. `createVolumetricLightBlade` has been in the SDK
+// the whole time and no project had ever built one.
+const lightBlade = createVolumetricLightBlade({
+  color: '#ffd29a',
+  intensity: 0.20,
+  length: 9.5,
+  width: 13.0,
+  originX: 3.4,
+  renderOrder: 22,
+});
+lightBlade.position.set(0, 0.02, -1.2);
+lightBlade.rotation.y = -0.62;            // fan direction = sun azimuth
+world.scene.add(lightBlade);
 
 const hud = createGpuHudCompositor(renderer, RENDER_W, RENDER_H);
 
@@ -203,6 +222,19 @@ window.__PICK__ = (nx = 0.0, ny = 0.22) => {
 };
 window.__V10C__ = () => director.evaluateFrame(700);
 
+window.__V10DBG__ = () => {
+  const b = new THREE.Box3().setFromObject(world.headRig);
+  const p = new THREE.Vector3();
+  world.headRig.getWorldPosition(p);
+  return {
+    headBox: [b.min.toArray().map(v=>+v.toFixed(3)), b.max.toArray().map(v=>+v.toFixed(3))],
+    headPos: p.toArray().map(v=>+v.toFixed(3)),
+    cam: camera.position.toArray().map(v=>+v.toFixed(3)),
+    camRot: [camera.rotation.x, camera.rotation.y, camera.rotation.z].map(v=>+v.toFixed(3)),
+    fov: camera.fov,
+    headVisible: world.headRig.visible,
+  };
+};
 window.renderFramePNG = (frame, hudOpts = { showCaptions: true }) => {
   renderCompleteFrame(frame, hudOpts);
   return webglCanvas.toDataURL('image/png');

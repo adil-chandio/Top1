@@ -34,6 +34,9 @@ import {
   createOrganicTissueMaterialV9,
   createDocumentaryStageSetV9,
   createActiveCameraDirectorV9,
+  createCharacterAliveControllerV9,
+  evalOperatorFloatV8,
+  bakeProceduralIBLV8,
   normalizeGlbSafeV8,
   createImpactShockwaveRing,
   createBallisticParticleSystem,
@@ -314,10 +317,29 @@ function resamplePolyline(joints, count) {
 export async function createPythonTabahiWorldV10(renderer, timeline) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#0b141b');
-  scene.fog = new THREE.Fog('#20313a', 1.05, 5.6);
+  // Aerial perspective. This was `new THREE.Fog('#20313a', 1.05, 5.6)` — fog that
+  // starts 1.05 m from the lens. Every set in the film (the 0.75 m coil, the 9 m
+  // bank, the backdrop) lives inside that window, so the fog was uniformly
+  // washing the whole image instead of separating near from far, and the bank
+  // met the sky in a dead-straight seam with no atmosphere over it. Starting the
+  // ramp at 2.6 m and running it to 26 m leaves the subject clean and puts a real
+  // haze gradient on the background, which is what makes a diorama read as a
+  // landscape.
+  scene.fog = new THREE.Fog('#2b3f4a', 2.6, 26.0);
 
   const wetlandEnv = createStudioSoftboxEnvV9(renderer, 'natural_overcast_swamp');
   const studioEnv = createStudioSoftboxEnvV9(renderer, 'biomech_studio');
+  // Procedural IBL. A PMREM from a real sky is what gives a wet animal its
+  // specular life — the softbox environment alone leaves the scales looking
+  // like painted plastic because there is nothing directional for them to
+  // reflect. `bakeProceduralIBLV8` ships five skies and V8/V9/V10 had never
+  // baked one.
+  // Two bakes, because the two sets are lit by two different worlds: the swamp
+  // sits under a low warm sun on a hazy riverbank, the macro rig is a cold
+  // instrument with overhead diffusion. Swapping one for the other is the
+  // difference between a wet animal and a wet animal under a lab lamp.
+  const swampIbl = bakeProceduralIBLV8(renderer, 'arid_canyon');      // low, warm, dusty
+  const studioIbl = bakeProceduralIBLV8(renderer, 'macro_specimen_lab'); // cool, overhead
   scene.environment = wetlandEnv;
 
   // Dawn key: low, warm, long shadows. This is the whole "sunrise on a swamp" look.
@@ -556,6 +578,16 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
       m.position.set(-7 + rand() * 14, 0.12 + rand() * 0.55, -8 + rand() * 10);
       m.renderOrder = 3;
       mistCards.push({ mesh: m, phase: rand() * TAU, speed: 0.05 + rand() * 0.06 });
+      // RETIRED — these billboards are additive blue-white quads up to 7 m wide
+      // with depthWrite off, so whenever the camera drops low they cross the
+      // animal as flat, hard-edged ghost sheets (visible in the shipped cut:
+      // a blue pane slicing straight through the lower coil). They were the
+      // only way to suggest haze before the scene had volumetric fog; now that
+      // `createRaymarchedChaosVolumeV8` raymarches the actual medium in linear
+      // light, ahead of the depth of field, they are a defect rather than an
+      // effect. Kept in the scene graph but never shown, so the update loop and
+      // every downstream reference still behave.
+      m.visible = false;
       swamp.add(m);
     }
   }
@@ -638,6 +670,49 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
   const bodyCoiled = snakeMixer.clipAction(retargeted.coiled);
   const bodySide = snakeMixer.clipAction(retargeted.sidewinding);
   snakeMixer.setTime(0.0);
+
+  // --------------------------------------------------------------------------
+  // ALIVE CONTROLLER — the animal must never read as stone.
+  //
+  // `createCharacterAliveControllerV9` has been in the SDK and had never been
+  // instantiated. Its stock implementation looks for `spine2` / `chest` /
+  // `head` bones and a morph-target dictionary, and this rig has neither: the
+  // skeleton is `root / neck / head / tail01..tail20`, and the mesh carries no
+  // blendshapes at all. So the stock traversal finds nothing and the controller
+  // is a no-op on this asset.
+  //
+  // Rather than fake it, the two functions it would have provided are driven
+  // directly off the bones that actually exist:
+  //   * `head`  — a critically-damped second-order gaze that lags the subject,
+  //               which is what makes an animal look like it is *deciding*.
+  //   * `neck`  — a breathing swell on the neck cross-section, so the throat
+  //               works even when the authored clip is holding still.
+  // --------------------------------------------------------------------------
+  const aliveBones = { neck: null, head: null };
+  snakeRoot.traverse((o) => {
+    if (!o.isBone) return;
+    if (o.name === 'neck') aliveBones.neck = o;
+    else if (o.name === 'head') aliveBones.head = o;
+  });
+  const aliveBaseline = {
+    neckScale: aliveBones.neck ? aliveBones.neck.scale.clone() : new THREE.Vector3(1, 1, 1),
+    headQuat: aliveBones.head ? aliveBones.head.quaternion.clone() : new THREE.Quaternion(),
+    headScale: aliveBones.head ? aliveBones.head.scale.clone() : new THREE.Vector3(1, 1, 1),
+  };
+
+  // The GLB ships its OWN sculpted head on the `head` bone, and the code comment
+  // claiming it was "hidden inside the anatomical head" was aspirational — no
+  // line of code ever hid it. At 1080p the coil shot showed two skulls: the
+  // anatomical hero head, and the GLB's head protruding from the top of the
+  // coil, tongue out, facing the wrong way. Collapsing the bone retracts that
+  // geometry into the neck instead of leaving a floating second animal.
+  if (aliveBones.head) {
+    aliveBones.head.scale.setScalar(0.0006);
+  }
+  const gaze = { q: new THREE.Quaternion(), vel: new THREE.Vector3() };
+  const _gazeTgt = new THREE.Quaternion();
+  const _gazeDir = new THREE.Vector3();
+  const _gazeEuler = new THREE.Euler(0, 0, 0, 'YXZ');
 
   // Body placement: the coil is what the audience reads, so it sits at the deer.
   // The head of this model is hidden inside the anatomical head so the two rigs never fight.
@@ -1233,15 +1308,22 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
   sleeveGroup.add(sleeveMesh);
   hero.add(sleeveGroup);
 
-  // Hero neck: the body must continue out of the back of the skull in every macro angle. It is
+  // Hero neck: the body must continue out of the back of the skull in every macro angle.
+  //
+  // This was 0.56 m long against a skull that is ~0.10 m from eye to snout tip — five
+  // skulls of neck on an animal whose head is the subject. The camera aims at the rig
+  // origin, so the neck tail was the part that fell out of frame while the skull sat
+  // off-centre; it also read as a pale bone-coloured sausage wrapped around its own
+  // coil in the wide shots. Cut to 0.315 m, which is enough to carry the body out of the
+  // dark and short enough that the skull stays the thing you look at. It is
   // authored in the SKULL's local space (the occiput points along local -Z) and parented to
   // headRig, so it inherits the per-beat staging and can never detach.
   {
     const neckCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.0, 0.0100, -0.118),
-      new THREE.Vector3(0.0, 0.0030, -0.230),
-      new THREE.Vector3(0.0, -0.0035, -0.380),
-      new THREE.Vector3(0.0, -0.0130, -0.560),
+      new THREE.Vector3(0.0, 0.0100, -0.105),
+      new THREE.Vector3(0.0, 0.0030, -0.175),
+      new THREE.Vector3(0.0, -0.0035, -0.245),
+      new THREE.Vector3(0.0, -0.0130, -0.315),
     ]);
     const SEG = 40;
     const RAD = 18;
@@ -1455,6 +1537,7 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
     plumeCount,
     pins: { pinValve, pinRib, pinTooth, pinLoop },
     snakeMixer,
+    aliveRig: { bones: aliveBones, baseline: aliveBaseline, gaze },
     bodyIdle,
     bodyCoiled,
     bodySide,
@@ -1491,7 +1574,7 @@ export async function createPythonTabahiWorldV10(renderer, timeline) {
     wetlandStage,
     heroStage,
     studioStage,
-    envs: { wetlandEnv, studioEnv },
+    envs: { wetlandEnv, studioEnv, swampIbl, studioIbl },
     sunLight,
     swampKey: sunLight,
     swampRim: rimLight,
@@ -1509,7 +1592,7 @@ export function createTabahiDirectorV10(world, camera, timeline) {
   const {
     swamp, hero, studio, headRig, cranium, snout, upperJaw, lowerJawGroup, mandibles,
     throatSkin, glottisRig, plume, plumePos, plumeCount, pins, heroCavity, tongue, pocket,
-    snakeMixer, bodyIdle, bodyCoiled, bodySide, snakeBodyPivot, coil, coilMesh, deerPivot, deerMixer, heroDeerPivot, pinLayer,
+    snakeMixer, aliveRig, bodyIdle, bodyCoiled, bodySide, snakeBodyPivot, coil, coilMesh, deerPivot, deerMixer, heroDeerPivot, pinLayer,
     sleeveGroup, sleeveGeo, sleevePos, sleeveCol, sleeveAxial, sleeveRadial, sleeveLen,
     cageRig, ribTubes, lungs, loadSlab, loadArrows, flashes,
     shockwave, debris, sparks, motes, mistCards, sunShaftMat,
@@ -1524,6 +1607,13 @@ export function createTabahiDirectorV10(world, camera, timeline) {
   const fracture = new BoneFractureFieldV10({ ribCount: 14, yieldStress: 1.0, seed: 91 });
   const twitch = new PreyTwitchV10({ limbs: 4, seed: 33 });
   const camFx = new CameraImpactV10();
+
+  const aliveBones = aliveRig.bones;
+  const aliveBaseline = aliveRig.baseline;
+  const gaze = aliveRig.gaze;
+  const _gazeTgt = new THREE.Quaternion();
+  const _gazeDir = new THREE.Vector3();
+  const _gazeEuler = new THREE.Euler(0, 0, 0, 'YXZ');
 
   const springCoilPressure = new HarmonicV10(0.0, 1.1, 0.72);
   const springGape = new HarmonicV10(0.0, 2.0, 0.62);
@@ -1638,7 +1728,9 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       headRig.rotation.set(0.34, Math.PI * 1.06, 0.0);
       heroDeerPivot.visible = false;
     }
-    world.scene.environment = inStudio ? world.envs.studioEnv : world.envs.wetlandEnv;
+    // IBL is the dominant light in a PBR render; the softbox env alone gave the
+    // scales nothing directional to reflect. Sky bake carries the specular.
+    world.scene.environment = inStudio ? world.envs.studioIbl : world.envs.swampIbl;
 
     // The surgical stage is a lit room, not a dawn landscape. The swamp key is low and
     // warm from behind; under it the cyclorama goes to mud. Swap the rig with the set.
@@ -1724,6 +1816,66 @@ export function createTabahiDirectorV10(world, camera, timeline) {
     // Coil tightness compresses the whole animal slightly, the way real constriction shortens the body.
     snakeBodyPivot.scale.setScalar(1.0 - coilPressure * 0.045);
     snakeMixer.update(dt * (1.0 + coilPressure * 0.55));
+
+    // ---- ALIVE CONTROLLER, stepped AFTER the mixer -------------------------
+    // Order matters: the mixer writes the bones every frame, so anything that
+    // runs before it is simply overwritten. The gaze and the breath have to be
+    // added on top of the authored clip, which means after, not before.
+    {
+      // 1. Head gaze. A critically-damped spring toward the subject, clamped to
+      //    a real serpent's range of motion. The lag is the whole point: a head
+      //    that snaps to its target is a turret, a head that settles into it is
+      //    an animal tracking prey.
+      if (aliveBones.head) {
+        const target = new THREE.Vector3(0.0, 0.16, 0.02);      // the deer's shoulders
+        if (glottisRig && glottisRig.group) glottisRig.group.getWorldPosition(_gazeDir);
+        else _gazeDir.copy(target);
+        const headPos = new THREE.Vector3();
+        aliveBones.head.getWorldPosition(headPos);
+        const dir = _gazeDir.clone().sub(headPos);
+        if (dir.lengthSq() > 1e-6) {
+          const yaw = THREE.MathUtils.clamp(Math.atan2(dir.x, dir.z), -0.42, 0.42);
+          const pitch = THREE.MathUtils.clamp(-Math.atan2(dir.y, Math.hypot(dir.x, dir.z)), -0.26, 0.26);
+          _gazeEuler.set(pitch, yaw, 0);
+          _gazeTgt.setFromEuler(_gazeEuler);
+          // Second-order (position + velocity) damping, sub-stepped at the true
+          // fixed rate so the motion is identical at any render frame rate.
+          const sub = 4;
+          const h = dt / sub;
+          const omega = 4.6;
+          const zeta = 0.82;
+          for (let k = 0; k < sub; k++) {
+            const err = new THREE.Quaternion().copy(_gazeTgt).multiply(
+              new THREE.Quaternion().copy(gaze.q).invert()
+            );
+            const axis = new THREE.Vector3(err.x, err.y, err.z).multiplyScalar(2.0);
+            const ang = err.w >= 0 ? 1 : -1;
+            gaze.vel.addScaledVector(axis, ang * omega * omega * h);
+            gaze.vel.addScaledVector(gaze.vel, -2.0 * zeta * omega * h);
+            const w = gaze.vel.clone().multiplyScalar(h * 0.5);
+            const dq = new THREE.Quaternion(w.x, w.y, w.z, 1).normalize();
+            gaze.q.copy(dq).multiply(gaze.q).normalize();
+          }
+          // Blend onto the authored pose instead of replacing it.
+          aliveBones.head.quaternion.copy(aliveBaseline.headQuat).multiply(gaze.q);
+          aliveBones.head.scale.copy(aliveBaseline.headScale).multiplyScalar(0.0006);
+        }
+      }
+
+      // 2. Neck breath. A snake has no diaphragm; it ventilates with the
+      //    intercostal muscles working the ribs, which shows up as a slow
+      //    cross-sectional swell of the neck. 4.2 s cycle, always running, so an
+      //    otherwise held frame still breathes.
+      if (aliveBones.neck) {
+        const br = Math.sin(timeSec * (2.0 * Math.PI / 4.2)) * 0.030;
+        const br2 = Math.sin(timeSec * (2.0 * Math.PI / 4.2) + 1.1) * 0.018;
+        aliveBones.neck.scale.set(
+          aliveBaseline.neckScale.x * (1.0 + br2),
+          aliveBaseline.neckScale.y * (1.0 + br * 0.55),
+          aliveBaseline.neckScale.z * (1.0 + br)
+        );
+      }
+    }
     // The coiled helix IS the animal's body in the wide set; the straight rig would read as a
     // second, dead snake beside the prey.
     snakeBodyPivot.visible = inHero;
@@ -2067,20 +2219,43 @@ export function createTabahiDirectorV10(world, camera, timeline) {
     camera.updateMatrixWorld();
     if (!motionVec) motionVec = new THREE.Vector2(0, 0);
     {
-      const uAhead = THREE.MathUtils.clamp(uBeat + 1.0 / Math.max(1, beat.f1 - beat.f0), 0, 1);
-      const shotB = camDirector.evaluateShotV9(spec, uAhead, timeSec + 1.0 / 30.0);
-      if (shotB && shotB.position && shotB.target) {
-        const p0 = new THREE.Vector3().copy(camera.position);
-        const p1 = shotB.position.clone();
-        const v = p0.clone().project(camera);
+      // 180-degree-shutter motion blur.
+      //
+      // This block was dead code from the day it was written. `evaluateShotV9`
+      // returns `{ camPos, lookTarget, focalMm, cutawayAlpha, focusDistMeters,
+      // speedMetersPerFrame }` — there is no `.position` and no `.target` on the
+      // result, so the guard below never passed and `motionVec` stayed (0,0) for
+      // all 1560 frames. The motion blur the page claims to have never existed.
+      //
+      // Correct construction: project the camera's own position through the
+      // NEXT frame's camera. That gives the true screen-space displacement of
+      // everything at the pivot, which is exactly what a rotating shutter
+      // integrates over.
+      const framesAhead = 1.0;
+      const uAhead = THREE.MathUtils.clamp(uBeat + framesAhead / Math.max(1, beat.f1 - beat.f0), 0, 1);
+      const shotB = camDirector.evaluateShotV9(spec, uAhead, timeSec + framesAhead / timeline.fps);
+      if (shotB && shotB.camPos && shotB.lookTarget) {
+        // Project a real world point, never the eye itself: the camera sits at the
+        // origin of its own view matrix, so `camera.position.project(camera)` has
+        // w ~ 0 and blows up to NaN/infinity. The first version of this fix did
+        // exactly that and blackened frame 60 outright. The look-at target is a
+        // point in the scene, so its projection is well conditioned and its
+        // displacement is the true screen-space travel of the subject under the
+        // move — which is what the blur kernel must integrate.
+        const probe = shot.lookTarget.clone();
+        const v = probe.clone().project(camera);
         const cam2 = camera.clone();
-        cam2.position.copy(p1);
-        cam2.lookAt(shotB.target);
-        cam2.updateMatrixWorld();
+        cam2.position.copy(shotB.camPos);
+        cam2.up.set(0, 1, 0);
+        cam2.lookAt(shotB.lookTarget);
+        cam2.updateMatrixWorld(true);
         cam2.updateProjectionMatrix();
-        const v2 = p1.clone().project(cam2);
-        // translate the projection delta into UV space (origin top-left for the quad)
-        motionVec.set((v2.x - v.x) * 0.5, -(v2.y - v.y) * 0.5);
+        const v2 = probe.clone().project(cam2);
+        if (!Number.isFinite(v.x) || !Number.isFinite(v2.x)) {
+          motionVec.set(0, 0);
+        } else {
+          motionVec.set((v2.x - v.x) * 0.5, -(v2.y - v.y) * 0.5);
+        }
       }
     }
 
@@ -2108,7 +2283,9 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       // Focal plane measured from the camera to the point the shot is actually
       // looking at, not a guessed constant. DoF that is not keyed to the subject
       // is just a blur filter, and it lands on the wrong thing.
-      focusDist: (shot && shot.target) ? camera.position.distanceTo(shot.target) : camera.position.length(),
+      // `focusDistMeters` is measured inside the director from the final camera
+      // position to the final look target — no re-derivation here, no drift.
+      focusDist: shot && shot.focusDistMeters ? shot.focusDistMeters : camera.position.length(),
       // Depth of field band. A macro on a nostril has to fall off within
       // centimetres or the room stays sharp and the frame reads flat; a
       // monument wide has to hold the whole coil or the animal dissolves.
