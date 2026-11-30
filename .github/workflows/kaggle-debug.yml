@@ -1,0 +1,50 @@
+name: Kaggle debug probe (manual only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-debug
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Kaggle CLI
+        run: python -m pip install --disable-pip-version-check -q -U kaggle six requests
+      - name: Resolve Kaggle credential (COMPALI)
+        env:
+          COMPALI: ${{ secrets.COMPALI }}
+        run: python tools/kaggle-rvc/resolve_creds.py
+      - name: Probe CLI behavior
+        run: |
+          set +e
+          mkdir -p /tmp/probe
+          printf 'Monarch CI probe -- safe to delete.\n' > /tmp/probe/readme.txt
+          printf '{"id": "%s/monarch-voice-probe", "title": "Monarch Voice Probe", "licenses": [{"name": "CC0-1.0"}]}\n' "$KAGGLE_USERNAME" > /tmp/probe/datasets-metadata.json
+          echo "=== help ===" | tee /tmp/probe.log
+          kaggle datasets create --help >>/tmp/probe.log 2>&1
+          echo "=== list rc? ===" | tee -a /tmp/probe.log
+          OUT=$(kaggle datasets list --mine -v 2>&1); RC=$?; printf 'list rc=%s bytes=%s\n%s\n' "$RC" "${#OUT}" "$OUT" >>/tmp/probe.log 2>&1
+          echo "=== create ===" | tee -a /tmp/probe.log
+          OUT=$(kaggle datasets create -p /tmp/probe 2>&1); RC=$?; printf 'create rc=%s bytes=%s\n' "$RC" "${#OUT}" >>/tmp/probe.log
+          printf 'create out: %s\n' "$(echo "$OUT" | head -c 2000)" >>/tmp/probe.log
+          echo "=== annotate head ===" | tee -a /tmp/probe.log
+          echo "::error::probe rc=$RC head: $(echo "$OUT" | head -c 100 | tr '\n' ' ')"
+          echo "::error::probe tail: $(echo "$OUT" | tail -c 100 | tr '\n' ' ')"
+          echo "PROBE_SUMMARY bytes=$(wc -c < /tmp/probe.log)"
+      - name: Cleanup probe dataset if it was created
+        if: always()
+        run: |
+          set +e
+          kaggle datasets delete "${KAGGLE_USERNAME}/monarch-voice-probe" --yes >>/tmp/probe.log 2>&1 || true
+          echo "cleanup attempted rc=$?"
