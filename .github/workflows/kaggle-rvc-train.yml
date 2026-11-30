@@ -127,31 +127,26 @@ jobs:
           REF="${KAGGLE_USERNAME}/${KERNEL_SLUG_PREFIX}-${{ github.run_number }}"
           echo "::notice::pushing ${REF}"
           OUT=$(kaggle kernels push -p /tmp/rvc-kernel 2>&1); echo "$OUT"
-          if echo "$OUT" | grep -qi "error"; then echo "::error::$OUT"; exit 1; fi
+          if echo "$OUT" | grep -qi "error"; then echo "::error::push says: $OUT"; exit 1; fi
+          FIRST=$(kaggle kernels status "$REF" 2>&1 || true)
+          echo "::notice::status after push: $FIRST"
           for i in $(seq 1 210); do
             STATUS=$(kaggle kernels status "$REF" 2>&1 | tail -n 1)
             echo "[$(date -u +%H:%M:%S)] ${STATUS}"
             case "$STATUS" in
               *COMPLETE*|*complete*) echo "kernel complete"; exit 0 ;;
-              *ERROR*|*error*|*CANCEL*|*cancel*|*FAIL*) echo "::error::kernel ended with ${STATUS}"; break ;;
+              *ERROR*|*error*|*CANCEL*|*cancel*|*FAIL*)
+                echo "::error::kernel ended with status: $STATUS"
+                OUTQ=$(kaggle kernels output "$REF" -p /tmp/rvc-out 2>&1 || true)
+                echo "::error::output cmd said: $(echo "$OUTQ" | head -c 1500)"
+                echo "::error::output listing: $(ls -laR /tmp/rvc-out 2>&1 | head -c 1000)"
+                python3 tools/kaggle-rvc/dump_kernel_log.py /tmp/rvc-out/*.log || true
+                exit 1
+                ;;
             esac
             sleep 20
           done
-          kaggle kernels output "$REF" -p /tmp/rvc-out 2>&1 | tail -n 20 || true
-          python3 - <<'PY' > /tmp/kernel-tail.txt
-          import glob, json
-          for p in glob.glob('/tmp/rvc-out/*.log'):
-              try:
-                  items = json.loads(open(p, errors='ignore').read())
-                  blob = ''.join(str(i.get('data', '')) for i in items if isinstance(i, dict))
-              except Exception:
-                  blob = open(p, errors='ignore').read()
-              lines = [l for l in blob.splitlines() if l.strip() and 'NbConvertApp' not in l]
-              print('\n'.join(lines[-50:]))
-          PY
-          cat /tmp/kernel-tail.txt
-          TAIL=$(tail -c 3200 /tmp/kernel-tail.txt | tr '\n' ' ')
-          echo "::error::kernel tail: $TAIL"
+          echo "::error::kernel still not complete after ~70 min of polling"
           exit 1
 
       - name: Report
