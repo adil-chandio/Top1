@@ -154,8 +154,20 @@ export const BUILTIN_HUMAN_GLBS = {
 
 export async function loadRiggedHumanActor(
   glbUrl = BUILTIN_HUMAN_GLBS.researcher,
-  { scale = 1750, fallbackColor = '#dde3e8', rimTint = [0.65, 0.78, 0.84], rimStrength = 0.18 } = {}
+  {
+    scale = 1750,
+    fallbackColor = '#dde3e8',
+    tintColor = '#ffffff',
+    ignoreEmbeddedMap = false,
+    rimTint = [0.65, 0.78, 0.84],
+    rimStrength = 0.18,
+    specPower = 0.14,
+    translucent = 0.10,
+  } = {}
 ) {
+  const normRim = Array.isArray(rimTint)
+    ? rimTint
+    : (() => { const c = new THREE.Color(rimTint); return [c.r, c.g, c.b]; })();
   const loader = new GLTFLoader();
   const gltf = await loader.loadAsync(glbUrl);
   const root = gltf.scene;
@@ -175,26 +187,26 @@ export async function loadRiggedHumanActor(
       o.receiveShadow = true;
       o.frustumCulled = false;
       const oldMat = Array.isArray(o.material) ? o.material[0] : o.material;
-      const tex = oldMat && oldMat.map ? oldMat.map : null;
+      const tex = (!ignoreEmbeddedMap && oldMat && oldMat.map) ? oldMat.map : null;
       if (tex) {
         tex.colorSpace = THREE.SRGBColorSpace;
         o.material = makeImaxMaterial({
-          color: '#ffffff',
+          color: tintColor,
           specular: '#3e3834',
-          specPower: 0.14,
+          specPower,
           map: tex,
-          rimTint,
+          rimTint: normRim,
           rimStrength,
-          translucent: 0.10,
+          translucent,
         });
       } else {
         o.material = makeImaxMaterial({
           color: fallbackColor,
           specular: '#32363c',
-          specPower: 0.12,
-          rimTint,
-          rimStrength: rimStrength * 0.8,
-          translucent: 0.04,
+          specPower,
+          rimTint: normRim,
+          rimStrength: rimStrength * 0.85,
+          translucent,
         });
       }
     }

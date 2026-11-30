@@ -1,0 +1,903 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "log-kya-kahenge-godv2",
+  "channel": "monarch-edits",
+  "format": "9:16_short",
+  "fps": 30,
+  "duration_s": 38.0,
+  "producer_brief": {
+    "one_sentence_premise": "An aging South Asian father who spent forty years of marriage, fatherhood, and quiet sacrifice obeying 'Log kya kahenge' shatters the smoked-glass illusion of public opinion by revealing that nobody checks on you in private grief until the morning of your Janazah prayer.",
+    "target_audience_persona": "South Asian Urdu and Hindi viewers scrolling mobile Shorts who feel pressured by family and neighborhood judgment in career, marriage, and life decisions.",
+    "core_viewer_feeling_at_end": "Piercing existential clarity, emotional release, and quiet reverence after realizing society's approval vanishes into a four-word funeral eulogy.",
+    "central_curiosity_paradox": "If a person surrenders their marriage, dreams, parenthood, and entire lifetime to satisfy 'Log kya kahenge', what do those very people actually say when life breaks you down at 3 AM?",
+    "opening_hook_grammar": "PSYCHOLOGICAL_LIFE_PARADOX",
+    "hook_lands_within_s": 1.35,
+    "seamless_loop": true,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "Verbatim spoken Urdu-Arabic reflection delivered at 1.000x natural speed on voice-01 contrasting lifelong social compliance ('Log kya kahenge') with real-world emotional isolation during personal hardship and final funeral remembrance ('Acha insan tha — Inna lillahi wa inna ilayhi raji'un')."
+      ],
+      "scientific_inferences": [
+        "Social psychology's spotlight effect and conformity bias lead individuals to overestimate persistent community care while experiencing acute bystander absence during private crisis."
+      ],
+      "illustrative_abstractions": [
+        "Marionette brass strings above a South Asian bridal sofa in S03, a boxed-away guitar beside a father-and-son night study desk in S04, a 2.5m Roman clockwork veranda corridor with pointing figures in S05-S06, a thin dark smoked-obsidian 36-shard Voronoi mirror shatter in S08-S09, basalt burden blocks on an iron scale in S11, and a rose-adorned cotton Janazah bier under Fajr dawn in S14."
+      ]
+    }
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W22_DESI_ROOFTOP_COURTYARD_DUSK",
+    "staging_topology": "lived_in_human_interior",
+    "primary_prop_anchor": "rain_wet_terracotta_desi_chhat_charpai_swaying_tungsten_bulb_voronoi_glass_monolith_and_janazah_rose_bier",
+    "palette_family": "terracotta_indigo_dusk_tungsten_bulb",
+    "dominant_sequence_pattern": "dusk_chhat_confession_to_puppet_wedding_to_voronoi_shatter_pivot_to_empty_chairs_to_fajr_janazah_loop",
+    "hud_philosophy": "H0_PURE_CINEMA",
+    "why_not_previous_template": "Replaces sub-zero Yukon glacial permafrost paleontology (W07) and indoor coop biology (W10) with a warm-tungsten vs twilight-sky South Asian brick rooftop chhat, marigold shaadi stage, study room, thin dark mirror shatter, and Fajr mosque-skyline courtyard."
+  },
+  "dramaturgy": {
+    "narrative_mode": "SURPRISE_PIVOT",
+    "beats": [
+      {
+        "beat_id": "B1_CHHAT_QUESTION_AND_LIFETIME_OBEDIENCE",
+        "t0": 0.0,
+        "t1": 10.867,
+        "anchor_line": "Log kya kahenge? Yeh sawal na unse jaake poochna jinki shaadi hogai, jinke bache hen, jinki saari zindagi guzar gai unhi logon ki baat maan maan kar.",
+        "dominant_emotion": "Immediate recognition watching an elder on a rain-wet rooftop flash through his puppet-string wedding, fatherhood sacrifices, and forty years of obedience.",
+        "intensity_0_to_100": 66,
+        "viewer_knows": "We are asking 'Log kya kahenge' not to a carefree youth, but to an elder who surrendered marriage, dreams, and forty years to society.",
+        "viewer_must_not_know_yet": "What shocking four-word truth that elder reveals when asked what society actually says.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      },
+      {
+        "beat_id": "B2_CONFRONTING_THE_GLASS_ILLUSION",
+        "t0": 10.867,
+        "t1": 16.933,
+        "anchor_line": "Ab agar aap unse sawal karoge na, log kya kahenge? Unka jawab pata ha kya hoga? Me batata hun.",
+        "dominant_emotion": "Intimate eye-level suspense in weathered eyes rising into complete -240 dBFS acoustic stillness as molten gold cracks spread across the dark mirror.",
+        "intensity_0_to_100": 84,
+        "viewer_knows": "The elder lifts his gaze straight into the lens as fractures race across the dark smoked mirror of public opinion.",
+        "viewer_must_not_know_yet": "That behind the shattering mirror of society's loud opinions stands an empty 3 AM room where nobody checks on you.",
+        "visual_route": "SCALE_ANALOGY"
+      },
+      {
+        "beat_id": "B3_VORONOI_SHATTER_KOI_KUCH_NAHI_KEHTA",
+        "t0": 16.933,
+        "t1": 28.667,
+        "anchor_line": "Dekh Bhai koi kuch nahi kehta. Koi nahi kehta tu kesa ha, koi nahi kehta bata kis tension me he kis problem me he, koi nahi kehta me tere sath khara hun.",
+        "dominant_emotion": "Visceral catharsis as 36 dark mirror shards explode in 240 Hz Bullet-Time revealing a silent 2 AM phone, 3 AM bills anguish, and standing alone in monsoon rain.",
+        "intensity_0_to_100": 91,
+        "viewer_knows": "Nobody calls to ask how you are, nobody carries your 3 AM burdens, and nobody stands beside you in the storm.",
+        "viewer_must_not_know_yet": "The single morning when the entire neighborhood finally gathers and speaks your name.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B4_ACHA_INSAN_THA_FAJR_JANAZAH_CLIMAX",
+        "t0": 28.667,
+        "t1": 36.4,
+        "anchor_line": "Akhir me sab yehi kehte hen, acha insan tha. Inna lillahi wa inna ilayhi raji'un.",
+        "dominant_emotion": "Devastating heartbreak and sacred goosebumps seeing his empty veranda chair and draped shawl give way to a rose-adorned Janazah bier under Fajr dawn.",
+        "intensity_0_to_100": 98,
+        "viewer_knows": "After a lifetime lived for people, everyone gathers only once your chair is empty to whisper 'Acha insan tha — Inna lillahi wa inna ilayhi raji'un'.",
+        "viewer_must_not_know_yet": "How the Fajr courtyard dissolves seamlessly back into the dusk rooftop to return the question to the viewer while still alive.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B5_DAWN_TO_DUSK_ETERNAL_RETURN",
+        "t0": 36.4,
+        "t1": 38.0,
+        "anchor_line": "Silent Fajr dawn breath returning seamlessly to the solitary dusk chhat charpai.",
+        "dominant_emotion": "Quiet personal resolve as rose petals settle and twilight returns to Frame 0.",
+        "intensity_0_to_100": 48,
+        "viewer_knows": "The cycle of living for 'Log kya kahenge' repeats unless broken before your own chair falls empty.",
+        "viewer_must_not_know_yet": "Zero-seam infinite loop re-arming the opening rooftop question.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "Overhead brass marionette strings pulling the young groom's wrists from giant pointing hands above the bridal sofa",
+        "hide_shot_id": "S02",
+        "hide_method": "tight_framing_excludes_context",
+        "reveal_shot_id": "S03",
+        "reveal_method": "camera_pullback_context"
+      },
+      {
+        "hidden_element": "Complete absence of community care behind the dark smoked mirror — silent 2 AM phone, 3 AM bills, and standing alone in rain",
+        "hide_shot_id": "S08",
+        "hide_method": "opaque_exterior_before_cutaway",
+        "reveal_shot_id": "S09",
+        "reveal_method": "physical_fracture_or_cleave"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "Weathered wooden charpai on the brick chhat courtyard under a swaying tungsten bulb",
+        "planted_shot_id": "S01",
+        "callback_shot_id": "S14",
+        "meaning_shift": "Planted at dusk bearing a living father haunted by society's voice; returns at Fajr dawn bearing his cotton-shrouded Janazah bier covered in crimson roses."
+      }
+    ]
+  },
+  "production_design": {
+    "color_script": {
+      "base_hex": [
+        "#141E34",
+        "#6B3F2E",
+        "#D9A773"
+      ],
+      "reserved_accent_hex": "#FFB703",
+      "reserved_accent_purpose": "2400K bare filament bulb warmth, brass marionette strings, dark-mirror gold crack veins, and 24K gold vocalized Arabic calligraphy.",
+      "motif_hex": "#C82333"
+    },
+    "lighting_motivation": {
+      "primary_key_source": "2700K bare tungsten veranda filament bulb contrasted against 6800K twilight monsoon sky dome, shifting to soft 5200K rose-gold Fajr dawn skylight in S13-S14.",
+      "kelvin_key": 2800,
+      "kelvin_fill": 6800,
+      "contrast_ratio": "5:1",
+      "atmospheric_medium": "Discrete raindrop streaks and wet terracotta puddle reflections at dusk; delicate curl-noise loban incense wisps and rose petals at Fajr dawn."
+    },
+    "bruce_block_visual_arc": {
+      "climax_beat_id": "B4_ACHA_INSAN_THA_FAJR_JANAZAH_CLIMAX",
+      "climax_visual_contrast_0_to_100": 95,
+      "resolution_visual_affinity_0_to_100": 79,
+      "contrast_components_at_climax": [
+        "color_natural_ivory_kafan_and_sculpted_crimson_roses_against_rose_gold_fajr_sky",
+        "tone_grazing_dawn_chiaroscuro_on_shroud_pleats_against_bowed_mourner_silhouettes",
+        "movement_drifting_rose_petals_and_loban_smoke_against_still_wooden_bier",
+        "space_open_mosque_skyline_horizon_after_claustrophobic_3am_study_desk"
+      ]
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "SET_DESI_CHHAT_COURTYARD",
+      "environment_summary": "Rain-wet South Asian terracotta brick rooftop chhat with carved jaali parapet, mumty stairwell room, water tank, mosque skyline, woven charpai, chowki chai cup, and veranda chairs.",
+      "bounds_xyz_m": [
+        16.0,
+        9.0,
+        16.0
+      ],
+      "key_light_direction_xyz": [
+        -0.32,
+        0.84,
+        0.44
+      ],
+      "line_of_action_xz": [
+        -8.0,
+        0.0,
+        8.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "1.74 m rigged South Asian elder father seated on a 1.96 m woven wooden charpai"
+    },
+    {
+      "scene_id": "SET_SHAADI_PUPPET_STAGE",
+      "environment_summary": "Opulent marigold and fairy-light South Asian wedding stage with crimson velvet bridal sofa where brass marionette strings descend from giant pointing hands.",
+      "bounds_xyz_m": [
+        14.0,
+        10.0,
+        14.0
+      ],
+      "key_light_direction_xyz": [
+        0.28,
+        0.86,
+        0.42
+      ],
+      "line_of_action_xz": [
+        -7.0,
+        0.0,
+        7.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "1.74 m rigged groom and 1.64 m bride seated on a 1.62 m carved velvet bridal sofa"
+    },
+    {
+      "scene_id": "SET_FAMILY_STUDY_ROOM",
+      "environment_summary": "Warm-lit middle-class South Asian study room with wooden desk, brass lamp, schoolbooks, overdue bills, iron burden scale, and a boxed-away acoustic guitar and trunk.",
+      "bounds_xyz_m": [
+        12.0,
+        8.0,
+        12.0
+      ],
+      "key_light_direction_xyz": [
+        0.34,
+        0.82,
+        0.46
+      ],
+      "line_of_action_xz": [
+        -6.0,
+        0.0,
+        6.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "1.74 m rigged father beside a 1.12 m schoolboy son at a 0.72 m high teak study desk"
+    },
+    {
+      "scene_id": "SET_DECADES_CLOCKWORK_HALL",
+      "environment_summary": "Sandstone arched veranda colonnade of forty years with a 2.5 m Roman skeletal brass clock, spinning hands, swinging pendulum, and judgmental pointing figures.",
+      "bounds_xyz_m": [
+        18.0,
+        11.0,
+        20.0
+      ],
+      "key_light_direction_xyz": [
+        -0.42,
+        0.78,
+        0.46
+      ],
+      "line_of_action_xz": [
+        -9.0,
+        0.0,
+        9.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "2.5 m Roman brass clock wheel behind a 1.74 m walking father between sandstone colonnade pillars"
+    },
+    {
+      "scene_id": "SET_VORONOI_MONOLITH_ARENA",
+      "environment_summary": "Wet dark slate twilight courtyard centered on a sleek 13 cm-thin 36-shard dark smoked-obsidian mirror in a carved brass frame.",
+      "bounds_xyz_m": [
+        18.0,
+        10.0,
+        18.0
+      ],
+      "key_light_direction_xyz": [
+        0.18,
+        0.88,
+        0.44
+      ],
+      "line_of_action_xz": [
+        -9.0,
+        0.0,
+        9.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "2.79 m brass-framed dark mirror monolith above a 1.92 m stepped basalt plinth"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B1_CHHAT_QUESTION_AND_LIFETIME_OBEDIENCE",
+      "scene_id": "SET_DESI_CHHAT_COURTYARD",
+      "t0": 0.0,
+      "t1": 1.367,
+      "dramatic_purpose": "Hook the viewer instantaneously on 'Log kya kahenge?' with a fast push-in onto the rigged aging father seated on a rain-wet rooftop charpai under a swaying 2400K bulb.",
+      "subject_id": "elder_father_on_charpai",
+      "subject_width_m": 1.15,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 35,
+      "camera_pos_xyz": [
+        0.42,
+        1.36,
+        3.12
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.04,
+        0.05
+      ],
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "ease": "easeOutCubic",
+      "start_frame_desc": "Medium shot of a 64-year-old South Asian father in ivory kurta and wool shawl seated naturally on a wet brick chhat charpai with twilight skyline and mosque silhouette behind.",
+      "end_frame_desc": "Closer medium framing isolating his weathered face, clasped hands, and rain-rippled terracotta puddles.",
+      "layers_fg_mg_bg": {
+        "fg": "Falling monsoon rain streaks and shimmering puddle reflection in lower foreground",
+        "mg": "Rigged elder father seated on woven charpai under swaying 2400K tungsten bulb",
+        "bg": "3D depth-occluded '40 SAAL' monument, brick mumty, jaali parapet, and twilight sky dome"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "held_stillness_beat": false,
+      "rejected_alternative": "Rejected static opening void in favor of an immediate visceral rain-wet rooftop push-in."
+    },
+    {
+      "id": "S02",
+      "beat_id": "B1_CHHAT_QUESTION_AND_LIFETIME_OBEDIENCE",
+      "scene_id": "SET_DESI_CHHAT_COURTYARD",
+      "t0": 1.367,
+      "t1": 3.933,
+      "dramatic_purpose": "Cut 42 degrees across the steaming chai cup on 'Yeh sawal na unse jaake poochna' to establish lived-in intimacy before flashing back through his forty-year life.",
+      "subject_id": "chai_and_elder_profile",
+      "subject_width_m": 0.72,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 55,
+      "camera_pos_xyz": [
+        -1.58,
+        1.22,
+        2.15
+      ],
+      "look_at_xyz": [
+        0.05,
+        1.08,
+        0.12
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "55mm diagonal medium close-up framing the elder father's three-quarter profile with steaming clay chai cup on the wooden chowki.",
+      "end_frame_desc": "Subtle glide as he turns his head slightly toward the rain-streaked rooftop parapet.",
+      "layers_fg_mg_bg": {
+        "fg": "Carved charpai post and warm puddle glint in lower foreground",
+        "mg": "Elder father in draped wool shawl beside steaming chai cup on chowki",
+        "bg": "Warm glowing mumty doorway, jaali parapet, and indigo dusk horizon"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.49
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S03",
+      "beat_id": "B1_CHHAT_QUESTION_AND_LIFETIME_OBEDIENCE",
+      "scene_id": "SET_SHAADI_PUPPET_STAGE",
+      "t0": 3.933,
+      "t1": 5.333,
+      "dramatic_purpose": "Reveal 'jinki Shaadi hogai' on an opulent marigold wedding stage where the rigged groom and crimson-draped bride sit on a velvet sofa while brass puppet strings tug the groom's wrists.",
+      "subject_id": "groom_and_bride_puppet_stage",
+      "subject_width_m": 1.85,
+      "shot_size": "MWS",
+      "camera_angle": "low_angle",
+      "lens_mm_equiv": 28,
+      "camera_pos_xyz": [
+        0.22,
+        1.14,
+        3.55
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.32,
+        -0.25
+      ],
+      "move": "pedestal_vertical",
+      "motivation": "REVEAL",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "Warm golden wedding stage framing the rigged groom in sherwani and bride in crimson lehenga seated on a tufted velvet bridal sofa.",
+      "end_frame_desc": "Upward tilt revealing taut brass marionette strings descending from giant shadowy pointing hands above the marigold arch.",
+      "layers_fg_mg_bg": {
+        "fg": "Warm bokeh marigold blossoms and stage carpet edge",
+        "mg": "Rigged groom and bride on crimson velvet sofa pulled by gleaming brass strings",
+        "bg": "Carved golden Mughal arch, giant pointing hands, and fairy-light curtain"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.56
+      ],
+      "held_stillness_beat": false,
+      "rejected_alternative": "Rejected empty stage without a seated couple; real rigged groom and bride ground the emotional reality of arranged societal expectations."
+    },
+    {
+      "id": "S04",
+      "beat_id": "B1_CHHAT_QUESTION_AND_LIFETIME_OBEDIENCE",
+      "scene_id": "SET_FAMILY_STUDY_ROOM",
+      "t0": 5.333,
+      "t1": 6.5,
+      "dramatic_purpose": "Visualize 'jinke Bache hen' with the rigged father bending lovingly beside his schoolboy son at a night study desk while his own youth guitar and dream trunk sit boxed away in shadow.",
+      "subject_id": "father_and_son_study_desk",
+      "subject_width_m": 1.35,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 40,
+      "camera_pos_xyz": [
+        -0.48,
+        1.26,
+        3.35
+      ],
+      "look_at_xyz": [
+        -0.05,
+        0.96,
+        -0.08
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Warm brass desk-lamp pool illuminating the father's hand on his young son's shoulder over open schoolbooks.",
+      "end_frame_desc": "Gentle push past the dusty acoustic guitar and locked wooden trunk in left foreground shadow toward father and child.",
+      "layers_fg_mg_bg": {
+        "fg": "Packed-away acoustic guitar and vintage wooden dream trunk in shadowed left foreground",
+        "mg": "Rigged father guiding his young schoolboy son beside stacked notebooks under brass gooseneck lamp",
+        "bg": "Shadowed study room wall and warm tungsten falloff"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [
+        0.48,
+        0.54
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.52
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S05",
+      "beat_id": "B1_CHHAT_QUESTION_AND_LIFETIME_OBEDIENCE",
+      "scene_id": "SET_DECADES_CLOCKWORK_HALL",
+      "t0": 6.5,
+      "t1": 8.6,
+      "dramatic_purpose": "Physicalize 'jinki saari Zindagi guzar gai' as the rigged father walks forward with heavy strides down a sandstone colonnade while 2.5m Roman clock hands spin rapidly behind him.",
+      "subject_id": "walking_father_clock_corridor",
+      "subject_width_m": 1.95,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 32,
+      "camera_pos_xyz": [
+        0.68,
+        1.38,
+        3.85
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.28,
+        -0.45
+      ],
+      "move": "pull_out",
+      "motivation": "FOLLOW",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "32mm architectural corridor framing the rigged father striding forward as giant brass clock hands race across decades ('1986 - 2026').",
+      "end_frame_desc": "Tracking backward ahead of his heavy footsteps as colonnade shadow bars sweep across his progressively stooping shoulders.",
+      "layers_fg_mg_bg": {
+        "fg": "Sandstone colonnade pillar shadow bar and drifting mist across polished stone",
+        "mg": "Rigged father walking in slow heavy strides along the veranda corridor",
+        "bg": "2.5m Roman skeletal brass wall-clock with spinning hands, swinging pendulum, and '1986 - 2026' monument"
+      },
+      "dof_mode": "deep",
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S06",
+      "beat_id": "B1_CHHAT_QUESTION_AND_LIFETIME_OBEDIENCE",
+      "scene_id": "SET_DECADES_CLOCKWORK_HALL",
+      "t0": 8.6,
+      "t1": 10.867,
+      "dramatic_purpose": "Cut >35 degrees low and wide on 'unhi logon ki baat maan maan kar' to reveal four shadowy rigged 'Log' figures flanking the pillars and pointing judgmental arms down at the bowed father.",
+      "subject_id": "pointing_log_silhouettes_and_father",
+      "subject_width_m": 2.4,
+      "shot_size": "WS",
+      "camera_angle": "low_angle",
+      "lens_mm_equiv": 24,
+      "camera_pos_xyz": [
+        -1.65,
+        0.88,
+        3.45
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.32,
+        -0.35
+      ],
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "ease": "easeOutCubic",
+      "start_frame_desc": "Dramatic 24mm low-angle framing four towering dark human silhouettes pointing accusatory arms from between the colonnade pillars toward the stooped father.",
+      "end_frame_desc": "Tightening low-angle push as the father bows his head deeper in obedience under the pointing crowd.",
+      "layers_fg_mg_bg": {
+        "fg": "Dark pointing silhouette shoulder and sandstone column base in foreground",
+        "mg": "Bowed rigged father surrounded by four pointing judgmental human figures",
+        "bg": "Spinning brass Roman clock face and indigo shadow hall"
+      },
+      "dof_mode": "deep",
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S07",
+      "beat_id": "B2_CONFRONTING_THE_GLASS_ILLUSION",
+      "scene_id": "SET_DESI_CHHAT_COURTYARD",
+      "t0": 10.867,
+      "t1": 14.3,
+      "dramatic_purpose": "Hold an intimate 85mm Deakins Rembrandt portrait on 'Ab agar aap unse sawal karoge na, Log kya kahenge?' as the rigged elder father lifts his weathered face to look straight into the lens.",
+      "subject_id": "elder_father_portrait",
+      "subject_width_m": 0.52,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 85,
+      "camera_pos_xyz": [
+        0.18,
+        1.26,
+        1.88
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.20,
+        0.06
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "85mm close-up of the rigged elder father in silver beard and wool shawl with head bowed under warm 2400K key light and 6800K cobalt-indigo monsoon rim.",
+      "end_frame_desc": "Slow, piercing head lift bringing his eyes directly to the viewer as raindrops streak softly past.",
+      "layers_fg_mg_bg": {
+        "fg": "Out-of-focus monsoon rain streaks and warm chai steam wisp",
+        "mg": "Weathered face, silver beard, and wool shawl of the rigged elder father",
+        "bg": "Softly blurred brick parapet, warm mumty window, and twilight sky dome"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "held_stillness_beat": true,
+      "rejected_alternative": "Rejected restless camera movement during the question so unbroken 85mm eye contact carries the psychological weight."
+    },
+    {
+      "id": "S08",
+      "beat_id": "B2_CONFRONTING_THE_GLASS_ILLUSION",
+      "scene_id": "SET_VORONOI_MONOLITH_ARENA",
+      "t0": 14.3,
+      "t1": 16.933,
+      "dramatic_purpose": "Hold breathless stillness on the sleek dark smoked-obsidian mirror in a carved brass frame as molten gold fracture seams ignite into the -240 dBFS acoustic vacuum.",
+      "subject_id": "smoked_obsidian_mirror_monolith",
+      "subject_width_m": 1.55,
+      "shot_size": "MS",
+      "camera_angle": "low_angle",
+      "lens_mm_equiv": 50,
+      "camera_pos_xyz": [
+        -0.28,
+        1.24,
+        4.75
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.45,
+        0.0
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Locked 50mm low-angle shot of the thin dark sapphire-black mirror monolith inside its carved brass frame over wet slate.",
+      "end_frame_desc": "Thin incandescent #FFB703 fracture veins spiderweb across all 36 dark glass shard seams during the pre-pivot vacuum silence.",
+      "layers_fg_mg_bg": {
+        "fg": "Wet slate puddle mirroring the glowing gold crack veins",
+        "mg": "13cm-thin 36-shard dark smoked-obsidian mirror trembling inside its brass arch frame",
+        "bg": "Deep twilight sky dome and distant rooftop horizon"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "held_stillness_beat": true
+    },
+    {
+      "id": "S09",
+      "beat_id": "B3_VORONOI_SHATTER_KOI_KUCH_NAHI_KEHTA",
+      "scene_id": "SET_VORONOI_MONOLITH_ARENA",
+      "t0": 16.933,
+      "t1": 19.567,
+      "dramatic_purpose": "Blast the dark mirror of 'Log kya kahenge' into 36 razor-thin dark obsidian and gold shards in 240 Hz Bullet-Time on 'Dekh Bhai — KOI KUCH NAHI KEHTA!'",
+      "subject_id": "shattering_voronoi_mirror_shards",
+      "subject_width_m": 2.4,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 28,
+      "camera_pos_xyz": [
+        2.75,
+        1.52,
+        3.95
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.42,
+        0.0
+      ],
+      "move": "orbit_arc",
+      "motivation": "REVEAL",
+      "ease": "easeOutCubic",
+      "start_frame_desc": "Explosive 28mm burst as 36 thin dark-sapphire mirror shards blast outward through the empty brass mirror frame.",
+      "end_frame_desc": "0.06x 240 Hz Bullet-Time 75-degree orbital sweep through suspended glittering dark glass shards revealing '0 LOG' in crisp contrast.",
+      "layers_fg_mg_bg": {
+        "fg": "Razor-thin dark mirror shards catching golden rim highlights near lens",
+        "mg": "Empty carved brass mirror frame and expanding cloud of 36 tumbling shards",
+        "bg": "Depth-occluded '0 LOG' monument against deep indigo twilight sky"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.5
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S10",
+      "beat_id": "B3_VORONOI_SHATTER_KOI_KUCH_NAHI_KEHTA",
+      "scene_id": "SET_DESI_CHHAT_COURTYARD",
+      "t0": 19.567,
+      "t1": 21.667,
+      "dramatic_purpose": "Deliver 'Koi nahi kehta — tu kesa ha?' on a 2 AM side-table close-up showing the untouched dark smartphone, brass spectacles, water glass, and four empty veranda chairs.",
+      "subject_id": "silent_phone_and_empty_chairs",
+      "subject_width_m": 0.85,
+      "shot_size": "MCU",
+      "camera_angle": "high_angle",
+      "lens_mm_equiv": 45,
+      "camera_pos_xyz": [
+        -0.88,
+        1.12,
+        1.98
+      ],
+      "look_at_xyz": [
+        -0.18,
+        0.62,
+        0.52
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "High-angle 45mm close-up on the silent dark smartphone ('SILENT SCREEN · 0 CALLS'), folded brass spectacles, and water tumbler on the teak table.",
+      "end_frame_desc": "Locked 2 AM stillness with empty cane veranda chairs waiting unoccupied in soft background bokeh.",
+      "layers_fg_mg_bg": {
+        "fg": "Untouched dark smartphone, brass spectacles, and water glass on carved teak table",
+        "mg": "Four empty wooden cane veranda chairs in rain-wet courtyard",
+        "bg": "Carved brick jaali parapet and deep night indigo sky"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [
+        0.48,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.52
+      ],
+      "held_stillness_beat": true
+    },
+    {
+      "id": "S11",
+      "beat_id": "B3_VORONOI_SHATTER_KOI_KUCH_NAHI_KEHTA",
+      "scene_id": "SET_FAMILY_STUDY_ROOM",
+      "t0": 21.667,
+      "t1": 25.9,
+      "dramatic_purpose": "Physicalize 'Bata kis tension me he, kis problem me he?' with the rigged father seated at his 3 AM desk clutching his head in both hands over overdue bills as basalt stones crash onto the scale and walkers pass outside.",
+      "subject_id": "father_head_in_hands_bills_and_stones",
+      "subject_width_m": 1.32,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 38,
+      "camera_pos_xyz": [
+        -0.78,
+        1.24,
+        3.35
+      ],
+      "look_at_xyz": [
+        -0.15,
+        0.92,
+        0.02
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Chiaroscuro 3 AM medium shot of the rigged father seated at his wooden desk with both elbows on stacked bills and palms pressed to his forehead under a narrow brass desk lamp.",
+      "end_frame_desc": "Six heavy dark basalt stones crash onto the iron balance pan beside the desk at 240 Hz while real rigged passersby stroll past in the background without looking.",
+      "layers_fg_mg_bg": {
+        "fg": "Cast-iron balance scale pan receiving 240 Hz falling basalt burden stones",
+        "mg": "Rigged father in head-in-hands anguish at wooden study desk piled with ledgers and bills",
+        "bg": "Indifferent rigged human passersby walking past behind and 'BOJH' 3D monument"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [
+        0.52,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "held_stillness_beat": true
+    },
+    {
+      "id": "S12",
+      "beat_id": "B3_VORONOI_SHATTER_KOI_KUCH_NAHI_KEHTA",
+      "scene_id": "SET_DESI_CHHAT_COURTYARD",
+      "t0": 25.9,
+      "t1": 28.667,
+      "dramatic_purpose": "Visualize 'Koi nahi kehta — me tere sath khara hun' with a vast Deakins high-wide shot of the rigged father standing upright on both feet completely alone in pouring monsoon rain.",
+      "subject_id": "lone_standing_father_monsoon",
+      "subject_width_m": 3.2,
+      "shot_size": "WS",
+      "camera_angle": "high_angle",
+      "lens_mm_equiv": 24,
+      "camera_pos_xyz": [
+        0.24,
+        2.55,
+        4.55
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.02,
+        0.15
+      ],
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "ease": "easeOutCubic",
+      "start_frame_desc": "High 24mm wide shot of the rigged elder father standing upright with feet planted on wet terracotta bricks inside a lone pool of 2400K tungsten light.",
+      "end_frame_desc": "Slow overhead pullback revealing empty rain-soaked veranda chairs all around him and nobody standing at his side.",
+      "layers_fg_mg_bg": {
+        "fg": "Pouring monsoon rain streaks and wet puddle reflections",
+        "mg": "Lone 1.74m rigged father standing upright surrounded by four empty wooden chairs",
+        "bg": "Depth-occluded 'TANHA' monument, brick parapet, and dark monsoon sky dome"
+      },
+      "dof_mode": "deep",
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.54
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S13",
+      "beat_id": "B4_ACHA_INSAN_THA_FAJR_JANAZAH_CLIMAX",
+      "scene_id": "SET_DESI_CHHAT_COURTYARD",
+      "t0": 28.667,
+      "t1": 32.4,
+      "dramatic_purpose": "Land 'Akhir me sab yehi kehte hen — Acha insan tha' on his empty wooden veranda chair draped with his Kashmiri wool shawl while four white-kurta neighbors finally gather behind with bowed heads.",
+      "subject_id": "empty_chair_shawl_and_mourners",
+      "subject_width_m": 0.92,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 60,
+      "camera_pos_xyz": [
+        -1.35,
+        1.18,
+        2.85
+      ],
+      "look_at_xyz": [
+        -0.05,
+        0.78,
+        -0.08
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Quiet 60mm grey-gold morning shot of his empty wooden veranda chair with his wool shawl draped over the armrest and folded brass spectacles on the side table.",
+      "end_frame_desc": "Still composition as crimson rose petals begin drifting and four white-clad rigged mourners stand in soft bokeh behind the empty chair.",
+      "layers_fg_mg_bg": {
+        "fg": "Drifting crimson rose petals and folded brass spectacles on side table",
+        "mg": "Empty cane veranda chair holding only his draped brown wool shawl",
+        "bg": "Four white-kurta rigged mourners standing with bowed heads against soft morning mist"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [
+        0.48,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "held_stillness_beat": true
+    },
+    {
+      "id": "S14",
+      "beat_id": "B4_ACHA_INSAN_THA_FAJR_JANAZAH_CLIMAX",
+      "scene_id": "SET_DESI_CHHAT_COURTYARD",
+      "t0": 32.4,
+      "t1": 38.0,
+      "dramatic_purpose": "Hold reverent Fajr dawn cinema over the natural-cotton pleated Janazah bier, 30 sculpted crimson roses, rising loban incense, bowed white-kurta mourners, and 24K gold vocalized Arabic calligraphy 'Inna lillahi wa inna ilayhi raji'un', converging seamlessly back to Frame 0.",
+      "subject_id": "janazah_bier_to_loop_charpai",
+      "subject_width_m": 1.45,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 35,
+      "camera_pos_xyz": [
+        0.42,
+        1.36,
+        3.12
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.04,
+        0.05
+      ],
+      "move": "crane_arc",
+      "motivation": "EXPRESSIVE",
+      "ease": "easeInOutSine",
+      "start_frame_desc": "Reverent rose-gold Fajr dawn courtyard with mosque silhouette on the horizon, natural-cotton pleated kafan shroud covered in sculpted 3D crimson roses and emerald leaves, brass loban censer, and four bowed white-kurta mourners.",
+      "end_frame_desc": "Exact Frame 0 camera pose, twilight sky dome, and living elder father on the dusk charpai for a zero-seam infinite loop.",
+      "layers_fg_mg_bg": {
+        "fg": "Brass loban censer smoke wisps, drifting rose petals, and wet brick puddle rim",
+        "mg": "Sculpted pleated cotton Janazah bier adorned with 3D crimson roses and emerald leaves",
+        "bg": "Four bowed white-kurta rigged mourners, distant mosque dome and minarets, and Fajr rose-gold horizon"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "held_stillness_beat": false
+    }
+  ],
+  "sound_dramaturgy": {
+    "silence_drop_timestamp_s": 16.724,
+    "silence_drop_duration_ms": 225,
+    "silence_drop_target_dbfs": -180,
+    "silence_dramatic_reason": "Complete -240 dBFS Villeneuve vacuum right after 'Unka jawab pata ha kya hoga? Me batata hun.' so 'Dekh Bhai — koi kuch nahi kehta!' shatters the 36-shard dark smoked mirror with maximum emotional impact, paired with a second 245ms sacred silence at 32.21s before 'Inna lillahi wa inna ilayhi raji'un'.",
+    "protected_hud_free_climax_windows_s": [
+      [
+        28.667,
+        38.0
+      ]
+    ],
+    "foley_anchors": [
+      {
+        "t_s": 0.5,
+        "sound": "3D binaural brass pendulum escapement ticks orbiting listener space",
+        "motivates_visual": "Forty years of ticking obedience across S01-S06"
+      },
+      {
+        "t_s": 4.15,
+        "sound": "Muffled distant wedding shehnai reed melody convolved with hall impulse response",
+        "motivates_visual": "Marigold shaadi stage, velvet bridal sofa, and descending brass marionette strings in S03"
+      },
+      {
+        "t_s": 17.004,
+        "sound": "36 Hz sub-bass fracture + inharmonic modal Voronoi glass-shard pings in 3D binaural space",
+        "motivates_visual": "240 Hz Bullet-Time explosion of the 36-shard dark smoked mirror in S09"
+      },
+      {
+        "t_s": 22.891,
+        "sound": "Heavy basalt burden stone thuds on cast-iron scale pan",
+        "motivates_visual": "Dark basalt stones crashing beside the head-in-hands father at his 3 AM desk in S11"
+      },
+      {
+        "t_s": 32.47,
+        "sound": "Velvet-convolved Fajr dawn cello harmonic and single warm marimba resonance",
+        "motivates_visual": "Cotton-shrouded Janazah bier with 3D crimson roses and sacred gold Arabic calligraphy in S14"
+      }
+    ],
+    "musical_arc_summary": "4-act D-minor chamber score: nostalgic bowed cello, Karplus-Strong nylon plucks, and distant muffled wedding reed over lifelong compliance (Act 1), tense fifth drone + Shepard suction into the -240 dBFS vacuum (Act 2), deep D1/Bb1 grief cello chords across the 2 AM phone, 3 AM bills, and solitary rain (Act 3), resolving into velvet-convolved Fajr dawn cello harmonics matching Frame 0 (Act 4)."
+  }
+}

@@ -292,3 +292,28 @@ window.__IMAX_READY__ = true;
         if os.path.exists(smoke_html):
             os.remove(smoke_html)
         shutil.rmtree(work, ignore_errors=True)
+
+
+def test_god_v2_v12_modules_and_3d_binaural_spatial_audio():
+    import audio_spatial_v12 as sp12
+
+    for js_rel in (
+        "tools/monarch-v6-imax-sdk/core/god_v2_postfx_sdk.js",
+        "tools/monarch-v6-imax-sdk/core/god_v2_vfx_fracture_sdk.js",
+    ):
+        res = subprocess.run(["node", "--check", os.path.join(ROOT, js_rel)], capture_output=True, text=True)
+        assert res.returncode == 0, res.stderr
+
+    mono_click = np.zeros(4800, dtype=np.float32)
+    mono_click[120:220] = np.sin(np.linspace(0, 12.0, 100)).astype(np.float32) * 0.65
+    st_left = np.zeros((9600, 2), dtype=np.float32)
+    st_right = np.zeros((9600, 2), dtype=np.float32)
+    sp12.binaural_place_3d_clip(st_left, mono_click, 0.02, (-1.8, 0.2, 1.2), gain=1.0)
+    sp12.binaural_place_3d_clip(st_right, mono_click, 0.02, (1.8, 0.2, 1.2), gain=1.0)
+    assert np.sqrt(np.mean(st_left[:, 0] ** 2)) > np.sqrt(np.mean(st_left[:, 1] ** 2))
+    assert np.sqrt(np.mean(st_right[:, 1] ** 2)) > np.sqrt(np.mean(st_right[:, 0] ** 2))
+
+    ir = sp12.synth_velvet_rir("courtyard_dusk")
+    wet_out = sp12.convolve_acoustic_space(st_left, "courtyard_dusk", wet=0.22)
+    assert len(ir) > 1000 and wet_out.shape[1] == 2 and np.all(np.isfinite(wet_out))
+
