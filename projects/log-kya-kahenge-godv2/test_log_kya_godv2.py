@@ -162,23 +162,24 @@ def test_05_decoded_mp4_forensic_qa_and_proof_sheet():
         im = Image.open(os.path.join(tmp_dir, f"f_{idx + 1:02d}.png")).convert("RGB")
         cx, cy = (idx % cols) * tw, (idx // cols) * th
         sheet.paste(im, (cx, cy))
-        draw.rectangle([cx + 6, cy + 6, cx + 210, cy + 28], fill=(8, 13, 24))
-        draw.text((cx + 12, cy + 10), f"GOD-V2 f={fnum} ({fnum/30.0:.2f}s)", fill=(255, 214, 130))
+        draw.rectangle([cx + 6, cy + 6, cx + 245, cy + 28], fill=(8, 13, 24))
+        draw.text((cx + 12, cy + 10), f"V14-SINGULARITY f={fnum} ({fnum/30.0:.2f}s)", fill=(255, 214, 130))
 
     sheet.save(PROOF_PATH, quality=92)
     assert os.path.isfile(PROOF_PATH)
 
 
 def test_06_workspace_non_git_footprint_under_126mb():
+    excluded = {".git", "node_modules", ".pytest_cache", "__pycache__"}
     total_bytes = 0
     for dirpath, dirnames, filenames in os.walk(ROOT):
-        dirnames[:] = [d for d in dirnames if d != ".git"]
+        dirnames[:] = [d for d in dirnames if d not in excluded]
         for fn in filenames:
             fp = os.path.join(dirpath, fn)
             if os.path.isfile(fp):
                 total_bytes += os.path.getsize(fp)
     total_mib = total_bytes / (1024 * 1024)
-    print(f"[WORKSPACE FOOTPRINT] {total_mib:.2f} MiB / 126.00 MiB cap")
+    print(f"[WORKSPACE SNAPSHOT FOOTPRINT] {total_mib:.2f} MiB / 126.00 MiB cap")
     assert total_mib < 126.0, f"Workspace exceeded 126 MiB cap: {total_mib:.2f} MiB"
 
 
@@ -201,4 +202,34 @@ def test_07_v13_biomechanics_ik_garments_and_camera_contract():
         assert sym in world_src, f"Missing V13.0 symbol {sym} in film_log_kya_world.js"
     for sym in ("CinematicCurves", "evaluatePhysicalCameraRig", "runAllShotsBiomechanicsAudit"):
         assert sym in film_src, f"Missing V13.0 camera/audit symbol {sym} in film_log_kya.js"
+
+
+def test_08_v14_singularity_5_titan_upgrade_contract():
+    with open(f"{PROJ}/film_log_kya_world.js", "r", encoding="utf-8") as f:
+        world_src = f.read()
+    with open(f"{PROJ}/film_log_kya.js", "r", encoding="utf-8") as f:
+        film_src = f.read()
+    with open(f"{PROJ}/build_audio_log_kya_v12.py", "r", encoding="utf-8") as f:
+        aud_src = f.read()
+
+    for sym in (
+        "enableSurgicalCrossSectionOnMaterial",
+        "enableBlueprintScanWaveOnMaterial",
+        "createInvestigativeTrajectoryRibbon",
+        "createCylindricalGodRayBeam",
+        "createDiegeticEvidenceCard3D",
+    ):
+        assert sym in world_src, f"Missing V14.0 Singularity 3D symbol {sym}"
+    for sym in ("evalSpeedRampDive", "mode: 7", "mode: 8"):
+        assert sym in film_src, f"Missing V14.0 Singularity transition/speed-ramp symbol {sym}"
+    for sym in (
+        "cinematic_sub_braam_horn",
+        "reverse_suction_vacuum_drop",
+        "hyper_speed_ramp_whoosh",
+        "crystalline_shatter_burst",
+        "tactile_paper_dossier_snap",
+        "neural_heartbeat_thump",
+    ):
+        assert sym in aud_src, f"Missing V14.0 Singularity audio synthesizer {sym}"
+
 

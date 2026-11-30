@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {
   CinematicCurves,
   evaluatePhysicalCameraRig,
+  evalSpeedRampDive,
 } from '/tools/monarch-v6-imax-sdk/index.js';
 import {
   drawGodV2SpatialCallout,
@@ -40,13 +41,13 @@ export function buildShotsAndSeams(voiceLock = null) {
     };
   });
 
-  // 6 GOD V2 Dual-FBO Shader Seam Transitions (`Modes 1..6` in `god_v2_postfx_sdk.js`)
+  // V14.0 SINGULARITY Dual-FBO Shader Seam Transitions (`Modes 1..8` in `god_v2_postfx_sdk.js`)
   const seams = [
     { cutFrame: shots[2].f0,  halfSpan: 5, mode: 1, outIdx: 1,  inIdx: 2,  whipDir: [1.0, 0.0] },
-    { cutFrame: shots[4].f0,  halfSpan: 5, mode: 2, outIdx: 3,  inIdx: 4,  zoomSign: 1.0 },
+    { cutFrame: shots[4].f0,  halfSpan: 5, mode: 7, outIdx: 3,  inIdx: 4,  flashTint: 0xffb703 },
     { cutFrame: shots[7].f0,  halfSpan: 5, mode: 3, outIdx: 6,  inIdx: 7 },
     { cutFrame: shots[8].f0,  halfSpan: 4, mode: 5, outIdx: 7,  inIdx: 8 },
-    { cutFrame: shots[10].f0, halfSpan: 5, mode: 4, outIdx: 9,  inIdx: 10 },
+    { cutFrame: shots[10].f0, halfSpan: 5, mode: 8, outIdx: 9,  inIdx: 10, flashTint: 0xff9e00 },
     { cutFrame: shots[12].f0, halfSpan: 7, mode: 6, outIdx: 11, inIdx: 12, flashTint: 0xffcf86 },
   ];
 
@@ -74,14 +75,14 @@ export function computeShotCamera(shots, shotIdx, frame, impacts = [], totalFram
   switch (shot.id) {
     case 'S01_CHHAT_RAIN_HOOK': {
       // Exact Frame 0 canonical anchor: [0.42, 1.36, 3.12] -> [0.0, 0.92, 0.22]
-      // Clearly frames the Elder Father's forward-draped knees, cream Shalwar Kameez, Sadri waistcoat & steaming chai!
-      const e = CinematicCurves.outOfCut(u);
+      // V14.0 Speed-Ramped Push-In (`evalSpeedRampDive`) into the Elder Father as Society Whisper Ribbons converge!
+      const e = evalSpeedRampDive(u, { rampStart: 0.56, rampEnd: 0.88, crawlShare: 0.22 });
       basePos.set(
-        THREE.MathUtils.lerp(0.42, 0.08, e),
-        THREE.MathUtils.lerp(1.36, 1.20, e),
-        THREE.MathUtils.lerp(3.12, 2.46, e)
+        THREE.MathUtils.lerp(0.42, 0.06, e),
+        THREE.MathUtils.lerp(1.36, 1.18, e),
+        THREE.MathUtils.lerp(3.12, 2.34, e)
       );
-      baseLook.set(0.0, THREE.MathUtils.lerp(0.92, 0.96, e), THREE.MathUtils.lerp(0.22, 0.26, e));
+      baseLook.set(0.0, THREE.MathUtils.lerp(0.92, 0.98, e), THREE.MathUtils.lerp(0.22, 0.26, e));
       focusTarget.set(0.0, 0.98, 0.24);
       break;
     }
@@ -519,7 +520,7 @@ export function createLogKyaDirectorV12(renderer, world, composer, camera, voice
           audioSub,
           audioTrans,
           rainAmount: 0.0,
-          warmMemoryMix: seam.outIdx === 2 || seam.inIdx === 2 ? 0.48 : 0.0,
+          warmMemoryMix: seam.outIdx === 2 || seam.inIdx === 2 ? 0.22 : 0.0,
           scopeCrop: 0.0,
         }
       );
@@ -559,8 +560,8 @@ export function createLogKyaDirectorV12(renderer, world, composer, camera, voice
         audioTrans: isLoopEdge ? 0.0 : audioTrans,
         rainAmount: isRainShot ? 0.20 : 0.0,
         warmMemoryMix: (
-          primaryCamCfg.shot.id === 'S03_SHAADI_PUPPET_STAGE' ? 0.50 :
-          primaryCamCfg.shot.id === 'S04_FATHER_CHILD_DREAMS' ? 0.34 : 0.0
+          primaryCamCfg.shot.id === 'S03_SHAADI_PUPPET_STAGE' ? 0.22 :
+          primaryCamCfg.shot.id === 'S04_FATHER_CHILD_DREAMS' ? 0.18 : 0.0
         ),
         scopeCrop: 0.0,
       });
