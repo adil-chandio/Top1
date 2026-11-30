@@ -115,13 +115,16 @@ jobs:
           fi
           echo "ACTION=$ACTION RC=$RC" >>"$LOG"
           if [ "$RC" -ne 0 ]; then
+            MSG=$(tail -c 3500 "$LOG" | tr '\n' ' ')
+            echo "::error::dataset step ACTION=$ACTION RC=$RC output: $MSG"
             mkdir -p ci-debug && cp "$LOG" ci-debug/kaggle-dataset-debug.txt
             git config user.name "MONARCH GPU Runner"; git config user.email "gpu@monarch.studio"
             git add -f ci-debug/kaggle-dataset-debug.txt && git commit -m "chore(ci): kaggle-dataset diagnostics [skip ci]" || true
-            for attempt in 1 2 3; do
-              git pull --rebase origin arena/d10970b6-top1 && git push origin HEAD:arena/d10970b6-top1 && break
-              sleep 5
-            done
+            git fetch origin arena/d10970b6-top1 && git checkout -B rvc-debug-push FETCH_HEAD \
+              && git add -f ci-debug/kaggle-dataset-debug.txt 2>/dev/null || true
+            git add -f ci-debug/kaggle-dataset-debug.txt || true
+            git commit -m "chore(ci): kaggle-dataset diagnostics [skip ci]" || true
+            git push origin HEAD:arena/d10970b6-top1 || true
             exit 1
           fi
           echo "dataset step done ($ACTION)"
