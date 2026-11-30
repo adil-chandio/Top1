@@ -68,6 +68,7 @@ def main():
     print("voice dataset ready:", os.listdir(work), flush=True)
 
     os.chdir("/kaggle/working")
+    RPY = {**os.environ, "PYTHONPATH": str(REPO)}  # scripts import infer/, train/, tools/ from repo root
     run("git clone --depth 1 https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI")
 
     # Lean dependency set: only what this training path imports (the upstream
@@ -90,14 +91,14 @@ print('assets downloaded', flush=True)
 PY""")
     run(f"python -m zipfile -e {REPO}/.model-downloads/mute.zip {REPO}/logs")
 
-    run(f'python train/preprocess.py "{WORK}" {SAMPLE_RATE} 4 logs/{EXP} True 3.7', cwd=REPO)
-    run(f"python train/dataset/extract_f0.py cpu logs/{EXP} 4 rmvpe", cwd=REPO)
-    run(f"python train/dataset/extract_hubert_feature.py cuda 1 0 0 logs/{EXP} v2 True", cwd=REPO)
+    run(f'python train/preprocess.py "{WORK}" {SAMPLE_RATE} 4 logs/{EXP} True 3.7', cwd=REPO, env=RPY)
+    run(f"python train/dataset/extract_f0.py cpu logs/{EXP} 4 rmvpe", cwd=REPO, env=RPY)
+    run(f"python train/dataset/extract_hubert_feature.py cuda 1 0 0 logs/{EXP} v2 True", cwd=REPO, env=RPY)
     run(f"python train/train.py -e {EXP} -sr 40k -f0 1 -bs {BATCH_SIZE} -g 0 "
         f"-te {TOTAL_EPOCHS} -se {SAVE_EVERY} "
         f"-pg assets/pretrained_v2/f0G40k.pth -pd assets/pretrained_v2/f0D40k.pth "
-        f"-l 1 -c 0 -sw 0 -v v2", cwd=REPO)
-    run(f"python train/train_index.py {EXP} v2 assets/indices 4 auto", cwd=REPO)
+        f"-l 1 -c 0 -sw 0 -v v2", cwd=REPO, env=RPY)
+    run(f"python train/train_index.py {EXP} v2 assets/indices 4 auto", cwd=REPO, env=RPY)
 
     import glob as g
     for pattern, dest in [(f"{REPO}/assets/weights/*.pth", OUT / "weights"),
