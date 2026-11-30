@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       kernel_ref:
-        description: "Kernel ref, e.g. compali/monarch-rvc-train-13"
+        description: "Kernel ref, e.g. compali/monarch-rvc-train-15"
         required: true
         type: string
 
@@ -30,7 +30,7 @@ jobs:
         env:
           COMPALI: ${{ secrets.COMPALI }}
         run: python tools/kaggle-rvc/resolve_creds.py
-      - name: Dump kernel status + output tail (annotations)
+      - name: Dump kernel status + matched log lines (annotations)
         run: |
           set +e
           REF="${{ inputs.kernel_ref }}"
@@ -38,9 +38,9 @@ jobs:
           echo "::error::status: $(echo "$S" | tr '\n' ' ' | head -c 110)"
           rm -rf /tmp/kout && mkdir -p /tmp/kout
           kaggle kernels output "$REF" -p /tmp/kout >/tmp/kout.log 2>&1 || true
-          echo "::error::out: $(tr '\n' ' ' </tmp/kout.log | head -c 110)"
           python3 - <<'PY'
-          import json, glob
+          import json, glob, re
+          pat = re.compile(r'error|traceback|cancel|quota|exception|failed|fatal|killed|out of memory|no space|denied|403|401', re.I)
           log = sorted(glob.glob('/tmp/kout/**/*.log', recursive=True))
           print('::error::logfiles: ' + ', '.join(log)[:110])
           for p in log:
@@ -52,8 +52,11 @@ jobs:
                   blob = raw
               lines = [l for l in blob.splitlines() if l.strip()]
               print('::error::lines=%d' % len(lines))
-              tail = ' | '.join(lines[-12:])
-              for i in range(0, min(len(tail), 2400), 120):
-                  print('::error::T%02d: %s' % (i//120, tail[i:i+120]))
+              hits = [l[:160] for l in lines if pat.search(l)]
+              print('::error::matches=%d' % len(hits))
+              for i, l in enumerate(hits[:14]):
+                  print('::error::M%02d: %s' % (i, l))
+              for j, l in enumerate(lines[30:44]):
+                  print('::error::L%02d: %s' % (30 + j, l[:160]))
           PY
           exit 1
