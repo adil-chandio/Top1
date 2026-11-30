@@ -7,7 +7,7 @@ description: >
   design, Bruce Block visual contrast, Roger Deakins optics, Walter Murch editing, and acoustic silence.
 ---
 
-# Top1 Film Production Director & Creative Producer OS (`V10.5 — Hybrid 3D + Master NLE + Box-Free Kinetic Typography`)
+# Top1 Film Production Director & Creative Producer OS (`V12.0 GOD V2 — RGBA16F HDR + GTAO/SSS + 3D Voronoi + Binaural + Sacred Calligraphy`)
 
 ## Core Identity & Prime Directive
 You are **NOT** a template-filler or generic 3D asset spinner. You think simultaneously as:
@@ -63,6 +63,8 @@ You are **NOT** a template-filler or generic 3D asset spinner. You think simulta
 - `references/05-walter-murch-editing-eye-trace-pacing-and-transitions.md`
 - `references/06-sound-dramaturgy-silence-and-channel-differentiation.md`
 - `references/07-v10-5-hybrid-3d-master-nle-and-kinetic-typography.md` *(V10.5 Dual-FBO Master NLE, Zero-Box Pure Cinema Law, Complementary `tDepth` 3D Sculptures, Sub-Frame `240 Hz` Bullet-Time, 3D Micro-CT X-Ray Peel & Box-Free Multi-Font Luxury Kinetic Typography)*
+- `references/08-god-v2-hdr-gtao-sss-voronoi-binaural-and-arabic-calligraphy.md` *(GOD V2 / V12.0 `RGBA16F` Half-Float HDR + `GTAO` + Physical `SSS`/Sheen, Exact 3D Voronoi Fracture, Curl-Noise Soft Volumetrics, Zero-Box Spatial Hairline Callouts, Authentic Vocalized Gold Arabic Calligraphy `Amiri`/`Noto Naskh Arabic` & 3D Binaural Haas + Convolution Reverb)*
+- `references/09-v13-invincible-biomechanics-ik-garments-camera-physics-and-color-science.md` *(V13.0 Invincible God-Mode World-Space Analytical Two-Bone IK `solveActorLimbIKWorld`, Gate 3.5 `auditActorBiomechanicsWorld`, Multi-Bone `SkinnedMesh` Cultural Garments, 12-Principles Micro-Life, Cubic-Bezier Shot Curves & Stateful Psychological Cinema Grammar)*
 - `examples/01-sunlit-kitchen-pressure-cooker-plan.json` (`W01` + `H1`)
 - `examples/02-rainforest-cordyceps-canopy-plan.json` (`W05` + `H0_PURE_CINEMA`)
 - `examples/03-cretaceous-antarctic-polar-forest-plan.json` (`W07` + `H5`)

@@ -10,7 +10,7 @@ echo "[V6-IMAX-SDK] Checking /tmp/v6_runtime, /tmp/chromium, /tmp/sparticuz_libs
 mkdir -p /tmp/v6_runtime /tmp/sparticuz_libs /tmp/py
 
 # 1. Node / Three.js / Vite / Playwright / Fonts / Sparticuz Chromium
-if [ ! -d "/tmp/v6_runtime/node_modules/three" ] || [ ! -d "/tmp/v6_runtime/node_modules/@sparticuz/chromium" ] || [ ! -d "/tmp/v6_runtime/node_modules/@fontsource-variable/montserrat" ]; then
+if [ ! -d "/tmp/v6_runtime/node_modules/three" ] || [ ! -d "/tmp/v6_runtime/node_modules/@sparticuz/chromium" ] || [ ! -d "/tmp/v6_runtime/node_modules/@fontsource-variable/montserrat" ] || [ ! -d "/tmp/v6_runtime/node_modules/@fontsource/amiri" ]; then
   echo "[V6-IMAX-SDK] Installing Node runtime packages into /tmp/v6_runtime..."
   cat > /tmp/v6_runtime/package.json <<'EOF'
 {
@@ -20,8 +20,10 @@ if [ ! -d "/tmp/v6_runtime/node_modules/three" ] || [ ! -d "/tmp/v6_runtime/node
     "@fontsource-variable/montserrat": "^5.2.0",
     "@fontsource-variable/playfair-display": "^5.2.0",
     "@fontsource-variable/space-grotesk": "^5.2.0",
+    "@fontsource/amiri": "^5.2.0",
     "@fontsource/bebas-neue": "^5.2.0",
     "@fontsource/ibm-plex-mono": "^5.2.0",
+    "@fontsource/noto-naskh-arabic": "^5.2.0",
     "@sparticuz/chromium": "^133.0.0",
     "cannon-es": "^0.20.0",
     "playwright-core": "^1.51.0",
@@ -132,10 +134,10 @@ for root, _, files in os.walk(out_root):
 PY
 fi
 
-# 3. Python Audio DSP & Video/FFmpeg Stack
-if ! PYTHONPATH=/tmp/py python3 -c "import numpy, scipy, soundfile, PIL, pytest, imageio_ffmpeg, jsonschema" >/dev/null 2>&1; then
-  echo "[V6-IMAX-SDK] Installing Python DSP & FFmpeg packages into /tmp/py..."
-  pip install --quiet --target /tmp/py numpy scipy soundfile Pillow pytest imageio-ffmpeg jsonschema
+# 3. Python Audio DSP, SDF Marching Cubes & Video/FFmpeg Stack
+if ! PYTHONPATH=/tmp/py python3 -c "import numpy, scipy, soundfile, PIL, pytest, imageio_ffmpeg, jsonschema, skimage" >/dev/null 2>&1; then
+  echo "[V6-IMAX-SDK] Installing Python DSP, SDF & FFmpeg packages into /tmp/py..."
+  pip install --quiet --target /tmp/py numpy scipy soundfile Pillow pytest imageio-ffmpeg jsonschema scikit-image imageio tifffile lazy-loader networkx
 fi
 
 echo "[V6-IMAX-SDK] Bootstrap 100% READY (WebGL2 SwiftShader + Fonts + Audio DSP + FFmpeg)!"

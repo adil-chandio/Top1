@@ -295,8 +295,9 @@ const IMAX_PBR_FRAG = `
     vec2 uv = vUv * uMapRepeat;
     vec3 albedo = uBaseColor;
     if (uHasMap > 0.5) {
-      vec3 tex = texture2D(uMap, uv).rgb;
-      albedo *= (tex * tex * 1.04);
+      vec4 tex4 = texture2D(uMap, uv);
+      if (tex4.a < 0.45) discard;
+      albedo *= (tex4.rgb * tex4.rgb * 1.04);
     }
 
     vec3 N = normalize(vWorldNormal);
