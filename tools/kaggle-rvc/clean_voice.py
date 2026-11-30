@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Reproduce the validated cleanup of the consented voice (mono / 70 Hz HPF / −1 dBFS peak)."""
-import sys
+import os, sys
 import numpy as np
 import soundfile as sf
 from scipy import signal
 
 src, dst = sys.argv[1], sys.argv[2]
+os.makedirs(os.path.dirname(dst), exist_ok=True)
 x, sr = sf.read(src, always_2d=True)
 mono = x.mean(axis=1)
 sos = signal.butter(4, 70, "highpass", fs=sr, output="sos")
