@@ -1262,9 +1262,47 @@ export function attachSkinnedCulturalGarments(actorOrChar, preset = 'elder') {
       hemY: 0.34,
       flare: 1.0,
     },
+    executive: {
+      kameez: '#d8dee9',      // Crisp tailored dress shirt
+      shalwar: '#1e2430',     // Charcoal tailored suit trousers
+      waistcoat: '#232a38',   // Tailored charcoal suit waistcoat / vest
+      shawl: null,
+      shoes: '#161412',       // Polished Oxford dress shoes
+      hemY: 0.56,             // Tucked modern trouser waist!
+      flare: 0.88,
+    },
+    scientist: {
+      kameez: '#d4dce6',      // Crisp clinical lab coat / tunic (`albedo <= 0.86` -> zero HDR blowout!)
+      shalwar: '#252f3f',     // Slate lab trousers
+      waistcoat: '#3b4c63',   // Slate utility vest
+      shawl: null,
+      shoes: '#1c2026',
+      hemY: 0.36,             // Knee-length clinical lab coat!
+      flare: 0.98,
+    },
+    casual_modern: {
+      kameez: '#4c647d',      // Slate-denim overshirt / long-sleeve crew
+      shalwar: '#2b2927',     // Dark tapered chinos
+      waistcoat: '#263240',   // Tailored gilet / vest
+      shawl: null,
+      shoes: '#242830',
+      hemY: 0.55,
+      flare: 0.90,
+    },
+    stoic_monk: {
+      kameez: '#6e5a47',      // Warm earthy linen tunic robe
+      shalwar: '#4a3c2f',
+      waistcoat: null,
+      shawl: '#423326',       // Draped philosopher mantle
+      shoes: '#2e1d12',
+      hemY: 0.14,             // Full-length classical robe!
+      flare: 1.24,
+    },
   };
 
-  const pal = palettes[preset] || palettes.elder;
+  const pal = typeof preset === 'object' && preset !== null
+    ? { ...palettes.executive, ...preset }
+    : (palettes[preset] || palettes.elder);
 
   const shalwarMat = makeGodV2Material({
     color: pal.shalwar,
