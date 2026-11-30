@@ -70,17 +70,12 @@ def main():
     os.chdir("/kaggle/working")
     run("git clone --depth 1 https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI")
 
-    ok = False
-    for req in ["requirments_cu118_py312.txt", "requirments_cu128_py312.txt"]:
-        try:
-            run(f"python -m pip install --no-cache-dir -r {req}", cwd=REPO)
-            ok = True
-            print(f"installed {req}", flush=True)
-            break
-        except SystemExit:
-            print(f"install {req} failed, trying next", flush=True)
-    if not ok:
-        raise SystemExit("dependency install failed for both cu118 and cu128 requirement files")
+    # Lean dependency set: only what this training path imports (the upstream
+    # requirements files pin onnxruntime-gpu<1.20, which has no py3.12 wheels,
+    # and pull in gradio/pymss/MSST stacks this pipeline never uses).
+    run("python -m pip install --no-cache-dir "
+        "'numpy<2' scipy soundfile librosa praat-parselmouth scikit-learn faiss-cpu "
+        "ffmpeg-python 'transformers>=4.49,<5' tensorboard PyYAML tqdm")
     run("python -m pip install --no-cache-dir --upgrade 'huggingface_hub[hf_xet]'")
 
     assets = REPO / "assets"
