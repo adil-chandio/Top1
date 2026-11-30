@@ -94,7 +94,7 @@ jobs:
         run: |
           set +e
           LOG=/tmp/kaggle-dataset.log; : > "$LOG"
-          cat > /tmp/kds/datasets-metadata.json <<META
+          cat > /tmp/kds/dataset-metadata.json <<META
           {"id": "${KAGGLE_USERNAME}/monarch-voice-data", "title": "Monarch Voice Data", "licenses": [{"name": "CC0-1.0"}]}
           META
           kaggle --version >>"$LOG" 2>&1

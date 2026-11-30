@@ -30,7 +30,7 @@ jobs:
           set +e
           mkdir -p /tmp/probe
           printf 'Monarch CI probe -- safe to delete.\n' > /tmp/probe/readme.txt
-          printf '{"id": "%s/monarch-voice-probe", "title": "Monarch Voice Probe", "licenses": [{"name": "CC0-1.0"}]}\n' "$KAGGLE_USERNAME" > /tmp/probe/datasets-metadata.json
+          printf '{"id": "%s/monarch-voice-probe", "title": "Monarch Voice Probe", "licenses": [{"name": "CC0-1.0"}]}\n' "$KAGGLE_USERNAME" > /tmp/probe/dataset-metadata.json
           echo "=== help ===" | tee /tmp/probe.log
           kaggle datasets create --help >>/tmp/probe.log 2>&1
           echo "=== list rc? ===" | tee -a /tmp/probe.log
