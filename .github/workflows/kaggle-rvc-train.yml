@@ -27,7 +27,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write   # needed by the failure-diagnostics commit step (text only, never audio)
 
 concurrency:
   group: kaggle-rvc-train
@@ -54,22 +54,40 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           python -m pip install --disable-pip-version-check -q -U kaggle numpy scipy soundfile six requests
 
-      - name: Fetch consented voice from shared Drive link + clean it
+      - name: Fetch consented voice + clean it (diagnostics on failure)
+        id: fetch
         run: |
-          set -euo pipefail
-          for url in \
-            "https://drive.usercontent.google.com/download?id=${VOICE_DRIVE_ID}&export=download&confirm=t" \
-            "https://drive.google.com/uc?export=download&id=${VOICE_DRIVE_ID}" \
-            "https://drive.google.com/uc?id=${VOICE_DRIVE_ID}&export=download"; do
-            echo "trying $url"
-            code=$(curl -L --retry 3 -s -o /tmp/voice.aac -w "%{http_code}" "$url") || continue
-            size=$(stat -c%s /tmp/voice.aac || echo 0)
-            echo "http=$code size=${size}"
-            if [ "$code" = "200" ] && [ "$size" -gt 500000 ] && ffprobe -v error /tmp/voice.aac; then
-              echo "download OK"; break
-            fi
-          done
-          ffprobe -v error /tmp/voice.aac            # hard fail if still not audio
+          set -uo pipefail
+          LOG=/tmp/voice-fetch.log; : > "$LOG"
+          python -m pip install --disable-pip-version-check -q gdown >>"$LOG" 2>&1 || true
+          ok=0; src=""
+          if python -m gdown --no-cookies --id "${VOICE_DRIVE_ID}" -O /tmp/voice.bin >>"$LOG" 2>&1; then
+            ok=1; src="gdown"
+          else
+            for url in \
+              "https://drive.usercontent.google.com/download?id=${VOICE_DRIVE_ID}&export=download&confirm=t" \
+              "https://drive.google.com/uc?export=download&id=${VOICE_DRIVE_ID}" \
+              "https://drive.google.com/uc?id=${VOICE_DRIVE_ID}&export=download"; do
+              code=$(curl -L --retry 3 -s -o /tmp/voice.bin -w "%{http_code}" "$url"); sz=$(stat -c%s /tmp/voice.bin 2>/dev/null || echo 0)
+              echo "url=$(echo "$url" | cut -c1-40)... http=$code size=$sz" >>"$LOG"
+              if [ "$code" = "200" ] && [ "$sz" -gt 500000 ] && ffprobe -v error /tmp/voice.bin; then ok=1; src="curl"; break; fi
+            done
+          fi
+          {
+            echo "ok=$ok src=$src"
+            stat -c 'file_size=%s' /tmp/voice.bin 2>/dev/null || echo 'no file'
+            head -c 16 /tmp/voice.bin 2>/dev/null | od -A x -t x1z | head -2 || true
+          } >>"$LOG"
+          if [ "$ok" = "1" ]; then cp /tmp/voice.bin /tmp/voice.aac; else
+            mkdir -p ci-debug && cp "$LOG" ci-debug/voice-fetch-debug.txt
+            git config user.name "MONARCH GPU Runner"; git config user.email "gpu@monarch.studio"
+            git add -f ci-debug/voice-fetch-debug.txt && git commit -m "chore(ci): voice-fetch diagnostics [skip ci]" || true
+            for attempt in 1 2 3; do
+              git pull --rebase origin arena/d10970b6-top1 && git push origin HEAD:arena/d10970b6-top1 && break
+              sleep 5
+            done
+            exit 1
+          fi
           ffmpeg -y -loglevel error -i /tmp/voice.aac -ar 44100 -ac 2 /tmp/voice-raw.wav
           python tools/kaggle-rvc/clean_voice.py /tmp/voice-raw.wav /tmp/kds/monarch-voice-clean.wav
           ls -lh /tmp/kds/
