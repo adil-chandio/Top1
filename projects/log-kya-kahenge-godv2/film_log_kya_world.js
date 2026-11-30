@@ -13,6 +13,13 @@ import {
   attachSkinnedCulturalGarments,
   createThermalSteamWisps,
   createShaadiMarigoldBackdrop,
+  enableSurgicalCrossSectionOnMaterial,
+  updateSurgicalCrossSection,
+  enableBlueprintScanWaveOnMaterial,
+  updateBlueprintScanWave,
+  createInvestigativeTrajectoryRibbon,
+  createCylindricalGodRayBeam,
+  createDiegeticEvidenceCard3D,
 } from '/tools/monarch-v6-imax-sdk/index.js';
 import {
   makeGodV2Material,
@@ -694,6 +701,191 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
   });
   scene.add(rainField.mesh, mistField.mesh, petalField.mesh);
 
+  // =========================================================================
+  // V14.0 SINGULARITY — 5-TITAN ALGORITHMIC CINEMA ENHANCEMENTS
+  // =========================================================================
+
+  // 1. S01/S02 Converging "Log Kya Kahenge" Whisper Trajectory Ribbons (Fern / Zack D. Hook!)
+  const s01WhisperRibbons = [
+    createInvestigativeTrajectoryRibbon(
+      [[-1.45, 1.82, -0.85], [-0.72, 1.48, -0.22], [-0.15, 1.22, 0.22]],
+      { radius: 0.022, color: '#38bdf8', headColor: '#ffb703', dashRepeat: 7.0 }
+    ),
+    createInvestigativeTrajectoryRibbon(
+      [[1.45, 1.85, -0.82], [0.70, 1.50, -0.20], [0.15, 1.22, 0.22]],
+      { radius: 0.022, color: '#38bdf8', headColor: '#ffb703', dashRepeat: 7.0 }
+    ),
+    createInvestigativeTrajectoryRibbon(
+      [[-1.15, 2.05, -1.05], [-0.48, 1.62, -0.32], [-0.10, 1.28, 0.20]],
+      { radius: 0.018, color: '#60a5fa', headColor: '#ffd166', dashRepeat: 9.0 }
+    ),
+    createInvestigativeTrajectoryRibbon(
+      [[1.15, 2.02, -1.02], [0.48, 1.60, -0.30], [0.10, 1.28, 0.20]],
+      { radius: 0.018, color: '#60a5fa', headColor: '#ffd166', dashRepeat: 9.0 }
+    ),
+  ];
+  for (const r of s01WhisperRibbons) setChhat.add(r.group);
+
+  // 2. S01 Dusk Spotlight + S10 2AM Cold Moonlight Shaft + S14 Fajr Dawn Heavenly God-Rays (MagnatesMedia!)
+  const chhatHookBeam = createCylindricalGodRayBeam({
+    origin: new THREE.Vector3(-0.68, 3.15, -0.45),
+    target: new THREE.Vector3(0.0, 0.15, 0.22),
+    topWidth: 0.30,
+    bottomWidth: 1.48,
+    color: '#ffc978',
+    intensity: 0.34,
+  });
+  const s10MoonBeam = createCylindricalGodRayBeam({
+    origin: new THREE.Vector3(-0.88, 2.75, 0.15),
+    target: new THREE.Vector3(-0.18, 0.45, 0.65),
+    topWidth: 0.20,
+    bottomWidth: 0.88,
+    color: '#93c5fd',
+    intensity: 0.46,
+  });
+  const s14FajrBeamA = createCylindricalGodRayBeam({
+    origin: new THREE.Vector3(-0.95, 3.15, -0.05),
+    target: new THREE.Vector3(-0.08, 0.25, 0.10),
+    topWidth: 0.42,
+    bottomWidth: 1.65,
+    color: '#ffd8a8',
+    intensity: 0.56,
+  });
+  const s14FajrBeamB = createCylindricalGodRayBeam({
+    origin: new THREE.Vector3(0.85, 3.25, -0.10),
+    target: new THREE.Vector3(0.15, 0.25, 0.10),
+    topWidth: 0.36,
+    bottomWidth: 1.45,
+    color: '#fbcfe8',
+    intensity: 0.40,
+  });
+  setChhat.add(chhatHookBeam.mesh, s10MoonBeam.mesh, s14FajrBeamA.mesh, s14FajrBeamB.mesh);
+
+  // 3. S10 2AM Unpaid Household Bills 3D Dossier beside Silent Phone (`0 CALLS`)!
+  const s10BillsDossier = createDiegeticEvidenceCard3D({
+    widthM: 0.19,
+    heightM: 0.25,
+    kicker: '2:00 AM // GHAR KA BOJH',
+    headline: 'UNPAID BILLS',
+    highlightPhrase: '0 LOG SATH',
+  });
+  s10BillsDossier.mesh.position.set(0.08, 0.594, 0.02);
+  s10BillsDossier.mesh.rotation.set(-Math.PI * 0.5, 0.0, -0.26);
+  phoneTableGroup.add(s10BillsDossier.mesh);
+
+  // 4. S03 Shaadi Stage Glowing Golden Marionette Tension Splines (`SOCIETY HANDS -> WRISTS`)!
+  const shaadiPuppetRibbons = [
+    createInvestigativeTrajectoryRibbon(
+      [[-0.56, 2.42, -0.18], [-0.49, 1.72, -0.10], [-0.42, 1.04, -0.02]],
+      { radius: 0.0085, color: '#f59e0b', headColor: '#fffbeb', dashRepeat: 14.0 }
+    ),
+    createInvestigativeTrajectoryRibbon(
+      [[-0.08, 2.46, -0.18], [-0.10, 1.74, -0.10], [-0.12, 1.04, -0.02]],
+      { radius: 0.0085, color: '#f59e0b', headColor: '#fffbeb', dashRepeat: 14.0 }
+    ),
+    createInvestigativeTrajectoryRibbon(
+      [[0.18, 2.44, -0.18], [0.20, 1.65, -0.11], [0.22, 0.86, -0.04]],
+      { radius: 0.0085, color: '#fbbf24', headColor: '#fffbeb', dashRepeat: 14.0 }
+    ),
+    createInvestigativeTrajectoryRibbon(
+      [[0.44, 2.40, -0.18], [0.37, 1.62, -0.11], [0.30, 0.86, -0.04]],
+      { radius: 0.0085, color: '#fbbf24', headColor: '#fffbeb', dashRepeat: 14.0 }
+    ),
+  ];
+  for (const r of shaadiPuppetRibbons) setShaadi.add(r.group);
+
+  // 5. S04 Fern `fwidth()` Blueprint Erase Wave on `SacrificedDreamsTrunk` + 3D Study Verdict Dossier + S11 Lamp Beam!
+  const dreamsScanMaterials = [];
+  dreamsTrunkMesh.traverse((o) => {
+    if (o.isMesh && o.material && o.material.fragmentShader) {
+      o.material = o.material.clone();
+      enableBlueprintScanWaveOnMaterial(o.material, {
+        scanAxis: new THREE.Vector3(0, 1, 0),
+        scanCoord: -0.5,
+        bandWidth: 0.16,
+        gridScale: 11.0,
+        blueprintBgColor: '#09192e',
+        blueprintLineColor: '#38bdf8',
+        scanFrontColor: '#ffb703',
+        enabled: 1.0,
+      });
+      dreamsScanMaterials.push(o.material);
+    }
+  });
+  const s04StudyDossier = createDiegeticEvidenceCard3D({
+    widthM: 0.22,
+    heightM: 0.29,
+    kicker: 'SOCIETY VERDICT // 04',
+    headline: 'LOGON KA HISAB',
+    highlightPhrase: 'KHWAAB: CANCEL',
+  });
+  s04StudyDossier.mesh.position.set(0.52, 0.765, -0.12);
+  s04StudyDossier.mesh.rotation.set(-Math.PI * 0.5, 0.0, 0.22);
+  const studyGodRay = createCylindricalGodRayBeam({
+    origin: new THREE.Vector3(0.52, 1.95, -0.25),
+    target: new THREE.Vector3(0.18, 0.25, -0.15),
+    topWidth: 0.18,
+    bottomWidth: 1.05,
+    color: '#ffc978',
+    intensity: 0.34,
+  });
+  setStudy.add(s04StudyDossier.mesh, studyGodRay.mesh);
+
+  // 6. S05/S06 Zack D. Live Cross-Section Slicer on Clockwork Pillars + 4 Accusatory Pointing Trajectory Ribbons!
+  const clockSliceMaterials = [];
+  clockGlb.root.traverse((o) => {
+    if (o.isMesh && o.material && o.material.fragmentShader && (o.name.includes('Pillar') || o.name.includes('Arch'))) {
+      o.material = o.material.clone();
+      enableSurgicalCrossSectionOnMaterial(o.material, {
+        normal: new THREE.Vector3(0.0, -0.86, 0.51),
+        constant: -99.0,
+        capColor: '#7f1d1d',
+        glowColor: '#ffb703',
+        edgeWidth: 0.022,
+        enabled: 0.0,
+      });
+      clockSliceMaterials.push(o.material);
+    }
+  });
+  const s06AccuseRibbons = [
+    createInvestigativeTrajectoryRibbon([[-0.52, 1.34, -0.22], [-0.26, 1.30, 0.04], [-0.04, 1.24, 0.28]], { radius: 0.010, color: '#ff4d6d', headColor: '#ffb703', dashRepeat: 10.0 }),
+    createInvestigativeTrajectoryRibbon([[-0.24, 1.34, -0.50], [-0.12, 1.30, -0.10], [-0.02, 1.26, 0.28]], { radius: 0.010, color: '#ff4d6d', headColor: '#ffb703', dashRepeat: 10.0 }),
+    createInvestigativeTrajectoryRibbon([[0.24, 1.34, -0.50], [0.12, 1.30, -0.10], [0.02, 1.26, 0.28]], { radius: 0.010, color: '#ff4d6d', headColor: '#ffb703', dashRepeat: 10.0 }),
+    createInvestigativeTrajectoryRibbon([[0.52, 1.34, -0.22], [0.26, 1.30, 0.04], [0.04, 1.24, 0.28]], { radius: 0.010, color: '#ff4d6d', headColor: '#ffb703', dashRepeat: 10.0 }),
+  ];
+  for (const r of s06AccuseRibbons) setClockwork.add(r.group);
+
+  // 7. S08 Blueprint Pre-Shatter Scan on MirrorBrassFrame + S09 Shatter-Core Golden Volumetric God-Ray!
+  const monolithFrameScanMats = [];
+  for (const part of [voronoiGlb.byName.MirrorBrassFrame, voronoiGlb.byName.MonolithPlinth]) {
+    if (!part) continue;
+    part.traverse((o) => {
+      if (o.isMesh && o.material && o.material.fragmentShader) {
+        o.material = o.material.clone();
+        enableBlueprintScanWaveOnMaterial(o.material, {
+          scanAxis: new THREE.Vector3(0, 1, 0),
+          scanCoord: 99.0,
+          bandWidth: 0.24,
+          gridScale: 6.5,
+          blueprintBgColor: '#071426',
+          blueprintLineColor: '#38bdf8',
+          scanFrontColor: '#ffb703',
+          enabled: 0.0,
+        });
+        monolithFrameScanMats.push(o.material);
+      }
+    });
+  }
+  const shatterGodRay = createCylindricalGodRayBeam({
+    origin: new THREE.Vector3(0.0, 3.45, -0.55),
+    target: new THREE.Vector3(0.0, 0.0, 0.35),
+    topWidth: 0.44,
+    bottomWidth: 2.05,
+    color: '#ffd166',
+    intensity: 0.58,
+  });
+  setVoronoi.add(shatterGodRay.mesh);
+
   const voronoiFloats = physBake.floats.subarray(physBake.meta.voronoiShatter.offsetFloats);
   const stoneFloats = physBake.floats.subarray(physBake.meta.burdenStones.offsetFloats);
   const _tmpPos = new THREE.Vector3();
@@ -705,6 +897,11 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
     rainField.mesh, mistField.mesh, petalField.mesh,
     chaiSteamWisps.mesh, lobanSteamWisps.mesh,
     title3D.mesh, fairyLights,
+    chhatHookBeam.mesh, s10MoonBeam.mesh, s14FajrBeamA.mesh, s14FajrBeamB.mesh,
+    studyGodRay.mesh, shatterGodRay.mesh,
+    ...s01WhisperRibbons.map((r) => r.group),
+    ...shaadiPuppetRibbons.map((r) => r.group),
+    ...s06AccuseRibbons.map((r) => r.group),
   ];
   const shadowRig = createTexelSnappedShadowRig(renderer, {
     mapSize: 512,
@@ -1308,6 +1505,113 @@ export async function createLogKyaWorldV12(renderer, width = 1080, height = 1920
     rainField.update(curlTime, camPos);
     mistField.update(curlTime, camPos);
     if (petalField.mesh.visible) petalField.update(tSec, camPos);
+
+    // =======================================================================
+    // V14.0 SINGULARITY — LIVE FRAME-BY-FRAME SHADER & TRAJECTORY CHOREOGRAPHY
+    // =======================================================================
+
+    // 1. S01/S02 Society Whisper Ribbons + Dusk God-Ray (exact loop-seam safe!)
+    const showWhispers = setChhat.visible && !isExactLoopWindow && (shotId === 'S01_CHHAT_RAIN_HOOK' || (shotId === 'S02_CHHAT_CHAI_SAWAL' && frame < 84));
+    for (let i = 0; i < s01WhisperRibbons.length; i++) {
+      s01WhisperRibbons[i].group.visible = showWhispers;
+      if (showWhispers) {
+        const pIn = THREE.MathUtils.clamp((frame - 2 - i * 3) / 30.0, 0.0, 1.0);
+        const fadeOut = 1.0 - THREE.MathUtils.smoothstep(frame, 58, 82);
+        s01WhisperRibbons[i].setProgress(pIn * fadeOut, tSec);
+      }
+    }
+    const loopRetS14 = shotId === 'S14_JANAZAH_FAJR_INNA_LILLAHI'
+      ? THREE.MathUtils.smoothstep(frame, totalF - 38, totalF - 1)
+      : 0.0;
+    const showHookBeam = setChhat.visible && (
+      shotId === 'S01_CHHAT_RAIN_HOOK' ||
+      shotId === 'S02_CHHAT_CHAI_SAWAL' ||
+      shotId === 'S07_ELDER_REMBRANDT_EYES' ||
+      (shotId === 'S14_JANAZAH_FAJR_INNA_LILLAHI' && loopRetS14 > 0.35)
+    );
+    chhatHookBeam.mesh.visible = showHookBeam;
+    if (showHookBeam) {
+      const bInt = shotId === 'S14_JANAZAH_FAJR_INNA_LILLAHI'
+        ? THREE.MathUtils.smoothstep(loopRetS14, 0.35, 0.92) * 0.26
+        : 0.26;
+      chhatHookBeam.update(isExactLoopWindow ? 0.0 : tSec, bInt);
+    }
+
+    // 2. S10 2AM Cold Moonlight Shaft + Unpaid Bills Dossier
+    s10MoonBeam.mesh.visible = setChhat.visible && shotId === 'S10_SILENT_PHONE_2AM_HAND';
+    if (s10MoonBeam.mesh.visible) s10MoonBeam.update(tSec, 0.42);
+    s10BillsDossier.mesh.visible = shotId === 'S10_SILENT_PHONE_2AM_HAND' || shotId === 'S13_EMPTY_CHAIR_MOURNERS';
+    if (s10BillsDossier.mesh.visible) {
+      const hl = shotId === 'S10_SILENT_PHONE_2AM_HAND'
+        ? THREE.MathUtils.clamp((tSec - 18.7) / 1.1, 0.0, 1.0)
+        : 1.0;
+      s10BillsDossier.setHighlightProgress(hl);
+    }
+
+    // 3. S14 Heavenly Fajr Dawn Volumetric God-Rays over Janazah Kafan & Roses
+    const showFajrBeams = setChhat.visible && shotId === 'S14_JANAZAH_FAJR_INNA_LILLAHI' && loopRetS14 < 0.52;
+    s14FajrBeamA.mesh.visible = showFajrBeams;
+    s14FajrBeamB.mesh.visible = showFajrBeams;
+    if (showFajrBeams) {
+      const fFade = 1.0 - THREE.MathUtils.smoothstep(loopRetS14, 0.15, 0.52);
+      s14FajrBeamA.update(tSec, 0.38 * fFade);
+      s14FajrBeamB.update(tSec, 0.26 * fFade);
+    }
+
+    // 4. S03 Shaadi Puppet Stage Glowing Golden Marionette Tension Splines
+    for (let i = 0; i < shaadiPuppetRibbons.length; i++) {
+      shaadiPuppetRibbons[i].group.visible = setShaadi.visible;
+      if (setShaadi.visible) {
+        const p = THREE.MathUtils.clamp((tSec - 3.65 - i * 0.06) / 0.45, 0.25, 1.0);
+        shaadiPuppetRibbons[i].setProgress(p, tSec * 1.4);
+      }
+    }
+
+    // 5. S04 Fern Blueprint Erase Wave on SacrificedDreamsTrunk + Study Dossier + S11 Lamp Beam
+    if (setStudy.visible) {
+      const is3AM = shotId === 'S11_3AM_BILLS_HEAD_IN_HANDS';
+      s04StudyDossier.mesh.visible = !is3AM;
+      studyGodRay.mesh.visible = true;
+      studyGodRay.update(tSec, is3AM ? 0.38 : 0.26);
+      if (!is3AM) {
+        const bpU = THREE.MathUtils.clamp((tSec - 5.18) / 0.95, 0.0, 1.0);
+        // Sweep scanCoord downward so upper half of trunk turns into glowing cyan blueprint!
+        const scCoord = THREE.MathUtils.lerp(0.85, 0.06, bpU);
+        for (const m of dreamsScanMaterials) updateBlueprintScanWave(m, scCoord, true);
+        s04StudyDossier.setHighlightProgress(THREE.MathUtils.clamp((tSec - 5.25) / 0.75, 0.0, 1.0));
+      }
+    }
+
+    // 6. S05/S06 Zack D. Surgical Cross-Section on Clockwork Pillars + S06 Accusatory Ribbons
+    if (setClockwork.visible) {
+      const sliceU = THREE.MathUtils.clamp((tSec - 6.35) / 3.4, 0.0, 1.0);
+      const sliceC = THREE.MathUtils.lerp(-2.4, -0.55, sliceU);
+      for (const m of clockSliceMaterials) updateSurgicalCrossSection(m, { constant: sliceC, enabled: true });
+
+      const isPointing = shotId === 'S06_SHADOW_LOG_POINTING';
+      for (let i = 0; i < s06AccuseRibbons.length; i++) {
+        s06AccuseRibbons[i].group.visible = isPointing;
+        if (isPointing) {
+          const ap = THREE.MathUtils.clamp((tSec - 8.28 - i * 0.12) / 0.65, 0.0, 1.0);
+          s06AccuseRibbons[i].setProgress(ap, tSec * 1.3);
+        }
+      }
+    }
+
+    // 7. S08 Monolith Frame Blueprint Scan Wave + S09 Shatter-Core Golden Volumetric God-Ray
+    if (setVoronoi.visible) {
+      const vTrig = physBake.meta.voronoiShatter.triggerFrame;
+      const isPreShatter = shotId === 'S08_SMOKED_MIRROR_VACUUM';
+      const scanU = THREE.MathUtils.clamp((frame - 418) / Math.max(1, vTrig - 420), 0.0, 1.0);
+      for (const m of monolithFrameScanMats) {
+        updateBlueprintScanWave(m, isPreShatter ? THREE.MathUtils.lerp(0.15, 2.75, scanU) : 99.0, isPreShatter);
+      }
+      shatterGodRay.mesh.visible = frame >= vTrig;
+      if (shatterGodRay.mesh.visible) {
+        const gFade = THREE.MathUtils.smoothstep(frame, vTrig, vTrig + 10);
+        shatterGodRay.update(tSec, 0.56 * gFade);
+      }
+    }
   }
 
   /**

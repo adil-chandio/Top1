@@ -1218,15 +1218,15 @@ export function attachSkinnedCulturalGarments(actorOrChar, preset = 'elder') {
       waistcoat: '#3d2e24',   // Tailored deep walnut Sadri waistcoat
       shawl: '#5c3b24',       // Warm Kashmiri brown Pashmina chadar (toggled ON in S12 monsoon rain!)
       cap: '#2a231f',         // Traditional dark Karakuli Jinnah topi
-      beard: '#949ca8',       // Dignified silver-grey jawline beard & moustache
+      beard: '#8c8780',       // Dignified warm silver-charcoal jawline beard & moustache
       shoes: '#362013',       // Dark leather Peshawari chappal
       hemY: 0.34,
       flare: 1.0,
     },
     groom: {
-      kameez: '#5e1424',      // Regal royal-maroon velvet & zari-gold Sherwani!
+      kameez: '#dfd4be',      // Regal royal ivory-cream silk Sherwani!
       shalwar: '#d8ccb4',     // Crisp cream-gold Churidar Shalwar
-      waistcoat: '#7a5219',   // Antique zari-gold embroidered Sadri vest!
+      waistcoat: '#5e1424',   // Deep royal maroon velvet Jamawar Sadri vest (high contrast, zero skin-tone confusion!)
       shawl: null,
       turban: '#8c1d2c',      // Royal crimson & gold Pagri turban
       shoes: '#8a5a1e',       // Gold Khussa
@@ -1234,10 +1234,10 @@ export function attachSkinnedCulturalGarments(actorOrChar, preset = 'elder') {
       flare: 1.06,
     },
     bride: {
-      kameez: '#8f1526',      // Deep bridal crimson & zari-gold Choli & Lehenga
-      shalwar: '#7a1120',
-      waistcoat: '#9e6b1e',   // Rich zari-gold bridal bodice koti!
-      shawl: '#a61b2e',       // Hooded crimson bridal Dupatta veil
+      kameez: '#821222',      // Deep bridal crimson velvet Choli & Lehenga
+      shalwar: '#6e0e1c',
+      waistcoat: '#540a15',   // Rich deep maroon-crimson bridal bodice koti!
+      shawl: '#9e192b',       // Hooded crimson bridal Dupatta veil
       coverHead: true,
       shoes: '#9e6b24',
       hemY: 0.09,             // Ankle-length flared Bridal Lehenga!
@@ -1320,12 +1320,12 @@ export function attachSkinnedCulturalGarments(actorOrChar, preset = 'elder') {
     color: pal.kameez,
     normalMap: clothNorm,
     normalScale: 0.52,
-    specular: preset === 'groom' || preset === 'bride' ? '#ffd166' : '#2e2a25',
-    specPower: preset === 'groom' || preset === 'bride' ? 0.42 : 0.14,
-    sheen: 0.22,
+    specular: preset === 'groom' || preset === 'bride' ? '#7a5c2e' : '#2e2a25',
+    specPower: 0.16,
+    sheen: 0.24,
     sheenColor: preset === 'bride' ? '#ffd166' : '#f2eadc',
-    rimTint: preset === 'groom' || preset === 'bride' ? '#ffb703' : '#8da8d6',
-    rimStrength: 0.18,
+    rimTint: preset === 'groom' || preset === 'bride' ? '#ffb703' : '#c7bfb2',
+    rimStrength: 0.16,
   });
 
   // 1. Loose Pleated Shalwar (`+8.5mm` welded-normal shell over `[shortsMesh, bodyMesh]` legs & pelvis!)
@@ -1371,12 +1371,12 @@ export function attachSkinnedCulturalGarments(actorOrChar, preset = 'elder') {
       map: wcTex,
       normalMap: clothNorm,
       normalScale: 0.60,
-      specular: preset === 'groom' || preset === 'bride' ? '#ffd166' : '#4a3f37',
-      specPower: preset === 'groom' || preset === 'bride' ? 0.38 : 0.20,
+      specular: '#3d332a',
+      specPower: 0.16,
       sheen: 0.24,
       sheenColor: '#d9cbb8',
-      rimTint: '#8da8d6',
-      rimStrength: 0.18,
+      rimTint: '#bfb5a8',
+      rimStrength: 0.14,
     });
     const torsoBones = new Set(['Hips', 'Spine', 'Spine1', 'Spine2', 'LeftShoulder', 'RightShoulder']);
     // Front panel (`x >= -0.044`) + Back panel (`x <= -0.028`) mapped linearly with ZERO UV wrap jumps!
@@ -1454,12 +1454,12 @@ export function attachSkinnedCulturalGarments(actorOrChar, preset = 'elder') {
       color: pal.beard,
       normalMap: clothNorm,
       normalScale: 0.85,
-      specular: '#cbd5e1',
-      specPower: 0.14,
-      sheen: 0.24,
-      sheenColor: '#f1f5f9',
-      rimTint: '#cbd5e1',
-      rimStrength: 0.18,
+      specular: '#59554f',
+      specPower: 0.12,
+      sheen: 0.22,
+      sheenColor: '#e5ded3',
+      rimTint: '#d6cec2',
+      rimStrength: 0.14,
     });
     // Extract beard directly from `bodyMesh`'s Head jawline, chin & sideburns (`+2.2mm` welded normal offset) -> zero torus bump!
     beardMesh = extractSkinnedShellFromMeshes(

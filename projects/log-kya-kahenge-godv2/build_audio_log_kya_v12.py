@@ -43,6 +43,17 @@ from audio_spatial_v12 import (
     binaural_place_3d_clip,
     convolve_acoustic_space,
 )
+from audio_singularity_v14 import (
+    cinematic_sub_braam_horn,
+    crisp_mechanical_ratchet_click,
+    crystalline_shatter_burst,
+    heartbeat_tempo_grid,
+    hyper_speed_ramp_whoosh,
+    metallic_blade_shing,
+    neural_heartbeat_thump,
+    reverse_suction_vacuum_drop,
+    tactile_paper_dossier_snap,
+)
 
 RAW_DIR = "/tmp/log_kya_kahenge_v12/raw_vo"
 OUT_DIR = "/tmp/log_kya_kahenge_v12"
@@ -306,7 +317,9 @@ def main() -> None:
     # 4-ACT EMOTIONAL SCORE (D Minor: D2=73.42, A2=110.0, F3=174.61, G3=196.0, Bb2=116.54)
     # =========================================================================
 
-    # Act I (0 .. L02 end): Nostalgic twilight cello + distant muffled shaadi shehnai memory + acoustic plucks
+    # Act I (0 .. L02 end): Nostalgic twilight cello + V14.0 Sub-Braam Hook + distant muffled shaadi shehnai memory + plucks
+    place_clip(impact_bus, cinematic_sub_braam_horn(duration_s=1.45, f0_hz=55.0), 0.12, gain=0.40)
+    place_clip(foley_bus, hyper_speed_ramp_whoosh(duration_s=0.34, pan_start=-0.65, pan_end=0.45), 0.86, gain=0.22)
     place_clip(score_bus, synth_bowed_warm_cello_pad(73.42, dur_s=L["L02_SHAADI_ZINDAGI"]["t1"]), 0.0, gain=0.34)
     place_clip(
         score_bus,
@@ -319,14 +332,29 @@ def main() -> None:
         hz = pluck_notes_a1[pi % len(pluck_notes_a1)]
         place_clip(score_bus, synth_karplus_strong_pluck(hz, dur_s=1.35, pan=(-0.22 if pi % 2 == 0 else 0.22), seed=20 + pi), float(t_pl), gain=0.20)
 
-    # Act II (L03 .. VAC1): Suspense cello fifth + Shepard suction into Vacuum 1
+    # Act II (L03 .. VAC1): Suspense cello fifth + Accelerating Neural Heartbeat + Reverse-Suction into Vacuum 1!
     act2_dur = max(1.5, VAC1_T0 - L["L03_AGAR_SAWAL_KAROGE"]["t0"])
     place_clip(score_bus, synth_bowed_warm_cello_pad(110.00, dur_s=act2_dur), L["L03_AGAR_SAWAL_KAROGE"]["t0"], gain=0.32)
-    place_clip(impact_bus, synth_shepard_suction_into_vacuum(dur_s=0.68, seed=1204), max(0.1, VAC1_T0 - 0.70), gain=0.46)
+    hb_grid = heartbeat_tempo_grid(act2_dur, bpm_start=66.0, bpm_peak=108.0, peak_at_ratio=0.92)
+    hb_single = neural_heartbeat_thump(bpm=82.0, beats=1, f_lub_hz=52.0, sr=SR)
+    for bt in hb_grid:
+        t_abs = L["L03_AGAR_SAWAL_KAROGE"]["t0"] + bt
+        if t_abs < VAC1_T0 - 0.32:
+            binaural_place_3d_clip(impact_bus, hb_single, t_abs, pos_xyz=(0.0, -0.1, -0.8), gain=0.30, sr=SR)
 
-    # Act III (L05 .. VAC2): Shattered Truth — Deep D1/Bb1 cello grief progression + sparse lonely piano/guitar harmonics
+    place_clip(
+        impact_bus,
+        reverse_suction_vacuum_drop(riser_s=0.68, silence_hold_s=max(0.05, VAC1_T1 - VAC1_T0), f_base_hz=122.0, sr=SR),
+        max(0.1, VAC1_T0 - 0.68),
+        gain=0.48,
+    )
+
+    # Act III (L05 .. VAC2): Shattered Truth — V14.0 Sub-Braam + Crystalline Shatter + Blade Shing + D1/Bb1 grief chords!
     shatter_t = round(L["L05_KOI_KUCH_NAHI"]["t0"] + 0.04, 3)
-    place_clip(impact_bus, synth_clean_sub_impact(dur_s=1.18, root_hz=36.71), shatter_t, gain=0.58)
+    place_clip(impact_bus, synth_clean_sub_impact(dur_s=1.18, root_hz=36.71), shatter_t, gain=0.52)
+    place_clip(impact_bus, cinematic_sub_braam_horn(duration_s=1.80, f0_hz=49.0), shatter_t, gain=0.46)
+    binaural_place_3d_clip(foley_bus, crystalline_shatter_burst(duration_s=0.72, n_shards=22, sr=SR), shatter_t + 0.02, pos_xyz=(0.25, 0.35, -1.2), gain=0.36, sr=SR)
+    binaural_place_3d_clip(foley_bus, metallic_blade_shing(duration_s=0.48, f_root_hz=1320.0, sr=SR), shatter_t + 0.01, pos_xyz=(-0.3, 0.4, -1.1), gain=0.20, sr=SR)
 
     grief_chords = [
         (L["L05_KOI_KUCH_NAHI"]["t0"], L["L06_TU_KESA_HA"]["t0"] - L["L05_KOI_KUCH_NAHI"]["t0"], 73.42),
@@ -397,6 +425,14 @@ def main() -> None:
         binaural_place_3d_clip(foley_bus, synth_heavy_stone_burden_thud(76.0), stone_drop_t, pos_xyz=(-0.65, -0.4, -1.5), gain=0.32, sr=SR)
         binaural_place_3d_clip(foley_bus, synth_heavy_stone_burden_thud(88.0), stone_drop_t + 0.62, pos_xyz=(0.65, -0.4, -1.5), gain=0.28, sr=SR)
 
+    # 2b. V14.0 SINGULARITY Precision Foley (Marionette Ratchet, 3D Dossier Snaps, Z-Portal & 35mm Film-Burn Whooshes!)
+    w_l02_ref = words_by_line["L02_SHAADI_ZINDAGI"]
+    binaural_place_3d_clip(foley_bus, crisp_mechanical_ratchet_click(n_clicks=2, spacing_s=0.06, metallic=0.6, sr=SR), L["L02_SHAADI_ZINDAGI"]["t0"] + 0.12, pos_xyz=(0.0, 0.9, -1.2), gain=0.22, sr=SR)
+    binaural_place_3d_clip(foley_bus, tactile_paper_dossier_snap(duration_s=0.19, sr=SR), w_l02_ref[3]["t0"] + 0.08, pos_xyz=(0.28, -0.1, -1.1), gain=0.25, sr=SR)
+    place_clip(foley_bus, hyper_speed_ramp_whoosh(duration_s=0.32, pan_start=-0.75, pan_end=0.75, sr=SR), w_l02_ref[6]["t0"] - 0.16, gain=0.24)
+    binaural_place_3d_clip(foley_bus, tactile_paper_dossier_snap(duration_s=0.20, sr=SR, seed=1499), L["L06_TU_KESA_HA"]["t0"] + 0.14, pos_xyz=(-0.32, -0.2, -0.9), gain=0.26, sr=SR)
+    place_clip(foley_bus, hyper_speed_ramp_whoosh(duration_s=0.34, pan_start=0.75, pan_end=-0.75, sr=SR, seed=1488), L["L07_KIS_TENSION_ME"]["t0"] - 0.18, gain=0.24)
+
     # 3. Discrete 3D Raindrops on Terracotta Veranda Puddles across lonely dusk acts (zero broadband static!)
     rng_rain = np.random.default_rng(1212)
     t_r = 0.25
@@ -430,7 +466,7 @@ def main() -> None:
     for bus in (vo_bus, score_bus, foley_bus, impact_bus, sub_air_bus):
         apply_vacuum_window(bus, VAC2_T0, VAC2_T1)
 
-    impact_bus = signal.sosfilt(sos_silk, np.tanh((impact_bus * 0.68) / 0.35) * 0.35, axis=0).astype(np.float32)
+    impact_bus = signal.sosfilt(sos_silk, np.tanh((impact_bus * 0.48) / 0.28) * 0.28, axis=0).astype(np.float32)
     sub_air_bus = signal.sosfilt(sos_silk, sub_air_bus * 0.14, axis=0).astype(np.float32)
 
     master_wav = f"{OUT_DIR}/master_mix_log_kya_v12.wav"
@@ -443,8 +479,8 @@ def main() -> None:
         line_timings=line_timings,
         vacuum_window_s=(VAC1_T0, VAC1_T1),
         out_wav=master_wav,
-        target_lufs=-14.2,
-        target_tp=-1.5,
+        target_lufs=-14.15,
+        target_tp=-1.35,
     )
 
     # Zero-enforce VAC2 on final mastered WAV too & fade loop seam [0..45ms] and [end-60ms..end] so frame 0/N-1 audio env = 0!
