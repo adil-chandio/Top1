@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Kaggle GPU kernel: fine-tune an RVC v2 voice model from a consented voice.
 
-The consented audio arrives INSIDE this (private) kernel as a base64 payload —
-never committed to the public Top1 repo, never uploaded to any public dataset.
-Pipeline: decode -> ffmpeg -> clean (mono/70 Hz HPF/-1 dBFS peak) -> RVC v2
+Voice arrives via a PRIVATE Kaggle dataset attached to this kernel, mounted at
+/kaggle/input/<dataset-slug>/. Nothing audio-derived is embedded in this source
+file (GitHub SaveKernel rejects large payloads with HTTP 400) and nothing is
+committed to the public Top1 repo.
+Pipeline: ffmpeg decode -> clean (mono/70 Hz HPF/-1 dBFS peak) -> RVC v2
 preprocess / f0 / HuBERT / train / index -> outputs in /kaggle/working.
 """
-import base64
 import glob
 import json
 import os
@@ -14,7 +15,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-VOICE_B64 = "__VOICE_B64__"
 TOTAL_EPOCHS = int(os.environ.get("RVC_TOTAL_EPOCHS", "60"))
 SAVE_EVERY   = int(os.environ.get("RVC_SAVE_EVERY", "15"))
 BATCH_SIZE   = int(os.environ.get("RVC_BATCH_SIZE", "8"))
@@ -31,17 +31,22 @@ def run(cmd, check=True, cwd=None, env=None):
         raise SystemExit(f"command failed ({r.returncode}): {cmd}")
     return r
 
-def decode_voice():
-    WORK.mkdir(parents=True, exist_ok=True)
-    audio_in = Path("/tmp/voice.mp3")
-    audio_in.write_bytes(base64.b64decode(VOICE_B64))
-    print("voice bytes:", audio_in.stat().st_size, flush=True)
-    run("ffmpeg -y -loglevel error -i /tmp/voice.mp3 -ar 44100 -ac 2 /tmp/voice-raw.wav")
+def prepare_voice():
+    hits = []
+    for ext in ("*.wav", "*.mp3", "*.m4a", "*.aac", "*.flac", "*.ogg"):
+        hits += glob.glob(f"/kaggle/input/**/{ext}", recursive=True)
+    if not hits:
+        return None, "no audio under /kaggle/input"
+    src = sorted(hits, key=lambda p: os.path.getsize(p), reverse=True)[0]
+    print(f"voice source: {src} ({os.path.getsize(src)/1e6:.2f} MB) from {len(hits)} file(s)", flush=True)
+    run(f'ffmpeg -y -loglevel error -i "{src}" -ar 44100 -ac 2 /tmp/voice-raw.wav')
     run("python -m pip install --no-cache-dir -q numpy scipy soundfile")
-    clean = '''
+    clean = f'''
+import os
 import numpy as np, soundfile as sf
 from scipy import signal
-import os
+WORK = "{WORK}"
+os.makedirs(WORK, exist_ok=True)
 x, sr = sf.read("/tmp/voice-raw.wav", always_2d=True)
 mono = x.mean(axis=1)
 sos = signal.butter(4, 70, "highpass", fs=sr, output="sos")
@@ -49,17 +54,18 @@ y = signal.sosfilt(sos, mono)
 peak = float(np.max(np.abs(y)))
 if peak > 0:
     y = y * (10 ** (-1 / 20) / peak)
-WORK = "/kaggle/working/voice-dataset"
-os.makedirs(WORK, exist_ok=True)
 sf.write(WORK + "/monarch-voice-clean.wav", (y * 32767).astype(np.int16), sr, subtype="PCM_16")
 print("clean wav written, samples =", len(y))
 '''
     run([sys.executable, "-c", clean])
+    return WORK, None
 
 def main():
     run("nvidia-smi")
-    decode_voice()
-    print("voice dataset ready:", os.listdir(WORK), flush=True)
+    work, err = prepare_voice()
+    if err:
+        raise SystemExit(f"FATAL: {err}")
+    print("voice dataset ready:", os.listdir(work), flush=True)
 
     os.chdir("/kaggle/working")
     run("git clone --depth 1 https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI")
