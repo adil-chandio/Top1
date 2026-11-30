@@ -76,13 +76,18 @@ def main():
     run("python -m pip install --no-cache-dir "
         "'numpy<2' scipy soundfile librosa praat-parselmouth scikit-learn faiss-cpu "
         "ffmpeg-python 'transformers>=4.49,<5' tensorboard PyYAML tqdm")
-    run("python -m pip install --no-cache-dir --upgrade 'huggingface_hub[hf_xet]'")
-
     assets = REPO / "assets"
-    run(f"hf download lj1995/VoiceConversionWebUI --revision main --include 'hubert_base/*' --local-dir {assets}")
-    run(f"hf download lj1995/VoiceConversionWebUI rmvpe.pt --revision main --local-dir {assets}/rmvpe")
-    run(f"hf download lj1995/VoiceConversionWebUI --revision main --include 'pretrained/*' 'pretrained_v2/*' --local-dir {assets}")
-    run(f"hf download lj1995/VoiceConversionWebUI mute.zip --revision main --local-dir {REPO}/.model-downloads")
+    # Use the python API: the `hf` CLI mis-parses a second --include pattern as
+    # a positional filename (v14 kernel died on 'pretrained_v2/%2A' 404).
+    run(f"""python - <<'PY'
+from huggingface_hub import snapshot_download
+common = dict(revision="main", repo_type="model")
+snapshot_download('lj1995/VoiceConversionWebUI', allow_patterns=['hubert_base/*'], local_dir='{assets}', **common)
+snapshot_download('lj1995/VoiceConversionWebUI', allow_patterns=['rmvpe.pt'], local_dir='{assets}/rmvpe', **common)
+snapshot_download('lj1995/VoiceConversionWebUI', allow_patterns=['pretrained/*', 'pretrained_v2/*'], local_dir='{assets}', **common)
+snapshot_download('lj1995/VoiceConversionWebUI', allow_patterns=['mute.zip'], local_dir='{REPO}/.model-downloads', **common)
+print('assets downloaded', flush=True)
+PY""")
     run(f"python -m zipfile -e {REPO}/.model-downloads/mute.zip {REPO}/logs")
 
     run(f'python train/preprocess.py "{WORK}" {SAMPLE_RATE} 4 logs/{EXP} True 3.7', cwd=REPO)
