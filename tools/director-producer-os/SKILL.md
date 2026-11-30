@@ -71,3 +71,4 @@ Whenever the user gives **any** script or topic in a new chat, translate every s
 - `references/07-v10-5-hybrid-3d-master-nle-and-kinetic-typography.md`
 - `references/08-god-v2-hdr-gtao-sss-voronoi-binaural-and-arabic-calligraphy.md`
 - `references/09-v13-invincible-biomechanics-ik-garments-camera-physics-and-color-science.md`
+- `references/10-v13-neuro-cinematic-retention-psychology-and-metaphor-dna.md` *(Mandatory First-Principles Script Deconstruction, `0%` Template Reuse Law, Bespoke Stateful Metaphor DNA, `<= 1.8s` Scroll-Paralysis Cold Open, Every-`2.5s` Visual Escalation Cadence, `1:1` Clause-to-3D-Action Sync & 8-Point Zero-Flaw Adversarial Checklist)*
