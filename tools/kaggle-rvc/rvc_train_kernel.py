@@ -90,7 +90,7 @@ def main():
     run(f"python train/train.py -e {EXP} -sr 40k -f0 1 -bs {BATCH_SIZE} -g 0 "
         f"-te {TOTAL_EPOCHS} -se {SAVE_EVERY} "
         f"-pg assets/pretrained_v2/f0G40k.pth -pd assets/pretrained_v2/f0D40k.pth "
-        f"-l 1 -c 0 -sw 1 -v v2", cwd=REPO)
+        f"-l 1 -c 0 -sw 0 -v v2", cwd=REPO)
     run(f"python train/train_index.py {EXP} v2 assets/indices 4 auto", cwd=REPO)
 
     import glob as g

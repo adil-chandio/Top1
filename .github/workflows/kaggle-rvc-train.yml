@@ -137,9 +137,8 @@ jobs:
             esac
             sleep 20
           done
-          echo "::group::kernel log tail"
           kaggle kernels output "$REF" -p /tmp/rvc-out 2>&1 | tail -n 20 || true
-          python3 - <<'PY'
+          python3 - <<'PY' > /tmp/kernel-tail.txt
           import glob, json
           for p in glob.glob('/tmp/rvc-out/*.log'):
               try:
@@ -147,9 +146,12 @@ jobs:
                   blob = ''.join(str(i.get('data', '')) for i in items if isinstance(i, dict))
               except Exception:
                   blob = open(p, errors='ignore').read()
-              print('\n'.join([l for l in blob.splitlines() if l.strip()][-80:]))
+              lines = [l for l in blob.splitlines() if l.strip() and 'NbConvertApp' not in l]
+              print('\n'.join(lines[-50:]))
           PY
-          echo "::endgroup::"
+          cat /tmp/kernel-tail.txt
+          TAIL=$(tail -c 3200 /tmp/kernel-tail.txt | tr '\n' ' ')
+          echo "::error::kernel tail: $TAIL"
           exit 1
 
       - name: Report
