@@ -123,11 +123,12 @@ jobs:
       - name: Push kernel and wait for GPU
         id: gpu
         run: |
-          set -uo pipefail
+          set +e
           REF="${KAGGLE_USERNAME}/${KERNEL_SLUG_PREFIX}-${{ github.run_number }}"
           echo "::notice::pushing ${REF}"
-          OUT=$(kaggle kernels push -p /tmp/rvc-kernel 2>&1); echo "$OUT"
-          if echo "$OUT" | grep -qi "error"; then echo "::error::push says: $OUT"; exit 1; fi
+          OUT=$(kaggle kernels push -p /tmp/rvc-kernel 2>&1); PUSH_RC=$?
+          echo "push rc=$PUSH_RC output: $OUT"
+          if [ "$PUSH_RC" -ne 0 ] || echo "$OUT" | grep -qi "error"; then echo "::error::push failed rc=$PUSH_RC: $OUT"; exit 1; fi
           FIRST=$(kaggle kernels status "$REF" 2>&1 || true)
           echo "::notice::status after push: $FIRST"
           for i in $(seq 1 210); do
