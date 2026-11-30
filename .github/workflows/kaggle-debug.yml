@@ -2,6 +2,11 @@ name: Kaggle debug probe (manual only)
 
 on:
   workflow_dispatch:
+    inputs:
+      kernel_ref:
+        description: "Kernel ref to inspect, e.g. compali/monarch-rvc-train-13"
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -25,27 +30,15 @@ jobs:
         env:
           COMPALI: ${{ secrets.COMPALI }}
         run: python tools/kaggle-rvc/resolve_creds.py
-      - name: Probe CLI behavior
+      - name: Kernel status + output snapshot
         run: |
           set +e
-          mkdir -p /tmp/probe
-          printf 'Monarch CI probe -- safe to delete.\n' > /tmp/probe/readme.txt
-          printf '{"id": "%s/monarch-voice-probe", "title": "Monarch Voice Probe", "licenses": [{"name": "CC0-1.0"}]}\n' "$KAGGLE_USERNAME" > /tmp/probe/dataset-metadata.json
-          echo "=== help ===" | tee /tmp/probe.log
-          kaggle datasets create --help >>/tmp/probe.log 2>&1
-          echo "=== list rc? ===" | tee -a /tmp/probe.log
-          OUT=$(kaggle datasets list --mine -v 2>&1); RC=$?; printf 'list rc=%s bytes=%s\n%s\n' "$RC" "${#OUT}" "$OUT" >>/tmp/probe.log 2>&1
-          echo "=== create ===" | tee -a /tmp/probe.log
-          OUT=$(kaggle datasets create -p /tmp/probe 2>&1); RC=$?; printf 'create rc=%s bytes=%s\n' "$RC" "${#OUT}" >>/tmp/probe.log
-          printf 'create out: %s\n' "$(echo "$OUT" | head -c 2000)" >>/tmp/probe.log
-          echo "=== annotate head ===" | tee -a /tmp/probe.log
-          echo "::error::probe bytes=${#OUT} rc=$RC: [$(echo "$OUT" | tr '\n' ' ' | head -c 90)]"
-          echo "::error::probe end: [$(echo "$OUT" | tr '\n' ' ' | tail -c 90)]"
-          echo "::error::list_out: [$(kaggle datasets list --mine 2>&1 | tr '\n' ' ' | head -c 200)]"
+          REF="${{ inputs.kernel_ref }}"
+          S=$(kaggle kernels status "$REF" 2>&1 || true)
+          echo "::error::status: $(echo "$S" | tr '\n' ' ' | head -c 110)"
+          ls -la /tmp/kout 2>/dev/null || true
+          rm -rf /tmp/kout && kaggle kernels output "$REF" -p /tmp/kout >>/tmp/kout.log 2>&1 || true
+          echo "::error::output cmd: $(cat /tmp/kout.log | tr '\n' ' ' | head -c 110)"
+          echo "::error::files: $(ls /tmp/kout 2>&1 | tr '\n' ' ' | head -c 110)"
+          python3 tools/kaggle-rvc/dump_kernel_log.py /tmp/kout/*.log 2>&1 | head -c 400
           exit 1
-      - name: Cleanup probe dataset if it was created
-        if: always()
-        run: |
-          set +e
-          kaggle datasets delete "${KAGGLE_USERNAME}/monarch-voice-probe" --yes >>/tmp/probe.log 2>&1 || true
-          echo "cleanup attempted rc=$?"
