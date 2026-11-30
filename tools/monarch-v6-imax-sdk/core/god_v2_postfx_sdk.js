@@ -184,7 +184,8 @@ export function createDepthOccluded3DTitleGodV2(renderer, opts = {}) {
         }
         float a = tx.a * uOpacity * vis;
         if (a < 0.01) discard;
-        gl_FragColor = vec4(tx.rgb, a);
+        vec3 linTxt = pow(max(tx.rgb, vec3(0.0)), vec3(2.2)) * 0.82;
+        gl_FragColor = vec4(linTxt, a);
       }
     `,
   });
@@ -195,10 +196,11 @@ export function createDepthOccluded3DTitleGodV2(renderer, opts = {}) {
   return { mesh, mat, setText };
 }
 
-export function createGodV2CinemaComposer(renderer, width, height) {
+export function createGodV2CinemaComposer(renderer, width, height, composerOpts = {}) {
   const gl = renderer.getContext();
   const canHalfFloat = !!(gl && gl.getExtension('EXT_color_buffer_float'));
   const rtType = canHalfFloat ? THREE.HalfFloatType : THREE.UnsignedByteType;
+  const isLinearHdr = (composerOpts.linearHdrScene !== false && canHalfFloat) ? 1.0 : 0.0;
 
   function makeSceneRT() {
     return new THREE.WebGLRenderTarget(width, height, {
@@ -488,7 +490,7 @@ export function createGodV2CinemaComposer(renderer, width, height) {
     uniforms: {
       tInput: { value: rtTransition.texture },
       uTexel: { value: new THREE.Vector2(1.0 / bw, 1.0 / bh) },
-      uIsLinearHdr: { value: canHalfFloat ? 1.0 : 0.0 },
+      uIsLinearHdr: { value: isLinearHdr },
     },
     vertexShader: vertCommon,
     fragmentShader: `
@@ -500,8 +502,10 @@ export function createGodV2CinemaComposer(renderer, width, height) {
         vec3 s = max(vec3(0.0), texture2D(tInput, clamp(uv, 0.001, 0.999)).rgb);
         vec3 lin = (uIsLinearHdr > 0.5) ? s : (s * s);
         float lum = dot(lin, vec3(0.2126, 0.7152, 0.0722));
-        float knee = smoothstep(0.38, 1.05, lum);
-        return min(lin * knee, vec3(6.0));
+        float knee = (uIsLinearHdr > 0.5)
+          ? smoothstep(1.02, 2.65, lum)
+          : smoothstep(0.55, 1.35, lum);
+        return min(lin * knee, vec3(5.0));
       }
       void main() {
         float dx = uTexel.x * 2.45;
@@ -565,7 +569,7 @@ export function createGodV2CinemaComposer(renderer, width, height) {
       uRainAmount: { value: 0.0 },
       uWarmMemoryMix: { value: 0.0 },
       uScopeCrop: { value: 0.0 },
-      uIsLinearHdr: { value: canHalfFloat ? 1.0 : 0.0 },
+      uIsLinearHdr: { value: isLinearHdr },
     },
     vertexShader: vertCommon,
     fragmentShader: `
@@ -599,7 +603,7 @@ export function createGodV2CinemaComposer(renderer, width, height) {
 
       vec3 decodeLin(vec3 s) {
         vec3 c = max(vec3(0.0), s);
-        return (uIsLinearHdr > 0.5) ? (c * c) : (c * c);
+        return (uIsLinearHdr > 0.5) ? c : (c * c);
       }
 
       vec3 acesFilm(vec3 x) {

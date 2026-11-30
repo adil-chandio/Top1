@@ -723,14 +723,14 @@ def build_04_clockwork_and_scale():
 # =============================================================================
 def build_05_voronoi_monolith_36_shards():
     """
-    Slices a sleek `1.44m x 2.52m x 0.12m` dark smoked-obsidian mirror (`z in [-0.06, +0.06]`)
+    Slices a razor-thin `1.44m x 2.52m x 0.032m` optical smoked-silver mirror (`z in [-0.016, +0.016]`)
     into 36 mathematically exact interlocking 3D Voronoi glass shards (`HalfspaceIntersection`),
-    framed by a carved brass mirror border (`MirrorBrassFrame`)!
+    framed by a sleek architectural brushed-brass mirror border (`MirrorBrassFrame`)!
     """
     rng = np.random.default_rng(1206)
     xmin, xmax = -0.72, 0.72
     ymin, ymax = 0.22, 2.74
-    zmin, zmax = -0.06, 0.06
+    zmin, zmax = -0.016, 0.016
 
     seeds = []
     xs = np.linspace(xmin + 0.18, xmax - 0.18, 4)
@@ -739,7 +739,7 @@ def build_05_voronoi_monolith_36_shards():
         for iy, sy in enumerate(ys):
             jx = float(rng.uniform(-0.08, 0.08))
             jy = float(rng.uniform(-0.07, 0.07))
-            jz = float(rng.uniform(-0.018, 0.018))
+            jz = float(rng.uniform(-0.005, 0.005))
             seeds.append([sx + jx, sy + jy, jz])
     seeds = np.array(seeds, dtype=np.float64)  # 4 x 9 = 36 thin razor glass shards!
 
@@ -822,18 +822,18 @@ def build_05_voronoi_monolith_36_shards():
             )
         )
 
-    # Standing carved brass outer mirror frame (`MirrorBrassFrame`) + stepped basalt plinth
+    # Standing sleek architectural brass outer mirror frame (`MirrorBrassFrame`) + stepped basalt plinth
     fr_parts = []
-    for fx in (-0.77, 0.77):
-        fp = make_beveled_box(0.085, 2.62, 0.16, bevel=0.015, center=(fx, 1.49, 0.0))
+    for fx in (-0.755, 0.755):
+        fp = make_beveled_box(0.055, 2.58, 0.065, bevel=0.008, center=(fx, 1.48, 0.0))
         fr_parts.append((fp[0], fp[1], fp[3]))
-    ft = make_beveled_box(1.66, 0.10, 0.18, bevel=0.018, center=(0.0, 2.79, 0.0))
+    ft = make_beveled_box(1.58, 0.065, 0.075, bevel=0.010, center=(0.0, 2.77, 0.0))
     fr_parts.append((ft[0], ft[1], ft[3]))
     fv, ff, fn, fuv = combine_meshes(fr_parts)
     nodes.append(make_node("MirrorBrassFrame", fv, ff, fn, fuv, "BrassShardMat", [0.68, 0.48, 0.18, 1.0], metallic=0.88, roughness=0.26, ground_y=0.0))
 
-    pl_v, pl_f, pl_n, pl_uv = make_beveled_box(1.92, 0.22, 0.68, bevel=0.025, center=(0.0, 0.11, 0.0))
-    nodes.append(make_node("MonolithPlinth", pl_v, pl_f, pl_n, pl_uv, "BasaltPlinthMat", [0.11, 0.13, 0.17, 1.0], metallic=0.15, roughness=0.72, ground_y=0.0))
+    pl_v, pl_f, pl_n, pl_uv = make_beveled_box(1.88, 0.18, 0.52, bevel=0.020, center=(0.0, 0.09, 0.0))
+    nodes.append(make_node("MonolithPlinth", pl_v, pl_f, pl_n, pl_uv, "BasaltPlinthMat", [0.09, 0.11, 0.14, 1.0], metallic=0.18, roughness=0.58, ground_y=0.0))
 
     with open(os.path.join(OUT_DIR, "voronoi_rest_poses.json"), "w", encoding="utf-8") as fh:
         json.dump({"shards": shard_meta}, fh, indent=2)
@@ -907,14 +907,47 @@ def build_06_phone_chairs_spectacles():
 # =============================================================================
 def build_07_burden_stones_and_crowd():
     nodes = []
+    rng_s = np.random.default_rng(707)
     for si in range(6):
-        def stone_sdf(X, Y, Z, seed_i=si):
-            d = sdf_ellipsoid(X, Y, Z, 0.0, 0.0, 0.0, 0.14, 0.10, 0.13)
-            facet = 0.018 * np.sin(X * 26.0 + seed_i * 1.7) * np.cos(Y * 29.0 - seed_i) + 0.012 * np.cos(Z * 31.0 + seed_i * 2.3)
-            return d + facet
-
-        sv, sf_i, sn, suv = extract_sdf_mesh((-0.19, -0.15, -0.18), (0.19, 0.15, 0.18), (40, 36, 40), stone_sdf, smooth_iters=3)
-        nodes.append(make_node(f"BurdenStone_{si:02d}", sv, sf_i, sn, suv, "HeavyBasaltMat", [0.15, 0.16, 0.19, 1.0], metallic=0.08, roughness=0.86))
+        # Sharp cleaved polyhedral basalt/obsidian boulder (24 geological fracture planes -> crisp flat facets!)
+        dirs = rng_s.normal(size=(24, 3))
+        dirs /= np.linalg.norm(dirs, axis=1, keepdims=True)
+        # Flatten slightly along Y like real quarried slate/basalt slabs
+        radii = np.array([0.135, 0.095, 0.125], dtype=np.float64) * rng_s.uniform(0.84, 1.16, size=(24, 3))
+        dists = np.linalg.norm(dirs * radii, axis=1)
+        hs = np.hstack([dirs, -dists[:, None]])
+        hs_int = HalfspaceIntersection(hs, np.zeros(3, dtype=np.float64))
+        pts = hs_int.intersections
+        hull = ConvexHull(pts)
+        tv, tn, tuv, tf = [], [], [], []
+        for simp in hull.simplices:
+            p0, p1, p2 = pts[simp[0]], pts[simp[1]], pts[simp[2]]
+            fn = np.cross(p1 - p0, p2 - p0)
+            fl = np.linalg.norm(fn)
+            if fl < 1e-9:
+                continue
+            fn /= fl
+            if np.dot(fn, (p0 + p1 + p2) / 3.0) < 0.0:
+                p1, p2 = p2, p1
+                fn = -fn
+            b = len(tv)
+            tv.extend([p0, p1, p2])
+            tn.extend([fn, fn, fn])
+            tuv.extend([[p0[0] * 3 + 0.5, p0[2] * 3 + 0.5], [p1[0] * 3 + 0.5, p1[2] * 3 + 0.5], [p2[0] * 3 + 0.5, p2[2] * 3 + 0.5]])
+            tf.append([b, b + 1, b + 2])
+        nodes.append(
+            make_node(
+                f"BurdenStone_{si:02d}",
+                np.array(tv, dtype=np.float32),
+                np.array(tf, dtype=np.uint32),
+                np.array(tn, dtype=np.float32),
+                np.array(tuv, dtype=np.float32),
+                "HeavyBasaltMat",
+                [0.10, 0.11, 0.14, 1.0],
+                metallic=0.14,
+                roughness=0.68,
+            )
+        )
 
     # Warm glowing architectural window frames for distant neighborhood apartments (`z = -9.0..-10.5m`)
     win_parts = []
