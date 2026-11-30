@@ -2105,6 +2105,17 @@ export function createTabahiDirectorV10(world, camera, timeline) {
       bolusNorm: st.norm,
       shake: cam.shake,
       motionVec: { x: motionVec.x, y: motionVec.y },
+      // Focal plane measured from the camera to the point the shot is actually
+      // looking at, not a guessed constant. DoF that is not keyed to the subject
+      // is just a blur filter, and it lands on the wrong thing.
+      focusDist: (shot && shot.target) ? camera.position.distanceTo(shot.target) : camera.position.length(),
+      // Depth of field band. A macro on a nostril has to fall off within
+      // centimetres or the room stays sharp and the frame reads flat; a
+      // monument wide has to hold the whole coil or the animal dissolves.
+      dofRange: (bid.startsWith('B04') || bid.startsWith('B05')) ? 0.34
+              : (bid.startsWith('B12') || bid.startsWith('B13') || bid.startsWith('B16')) ? 0.20
+              : (bid.startsWith('B01') || bid.startsWith('B15')) ? 1.60
+              : 0.72,
     };
   }
 

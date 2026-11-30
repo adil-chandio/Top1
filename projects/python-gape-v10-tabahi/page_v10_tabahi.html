@@ -13,7 +13,8 @@
 import * as THREE from 'three';
 import {
   loadVerifiedCinemaFonts,
-  createHdrPostPipelineV9,
+  createUltraOpticalPassV8,
+  createRaymarchedChaosVolumeV8,
   createGpuHudCompositor,
   assertSafeLatinGlyphs,
 } from '/tools/monarch-v6-imax-sdk/index.js';
@@ -58,15 +59,48 @@ const camera = new THREE.PerspectiveCamera(40.0, RENDER_W / RENDER_H, 0.012, 120
 const world = await createPythonTabahiWorldV10(renderer, timeline);
 const director = createTabahiDirectorV10(world, camera, timeline);
 
-const hdrPost = createHdrPostPipelineV9(renderer, world.scene, camera, {
-  width: RENDER_W,
-  height: RENDER_H,
-  enableAO: true,
-  aoRadius: 0.22,
-  aoIntensity: 2.4,
-  bloomIntensity: 0.42,
-  bloomThreshold: 0.80,
+// ============================================================================
+// MONARCH ULTRA OPTICAL PASS — activated.
+//
+// The previous pipeline was `createHdrPostPipelineV9`, whose entire render
+// entry point is `composer.render(dt)`. It has no depth-of-field, no motion
+// blur, no exposure or look control — so every parameter this page was passing
+// (`focusDist`, `dofRange`, `maxBlur`, `motionVec`, `exposure`, `look`) was
+// being thrown away in silence. The film had bloom, AO, AgX and vignette and
+// nothing else, which is exactly why a whip pan landed as a teleport and why
+// flat macro frames had no separation between subject and room.
+//
+// `createUltraOpticalPassV8` is the SDK's real cinema stack:
+//   * HalfFloat linear HDR target (highlights survive to 65,504 before AgX)
+//   * Vogel-spiral depth-of-field bokeh driven by the actual depth buffer
+//   * anamorphic bloom with a knee
+//   * 180-degree-shutter motion blur from a real motion vector
+//   * AgX / AgX-Punchy / AgX-Golden / ACES display transforms
+//   * interleaved-gradient grain, loop-safe
+//   * `addPreOpticPass()` so 3D volumetrics composite in linear light BEFORE
+//     the depth of field — fog that is not blurred is fog painted on top.
+// ============================================================================
+const optical = createUltraOpticalPassV8(renderer, RENDER_W, RENDER_H, {
+  renderScale: 1.0,
+  look: 'agx_golden',
+  bloomThreshold: 0.72,
+  bloomKnee: 0.55,
 });
+
+// Raymarched volumetric haze rising off the mud bank. V8 ships this whole
+// system and V8/V9/V10 had never once turned it on. A constrictor killing a
+// deer on a riverbank happens in air, and the air was missing from every frame.
+const chaosVolume = createRaymarchedChaosVolumeV8({
+  preset: 'turbidity_mudslide',
+  boxMin: new THREE.Vector3(-2.6, -0.10, -2.6),
+  boxMax: new THREE.Vector3(2.6, 1.05, 2.6),
+  sunDir: new THREE.Vector3(0.52, 0.34, -0.78).normalize(),
+  densityGain: 0.052,
+  extinction: 0.90,
+  initialFrontZ: 2.4,
+  slopeDrop: 0.02,
+});
+optical.addPreOpticPass(chaosVolume.preOpticPass);
 
 const hud = createGpuHudCompositor(renderer, RENDER_W, RENDER_H);
 
@@ -87,14 +121,19 @@ function renderCompleteFrame(frame, hudOpts = { showCaptions: true }) {
   const mv = state.motionVec || { x: 0, y: 0 };
   const mvLen = Math.hypot(mv.x, mv.y);
   const shotEnergy = Math.min(1.0, mvLen / 0.055);        // 0 at rest, 1 at a hard whip
-  hdrPost.render(1 / 30, {
+  chaosVolume.update(state.timeSec, 1 / 30);
+
+  optical.render(world.scene, camera, {
     focusDist: state.focusDist ?? 1.0,
-    dofRange: 1.05,
-    maxBlur: 2.9,
-    bloomAmt: 0.30 + 0.30 * shotEnergy,
-    exposure: 1.04,
+    // Macro sets need a shallow band (a nostril in focus, the room gone);
+    // monument wides need a deep one or the animal dissolves. The director
+    // already knows which is which.
+    dofRange: state.dofRange ?? 1.05,
+    maxBlur: 2.9 + 2.4 * shotEnergy,
+    bloomAmt: 0.34 + 0.34 * shotEnergy,
+    exposure: 1.46,
     vignette: 0.34,
-    look: 'agx_punchy',
+    look: 'agx_golden',
     loopPhase: (frame % 60) / 60,
     motionVec: new THREE.Vector2(mv.x * 0.55, mv.y * 0.55),
   });
