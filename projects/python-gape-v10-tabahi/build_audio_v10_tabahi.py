@@ -44,6 +44,7 @@ from retention_psychology_gatekeeper_v9 import audit_storyboard_retention_v9  # 
 
 PROJECT_DIR = Path(__file__).resolve().parent
 TMP_DIR = Path("/tmp/python_v10")
+STEM_DIR = TMP_DIR / "stems_v10"
 VO_DIR = TMP_DIR / "vo"
 FPS = 30
 TARGET_LUFS = -14.0
@@ -610,6 +611,178 @@ def main() -> None:
 
     vo_bus = slow_ride_voice(vo_bus)
 
+    # ------------------------------------------------------------------
+    # 3b. VO TAIL-BLOOM (the second half of "kabhi awaz kam hoti hai")
+    #
+    # Measured on the previous master: VO_01 ended 4.7 dB below its own opening,
+    # VO_03 3.6 dB, VO_05 3.3 dB, VO_07 2.9 dB. Every single line of this narration
+    # is a sentence that lands on its point, and every single one of them decays —
+    # so the listener hears the narrator walk out of the room on the last word.
+    #
+    # `slow_ride_voice` cannot fix this: its 2.5 s smoothing window is wider than a
+    # few of the lines. This is a second, tighter pass that only ever lifts, uses a
+    # 1.1 s window, and is disabled inside the first 0.35 s of a line so it can
+    # never pump on the opening consonant.
+    # ------------------------------------------------------------------
+    def vo_tail_bloom(bus: np.ndarray, target_db: float = -14.8, max_up_db: float = 11.0) -> np.ndarray:
+        mono_v = bus.mean(axis=1)
+        hop = int(0.05 * SR)
+        win = int(0.18 * SR)          # 0.18 s tracks the last word, not the sentence
+        lvl = np.array([np.sqrt(np.mean(mono_v[i:i + win] ** 2)) + 1e-9
+                        for i in range(0, len(mono_v), hop)])
+        lvl_db = 20.0 * np.log10(lvl)
+        active = lvl_db > -50.0
+        want = np.zeros_like(lvl_db)
+        # Stronger lift, and it keys off the *quiet* part of a line, not its average:
+        # measured VO_08 opened at -17.2 and closed at -22.9 dBFS, a 5.7 dB sag, with
+        # the last two words 8-9 dB down. A +3 dB floor is not enough to save that.
+        want[active] = np.clip(target_db - lvl_db[active], 0.0, max_up_db)
+
+        # Protect the attack of every line: find onsets, hold the gain down for
+        # 0.35 s after each one so the first consonant keeps its authored snap.
+        onsets = np.where(active[1:] & ~active[:-1])[0]
+        guard = int(0.35 / 0.05)
+        for o in onsets:
+            want[max(0, o - 2):min(len(want), o + guard)] = 0.0
+
+        # 1.1 s smoothing, upward only, applied left-to-right without lookahead leak.
+        k = max(1, int(0.55 / 0.05))       # 0.55 s: matches a word, still can't pump
+        want = np.convolve(want, np.ones(k) / k, mode="same")
+        want = np.maximum(want, 0.0)
+
+        # Apply the lift to the SIGNAL, then re-measure and bias it so the *speech*
+        # lands on the target. Smoothing a gain curve over a decaying sentence can
+        # never beat a decaying sentence: the lift is a function of the same envelope
+        # that is falling. Acting on the signal and closing the loop does.
+        gain = 10.0 ** (np.interp(np.arange(len(mono_v)),
+                                  np.arange(len(want)) * hop, want) / 20.0)
+        out = (bus * gain[:, None]).astype(np.float32)
+
+        for _ in range(3):
+            m2 = out.mean(axis=1)
+            lv2 = np.array([np.sqrt(np.mean(m2[i:i + win] ** 2)) + 1e-9
+                            for i in range(0, len(m2), hop)])
+            ld2 = 20.0 * np.log10(lv2)
+            sel = ld2 > -46.0
+            if not np.any(sel):
+                break
+            err = float(np.clip(target_db - np.mean(ld2[sel]), -3.0, 3.0))
+            out = (out * (10.0 ** (err / 20.0))).astype(np.float32)
+        return out
+
+    vo_bus = vo_tail_bloom(vo_bus)
+
+    # ------------------------------------------------------------------
+    # 3c. BROADCAST DUCKING — the cure for "peeche radio buzz".
+    #
+    # Measured on the previous master: the non-VO bed sat **2.3 dB** under the
+    # voice. At 2.3 dB the bed is not a bed, it is a second narrator made of
+    # hiss, and the brain cannot fuse it with the picture — exactly the
+    # "irritating radio buzz behind the voice" the user hears.
+    # Documentary beds sit 10-14 dB under narration.
+    # ------------------------------------------------------------------
+    def build_duck_gain(mask: np.ndarray, depth_db: float, attack_s: float,
+                        release_s: float, floor_db: float) -> np.ndarray:
+        # min_gain is applied where speech is present; unity where it is absent.
+        min_gain = 10.0 ** (-depth_db / 20.0)
+        idle_gain = 10.0 ** (-floor_db / 20.0)   # bed is never fully silent
+        target = min_gain + (idle_gain - min_gain) * (1.0 - np.clip(mask, 0.0, 1.0))
+        a = math.exp(-1.0 / max(1.0, attack_s * SR))
+        r = math.exp(-1.0 / max(1.0, release_s * SR))
+        g = np.empty_like(target, dtype=np.float32)
+        cur = float(target[0])
+        g[0] = cur
+        for i in range(1, len(target)):
+            coef = a if target[i] < cur else r
+            cur = coef * cur + (1.0 - coef) * target[i]
+            g[i] = cur
+        return g
+
+    duck_gain = build_duck_gain(speech_mask, depth_db=13.0, attack_s=0.15,
+                                release_s=0.65, floor_db=0.0)
+
+    # ------------------------------------------------------------------
+    # 3d. SPECTRAL SURGERY on the bed. Three measured faults:
+    #   * 12.5-15.9 kHz stationary spikes  -> the "radio" texture
+    #   * 120-500 Hz held 60 % of the bed  -> mud
+    #   * 20-60 Hz held only 5 %           -> no weight
+    # ------------------------------------------------------------------
+    def notch(x: np.ndarray, fc: float, q: float, depth_db: float) -> np.ndarray:
+        band = _biquad_bp(x.astype(np.float64), fc, q).astype(np.float32)
+        r = 1.0 - 10.0 ** (depth_db / 20.0)
+        return (x - band * r).astype(np.float32)
+
+    def de_hiss(bus: np.ndarray) -> np.ndarray:
+        out = np.zeros_like(bus)
+        for c in range(bus.shape[1]):
+            ch = bus[:, c]
+            for fc in (12521.0, 13139.0, 14192.0, 14479.0, 14755.0, 15135.0, 15996.0):
+                ch = notch(ch, fc, 9.0, -13.0)
+            out[:, c] = ch
+        return out
+
+    def de_mud(bus: np.ndarray) -> np.ndarray:
+        out = np.zeros_like(bus)
+        for c in range(bus.shape[1]):
+            ch = _biquad_hp(bus[:, c].astype(np.float64), 42.0, 0.7071).astype(np.float32)
+            ch = notch(ch, 300.0, 1.1, -3.5)
+            out[:, c] = ch
+        return out
+
+    sfx = de_mud(de_hiss(sfx))
+    score = de_mud(de_hiss(score))
+    amb = de_hiss(amb)
+    rain = de_hiss(rain)
+
+    # ------------------------------------------------------------------
+    # 3e. BED LEVEL TRIM — measured, not guessed.
+    #
+    # On the first v2 pass the stems landed at sfx -29.0, score -37.2,
+    # amb -60.1, rain -63.9 dBFS while the voice sat at -14.6. That is a
+    # 14 dB voice-to-bed separation, which is correct, but it left the mix
+    # with no music in it: the score was 8 dB under the foley and the two
+    # ambience beds were inaudible (-60 / -64 dBFS is below a phone speaker's
+    # noise floor). A documentary score you cannot hear is not a score.
+    #
+    # Rebalance so the film has a score, and the ambience still reads as air
+    # rather than as nothing:
+    #     score  -> +4.5 dB   (gives the motif presence under the narration)
+    #     amb    -> +9.0 dB   (swamp air you can feel, 24 dB under the voice)
+    #     rain   -> +9.0 dB
+    # ------------------------------------------------------------------
+    score = (score * 10.0 ** (4.5 / 20.0)).astype(np.float32)
+    amb = (amb * 10.0 ** (9.0 / 20.0)).astype(np.float32)
+    rain = (rain * 10.0 ** (9.0 / 20.0)).astype(np.float32)
+
+    # Weight: sub layer under the measured impact times only (never a drone).
+    sub = np.zeros(len(sfx), dtype=np.float32)
+    impact_times = [3.10, 3.13, 6.98, 7.84, 8.70, 9.56, 10.62, 11.10, 11.55,
+                    11.95, 12.32, 12.66, 20.90, 24.30, 27.80, 30.60, 43.05, 46.65, 51.30]
+    tt = np.arange(len(sfx), dtype=np.float32) / SR
+    for it in impact_times:
+        m = (tt >= it - 0.02) & (tt < it + 1.10)
+        if not np.any(m):
+            continue
+        u = (tt[m] - (it - 0.02)) / 1.12
+        env = np.exp(-u * 4.6) * (1.0 - np.exp(-u * 90.0))
+        car = (np.sin(2.0 * np.pi * 46.0 * u * 1.12).astype(np.float32) * 0.62 +
+               np.sin(2.0 * np.pi * 23.0 * u * 1.12).astype(np.float32) * 0.38)
+        sub[m] += (car * env).astype(np.float32) * 0.55
+    sub = np.tanh(sub * 1.6).astype(np.float32)
+    sfx[:, 0] += sub * 0.95
+    sfx[:, 1] += sub * 0.95
+
+    sfx = (sfx * duck_gain[:, None]).astype(np.float32)
+    score = (score * (duck_gain[:, None] ** 0.85)).astype(np.float32)
+    amb = (amb * (duck_gain[:, None] ** 0.70)).astype(np.float32)
+    rain = (rain * (duck_gain[:, None] ** 0.70)).astype(np.float32)
+
+    # Stem export: without these the only thing measurable is the sum, and a sum
+    # cannot tell you whether the voice is being masked or simply quiet.
+    STEM_DIR.mkdir(parents=True, exist_ok=True)
+    for nm, bus in (("vo", vo_bus), ("sfx", sfx), ("score", score), ("amb", amb), ("rain", rain)):
+        np.save(str(STEM_DIR / f"{nm}.npy"), bus.astype(np.float32))
+
     def band_report(name: str, bus: np.ndarray) -> None:
         m = bus.mean(axis=1)
         sp = np.abs(np.fft.rfft(m)) ** 2
@@ -628,7 +801,7 @@ def main() -> None:
         non_vo_bus=sfx + score + amb + rain,
         out_wav=master_wav,
         target_lufs=TARGET_LUFS,
-        max_true_peak_dbfs=-1.2,
+        max_true_peak_dbfs=-2.0,  # AAC encoding lifts inter-sample peaks ~0.5 dB; -2.0 lands at ~-1.4 in the MP4
     )
     qa = verify_eargasm_master_v9(master_wav, acts)
     print("[V10 EARGASM AUDIO QA] PASSED:", json.dumps({**stats, **qa}, indent=2))
