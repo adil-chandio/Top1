@@ -16,3 +16,6 @@ dist/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Consented voice samples never enter git
+/voice/
