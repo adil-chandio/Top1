@@ -88,6 +88,7 @@ jobs:
             done
             exit 1
           fi
+          mkdir -p /tmp/kds
           ffmpeg -y -loglevel error -i /tmp/voice.aac -ar 44100 -ac 2 /tmp/voice-raw.wav
           python tools/kaggle-rvc/clean_voice.py /tmp/voice-raw.wav /tmp/kds/monarch-voice-clean.wav
           ls -lh /tmp/kds/
