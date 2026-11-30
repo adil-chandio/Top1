@@ -1,0 +1,117 @@
+name: Kaggle GPU — RVC voice-clone train (manual)
+
+# Manual-trigger ONLY. A run consumes Kaggle GPU quota (~30 h/week free tier).
+# Voice data never enters this public repo: the kernel mounts a PRIVATE Kaggle
+# dataset at runtime, and outputs (weights/index/test) stay on Kaggle —
+# download them from the kernel's Output tab. Nothing voice-derived is uploaded
+# here as an artifact (public repo).
+
+on:
+  workflow_dispatch:
+    inputs:
+      total_epochs:
+        description: "Training epochs (60 sensible default; 80-100 if under-fit)"
+        required: true
+        default: "60"
+        type: string
+      save_every:
+        description: "Checkpoint save frequency (epochs)"
+        required: true
+        default: "15"
+        type: string
+      batch_size:
+        description: "Batch size (8 default; drop to 4 if OOM)"
+        required: true
+        default: "8"
+        type: string
+      dataset_slug:
+        description: "PRIVATE Kaggle dataset holding the consented .wav(s)"
+        required: true
+        default: "monarch-voice-data"
+        type: string
+      slug_prefix:
+        description: "Kernel slug prefix"
+        required: true
+        default: "monarch-rvc-train"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-rvc-train
+  cancel-in-progress: false
+
+jobs:
+  train-on-kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Kaggle CLI
+        run: python -m pip install --disable-pip-version-check -q -U kaggle six requests
+
+      - name: Resolve Kaggle credential (COMPALI)
+        id: creds
+        env:
+          COMPALI: ${{ secrets.COMPALI }}
+        run: python tools/kaggle-rvc/resolve_creds.py
+
+      - name: Package the RVC training kernel
+        id: pack
+        env:
+          STAMP: ${{ github.run_number }}
+        run: |
+          python tools/kaggle-rvc/make_rvc_kernel.py \
+            --user "${KAGGLE_USERNAME}" \
+            --slug "${{ inputs.slug_prefix }}-${STAMP}" \
+            --dataset "${{ inputs.dataset_slug }}" \
+            --epochs "${{ inputs.total_epochs }}" \
+            --save-every "${{ inputs.save_every }}" \
+            --out /tmp/rvc-kernel
+
+      - name: Push kernel and wait for GPU
+        id: gpu
+        env:
+          SLUG_PREFIX: ${{ inputs.slug_prefix }}
+        run: |
+          set -uo pipefail
+          REF="${KAGGLE_USERNAME}/${SLUG_PREFIX}-${{ github.run_number }}"
+          echo "::notice::pushing ${REF}"
+          OUT=$(kaggle kernels push -p /tmp/rvc-kernel 2>&1); echo "$OUT"
+          echo "$OUT" | grep -qi "error" && exit 1
+          for i in $(seq 1 210); do
+            STATUS=$(kaggle kernels status "$REF" 2>&1 | tail -n 1)
+            echo "[$(date -u +%H:%M:%S)] ${STATUS}"
+            case "$STATUS" in
+              *COMPLETE*|*complete*) echo "kernel complete"; exit 0 ;;
+              *ERROR*|*error*|*CANCEL*|*cancel*|*FAIL*) echo "::error::kernel ended with ${STATUS}"; break ;;
+            esac
+            sleep 20
+          done
+          echo "::group::kernel log tail"
+          kaggle kernels output "$REF" -p /tmp/rvc-out 2>&1 | tail -n 20 || true
+          python3 - <<'PY'
+          import glob, json
+          for p in glob.glob('/tmp/rvc-out/*.log'):
+              try:
+                  items = json.loads(open(p, errors='ignore').read())
+                  blob = ''.join(str(i.get('data', '')) for i in items if isinstance(i, dict))
+              except Exception:
+                  blob = open(p, errors='ignore').read()
+              print('\n'.join([l for l in blob.splitlines() if l.strip()][-80:]))
+          PY
+          echo "::endgroup::"
+          exit 1
+
+      - name: Where to get the model
+        if: success()
+        run: |
+          echo "## Monarch voice clone trained on Kaggle" >> "$GITHUB_STEP_SUMMARY"
+          echo "Kernel output (private): https://www.kaggle.com/code/${KAGGLE_USERNAME}/${{ inputs.slug_prefix }}-${{ github.run_number }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Weights + index + report.json live in its Output tab. Top1 is a public repo, so nothing voice-derived is copied here." >> "$GITHUB_STEP_SUMMARY"
