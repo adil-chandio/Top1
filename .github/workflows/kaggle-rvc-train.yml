@@ -94,15 +94,17 @@ jobs:
         run: |
           set +e
           LOG=/tmp/kaggle-dataset.log; : > "$LOG"
-          exec 2>&1
+          cat > /tmp/kds/datasets-metadata.json <<META
+          {"id": "${KAGGLE_USERNAME}/monarch-voice-data", "title": "Monarch Voice Data", "licenses": [{"name": "CC0-1.0"}]}
+          META
           kaggle --version >>"$LOG" 2>&1
           kaggle datasets list --mine -v >>"$LOG" 2>&1 || echo "LIST_RC=$?" >>"$LOG"
-          if grep -q "$DATASET_SLUG" "$LOG"; then
+          if grep -q "monarch-voice-data" "$LOG"; then
             ACTION="version"
             kaggle datasets version -p /tmp/kds -m "auto: voice refresh" >>"$LOG" 2>&1; RC=$?
           else
             ACTION="create"
-            kaggle datasets create -p /tmp/kds -t "monarch-voice-data" >>"$LOG" 2>&1; RC=$?
+            kaggle datasets create -p /tmp/kds >>"$LOG" 2>&1; RC=$?
           fi
           echo "ACTION=$ACTION RC=$RC" >>"$LOG"
           if [ "$RC" -ne 0 ]; then
