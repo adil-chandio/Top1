@@ -32,6 +32,8 @@ def test_repo_constitution_and_sdk_files_present():
         "tools/director-producer-os/SKILL.md",
         "tools/director-producer-os/references/07-v10-5-hybrid-3d-master-nle-and-kinetic-typography.md",
         "tools/director-producer-os/references/09-v13-invincible-biomechanics-ik-garments-camera-physics-and-color-science.md",
+        "tools/director-producer-os/references/10-v13-neuro-cinematic-retention-psychology-and-metaphor-dna.md",
+        "tools/director-producer-os/references/11-v14-singularity-5-titan-fusion-and-wtf-moment-engineering.md",
         "tools/monarch-v6-imax-sdk/bootstrap_v6_runtime.sh",
         "tools/monarch-v6-imax-sdk/index.js",
         "tools/monarch-v6-imax-sdk/core/pbr_shadow_sdk.js",
@@ -44,10 +46,12 @@ def test_repo_constitution_and_sdk_files_present():
         "tools/monarch-v6-imax-sdk/core/kinetic_typography_v10_sdk.js",
         "tools/monarch-v6-imax-sdk/core/biomechanics_ik_garment_sdk.js",
         "tools/monarch-v6-imax-sdk/core/cinematic_camera_env_sdk.js",
+        "tools/monarch-v6-imax-sdk/core/singularity_v14_cinema_sdk.js",
         "tools/monarch-v6-imax-sdk/js/monarch_ultra_rig_v7.js",
         "tools/monarch-v6-imax-sdk/cli/render_imax_ws.mjs",
         "tools/monarch-v6-imax-sdk/python/audio_imax_dsp.py",
         "tools/monarch-v6-imax-sdk/python/audio_eargasm_v7.py",
+        "tools/monarch-v6-imax-sdk/python/audio_singularity_v14.py",
         "tools/monarch-v6-imax-sdk/python/word_aligner_v10.py",
         "tools/monarch-v6-imax-sdk/python/forensic_qa_sdk.py",
     ]
@@ -386,4 +390,43 @@ def test_god_v2_v12_modules_and_3d_binaural_spatial_audio():
     ir = sp12.synth_velvet_rir("courtyard_dusk")
     wet_out = sp12.convolve_acoustic_space(st_left, "courtyard_dusk", wet=0.22)
     assert len(ir) > 1000 and wet_out.shape[1] == 2 and np.all(np.isfinite(wet_out))
+
+
+def test_singularity_v14_shaders_springs_and_visceral_audio():
+    import audio_singularity_v14 as s14
+
+    for js_rel in (
+        "tools/monarch-v6-imax-sdk/core/singularity_v14_cinema_sdk.js",
+        "tools/monarch-v6-imax-sdk/core/god_v2_postfx_sdk.js",
+    ):
+        res = subprocess.run(["node", "--check", os.path.join(ROOT, js_rel)], capture_output=True, text=True)
+        assert res.returncode == 0, res.stderr
+
+    with open(os.path.join(ROOT, "tools/monarch-v6-imax-sdk/core/god_v2_postfx_sdk.js"), "r", encoding="utf-8") as fh:
+        pfx_src = fh.read()
+    assert "uTransMode == 7" in pfx_src and "Mode 8: 35mm Analog Film-Burn" in pfx_src
+
+    # Verify all 10 procedural physical audio synthesizers in `audio_singularity_v14.py`
+    sq = s14.visceral_wet_squelch(duration_s=0.26)
+    ck = s14.crisp_mechanical_ratchet_click(n_clicks=3, spacing_s=0.05)
+    br = s14.cinematic_sub_braam_horn(duration_s=1.2)
+    vd = s14.reverse_suction_vacuum_drop(riser_s=0.5, silence_hold_s=0.25)
+    wh = s14.hyper_speed_ramp_whoosh(duration_s=0.32)
+    sh = s14.crystalline_shatter_burst(duration_s=0.55)
+    pp = s14.tactile_paper_dossier_snap(duration_s=0.18)
+    hb = s14.neural_heartbeat_thump(bpm=75.0, beats=2)
+    bl = s14.metallic_blade_shing(duration_s=0.45)
+    grid = s14.heartbeat_tempo_grid(30.0, silence_windows=[(21.0, 22.0)])
+
+    for arr in (sq, ck, sh, pp, hb, bl):
+        assert arr.ndim == 1 and len(arr) > 1000 and np.all(np.isfinite(arr)) and 0.2 < float(np.max(np.abs(arr))) <= 1.0
+    for st_arr in (br, vd, wh):
+        assert st_arr.ndim == 2 and st_arr.shape[1] == 2 and np.all(np.isfinite(st_arr)) and 0.2 < float(np.max(np.abs(st_arr))) <= 1.0
+
+    # Reverse-suction vacuum drop MUST hold exact 0.0 digital silence after `riser_s`!
+    sil_start = int(round(0.5 * 48000)) + 16
+    assert float(np.max(np.abs(vd[sil_start:]))) == 0.0
+    # Tempo grid must never emit beats inside the silence window `[21.0, 22.0]`!
+    assert len(grid) >= 20 and all(not (21.0 <= b <= 22.0) for b in grid)
+
 

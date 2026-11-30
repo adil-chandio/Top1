@@ -440,13 +440,37 @@ export function createGodV2CinemaComposer(renderer, width, height) {
           vec3 cB = fetchGtaoColor(tSceneB, tDepthB, vUv - refractOff * 0.8);
           float prismEdge = smoothstep(0.08, 0.0, abs(vc.x - s)) * bell;
           outCol = mix(cB, cA, cellMask) + uFlashTint * prismEdge * 0.55;
-        } else {
+        } else if (uTransMode == 6) {
           // GOD V2 Mode 6: Tear-Film / Rain-Droplet Bokeh Dissolve
           float drop = fbm(vUv * vec2(11.0, 19.0) + vec2(0.0, s * 2.4));
           vec2 ripple = vec2(drop - 0.5, fbm(vUv * 15.0) - 0.5) * bell * 0.045;
           vec3 cA = sampleDirectional(tSceneA, tDepthA, vUv + ripple, vec2(0.0, 1.0), bell * 0.038);
           vec3 cB = sampleDirectional(tSceneB, tDepthB, vUv - ripple, vec2(0.0, 1.0), bell * 0.038);
           outCol = mix(cA, cB, s) + uFlashTint * pow(bell, 2.4) * 0.12;
+        } else if (uTransMode == 7) {
+          // V14.0 SINGULARITY Mode 7: Speed-Ramp Z-Portal Match-Through (Zack D. / MagnatesMedia)
+          vec2 centered = vUv - vec2(0.5);
+          vec2 aspectVec = vec2(centered.x, centered.y * 1.777);
+          float dist = length(aspectVec);
+          float portalRadius = pow(s, 1.25) * 1.28;
+          vec2 uvA = vec2(0.5) + centered / (1.0 + s * 1.45);
+          vec2 uvB = vec2(0.5) + centered * mix(1.55, 1.0, s);
+          vec2 radDir = dist > 0.0001 ? centered / dist : vec2(0.0);
+          vec3 cA = sampleDirectional(tSceneA, tDepthA, uvA, radDir, bell * 0.075);
+          vec3 cB = sampleDirectional(tSceneB, tDepthB, uvB, -radDir, bell * 0.055);
+          float portalMask = 1.0 - smoothstep(portalRadius - 0.11, portalRadius + 0.06, dist);
+          float ringGlow = exp(-pow((dist - portalRadius) / 0.055, 2.0)) * bell;
+          outCol = mix(cA, cB, portalMask) + uFlashTint * ringGlow * 0.85;
+        } else {
+          // V14.0 SINGULARITY Mode 8: 35mm Analog Film-Burn & Shutter Halation Whip (Iman Gadzhi / Noir)
+          float burnNoise = fbm(vUv * vec2(4.2, 6.8) + vec2(s * 2.1, -s * 1.3));
+          vec2 whipOff = vec2((s - 0.5) * bell * 0.12, 0.0);
+          vec3 cA = sampleDirectional(tSceneA, tDepthA, vUv + whipOff, vec2(1.0, 0.0), bell * 0.065);
+          vec3 cB = sampleDirectional(tSceneB, tDepthB, vUv - whipOff, vec2(-1.0, 0.0), bell * 0.065);
+          float burnMask = smoothstep(s - 0.24, s + 0.24, burnNoise * 0.55 + vUv.x * 0.45);
+          float flare = pow(bell, 1.45) * smoothstep(0.22, 0.85, burnNoise);
+          vec3 celluloidBurn = mix(vec3(1.0, 0.24, 0.04), uFlashTint, 0.45) * flare * 1.15;
+          outCol = mix(cB, cA, burnMask) + celluloidBurn;
         }
 
         gl_FragColor = vec4(max(outCol, vec3(0.0)), 1.0);
