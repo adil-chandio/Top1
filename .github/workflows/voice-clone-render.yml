@@ -1,0 +1,109 @@
+name: Voice Clone Render (GPT-SoVITS zero-shot)
+
+# Zero-shot batch VO render with GPT-SoVITS (MIT), CPU-friendly.
+# Requirements in-repo: voice/reference.wav (consented speaker, >=5 s, mono, clean)
+#                      voice/prompt.txt  (exact transcript OF the reference clip)
+#                      the script file named by script_file (one line = one utterance)
+# NEVER commit a real third party's voice or the reference video audio here.
+
+on:
+  workflow_dispatch:
+    inputs:
+      script_file:
+        description: 'Text lines, one utterance per line (# comments allowed)'
+        required: true
+        default: 'projects/desi-series/vo-render-lines.txt'
+      text_lang:
+        description: 'Text language G2P: en | zh | ja | ko | yue (Hindi/Urdu NOT supported upstream)'
+        required: true
+        default: 'en'
+      speed_factor:
+        description: 'Playback rate (1.0 = as-is)'
+        required: true
+        default: '1.0'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rights gate — reference voice must be consented
+        run: |
+          test -f voice/reference.wav || { echo "::error::voice/reference.wav missing — add a CONSENTED speaker's sample first (see projects/desi-series/voice-cloning-setup.md)"; exit 1; }
+          test -f voice/prompt.txt     || { echo "::error::voice/prompt.txt missing (exact transcript of reference.wav)"; exit 1; }
+          test -f "${{ inputs.script_file }}" || { echo "::error::script file not found"; exit 1; }
+          echo "Consent reminder: voice/reference.wav must be YOUR voice or a hired artist under written voice-modeling consent. Third-party voices (incl. any reference video narrator) are NOT permitted."
+
+      - name: Clone GPT-SoVITS (MIT)
+        run: git clone --depth 1 https://github.com/bilibili/GPT-SoVITS "$GITHUB_WORKSPACE/gpt-sovits"
+
+      - name: Setup Miniconda (Python 3.10)
+        uses: conda-incubator/setup-miniconda@v3
+        with:
+          python-version: '3.10'
+          auto-activate-base: false
+
+      - name: Install GPT-SoVITS (CPU, HF weights)
+        working-directory: gpt-sovits
+        run: |
+          source $CONDA/etc/profile.d/conda.sh
+          conda create -n GPTSoVits python=3.10 -y
+          conda activate GPTSoVits
+          bash install.sh --device CPU --source HF
+          echo "GSV_ENV=GPTSoVits" >> "$GITHUB_ENV"
+
+      - name: Start inference API
+        working-directory: gpt-sovits
+        run: |
+          source $CONDA/etc/profile.d/conda.sh
+          conda activate GPTSoVits
+          nohup python api_v2.py -a 127.0.0.1 -p 9880 -c GPT_SoVITS/configs/tts_infer.yaml > api.log 2>&1 &
+          echo $! > api.pid
+          for i in $(seq 1 240); do
+            if curl -sf "http://127.0.0.1:9880/tts?text=ping&text_lang=en&ref_audio_path=$GITHUB_WORKSPACE/voice/reference.wav&prompt_text=$(cat voice/prompt.txt)&prompt_lang=en" -o /tmp/warmup.wav; then
+              echo "API ready in ~$((i*5))s"; break
+            fi
+            sleep 5
+          done
+
+      - name: Render lines
+        run: |
+          mkdir -p out
+          i=0
+          while IFS= read -r line || [ -n "$line" ]; do
+            case "$line" in ''|\#*) continue;; esac
+            i=$((i+1))
+            printf '%s' "$line" > /tmp/line.txt
+            curl -sfG "http://127.0.0.1:9880/tts" \
+              --data-urlencode "text@/tmp/line.txt" \
+              --data-urlencode "text_lang=${{ inputs.text_lang }}" \
+              --data-urlencode "ref_audio_path=$GITHUB_WORKSPACE/voice/reference.wav" \
+              --data-urlencode "prompt_text=$(tr '\n' ' ' < voice/prompt.txt)" \
+              --data-urlencode "prompt_lang=${{ inputs.text_lang }}" \
+              --data-urlencode "speed_factor=${{ inputs.speed_factor }}" \
+              --data-urlencode "media_type=wav" \
+              --data-urlencode "text_split_method=cut5" \
+              --data-urlencode "top_k=15" --data-urlencode "top_p=1" --data-urlencode "temperature=1" \
+              -o "out/line_$(printf '%04d' $i).wav" || { echo "::error::render failed at line $i"; cat gpt-sovits/api.log; exit 1; }
+          done < "${{ inputs.script_file }}"
+          echo "Rendered $i utterances"; ls -la out/
+
+      - name: Stop API & collect logs
+        if: always()
+        run: |
+          kill "$(cat gpt-sovits/api.pid)" 2>/dev/null || true
+          cp gpt-sovits/api.log api.log || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voice-clone-out
+          path: |
+            out/*.wav
+            api.log
+          retention-days: 14
