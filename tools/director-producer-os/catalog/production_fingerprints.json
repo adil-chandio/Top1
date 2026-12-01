@@ -86,6 +86,32 @@
       "hud_philosophy": "H5_EDITORIAL_CHAPTER_CARDS",
       "format": "9:16_short",
       "completed_date": "2026-11-28"
+    },
+    {
+      "project_id": "log-kya-kahenge-godv2",
+      "channel": "monarch-edits",
+      "archetype_id": "W22_DESI_ROOFTOP_COURTYARD_DUSK",
+      "staging_topology": "lived_in_human_interior",
+      "primary_prop_anchor": "rain_wet_terracotta_desi_chhat_charpai_swaying_tungsten_bulb_voronoi_glass_monolith_and_janazah_rose_bier",
+      "palette_family": "terracotta_indigo_dusk_tungsten_bulb",
+      "opening_hook_grammar": "PSYCHOLOGICAL_LIFE_PARADOX",
+      "dominant_sequence_pattern": "dusk_chhat_confession_to_puppet_wedding_to_voronoi_shatter_pivot_to_empty_chairs_to_fajr_janazah_loop",
+      "hud_philosophy": "H0_PURE_CINEMA",
+      "format": "9:16_short",
+      "completed_date": "2026-11-29"
+    },
+    {
+      "project_id": "dopamine-ka-jaal-v14",
+      "channel": "monarch-edits",
+      "archetype_id": "W20_STARK_CHIAROSCURO_VOID_SPOTLIGHT",
+      "staging_topology": "minimalist_sculptural_stage",
+      "primary_prop_anchor": "caravaggio_void_bed_island_glowing_smartphone_dopamine_chain_links_neural_cathedral_flood",
+      "palette_family": "void_black_bone_ivory_electric_cyan_dopamine",
+      "opening_hook_grammar": "extreme_macro_mystery_crop",
+      "dominant_sequence_pattern": "void_reckoning_to_skull_macro_dive_to_dopamine_flood_to_evidence_ring_to_chain_rupture_to_dawn_return",
+      "hud_philosophy": "H2_DIEGETIC_IN_WORLD",
+      "format": "9:16_short",
+      "completed_date": "2026-12-01"
     }
   ]
 }

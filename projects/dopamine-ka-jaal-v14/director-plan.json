@@ -1,0 +1,704 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "dopamine-ka-jaal-v14",
+  "channel": "monarch-edits",
+  "format": "9:16_short",
+  "fps": 30,
+  "duration_s": 38.0,
+  "producer_brief": {
+    "one_sentence_premise": "A sleepless young man scrolling at 3 AM discovers his phone has chained his wrist to a flooding dopamine river inside his own skull, and must shatter the final link before dawn or stay trapped forever.",
+    "target_audience_persona": "South Asian Urdu and Hindi mobile viewers aged 16 to 34 who scroll reels late into the night and feel guilty about wasted hours every morning.",
+    "core_viewer_feeling_at_end": "Chilled recognition followed by defiant resolve to put the phone down tonight, sealed by a calm golden dawn exhale.",
+    "central_curiosity_paradox": "If the phone in your hand feels like freedom, why does every night end with your brain flooded, your wrist chained, and four hours missing from your life?",
+    "opening_hook_grammar": "extreme_macro_mystery_crop",
+    "hook_lands_within_s": 1.0,
+    "seamless_loop": true,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "Verbatim spoken Urdu voiceover delivered at 1.000x natural speed narrating a 3 AM scrolling session, rising screen-time tally, and a deliberate phone shutdown before dawn.",
+        "Documented late-night smartphone session behavior: users underestimate nightly screen minutes and report next-morning regret in self-report studies."
+      ],
+      "scientific_inferences": [
+        "Variable-ratio reinforcement schedules in infinite-scroll feeds elevate session length and delay sleep onset, consistent with behavioral addiction literature.",
+        "Mesolimbic dopamine signaling encodes reward prediction during novel-stimulus exposure, which the film renders as a rising glowing river inside a skull vault."
+      ],
+      "illustrative_abstractions": [
+        "A half-sliced living skull vault with a glowing cyan dopamine river, five snapping wrist chain links, floating screen-time dossier cards, tally digits etched in void-floor light, and a 240 Hz bullet-time phone-glass rupture are physical metaphors, not medical imaging."
+      ]
+    }
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W20_STARK_CHIAROSCURO_VOID_SPOTLIGHT",
+    "staging_topology": "minimalist_sculptural_stage",
+    "primary_prop_anchor": "caravaggio_void_bed_island_glowing_smartphone_dopamine_chain_links_neural_cathedral_flood",
+    "palette_family": "void_black_bone_ivory_electric_cyan_dopamine",
+    "dominant_sequence_pattern": "void_reckoning_to_skull_macro_dive_to_dopamine_flood_to_evidence_ring_to_chain_rupture_to_dawn_return",
+    "hud_philosophy": "H2_DIEGETIC_IN_WORLD",
+    "why_not_previous_template": "Replaces the warm tungsten desi rooftop family saga (W22) and the glacial wolf permafrost expedition (W07) with a pitch-black Caravaggio void, a lone casual-modern youth, a glowing smartphone, a half-sliced skull vault with a cyan dopamine river, snapping chain links, and diegetic tally digits etched in floor light."
+  },
+  "dramaturgy": {
+    "narrative_mode": "suspense",
+    "beats": [
+      {
+        "beat_id": "B1_SKULL_MACRO_HOOK",
+        "t0": 0.0,
+        "t1": 3.2,
+        "anchor_line": "Raat ke teen baj rahe hain. Tum so nahi rahe, tum scroll kar rahe ho.",
+        "dominant_emotion": "Instant vertigo staring into a living half-sliced skull where a glowing cyan river floods the neural vault.",
+        "intensity_0_to_100": 88,
+        "viewer_knows": "Something impossible glows inside a human skull at 3 AM while a voice speaks directly to the viewer.",
+        "viewer_must_not_know_yet": "Whose skull this is and what the glowing river flooding it actually means.",
+        "visual_route": "LITERAL_SPECIMEN"
+      },
+      {
+        "beat_id": "B2_VOID_CHAMBER_REVEAL",
+        "t0": 3.2,
+        "t1": 8.0,
+        "anchor_line": "Yeh bistar nahi, yeh jaal hai. Aur tum iske beechon-beech ho.",
+        "dominant_emotion": "Cold dread as the macro pulls back into a lone young man bathed in phone glow inside a lightless void.",
+        "intensity_0_to_100": 70,
+        "viewer_knows": "The skull belongs to a sleepless young man alone on a bed island with only his phone for light.",
+        "viewer_must_not_know_yet": "How deep the trap runs beneath his skin and what binds his wrist to the screen.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      },
+      {
+        "beat_id": "B3_NEURAL_DIVE_MECHANISM",
+        "t0": 8.0,
+        "t1": 13.5,
+        "anchor_line": "Har swipe par dopamine ka ek qatra tumhari ragon mein utar jata hai.",
+        "dominant_emotion": "Fascinated horror diving through the eye socket into the flood mechanism drop by glowing drop.",
+        "intensity_0_to_100": 78,
+        "viewer_knows": "Every swipe releases a glowing drop that joins trajectory ribbons feeding the rising river.",
+        "viewer_must_not_know_yet": "What physical price the rising flood will exact on the young man outside.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B4_CHAIN_LINKS_SNAP",
+        "t0": 13.5,
+        "t1": 19.0,
+        "anchor_line": "Pehli kari, doosri kari, teesri. Zanjeer mazboot ho rahi hai.",
+        "dominant_emotion": "Mounting panic as glowing chain links snap shut one by one around his wrist while tally digits climb.",
+        "intensity_0_to_100": 82,
+        "viewer_knows": "Three of five chain links now bind his wrist to the phone and the floor tally keeps climbing.",
+        "viewer_must_not_know_yet": "What the final total will read and whether the chain can ever be broken.",
+        "visual_route": "PHYSICAL_ANALOGY"
+      },
+      {
+        "beat_id": "B5_EVIDENCE_RING_PRICE",
+        "t0": 19.0,
+        "t1": 24.0,
+        "anchor_line": "Chaar ghante, saintees minute. Aaj ki raat ki qeemat.",
+        "dominant_emotion": "Sober indictment orbiting floating dossier cards that itemize the stolen night in hard numbers.",
+        "intensity_0_to_100": 75,
+        "viewer_knows": "The evidence ring proves 4 hours 37 minutes vanished tonight, stamped and highlighted.",
+        "viewer_must_not_know_yet": "Whether the young man will accept the verdict or fight the flood still rising inside him.",
+        "visual_route": "PHYSICAL_ANALOGY"
+      },
+      {
+        "beat_id": "B6_FLOOD_PRESSURE_RISE",
+        "t0": 24.0,
+        "t1": 28.4,
+        "anchor_line": "Dabao barh raha hai. Neend mar chuki hai. Sirf screen zinda hai.",
+        "dominant_emotion": "Suffocating pressure as the river breaches the vault rim and his eyes stretch in vertigo dread.",
+        "intensity_0_to_100": 92,
+        "viewer_knows": "The flood is about to breach, the fourth link strains, and his face shows pure vertigo.",
+        "viewer_must_not_know_yet": "What single word or act could possibly stop a flood this far gone.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B7_VACUUM_RUPTURE_CLIMAX",
+        "t0": 28.4,
+        "t1": 31.5,
+        "anchor_line": "Khamoshi. Phir ek lafz: RUKO.",
+        "dominant_emotion": "Total silence detonating into cathartic rupture as the final link and phone glass explode in bullet-time.",
+        "intensity_0_to_100": 100,
+        "viewer_knows": "One whispered word shattered the chain, the screen, and the flood in frozen 240 Hz time.",
+        "viewer_must_not_know_yet": "What the world looks like on the far side of the broken trap.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B8_DAWN_RETURN_LOOP",
+        "t0": 31.5,
+        "t1": 38.0,
+        "anchor_line": "Phone neeche rakho. Subah tumhara intezaar kar rahi hai.",
+        "dominant_emotion": "Quiet triumph watching him stand free in dawn light while the river settles into calm gold.",
+        "intensity_0_to_100": 60,
+        "viewer_knows": "He put the phone down, stood up, and walked into the dawn while the river turned to calm gold.",
+        "viewer_must_not_know_yet": "Zero-seam infinite return re-arming the opening skull question for the next night.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "Glowing dopamine chain links binding the young wrist to the smartphone beneath the screen glare",
+        "hide_shot_id": "S03",
+        "hide_method": "foreground_occlusion",
+        "reveal_shot_id": "S06",
+        "reveal_method": "rack_focus_shift"
+      },
+      {
+        "hidden_element": "Final screen-time price total stamped on the master dossier card inside the evidence ring",
+        "hide_shot_id": "S08",
+        "hide_method": "shadow_or_silhouette",
+        "reveal_shot_id": "S09",
+        "reveal_method": "light_sweep_or_ignition"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "Glowing smartphone slab",
+        "planted_shot_id": "S02",
+        "callback_shot_id": "S13",
+        "meaning_shift": "Planted as the sole warm command light ruling the void; returns as a shattered dark relic whose dead screen can no longer command anyone."
+      },
+      {
+        "motif_name": "Dopamine river inside the skull vault",
+        "planted_shot_id": "S01",
+        "callback_shot_id": "S15",
+        "meaning_shift": "Planted as a frantic cyan flood drowning the neural vault; returns as a calm golden stream that proves the same brain can run free."
+      }
+    ]
+  },
+  "production_design": {
+    "color_script": {
+      "base_hex": ["#050507", "#232430", "#E8E2D4"],
+      "reserved_accent_hex": "#00E5FF",
+      "accent_meaning": "Electric cyan marks every manifestation of the dopamine trap: river, ribbons, chain links, tally digits, and screen glow.",
+      "motif_hex": "#FFB703",
+      "act_progression": "Acts 1-2 drown in void black and graphite under cyan assault; Act 3 detonates cyan into white rupture; Act 4 resolves into bone ivory calm pierced by a single dawn-gold shaft."
+    },
+    "bruce_block_visual_arc": {
+      "space_progression": "Cramped skull macro expands into an endless void, compresses again inside the flooding vault, then bursts open into dawn air.",
+      "line_motif_progression": "Curved neural filaments give way to rigid chain bars and dossier edges, then dissolve into soft horizontal dawn bands.",
+      "shape_silhouette_code": "Ovoid skull vault versus rectangular phone slab versus circular chain links versus triangular dawn shaft.",
+      "tone_contrast_progression": "Near-black 16:1 void isolation peaks at blinding rupture white, then settles into balanced 3:1 dawn modeling.",
+      "climax_beat_id": "B7_VACUUM_RUPTURE_CLIMAX",
+      "climax_visual_contrast_0_to_100": 96,
+      "resolution_visual_affinity_0_to_100": 80
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "SET_VOID_CHAMBER",
+      "world_unit_scale": "meters, 1 unit equals 1 m",
+      "environment_summary": "Pitch-black Caravaggio void holding a lone iron bed island, single overhead light cone, glowing smartphone, snapping chain links, and tally digits etched in floor light.",
+      "bounds_xyz_m": [16.0, 9.0, 16.0],
+      "key_light_direction_xyz": [0.05, -0.95, 0.3],
+      "line_of_action_xz": [-8.0, 0.0, 8.0, 0.0],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "The young man always faces screen-left toward the phone; the chain always pulls screen-right toward the bed anchor.",
+      "key_light_source_and_direction": "Single 3400K theatrical snoot cone falling straight down onto the bed island from 7 m above.",
+      "scale_reference_object": "1.78 m rigged young man seated on a 2.1 m iron bed island under a 3 m light pool"
+    },
+    {
+      "scene_id": "SET_NEURAL_CATHEDRAL",
+      "world_unit_scale": "meters, 1 unit equals 1 m",
+      "environment_summary": "Half-sliced living skull vault interior with bone arches, glowing cyan dopamine river, neural filament forest, and arcing trajectory ribbons.",
+      "bounds_xyz_m": [8.0, 6.0, 8.0],
+      "key_light_direction_xyz": [-0.2, 0.75, 0.62],
+      "line_of_action_xz": [-4.0, 0.0, 4.0, 0.0],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "The dopamine river always flows screen-left to screen-right; ribbons always arc from phone-side toward the vault crown.",
+      "key_light_source_and_direction": "Cold cyan river self-glow from below plus a faint 4200K bone-bounce from the vault crown.",
+      "scale_reference_object": "0.24 m sagittal skull vault cross-section holding a 0.06 m deep glowing neural river"
+    },
+    {
+      "scene_id": "SET_EVIDENCE_RING",
+      "world_unit_scale": "meters, 1 unit equals 1 m",
+      "environment_summary": "Slow-orbiting ring of twelve floating dossier cards with stamped screen-time totals under a cold slate downlight inside the void.",
+      "bounds_xyz_m": [12.0, 8.0, 12.0],
+      "key_light_direction_xyz": [0.1, -0.9, 0.42],
+      "line_of_action_xz": [-6.0, 0.0, 6.0, 0.0],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Cards always orbit screen-right to screen-left; the master total card always enters from screen-right edge.",
+      "key_light_source_and_direction": "Single 5600K slate downlight shaft falling onto the ring center from 6 m above.",
+      "scale_reference_object": "Twelve 0.4 m floating dossier cards ringed at 2.2 m radius around a stamped master total"
+    },
+    {
+      "scene_id": "SET_DAWN_THRESHOLD",
+      "world_unit_scale": "meters, 1 unit equals 1 m",
+      "environment_summary": "Shattered void wall admitting one broad dawn-gold shaft across drifting dust where the freed young man stands above his dead phone.",
+      "bounds_xyz_m": [12.0, 8.0, 12.0],
+      "key_light_direction_xyz": [-0.55, 0.42, 0.72],
+      "line_of_action_xz": [-6.0, 0.0, 6.0, 0.0],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "The young man always walks screen-left into the dawn shaft; the dead phone always stays behind at screen-right.",
+      "key_light_source_and_direction": "One broad 3200K dawn-gold shaft raking screen-left through the shattered wall at a low morning angle.",
+      "scale_reference_object": "1.78 m rigged young man standing 2.5 m from his face-down dead phone in the shaft"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B1_SKULL_MACRO_HOOK",
+      "scene_id": "SET_NEURAL_CATHEDRAL",
+      "t0": 0.0,
+      "t1": 3.2,
+      "dramatic_purpose": "Paralyze the scroll on Frame 0 with an extreme macro inside a living half-sliced skull where a glowing cyan river floods the neural vault while the voiceover starts at 0.00s.",
+      "subject_id": "half_sliced_skull_and_dopamine_river",
+      "subject_width_m": 0.22,
+      "shot_size": "MACRO",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 65,
+      "camera_pos_xyz": [0.02, 0.06, 0.55],
+      "look_at_xyz": [0.0, 0.02, -0.05],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Extreme macro inside a half-sliced living skull vault as a glowing cyan dopamine river surges between bone arches toward the lens.",
+      "end_frame_desc": "Locked macro as glowing drops strike the river surface and filaments tremble in the rising flood current.",
+      "layers_fg_mg_bg": {
+        "fg": "Curved bone arch crossing the lower frame edge in soft silhouette",
+        "mg": "Glowing cyan dopamine river flooding the neural vault floor",
+        "bg": "Filament forest fading into vault crown shadow with a faint phone-glow flare"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [0.5, 0.42],
+      "eye_trace_end_xy": [0.5, 0.44],
+      "held_stillness_beat": false,
+      "rejected_alternative": "Rejected a slow bedroom fade-in; only an impossible living cross-section earns a 0.00s voiceover ambush."
+    },
+    {
+      "id": "S02",
+      "beat_id": "B2_VOID_CHAMBER_REVEAL",
+      "scene_id": "SET_VOID_CHAMBER",
+      "t0": 3.2,
+      "t1": 5.6,
+      "dramatic_purpose": "Pull back from the skull into the vast Caravaggio void to reveal the lone young man seated on a bed island under a single cone with his glowing phone.",
+      "subject_id": "void_chamber_and_seated_youth",
+      "subject_width_m": 3.2,
+      "shot_size": "WS",
+      "camera_angle": "high_angle_vulnerable",
+      "lens_mm_equiv": 24,
+      "camera_pos_xyz": [0.3, 1.5, 4.6],
+      "look_at_xyz": [0.0, 1.1, -0.2],
+      "move": "pull_out",
+      "motivation": "REVEAL",
+      "ease": "easeOutCubic",
+      "start_frame_desc": "Tight framing on the young man hunched over his glowing phone slab on the iron bed island.",
+      "end_frame_desc": "Vast high wide revealing the tiny lit island drowning inside an endless lightless void.",
+      "layers_fg_mg_bg": {
+        "fg": "Void darkness with faint drifting dust crossing the lower frame",
+        "mg": "Young man seated on the iron bed island inside the single light cone",
+        "bg": "Endless pitch-black void swallowing the cone edges"
+      },
+      "dof_mode": "deep",
+      "eye_trace_start_xy": [0.5, 0.46],
+      "eye_trace_end_xy": [0.5, 0.5],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S03",
+      "beat_id": "B2_VOID_CHAMBER_REVEAL",
+      "scene_id": "SET_VOID_CHAMBER",
+      "t0": 5.6,
+      "t1": 8.0,
+      "dramatic_purpose": "Hold his phone-lit face in medium close-up while the screen glare hides the first chain link closing around his wrist below frame.",
+      "subject_id": "actor_face_phone_glow",
+      "subject_width_m": 0.42,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 55,
+      "camera_pos_xyz": [0.35, 1.32, 1.65],
+      "look_at_xyz": [0.05, 1.22, -0.1],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Medium close-up of the young man with cyan screen glow carving his cheekbones from the dark.",
+      "end_frame_desc": "Locked gaze as his thumb keeps scrolling and his eyes glaze further from the lens.",
+      "layers_fg_mg_bg": {
+        "fg": "Phone slab edge glowing hot in the lower foreground",
+        "mg": "Young face half-lit by cyan screen light against black",
+        "bg": "Light cone falloff dissolving into void black"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [0.5, 0.5],
+      "eye_trace_end_xy": [0.52, 0.48],
+      "held_stillness_beat": true
+    },
+    {
+      "id": "S04",
+      "beat_id": "B3_NEURAL_DIVE_MECHANISM",
+      "scene_id": "SET_NEURAL_CATHEDRAL",
+      "t0": 8.0,
+      "t1": 10.6,
+      "dramatic_purpose": "Speed-ramp dive through the skull eye socket toward the river surface as the first glowing dopamine drops strike and ignite.",
+      "subject_id": "socket_portal_approach",
+      "subject_width_m": 0.95,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 35,
+      "camera_pos_xyz": [0.15, 0.1, 1.9],
+      "look_at_xyz": [0.0, 0.05, -0.3],
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "Medium framing of the dark eye-socket portal ringed with faint cyan filament light.",
+      "end_frame_desc": "Dive arrival hovering above the river surface as glowing drops detonate into expanding rings.",
+      "layers_fg_mg_bg": {
+        "fg": "Socket bone rim whipping past the lens edges during the dive",
+        "mg": "Glowing dopamine drops striking the river surface in expanding rings",
+        "bg": "Vault arches and filament forest rushing outward with motion"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [0.52, 0.48],
+      "eye_trace_end_xy": [0.5, 0.5],
+      "held_stillness_beat": false,
+      "rejected_alternative": "Rejected a gentle drift; the dive must feel like falling into the mechanism itself."
+    },
+    {
+      "id": "S05",
+      "beat_id": "B3_NEURAL_DIVE_MECHANISM",
+      "scene_id": "SET_NEURAL_CATHEDRAL",
+      "t0": 10.6,
+      "t1": 13.5,
+      "dramatic_purpose": "Glide above the flooding river while three glowing trajectory ribbons arc overhead carrying dopamine drops toward the vault crown.",
+      "subject_id": "dopamine_river_ribbons",
+      "subject_width_m": 0.6,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 50,
+      "camera_pos_xyz": [-0.25, 0.15, 1.1],
+      "look_at_xyz": [0.0, 0.05, -0.2],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Close-up of the surging cyan river with three glowing ribbons arcing above it toward the crown.",
+      "end_frame_desc": "Locked close-up as ribbon orbs arrive at the crown and the river level visibly climbs the bone banks.",
+      "layers_fg_mg_bg": {
+        "fg": "River surface chop and spray catching cyan light near the lens",
+        "mg": "Main river channel carrying glowing dopamine drop clusters",
+        "bg": "Vault crown where ribbon orbs dock and ignite filament bursts"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [0.5, 0.5],
+      "eye_trace_end_xy": [0.5, 0.48],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S06",
+      "beat_id": "B4_CHAIN_LINKS_SNAP",
+      "scene_id": "SET_VOID_CHAMBER",
+      "t0": 13.5,
+      "t1": 16.4,
+      "dramatic_purpose": "Rack focus onto his wrist in close-up as the first glowing chain link snaps shut with a ratchet crack and floor tally ignites.",
+      "subject_id": "chain_link_wrist_macro",
+      "subject_width_m": 0.3,
+      "shot_size": "CU",
+      "camera_angle": "high_angle_vulnerable",
+      "lens_mm_equiv": 60,
+      "camera_pos_xyz": [0.55, 0.95, 1.35],
+      "look_at_xyz": [0.1, 0.78, 0.0],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Close-up of his scrolling wrist with one open chain link hovering beside it in soft blur.",
+      "end_frame_desc": "Rack-sharp close-up as the link snaps shut around the wrist and tally digit 01 burns into the floor.",
+      "layers_fg_mg_bg": {
+        "fg": "Phone screen edge throwing cyan flares across the wrist",
+        "mg": "Wrist and snapping chain link with ratchet jaws closing",
+        "bg": "Bed island ironwork and light cone falloff"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [0.5, 0.5],
+      "eye_trace_end_xy": [0.48, 0.52],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S07",
+      "beat_id": "B4_CHAIN_LINKS_SNAP",
+      "scene_id": "SET_VOID_CHAMBER",
+      "t0": 16.4,
+      "t1": 19.0,
+      "dramatic_purpose": "Truck laterally along the chain as links two and three snap shut in rhythm and the glowing tally digits advance across the void floor.",
+      "subject_id": "chain_tally_span",
+      "subject_width_m": 1.45,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 40,
+      "camera_pos_xyz": [-1.9, 1.3, 3.3],
+      "look_at_xyz": [-0.2, 0.9, -0.1],
+      "move": "truck_lateral",
+      "motivation": "FOLLOW",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "Medium shot framing the wrist chain stretching from the phone toward the bed anchor post.",
+      "end_frame_desc": "Lateral arrival at the anchor post as the third link locks and tally digits 02 and 03 ignite in sequence.",
+      "layers_fg_mg_bg": {
+        "fg": "Glowing tally digits sliding past in floor light",
+        "mg": "Chain links two and three snapping shut along the span",
+        "bg": "Young man hunched and scrolling, chained to the anchor post"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [0.48, 0.52],
+      "eye_trace_end_xy": [0.5, 0.5],
+      "held_stillness_beat": false,
+      "rejected_alternative": "Rejected isolated insert cuts; one unbroken lateral move sells the chain as a single growing trap."
+    },
+    {
+      "id": "S08",
+      "beat_id": "B5_EVIDENCE_RING_PRICE",
+      "scene_id": "SET_EVIDENCE_RING",
+      "t0": 19.0,
+      "t1": 21.6,
+      "dramatic_purpose": "Orbit the floating dossier ring while stamped cards itemize the stolen night and the master total card stays shadowed at the far rim.",
+      "subject_id": "dossier_ring_orbit",
+      "subject_width_m": 2.5,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 28,
+      "camera_pos_xyz": [2.6, 1.7, 3.4],
+      "look_at_xyz": [0.0, 1.2, -0.2],
+      "move": "orbit_arc",
+      "motivation": "ORIENT",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "Wide orbit framing twelve floating dossier cards circling slowly under a cold slate shaft.",
+      "end_frame_desc": "Orbit arrival as stamped session cards pass the lens while the master total hides in rim shadow.",
+      "layers_fg_mg_bg": {
+        "fg": "Near dossier card edges sweeping past the lens in soft blur",
+        "mg": "Orbiting ring of stamped evidence cards under the slate shaft",
+        "bg": "Void black with a single cold god-ray shaft from above"
+      },
+      "dof_mode": "deep",
+      "eye_trace_start_xy": [0.5, 0.5],
+      "eye_trace_end_xy": [0.52, 0.5],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S09",
+      "beat_id": "B5_EVIDENCE_RING_PRICE",
+      "scene_id": "SET_EVIDENCE_RING",
+      "t0": 21.6,
+      "t1": 24.0,
+      "dramatic_purpose": "Ignite the master total card in close-up as a highlighter sweep burns the verdict 4 GHANTE 37 MINUTE across its face.",
+      "subject_id": "screentime_total_card",
+      "subject_width_m": 0.45,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 50,
+      "camera_pos_xyz": [0.9, 1.45, 1.9],
+      "look_at_xyz": [0.2, 1.25, -0.3],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Close-up of the shadowed master card swinging gently at the ring rim under the slate shaft.",
+      "end_frame_desc": "Locked close-up as the highlighter ignites the stamped total 4 GHANTE 37 MINUTE in burning gold.",
+      "layers_fg_mg_bg": {
+        "fg": "Highlighter beam sweeping across the card face",
+        "mg": "Master dossier card bearing the stamped screen-time total",
+        "bg": "Remaining ring cards orbiting in soft darkness"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [0.52, 0.5],
+      "eye_trace_end_xy": [0.5, 0.52],
+      "held_stillness_beat": true
+    },
+    {
+      "id": "S10",
+      "beat_id": "B6_FLOOD_PRESSURE_RISE",
+      "scene_id": "SET_NEURAL_CATHEDRAL",
+      "t0": 24.0,
+      "t1": 26.4,
+      "dramatic_purpose": "Hold on the breaching river as the flood climbs the bone banks toward the vault rim while filaments drown in cyan foam.",
+      "subject_id": "breaching_flood_rise",
+      "subject_width_m": 1.3,
+      "shot_size": "MS",
+      "camera_angle": "low_angle_hero",
+      "lens_mm_equiv": 32,
+      "camera_pos_xyz": [0.0, 0.3, 2.4],
+      "look_at_xyz": [0.0, 0.1, -0.4],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Low medium shot of the flood lapping at the upper bone banks beneath the vault rim.",
+      "end_frame_desc": "Locked low shot as the first wave spills over the rim and foam swallows the lowest filaments.",
+      "layers_fg_mg_bg": {
+        "fg": "Foam-flecked wave crests surging toward the lens",
+        "mg": "Breaching river channel climbing the bone banks",
+        "bg": "Vault rim and crown filaments about to drown"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [0.5, 0.52],
+      "eye_trace_end_xy": [0.5, 0.5],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S11",
+      "beat_id": "B6_FLOOD_PRESSURE_RISE",
+      "scene_id": "SET_VOID_CHAMBER",
+      "t0": 26.4,
+      "t1": 28.4,
+      "dramatic_purpose": "Stretch his staring eyes in a vertigo dolly-zoom as the fourth chain link strains and the screen glow swallows his face.",
+      "subject_id": "actor_vertigo_eyes",
+      "subject_width_m": 0.4,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 45,
+      "camera_pos_xyz": [0.12, 1.35, 1.5],
+      "look_at_xyz": [0.0, 1.28, -0.05],
+      "move": "dolly_zoom",
+      "motivation": "EXPRESSIVE",
+      "ease": "easeInQuad",
+      "start_frame_desc": "Close-up of his wide staring eyes reflecting the scrolling screen in twin cyan rectangles.",
+      "end_frame_desc": "Vertigo-stretched close-up as the void walls appear to fall away behind his flooding gaze.",
+      "layers_fg_mg_bg": {
+        "fg": "Phone glow flaring across the lower frame edge",
+        "mg": "Staring eyes with twin screen reflections",
+        "bg": "Void cone walls stretching away in vertigo falloff"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [0.5, 0.5],
+      "eye_trace_end_xy": [0.5, 0.48],
+      "held_stillness_beat": false,
+      "rejected_alternative": "Rejected a plain push-in; only a true vertigo stretch externalizes flooding dread."
+    },
+    {
+      "id": "S12",
+      "beat_id": "B7_VACUUM_RUPTURE_CLIMAX",
+      "scene_id": "SET_VOID_CHAMBER",
+      "t0": 28.4,
+      "t1": 29.6,
+      "dramatic_purpose": "Freeze on the final trembling link inside total -180 dBFS vacuum silence a breath before the whispered word RUKO detonates it.",
+      "subject_id": "final_link_vacuum",
+      "subject_width_m": 0.18,
+      "shot_size": "ECU",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 70,
+      "camera_pos_xyz": [0.3, 0.85, 0.9],
+      "look_at_xyz": [0.12, 0.8, 0.05],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Extreme close-up of the final chain link trembling at its fracture point in dead silence.",
+      "end_frame_desc": "Locked extreme close-up as a hairline crack ignites white across the link a frame before rupture.",
+      "layers_fg_mg_bg": {
+        "fg": "Fracture crack igniting white across the link steel",
+        "mg": "Final chain link trembling at breaking strain",
+        "bg": "Phone glass edge and wrist falling to soft blur"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [0.5, 0.48],
+      "eye_trace_end_xy": [0.5, 0.46],
+      "held_stillness_beat": true
+    },
+    {
+      "id": "S13",
+      "beat_id": "B7_VACUUM_RUPTURE_CLIMAX",
+      "scene_id": "SET_VOID_CHAMBER",
+      "t0": 29.6,
+      "t1": 31.5,
+      "dramatic_purpose": "Detonate the chain and phone glass in a 240 Hz bullet-time orbital rupture on RUKO while a dawn shaft ignites through the cracked void.",
+      "subject_id": "rupture_bullet_time",
+      "subject_width_m": 2.6,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 28,
+      "camera_pos_xyz": [2.9, 1.6, 3.6],
+      "look_at_xyz": [0.0, 1.1, 0.0],
+      "move": "orbit_arc",
+      "motivation": "REVEAL",
+      "ease": "easeOutCubic",
+      "start_frame_desc": "Wide orbital framing as the final link bursts and phone glass shards hang frozen mid-air.",
+      "end_frame_desc": "Orbit arrival through suspended gold-lit shards as the first dawn shaft splits the void wall.",
+      "layers_fg_mg_bg": {
+        "fg": "Suspended glass and link shards catching gold rim light near the lens",
+        "mg": "Rupture cloud of chain fragments and dead phone slab tumbling free",
+        "bg": "Cracking void wall with the first dawn shaft igniting through"
+      },
+      "dof_mode": "deep",
+      "eye_trace_start_xy": [0.5, 0.46],
+      "eye_trace_end_xy": [0.5, 0.44],
+      "held_stillness_beat": false,
+      "rejected_alternative": "Rejected a flat slow-motion side angle; a full orbital sweep through frozen shards earns the catharsis."
+    },
+    {
+      "id": "S14",
+      "beat_id": "B8_DAWN_RETURN_LOOP",
+      "scene_id": "SET_DAWN_THRESHOLD",
+      "t0": 31.5,
+      "t1": 35.0,
+      "dramatic_purpose": "Rest the freed young man standing inside the broad dawn shaft with his dead phone face-down behind him in drifting gold dust.",
+      "subject_id": "freed_youth_dawn_shaft",
+      "subject_width_m": 1.7,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 35,
+      "camera_pos_xyz": [0.5, 1.4, 3.6],
+      "look_at_xyz": [0.0, 1.1, -0.2],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Medium shot of the young man standing free inside the dawn shaft with dust drifting through gold light.",
+      "end_frame_desc": "Locked medium shot as he exhales, drops his shoulders, and leaves the dead phone behind in shadow.",
+      "layers_fg_mg_bg": {
+        "fg": "Drifting gold dust motes crossing the shaft",
+        "mg": "Freed young man standing with the dead phone face-down behind him",
+        "bg": "Shattered void wall edges framing the dawn glow"
+      },
+      "dof_mode": "deep",
+      "eye_trace_start_xy": [0.5, 0.44],
+      "eye_trace_end_xy": [0.5, 0.42],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S15",
+      "beat_id": "B8_DAWN_RETURN_LOOP",
+      "scene_id": "SET_NEURAL_CATHEDRAL",
+      "t0": 35.0,
+      "t1": 38.0,
+      "dramatic_purpose": "Crane down the calmed golden river back to the exact Frame 0 skull macro so the loop re-arms the opening question for the next night.",
+      "subject_id": "golden_river_loop_return",
+      "subject_width_m": 1.1,
+      "shot_size": "MS",
+      "camera_angle": "low_angle_hero",
+      "lens_mm_equiv": 35,
+      "camera_pos_xyz": [0.3, 0.4, 2.3],
+      "look_at_xyz": [0.0, 0.15, -0.25],
+      "move": "crane_arc",
+      "motivation": "EXPRESSIVE",
+      "ease": "easeInOutSine",
+      "start_frame_desc": "Low crane framing the calm golden river settling between quiet bone arches under soft crown light.",
+      "end_frame_desc": "Exact Frame 0 skull macro pose and river vanishing point for a zero-seam infinite return.",
+      "layers_fg_mg_bg": {
+        "fg": "Calm golden river surface settling into glass stillness",
+        "mg": "Quiet bone arches and resting filament forest",
+        "bg": "Vault crown glow matching the Frame 0 flare position"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [0.5, 0.42],
+      "eye_trace_end_xy": [0.5, 0.42],
+      "held_stillness_beat": false
+    }
+  ],
+  "sound_dramaturgy": {
+    "silence_drop_timestamp_s": 28.42,
+    "silence_drop_duration_ms": 260,
+    "silence_drop_target_dbfs": -180,
+    "silence_dramatic_reason": "Absolute -180 dBFS reverse-suction vacuum inside S12 so the whispered word RUKO detonates the final chain link and phone glass with maximum cathartic impact at the 75 percent climax mark.",
+    "protected_hud_free_climax_windows_s": [[28.2, 38.0]],
+    "foley_anchors": [
+      {
+        "t_s": 0.4,
+        "sound": "Visceral wet neural drop strikes with binaural vault reflections",
+        "motivates_visual": "Glowing dopamine drops detonating on the river surface in S01"
+      },
+      {
+        "t_s": 8.6,
+        "sound": "Doppler hyper speed-ramp whoosh diving through the socket portal",
+        "motivates_visual": "Portal dive toward the river surface in S04"
+      },
+      {
+        "t_s": 14.2,
+        "sound": "Crisp mechanical ratchet crack placed at the wrist in 3D space",
+        "motivates_visual": "First chain link snapping shut around the wrist in S06"
+      },
+      {
+        "t_s": 22.4,
+        "sound": "Tactile paper dossier snap with highlighter sweep igniting the stamped total",
+        "motivates_visual": "Master screen-time card reveal in S09"
+      },
+      {
+        "t_s": 26.8,
+        "sound": "Sub-135 Hz neural heartbeat thump doubling in tempo under the vertigo stretch",
+        "motivates_visual": "Vertigo dread and straining fourth link in S11"
+      },
+      {
+        "t_s": 29.7,
+        "sound": "Crystalline shatter burst with sub-braam horn under the bullet-time rupture",
+        "motivates_visual": "240 Hz chain and phone-glass explosion orbit in S13"
+      }
+    ],
+    "musical_arc_summary": "4-act D-minor chamber score: hollow sub pulse and glass harmonics under the void confession (Act 1), ticking ratchet ostinato with rising Shepard suction into the -180 dBFS vacuum (Act 2), shattering modal burst and detuned grief cello across the rupture (Act 3), resolving into warm dawn strings and a single marimba heartbeat matching Frame 0 (Act 4)."
+  }
+}
