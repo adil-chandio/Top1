@@ -52,12 +52,6 @@ jobs:
           ]
           sys.exit(subprocess.call(cmd))
           '
-        env:
-          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-          INPUT_KEYWORDS: ${{ inputs.keywords }}
-          INPUT_MIN_VIEWS: ${{ inputs.min_views }}
-          INPUT_MAX_SUBS: ${{ inputs.max_subs }}
-          INPUT_MIN_RATIO: ${{ inputs.min_ratio }}
       - uses: actions/upload-artifact@v4
         with:
           name: youtube-outlier-scan

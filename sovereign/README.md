@@ -32,6 +32,7 @@ sovereign/
   activate.py                  single-pass pull, stop after the brief
   ingest.py                    live YouTube Data API pull, every number dated and sourced
   proof.py                     claim -> DOI -> retraction status (OpenAlex/Crossref)
+  novelty.py                   clone distance without a model (idea + format axes)
   judge.py                     adversarial tests; a constant that fails it does not ship
   teardown.py                  forensic reverse-engineering of any transcript
   curiosity.py                 the curiosity optimum (information-density band)
@@ -65,7 +66,11 @@ python3 sovereign/teardown.py sovereign/data/example-teardown-wolf.json
 # 5. check copy against the curiosity optimum
 python3 sovereign/curiosity.py "THEY FOUND THIS IN THE MUD"
 
-# 6. PROOF — verify every claim against the literature + retraction watch
+# 6. NOVELTY — how close is this idea to something that exists
+python3 sovereign/novelty.py --corpus corpus.json --candidates slate.json
+python3 sovereign/novelty.py --corpus corpus.json --text "one idea"
+
+# 7. PROOF — verify every claim against the literature + retraction watch
 python3 sovereign/proof.py claims.json                 # live
 python3 sovereign/proof.py claims.json --offline       # cache only, never guesses
 python3 sovereign/proof.py --template > claims.json

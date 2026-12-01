@@ -60,6 +60,16 @@ jobs:
           raise SystemExit(1 if bad else 0)
           PY
 
+      - name: Novelty — a clone must read as a clone
+        run: |
+          python3 sovereign/novelty.py \
+            --corpus sovereign/data/novelty-corpus-demo.json \
+            --candidates sovereign/data/novelty-candidates-demo.json || true
+          python3 sovereign/novelty.py \
+            --corpus sovereign/data/novelty-corpus-demo.json \
+            --text "The object you touched ten times today has a mechanism you have never seen" \
+            --json | grep -q '"verdict": "CLONE"'
+
       - name: Memory — schema must open and report honestly
         run: python3 sovereign/memory.py list
 
