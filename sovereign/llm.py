@@ -43,7 +43,8 @@ def call(model, messages, max_tokens=800, temperature=0.2):
         BASE.rstrip("/") + "/chat/completions", data=body,
         headers={"Authorization": "Bearer " + token(),
                  "Content-Type": "application/json",
-                 "Accept": "application/json",
+                 "Accept": "application/vnd.github+json",
+                 "X-GitHub-Api-Version": "2022-11-28",
                  "User-Agent": "SOVEREIGN-llm/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
