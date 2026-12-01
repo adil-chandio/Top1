@@ -47,7 +47,11 @@ def call(model, messages, max_tokens=800, temperature=0.2):
                  "User-Agent": "SOVEREIGN-llm/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            data = json.load(r)
+            raw = r.read().decode("utf-8", "replace")
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError:
+            return None, None, f"not JSON (HTTP {getattr(r, 'status', '?')}): {raw[:180].replace(chr(10), ' ')}"
         return data["choices"][0]["message"]["content"], data.get("usage"), None
     except urllib.error.HTTPError as e:
         detail = e.read().decode("utf-8", "replace")[:300]
