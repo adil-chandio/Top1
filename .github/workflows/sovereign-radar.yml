@@ -146,6 +146,26 @@ jobs:
           done
           cat "$REPORT"
 
+      - name: Download thumbnails
+        if: github.event.inputs.capture_mode == 'thumb' || github.event.inputs.capture_mode == 'all'
+        continue-on-error: true
+        run: |
+          mkdir -p sovereign/data/thumbs
+          for VID in ${{ github.event.inputs.capture_videos }}; do
+            for Q in maxresdefault sddefault hqdefault; do
+              U="https://i.ytimg.com/vi/$VID/$Q.jpg"
+              if curl -fsSL --max-time 25 "$U" -o "sovereign/data/thumbs/$VID.jpg"; then
+                SZ=$(wc -c < "sovereign/data/thumbs/$VID.jpg")
+                # YouTube serves a 120x90 grey placeholder instead of a 404.
+                if [ "$SZ" -gt 8000 ]; then echo "OK   $VID $Q ${SZ}B"; break; fi
+                echo "skip $VID $Q placeholder ${SZ}B"; rm -f "sovereign/data/thumbs/$VID.jpg"
+              else
+                echo "miss $VID $Q"
+              fi
+            done
+          done
+          ls -l sovereign/data/thumbs/ | tail -20
+
       - name: Tear down whatever we captured
         if: github.event.inputs.capture_mode == 'subs' || github.event.inputs.capture_mode == 'transcript' || github.event.inputs.capture_mode == 'all'
         run: |
