@@ -60,11 +60,41 @@ def opener():
     return urllib.request.build_opener()
 
 
-def get(url, as_json=False):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+def get(url, as_json=False, headers=None, data=None):
+    h = {"User-Agent": UA}
+    if headers:
+        h.update(headers)
+    body = None
+    if data is not None:
+        body = json.dumps(data).encode()
+        h.setdefault("Content-Type", "application/json")
+    req = urllib.request.Request(url, headers=h, data=body)
     with opener().open(req, timeout=TIMEOUT) as r:
-        body = r.read().decode("utf-8", "replace")
-    return json.loads(body) if as_json else body
+        raw = r.read().decode("utf-8", "replace")
+    return json.loads(raw) if as_json else raw
+
+
+def discover_invidious():
+    """The hardcoded list rots. Ask the project which instances are alive today."""
+    try:
+        rows = get("https://api.invidious.io/instances.json?sort_by=health", as_json=True)
+        out = []
+        for _name, meta in rows:
+            if meta.get("type") == "https" and meta.get("api") is not None:
+                uri = (meta.get("uri") or "").rstrip("/")
+                if uri and not meta.get("monitor", {}).get("down"):
+                    out.append(uri)
+        return out[:10]
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def discover_piped():
+    try:
+        rows = get("https://piped-instances.kavin.rocks/", as_json=True)
+        return [r["api_url"].rstrip("/") for r in rows if r.get("api_url")][:8]
+    except Exception:  # noqa: BLE001
+        return []
 
 
 def parse_vtt(text):
@@ -103,7 +133,7 @@ def via_ytapi(vid):
 
 def via_invidious(vid):
     errs = []
-    for inst in INVIDIOUS:
+    for inst in (discover_invidious() or INVIDIOUS):
         try:
             caps = get(f"{inst}/api/v1/captions/{vid}", as_json=True)
             if not caps:
@@ -124,7 +154,7 @@ def via_invidious(vid):
 
 def via_piped(vid):
     errs = []
-    for inst in PIPED:
+    for inst in (discover_piped() or PIPED):
         try:
             data = get(f"{inst}/streams/{vid}", as_json=True)
             subs = data.get("subtitles") or []
@@ -154,8 +184,89 @@ def via_ytt(vid):
         return None, f"youtubetranscript.com — {type(e).__name__}"
 
 
-ROUTES = [("youtube-transcript-api", via_ytapi), ("invidious", via_invidious),
-          ("piped", via_piped), ("youtubetranscript", via_ytt)]
+def via_tactiq(vid):
+    """Tactiq renders the transcript on their own servers, so their IP is the one
+    YouTube sees. Free, no key, no account."""
+    try:
+        data = get("https://tactiq-apps-prod.tactiq.io/transcript", as_json=True,
+                   headers={"Origin": "https://tactiq.io",
+                            "Referer": "https://tactiq.io/"},
+                   data={"videoUrl": f"https://www.youtube.com/watch?v={vid}",
+                         "langCode": "en"})
+        caps = data.get("captions") or []
+        lines = [{"t": round(float(c.get("start", 0)), 2),
+                  "text": TAG.sub("", str(c.get("text", ""))).strip()} for c in caps]
+        lines = [l for l in lines if l["text"]]
+        return (lines, "tactiq") if lines else (None, "tactiq — no captions in reply")
+    except Exception as e:  # noqa: BLE001
+        return None, f"tactiq — {type(e).__name__}"
+
+
+def via_notegpt(vid):
+    try:
+        data = get(f"https://notegpt.io/api/v2/video-transcript?platform=youtube&video_id={vid}",
+                   as_json=True)
+        blob = data.get("data") or {}
+        caps = blob.get("transcripts") or blob.get("transcript") or []
+        if isinstance(caps, dict):
+            caps = caps.get("transcripts") or []
+        lines = []
+        for c in caps:
+            if isinstance(c, dict):
+                t = c.get("start") or c.get("start_time") or 0
+                txt = c.get("text") or c.get("content") or ""
+                lines.append({"t": round(float(t), 2), "text": str(txt).strip()})
+        lines = [l for l in lines if l["text"]]
+        return (lines, "notegpt") if lines else (None, "notegpt — no captions in reply")
+    except Exception as e:  # noqa: BLE001
+        return None, f"notegpt — {type(e).__name__}"
+
+
+def via_kome(vid):
+    try:
+        data = get("https://api.kome.ai/api/tools/youtube-transcripts", as_json=True,
+                   headers={"Origin": "https://kome.ai", "Referer": "https://kome.ai/"},
+                   data={"video_id": vid, "format": True})
+        text = data.get("transcript") or ""
+        lines = []
+        for row in str(text).splitlines():
+            m = re.match(r"^\s*(?:(\d{1,2}):)?(\d{1,2}):(\d{2})\s+(.*)$", row)
+            if m:
+                h = int(m.group(1) or 0)
+                t = h * 3600 + int(m.group(2)) * 60 + int(m.group(3))
+                body = TAG.sub("", m.group(4)).strip()
+                if body:
+                    lines.append({"t": round(t, 2), "text": body})
+        return (lines, "kome.ai") if lines else (None, "kome.ai — no timed lines")
+    except Exception as e:  # noqa: BLE001
+        return None, f"kome.ai — {type(e).__name__}"
+
+
+def via_y2t(vid):
+    try:
+        html = get(f"https://youtubetotranscript.com/transcript?v={vid}")
+        spans = re.findall(r'data-start="([\d.]+)"[^>]*>(.*?)</span>', html, re.S)
+        lines = [{"t": round(float(t), 2), "text": TAG.sub("", re.sub(r"\s+", " ", b)).strip()}
+                 for t, b in spans]
+        lines = [l for l in lines if l["text"]]
+        if lines:
+            return lines, "youtubetotranscript.com"
+        plain = re.findall(r'<span[^>]*class="[^"]*transcript-segment[^"]*"[^>]*>(.*?)</span>', html, re.S)
+        return None, "youtubetotranscript.com — page had no segments"
+    except Exception as e:  # noqa: BLE001
+        return None, f"youtubetotranscript.com — {type(e).__name__}"
+
+
+ROUTES = [
+    ("tactiq", via_tactiq),
+    ("notegpt", via_notegpt),
+    ("youtubetotranscript", via_y2t),
+    ("kome", via_kome),
+    ("youtube-transcript-api", via_ytapi),
+    ("invidious", via_invidious),
+    ("piped", via_piped),
+    ("youtubetranscript", via_ytt),
+]
 
 STAMP = re.compile(r"^\s*(\d{1,2}:)?\d{1,2}:\d{2}\s+")
 
