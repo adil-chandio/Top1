@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { makeImaxMaterial } from './pbr_shadow_sdk.js';
+import { injectCineGrade, applyCineGradeOpts } from './cine_finish_grade.js';
 
 /**
  * Monarch GOD V2 (V12.0) — Autonomous Ultra Monarch Chaos Optical, Lighting & Dual-FBO Engine
@@ -716,6 +717,7 @@ export function createGodV2CinemaComposer(renderer, width, height, composerOpts 
     depthWrite: false,
   });
   finalScene.add(new THREE.Mesh(quadGeo, finalMat));
+  injectCineGrade(finalMat); // V16: deterministic film grade (strength 0 = pixel-identical legacy)
 
   return {
     rtA,
@@ -826,6 +828,7 @@ export function createGodV2CinemaComposer(renderer, width, height, composerOpts 
       u.uRainAmount.value = opts.rainAmount ?? 0.0;
       u.uWarmMemoryMix.value = opts.warmMemoryMix ?? 0.0;
       u.uScopeCrop.value = opts.scopeCrop ?? 0.0;
+      applyCineGradeOpts(u, opts);
 
       renderer.setRenderTarget(null);
       renderer.render(finalScene, postCam);

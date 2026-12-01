@@ -402,7 +402,8 @@ export function createDopamineDirectorV16(renderer, world, composer, camera, voi
       exposure: 1.02,
       time: f >= totalF - 34 ? 0.0 : tSec,
       vignette: 0.30,
-      grain: 0.011,
+      grain: 0.022, // V16: film-density grain (luma-weighted by cine grade)
+      grade: 1.0, // V16: cine finish ON (V15 omits → pixel-identical legacy)
       chromatic: 0.0020,
       motionVec,
       audioSub,
