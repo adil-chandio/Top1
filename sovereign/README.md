@@ -28,25 +28,62 @@ python3 sovereign/tests/test_isolation.py      # exit 0 = isolated
 
 ```
 sovereign/
-  DESIGN.md                    the five engines, the psychology model, the gates
-  recon_score.py               arbitrage scorer — stdlib only, no dependencies
-  data/
-    candidates.sample.json     the six anchor candidates (calibration set)
-    formats/                   radar output, one file per day  (phase 2)
-  out/                         handoff briefs for production       (only exit)
-  tests/
-    test_isolation.py          the boundary test
+  activate.py                  THE ONLY ENTRY POINT — owner-triggered, stops after the brief
+  ingest.py                    live YouTube Data API pull, every number dated and sourced
+  teardown.py                  forensic reverse-engineering of any transcript
+  curiosity.py                 the curiosity optimum (information-density band)
+  recon_score.py               arbitrage scorer — stdlib only
+  DESIGN.md · DESIGN-V2.md     the models
+  REVERSE-ENGINEERING.md       the six-step practical loop
+  missions/                    one file per activation, who asked for what and when
+  data/                        live pulls + the calibration set
+  out/                         briefs — the only exit from this folder
+  tests/test_isolation.py      the boundary test
 ```
 
 **Use it:**
 
 ```bash
-python3 sovereign/recon_score.py sovereign/data/candidates.sample.json
+# 1. ACTIVATE a mission (this is the only way it ever starts)
+python3 sovereign/activate.py --niche extinct-life \
+    --keywords "frozen animal found,ice age animal" \
+    --question "what was the last thing this animal ate" --format short
+
+# 2. same thing, but let the CI runner pull the live market
+python3 sovereign/activate.py --niche extinct-life --keywords "frozen animal found" --dispatch
+
+# 3. score a slate by hand
 python3 sovereign/recon_score.py sovereign/data/candidates.sample.json --explain
 python3 sovereign/recon_score.py sovereign/data/candidates.sample.json --json
+
+# 4. tear down any video's transcript
+python3 sovereign/teardown.py sovereign/data/example-teardown-wolf.json
+
+# 5. check copy against the curiosity optimum
+python3 sovereign/curiosity.py "THEY FOUND THIS IN THE MUD"
 ```
 
 Exit `0` = at least one candidate cleared every gate. Exit `1` = nothing worth making this cycle. **An empty slate is a real answer.**
+
+---
+
+## 2.5 How it starts — and how it stops
+
+**There is no cron.** The daily schedule was removed on 1 Dec 2026 at the owner's instruction and will not be re-added.
+
+```
+nothing happens
+      │
+      ▼  owner runs activate.py  (or dispatches the workflow by hand)
+ mission recorded → local instruments → live pull (CI) → gap analysis → brief
+      │
+      ▼
+ stops. no background process, no scheduled follow-up, no autonomous run.
+```
+
+The rule behind it: an agent that works on a timer produces work nobody asked for, and a research agent that runs unattended starts optimising for its own activity instead of the owner's decision.
+
+`activate.py` exits **1** if it has no live data — it says so rather than guessing, because a slate built on invented numbers is worse than no slate.
 
 ---
 

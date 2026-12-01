@@ -1,26 +1,36 @@
-name: Sovereign radar
+name: Sovereign radar (on demand)
 
-# SOVEREIGN is deliberately independent of the studio workflows.
-# It never renders, never touches the SDK, and never blocks a production run.
+# ON-DEMAND ONLY. There is no schedule and there will not be one.
+# SOVEREIGN starts when the owner activates a mission, and stops after the brief.
 
 on:
-  schedule:
-    - cron: '41 4 * * *'      # daily, 04:41 UTC — offset from the studio audit
   workflow_dispatch:
     inputs:
-      candidates:
-        description: 'Candidates JSON (default: the calibration set)'
+      niche:
+        description: 'Mission niche (e.g. extinct-life, monarch-cam, true-crime)'
+        required: true
+        default: 'extinct-life'
+      keywords:
+        description: 'Comma-separated search keywords'
+        required: true
+        default: 'frozen animal found,ice age animal,mummified animal'
+      days:
+        description: 'Look-back window in days'
         required: false
-        default: 'sovereign/data/candidates.sample.json'
+        default: '180'
+      per_keyword:
+        description: 'Results per keyword (10 = 100 quota units each)'
+        required: false
+        default: '10'
 
 permissions:
   contents: write
 
 jobs:
   radar:
-    name: boundary + slate
+    name: boundary + live pull
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -31,24 +41,61 @@ jobs:
       - name: Isolation test — sovereign must stay separable
         run: python3 sovereign/tests/test_isolation.py
 
-      - name: Score the slate
-        id: slate
+      - name: Record the mission
         run: |
-          set +e
-          python3 sovereign/recon_score.py "${{ github.event.inputs.candidates || 'sovereign/data/candidates.sample.json' }}" --explain
-          echo "exit=$?" >> "$GITHUB_OUTPUT"
-          python3 sovereign/recon_score.py "${{ github.event.inputs.candidates || 'sovereign/data/candidates.sample.json' }}" --json > sovereign/out/slate-$(date -u +%Y%m%d).json
-          exit 0
+          mkdir -p sovereign/missions
+          cat > sovereign/missions/$(date -u +%F)-${{ github.event.inputs.niche }}.json <<JSON
+          {
+            "activated_at": "$(date -u +%FT%TZ)",
+            "activated_by": "${{ github.actor }}",
+            "niche": "${{ github.event.inputs.niche }}",
+            "keywords": "${{ github.event.inputs.keywords }}",
+            "window_days": ${{ github.event.inputs.days }},
+            "mode": "on-demand",
+            "trigger": "workflow_dispatch"
+          }
+          JSON
 
-      - name: Commit the slate
+      - name: Live pull (YouTube Data API v3)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          if [ -z "$YOUTUBE_API_KEY" ]; then
+            echo "::error::YOUTUBE_API_KEY secret is missing. This workflow refuses to fabricate data."
+            exit 1
+          fi
+          python3 sovereign/ingest.py \
+            --niche "${{ github.event.inputs.niche }}" \
+            --keywords "${{ github.event.inputs.keywords }}" \
+            --days "${{ github.event.inputs.days }}" \
+            --per-keyword "${{ github.event.inputs.per_keyword }}"
+
+      - name: Commit the pull
         run: |
           git config user.name  "sovereign-bot"
           git config user.email "sovereign@users.noreply.github.com"
-          git add sovereign/out/slate-*.json
-          git diff --cached --quiet || git commit -m "sovereign: slate $(date -u +%F)"
+          git add sovereign/data/ingest-*.json sovereign/missions/*.json
+          git diff --cached --quiet || git commit -m "sovereign: live pull ${{ github.event.inputs.niche }} $(date -u +%F)"
           git push
 
-      - name: Report
+      - name: Summary
         run: |
-          echo "Slate exit code: ${{ steps.slate.outputs.exit }}"
-          echo "0 = at least one candidate cleared every gate · 1 = no gap this cycle (a valid answer)"
+          python3 - <<'PY'
+          import glob, json, os
+          files = sorted(glob.glob("sovereign/data/ingest-*.json"))
+          if not files:
+              print("no data written")
+              raise SystemExit(0)
+          d = json.load(open(files[-1]))
+          vids = d["videos"]
+          out = [v for v in vids if (v.get("outlier") or 0) >= 3]
+          print(f"{d['niche']} · {len(vids)} videos · {len(out)} outliers >=3x · fetched {d['fetched_at']}")
+          for v in out[:10]:
+              print(f"  {v['outlier']:>6.1f}x  {v['views']:>10,}  {v['title'][:60]}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
+              fh.write(f"## {d['niche']}\n\n")
+              fh.write(f"{len(vids)} videos · {len(out)} outliers ≥3× · fetched `{d['fetched_at']}`\n\n")
+              fh.write("| outlier | views | channel | title |\n|---:|---:|---|---|\n")
+              for v in out[:15]:
+                  fh.write(f"| {v['outlier']}× | {v['views']:,} | {v['channel_title']} | {v['title'][:70]} |\n")
+          PY
