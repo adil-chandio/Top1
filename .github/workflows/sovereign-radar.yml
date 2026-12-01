@@ -104,17 +104,22 @@ jobs:
           pip install --quiet yt-dlp
           MODE="${{ github.event.inputs.capture_mode }}"
           mkdir -p sovereign/data/captures
+          REPORT=sovereign/data/captures/_report.txt
+          : > "$REPORT"
           for VID in ${{ github.event.inputs.capture_videos }}; do
+            echo "== $VID  mode=$MODE  $(date -u +%FT%TZ)" >> "$REPORT"
             if [ "$MODE" = "subs" ] || [ "$MODE" = "all" ]; then
               python3 sovereign/fetch.py subs --video "$VID" \
-                --out "sovereign/data/captures/$VID.transcript.json" || true
+                --out "sovereign/data/captures/$VID.transcript.json" >> "$REPORT" 2>&1
+              echo "subs exit=$?" >> "$REPORT"
             fi
             if [ "$MODE" = "meta" ] || [ "$MODE" = "all" ]; then
               python3 sovereign/fetch.py meta --video "$VID" \
-                > "sovereign/data/captures/$VID.meta.json" || true
+                > "sovereign/data/captures/$VID.meta.json" 2>> "$REPORT"
+              echo "meta exit=$?" >> "$REPORT"
             fi
           done
-          ls -la sovereign/data/captures | tail -12
+          cat "$REPORT"
 
       - name: Tear down whatever we captured
         if: github.event.inputs.capture_mode == 'subs' || github.event.inputs.capture_mode == 'all'
@@ -157,10 +162,12 @@ jobs:
         run: |
           git config user.name  "sovereign-bot"
           git config user.email "sovereign@users.noreply.github.com"
-          git add sovereign/data/ingest-*.json sovereign/data/signals-*.json \
-                  sovereign/data/captures/* sovereign/missions/*.json
-          git diff --cached --quiet && echo "nothing new" && exit 0
-          git commit -m "sovereign: live pull ${{ github.event.inputs.niche }} $(date -u +%F)"
+          git add -A sovereign/data sovereign/missions
+          if git diff --cached --quiet; then
+            echo "nothing new to keep"
+            exit 0
+          fi
+          git commit -m "sovereign: pull + captures ${{ github.event.inputs.niche }} $(date -u +%F)"
           git push origin HEAD:${{ github.ref_name }}
 
       - name: Summary
