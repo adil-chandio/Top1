@@ -283,12 +283,32 @@ jobs:
 
       - name: Publish outputs to PRIVATE Kaggle dataset
         run: |
+          # Kaggle's datasets CLI silently DROPS subdirectories at dataset root
+          # (same behavior that swallowed the raw assets/ folder). Auto-extracted
+          # .zip uploads are ingested correctly, so bundle the payload as a zip.
+          cd /tmp/clone
+          rm -rf payload monarch-voice-clone.zip
+          mkdir -p payload
+          for d in weights indices; do [ -d "$d" ] && cp -Lr "$d" payload/; done
+          [ -f config.json ] && cp config.json payload/
+          [ -f report.json ] && cp report.json payload/
+          python3 - <<'PY'
+          import glob, sys
+          pth = glob.glob('/tmp/clone/payload/**/*.pth', recursive=True)
+          idx = glob.glob('/tmp/clone/payload/**/*.index', recursive=True)
+          print('::error::payload pth=%d index=%d' % (len(pth), len(idx)))
+          sys.exit(0 if pth and idx else 1)
+          PY
+          cd payload && zip -0 -q -r /tmp/clone/monarch-voice-clone.zip weights indices config.json report.json && cd /tmp/clone
+          rm -rf payload weights indices
+          python3 -m zipfile -l monarch-voice-clone.zip | sed 's/^/::error::zip:: /'
           printf '{"id": "%s/%s", "title": "Monarch Voice Clone", "licenses": [{"name": "CC0-1.0"}]}\n' "$KAGGLE_USERNAME" "${{ env.DATASET_SLUG }}" > /tmp/clone/dataset-metadata.json
           if kaggle datasets files compali/${{ env.DATASET_SLUG }} >/dev/null 2>&1; then
-            kaggle datasets version -p /tmp/clone -m "gha cpu train ${{ github.run_number }}" 2>&1 | tail -n 5
+            kaggle datasets version -p /tmp/clone -m "gha cpu train ${{ github.run_number }} (zip bundle)" > /tmp/publish.log 2>&1 || { echo "::error::publish version failed rc=$?"; sed 's/^/::error::publish:: /' /tmp/publish.log | tail -n 10; exit 1; }
           else
-            kaggle datasets create -p /tmp/clone 2>&1 | tail -n 5
+            kaggle datasets create -p /tmp/clone > /tmp/publish.log 2>&1 || { echo "::error::publish create failed rc=$?"; sed 's/^/::error::publish:: /' /tmp/publish.log | tail -n 10; exit 1; }
           fi
+          sed 's/^/::error::publish:: /' /tmp/publish.log | tail -n 10
 
       - name: Report
         if: always()

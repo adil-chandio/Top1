@@ -28,11 +28,13 @@ jobs:
       - name: Inspect private dataset
         run: |
           set +e
-          kaggle datasets files compali/monarch-voice-clone > /tmp/files.txt 2>&1; echo "files rc=$?"
-          cat /tmp/files.txt
+          kaggle datasets files compali/monarch-voice-clone > /tmp/files.txt 2>&1; FRC=$?
+          sed 's/^/::error::verify-files:: /' /tmp/files.txt | head -n 60
+          echo "::error::verify-files rc=$FRC"
           rm -rf /tmp/vfy && mkdir -p /tmp/vfy
-          kaggle datasets download compali/monarch-voice-clone -p /tmp/vfy --unzip >/tmp/dl.log 2>&1; echo "download rc=$?"
-          tail -n 3 /tmp/dl.log
+          kaggle datasets download compali/monarch-voice-clone -p /tmp/vfy --unzip > /tmp/dl.log 2>&1; DRC=$?
+          sed 's/^/::error::verify-dl:: /' /tmp/dl.log | head -n 10
+          echo "::error::verify-download rc=$DRC"
           echo "::error::verify :: listing:"
           find /tmp/vfy -type f -printf '%P %s bytes\n' | sort | sed 's/^/::error::verify:: /'
           echo "::error::verify :: report.json:"
