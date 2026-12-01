@@ -230,6 +230,7 @@ const throwSamples = (() => {
 
   const ground = new CANNON.Body({ mass: 0, shape: new CANNON.Plane(), material: steelBin });
   ground.quaternion.setFromEuler(-Math.PI / 2, 0, 0);
+  ground.name = 'paving';
   w.addBody(ground);
 
   // Open-topped drum: floor disc + 8 wall panels so the stick can clang and rattle inside.
@@ -246,6 +247,7 @@ const throwSamples = (() => {
     wall.quaternion.setFromEuler(0, -a, 0);
     binBodies.push(wall);
   }
+  binBodies.forEach((b, i) => (b.name = i === 0 ? 'bin-floor' : 'bin-panel'));
   for (const b of binBodies) w.addBody(b);
 
   // Cane as a 0.86 m rod (mass 0.62 kg) — the visual group hangs from its butt end.
@@ -262,12 +264,23 @@ const throwSamples = (() => {
   const nSteps = Math.round((33.0 - THROW.release_s) * PHYS_HZ);
   const out = new Float32Array(nSteps * 7);
   const dt = 1 / PHYS_HZ;
+  // The solver's own first-contact record: the collide event is the truth the clang answers,
+  // and it also names what was hit (drum panel / drum rim / paving) — no geometric proxy.
+  let firstContact = -1, contactName = '';
+  let contactClock = 0; // advanced before every step, read by the collide listener below
+  caneBody.addEventListener('collide', (e) => {
+    if (firstContact >= 0) return;
+    firstContact = contactClock * dt;
+    contactName = (e.body && e.body.name) || (e.target && e.target.name) || 'unknown';
+  });
   for (let i = 0; i < nSteps; i++) {
+    contactClock = i + 1;
     w.step(dt);
     const p = caneBody.position, q = caneBody.quaternion;
     out[i * 7 + 0] = p.x; out[i * 7 + 1] = p.y; out[i * 7 + 2] = p.z;
     out[i * 7 + 3] = q.x; out[i * 7 + 4] = q.y; out[i * 7 + 5] = q.z; out[i * 7 + 6] = q.w;
   }
+  console.log(`[throw] solver first contact ${THROW.release_s + firstContact} s on "${contactName}"`);
   const impact = (() => {
     for (let i = 0; i < nSteps; i++) {
       const x = out[i * 7], y = out[i * 7 + 1], z = out[i * 7 + 2];
@@ -275,7 +288,7 @@ const throwSamples = (() => {
     }
     return Math.round(FLIGHT_T * PHYS_HZ);
   })();
-  return { out, nSteps, impact, impact_s: THROW.release_s + impact / PHYS_HZ };
+  return { out, nSteps, impact, firstContact_s: firstContact >= 0 ? firstContact : -1, contactName, impact_s: THROW.release_s + impact / PHYS_HZ };
 })();
 
 const _pos = new THREE.Vector3();
@@ -569,8 +582,11 @@ function render3DFrame(frame, opts = {}) {
   const focusDist = cam.dist;
   const aperture = shot.dof_mode === 'shallow' ? 0.0072 : shot.dof_mode === 'moderate' ? 0.0034 : 0.0016;
 
-  // ---- throw: hand-authored until the release, cannon-es from the release on
-  const sim = sampleThrow(t);
+  // ---- throw: hand-authored until the release, cannon-es from the release on.
+  // The bake ends at 33.0 s, so sampleThrow() clamps to the landed state forever after; it must own
+  // the cane only while the throw is on screen (S11 flight + S12 settle), or it would stamp that
+  // landed rod back over S16's planted cane and break the loop's match cut on Frame 0.
+  const sim = shot.id === 'S11' || shot.id === 'S12' ? sampleThrow(t) : null;
   if (sim) {
     world.cane.visible = true;
     world.cane.position.copy(sim.butt);
@@ -764,6 +780,8 @@ window.__forensics = () => ({
   throw: {
     release_s: THROW.release_s, clang_s: THROW.clang_s, baked_impact_s: +throwSamples.impact_s.toFixed(4),
     physics_hz: PHYS_HZ, substeps_baked: throwSamples.nSteps,
+    first_contact_s: +(THROW.release_s + throwSamples.firstContact_s).toFixed(4),
+    first_contact_on: throwSamples.contactName,
   },
   typography: { beats: beats.length, words: cap.words.length, monumentWords: MONUMENT_WORD, gpuCompositedHud: true, scopeCrop: 0.0 },
   audio: { lufs_input: cap.audio_stats.input_i, peak_db: cap.audio_stats.peak_db, vacuum_db: cap.audio_stats.vacuum_db, vo_spread_db: cap.audio_stats.vo_line_spread_db, hiss_floor_db: cap.audio_stats.stationary_hiss_floor_db },
@@ -775,6 +793,7 @@ window.__forensics = () => ({
   cast: { loader: 'loadV15PrestigeDesiActor', composer: 'createGodV2CinemaComposer', linearHdrScene: true },
 });
 
+window.__ready = true; // the stills harness gate (the V6 CLI waits on __IMAX_READY__)
 window.__duration = TOTAL_S;
 window.__totalFrames = TOTAL_FRAMES;
 window.__IMAX_READY__ = true;

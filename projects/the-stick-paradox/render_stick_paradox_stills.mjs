@@ -83,13 +83,13 @@ async function main() {
       fs.writeFileSync(out, Buffer.from(base64, 'base64'));
       console.log(`[render] ${shotId} -> ${out}  (${((Date.now() - t0) / 1000).toFixed(1)}s, ${(Buffer.from(base64, 'base64').length / 1024).toFixed(0)} KiB)`);
     }
-  } finally {
     if (opts.forensics) {
       const rep = await page.evaluate(() => (window.__forensics ? window.__forensics() : null));
       if (!rep) throw new Error('window.__forensics() missing - cannot write the forensics report');
       fs.writeFileSync(opts.forensics, JSON.stringify(rep, null, 2) + '\n');
       console.log('[forensics] ->', opts.forensics);
     }
+  } finally {
     await browser.close();
     await vite.close();
   }

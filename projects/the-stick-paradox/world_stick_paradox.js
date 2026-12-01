@@ -1050,7 +1050,12 @@ export async function createStickParadoxWorld() {
         cane.visible = false; dustbin.visible = false;
         break;
       }
-      case 'S16': { // B7 the loop closes ON Frame 0: same dawn, same stance, one upright man, NO cane
+      case 'S16': { // B7 the loop closes ON Frame 0: the same tableau, one breath changed
+        // Everything S01 owns is reproduced exactly - position, yaw, grip, the planted cane, the empty
+        // street props, the grade - and only ONE thing differs: he is looking, not groping. The drum he
+        // threw the stick into stays off-frame (Frame 0 has no drum), so the seam is quiet in the lower
+        // third too, where the forensic ROI band does not look. It was never about the stick, and the
+        // stick is back in his hand: the loop is the argument.
         put('street');
         const p = V3(-0.25, 0, 0.10), yaw = 0.72;                       // the S01 tableau, exactly
         setCane(plant(p, yaw), V3(0.06, yaw * 0.2, -0.05));             // where the stick always was
@@ -1059,8 +1064,6 @@ export async function createStickParadoxWorld() {
           pos: p, yaw, rh: grip, lean: 0.20, curl: 0.10,
           gaze: V3(-6.0, 2.15, -10.0),                                   // same azimuth as the blind VOID gaze, 0.45 m lower: focus, not drift
         });
-        dustbin.visible = true; dustbin.position.set(0.92, 0, -0.44);   // tucked to the frame edge so the loop seam stays quiet
-        setCane(V3(0.92, 0.42, -0.44), V3(0.05, 0.42, 0.06));           // ...now it lives in the drum instead
         break;
       }
       default: put('street');

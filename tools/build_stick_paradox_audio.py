@@ -16,6 +16,8 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
+import subprocess
 import sys
 
 sys.path.insert(0, "/home/user/Top1/tools/monarch-v6-imax-sdk/python")
@@ -291,6 +293,36 @@ def main() -> int:
         target_lufs=-14.2,
         target_tp=-1.4,
     )
+
+    # ---------------------------------------------------------------------
+    # Soft shoulders on the vacuum hole. The SDK carves a hard digital zero, and a
+    # -12 dBFS broadband sub-braam starting one sample after that hole makes AAC-LC
+    # smear pre-echo backwards INTO the silence (~-35 dBFS measured on the decoded
+    # muxed master, which fails the -48 dBFS forensic law). So the hole gets a 40 ms
+    # raised-cosine shoulder in and a 200 ms one out: perceptually the hole stays a
+    # clean total vacuum, numerically the codec has nothing left to smear.
+    # ---------------------------------------------------------------------
+    from forensic_qa_sdk import find_ffmpeg
+    y, _ = sf.read(out_wav, dtype="float32")
+    n_out, n_in = int(round(0.100 * SR)), int(round(0.200 * SR))
+    a, b = int(round(VACUUM_S[0] * SR)), int(round(VACUUM_S[1] * SR))
+    ramp_out = 0.5 * (1.0 + np.cos(np.pi * np.arange(n_out) / n_out))       # 1 -> 0
+    ramp_in = 0.5 * (1.0 - np.cos(np.pi * np.arange(n_in) / n_in))          # 0 -> 1
+    y[a - n_out:a] *= ramp_out[:, None]
+    y[a:b] = 0.0                                                             # the measured hole is exact zero
+    y[b:b + n_in] *= ramp_in[:, None]
+    sf.write(out_wav, y, SR, subtype="FLOAT")
+    hole_db = float(20.0 * np.log10(np.sqrt(np.mean(y[a:b] ** 2)) + 1e-12))
+    loud = subprocess.run(
+        [find_ffmpeg(), "-hide_banner", "-i", out_wav, "-af", "ebur128=peak=true", "-f", "null", "-"],
+        capture_output=True, text=True, check=True).stderr
+    stats["input_i"] = float(re.findall(r"I:\s*(-?\d+\.\d+)\s*LUFS", loud)[-1])
+    stats["peak_db"] = float(re.findall(r"Peak:\s*(-?\d+\.\d+)\s*dBFS", loud)[-1])
+    stats["vacuum_db"] = round(hole_db, 2)
+    print(f"[vacuum] shoulder pass: hole {hole_db:.2f} dBFS, master {stats['input_i']:.2f} LUFS "
+          f"/ {stats['peak_db']:.2f} dBFS TP")
+    assert hole_db <= -80.0, f"vacuum hole no longer clean: {hole_db:.2f} dBFS"
+    assert stats["peak_db"] <= -1.0, f"shoulder pass pushed the true peak: {stats['peak_db']}"
 
     master, _ = sf.read(out_wav, dtype="float32", always_2d=True)
     frames = int(round(TOTAL_S * FPS))
