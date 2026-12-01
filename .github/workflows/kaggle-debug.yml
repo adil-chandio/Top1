@@ -36,17 +36,12 @@ jobs:
           REF="${{ inputs.kernel_ref }}"
           S=$(kaggle kernels status "$REF" 2>&1 || true)
           echo "::error::status: $(echo "$S" | tr '\n' ' ' | head -c 110)"
-          L=$(kaggle datasets list --mine -v 2>&1 | head -n 12)
-          echo "::error::mine: $(echo "$L" | tr '\n' '|' | head -c 380)"
-          F=$(kaggle datasets files compali/monarch-rvc-assets 2>&1 | tail -n 12)
-          echo "::error::assets-files: $(echo "$F" | tr '\n' '|' | head -c 380)"
           rm -rf /tmp/kout && mkdir -p /tmp/kout
           kaggle kernels output "$REF" -p /tmp/kout >/tmp/kout.log 2>&1 || true
           python3 - <<'PY'
-          import json, glob, re
-          pat = re.compile(r'error|traceback|cancel|quota|exception|failed|fatal|killed|out of memory|no space|denied|403|401', re.I)
+          import json, glob
           log = sorted(glob.glob('/tmp/kout/**/*.log', recursive=True))
-          print('::error::logfiles: ' + ', '.join(log)[:110])
+          print('::error::logfiles=%d' % len(log))
           for p in log:
               raw = open(p, errors='ignore').read()
               try:
@@ -54,15 +49,8 @@ jobs:
                   blob = ''.join(str(i.get('data','')) for i in items if isinstance(i, dict))
               except Exception:
                   blob = raw
-              lines = [l for l in blob.splitlines() if l.strip()]
-              print('::error::lines=%d' % len(lines))
-              hits = [l[:160] for l in lines if pat.search(l)]
-              print('::error::matches=%d' % len(hits))
-              for i, l in enumerate(hits[:2]):
-                  print('::error::M%02d: %s' % (i, l))
-              tree = [l[:150] for l in lines if l.startswith('INPUT-TREE')]
-              print('::error::tree=%d' % len(tree))
-              for k, l in enumerate(tree[:9]):
-                  print('::error::TREE%d: %s' % (k, l))
+              for l in blob.splitlines():
+                  if l.startswith('INPUT-TREE'):
+                      print('::error::%s' % l[:140])
           PY
           exit 1
