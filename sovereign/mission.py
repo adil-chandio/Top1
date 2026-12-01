@@ -133,9 +133,21 @@ def stage1(st, mdir):
         if d.get("_fixture") and not allow_fixture:
             # a recorded response is never evidence about the market today
             continue
+        base = d.get("channel_baselines") or {}
         for v in d.get("videos", []):
-            if v.get("outlier"):
-                rows.append(v)
+            if not v.get("outlier"):
+                continue
+            v = dict(v)
+            b = base.get(v.get("channel_id")) or {}
+            if v.get("channel_subs") is None:
+                v["channel_subs"] = b.get("subs")
+            if v.get("age_days") is None and v.get("published"):
+                try:
+                    pub = dt.datetime.fromisoformat(v["published"].replace("Z", "+00:00"))
+                    v["age_days"] = (dt.datetime.now(dt.timezone.utc) - pub).days
+                except Exception:
+                    v["age_days"] = None
+            rows.append(v)
     if not rows:
         return 1, [f"found {len(files)} pull file(s) but none carried live rows"], []
     rows.sort(key=lambda v: -v["outlier"])

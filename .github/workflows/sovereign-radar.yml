@@ -24,7 +24,7 @@ on:
         default: '10'
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   radar:
@@ -70,13 +70,14 @@ jobs:
             --days "${{ github.event.inputs.days }}" \
             --per-keyword "${{ github.event.inputs.per_keyword }}"
 
-      - name: Commit the pull
-        run: |
-          git config user.name  "sovereign-bot"
-          git config user.email "sovereign@users.noreply.github.com"
-          git add sovereign/data/ingest-*.json sovereign/missions/*.json
-          git diff --cached --quiet || git commit -m "sovereign: live pull ${{ github.event.inputs.niche }} $(date -u +%F)"
-          git push
+      - name: Keep the pull (never pushes to main)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sovereign-pull
+          path: |
+            sovereign/data/ingest-*.json
+            sovereign/missions/*.json
+          retention-days: 30
 
       - name: Summary
         run: |
