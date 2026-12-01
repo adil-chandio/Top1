@@ -101,6 +101,7 @@ jobs:
       - name: Capture transcripts and thumbnails (yt-dlp)
         if: github.event.inputs.capture_mode != 'none'
         run: |
+          set +e
           pip install --quiet yt-dlp
           MODE="${{ github.event.inputs.capture_mode }}"
           mkdir -p sovereign/data/captures
