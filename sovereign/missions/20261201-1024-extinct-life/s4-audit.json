@@ -1,0 +1,54 @@
+{
+ "generated_at": "2026-12-01T13:39:25Z",
+ "teardown": {
+  "id": "zhur-last-meal",
+  "title": "Her Last Meal Was Still Inside Her After 57,000 Years",
+  "channel": "extinct-life",
+  "duration_s": 30.0,
+  "words": 82,
+  "wpm": 164.0,
+  "asl": 6.83,
+  "punctuation": "present",
+  "asl_note": null,
+  "longest_sentence": 10,
+  "outlier_multiple": null,
+  "hook": {
+   "first_sentence_type": "number_claim",
+   "0_5s": "You are looking at a 57,000-year-old meal. She died with it still inside her.",
+   "5_15s": "A miner found her melting out of Yukon mud. Fur, lips, stomach. All intact. Then isotopes answered a question nobody asked. She had been eating fish.",
+   "15_30s": "Fish, in what is frozen tundra now. So a river ran here, and she knew where. But the body was never the discovery. The land she lived on is the part that vanished. You are looking at a 57,000-year-old meal.",
+   "number_in_first_5s": true,
+   "second_person_by_15s": true,
+   "gap_words_in_30s": 4,
+   "time_to_first_number_s": 0.0,
+   "time_to_first_you_s": 0.0
+  },
+  "gap_density_per_100w": 4.9,
+  "number_density_per_100w": 2.4,
+  "metaphors": 0,
+  "superlatives": 0,
+  "twist": {
+   "at_s": 21.5,
+   "at_ratio": 0.72,
+   "line": "But the body was never the discovery."
+  },
+  "loop_overlap": 1.0,
+  "title_stats": {
+   "words": 9,
+   "chars": 53,
+   "over_words": false,
+   "over_chars": false
+  },
+  "fixes": []
+ },
+ "checks": {
+  "duration 25-35s": true,
+  "words 70-85": true,
+  "longest sentence <=12": true,
+  "loop overlap >=0.8": true,
+  "twist identified": true,
+  "zero superlatives": true,
+  "no fixes": true
+ },
+ "pass": true
+}

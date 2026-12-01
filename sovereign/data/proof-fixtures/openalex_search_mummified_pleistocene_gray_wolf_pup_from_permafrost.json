@@ -1,0 +1,22 @@
+{
+ "_fixture": true,
+ "meta": {
+  "count": 2
+ },
+ "results": [
+  {
+   "id": "W3099408234",
+   "doi": "https://doi.org/10.1016/j.cub.2020.11.011",
+   "title": "A mummified Pleistocene gray wolf pup",
+   "publication_year": 2020,
+   "is_retracted": false
+  },
+  {
+   "id": "W2098765432",
+   "doi": "https://doi.org/10.1017/qua.2019.99",
+   "title": "Pleistocene permafrost preservation of soft tissue in mammals",
+   "publication_year": 2019,
+   "is_retracted": false
+  }
+ ]
+}

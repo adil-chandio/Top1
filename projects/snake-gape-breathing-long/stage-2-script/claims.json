@@ -1,0 +1,157 @@
+{
+  "projectId": "snake-gape-breathing-long",
+  "createdAt": "2026-11-28T19:25:00Z",
+  "entries": [
+    {
+      "id": "c1",
+      "category": "published-finding",
+      "text": "Snakes do not dislocate their jaws; the joints stay connected during swallowing.",
+      "basis": "Herpetological Society of Ireland anatomy explainer; consistent with Jayne et al. 2022 anatomy.",
+      "evidenceIds": [
+        "hsi-jaw"
+      ]
+    },
+    {
+      "id": "c2",
+      "category": "published-finding",
+      "text": "A snake's two lower jawbones are not fused at the chin; they are joined by elastic ligament and move independently.",
+      "basis": "Herpetological Society of Ireland, jaw anatomy section.",
+      "evidenceIds": [
+        "hsi-jaw"
+      ]
+    },
+    {
+      "id": "c3",
+      "category": "published-finding",
+      "text": "The quadrate bone connects the lower jaw to the skull and swings the jaw apparatus outward.",
+      "basis": "Herpetological Society of Ireland, quadrate and cranial kinesis.",
+      "evidenceIds": [
+        "hsi-jaw"
+      ]
+    },
+    {
+      "id": "c4",
+      "category": "published-finding",
+      "text": "At similar snout-vent length, Burmese python gape area is about four to six times greater than brown tree snake gape area.",
+      "basis": "Jayne et al. 2022, Integrative Organismal Biology, DOI 10.1093/iob/obac033.",
+      "evidenceIds": [
+        "paper-jayne-2022"
+      ]
+    },
+    {
+      "id": "c5",
+      "category": "published-finding",
+      "text": "Intermandibular soft tissue accounts for about 43 percent of python gape area versus about 17 percent in brown tree snakes.",
+      "basis": "Jayne et al. 2022, reported percentages.",
+      "evidenceIds": [
+        "paper-jayne-2022"
+      ]
+    },
+    {
+      "id": "c6",
+      "category": "published-finding",
+      "text": "A 2024 follow-up on three large Florida pythons measured a 26 cm maximal gape diameter, about 40 percent more gape area than the previous 22 cm record, with soft tissue at 56 to 59 percent of that area.",
+      "basis": "University of Cincinnati release summarising the follow-up study on the three largest captured pythons.",
+      "evidenceIds": [
+        "uc-2024-gape"
+      ]
+    },
+    {
+      "id": "c7",
+      "category": "published-finding",
+      "text": "Maximum prey size is limited more by the buccal cavity area available for the prey to pass through, which depends on head width, than by gape width alone.",
+      "basis": "Herpetological Society of Ireland: gape does not guarantee passage.",
+      "evidenceIds": [
+        "hsi-jaw"
+      ]
+    },
+    {
+      "id": "c8",
+      "category": "published-finding",
+      "text": "Predicted relative prey mass at maximal gape decreases as snake body size increases.",
+      "basis": "Jayne et al. 2022 scaling results.",
+      "evidenceIds": [
+        "paper-jayne-2022"
+      ]
+    },
+    {
+      "id": "c9",
+      "category": "published-finding",
+      "text": "The glottis sits far forward on the floor of the mouth and can be extended past a prey item, while the trachea is held open by cartilage rings.",
+      "basis": "Standard comparative anatomy descriptions of snake respiratory anatomy; secondary sources, no experimental paper located yet.",
+      "evidenceIds": [
+        "anatomy-glottis"
+      ]
+    },
+    {
+      "id": "c10",
+      "category": "published-finding",
+      "text": "Swallowing large prey proceeds by alternating left and right jaw grips, with backward-curving teeth gripping rather than cutting.",
+      "basis": "Herpetological Society of Ireland, ingestion mechanics.",
+      "evidenceIds": [
+        "hsi-jaw"
+      ]
+    },
+    {
+      "id": "c11",
+      "category": "hypothesis",
+      "text": "A failed swallow forces regurgitation at a cost in time and oxygen.",
+      "basis": "Consistent with feeding accounts, but no measured cost statistic is offered here; presented as consequence, not data."
+    },
+    {
+      "id": "c12",
+      "category": "illustrative-animation",
+      "text": "The skull cutaway, quadrate mechanism, glottis snorkel and airflow visualisation are original 3D illustrations, not dissection footage.",
+      "basis": "Built in the V6 SDK; no specimen imagery reused.",
+      "evidenceIds": [
+        "v6-sdk"
+      ]
+    },
+    {
+      "id": "c13",
+      "category": "modelled-reconstruction",
+      "text": "The buccal-cavity limit model and the gape-scaling chart are simplified models of published measurements.",
+      "basis": "Charts redrawn from published values; geometry is schematic.",
+      "evidenceIds": [
+        "paper-jayne-2022",
+        "v6-sdk"
+      ]
+    },
+    {
+      "id": "c14",
+      "category": "unknown-limitation",
+      "text": "The glottis snorkel mechanism is documented in secondary anatomy sources in this pass; no experimental study was located, so it is treated as textbook anatomy, not tested finding.",
+      "basis": "No primary experiment found; flagged rather than overstated.",
+      "evidenceIds": [
+        "anatomy-glottis"
+      ]
+    },
+    {
+      "id": "c15",
+      "category": "unknown-limitation",
+      "text": "Long-form demand on this exact claim is unmeasured; the 2051x proof is a 21 second Short.",
+      "basis": "Official scan runs 46177900213 and 46185805473.",
+      "evidenceIds": [
+        "scan-46185805473"
+      ]
+    },
+    {
+      "id": "c16",
+      "category": "published-finding",
+      "text": "One measured Florida Burmese python ate a 35 kg deer, which was about 93 percent of the gape area available to it.",
+      "basis": "University of Cincinnati release summarising the 2024 follow-up study.",
+      "evidenceIds": [
+        "uc-2024-gape"
+      ]
+    },
+    {
+      "id": "c17",
+      "category": "published-finding",
+      "text": "Invasive Burmese pythons are removed from the Everglades in large numbers, with hundreds captured by contracted removers.",
+      "basis": "University of Cincinnati release: 770 pythons removed by one team, and more than 9,000 captured by contractors overall.",
+      "evidenceIds": [
+        "uc-2024-gape"
+      ]
+    }
+  ]
+}

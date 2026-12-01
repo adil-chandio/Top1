@@ -1,0 +1,89 @@
+name: Nightly audit
+
+# The autonomous half of the pipeline. Runs without a human in the loop:
+#   1. refresh the competitor cohort through the official API
+#   2. re-run the thumbnail pre-flight on every locked thumbnail in the repo
+#   3. re-run the pacing audit on every locked script
+#   4. commit the results into research/audits/ so the cohort grows over time
+#
+# It never edits a deliverable. It only measures and records, and it fails the
+# run when a locked asset stops passing its own gate.
+on:
+  schedule:
+    - cron: '17 3 * * *'   # 03:17 UTC daily
+  push:
+    paths:
+      - 'tools/research-agent/thumbnail-audit-queue.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY || secrets.YT_API_KEY || secrets.YT_KEY || secrets.YTAP1 || secrets.YTAPI1 }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: true
+
+      - name: Install dependencies
+        run: python3 -m pip install --quiet 'pillow==11.0.0'
+
+      - name: Refresh competitor cohort
+        run: |
+          set -euo pipefail
+          mkdir -p research/audits
+          python3 tools/research-agent/thumbnail_audit.py \
+            --queue tools/research-agent/thumbnail-audit-queue.json \
+            --out research/audits/thumbnail_cohort_$(date -u +%Y%m%d).json
+
+      - name: Score every locked thumbnail
+        run: |
+          set -euo pipefail
+          mkdir -p research/audits
+          mapfile -t imgs < <(find projects -type f \( -name '*-final.png' -o -name '*-LOCKED*.png' \) | sort)
+          if [ ${#imgs[@]} -eq 0 ]; then echo "no locked thumbnails yet"; exit 0; fi
+          OUT=research/audits/thumbnail_preflight_$(date -u +%Y%m%d).json
+          python3 tools/research-agent/thumb_score.py --json \
+            "${imgs[@]}" \
+            --audit research/audits/thumbnail_cohort_*.json > "$OUT" || true
+          python3 - "$OUT" <<'PY'
+          import json, sys, pathlib
+          rows = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          bad = [r for r in rows if r["verdict"] != "PASS"]
+          print(f"pre-flight: {len(rows)} thumbnails, {len(bad)} need work")
+          for r in bad:
+              print(f"  FIX {r['file']}: {[k for k, v in r['checks'].items() if not v]}")
+          PY
+
+      - name: Audit every locked script
+        run: |
+          set -euo pipefail
+          mkdir -p research/audits
+          : > research/audits/script_report_$(date -u +%Y%m%d).txt
+          fail=0
+          while IFS= read -r f; do
+            fmt=short
+            case "$f" in *long*|*16x9*) fmt=long ;; esac
+            echo "### $f" >> research/audits/script_report_$(date -u +%Y%m%d).txt
+            if ! python3 tools/research-agent/script_audit.py "$f" --format "$fmt" >> research/audits/script_report_$(date -u +%Y%m%d).txt 2>&1; then
+              fail=1
+            fi
+          done < <(find projects -path '*/stage-2-script/script-locked*.md' | sort)
+          cat research/audits/script_report_$(date -u +%Y%m%d).txt
+          exit $fail
+
+      - name: Commit the audit trail
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "Monarch Audit"
+          git config user.email "audit@monarchcam.local"
+          git add research/audits || true
+          git diff --cached --quiet && { echo "nothing to record"; exit 0; }
+          git commit -m "audit: cohort + preflight + script pacing $(date -u +%Y-%m-%d)"
+          git push

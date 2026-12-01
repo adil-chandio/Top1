@@ -1,0 +1,24 @@
+{
+  "createdAt": "2026-11-28T15:45:00Z",
+  "projectId": "zhur-wolf-pup-permafrost",
+  "pilotId": "extinct-life-short-9x16",
+  "scores": {
+    "viewerPromiseClarity": 19,
+    "visibleProofPotential": 18,
+    "novelty": 13,
+    "evidenceStrength": 15,
+    "emotionalStakesValue": 8,
+    "shortLongFormatFit": 10,
+    "rightsCertainty": 5,
+    "productionFeasibility": 4
+  },
+  "total": 92,
+  "gates": {
+    "claimLedgerComplete": true,
+    "titlePromiseClear": true,
+    "proofPossible": true,
+    "ownerSelection": false
+  },
+  "decision": "not-yet",
+  "notes": "Frozen-extinct-animal genre proven at 100.8x and 32.7x. Zhur gives a primary Current Biology paper, three separate datings and one clean documented surprise (salmon diet). Claim ledger now green after Stage 2; owner selection still red; no thumbnail audit."
+}

@@ -1,0 +1,142 @@
+{
+  "projectId": "zhur-wolf-pup-permafrost",
+  "createdAt": "2026-11-28T16:20:00Z",
+  "entries": [
+    {
+      "id": "c1",
+      "category": "published-finding",
+      "text": "Zhur lived about 56,000 to 57,000 years ago, dated by combined radiocarbon, mitochondrial molecular clock and oxygen isotopes.",
+      "basis": "Meachen et al. 2020: AMS radiocarbon older than 50,000 years, molecular age 75,000-56,000, oxygen isotopes consistent with MIS 3.",
+      "evidenceIds": [
+        "paper-meachen-2020"
+      ]
+    },
+    {
+      "id": "c2",
+      "category": "published-finding",
+      "text": "She was a female gray wolf pup, six to seven weeks old at death.",
+      "basis": "Meachen et al. 2020: vulva present; unfused epiphyses and carpal ossification on radiographs give 6-7 weeks.",
+      "evidenceIds": [
+        "paper-meachen-2020"
+      ]
+    },
+    {
+      "id": "c3",
+      "category": "published-finding",
+      "text": "She is the most complete mummified Pleistocene gray wolf known, with skin, fur and lips preserved; only her eyes are missing.",
+      "basis": "Meachen et al. 2020 abstract and description; press release quotes 100 percent intact except eyes.",
+      "evidenceIds": [
+        "paper-meachen-2020"
+      ]
+    },
+    {
+      "id": "c4",
+      "category": "published-finding",
+      "text": "She measured 41.7 cm from snout to tail base and weighed about 670 g.",
+      "basis": "Meachen et al. 2020 morphometrics.",
+      "evidenceIds": [
+        "paper-meachen-2020"
+      ]
+    },
+    {
+      "id": "c5",
+      "category": "published-finding",
+      "text": "She was found in July 2016 in thawing permafrost in the Klondike goldfields near Dawson City, Yukon, exposed by hydraulic thawing.",
+      "basis": "Meachen et al. 2020: recovered along a tributary of Last Chance Creek during hydraulic thawing.",
+      "evidenceIds": [
+        "paper-meachen-2020"
+      ]
+    },
+    {
+      "id": "c6",
+      "category": "published-finding",
+      "text": "She died inside her den when the sediment entrance collapsed, with no evidence of starvation or predator damage.",
+      "basis": "Meachen et al. 2020: no starvation signal, intact carcass, den collapse interpretation.",
+      "evidenceIds": [
+        "paper-meachen-2020"
+      ]
+    },
+    {
+      "id": "c7",
+      "category": "published-finding",
+      "text": "Carbon and nitrogen isotopes from her hair and tooth enamel show a diet heavy in aquatic resources, most likely salmon, rather than large land mammals.",
+      "basis": "Meachen et al. 2020 bulk and compound-specific isotopes; Klondike River Chinook salmon context.",
+      "evidenceIds": [
+        "paper-meachen-2020"
+      ]
+    },
+    {
+      "id": "c8",
+      "category": "published-finding",
+      "text": "Her mitochondrial lineage is basal to all living gray wolves and is not the direct ancestor of wolves in the Klondike today.",
+      "basis": "Meachen et al. 2020 mitogenomic phylogeny.",
+      "evidenceIds": [
+        "paper-meachen-2020"
+      ]
+    },
+    {
+      "id": "c9",
+      "category": "published-finding",
+      "text": "She was the only pup recovered from the den; no mother or littermates were found.",
+      "basis": "Meachen et al. 2020 and press release: unresolved why she was alone.",
+      "evidenceIds": [
+        "paper-meachen-2020"
+      ]
+    },
+    {
+      "id": "c10",
+      "category": "published-finding",
+      "text": "The Tr'ondek Hwech'in named her Zhur, meaning wolf in the Han language.",
+      "basis": "Meachen et al. 2020 naming statement.",
+      "evidenceIds": [
+        "paper-meachen-2020"
+      ]
+    },
+    {
+      "id": "c11",
+      "category": "derived-calculation",
+      "text": "Because she was weaned, well nourished and undamaged, a slow death is unlikely and the collapse reading is an inference from absence of other causes.",
+      "basis": "Derived from the paper's taphonomy and isotope evidence.",
+      "evidenceIds": [
+        "paper-meachen-2020"
+      ]
+    },
+    {
+      "id": "c12",
+      "category": "illustrative-animation",
+      "text": "The den cross-section, CT sweep, fur shader mummy and mitochondrial tree are original 3D illustrations, not photographs of the specimen.",
+      "basis": "Built in the V6 SDK; the real specimen photographs are third-party and are not reused.",
+      "evidenceIds": [
+        "v6-sdk"
+      ]
+    },
+    {
+      "id": "c13",
+      "category": "modelled-reconstruction",
+      "text": "The salmon run and the 57,000-year-old Yukon landscape are modelled reconstructions, not recovered footage.",
+      "basis": "Illustrative only; timing and species mix are inferred from isotope and pollen context.",
+      "evidenceIds": [
+        "v6-sdk",
+        "paper-meachen-2020"
+      ]
+    },
+    {
+      "id": "c14",
+      "category": "modelled-reconstruction",
+      "text": "The den collapse is animated from the published interpretation, not from a recorded event.",
+      "basis": "No video of the event exists; the paper infers collapse.",
+      "evidenceIds": [
+        "paper-meachen-2020"
+      ]
+    },
+    {
+      "id": "c15",
+      "category": "unknown-limitation",
+      "text": "Diet reconstruction is statistical, not a stomach-content observation; salmon is the most likely reading, not a certainty.",
+      "basis": "Isotope mixing models give probabilities; the paper words it as aquatic resources, likely salmon.",
+      "evidenceIds": [
+        "paper-meachen-2020"
+      ]
+    }
+  ]
+}

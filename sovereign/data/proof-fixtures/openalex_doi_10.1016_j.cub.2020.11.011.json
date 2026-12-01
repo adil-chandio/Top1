@@ -1,0 +1,11 @@
+{
+ "_fixture": true,
+ "_note": "recorded API response used to exercise the resolver offline; live runs refetch",
+ "id": "https://openalex.org/W3099408234",
+ "doi": "https://doi.org/10.1016/j.cub.2020.11.011",
+ "title": "A mummified Pleistocene gray wolf pup",
+ "publication_year": 2020,
+ "is_retracted": false,
+ "cited_by_count": 74,
+ "type": "article"
+}

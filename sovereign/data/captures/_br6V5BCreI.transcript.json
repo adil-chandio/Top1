@@ -1,0 +1,97 @@
+{
+ "id": "_br6V5BCreI",
+ "title": "",
+ "duration_s": 44.3,
+ "lines": [
+  {
+   "t": 0.34,
+   "text": "Prehistoric animals found frozen."
+  },
+  {
+   "t": 3.4,
+   "text": "Number one, an 18,000-year-old wolf pup"
+  },
+  {
+   "t": 5.79,
+   "text": "left scientists confused. It kept its"
+  },
+  {
+   "t": 8.72,
+   "text": "fur, teeth, and even its whiskers"
+  },
+  {
+   "t": 11.06,
+   "text": "intact. For years it was unclear if it"
+  },
+  {
+   "t": 13.32,
+   "text": "was a dog or a wolf, until they"
+  },
+  {
+   "t": 15.05,
+   "text": "discovered it was an ancient wolf very"
+  },
+  {
+   "t": 17.16,
+   "text": "close to the origins of dogs. Number"
+  },
+  {
+   "t": 19.29,
+   "text": "two. In Siberia, a foal about 40,000"
+  },
+  {
+   "t": 21.79,
+   "text": "years old was found, preserved in an"
+  },
+  {
+   "t": 23.64,
+   "text": "extraordinary way by the ice. Its skin,"
+  },
+  {
+   "t": 26.23,
+   "text": "mane, and hooves were still intact. And"
+  },
+  {
+   "t": 28.48,
+   "text": "most surprisingly, they even found"
+  },
+  {
+   "t": 30.53,
+   "text": "traces of blood in its body. Number"
+  },
+  {
+   "t": 32.79,
+   "text": "three, two cave lion cubs were found"
+  },
+  {
+   "t": 35.58,
+   "text": "incredibly well preserved. One was"
+  },
+  {
+   "t": 38.08,
+   "text": "about 15,000 years old and the other"
+  },
+  {
+   "t": 40.11,
+   "text": "over 40,000. The ice preserved much of"
+  },
+  {
+   "t": 42.39,
+   "text": "their bodies, allowing these ancient"
+  },
+  {
+   "t": 44.32,
+   "text": "predators to be studied up close."
+  }
+ ],
+ "source": "proxy:181.119.224.25:8080",
+ "fetched_at": "2026-12-01T12:17:52Z",
+ "attempts": [
+  {
+   "route": "proxy",
+   "ok": true,
+   "detail": "proxy:181.119.224.25:8080",
+   "lines": 20
+  }
+ ]
+}

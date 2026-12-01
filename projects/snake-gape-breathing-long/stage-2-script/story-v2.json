@@ -1,0 +1,73 @@
+{
+  "projectId": "snake-gape-breathing-long",
+  "createdAt": "2026-11-28T20:05:00Z",
+  "premise": "A snake swallows prey wider than its head while its airway stays open; the real limit is the throat, and the gape is mostly soft tissue. Version 2 is built for retention: two open loops, a mid-point correction, and real-world stakes.",
+  "claimCheck": {
+    "claimsSupported": [
+      "snakes do not dislocate their jaws",
+      "gape area 4-6x vs brown treesnake at similar size",
+      "intermandibular soft tissue 43% vs 17%",
+      "relative prey mass falls as snake size rises",
+      "prey size limited by buccal cavity and head width",
+      "glottis acts as a snorkel with cartilage-ringed trachea",
+      "Florida python ate a 35 kg deer at 93% of available gape area",
+      "hundreds of invasive pythons removed in Florida"
+    ],
+    "claimsNotSupported": [
+      "an exact maximum prey ratio",
+      "that every species matches python mechanics",
+      "that any cutaway is dissection footage",
+      "that cloning or de-extinction is relevant here"
+    ]
+  },
+  "narration": "This snake is about to swallow something wider than its own head. And it will not stop breathing while it does. Watch the hole it breathes through. Two things are happening at once here, and only one of them gets filmed. The swallow is obvious. The breathing is invisible, and it is the harder problem. By the end of this you will know why the biggest pythons take relatively smaller meals than the small ones. Hold that thought. Start with the jaw, because almost everything you have heard about it is wrong. A snake does not dislocate anything. Nothing pops out. The two halves of the lower jaw are not fused at the chin. They are tied by skin and ligament, and each half moves on its own. Behind them, a long bone called the quadrate swings the whole frame outward. Most animals have one hinge. A snake has a frame that opens at the corners without breaking. In twenty twenty-two, Bruce Jayne and his colleagues measured maximum gape in two large invasive snakes across a huge range of body sizes, the Burmese python and the brown tree snake. They corrected for head size. At the same body length, the python's gape area was four to six times larger. And when they looked at where all that area came from, the answer was not bone. We will come back to that. First, what the snake does with the space. One side of the jaw grips while the other side reaches forward. Then they swap. Left, right, left, right, each grip walking the meal deeper. The teeth curve backwards. They are hooks, not cutlery. Nothing is chewed. Now the part nobody films. The entrance to the windpipe sits far forward, on the floor of the mouth, and it can be pushed out past the meal like a snorkel. Cartilage rings keep it from collapsing under the pressure. The snake is not holding its breath. It is plumbing. But the measurement did not land on bone. Roughly forty three percent of a python's gape area is stretchy skin between the two lower jaws. In a brown tree snake, that figure is about seventeen. The mouth is mostly skin, and the skin does most of the work. That is the correction almost nobody makes. Which brings us back to that promise. Bigger snake, smaller relative meal. Gape is not the ceiling. The throat is. The meal still has to pass through the mouth cavity, and that space is set by the width of the head, not by how far the jaw can stretch. As pythons grow, the prey they can manage at maximum gape becomes a smaller fraction of their own body. The widest mouth is not the biggest dinner. In Florida this stops being trivia. Burmese pythons are invasive there. One measured python took a thirty five kilogram deer, about ninety three percent of the gape area it had available. Contractors have removed hundreds of them from the Everglades. If each of those snakes took one deer of the size it could just manage, the arithmetic gets ugly fast. That is what a mouth like this costs an ecosystem. So next time you see the footage, watch two things. The jaw, opening far wider than the head. And the small opening on the floor of the mouth, pushed forward, still taking air. The swallow is the show. The breathing is the trick. Watch it again. You will see the tube now.",
+  "screenDescription": "16:9 original 3D: python skull cutaway, quadrate swing, ratchet swallow, glottis snorkel with continuous airflow, skin-share comparison, throat limit model, gape chart, Florida scale map, reprise.",
+  "plannedSeconds": 240,
+  "beats": [
+    {
+      "id": "s1",
+      "seconds": 11,
+      "caption": "This snake is about to swallow something wider than its own head. And it will not stop breathing while it does. Watch the hole it breathes through."
+    },
+    {
+      "id": "s2",
+      "seconds": 21,
+      "caption": "Two things are happening at once here, and only one of them gets filmed. The swallow is obvious. The breathing is invisible, and it is the harder problem. By the end of this you will know why the biggest pythons take relatively smaller meals than the small ones. Hold that thought."
+    },
+    {
+      "id": "s3",
+      "seconds": 33,
+      "caption": "Start with the jaw, because almost everything you have heard about it is wrong. A snake does not dislocate anything. Nothing pops out. The two halves of the lower jaw are not fused at the chin. They are tied by skin and ligament, and each half moves on its own. Behind them, a long bone called the quadrate swings the whole frame outward. Most animals have one hinge. A snake has a frame that opens at the corners without breaking."
+    },
+    {
+      "id": "s4",
+      "seconds": 34,
+      "caption": "In twenty twenty-two, Bruce Jayne and his colleagues measured maximum gape in two large invasive snakes across a huge range of body sizes, the Burmese python and the brown tree snake. They corrected for head size. At the same body length, the python's gape area was four to six times larger. And when they looked at where all that area came from, the answer was not bone. We will come back to that. First, what the snake does with the space."
+    },
+    {
+      "id": "s5",
+      "seconds": 36,
+      "caption": "One side of the jaw grips while the other side reaches forward. Then they swap. Left, right, left, right, each grip walking the meal deeper. The teeth curve backwards. They are hooks, not cutlery. Nothing is chewed. Now the part nobody films. The entrance to the windpipe sits far forward, on the floor of the mouth, and it can be pushed out past the meal like a snorkel. Cartilage rings keep it from collapsing under the pressure. The snake is not holding its breath. It is plumbing."
+    },
+    {
+      "id": "s6",
+      "seconds": 23,
+      "caption": "But the measurement did not land on bone. Roughly forty three percent of a python's gape area is stretchy skin between the two lower jaws. In a brown tree snake, that figure is about seventeen. The mouth is mostly skin, and the skin does most of the work. That is the correction almost nobody makes."
+    },
+    {
+      "id": "s7",
+      "seconds": 31,
+      "caption": "Which brings us back to that promise. Bigger snake, smaller relative meal. Gape is not the ceiling. The throat is. The meal still has to pass through the mouth cavity, and that space is set by the width of the head, not by how far the jaw can stretch. As pythons grow, the prey they can manage at maximum gape becomes a smaller fraction of their own body. The widest mouth is not the biggest dinner."
+    },
+    {
+      "id": "s8",
+      "seconds": 29,
+      "caption": "In Florida this stops being trivia. Burmese pythons are invasive there. One measured python took a thirty five kilogram deer, about ninety three percent of the gape area it had available. Contractors have removed hundreds of them from the Everglades. If each of those snakes took one deer of the size it could just manage, the arithmetic gets ugly fast. That is what a mouth like this costs an ecosystem."
+    },
+    {
+      "id": "s9",
+      "seconds": 22,
+      "caption": "So next time you see the footage, watch two things. The jaw, opening far wider than the head. And the small opening on the floor of the mouth, pushed forward, still taking air. The swallow is the show. The breathing is the trick. Watch it again. You will see the tube now."
+    }
+  ]
+}

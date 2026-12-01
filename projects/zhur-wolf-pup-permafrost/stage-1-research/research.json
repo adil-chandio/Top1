@@ -1,0 +1,145 @@
+{
+  "projectId": "zhur-wolf-pup-permafrost",
+  "createdAt": "2026-11-28T15:45:00Z",
+  "sources": [
+    {
+      "id": "scan-46177150533",
+      "url": "https://github.com/adil-chandio/Top1/actions/runs/46177150533",
+      "type": "data",
+      "license": "Public GitHub Actions run; official YouTube Data API v3 metadata only, no media reuse",
+      "accessedAt": "2026-11-28T15:45:00Z"
+    },
+    {
+      "id": "paper-meachen-2020",
+      "url": "https://www.cell.com/current-biology/fulltext/S0960-9822(20)31686-9",
+      "type": "paper",
+      "license": "Current Biology 30(24):R1467-R1468, DOI 10.1016/j.cub.2020.11.011; cite, no text or figure reuse",
+      "accessedAt": "2026-11-28T15:45:00Z"
+    },
+    {
+      "id": "press-cell-2020",
+      "url": "https://www.sciencedaily.com/releases/2020/12/201221160503.htm",
+      "type": "document",
+      "license": "Cell Press press release via ScienceDaily; quotes only",
+      "accessedAt": "2026-11-28T15:45:00Z"
+    },
+    {
+      "id": "ars-2020",
+      "url": "https://arstechnica.com/science/2020/12/yukon-gold-miner-unearths-a-mummified-ice-age-wolf-pup/",
+      "type": "document",
+      "license": "Ars Technica reporting; reference only",
+      "accessedAt": "2026-11-28T15:45:00Z"
+    },
+    {
+      "id": "smithsonian-2020",
+      "url": "https://www.smithsonianmag.com/smart-news/57000-year-old-mummified-wolf-pup-was-discovered-frozen-permafrost-180976615/",
+      "type": "document",
+      "license": "Smithsonian magazine reporting; reference only",
+      "accessedAt": "2026-11-28T15:45:00Z"
+    },
+    {
+      "id": "comp-frozen-factogist",
+      "url": "https://www.youtube.com/watch?v=r17dJOs5GHY",
+      "type": "video",
+      "license": "Public watch page; description and transcript read for structure only, no media reuse",
+      "accessedAt": "2026-11-28T15:45:00Z"
+    },
+    {
+      "id": "comp-frozen-listicle",
+      "url": "https://www.youtube.com/watch?v=TzseCHs__U4",
+      "type": "video",
+      "license": "Public watch page; description and transcript read for structure only, no media reuse",
+      "accessedAt": "2026-11-28T15:45:00Z"
+    },
+    {
+      "id": "channel-extinct-life",
+      "url": "https://www.youtube.com/@extinct_life/about",
+      "type": "channel",
+      "license": "Public YouTube About page; metadata snapshot only",
+      "accessedAt": "2026-11-28T15:45:00Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "statement": "Official API scan on prehistoric animal, fossil discovery, extinct species, ice age animal and dinosaur fossil returned 46 qualified outliers from 50 candidates with 0 errors.",
+      "classification": "directly-observed"
+    },
+    {
+      "id": "f2",
+      "statement": "A 67-second Hindi Short about a 28,000-year-old cave lion cub frozen in ice reached 14,652,380 views and a 100.8x multiple, proving the frozen-extinct-animal hook at Short length.",
+      "classification": "measured"
+    },
+    {
+      "id": "f3",
+      "statement": "An English 8:53 frozen-animal listicle reached 6,889,224 views and a 32.7x multiple, showing the demand is not limited to one language.",
+      "classification": "measured"
+    },
+    {
+      "id": "f4",
+      "statement": "Zhur is a female gray wolf pup found in July 2016 in thawing permafrost in the Klondike goldfields near Dawson City, Yukon, during hydraulic thawing by a placer miner.",
+      "classification": "published-finding"
+    },
+    {
+      "id": "f5",
+      "statement": "She lived about 56,000 to 57,000 years ago, measured 41.7 cm snout to tail base and weighed about 670 g.",
+      "classification": "published-finding"
+    },
+    {
+      "id": "f6",
+      "statement": "She was six to seven weeks old at death, estimated from unfused epiphyses and carpal ossification on radiographs.",
+      "classification": "published-finding"
+    },
+    {
+      "id": "f7",
+      "statement": "She is the most complete mummified gray wolf known, preserved from lips and skin to fur; only her eyes are missing.",
+      "classification": "published-finding"
+    },
+    {
+      "id": "f8",
+      "statement": "Evidence points to instant death in a den collapse: no starvation markers, no predator damage, and sediment collapse at the den entrance.",
+      "classification": "published-finding"
+    },
+    {
+      "id": "f9",
+      "statement": "Stable carbon and nitrogen isotopes from her hair and tooth enamel show a diet heavy in aquatic resources, most likely salmon, rather than the expected bison or musk ox.",
+      "classification": "published-finding"
+    },
+    {
+      "id": "f10",
+      "statement": "Her mitochondrial genome sits in a basal clade to all living gray wolves, and her population is not the direct ancestor of wolves in the Klondike today.",
+      "classification": "published-finding"
+    },
+    {
+      "id": "f11",
+      "statement": "She was the only pup recovered from the den; no mother or littermates were found, and that remains unresolved in the paper.",
+      "classification": "published-finding"
+    },
+    {
+      "id": "f12",
+      "statement": "Because she was weaned and well nourished, a slow death by starvation or exposure is ruled out, which narrows the collapse reading to an inferred event rather than a filmed one.",
+      "classification": "derived-calculation"
+    },
+    {
+      "id": "f13",
+      "statement": "Any den collapse, salmon run and permafrost burial shown on screen must be modelled reconstruction, not photographic evidence.",
+      "classification": "hypothesis"
+    },
+    {
+      "id": "f14",
+      "statement": "Competitor thumbnails could not be audited: i.ytimg.com fails with SSL_ERROR_SYSCALL in this sandbox and image search returns unrelated stock.",
+      "classification": "unknown-limitation"
+    },
+    {
+      "id": "f15",
+      "statement": "All scan rows report subscriber_count_known false, so no channel-size or guaranteed-virality claim is possible.",
+      "classification": "unknown-limitation"
+    }
+  ],
+  "gaps": [
+    "No thumbnail visual audit; frozen-animal thumbnail grammar is unverified.",
+    "No claim ledger or title lock yet, so the idea cannot move to production.",
+    "Owner selection still pending.",
+    "Den collapse and salmon-run visuals must be explicitly labelled as reconstructions in Stage 3."
+  ]
+}

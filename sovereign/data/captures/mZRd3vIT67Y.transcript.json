@@ -1,0 +1,69 @@
+{
+ "id": "mZRd3vIT67Y",
+ "title": "",
+ "duration_s": 23.4,
+ "lines": [
+  {
+   "t": 0.04,
+   "text": "this father and son found a fish Frozen"
+  },
+  {
+   "t": 2.0,
+   "text": "in the ice they wanted to free the fish"
+  },
+  {
+   "t": 4.04,
+   "text": "from the freezing cold ice so they"
+  },
+  {
+   "t": 5.72,
+   "text": "grabbed a pickaxe and started chipping"
+  },
+  {
+   "t": 7.6,
+   "text": "away slowly they began chipping the ice"
+  },
+  {
+   "t": 9.8,
+   "text": "but had to be very careful so they"
+  },
+  {
+   "t": 11.52,
+   "text": "didn't hurt the fish the ice was so hard"
+  },
+  {
+   "t": 14.16,
+   "text": "so it took a ton of force for them to"
+  },
+  {
+   "t": 15.8,
+   "text": "break away the ice when they broke away"
+  },
+  {
+   "t": 18.04,
+   "text": "most of it they carefully started"
+  },
+  {
+   "t": 19.48,
+   "text": "carving the fish out of the ice finally"
+  },
+  {
+   "t": 21.72,
+   "text": "they got the fish out of the ice but it"
+  },
+  {
+   "t": 23.4,
+   "text": "wasn't moving subscribe"
+  }
+ ],
+ "source": "proxy:50.238.106.26:3128",
+ "fetched_at": "2026-12-01T13:17:54Z",
+ "attempts": [
+  {
+   "route": "proxy",
+   "ok": true,
+   "detail": "proxy:50.238.106.26:3128",
+   "lines": 13
+  }
+ ]
+}

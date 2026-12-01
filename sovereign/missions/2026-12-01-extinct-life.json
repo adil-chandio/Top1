@@ -1,0 +1,9 @@
+{
+  "activated_at": "2026-12-01T13:24:40Z",
+  "activated_by": "adil-chandio",
+  "niche": "extinct-life",
+  "keywords": "frozen animal found",
+  "window_days": 30,
+  "mode": "on-demand",
+  "trigger": "workflow_dispatch"
+}

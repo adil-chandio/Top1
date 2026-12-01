@@ -1,0 +1,109 @@
+{
+  "projectId": "kingfisher-tunnel-boom-long",
+  "createdAt": "2026-11-28T17:05:00Z",
+  "sources": [
+    {
+      "id": "scan-46177900213",
+      "url": "https://github.com/adil-chandio/Top1/actions/runs/46177900213",
+      "type": "data",
+      "license": "Public GitHub Actions run; official YouTube Data API v3 metadata only, no media reuse",
+      "accessedAt": "2026-11-28T17:05:00Z"
+    },
+    {
+      "id": "jfs-nakatsu-2005",
+      "url": "https://www.japanfs.org/en/news/archives/news_id027795.html",
+      "type": "document",
+      "license": "Japan for Sustainability interview, 2005; quote and cite, no reproduction",
+      "accessedAt": "2026-11-28T17:05:00Z"
+    },
+    {
+      "id": "comp-ultraminds",
+      "url": "https://www.youtube.com/watch?v=Z7aUqz03TTY",
+      "type": "video",
+      "license": "Public watch page; description and transcript read for structure only, no media reuse",
+      "accessedAt": "2026-11-28T17:05:00Z"
+    },
+    {
+      "id": "channel-monarch-cam",
+      "url": "https://www.youtube.com/@monarch-cam/about",
+      "type": "channel",
+      "license": "Public YouTube About page; metadata snapshot only",
+      "accessedAt": "2026-11-28T17:05:00Z"
+    },
+    {
+      "id": "bible-long",
+      "url": "https://github.com/adil-chandio/Top1/blob/main/tools/monarch-studio-os/bible/monarch-cam-series-bible.json",
+      "type": "other",
+      "license": "Owned repository asset; internal spec",
+      "accessedAt": "2026-11-28T17:05:00Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "statement": "Official long-format scan returned 43 qualified outliers from 50 candidates with 0 errors; only three genuine long videos appeared, and the best relevant one was 101.2x about human height and athleticism.",
+      "classification": "directly-observed"
+    },
+    {
+      "id": "f2",
+      "statement": "The strongest biomechanics signal in the same scan is a 113 s Hindi Short on the kingfisher and bullet train: 15,542,617 views and a 433.5x multiple.",
+      "classification": "measured"
+    },
+    {
+      "id": "f3",
+      "statement": "Monarch Cam is 3.82K subscribers with 82 videos and 2,180,761 views, so long-form reach cannot be borrowed from channel authority; the topic must carry the promise.",
+      "classification": "measured"
+    },
+    {
+      "id": "f4",
+      "statement": "Eiji Nakatsu, then test director at West Japan Railway, states that the 500 Series nose is a 15 m streamlined front, almost round in cross-section.",
+      "classification": "published-finding"
+    },
+    {
+      "id": "f5",
+      "statement": "The same interview credits the nose shape with about 30 percent lower air pressure and about 15 percent lower electricity use, while speed rose about 10 percent over the previous series.",
+      "classification": "published-finding"
+    },
+    {
+      "id": "f6",
+      "statement": "The team fired projectile shapes down a pipe to measure pressure waves, then ran tunnel simulations on an aerospace supercomputer; the optimum shape matched a kingfisher beak profile.",
+      "classification": "published-finding"
+    },
+    {
+      "id": "f7",
+      "statement": "The owl contribution was a serrated feather edge adapted as a noise-breaking profile on the pantograph, which by Nakatsu's account took roughly four years to develop.",
+      "classification": "published-finding"
+    },
+    {
+      "id": "f8",
+      "statement": "The kingfisher dives from low-density air into water roughly 800 times denser with almost no splash, which is the analogy Nakatsu used for a train entering a tunnel.",
+      "classification": "published-finding"
+    },
+    {
+      "id": "f9",
+      "statement": "The popular claim that the kingfisher alone fixed the train is an oversimplification: tunnel pressure physics, pantograph noise and supercomputer shape optimisation all contributed.",
+      "classification": "derived-calculation"
+    },
+    {
+      "id": "f10",
+      "statement": "A 5:00 long-form at a documentary pace lands near 675 to 725 spoken words, which fits the seven required long beats without padding.",
+      "classification": "derived-calculation"
+    },
+    {
+      "id": "f11",
+      "statement": "Competitor thumbnails could not be audited: i.ytimg.com fails with SSL_ERROR_SYSCALL in this sandbox and image search returns unrelated stock.",
+      "classification": "unknown-limitation"
+    },
+    {
+      "id": "f12",
+      "statement": "No long-form outlier in this niche reached the 400x-plus level of the short cut, so long-form demand for this topic is inferred from short-form proof, not measured at feature length.",
+      "classification": "unknown-limitation"
+    }
+  ],
+  "gaps": [
+    "Long-form demand for this exact topic is unproven; the 433.5x signal is from a 113 s cut.",
+    "No thumbnail visual audit.",
+    "No claim ledger, no title lock, no owner selection yet.",
+    "Nakatsu's interview is a first-hand account, not a peer-reviewed aerodynamic study of the final train."
+  ]
+}

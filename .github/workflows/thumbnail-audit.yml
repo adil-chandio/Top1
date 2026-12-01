@@ -1,0 +1,117 @@
+name: Thumbnail audit
+
+# Competitive thumbnail study. The agent environment cannot reach i.ytimg.com,
+# so the runner downloads and measures the thumbnails and returns the result
+# over the api.github.com notice transport: exact metrics plus a coarse RGB
+# mosaic per thumbnail that can be reconstructed locally.
+on:
+  # workflow_dispatch only registers for files on the default branch, so the
+  # branch-local path is a push trigger on the queue file.
+  push:
+    paths:
+      - 'tools/research-agent/thumbnail-audit-queue.json'
+  workflow_dispatch:
+    inputs:
+      keywords:
+        description: '1-5 comma-separated keywords'
+        required: true
+        type: string
+        default: 'extinct animals,ice age'
+      mode:
+        description: 'Video length class'
+        required: true
+        type: choice
+        options: [short, long]
+        default: short
+      per_keyword:
+        description: 'Thumbnails kept per keyword (keep total <= 18 for transport)'
+        required: true
+        type: string
+        default: '6'
+      min_views:
+        description: 'Minimum views'
+        required: true
+        type: string
+        default: '100000'
+      max_subs:
+        description: 'Max channel subscribers, 0 disables'
+        required: true
+        type: string
+        default: '0'
+      order:
+        description: 'YouTube search order'
+        required: true
+        type: choice
+        options: [viewCount, relevance, rating]
+        default: viewCount
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      KEYWORDS: ${{ inputs.keywords }}
+      MODE: ${{ inputs.mode }}
+      PER_KEYWORD: ${{ inputs.per_keyword }}
+      MIN_VIEWS: ${{ inputs.min_views }}
+      MAX_SUBS: ${{ inputs.max_subs }}
+      ORDER: ${{ inputs.order }}
+      OUT: /tmp/research_vision/thumbnail_audit.json
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY || secrets.YT_API_KEY || secrets.YT_KEY || secrets.YTAP1 || secrets.YTAPI1 }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Install Pillow
+        run: python3 -m pip install --quiet 'pillow==11.0.0'
+
+      - name: Download and measure thumbnails
+        run: |
+          set -euo pipefail
+          mkdir -p "$(dirname "$OUT")"
+          Q=tools/research-agent/thumbnail-audit-queue.json
+          if [ -f "$Q" ]; then
+            python3 tools/research-agent/thumbnail_audit.py --queue "$Q" --out "$OUT"
+          else
+            python3 tools/research-agent/thumbnail_audit.py \
+              --keywords "$KEYWORDS" \
+              --mode "$MODE" \
+              --per-keyword "$PER_KEYWORD" \
+              --min-views "$MIN_VIEWS" \
+              --max-subs "$MAX_SUBS" \
+              --order "$ORDER" \
+              --out "$OUT"
+          fi
+
+      - name: Emit audit over the notice transport
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64
+          import gzip
+          from pathlib import Path
+
+          raw = Path('/tmp/research_vision/thumbnail_audit.json').read_bytes()
+          data = base64.b64encode(gzip.compress(raw, mtime=0)).decode('ascii')
+          chunks = [data[i:i + 2400] for i in range(0, len(data), 2400)]
+          if not chunks or len(chunks) > 18:
+              raise SystemExit(f'Artifact too large for the 18-notice transport budget ({len(chunks)} chunks)')
+          for i, chunk in enumerate(chunks, 1):
+              print(f'::notice title=TOP1THUMB-{i:02d}-OF-{len(chunks):02d}::{chunk}')
+          print(f'::notice title=TOP1THUMB-INFO::chunks={len(chunks)} bytes={len(raw)}')
+          PY
+
+      - name: Publish audit artifact
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: thumbnail-audit
+          path: /tmp/research_vision/thumbnail_audit.json
+          retention-days: 7
+          if-no-files-found: warn

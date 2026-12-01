@@ -1,0 +1,107 @@
+name: Sovereign check
+
+# Event-driven, never scheduled. It runs when a human pushes to sovereign/ or
+# presses the button — which is the only kind of trigger this system is allowed.
+
+on:
+  push:
+    paths:
+      - 'sovereign/**'
+  workflow_dispatch:
+    inputs:
+      claims_path:
+        description: 'Claims file to verify live'
+        required: false
+        default: 'sovereign/data/claims-wolf-demo.json'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: properties + isolation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Boundary — sovereign must stay separable from the studio
+        run: python3 sovereign/tests/test_isolation.py
+
+      - name: Judge — the scorer must still hold its properties
+        run: python3 sovereign/judge.py --verbose
+
+      - name: Proof — resolvers must work from cache with no network
+        run: |
+          python3 sovereign/proof.py sovereign/data/claims-wolf-demo.json \
+            --cache sovereign/data/proof-fixtures --offline || true
+          echo "offline proof ran (exit 1 expected: the demo set contains a retracted claim)"
+
+      - name: Curiosity — the band must discriminate
+        run: |
+          python3 - <<'PY'
+          import subprocess, sys
+          cases = [
+              ("THEY FOUND THIS IN THE MUD", "OPTIMAL"),
+              ("One Egg: 25 Hours. The Shell Alone: 20.", "TOO_CONCRETE"),
+              ("You won't believe what happened next", "TOO_VAGUE"),
+          ]
+          bad = 0
+          for text, want in cases:
+              p = subprocess.run([sys.executable, "sovereign/curiosity.py", text],
+                                 capture_output=True, text=True)
+              out = (p.stdout + p.stderr)
+              ok = want in out
+              bad += 0 if ok else 1
+              print(f"{'ok  ' if ok else 'FAIL'} {text[:44]:<46} want {want}")
+          raise SystemExit(1 if bad else 0)
+          PY
+
+      - name: Novelty — a clone must read as a clone
+        run: |
+          python3 sovereign/novelty.py \
+            --corpus sovereign/data/novelty-corpus-demo.json \
+            --candidates sovereign/data/novelty-candidates-demo.json || true
+          python3 sovereign/novelty.py \
+            --corpus sovereign/data/novelty-corpus-demo.json \
+            --text "The object you touched ten times today has a mechanism you have never seen" \
+            --json | grep -q '"verdict": "CLONE"'
+
+      - name: Memory — schema must open and report honestly
+        run: python3 sovereign/memory.py list
+
+  proof-live:
+    name: live proof (dispatch only)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify every claim against OpenAlex + Crossref
+        run: |
+          python3 sovereign/proof.py "${{ github.event.inputs.claims_path }}" \
+            --cache sovereign/data/proof-cache --json > proof-result.json || true
+          python3 - <<'PY'
+          import json, os
+          d = json.load(open("proof-result.json"))
+          s = d["summary"]
+          print(f"{s['total']} claims · {s['hard_fail']} blocked · {s['unresolved']} unresolved")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
+              fh.write(f"## Proof\n\n{s['total']} claims · **{s['hard_fail']} blocked** · {s['unresolved']} unresolved\n\n")
+              fh.write("| id | verdict | resolved |\n|---|---|---|\n")
+              for c in d["claims"]:
+                  r = c.get("resolved") or {}
+                  fh.write(f"| {c['id']} | {c['verdict']} | {r.get('title','—')[:60]} |\n")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-result
+          path: proof-result.json

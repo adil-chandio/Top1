@@ -1,0 +1,64 @@
+{
+  "projectId": "snake-gape-breathing-long",
+  "createdAt": "2026-11-28T19:25:00Z",
+  "premise": "A snake swallows prey wider than its head while keeping its airway open; the real limit is not the jaw but the throat, and the gape is mostly soft tissue.",
+  "claimCheck": {
+    "claimsSupported": [
+      "snakes do not dislocate their jaws",
+      "lower jaws unfused and independently mobile",
+      "quadrate bone hinges the jaw apparatus",
+      "gape area 4-6x vs brown treesnake at similar size",
+      "intermandibular soft tissue 43% vs 17% of gape area",
+      "prey size limited by buccal cavity and head width",
+      "relative prey mass falls as snake size rises",
+      "glottis sits forward on the mouth floor and can act as a snorkel"
+    ],
+    "claimsNotSupported": [
+      "an exact maximum prey ratio without the paper",
+      "a death or injury statistic",
+      "that any cutaway is dissection footage",
+      "that the snake feels no cost",
+      "that every species matches python mechanics"
+    ]
+  },
+  "narration": "Take a snake. Not the strike. The swallow. It will take an animal wider than its own head and pass it down its throat whole, in one piece, with no cutting and no chewing. And here is the part almost nobody films. While that is happening, the snake is still breathing. Not afterwards. During. It has to, because a meal that size does not go down quickly. So watch where the air goes. Here is the skull in cutaway. The two halves of the lower jaw are not fused at the chin the way ours are. They are joined by skin and ligament, and each half moves independently. Behind them, a long bone called the quadrate swings the whole jaw outward and down. Most animals have one hinge. A snake has a frame that comes apart at the corners without ever breaking. But open is not the same as clear. Something still has to get past the airway, and the meal is not going to wait. The old story says snakes dislocate their jaws. They do not. Nothing pops out of a socket. The joints stay connected the entire time, and the animal is not injured by its own dinner. What actually happens has now been measured. In twenty twenty-two, Bruce Jayne and his colleagues measured maximum gape across a huge range of body sizes in two large invasive snakes, the Burmese python and the brown tree snake. They corrected for head size, then asked a harder question. Not how wide a mouth looks. What that mouth can actually swallow. Then the swallow itself. One side of the jaw grips while the other side releases and reaches forward. Then they swap. Left, right, left, right, each grip pulling the meal a little deeper, like two hands working a rope. The teeth curve backwards. They are hooks, not cutlery. Nothing is chewed. Everything is walked in. And through all of it the airway stays open, because the entrance to the windpipe sits far forward on the floor of the mouth, and it can be pushed out past the meal like a snorkel. The windpipe is reinforced with cartilage rings, so it does not collapse under the pressure of the meal sliding past it. The snake is not holding its breath and hoping. It is plumbing. But the measurements did not land where the old story suggested. At the same body length, a python's gape area was four to six times larger than a brown tree snake's. Most of that difference was not bone. The stretchy skin between the two lower jaws made up roughly forty three percent of the python's gape area, against about seventeen percent in the smaller species. And that skin does not stretch evenly everywhere. The region between the jaw tips does most of the work. The mouth is mostly skin. That is the correction. And that leads to the limit most people never hear. Gape is not the ceiling. The throat is. Once the jaws are around the prey, the meal still has to pass through the mouth cavity, and that space is set by the width of the head, not by how far the jaw can stretch. Then the maths turns again. As pythons grow larger, the prey they can manage at maximum gape becomes a smaller fraction of their own body. A failed swallow is expensive, too. Time is spent, oxygen is spent, and the only way back is to reverse a process that runs one way. So the next time you see that footage, watch two things. The jaw, opening far wider than the head. And the small opening on the floor of the mouth, pushed forward, still taking air. The swallow is the show. The breathing is the trick.",
+  "screenDescription": "16:9 original 3D: python skull cutaway, quadrate swing, unfused mandibles, ratchet swallow, glottis snorkel with airflow, buccal cavity limit model, gape scaling chart, failure case, reprise.",
+  "plannedSeconds": 260,
+  "beats": [
+    {
+      "id": "b1",
+      "seconds": 30,
+      "caption": "Take a snake. Not the strike. The swallow. It will take an animal wider than its own head and pass it down its throat whole, in one piece, with no cutting and no chewing. And here is the part almost nobody films. While that is happening, the snake is still breathing. Not afterwards. During. It has to, because a meal that size does not go down quickly. So watch where the air goes."
+    },
+    {
+      "id": "b2",
+      "seconds": 38,
+      "caption": "Here is the skull in cutaway. The two halves of the lower jaw are not fused at the chin the way ours are. They are joined by skin and ligament, and each half moves independently. Behind them, a long bone called the quadrate swings the whole jaw outward and down. Most animals have one hinge. A snake has a frame that comes apart at the corners without ever breaking. But open is not the same as clear. Something still has to get past the airway, and the meal is not going to wait."
+    },
+    {
+      "id": "b3",
+      "seconds": 39,
+      "caption": "The old story says snakes dislocate their jaws. They do not. Nothing pops out of a socket. The joints stay connected the entire time, and the animal is not injured by its own dinner. What actually happens has now been measured. In twenty twenty-two, Bruce Jayne and his colleagues measured maximum gape across a huge range of body sizes in two large invasive snakes, the Burmese python and the brown tree snake. They corrected for head size, then asked a harder question. Not how wide a mouth looks. What that mouth can actually swallow."
+    },
+    {
+      "id": "b4",
+      "seconds": 51,
+      "caption": "Then the swallow itself. One side of the jaw grips while the other side releases and reaches forward. Then they swap. Left, right, left, right, each grip pulling the meal a little deeper, like two hands working a rope. The teeth curve backwards. They are hooks, not cutlery. Nothing is chewed. Everything is walked in. And through all of it the airway stays open, because the entrance to the windpipe sits far forward on the floor of the mouth, and it can be pushed out past the meal like a snorkel. The windpipe is reinforced with cartilage rings, so it does not collapse under the pressure of the meal sliding past it. The snake is not holding its breath and hoping. It is plumbing."
+    },
+    {
+      "id": "b5",
+      "seconds": 38,
+      "caption": "But the measurements did not land where the old story suggested. At the same body length, a python's gape area was four to six times larger than a brown tree snake's. Most of that difference was not bone. The stretchy skin between the two lower jaws made up roughly forty three percent of the python's gape area, against about seventeen percent in the smaller species. And that skin does not stretch evenly everywhere. The region between the jaw tips does most of the work. The mouth is mostly skin. That is the correction."
+    },
+    {
+      "id": "b6",
+      "seconds": 43,
+      "caption": "And that leads to the limit most people never hear. Gape is not the ceiling. The throat is. Once the jaws are around the prey, the meal still has to pass through the mouth cavity, and that space is set by the width of the head, not by how far the jaw can stretch. Then the maths turns again. As pythons grow larger, the prey they can manage at maximum gape becomes a smaller fraction of their own body. A failed swallow is expensive, too. Time is spent, oxygen is spent, and the only way back is to reverse a process that runs one way."
+    },
+    {
+      "id": "b7",
+      "seconds": 21,
+      "caption": "So the next time you see that footage, watch two things. The jaw, opening far wider than the head. And the small opening on the floor of the mouth, pushed forward, still taking air. The swallow is the show. The breathing is the trick."
+    }
+  ]
+}

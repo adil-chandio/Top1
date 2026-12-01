@@ -1,0 +1,7 @@
+endpoint https://models.github.ai/inference
+  openai/gpt-4o-mini                 REFUSED  not JSON (HTTP 200): OK 
+  openai/gpt-4.1-mini                REFUSED  not JSON (HTTP 200): OK 
+  meta/Llama-3.3-70B-Instruct        REFUSED  not JSON (HTTP 200): OK 
+
+no model answered — the reasoning layer stays off, and every stage
+that needs it will say so instead of faking it.

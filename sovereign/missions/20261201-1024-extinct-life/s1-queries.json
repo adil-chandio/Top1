@@ -1,0 +1,110 @@
+{
+ "generated_at": "2026-12-01T10:24:59Z",
+ "tier_split": {
+  "our_niche": 0.6,
+  "adjacent": 0.3,
+  "overall": 0.1
+ },
+ "queries": [
+  {
+   "tier": "our_niche",
+   "query": "frozen animal found",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "ice age animal",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "mummified animal",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "permafrost discovery",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "frozen animal found",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "ice age animal",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "mummified animal",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "permafrost discovery",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "frozen animal found",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "ice age animal",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "mummified animal",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "permafrost discovery",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "adjacent",
+   "query": "deep sea creatures",
+   "why": "adjacent niche: deep sea creatures \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "cave discoveries",
+   "why": "adjacent niche: cave discoveries \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "ancient dna",
+   "why": "adjacent niche: ancient dna \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "deep sea creatures",
+   "why": "adjacent niche: deep sea creatures \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "cave discoveries",
+   "why": "adjacent niche: cave discoveries \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "ancient dna",
+   "why": "adjacent niche: ancient dna \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "overall",
+   "query": "most viewed this month",
+   "why": "overall market: most viewed this month"
+  },
+  {
+   "tier": "overall",
+   "query": "biggest science channels",
+   "why": "overall market: biggest science channels"
+  }
+ ]
+}
