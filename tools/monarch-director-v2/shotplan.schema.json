@@ -1,0 +1,156 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MONARCH Director v2 — Shot Plan",
+  "description": "Machine-checkable directing contract. PASS = render permission. See AUTONOMOUS_DIRECTOR_SPEC.md.",
+  "type": "object",
+  "required": ["meta", "dna", "color_script", "shots", "retention_map", "captions_spec", "qa_gates"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["title", "fps", "canvas", "runtime_s"],
+      "properties": {
+        "title": { "type": "string" },
+        "fps": { "type": "integer", "enum": [24, 25, 30, 60] },
+        "canvas": { "type": "string", "pattern": "^[0-9]+x[0-9]+$" },
+        "runtime_s": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "dna": {
+      "type": "object",
+      "required": ["logline", "promise", "structure", "metaphor", "trend_signature"],
+      "properties": {
+        "logline": { "type": "string" },
+        "promise": { "type": "string", "description": "Compelling lens/angle, not a topic" },
+        "structure": { "type": "string", "description": "Stated ride, e.g. 3 acts" },
+        "metaphor": { "type": "string", "description": "One moral = one visual metaphor" },
+        "trend_signature": { "type": "string", "description": "Must reference MONARCH CINEMA markers" }
+      }
+    },
+    "color_script": {
+      "type": "object",
+      "required": ["ratio", "acts"],
+      "properties": {
+        "ratio": {
+          "type": "object",
+          "required": ["dominant_60", "secondary_30", "accent_10"],
+          "properties": {
+            "dominant_60": { "type": "string" },
+            "secondary_30": { "type": "string" },
+            "accent_10": { "type": "string" }
+          }
+        },
+        "acts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["act", "t0", "t1", "mood", "key_color", "fill_color", "accent", "mood_env"],
+            "properties": {
+              "act": { "type": "string" },
+              "t0": { "type": "number" }, "t1": { "type": "number" },
+              "mood": { "type": "string" },
+              "key_color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+              "fill_color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+              "accent": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+              "mood_env": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "beat", "t0", "t1", "size", "lens_mm", "cam_height", "cam_why", "move", "subject_action", "asset_anchor", "material_notes", "lighting", "sfx", "captions", "interrupt", "open_loop"],
+        "properties": {
+          "id": { "type": "string" }, "beat": { "type": "string" },
+          "t0": { "type": "number" }, "t1": { "type": "number" },
+          "size": { "type": "string", "enum": ["ECU", "CU", "MS", "WS", "EST"] },
+          "lens_mm": { "type": "number" },
+          "cam_height": { "type": "string", "enum": ["eye", "low", "high"] },
+          "cam_why": { "type": "string" },
+          "move": { "type": "string", "enum": ["locked", "push", "pull", "arc", "drift"] },
+          "move_why": { "type": "string" },
+          "subject_action": { "type": "string" },
+          "asset_anchor": { "type": "string" },
+          "material_notes": { "type": "string" },
+          "lighting": {
+            "type": "object",
+            "required": ["key", "rim"],
+            "properties": {
+              "key": {
+                "type": "object",
+                "required": ["source", "color", "job"],
+                "properties": { "source": { "type": "string" }, "color": { "type": "string" }, "job": { "type": "string" } }
+              },
+              "fill": { "type": "object" },
+              "rim": {
+                "type": "object",
+                "required": ["color", "job"],
+                "properties": { "color": { "type": "string" }, "job": { "type": "string" } }
+              },
+              "practicals": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "sfx": {
+            "type": "object",
+            "required": ["bed"],
+            "properties": {
+              "bed": { "type": "string" },
+              "impact": { "type": "string" }, "riser": { "type": "string" },
+              "whoosh": { "type": "string" }, "sub": { "type": "string" },
+              "sting": { "type": "string" }, "foley": { "type": "string" }
+            }
+          },
+          "captions": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "interrupt": { "type": "boolean" },
+          "interrupt_type": { "type": "string" },
+          "open_loop": { "type": "string", "description": "Empty string if none" }
+        }
+      }
+    },
+    "retention_map": {
+      "type": "object",
+      "required": ["hook", "checkpoints", "loops_closed"],
+      "properties": {
+        "hook": {
+          "type": "object",
+          "required": ["visual", "line", "t_end"],
+          "properties": { "visual": { "type": "string" }, "line": { "type": "string" }, "t_end": { "type": "number" } }
+        },
+        "checkpoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["at_pct", "beat", "mechanism"],
+            "properties": { "at_pct": { "type": "number" }, "beat": { "type": "string" }, "mechanism": { "type": "string" } }
+          }
+        },
+        "loops_closed": { "type": "boolean" }
+      }
+    },
+    "captions_spec": {
+      "type": "object",
+      "required": ["style", "font", "active_color", "chunk_words", "placement"],
+      "properties": {
+        "style": { "type": "string" },
+        "font": { "type": "string" },
+        "active_color": { "type": "string" },
+        "chunk_words": { "type": "integer" },
+        "placement": { "type": "string" }
+      }
+    },
+    "qa_gates": {
+      "type": "object",
+      "required": ["lookdev_5step", "frame_record", "no_flat_materials", "no_photoreal_humans"],
+      "properties": {
+        "lookdev_5step": { "type": "boolean" },
+        "frame_record": { "type": "array", "items": { "type": "string" } },
+        "no_flat_materials": { "type": "boolean" },
+        "no_photoreal_humans": { "type": "boolean" }
+      }
+    }
+  }
+}
