@@ -167,3 +167,17 @@ The25 Nov pass measured thumbnails. This pass found the recipe to **predict** th
 - One conflict reported as-is: a Sep 2026 review describes the RunsOn repo as months old with 51★; the API today says 1,435★ and active. Either way the *pricing model* (AWS spot at cost + flat license) is consistent across sources.
 
 **One line:** 25 Nov gave the studio engines. This pass gives it **eyes (Agent-Reach/last30days), a truth upgrade (open Retraction Watch + key discipline), a click brain we train ourselves, and real GPU** — baaki sab isi ke upar phoolte jayega. ☠️👑
+
+---
+
+## 11. Gap closure status — 2026-12-01 evening ("invincible" pass)
+
+| # | gap (honest 90/100 verdict) | status | evidence |
+|---|---|---|---|
+| 1 | click model cohort n=8 | **closed** | `clickmodel.py` v0.5 two models: thumb n=8 (metrics), title n=21 (170 ingest rows, 149 honestly unlabelled — dropped and counted, never imputed); LOOCV reported per model |
+| 2 | long-form gates untested | **closed** | `tests/test_gates.py` 6/6 property tests, in CI; caught 3 real bugs (stage4 swallowed teardown rc=1, twist=None crashed the audit, breath groups ignored line boundaries) |
+| 3 | memory journal empty | **closed** | 2 real predictions seeded in `data/sovereign.db`; calibrate honest on sparse data; exit-code doctrine (0 = instrument ran) enforced |
+| 4 | thumbnail rotation needs owner OAuth | **code closed** | `thumbab.py` refresh-token flow (YT_REFRESH_TOKEN + YT_CLIENT_ID + YT_CLIENT_SECRET → access token); **owner action**: mint the 3 secrets |
+| 5 | 3 transcripts missing (bJaLCK2msK0, c_nBGCTXHsw, j-XwFQWZZQo) | **attempted, blocked by YouTube** | radar run 46685621441 on the work branch: all 9 routes + yt-dlp tried; "Sign in to confirm you're not a bot" (cloud IP). Thumbs + 18 new competitor rows + social scan captured. Needs cookies file or a local run on a home IP |
+
+Also fixed in the same pass: mission records no longer clobber same-day missions (`%F-%H%M%S`), social/memory exit codes follow the doctrine, and the proof fixture ledger (`c1 OK · c2 OK · c3 FAIL · c4 MISS · c5 ???? · c6 FAIL · BLOCKED c3,c6 · REVIEW c4,c5`) is now a committed byte-identical regression test.
