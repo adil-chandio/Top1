@@ -60,6 +60,7 @@ MAT = {
     "NickelChain":        ([0.55, 0.57, 0.60, 1.0], 0.90, 0.35),
     "CoatWoolIvory":      ([0.86, 0.85, 0.80, 1.0], 0.02, 0.72),
     "HoodieSlate":        ([0.16, 0.18, 0.22, 1.0], 0.02, 0.68),
+    "SignFaceGraphite":   ([0.045, 0.050, 0.052, 1.0], 0.35, 0.52),
 }
 
 
@@ -105,65 +106,88 @@ def jar_lid_mesh(scale=1.0, center=(0.0, 0.0, 0.0)):
 # 1. `hour_market_aisle_v17.glb`
 # ==============================================================================
 def build_aisle():
+    """Store architecture + shelving only — the 700 hour-jars are GPU-instanced in JS."""
     nodes = []
-    AISLE_Z0, AISLE_Z1 = 4.0, -22.0
-    LEN = AISLE_Z0 - AISLE_Z1
-    MIDZ = (AISLE_Z0 + AISLE_Z1) * 0.5
+    Z0, Z1 = 4.0, -22.0
+    LEN = Z0 - Z1
+    MIDZ = (Z0 + Z1) * 0.5
 
-    nodes.append(node("AisleFloor", box(6.2, 0.12, LEN, (0.0, -0.06, MIDZ), bevel=0.02), "RetailLinoleum", ground_y=0.0, ao=0.42))
-    nodes.append(node("AisleCeiling", box(6.2, 0.20, LEN, (0.0, 3.10, MIDZ), bevel=0.02), "RetailCeilingTile", ao=0.18))
-
-    # fluorescent tube runs (two continuous rows with per-fixture gaps)
-    tubes = []
+    # floor + skirting
+    nodes.append(node("AisleFloor", box(6.4, 0.12, LEN, (0.0, -0.06, MIDZ), bevel=0.02), "RetailLinoleum", ground_y=0.0, ao=0.44))
     for side in (-1.0, 1.0):
-        x = side * 1.02
-        for i in range(13):
-            z = 2.6 - i * 2.0
-            tubes.append(box(0.14, 0.05, 1.55, (x, 2.96, z), bevel=0.008, rows=6, cols=10))
-            tubes.append(box(0.30, 0.06, 1.70, (x, 3.04, z), bevel=0.01, rows=6, cols=10))
-    nodes.append(node("AisleFluoroTubes", combine_meshes(tubes), "FluoroTubeEmit", ao=0.10))
+        nodes.append(node(f"Skirting_{'L' if side < 0 else 'R'}",
+                          box(0.10, 0.16, LEN, (side * 3.12, 0.08, MIDZ), bevel=0.012),
+                          "SteelShelving", ground_y=0.0, ao=0.34))
 
-    # shelving runs + jars + price tags
+    # ceiling: slab + suspended light housings with recessed emissive tubes
+    nodes.append(node("AisleCeiling", box(6.4, 0.20, LEN, (0.0, 3.16, MIDZ), bevel=0.02), "RetailCeilingTile", ao=0.16))
+    housings, tubes = [], []
     for side in (-1.0, 1.0):
-        x = side * 2.05
+        x = side * 0.98
+        for i in range(11):
+            z = 1.1 - i * 2.25
+            housings.append(box(0.40, 0.10, 1.78, (x, 3.04, z), bevel=0.015, rows=5, cols=9))
+            tubes.append(box(0.22, 0.035, 1.60, (x, 2.98, z), bevel=0.006, rows=4, cols=8))
+    nodes.append(node("LightHousings", combine_meshes(housings), "SteelShelving", ao=0.18))
+    nodes.append(node("AisleFluoroTubes", combine_meshes(tubes), "FluoroTubeEmit", ao=0.08))
+
+    # far end: roller-shutter wall with ribbed slats
+    nodes.append(node("ShutterWall", box(6.4, 3.10, 0.16, (0.0, 1.55, Z1 - 0.4), bevel=0.02), "RetailCeilingTile", ground_y=0.0, ao=0.30))
+    ribs = []
+    for i in range(22):
+        ribs.append(box(6.0, 0.09, 0.10, (0.0, 0.10 + i * 0.135, Z1 - 0.30), bevel=0.008, rows=4, cols=8))
+    nodes.append(node("ShutterRibs", combine_meshes(ribs), "SteelShelving", ground_y=0.0, ao=0.26))
+
+    # structural pillars
+    pillars = []
+    for side in (-1.0, 1.0):
+        for z in (-3.0, -9.0, -15.0):
+            pillars.append(box(0.30, 3.10, 0.30, (side * 3.02, 1.55, z), bevel=0.02, rows=6, cols=12))
+    nodes.append(node("Pillars", combine_meshes(pillars), "SteelShelving", ground_y=0.0, ao=0.32))
+
+    # shelving runs (structure + lime shelf lips; no baked product)
+    for side in (-1.0, 1.0):
         tag = "L" if side < 0 else "R"
-        back = box(0.05, 2.35, LEN - 0.6, (x + side * 0.36, 1.20, MIDZ), bevel=0.01)
-        nodes.append(node(f"ShelfBack_{tag}", back, "SteelShelving", ground_y=0.0, ao=0.30))
-
-        posts = []
-        for i in range(13):
-            z = 2.2 - i * 2.05
-            posts.append(box(0.06, 2.35, 0.06, (x, 1.18, z), bevel=0.008, rows=6, cols=8))
-            posts.append(box(0.06, 2.35, 0.06, (x + side * 0.66, 1.18, z), bevel=0.008, rows=6, cols=8))
+        bx = side * 2.05
+        panels, decks, posts, lips = [], [], [], []
+        panels.append(box(0.05, 2.35, LEN - 0.7, (bx + side * 0.36, 1.20, MIDZ), bevel=0.01))
+        for i in range(12):
+            z = 2.2 - i * 2.15
+            for dx in (0.0, 0.66):
+                posts.append(box(0.06, 2.35, 0.06, (bx + side * dx - (0.0 if dx == 0.0 else 0.0), 1.18, z), bevel=0.008, rows=6, cols=8))
+        for ty in (0.34, 0.79, 1.24, 1.69, 2.14):
+            decks.append(box(0.74, 0.05, LEN - 0.9, (bx + side * 0.33, ty, MIDZ), bevel=0.008, rows=5, cols=10))
+            lips.append(box(0.045, 0.075, LEN - 0.9, (bx + side * 0.70, ty + 0.055, MIDZ), bevel=0.006, rows=4, cols=8))
+        nodes.append(node(f"ShelfBack_{tag}", combine_meshes(panels), "SteelShelving", ground_y=0.0, ao=0.30))
         nodes.append(node(f"ShelfPosts_{tag}", combine_meshes(posts), "SteelShelving", ground_y=0.0, ao=0.28))
+        nodes.append(node(f"ShelfDecks_{tag}", combine_meshes(decks), "SteelShelving", ground_y=0.0, ao=0.32))
+        nodes.append(node(f"PriceRail_{tag}", combine_meshes(lips), "LimePriceTag", ao=0.22))
 
-        tier_ys = [0.34, 0.79, 1.24, 1.69, 2.14]
-        decks, tags, jars, lids, liquid = [], [], [], [], []
-        for ti, ty in enumerate(tier_ys):
-            decks.append(box(0.72, 0.045, LEN - 0.8, (x + side * 0.33, ty, MIDZ), bevel=0.006, rows=5, cols=10))
-            tags.append(box(0.02, 0.045, LEN - 0.8, (x + side * 0.68, ty + 0.035, MIDZ), bevel=0.004, rows=4, cols=8))
-            bay = 0.52
-            n_bays = int((LEN - 1.2) / bay)
-            for b in range(n_bays):
-                z = 3.0 - b * bay
-                for k in (0.0, 0.26):
-                    zz = z - k
-                    jitter = (0.94 + 0.12 * math.sin(b * 2.7 + ti * 1.3 + k * 5.0))
-                    sx = x + side * (0.30 + 0.02 * math.sin(b * 1.7 + ti))
-                    jars.append(jar_mesh(scale=jitter, center=(sx, ty + 0.028, zz)))
-                    lids.append(jar_lid_mesh(scale=jitter, center=(sx, ty + 0.028, zz)))
-                    liquid.append(lathe(
-                        [(0.001, 0.012), (0.069 * jitter, 0.020), (0.069 * jitter, 0.098), (0.001, 0.104)],
-                        cols=10, center=(sx, ty + 0.028, zz),
-                    ))
-        nodes.append(node(f"ShelfDecks_{tag}", combine_meshes(decks), "SteelShelving", ground_y=0.0, ao=0.30))
-        nodes.append(node(f"PriceRail_{tag}", combine_meshes(tags), "LimePriceTag", ao=0.22))
-        nodes.append(node(f"HourJars_{tag}", combine_meshes(jars), "GlassHourJar", ao=0.24))
-        nodes.append(node(f"JarLids_{tag}", combine_meshes(lids), "SteelShelving", ao=0.24))
-        nodes.append(node(f"HourLiquid_{tag}", combine_meshes(liquid), "AmberHourLiquid", ao=0.20))
+    # ceiling-hung aisle signs — slim graphite blades with a lime edge, high up
+    signs, signTrim = [], []
+    for z in (-2.6, -10.4, -18.2):
+        signs.append(box(1.46, 0.28, 0.045, (0.0, 3.02, z), bevel=0.010, rows=5, cols=10))
+        signTrim.append(box(1.50, 0.31, 0.020, (0.0, 3.02, z - 0.036), bevel=0.008, rows=4, cols=8))
+        for dx in (-0.56, 0.56):
+            signTrim.append(box(0.018, 0.52, 0.018, (dx, 3.34, z), bevel=0.004, rows=3, cols=4))
+    nodes.append(node("AisleSigns", combine_meshes(signs), "SignFaceGraphite", ao=0.20))
+    nodes.append(node("AisleSignTrim", combine_meshes(signTrim), "LimePriceTag", ao=0.18))
 
-    # far-end shutter frame (dawn light source reads through it)
-    nodes.append(node("ShutterFrame", box(4.40, 2.70, 0.10, (0.0, 1.35, -21.6), bevel=0.03), "SteelShelving", ground_y=0.0, ao=0.26))
+    # pallet + crates + a trolley so the aisle is a working store, not a corridor
+    clutter = []
+    clutter.append(box(1.10, 0.14, 0.90, (-2.30, 0.07, 1.30), bevel=0.01, rows=4, cols=8))
+    clutter.append(box(0.62, 0.44, 0.52, (-2.34, 0.36, 1.24), bevel=0.014))
+    clutter.append(box(0.48, 0.32, 0.42, (-2.22, 0.72, 1.30), bevel=0.012))
+    nodes.append(node("PalletCrates", combine_meshes(clutter), "CounterBodyPaint", ground_y=0.0, ao=0.34))
+
+    trolley = []
+    trolley.append(box(0.52, 0.34, 0.72, (2.28, 0.62, -0.60), bevel=0.02, rows=5, cols=10))
+    trolley.append(box(0.52, 0.03, 0.72, (2.28, 0.42, -0.60), bevel=0.01))
+    for dx in (-0.22, 0.22):
+        for dz in (-0.28, 0.28):
+            trolley.append(box(0.04, 0.40, 0.04, (2.28 + dx, 0.20, -0.60 + dz), bevel=0.006, rows=4, cols=6))
+    trolley.append(box(0.05, 0.05, 0.66, (2.28, 0.92, -0.92), bevel=0.008, rows=4, cols=6))
+    nodes.append(node("ShoppingTrolley", combine_meshes(trolley), "BrushedCounterSteel", ground_y=0.0, ao=0.30))
 
     v = write_glb(os.path.join(OUT_DIR, "hour_market_aisle_v17.glb"), nodes)
     print(f"[aisle]      {len(nodes):2d} nodes  {v:7d} verts")
@@ -387,7 +411,6 @@ def main():
     total += build_scale_counter()
     total += build_receipt_hall()
     total += build_ceiling_clock()
-    total += build_shoppers()
     manifest = {
         "project": "hour-market-v17",
         "generated_by": "build_hourmarket_glb_assets.py",

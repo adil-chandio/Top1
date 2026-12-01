@@ -1,4 +1,4 @@
-# THE HOUR MARKET — One Hour For $1 (V17.0 God-Level)
+# THE HOUR MARKET — One Hour For $1 (V17.1 God-Level rebuild)
 
 **Project:** `hour-market-v17` · **Archetype:** `W25_HOUR_MARKET_ONE_POINT_RETAIL_DREAD`
 **Format:** 9:16 Short — `1080×1920`, `30 fps`, `36.000 s` (1,080 frames) · **Voice:** English (`voice-02`), unchanged from the approved cut
@@ -20,16 +20,29 @@ At 3:12 AM, inside a supermarket that sells human hours in glass jars, a boy ref
 | Shared with V15 | everything visual | **only** the studio actor rig library (`actor_desi_rig_v15.glb`) and generic SDK tools |
 
 ## New sets
-1. `hour_market_aisle_v17.glb` — 26 m linoleum aisle, 2 shelving runs, **860 amber hour-jars**, lime price rail, 26 fluorescent fixtures
+1. `hour_market_aisle_v17.glb` — 26 m linoleum aisle built as **architecture only**: ceiling slab + 22 slim fluorescent housings/tubes, skirting, roller-shutter wall with 22 ribs, 6 pillars, 2 five-deck shelving runs with steel decks/posts/backs, lime price rails, 3 graphite aisle signs, pallet + crates, shopping trolley. **Stock is not baked** — 700 amber hour-jars are GPU-instanced in `film_hourmarket_world.js` across 5 tiers × 2 rows × 2 runs.
 2. `phone_monolith_v17.glb` — 4.22 m standing phone, 2.02 × 3.92 m void screen
 3. `hour_scale_counter_v17.glb` — stainless checkout + brass balance weighing a jar against a $1 bill
-4. `receipt_hall_v17.glb` — corridor of 22 curling thermal-paper ribbons
+4. `receipt_hall_v17.glb` — corridor of 22 thermal-paper ribbons (retained as an alternate set; the shipping cut carries the receipt as a hanging scroll inside the aisle)
 5. `ceiling_clock_v17.glb` — inverted 3.4 m ivory clock on nickel chains with articulated brass hands + gear stack
-6. `shopper_silhouettes_v17.glb` — three frozen shoppers clutching jars
+
+**No shopper geometry exists in this build.** The headless mannequin extras from V17.0 were deleted outright — the store is empty except for the boy and the tycoon.
+
+## V17.1 rebuild (after the V17.0 master was rejected on look)
+The first V17 master passed every gate and still looked like a test render: flat grey floor, blocky primitives, headless mannequin shoppers, a blown-white jar close-up, empty aisles. V17.1 throws that geometry away and changes the photographic grammar:
+
+- **Aisle rebuilt as architecture** — 19.4k total vertices across five GLBs (was 262k of stacked primitives), so every deck, rib, pillar and rail is now a readable, hard-edged object instead of clay.
+- **700 instanced amber hour-jars** seated two rows deep on every deck, at variable scale and yaw → the shelves finally read as *stock*.
+- **Mannequin shoppers deleted**, stale `shopper_silhouettes_v17.glb` removed and its manifest entry dropped.
+- **Silhouette-first camera grammar** — actors are never staged closer than ~2.6 m; the profile/OTS close-ups that exposed the rig's face topology were replaced with three-quarter rear mediums, and the hero beats are carried by objects (jar macro, hanging receipt, shatter) instead of faces.
+- **Contrast lighting** — PMREM environment cut to `0.42`, hemisphere fill to `0.26`, cool rim pair added behind the runs, tube emissive halved, hazier fog only at dawn.
+- **Honest materials** — graphite sign faces with lime edges, saturating amber glass (no clipping to white), waxed `clearcoat` linoleum, printed receipt scroll with a real curl.
+- **S09 re-staged** as a floor-level break: glowing additive shards + a spreading amber pool, shot down the aisle instead of at a blank floor.
+- **Dawn re-lit** for true backlight — fluorescents drop to ~8 %, fog warms, a 3.4-intensity dawn key rakes through the shutter for a silhouette close.
 
 ## Craft systems
 - **150-jar analytic suction field** into the monolith screen (S07 ramp → S12 vortex)
-- **Procedural shatter**: hero jar falls on linoleum at `f = 466`, 64 shards with gravity + spin
+- **Procedural shatter**: hero jar falls on linoleum at `f = 466`, 64 additive glowing shards with gravity + spin, plus a spreading amber pool
 - **Dawn drain**: S14 cranes back to the exact opening composition, dawn light drains to night by `f = 1072` → seamless loop
 - **Diegetic price tag** with readable `4 HOURS / $0.00 / FREE` print (S08 macro)
 - Kinetic typography in the V17 palette (lime price / amber jar / ice statement)

@@ -26,7 +26,7 @@ export const SHOT_TEMPLATES = [
   { id: 'S08', f0: 392, f1: 466,  setId: 'SET_HOUR_AISLE',      dof: 'macro', breathe: 0.0010 },
   { id: 'S09', f0: 466, f1: 528,  setId: 'SET_HOUR_AISLE',      dof: 'medium', breathe: 0.0000 },
   { id: 'S10', f0: 528, f1: 580,  setId: 'SET_CEILING_CLOCK',   dof: 'deep', breathe: 0.0012 },
-  { id: 'S11', f0: 580, f1: 689,  setId: 'SET_RECEIPT_HALL',    dof: 'medium', breathe: 0.0034 },
+  { id: 'S11', f0: 580, f1: 689,  setId: 'SET_HOUR_AISLE',      dof: 'medium', breathe: 0.0034 },
   { id: 'S12', f0: 689, f1: 771,  setId: 'SET_HOUR_AISLE',      dof: 'deep', breathe: 0.0022 },
   { id: 'S13', f0: 771, f1: 862,  setId: 'SET_HOUR_AISLE',      dof: 'shallow', breathe: 0.0014 },
   { id: 'S14', f0: 862, f1: 1080, setId: 'SET_HOUR_AISLE',      dof: 'medium', breathe: 0.0000 },
@@ -86,55 +86,56 @@ export function computeShotCamera(shots, shotIdx, frame, impacts = [], totalFram
     case 'S01': {
       // dead-centre one-point aisle: slow push, vanishing point pinned
       const e = EASE.easeOutCubic(u);
-      basePos.set(0.0, THREE.MathUtils.lerp(1.66, 1.60, e), THREE.MathUtils.lerp(4.10, 3.56, e));
-      baseLook.set(0.0, 1.30, -8.60);
-      focusTarget.set(0.0, 1.55, -8.40);
-      fov = 37.5;
+      basePos.set(-0.30, THREE.MathUtils.lerp(1.38, 1.33, e), THREE.MathUtils.lerp(4.05, 3.45, e));
+      baseLook.set(0.10, 1.66, -8.40);
+      focusTarget.set(0.10, 1.70, -8.20);
+      rollDeg = -1.15;
+      fov = 38.5;
       break;
     }
     case 'S02': {
-      basePos.set(0.86, 1.52, 2.95);
-      baseLook.set(0.06, 1.34, -0.30);
-      focusTarget.set(0.06, 1.42, -0.30);
-      fov = 33.0;
+      basePos.set(0.26, 1.40, 2.05);
+      baseLook.set(0.10, 1.50, -1.15);
+      focusTarget.set(0.10, 1.54, -1.15);
+      fov = 34.0;
       break;
     }
     case 'S03': {
       const e = EASE.easeOutCubic(u);
-      basePos.set(THREE.MathUtils.lerp(0.52, 0.50, e), THREE.MathUtils.lerp(0.98, 1.03, e), THREE.MathUtils.lerp(1.72, 1.50, e));
-      baseLook.set(0.44, 1.46, 0.10);
-      focusTarget.set(0.44, 1.48, 0.10);
-      fov = 40.0;
+      basePos.set(THREE.MathUtils.lerp(1.42, 1.30, e), THREE.MathUtils.lerp(1.52, 1.50, e), THREE.MathUtils.lerp(3.42, 3.10, e));
+      baseLook.set(0.44, 1.34, 0.10);
+      focusTarget.set(0.44, 1.40, 0.10);
+      fov = 30.0;
       break;
     }
     case 'S04': {
-      basePos.set(0.62, 1.47, 1.26);
-      baseLook.set(0.56, 1.50, 0.16);
-      focusTarget.set(0.56, 1.50, 0.16);
-      fov = 26.5;
+      basePos.set(1.18, 1.46, 2.62);
+      baseLook.set(0.48, 1.40, 0.10);
+      focusTarget.set(0.48, 1.44, 0.10);
+      fov = 21.0;
       break;
     }
     case 'S05': {
       const e = EASE.linear(u);
-      basePos.set(THREE.MathUtils.lerp(0.74, 0.78, e), THREE.MathUtils.lerp(1.34, 1.36, e), THREE.MathUtils.lerp(1.16, 1.34, e));
-      baseLook.set(0.58, 1.28, 0.36);
-      focusTarget.set(0.57, 1.26, 0.38);
-      fov = 20.0;
+      basePos.set(THREE.MathUtils.lerp(1.02, 0.94, e), THREE.MathUtils.lerp(1.38, 1.36, e), THREE.MathUtils.lerp(1.52, 1.44, e));
+      baseLook.set(2.26, 1.31, 0.62);
+      focusTarget.set(2.26, 1.31, 0.62);
+      fov = 31.0;
       break;
     }
     case 'S06': {
-      basePos.set(0.30, 1.10, 2.85);
-      baseLook.set(0.02, 1.62, -0.18);
-      focusTarget.set(0.02, 1.55, -0.20);
-      fov = 42.0;
+      basePos.set(0.34, 1.28, 2.62);
+      baseLook.set(0.04, 1.64, -0.45);
+      focusTarget.set(0.04, 1.58, -0.50);
+      fov = 30.0;
       break;
     }
     case 'S07': {
       const e = EASE.easeInCubic(u);
-      basePos.set(0.0, THREE.MathUtils.lerp(2.55, 2.38, e), THREE.MathUtils.lerp(8.60, 7.35, e));
-      baseLook.set(0.0, THREE.MathUtils.lerp(2.10, 2.06, e), -4.20);
-      focusTarget.set(0.0, 2.10, -4.20);
-      fov = 52.0;
+      basePos.set(0.0, THREE.MathUtils.lerp(2.15, 2.02, e), THREE.MathUtils.lerp(9.30, 8.20, e));
+      baseLook.set(0.0, THREE.MathUtils.lerp(1.95, 1.92, e), -4.20);
+      focusTarget.set(0.0, 1.95, -4.20);
+      fov = 42.0;
       break;
     }
     case 'S08': {
@@ -146,10 +147,10 @@ export function computeShotCamera(shots, shotIdx, frame, impacts = [], totalFram
     }
     case 'S09': {
       const e = EASE.linear(u);
-      basePos.set(THREE.MathUtils.lerp(0.34, 0.30, e), THREE.MathUtils.lerp(0.58, 0.64, e), THREE.MathUtils.lerp(1.66, 1.48, e));
-      baseLook.set(0.12, 0.20, 0.06);
-      focusTarget.set(0.12, 0.14, 0.10);
-      fov = 42.0;
+      basePos.set(THREE.MathUtils.lerp(0.38, 0.30, e), THREE.MathUtils.lerp(0.34, 0.30, e), THREE.MathUtils.lerp(2.05, 1.88, e));
+      baseLook.set(0.10, 0.62, -2.40);
+      focusTarget.set(0.10, 0.55, -2.40);
+      fov = 47.0;
       break;
     }
     case 'S10': {
@@ -161,10 +162,10 @@ export function computeShotCamera(shots, shotIdx, frame, impacts = [], totalFram
     }
     case 'S11': {
       const e = EASE.linear(u);
-      basePos.set(0.0, THREE.MathUtils.lerp(1.42, 1.40, e), THREE.MathUtils.lerp(4.60, 2.55, e));
-      baseLook.set(0.0, 1.24, -6.20);
-      focusTarget.set(0.0, 1.20, -6.20);
-      fov = 36.0;
+      basePos.set(THREE.MathUtils.lerp(1.62, 1.34, e), THREE.MathUtils.lerp(1.44, 1.50, e), THREE.MathUtils.lerp(1.02, 1.34, e));
+      baseLook.set(0.90, 1.46, -0.55);
+      focusTarget.set(0.90, 1.44, -0.55);
+      fov = 33.0;
       break;
     }
     case 'S12': {
@@ -177,10 +178,10 @@ export function computeShotCamera(shots, shotIdx, frame, impacts = [], totalFram
       break;
     }
     case 'S13': {
-      basePos.set(0.0, 1.50, 1.95);
-      baseLook.set(0.0, 1.50, 0.10);
-      focusTarget.set(0.0, 1.50, 0.20);
-      fov = 37.0;
+      basePos.set(0.0, 1.48, 2.75);
+      baseLook.set(0.0, 1.44, 0.10);
+      focusTarget.set(0.0, 1.44, 0.20);
+      fov = 30.0;
       break;
     }
     case 'S14': {
@@ -205,16 +206,17 @@ export function computeShotCamera(shots, shotIdx, frame, impacts = [], totalFram
         lookZ = -1.38;
       } else {
         const e = EASE.easeInOutSine((u - 0.72) / 0.28);
-        posX = 0.0;
-        posY = THREE.MathUtils.lerp(0.86, 1.66, e);
-        posZ = THREE.MathUtils.lerp(2.10, 4.10, e);
-        lookY = THREE.MathUtils.lerp(0.24, 1.30, e);
-        lookZ = THREE.MathUtils.lerp(-1.38, -8.60, e);
+        posX = THREE.MathUtils.lerp(0.0, -0.30, e);
+        posY = THREE.MathUtils.lerp(0.86, 1.38, e);
+        posZ = THREE.MathUtils.lerp(2.10, 4.05, e);
+        lookY = THREE.MathUtils.lerp(0.24, 1.66, e);
+        lookZ = THREE.MathUtils.lerp(-1.38, -8.40, e);
+        rollDeg = THREE.MathUtils.lerp(0.0, -1.15, e);
       }
       basePos.set(posX, posY, posZ);
-      baseLook.set(0.0, lookY, lookZ);
-      focusTarget.set(0.0, Math.max(0.2, lookY), lookZ);
-      fov = 37.5;
+      baseLook.set(posX * -0.35, lookY, lookZ);
+      focusTarget.set(posX * -0.35, Math.max(0.2, lookY), lookZ);
+      fov = 38.5;
       break;
     }
     default: {
@@ -406,14 +408,14 @@ export function createHourMarketDirectorV17(renderer, world, composer, camera, v
   function postOpts(camCfg, tSec, extra = {}) {
     const k = dawnScrub(camCfg.shot.id, camCfg.frame ?? 0);
     return {
-      gtaoStrength: 0.52,
+      gtaoStrength: 0.66,
       focusDist: camCfg.focusDist,
       aperture: camCfg.aperture,
-      bloomStrength: THREE.MathUtils.lerp(0.42, 0.30, k),
-      exposure: THREE.MathUtils.lerp(1.10, 1.02, k),
+      bloomStrength: THREE.MathUtils.lerp(0.30, 0.24, k),
+      exposure: THREE.MathUtils.lerp(1.04, 0.99, k),
       time: tSec,
-      vignette: 0.34,
-      grain: 0.012,
+      vignette: 0.46,
+      grain: 0.018,
       chromatic: 0.0012,
       motionVec: [0.0, 0.0],
       audioSub: 0.0,
