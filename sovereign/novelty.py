@@ -145,7 +145,10 @@ def main(argv=None):
     corpus_fmt = [feats(c.get("format") or "", chars=False) for c in corpus]
     idf_idea = build_idf(corpus_idea)
     idf_fmt = build_idf(corpus_fmt)
-    has_fmt = any(c.get("format") for c in corpus)
+    formats = {c.get("format") for c in corpus if c.get("format")}
+    # one format across the whole corpus cannot discriminate: a candidate would
+    # always read as a format clone. Only judge format when there is variety.
+    has_fmt = len(formats) >= 3
 
     results = []
     for c in cands:

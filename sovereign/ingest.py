@@ -175,6 +175,21 @@ def main(argv=None):
     }
     out = args.out or f"sovereign/data/ingest-{args.niche}-{fetched_at[:10].replace('-', '')}.json"
     os.makedirs(os.path.dirname(out), exist_ok=True)
+    if not args.out and os.path.exists(out):
+        # a second pull on the same day must add to the first, not replace it
+        try:
+            old = json.load(open(out, encoding="utf-8"))
+            merged = {v["video_id"]: v for v in old.get("videos", [])}
+            for v in payload["videos"]:
+                merged[v["video_id"]] = v
+            payload["videos"] = sorted(merged.values(),
+                                       key=lambda v: (v.get("outlier") or 0), reverse=True)
+            payload["channel_baselines"] = {**(old.get("channel_baselines") or {}),
+                                            **payload["channel_baselines"]}
+            payload["merged_from"] = old.get("fetched_at")
+            print(f"  merged with the earlier pull: {len(payload['videos'])} videos kept")
+        except Exception as exc:  # noqa: BLE001
+            print(f"  ! could not merge with the earlier pull: {exc}", file=sys.stderr)
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, indent=1)
 
