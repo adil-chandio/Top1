@@ -17,15 +17,15 @@
  "title_alternate": "This Wolf Ate Salmon in a Place With No River",
  "thumbnail": {
   "direction": "B \u00b7 the stomach",
-  "file": "sovereign/missions/20261201-1024-extinct-life/thumb-B-final.png",
-  "raw_render": "sovereign/missions/20261201-1024-extinct-life/thumb-B-clean.png",
-  "size": "1280x720",
+  "file": "sovereign/missions/20261201-1024-extinct-life/thumb-B-vertical.png",
+  "raw_render": "sovereign/missions/20261201-1024-extinct-life/thumb-vertical-raw.png",
+  "size": "1080x1920",
   "word": "FISH?",
   "measured": {
-   "luminance": 50.9,
-   "contrast": 52.9,
-   "near_white_pct": 3.3,
-   "saturation": 0.48,
+   "luminance": 51.6,
+   "contrast": 62.1,
+   "near_white_pct": 4.9,
+   "saturation": 0.49,
    "cohort_median": {
     "luminance": 73.4,
     "contrast": 53.7,
@@ -43,7 +43,9 @@
    "Co2ty7qNAeE",
    "kPua7OBGoAQ",
    "eQop5D8rRD8"
-  ]
+  ],
+  "companion_16x9": "sovereign/missions/20261201-1024-extinct-life/thumb-B-16x9-canvas.png",
+  "note": "the 16:9 file is a companion canvas, not the master: a Short's poster is vertical"
  },
  "script": {
   "file": "s4-script.md",

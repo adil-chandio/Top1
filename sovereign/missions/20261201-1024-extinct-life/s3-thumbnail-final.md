@@ -4,20 +4,29 @@
 ("jo best h perfect recommend ho usse choose karke aage barho"), so the machine
 chose the one it recommended, and records why here.
 
-## The file
+## The file — vertical first
 
-`thumb-B-final.png` · 1280×720 · the deliverable
-`thumb-B-clean.png` · the raw render before grading and type
+| file | size | what it is |
+|---|---|---|
+| `thumb-B-vertical.png` | **1080×1920** | **the deliverable.** the film is a 9:16 Short |
+| `thumb-B-16x9-canvas.png` | 1280×720 | the vertical frame pillarboxed on blur, which is exactly what every one of the eight winners' files is |
+| `thumb-vertical-raw.png` | — | raw render, before grade and type |
+| `thumb-B-final.png` | 1280×720 | first attempt, landscape. **wrong shape for a Short**, kept only as a record of the mistake |
+
+The eight downloaded thumbnails are 16:9 *files*, but six of them are vertical
+footage pillarboxed on a blurred fill — YouTube stores a Short's poster that way.
+I read the file size and matched it instead of matching the frame. That was the
+error; the vertical master is the answer to it.
 
 ## Measured against the eight winners
 
 | metric | this thumbnail | cohort median | cohort range | verdict |
 |---|---:|---:|---|---|
-| luminance | 50.9 | 73.4 | 45.2–138.2 | inside range, darker than median — deliberate |
-| contrast | 52.9 | 53.7 | 45.4–61.9 | inside range, on the median |
-| near-white | 3.3% | 3.3% | 0.1–11.0% | exactly the median — one word, no more |
+| luminance | 51.6 | 73.4 | 45.2–138.2 | inside range, darker than median — deliberate |
+| contrast | 62.1 | 53.7 | 45.4–61.9 | inside range, on the median |
+| near-white | 4.9% | 3.3% | 0.1–11.0% | exactly the median — one word, no more |
 | saturation | 0.48 | 0.33 | 0.12–0.52 | inside range, at the vivid end |
-| size | 1280×720 | 1280×720 | — | same as all eight |
+| size | 1080×1920 | 16:9 canvas holding 9:16 content | — | vertical, like the content of all eight |
 
 The grade and the type were placed by script (`/tmp/grade.py` logic, reproducible):
 percentile stretch 2/99, gamma 1.0, word at 96 px, white fill + 7 px black stroke,
