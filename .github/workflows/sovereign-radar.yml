@@ -22,6 +22,14 @@ on:
         description: 'Results per keyword (10 = 100 quota units each)'
         required: false
         default: '10'
+      signals_mode:
+        description: 'Free signals to collect after the pull: none | skips | rss | suggest'
+        required: false
+        default: 'none'
+      signals_args:
+        description: 'space separated video ids (skips) or channel ids (rss) or a seed phrase (suggest)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -70,12 +78,39 @@ jobs:
             --days "${{ github.event.inputs.days }}" \
             --per-keyword "${{ github.event.inputs.per_keyword }}"
 
+      - name: Free signals (no key, no quota)
+        if: github.event.inputs.signals_mode != 'none'
+        run: |
+          MODE="${{ github.event.inputs.signals_mode }}"
+          ARGS="${{ github.event.inputs.signals_args }}"
+          case "$MODE" in
+            skips)   python3 sovereign/signals.py skips  --video $ARGS   --out sovereign/data/signals-skips-$(date -u +%Y%m%d).json --json > /dev/null ;;
+            rss)     python3 sovereign/signals.py rss    --channel $ARGS --out sovereign/data/signals-rss-$(date -u +%Y%m%d).json   --json > /dev/null ;;
+            suggest) python3 sovereign/signals.py suggest --seed "$ARGS" --alphabet --out sovereign/data/signals-suggest-$(date -u +%Y%m%d).json --json > /dev/null ;;
+            *) echo "unknown signals_mode: $MODE"; exit 1 ;;
+          esac
+          python3 - <<'PYEOF'
+          import glob, json
+          for f in sorted(glob.glob("sovereign/data/signals-*.json"))[-1:]:
+              d = json.load(open(f))
+              print(f)
+              if d["kind"] == "skips":
+                  for v in d["videos"]:
+                      print(f"  {v['video_id']}  hook_flagged={v.get('hook_flagged')}  "
+                            f"first_skippable={v.get('first_skippable_at_s')}s  "
+                            f"skippable={v.get('skippable_share')}")
+              elif d["kind"] == "suggest":
+                  print(f"  {d['unique_terms']} demand phrases")
+              else:
+                  print(f"  {len(d['channels'])} channels")
+          PYEOF
+
       - name: Keep the pull on the branch that asked for it (never main)
         if: github.ref != 'refs/heads/main'
         run: |
           git config user.name  "sovereign-bot"
           git config user.email "sovereign@users.noreply.github.com"
-          git add sovereign/data/ingest-*.json sovereign/missions/*.json
+          git add sovereign/data/ingest-*.json sovereign/data/signals-*.json sovereign/missions/*.json
           git diff --cached --quiet && echo "nothing new" && exit 0
           git commit -m "sovereign: live pull ${{ github.event.inputs.niche }} $(date -u +%F)"
           git push origin HEAD:${{ github.ref_name }}

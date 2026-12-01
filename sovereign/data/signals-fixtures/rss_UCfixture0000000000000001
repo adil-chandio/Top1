@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- recorded feed shape, used offline; not a live pull -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/">
+ <entry>
+  <id>yt:video:AAA</id><yt:videoId>AAA</yt:videoId><title>This 40,000-Year-Old Baby Mammoth Is Still Frozen</title>
+  <published>2026-07-26T10:00:00+00:00</published>
+  <media:group><media:community><media:statistics views="726948"/><media:starRating count="21400"/></media:community></media:group>
+ </entry>
+ <entry>
+  <id>yt:video:BBB</id><yt:videoId>BBB</yt:videoId><title>If You Were Frozen for 100 Years</title>
+  <published>2026-10-23T10:00:00+00:00</published>
+  <media:group><media:community><media:statistics views="2061412"/><media:starRating count="61200"/></media:community></media:group>
+ </entry>
+</feed>
