@@ -91,20 +91,32 @@ jobs:
             --days "${{ github.event.inputs.days }}" \
             --per-keyword "${{ github.event.inputs.per_keyword }}"
 
-      - name: Reasoning layer probe (GitHub Models, no paid key)
+      - name: Reasoning layer probe (free or your own key)
         if: github.event.inputs.llm_probe == 'true'
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOVEREIGN_LLM_TOKEN: ${{ secrets.SOVEREIGN_LLM_TOKEN }}
+          SOVEREIGN_LLM_BASE: ${{ secrets.SOVEREIGN_LLM_BASE }}
+          SOVEREIGN_LLM_MODEL: ${{ secrets.SOVEREIGN_LLM_MODEL }}
         run: |
           python3 sovereign/llm.py probe 2>&1 | tee sovereign/data/llm-probe.txt
           exit ${PIPESTATUS[0]}
 
       - name: Capture transcripts and thumbnails (yt-dlp)
         if: github.event.inputs.capture_mode != 'none'
+        env:
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}
         run: |
           set +e
           pip install --quiet yt-dlp
+          if [ -n "$YT_COOKIES" ]; then
+            printf '%s\n' "$YT_COOKIES" > "$RUNNER_TEMP/yt-cookies.txt"
+            export YT_COOKIES_FILE="$RUNNER_TEMP/yt-cookies.txt"
+            echo "cookies: present ($(wc -l < "$YT_COOKIES_FILE") lines)"
+          else
+            echo "cookies: absent — YouTube will refuse a datacenter IP"
+          fi
           MODE="${{ github.event.inputs.capture_mode }}"
           mkdir -p sovereign/data/captures
           REPORT=sovereign/data/captures/_report.txt
