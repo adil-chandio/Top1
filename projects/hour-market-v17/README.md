@@ -12,7 +12,7 @@ At 3:12 AM, inside a supermarket that sells human hours in glass jars, a boy ref
 ## What is genuinely new (proof, not claim)
 | Layer | V16 (rejected clone) | V17 (this film) |
 |---|---|---|
-| Set meshes | 6 GLB files byte-identical to V15 (MD5 matched) | 6 GLB files generated from scratch: **261,971 new vertices**, zero shared geometry |
+| Set meshes | 6 GLB files byte-identical to V15 (MD5 matched) | 5 GLB files generated from scratch: **19,376 new vertices** of architecture, zero shared geometry |
 | Physics bake | same `.bin` MD5 as V15 | no inherited bake — analytic suction field + procedural shard solver |
 | World engine | 1,745-line copy, 36 lines changed | `film_hourmarket_world.js` written from zero (650 lines, no V15/V16 code) |
 | Camera language | V15 tribunal orbits/dives | one-point retail symmetry, locked CCTV wides, shelf macros, one canted security-tape angle |
@@ -52,13 +52,13 @@ The first V17 master passed every gate and still looked like a test render: flat
 |---|---|
 | Gate 0.5 director linter | **0 errors, 0 warnings**, anti-clone divergence **91.45 %** vs latest, **89.97 %** min across recent 3 |
 | Biomechanics audit | **20/20 passed** (S01–S14 + loop return) |
-| Loop seam MAE | **0.2304** |
-| Master forensics | `1080×1920`, `30 fps`, `1080` frames, `36.00 s`, **-15.2 LUFS**, LRA `5.1 LU`, peak **-1.8 dBFS**, decode clean |
+| Loop seam MAE | **1.4469** (was 0.2304 in V17.0 — the instanced stock and the re-cut S14 terminal move the seam slightly; still far inside the `< 2.0` visible-pop threshold) |
+| Master forensics | `1080×1920`, `30 fps`, `1080` frames, `36.00 s`, **-15.1 LUFS**, LRA `4.3 LU`, peak **-1.5 dBTP**, decode clean |
 | Tests | `pytest tools/director-producer-os/tests/test_director_producer_os.py` → 9 passed |
 
 ## Pipeline
 ```bash
-python3 projects/hour-market-v17/build_hourmarket_glb_assets.py      # 6 new GLB sets
+python3 projects/hour-market-v17/build_hourmarket_glb_assets.py      # 5 GLB sets, architecture only
 python3 projects/hour-market-v17/make_hourmarket_plan.py            # director-plan.json
 python3 tools/director-producer-os/validators/director_linter.py projects/hour-market-v17/director-plan.json
 node tools/monarch-v6-imax-sdk/cli/render_imax_ws.mjs --page /projects/hour-market-v17/page_hourmarket.html \
@@ -68,5 +68,5 @@ node tools/monarch-v6-imax-sdk/cli/render_imax_ws.mjs --page /projects/hour-mark
 ```
 
 ## Deliverables
-- `exports/hour-market-v17/hour_market_v17_master.mp4` (40.48 MiB)
+- `exports/hour-market-v17/hour_market_v17_master.mp4` (43.95 MiB)
 - `exports/hour-market-v17/hour_market_v17_cover.png` (poster, `cover/hour_market_v17_cover.png`)

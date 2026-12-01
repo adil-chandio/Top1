@@ -91,9 +91,9 @@ window.renderFramePNG = (frame, hudOpts = { showCaptions: true }) => {
   return webglCanvas.toDataURL('image/png');
 };
 
-window.renderCoverPNG = () => {
-  // hero frame: the boy under the inverted ceiling clock (`f = 545`)
-  renderCompleteFrame(545, { showCaptions: false, coverMode: true });
+window.renderCoverPNG = (coverFrame = 891) => {
+  // hero frame: 5:40 AM — shutter light beam + the last jar alone on the lino (`f = 891`)
+  renderCompleteFrame(coverFrame, { showCaptions: false, coverMode: true });
   return webglCanvas.toDataURL('image/png');
 };
 
