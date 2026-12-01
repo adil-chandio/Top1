@@ -29,7 +29,19 @@ Verdicts, in order of severity:
 
 Exit: 0 all clear · 1 at least one hard fail or unresolved claim · 2 bad input.
 
-Data sources (free, no key): OpenAlex, Crossref, Semantic Scholar.
+Data sources: OpenAlex, Crossref.
+  ⚠ OpenAlex has required an API key since 2026-02-13 (free tier, small quota;
+    a work/doi lookup costs 1×, a search costs ~10×). Set SOVEREIGN_OPENALEX_KEY
+    in the environment for live runs. Without it, live OpenAlex calls fail with
+    HTTP 401/403 and claims fall back to Crossref + cache — honestly labelled.
+
+Optional local Retraction Watch dump (open data, hosted by Crossref):
+
+    python3 sovereign/proof.py claims.json --retraction-dump rw.csv
+
+The dump (CSV with an original-paper-DOI column, or a JSON list of DOIs) makes
+retraction checks complete even fully offline — a claim cleared last month can
+rot, and the dump is what catches it.
 """
 
 import argparse
@@ -82,6 +94,8 @@ def fetch(url, cache_dir, key, offline=False):
             if e.code == 404:
                 return None, {"from": "live", "offline": False, "http": 404}
             last = f"HTTP {e.code}"
+            if e.code in (401, 403):
+                last += " (auth — OpenAlex needs SOVEREIGN_OPENALEX_KEY since 2026-02-13)"
             if e.code in (429, 500, 502, 503):
                 time.sleep(2 * (attempt + 1))
                 continue
@@ -112,14 +126,78 @@ def title_overlap(a, b):
 
 # ------------------------------------------------------------------- resolvers
 
+def _openalex_params():
+    """OpenAlex requires api_key since 2026-02-13; mailto keeps the polite pool."""
+    p = "mailto=sovereign@example.invalid"
+    key = (os.environ.get("SOVEREIGN_OPENALEX_KEY") or "").strip()
+    if key:
+        p += "&api_key=" + urllib.parse.quote(key)
+    return p
+
+
+def norm_doi(doi):
+    d = (doi or "").strip().lower()
+    d = re.sub(r"^https?://(dx\.)?doi\.org/", "", d)
+    return d
+
+
+def load_retraction_dump(path):
+    """Local Retraction Watch dump -> {normalized original-paper DOI: detail}.
+
+    Accepts the Crossref-hosted CSV (any column whose name looks like an
+    original-paper DOI) or a plain JSON list of DOI strings. Every row is a
+    hard-fail match: the cited paper has a retraction on record.
+    """
+    out = {}
+    with open(path) as fh:
+        raw = fh.read()
+    if path.lower().endswith(".json"):
+        data = json.loads(raw)
+        rows = data if isinstance(data, list) else data.get("dois", [])
+        for d in rows:
+            if isinstance(d, str) and norm_doi(d):
+                out[norm_doi(d)] = {"source": "retraction-watch-dump", "date": None, "reason": None}
+            elif isinstance(d, dict):
+                nd = norm_doi(d.get("doi") or d.get("original_paper_doi"))
+                if nd:
+                    out[nd] = {"source": "retraction-watch-dump",
+                               "date": d.get("date"), "reason": d.get("reason")}
+        return out
+    # CSV — find the original-paper DOI column, never the retraction's own DOI.
+    import csv as _csv
+    import io as _io
+    if not raw.strip():
+        return out
+    reader = _csv.DictReader(_io.StringIO(raw))
+    doi_col = None
+    for c in reader.fieldnames or []:
+        n = re.sub(r"[^a-z]", "", (c or "").lower())
+        if "doi" in n and "retraction" not in n:
+            doi_col = c
+            break
+    if doi_col is None:
+        return out
+    date_col = next((c for c in reader.fieldnames or [] if "date" in (c or "").lower()), None)
+    reason_col = next((c for c in reader.fieldnames or [] if "reason" in (c or "").lower() or "title" in (c or "").lower()), None)
+    for row in reader:
+        nd = norm_doi(row.get(doi_col))
+        if nd:
+            out[nd] = {"source": "retraction-watch-dump",
+                       "date": (row.get(date_col) if date_col else None),
+                       "reason": (row.get(reason_col) if reason_col else None)}
+    return out
+
+
 def openalex_by_doi(doi, cache, offline):
-    url = f"https://api.openalex.org/works/doi:{urllib.parse.quote(doi)}?mailto=sovereign@example.invalid"
+    url = f"https://api.openalex.org/works/doi:{urllib.parse.quote(doi)}?{_openalex_params()}"
     return fetch(url, cache, f"openalex_doi_{doi}", offline)
 
 
 def openalex_search(title, cache, offline):
+    # ID-first discipline: this search path runs only when no DOI exists, and a
+    # search costs ~10× a record lookup on the OpenAlex free tier. Keep it to one.
     q = urllib.parse.quote(title)
-    url = f"https://api.openalex.org/works?search={q}&per-page=5&mailto=sovereign@example.invalid"
+    url = f"https://api.openalex.org/works?search={q}&per-page=5&{_openalex_params()}"
     return fetch(url, cache, f"openalex_search_{norm_title(title)}", offline)
 
 
@@ -142,7 +220,7 @@ def crossref_retraction(doi, cache, offline):
 
 # ---------------------------------------------------------------------- verdict
 
-def check_claim(claim, cache, offline):
+def check_claim(claim, cache, offline, rw_dois=None):
     cid = claim.get("id") or "?"
     out = {
         "id": cid,
@@ -161,6 +239,17 @@ def check_claim(claim, cache, offline):
     if not doi and not title:
         out["verdict"] = "not_found"
         out["notes"].append("no doi and no title — nothing to check")
+        return out
+
+    # 0. Local Retraction Watch dump first — it settles the question even when
+    #    the network is dead, and a dump match is a hard fail regardless.
+    if rw_dois and norm_doi(doi) in rw_dois:
+        det = rw_dois[norm_doi(doi)]
+        out["verdict"] = "retracted"
+        out["source"] = "retraction-watch-dump"
+        out["retraction"] = {"retracted": True, "by": det.get("reason"), "type": "retraction-watch-dump"}
+        out["notes"].append(
+            f"local Retraction Watch dump match ({det.get('date') or 'date unknown'}) — this line cannot ship")
         return out
 
     work = None
@@ -224,9 +313,14 @@ def check_claim(claim, cache, offline):
     resolved_doi = (work.get("doi") or "").replace("https://doi.org/", "") or doi or None
     out["resolved"] = {"title": resolved_title, "year": resolved_year, "doi": resolved_doi}
 
-    # 3. Retraction — OpenAlex flag first, Crossref relations second
+    # 3. Retraction — local dump, then OpenAlex flag, then Crossref relations
     retracted = bool(work.get("is_retracted"))
     retr_detail = {"retracted": retracted, "by": None, "type": None}
+    if resolved_doi and rw_dois and norm_doi(resolved_doi) in rw_dois:
+        det = rw_dois[norm_doi(resolved_doi)]
+        retr_detail = {"retracted": True, "by": det.get("reason"), "type": "retraction-watch-dump"}
+        retracted = True
+        out["notes"].append("local Retraction Watch dump match")
     if resolved_doi:
         cr_retr, _ = crossref_retraction(resolved_doi, cache, offline)
         if cr_retr and cr_retr.get("retracted"):
@@ -275,6 +369,8 @@ def main(argv=None):
     ap.add_argument("claims", nargs="?", help="claims JSON file")
     ap.add_argument("--cache", default=DEFAULT_CACHE)
     ap.add_argument("--offline", action="store_true", help="cache only; never guess")
+    ap.add_argument("--retraction-dump", default="",
+                    help="local Retraction Watch dump (CSV or JSON) — offline retraction truth")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--template", action="store_true")
     a = ap.parse_args(argv)
@@ -284,6 +380,14 @@ def main(argv=None):
         return 0
     if not a.claims:
         ap.error("claims file required (or use --template)")
+
+    rw_dois = None
+    if a.retraction_dump:
+        try:
+            rw_dois = load_retraction_dump(a.retraction_dump)
+        except Exception as e:
+            print(f"error: cannot read retraction dump {a.retraction_dump}: {e}", file=sys.stderr)
+            return 2
 
     try:
         with open(a.claims) as fh:
@@ -297,7 +401,7 @@ def main(argv=None):
         print("error: expected a non-empty list of claims", file=sys.stderr)
         return 2
 
-    results = [check_claim(c, a.cache, a.offline) for c in claims]
+    results = [check_claim(c, a.cache, a.offline, rw_dois) for c in claims]
     hard = [r for r in results if r["verdict"] in HARD_FAIL]
     soft = [r for r in results if r["verdict"] in RESOLVE]
 

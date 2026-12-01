@@ -178,6 +178,8 @@ jobs:
       - name: Live proof (OpenAlex + Crossref, from the runner)
         if: github.event.inputs.proof_path != ''
         continue-on-error: true
+        env:
+          SOVEREIGN_OPENALEX_KEY: ${{ secrets.SOVEREIGN_OPENALEX_KEY }}
         run: |
           set +e
           P="${{ github.event.inputs.proof_path }}"

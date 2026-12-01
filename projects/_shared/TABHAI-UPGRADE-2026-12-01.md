@@ -143,7 +143,7 @@ The25 Nov pass measured thumbnails. This pass found the recipe to **predict** th
 ## 9. Verdict stack — what we do, in order
 
 **This week (cheap, huge leverage):**
-1. ⚠️ `proof.py`: add `SOVEREIGN_OPENALEX_KEY` + ID-first resolution + local Retraction Watch dump — the only *broken* thing found this pass.
+1. ✅ DONE (1 Dec 2026): `proof.py` hardened — `SOVEREIGN_OPENALEX_KEY` support + auth diagnostics + ID-first note + `--retraction-dump` local Retraction Watch matching (`sovereign/data/proof-fixtures/retraction_watch_sample.csv` is the test fixture). Both workflows now pass the key secret.
 2. Install **Agent-Reach + last30days** as dispatch-time instruments for S1/S2 (zero-quota social eyes — the 25 Nov gap).
 3. GPU runner trial (RunsOn or GitHub GPU) with one `render-v6-imax` job — measure the speed delta before buying anything.
 
