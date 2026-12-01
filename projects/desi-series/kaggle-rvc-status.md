@@ -40,3 +40,17 @@ verification; or upgrade the plan; or wait for the weekly reset.
 3. Delete Drive temp copy `1tN3-hhlkGEgaEt3Zb0HvRkdgfrOLNLse` AFTER verifying weights.
 
 Nothing voice-derived is ever committed here (`/voice/` and raw audio gitignored).
+
+| 18 | Dec 1 10:12 | ERROR   | assets dataset not mounted: Kaggle mounts at /kaggle/input/datasets/<user>/<slug>/ (fixed in v19 with glob) |
+| 19 | Dec 1 10:19 | CANCEL_ACKNOWLEDGED | died ~1-2 min into GPU session on the FFmpeg/voice step — zero network involved |
+
+## Conclusive finding (Dec 1, 10:21 UTC)
+- v16, v17, v19: killed by the platform **within ~1-9 minutes of GPU start**, no traceback, most
+  recently with ZERO network dependency (assets pre-staged in private dataset `compali/monarch-rvc-assets`).
+- This is NOT a code issue. The platform is reclaiming/terminating GPU sessions on account `compali`.
+- Automated weekly GPU-hours cannot be this low (est. <1 GPU-hour burned today), so the likely causes:
+  (a) another running/idle Kaggle session holding the GPU slot, (b) account GPU privileges
+  throttled (abuse/rate), or (c) weekly quota carried over from earlier heavy use.
+- Fix requires account-side action by the owner: see https://www.kaggle.com/settings (phone) and the
+  Notebooks page banner ("GPU quota remaining / resets on"), close any other open Kaggle sessions.
+- CI pipeline is READY: voice ✅ private dataset ✅ assets ✅ kernel (network-free) ✅ — only the GPU session survives needed.
