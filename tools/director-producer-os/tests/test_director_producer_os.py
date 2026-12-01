@@ -34,6 +34,7 @@ CANONICAL_TOPOLOGIES = {
     "minimalist_sculptural_stage",
     "microscopic_or_cosmic_diegetic",
     "split_reality_dual_timeline",
+    "single_plane_one_point_retail_corridor",
 }
 
 
@@ -43,11 +44,11 @@ def _load_example(name: str) -> dict:
 
 
 class TestDirectorProducerOS(unittest.TestCase):
-    def test_catalog_has_24_valid_world_archetypes_and_6_huds(self):
+    def test_catalog_has_25_valid_world_archetypes_and_6_huds(self):
         raw = json.loads((OS_DIR / "catalog" / "world_archetypes.json").read_text(encoding="utf-8"))
         archetypes = raw["archetypes"]
         huds = raw["hud_philosophies"]
-        self.assertEqual(len(archetypes), 24)
+        self.assertEqual(len(archetypes), 25)
         self.assertEqual(len(huds), 6)
 
         seen_ids = set()

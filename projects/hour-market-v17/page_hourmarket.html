@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ur">
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>The Billionaire's Question — One Hour For $1 (V16.0 God-Level 9:16 Master)</title>
+<title>The Hour Market — One Hour For $1 (V17.0 God-Level 9:16 Master)</title>
 <style>
-  html, body { margin: 0; padding: 0; background: #030304; overflow: hidden; }
+  html, body { margin: 0; padding: 0; background: #0b1012; overflow: hidden; }
   canvas { display: block; }
 </style>
 </head>
@@ -25,11 +25,11 @@ import {
 import {
   FPS,
   TOTAL_FRAMES,
-  createBillionaireWorldV16,
-} from '/projects/billionaire-question-v16/film_billionaire_world.js';
+  createHourMarketWorldV17,
+} from '/projects/hour-market-v17/film_hourmarket_world.js';
 import {
-  createBillionaireDirectorV16,
-} from '/projects/billionaire-question-v16/film_billionaire.js';
+  createHourMarketDirectorV17,
+} from '/projects/hour-market-v17/film_hourmarket.js';
 
 const params = new URLSearchParams(window.location.search);
 const RENDER_W = parseInt(params.get('w') || '1080', 10);
@@ -38,13 +38,13 @@ const RENDER_H = parseInt(params.get('h') || '1920', 10);
 await loadVerifiedCinemaFonts();
 await loadGodV2LuxuryAndArabicFonts();
 
-const arProbe = document.createElement('canvas').getContext('2d');
-arProbe.font = '800 68px "Montserrat", sans-serif';
-const arWidth = arProbe.measureText('WE ARE GIVING AWAY').width;
-if (arWidth < 180) {
-  throw new Error(`[V16-ENGLISH-FONT] Unexpectedly narrow English glyph probe: ${arWidth}`);
+const fontProbe = document.createElement('canvas').getContext('2d');
+fontProbe.font = '800 68px "Montserrat", sans-serif';
+const englishGlyphWidth = fontProbe.measureText('THE HOUR MARKET').width;
+if (englishGlyphWidth < 180) {
+  throw new Error(`[V17-FONT] Unexpectedly narrow English glyph probe: ${englishGlyphWidth}`);
 }
-console.log(`[V16 Billionaire Fonts Verified] English cinematic width=${arWidth.toFixed(1)}px`);
+console.log(`[V17 Hour Market Fonts Verified] English cinematic width=${englishGlyphWidth.toFixed(1)}px`);
 
 const webglCanvas = document.createElement('canvas');
 webglCanvas.width = RENDER_W;
@@ -67,13 +67,13 @@ renderer.shadowMap.type = THREE.BasicShadowMap;
 renderer.sortObjects = true;
 renderer.autoClear = false;
 
-const camera = new THREE.PerspectiveCamera(38, RENDER_W / RENDER_H, 0.12, 42.0);
+const camera = new THREE.PerspectiveCamera(37.5, RENDER_W / RENDER_H, 0.06, 60.0);
 
-const voiceLock = await fetch('/projects/billionaire-question-v16/voice-lock-billionaire-v16.json').then((r) => r.json());
-const world = await createBillionaireWorldV16(renderer, RENDER_W, RENDER_H, voiceLock);
+const voiceLock = await fetch('/projects/hour-market-v17/voice-lock-hourmarket-v17.json').then((r) => r.json());
+const world = await createHourMarketWorldV17(renderer, RENDER_W, RENDER_H, voiceLock);
 
 const composer = createGodV2CinemaComposer(renderer, RENDER_W, RENDER_H, { linearHdrScene: true });
-const director = createBillionaireDirectorV16(renderer, world, composer, camera, voiceLock, RENDER_W, RENDER_H);
+const director = createHourMarketDirectorV17(renderer, world, composer, camera, voiceLock, RENDER_W, RENDER_H);
 const hud = createGpuHudCompositor(renderer, RENDER_W, RENDER_H);
 const gl = renderer.getContext();
 
@@ -92,12 +92,12 @@ window.renderFramePNG = (frame, hudOpts = { showCaptions: true }) => {
 };
 
 window.renderCoverPNG = () => {
-  // Hero Billionaire on Penthouse Desk (`f = 22`) + Luxury W24 Poster Cover Typography
-  renderCompleteFrame(22, { showCaptions: false, coverMode: true });
+  // hero frame: the boy under the inverted ceiling clock (`f = 545`)
+  renderCompleteFrame(545, { showCaptions: false, coverMode: true });
   return webglCanvas.toDataURL('image/png');
 };
 
-window.inspectSilhouettePreflight = (frames = [18, 75, 132, 170, 216, 280, 360, 455, 520, 585, 668, 770, 860, 995]) => {
+window.inspectSilhouettePreflight = (frames = [18, 70, 120, 160, 205, 265, 350, 430, 500, 555, 640, 730, 810, 930]) => {
   return frames.map((f) => {
     renderCompleteFrame(f, { showCaptions: true });
     return { frame: f, ...inspectFrameSilhouetteGate(gl, RENDER_W, RENDER_H) };
