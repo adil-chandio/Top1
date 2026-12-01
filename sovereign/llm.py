@@ -29,6 +29,11 @@ import urllib.request
 
 BASE = os.environ.get("SOVEREIGN_LLM_BASE", "https://models.github.ai/inference")
 MODELS = ["openai/gpt-4o-mini", "openai/gpt-4.1-mini", "meta/Llama-3.3-70B-Instruct"]
+
+# any OpenAI-compatible endpoint works: set the base, the model and the token.
+ENV_MODEL = os.environ.get("SOVEREIGN_LLM_MODEL")
+if ENV_MODEL:
+    MODELS = [ENV_MODEL]
 TIMEOUT = 60
 
 
@@ -66,6 +71,7 @@ def cmd_probe(a):
         print("no token: set GITHUB_TOKEN (in Actions it exists automatically)", file=sys.stderr)
         return 1
     print(f"endpoint {BASE}")
+    print(f"models   {', '.join(MODELS)}")
     alive = []
     for m in MODELS:
         text, usage, err = call(m, [{"role": "user", "content": "reply with the single word: ready"}],

@@ -41,6 +41,14 @@ def ytdlp():
     return exe
 
 
+def cookie_args():
+    """yt-dlp only reads captions from a datacenter IP when it carries cookies."""
+    path = os.environ.get("YT_COOKIES_FILE")
+    if path and os.path.exists(path) and os.path.getsize(path) > 0:
+        return ["--cookies", path]
+    return []
+
+
 def run(args, timeout=180):
     return subprocess.run(args, capture_output=True, text=True, timeout=timeout)
 
@@ -92,8 +100,8 @@ def cmd_meta(a):
     exe = ytdlp()
     if not exe:
         return 2
-    p = run([exe, "--skip-download", "--dump-single-json", "--no-warnings",
-             f"https://www.youtube.com/watch?v={a.video}"])
+    p = run([exe, "--skip-download", "--dump-single-json", "--no-warnings"]
+            + cookie_args() + [f"https://www.youtube.com/watch?v={a.video}"])
     if p.returncode != 0:
         print(f"error: yt-dlp failed: {p.stderr.strip()[-300:]}", file=sys.stderr)
         return 1
@@ -118,7 +126,7 @@ def subs_once(exe, video, langs, tmp, client):
     """One attempt with a specific player client. Returns the yt-dlp result."""
     args = [exe, "--skip-download", "--write-auto-subs", "--write-subs",
             "--sub-langs", langs, "--sub-format", "vtt", "--no-warnings",
-            "-o", os.path.join(tmp, "%(id)s.%(ext)s")]
+            "-o", os.path.join(tmp, "%(id)s.%(ext)s")] + cookie_args()
     if client:
         args += ["--extractor-args", f"youtube:player_client={client}"]
     args += [f"https://www.youtube.com/watch?v={video}"]
@@ -156,6 +164,7 @@ def cmd_subs(a):
         "lines": lines,
         "caption_lang": vtts[0].replace(a.video + ".", "").replace(".vtt", ""),
         "yt_client": used,
+        "cookies": bool(cookie_args()),
         "source": "youtube auto-captions via yt-dlp",
     }
     text = json.dumps(payload, indent=1, ensure_ascii=False)
@@ -175,8 +184,8 @@ def cmd_thumb(a):
     out = a.out or f"{a.video}.jpg"
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     p = run([exe, "--skip-download", "--write-thumbnail", "--convert-thumbnails", "jpg",
-             "--no-warnings", "-o", out.rsplit(".", 1)[0] + ".%(ext)s",
-             f"https://www.youtube.com/watch?v={a.video}"])
+             "--no-warnings", "-o", out.rsplit(".", 1)[0] + ".%(ext)s"]
+            + cookie_args() + [f"https://www.youtube.com/watch?v={a.video}"])
     js = [f for f in os.listdir(os.path.dirname(out) or ".")
           if f.startswith(os.path.basename(out).rsplit(".", 1)[0]) and f.endswith(".jpg")]
     if not js:
