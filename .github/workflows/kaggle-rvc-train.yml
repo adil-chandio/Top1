@@ -92,7 +92,7 @@ jobs:
       - name: Stage private RVC assets dataset (one-time, ~0.6 GB)
         run: |
           set +e
-          if kaggle datasets list --mine -v 2>&1 | grep -q "monarch-rvc-assets"; then
+          if kaggle datasets files compali/monarch-rvc-assets >/dev/null 2>&1; then
             echo "assets dataset already exists - skipping upload"
             exit 0
           fi
@@ -108,7 +108,12 @@ jobs:
           curl -fL --retry 5 --retry-delay 5 -o mute.zip $HF/mute.zip || exit 1
           du -sh /tmp/rvc-assets
           printf '{"id": "%s/monarch-rvc-assets", "title": "Monarch RVC Assets", "licenses": [{"name": "CC0-1.0"}]}\n' "$KAGGLE_USERNAME" > dataset-metadata.json
-          kaggle datasets create -p /tmp/rvc-assets 2>&1 | tail -n 5
+          kaggle datasets create -p /tmp/rvc-assets >/tmp/assets-create.log 2>&1; RC=$?
+          tail -n 5 /tmp/assets-create.log
+          if [ "$RC" -ne 0 ]; then
+            echo "::error::assets dataset create failed rc=$RC: $(tail -c 120 /tmp/assets-create.log | tr '\n' ' ')"
+            exit 1
+          fi
           echo "assets dataset staged (private)"
 
       - name: Create or update the PRIVATE Kaggle dataset
@@ -121,7 +126,7 @@ jobs:
           META
           kaggle --version >>"$LOG" 2>&1
           kaggle datasets list --mine -v >>"$LOG" 2>&1 || echo "LIST_RC=$?" >>"$LOG"
-          if grep -q "monarch-voice-data" "$LOG"; then
+          if kaggle datasets files compali/monarch-voice-data >/dev/null 2>&1; then
             ACTION="version"
             kaggle datasets version -p /tmp/kds -m "auto: voice refresh" >>"$LOG" 2>&1; RC=$?
           else

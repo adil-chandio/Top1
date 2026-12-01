@@ -82,16 +82,24 @@ def main():
     # ZERO network downloads: a stalled/slow Hub connection inside the GPU
     # session previously caused the platform to kill the session.
     import shutil
-    SRC = Path("/kaggle/input/monarch-rvc-assets/assets")
-    if not SRC.is_dir():
-        raise SystemExit("FATAL: assets dataset not mounted at /kaggle/input/monarch-rvc-assets")
+    # Kaggle mounts API-pushed datasets at /kaggle/input/datasets/<user>/<slug>/
+    # (legacy: /kaggle/input/<slug>/). Find it either way.
+    hits = glob.glob("/kaggle/input/**/monarch-rvc-assets/assets", recursive=True)
+    if not hits:
+        for root, dirs, files in os.walk("/kaggle/input"):
+            print("INPUT-TREE", root, dirs[:8], files[:8], flush=True)
+        raise SystemExit("FATAL: assets dataset 'monarch-rvc-assets' not mounted under /kaggle/input")
+    SRC = Path(hits[0])
+    print("assets source:", SRC, flush=True)
     assets = REPO / "assets"
     shutil.copytree(SRC, assets, dirs_exist_ok=True)
     print("assets copied:", sorted(p.name for p in assets.rglob("*"))[:40], flush=True)
+    mute_hits = glob.glob("/kaggle/input/**/monarch-rvc-assets/mute.zip", recursive=True)
     md = REPO / ".model-downloads"
     md.mkdir(parents=True, exist_ok=True)
-    shutil.copy2("/kaggle/input/monarch-rvc-assets/mute.zip", md / "mute.zip")
-    run(f"python -m zipfile -e {md}/mute.zip {REPO}/logs")
+    if mute_hits:
+        shutil.copy2(mute_hits[0], md / "mute.zip")
+        run(f"python -m zipfile -e {md}/mute.zip {REPO}/logs")
 
     run(f'python train/preprocess.py "{WORK}" {SAMPLE_RATE} 4 logs/{EXP} True 3.7', cwd=REPO, env=RPY)
     run(f"python train/dataset/extract_f0.py cpu logs/{EXP} 4 rmvpe", cwd=REPO, env=RPY)
