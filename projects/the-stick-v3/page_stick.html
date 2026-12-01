@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>The Stick — V3 3D contact sheet source</title>
+<style>html,body{margin:0;padding:0;background:#05060a;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { buildStickWorld, SHOT_CAM, W, H } from './stick_world.js';
+
+const canvas = document.createElement('canvas');
+canvas.width = W; canvas.height = H;
+document.body.appendChild(canvas);
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+// V3 render contract: AgX view transform, true sRGB output, soft shadows.
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.AgXToneMapping ?? THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.28;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const camera = new THREE.PerspectiveCamera(38, W / H, 0.05, 80);
+const world = await buildStickWorld(renderer);
+
+// a small procedural studio environment so the aluminium has something to reflect
+function studioEnv() {
+  const s = new THREE.Scene();
+  s.background = new THREE.Color(0x0a0d11);
+  const box = (col, pw, w, h, pos, look) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(pw), side: THREE.DoubleSide, toneMapped: false }));
+    m.position.set(...pos); m.lookAt(new THREE.Vector3(...look)); s.add(m);
+  };
+  box(0xffb457, 5.0, 4, 2.5, [0.5, 4, 2], [0, 1, 0]);
+  box(0x8fbaff, 1.4, 3, 2, [-3, 2, -2], [0, 1, 0]);
+  box(0xffffff, 0.8, 2, 1, [3, 1.2, 1], [0, 1, 0]);
+  const pm = new THREE.PMREMGenerator(renderer);
+  const rt = pm.fromScene(s, 0.03, 0.1, 40);
+  pm.dispose();
+  return rt.texture;
+}
+const env = studioEnv();
+for (const sc of Object.values(world.scenes)) sc.environment = env;
+
+function fovFromMM(mm) {
+  // 24 mm vertical sensor -> vertical fov
+  return 2 * Math.atan(12 / mm) * 180 / Math.PI;
+}
+
+window.renderShot = (i) => {
+  const cfg = SHOT_CAM[i];
+  const scene = world.scenes[cfg.sc];
+  camera.fov = fovFromMM(cfg.mm);
+  camera.near = cfg.mm >= 85 ? 0.02 : 0.05;
+  camera.far = 80;
+  camera.position.set(...cfg.pos);
+  camera.lookAt(new THREE.Vector3(...cfg.look));
+  camera.updateProjectionMatrix();
+  renderer.toneMappingExposure = cfg.sc === 'clinic' ? 0.72 : 1.28;
+  renderer.setRenderTarget(null);
+  renderer.render(scene, camera);
+  return canvas.toDataURL('image/png');
+};
+
+window.__STICK_READY__ = true;
+window.__STICK_INFO__ = {
+  shots: SHOT_CAM.length,
+  actorLoaded: !!world.actor,
+  tris: (() => { let n = 0; for (const sc of Object.values(world.scenes)) sc.traverse(o => { if (o.isMesh && o.geometry?.attributes?.position) n += o.geometry.attributes.position.count / 3; }); return Math.round(n); })(),
+};
+</script>
+</body>
+</html>
