@@ -18,6 +18,7 @@ from pathlib import Path
 TOTAL_EPOCHS = int(os.environ.get("RVC_TOTAL_EPOCHS", "60"))
 SAVE_EVERY   = int(os.environ.get("RVC_SAVE_EVERY", "15"))
 BATCH_SIZE   = int(os.environ.get("RVC_BATCH_SIZE", "8"))
+DEVICE       = os.environ.get("RVC_DEVICE", "cuda")
 SAMPLE_RATE  = "40000"
 EXP          = "monarch-voice"
 REPO         = Path("/kaggle/working/Retrieval-based-Voice-Conversion-WebUI")
@@ -103,7 +104,7 @@ def main():
 
     run(f'python train/preprocess.py "{WORK}" {SAMPLE_RATE} 4 logs/{EXP} True 3.7', cwd=REPO, env=RPY)
     run(f"python train/dataset/extract_f0.py cpu logs/{EXP} 4 rmvpe", cwd=REPO, env=RPY)
-    run(f"python train/dataset/extract_hubert_feature.py cuda 1 0 0 logs/{EXP} v2 True", cwd=REPO, env=RPY)
+    run(f"python train/dataset/extract_hubert_feature.py {DEVICE} 1 0 0 logs/{EXP} v2 True", cwd=REPO, env=RPY)
     run(f"python train/train.py -e {EXP} -sr 40k -f0 1 -bs {BATCH_SIZE} -g 0 "
         f"-te {TOTAL_EPOCHS} -se {SAVE_EVERY} "
         f"-pg assets/pretrained_v2/f0G40k.pth -pd assets/pretrained_v2/f0D40k.pth "

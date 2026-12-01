@@ -25,6 +25,12 @@ on:
         required: true
         default: "8"
         type: string
+      accelerator:
+        description: "gpu (fast, quota-limited) or cpu (slow, no quota)"
+        required: true
+        default: "gpu"
+        type: choice
+        options: [gpu, cpu]
 
 permissions:
   contents: write   # diagnostics commits on failure (text only, never audio)
@@ -146,11 +152,20 @@ jobs:
 
       - name: Package the RVC training kernel
         run: |
+          if [ "${{ inputs.accelerator }}" = "cpu" ]; then
+            SLUG="monarch-rvc-cpu-${{ github.run_number }}"
+            CPU_FLAG="--cpu"
+          else
+            SLUG="${KERNEL_SLUG_PREFIX}-${{ github.run_number }}"
+            CPU_FLAG=""
+          fi
+          echo "SLUG=$SLUG" >> "$GITHUB_ENV"
           python tools/kaggle-rvc/make_rvc_kernel.py \
             --user "$KAGGLE_USERNAME" \
-            --slug "${KERNEL_SLUG_PREFIX}-${{ github.run_number }}" \
+            --slug "$SLUG" \
             --dataset "$DATASET_SLUG" \
             --assets-dataset monarch-rvc-assets \
+            $CPU_FLAG \
             --epochs "${{ inputs.total_epochs }}" \
             --save-every "${{ inputs.save_every }}" \
             --out /tmp/rvc-kernel
@@ -170,14 +185,16 @@ jobs:
         id: gpu
         run: |
           set +e
-          REF="${KAGGLE_USERNAME}/${KERNEL_SLUG_PREFIX}-${{ github.run_number }}"
+          REF="${KAGGLE_USERNAME}/${SLUG:-${KERNEL_SLUG_PREFIX}-${{ github.run_number }}}"
           echo "::notice::pushing ${REF}"
           OUT=$(kaggle kernels push -p /tmp/rvc-kernel 2>&1); PUSH_RC=$?
           echo "push rc=$PUSH_RC output: $OUT"
           if [ "$PUSH_RC" -ne 0 ] || echo "$OUT" | grep -qi "error"; then echo "::error::push failed rc=$PUSH_RC: $OUT"; exit 1; fi
           FIRST=$(kaggle kernels status "$REF" 2>&1 || true)
           echo "::notice::status after push: $FIRST"
-          for i in $(seq 1 210); do
+          POLL=210
+          if [ "${{ inputs.accelerator }}" = "cpu" ]; then POLL=720; fi
+          for i in $(seq 1 $POLL); do
             STATUS=$(kaggle kernels status "$REF" 2>&1 | tail -n 1)
             echo "[$(date -u +%H:%M:%S)] ${STATUS}"
             case "$STATUS" in
@@ -193,7 +210,7 @@ jobs:
             esac
             sleep 20
           done
-          echo "::error::kernel still not complete after ~70 min of polling"
+          echo "::error::kernel still not complete after polling (accelerator=${{ inputs.accelerator }})"
           exit 1
 
       - name: Report
@@ -201,7 +218,7 @@ jobs:
         run: |
           {
             echo "## RVC voice-clone run"
-            echo "Kernel: https://www.kaggle.com/code/${KAGGLE_USERNAME:-unknown}/${KERNEL_SLUG_PREFIX}-${{ github.run_number }}"
+            echo "Kernel: https://www.kaggle.com/code/${KAGGLE_USERNAME:-unknown}/${SLUG:-${KERNEL_SLUG_PREFIX}-${{ github.run_number }}}"
             echo "Status: ${{ steps.gpu.outcome }}"
             echo "Outputs (private, in the kernel's Output tab): monarch-voice-clone/weights/*.pth, indices/*.index, report.json"
             echo "Nothing voice-derived is committed to this (public) repository."
