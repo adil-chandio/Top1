@@ -24,6 +24,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -360,24 +361,44 @@ def _proxy_watch(vid, hostport, timeout=8):
     return clean
 
 
+def lib_once(vid, proxy, timeout=12):
+    """One library call inside a subprocess with the proxy in its environment.
+
+    A subprocess is the only way to hold the proxy per attempt: the library reads
+    the proxy from the process environment, so concurrency needs process
+    isolation. It also means a hung request can be killed rather than waited on."""
+    env = dict(os.environ)
+    env["HTTP_PROXY"] = env["HTTPS_PROXY"] = f"http://{proxy}"
+    env["PYTHONPATH"] = os.path.dirname(os.path.abspath(__file__))
+    try:
+        r = subprocess.run([sys.executable, os.path.abspath(__file__),
+                            "--video", vid, "--lib-once"],
+                           capture_output=True, text=True, timeout=timeout, env=env)
+        if r.returncode != 0 or not r.stdout.strip():
+            return None
+        return json.loads(r.stdout).get("lines") or None
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def via_proxy(vid):
-    """Try the remembered proxy first, then a live-checked pool, all at once."""
+    """Try the remembered proxy first, then a pool, eight at a time."""
     from concurrent.futures import ThreadPoolExecutor, as_completed
     known = remembered_proxy()
-    pool = ([known] if known else []) + [p for p in fetch_proxies(limit=24) if p != known]
-    failures = 0
+    pool = ([known] if known else []) + [p for p in fetch_proxies(limit=20) if p != known]
+    tried = 0
     with ThreadPoolExecutor(max_workers=8) as ex:
-        futs = {ex.submit(_proxy_watch, vid, hp): hp for hp in pool[:24]}
-        for fu in as_completed(futs, timeout=90):
-            try:
+        futs = {ex.submit(lib_once, vid, hp): hp for hp in pool[:20]}
+        try:
+            for fu in as_completed(futs, timeout=120):
+                tried += 1
                 lines = fu.result()
-            except Exception:  # noqa: BLE001
-                failures += 1
-                continue
-            if lines and len(lines) >= 5:
-                remember_proxy(futs[fu])
-                return lines, f"proxy:{futs[fu]}"
-    return None, f"proxy — {failures}/{min(len(pool),24)} answered, none with captions"
+                if lines and len(lines) >= 5:
+                    remember_proxy(futs[fu])
+                    return lines, f"proxy:{futs[fu]}"
+        except Exception:  # noqa: BLE001
+            pass
+    return None, f"proxy — {tried}/{min(len(pool), 20)} tried, none returned captions"
 
 
 ROUTES = [
@@ -426,12 +447,23 @@ def main(argv=None):
     ap.add_argument("--video", required=True)
     ap.add_argument("--out", default=None)
     ap.add_argument("--probe", action="store_true", help="try every route, report all")
+    ap.add_argument("--lib-once", action="store_true",
+                    help="internal: one library attempt using the proxy in the env")
     ap.add_argument("--from-text", default=None,
                     help="a transcript copied out of the YouTube app (timestamps)")
     a = ap.parse_args(argv)
     if not a.video.strip():
         print("error: empty video id", file=sys.stderr)
         return 2
+
+    if a.lib_once:
+        try:
+            lines, detail = via_ytapi(a.video)
+        except Exception as e:  # noqa: BLE001
+            print(json.dumps({"ok": False, "detail": _err(e)}))
+            return 1
+        print(json.dumps({"ok": True, "detail": detail, "lines": lines}))
+        return 0
 
     if a.from_text:
         try:
