@@ -289,3 +289,27 @@ It writes the master, a repaired voice stem, and `sound_design_report.json` with
 number above. The script is a compiler, not a one-off: the cue sheet reads the cuts,
 shatter frame, dawn frame and word timings straight from `voice-lock-hourmarket-v17.json`,
 so it re-locks itself to any future re-cut.
+
+---
+
+## 8. The reference standard: Amphitheater V15.0 (`projects/log-kya-kahenge-amphitheater`)
+
+This is the level that was already approved. Its audio module (`build_amphitheater_audio.py`,
+198 lines) is the discipline we were missing — not a template to copy, a **standard to meet**:
+
+| V15.0 law | What it means | Hour-market V18 status |
+|---|---|---|
+| **Per-object foley** | every prop that moves gets its own designed sound, its own pan, its own decay — the golden shackle is four staggered clicks panned ±0.32, the clockwork is ticks every 0.20 s alternating L/R, the ECG is a 1046.5 Hz beep at −28 dBFS panned right. No generic whooshes. | **matched** — 36 hero clock escapement ticks, jar clinks panning across the aisles, receipt paper in S07, 8 lino scuffs, 2 trolley squeals, the jar's vacuum release, coins on formica, 14-splinter shatter tail |
+| **Vacuum windows are exact** | content is forced to mathematical 0.0 inside designed windows with 4.5 ms raised-cosine ramps. Silence is a weapon; −40 dB is not silence, it is mud. | **matched** — `[22.00..22.24]` and `[33.80..34.04]` measured **0.000e+00** RMS |
+| **Re-zero after the limiter** | `alimiter` smears its look-ahead envelope and refills silence (measured here: 0.000 → 3.3e-02 peak). The gate must be re-applied *after* the master chain. | **matched** — this trap was hit and is now handled in code |
+| **Loop-seam micro-fade** | 6 ms raised-cosine at both ends so the seamless loop is click-free | **matched** |
+| **Loudness contract** | −14.2…−15.5 LUFS, true peak ≤ −1.2 dBTP | **matched** — −14.2 LUFS, −2.6 dBTP |
+| **Speech left at 1.000×** | no time-stretch; the voice's own rhythm is the edit | **matched** — VO untouched in time |
+
+Where hour-market now **exceeds** V15.0: it has a ducked bed (V15.0 had none), constant
+room tone (no accidental dead air), and measured level-riding (LRA 3.3, 4 s spread 2.5 dB
+against the V17.1 defect of 5.3 and 6.2).
+
+Still below the reference, audio-side: threshold/ASMR proximity details (breath, cloth,
+heartbeat) and the 380 Hz sub-braam reveal. Visual side is untouched by this work and
+remains the open gap (§1–§5 of this dossier).

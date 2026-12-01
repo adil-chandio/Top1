@@ -110,6 +110,26 @@ def write_wav_float(path, left, right):
         f.write(header + bytes(frames))
 
 
+def write_wav_pcm24(path, left, right):
+    n = len(left)
+    frames = bytearray(n * 6)
+    o = 0
+    for i in range(n):
+        for v in (left[i], right[i]):
+            x = int(max(-8388608.0, min(8388607.0, round(v * 8388607.0))))
+            if x < 0:
+                x += 0x1000000
+            frames[o] = x & 0xFF
+            frames[o + 1] = (x >> 8) & 0xFF
+            frames[o + 2] = (x >> 16) & 0xFF
+            o += 3
+    header = b'RIFF' + struct.pack('<I', 36 + len(frames)) + b'WAVE'
+    header += b'fmt ' + struct.pack('<IHHIIHH', 16, 1, 2, SR, SR * 2 * 3, 2 * 3, 24)
+    header += b'data' + struct.pack('<I', len(frames))
+    with open(path, 'wb') as f:
+        f.write(header + bytes(frames))
+
+
 # ------------------------------------------------------------------------------
 # DSP primitives
 # ------------------------------------------------------------------------------
@@ -363,6 +383,179 @@ def drone(total_n, roots, chord_s=5.4):
     return out
 
 
+def clink(freq=2400.0, dur=0.22, seed=5, brightness=1.0):
+    """Thin glass on glass - the 700 jars on the shelving."""
+    n = int(SR * dur)
+    out = buf(n)
+    rnd = Rand(seed)
+    hp = Biquad()
+    hp.highpass(1200.0, 0.7)
+    for k, mult in enumerate((1.0, 2.31, 3.87, 5.42)):
+        ph = (seed * 0.61 + k) % (2.0 * math.pi)
+        inc = 2.0 * math.pi * freq * mult / SR
+        amp = (0.55 / (k + 1)) * brightness
+        for i in range(n):
+            t = i / n
+            out[i] += math.sin(ph) * math.exp(-t * (11.0 + k * 5.0)) * amp
+            ph += inc
+    for i in range(n):
+        out[i] += hp.process(rnd.nextf()) * 0.10 * math.exp(-i / (SR * 0.006))
+    fade(out, 0.6, 25.0)
+    normalise_peak(out, 1.0)
+    return out
+
+
+def tick(freq=3100.0, dur=0.055, seed=9):
+    """Escapement tick for the ceiling clock - the hero prop of the film."""
+    n = int(SR * dur)
+    out = buf(n)
+    for k, mult in enumerate((1.0, 1.63, 2.94)):
+        ph = (seed + k) * 1.7
+        inc = 2.0 * math.pi * freq * mult / SR
+        for i in range(n):
+            t = i / n
+            out[i] += math.sin(ph) * math.exp(-t * (70.0 + k * 40.0)) * (0.6 / (k + 1))
+            ph += inc
+    fade(out, 0.4, 12.0)
+    normalise_peak(out, 1.0)
+    return out
+
+
+def paper(dur=0.42, seed=13):
+    """Receipt / till-roll paper rustle."""
+    n = int(SR * dur)
+    out = buf(n)
+    rnd = Rand(seed)
+    bp = Biquad()
+    hp = Biquad()
+    hp.highpass(1800.0, 0.8)
+    for i in range(n):
+        if i % 40 == 0:
+            bp.bandpass(3200.0 + 2600.0 * abs(rnd.nextf()), 2.6)
+        t = i / n
+        env = math.sin(math.pi * min(1.0, t * 1.15)) ** 1.3
+        out[i] = hp.process(bp.process(rnd.nextf())) * env
+    fade(out, 8.0, 40.0)
+    normalise_peak(out, 1.0)
+    return out
+
+
+def scuff(dur=0.30, seed=17, weight=1.0):
+    """Shoe on lino: low thud + fabric shuffle."""
+    n = int(SR * dur)
+    out = buf(n)
+    rnd = Rand(seed)
+    lp = Biquad()
+    lp.lowpass(320.0 * weight, 0.8)
+    bp = Biquad()
+    bp.bandpass(900.0, 1.1)
+    for i in range(n):
+        t = i / n
+        e_low = math.exp(-t * 26.0)
+        e_his = math.exp(-t * 11.0) * 0.35
+        out[i] = lp.process(rnd.nextf()) * e_low + bp.process(rnd.nextf()) * e_his
+    fade(out, 3.0, 60.0)
+    normalise_peak(out, 1.0)
+    return out
+
+
+def squeak(dur=0.34, seed=19):
+    """Trolley wheel squeal - thin, off-centre, dies quickly."""
+    n = int(SR * dur)
+    out = buf(n)
+    ph = 0.0
+    ph2 = 0.0
+    for i in range(n):
+        t = i / n
+        f = 1750.0 + 420.0 * math.sin(t * 7.0)
+        ph += 2.0 * math.pi * f / SR
+        ph2 += 2.0 * math.pi * f * 2.41 / SR
+        env = math.sin(math.pi * t) ** 1.4
+        out[i] = (math.sin(ph) * 0.7 + math.sin(ph2) * 0.25) * env
+    fade(out, 6.0, 45.0)
+    normalise_peak(out, 1.0)
+    return out
+
+
+def suction_pop(seed=23):
+    """Jar lid releasing vacuum - the film's title object."""
+    n = int(SR * 0.20)
+    out = buf(n)
+    rnd = Rand(seed)
+    bp = Biquad()
+    ph = 0.0
+    for i in range(n):
+        t = i / n
+        if i % 32 == 0:
+            bp.bandpass(420.0 * (1.0 - t * 0.7), 1.6)
+        ph += 2.0 * math.pi * (150.0 * (1.0 - t * 0.55)) / SR
+        out[i] = bp.process(rnd.nextf()) * math.exp(-t * 12.0) * 0.8 + math.sin(ph) * math.exp(-t * 20.0) * 0.5
+    fade(out, 1.0, 30.0)
+    normalise_peak(out, 1.0)
+    return out
+
+
+def shard_sparkle(dur=0.85, seed=29, count=14):
+    """Shatter tail: tiny glass splinters scattering in 3D."""
+    n = int(SR * dur)
+    out = buf(n)
+    rnd = Rand(seed)
+    for c in range(count):
+        f0 = 2600.0 + 5200.0 * abs(rnd.nextf())
+        at = int(n * min(0.92, abs(rnd.nextf()) * 0.85))
+        amp = 0.18 + 0.5 * abs(rnd.nextf())
+        ln = int(SR * (0.05 + 0.12 * abs(rnd.nextf())))
+        ph = rnd.nextf() * 6.28
+        for i in range(ln):
+            if at + i >= n:
+                break
+            t = i / ln
+            out[at + i] += math.sin(ph) * math.exp(-t * 9.0) * amp
+            ph += 2.0 * math.pi * f0 * (1.0 + 0.02 * math.sin(i * 0.01)) / SR
+    normalise_peak(out, 1.0)
+    return out
+
+
+def coin_cluster(seed=31, count=5):
+    """Coins on a formica counter - the one-dollar beat."""
+    n = int(SR * 0.55)
+    out = buf(n)
+    rnd = Rand(seed)
+    for c in range(count):
+        f0 = 3100.0 + 3400.0 * abs(rnd.nextf())
+        at = int(SR * 0.055 * c + SR * 0.01 * abs(rnd.nextf()))
+        ln = int(SR * 0.16)
+        ph = rnd.nextf() * 6.28
+        for i in range(ln):
+            if at + i >= n:
+                break
+            t = i / ln
+            out[at + i] += math.sin(ph) * math.exp(-t * 22.0) * (0.5 + 0.5 * abs(rnd.nextf())) * 0.5
+            ph += 2.0 * math.pi * f0 / SR
+    normalise_peak(out, 1.0)
+    return out
+
+
+def gate_vacuum(channel, t0, t1, fade_ms=4.5):
+    """Force mathematical silence inside [t0, t1] with click-free raised-cosine
+    ramps. Borrowed from the Amphitheater V15 master: silence is a weapon, and it
+    has to be exact — a band hovering at -40 dB is not silence, it is mud."""
+    i0 = int(round(t0 * SR))
+    i1 = int(round(t1 * SR))
+    nf = max(8, int(round((fade_ms / 1000.0) * SR)))
+    n = len(channel)
+    for k in range(nf):
+        if i0 - nf + k >= 0:
+            g = 0.5 * (1.0 + math.cos(math.pi * k / nf))
+            channel[i0 - nf + k] *= g
+    for i in range(max(0, i0), min(n, i1)):
+        channel[i] = 0.0
+    for k in range(nf):
+        if i1 + k < n:
+            g = 0.5 * (1.0 - math.cos(math.pi * k / nf))
+            channel[i1 + k] *= g
+
+
 def room_tone(total_n, level=0.010):
     rnd = Rand(4242)
     lp = Biquad()
@@ -579,10 +772,12 @@ def main():
         n0 = frame_to_n(f)
         add_into(mixL, im, n0, amp)
         add_into(mixR, im, n0, amp)
-    # terminal slam inside the picture's sacred vacuum window
+    # terminal slam lands 40 ms AFTER the sacred vacuum window closes — the vacuum
+    # is a weapon (contrast), so nothing may exist inside it
     slam = impact(True, seed=999)
-    add_into(mixL, slam, frame_to_n(int(sacred[1] * fps)), 0.55)
-    add_into(mixR, slam, frame_to_n(int(sacred[1] * fps)), 0.55)
+    slam_at = int((sacred[1] + 0.04) * SR)
+    add_into(mixL, slam, slam_at, 0.55)
+    add_into(mixR, slam, slam_at, 0.55)
 
     # sub drop under the "for free" realisation
     sd_word = None
@@ -608,20 +803,116 @@ def main():
             add_into(mixR, c, n0 + 37, 0.080)
     print('[sd] cue sheet placed')
 
+    # ------------------------------------------------------------------
+    # PER-OBJECT FOLEY (Amphitheater V15 discipline): every prop that moves on
+    # screen gets its own designed sound, its own pan and its own decay — not a
+    # generic whoosh. This is what separates "sound under picture" from "a place".
+    # ------------------------------------------------------------------
+    shot_at = {sh['id']: sh['f0'] / fps for sh in shots}
+    soundtrack = []
+    rr = Rand(777)
+
+    # ceiling clock — hero prop: escapement tick every second, tick/tock, slightly
+    # off-centre so it never sits on top of the voice
+    for sec in range(0, 36):
+        f = 2950.0 if sec % 2 == 0 else 3450.0
+        tk = tick(f, 0.055, seed=40 + sec)
+        n0 = int(sec * SR + 0.35 * SR)
+        add_into(mixL, tk, n0, 0.085)
+        add_into(mixR, tk, n0 + 19, 0.078)
+    soundtrack.append('clock ticks x36')
+
+    # shelf jars: small glass touches across the aisles, scattered and panned
+    pan_step = 0
+    t_cur = 0.9
+    while t_cur < 27.5:
+        t_cur += 2.15 + 1.35 * abs(rr.nextf())
+        if t_cur >= 27.5:
+            break
+        c = clink(2100.0 + 1500.0 * abs(rr.nextf()), 0.2, seed=int(t_cur * 100))
+        pan = 0.35 * (1 if pan_step % 2 == 0 else -1)
+        n0 = int(t_cur * SR)
+        add_into(mixL, c, n0, 0.055 * (1.0 - 0.5 * max(0.0, pan)))
+        add_into(mixR, c, n0 + 14, 0.055 * (1.0 + 0.5 * min(0.0, pan)))
+        pan_step += 1
+    soundtrack.append('jar clinks')
+
+    # receipt hall: till roll unspooling through S07
+    for t_p in (shot_at['S07'] + 0.25, shot_at['S07'] + 0.95, shot_at['S07'] + 1.75):
+        add_into(mixL, paper(0.42, seed=int(t_p * 10)), int(t_p * SR), 0.10)
+        add_into(mixR, paper(0.42, seed=int(t_p * 10) + 1), int(t_p * SR) + 31, 0.095)
+    soundtrack.append('receipt paper')
+
+    # shoppers: shoe scuffs on lino, wandering, never on the beat
+    for k, t_s in enumerate((2.6, 5.1, 7.8, 11.4, 14.2, 17.6, 20.9, 24.4)):
+        sc = scuff(0.30, seed=90 + k, weight=0.9 + 0.3 * abs(rr.nextf()))
+        n0 = int(t_s * SR)
+        side = 1 if k % 2 else -1
+        add_into(mixL, sc, n0, 0.075 * (1.0 - 0.3 * max(0, side)))
+        add_into(mixR, sc, n0 + 23, 0.075 * (1.0 + 0.3 * min(0, side)))
+    soundtrack.append('footsteps')
+
+    # trolley wheel squeals, twice
+    for k, t_q in enumerate((6.55, 21.2)):
+        add_into(mixL, squeak(0.34, seed=120 + k), int(t_q * SR), 0.045)
+        add_into(mixR, squeak(0.34, seed=121 + k), int(t_q * SR) + 40, 0.042)
+    soundtrack.append('trolley squeaks')
+
+    # the hero jar: vacuum release at the moment the seal breaks
+    add_into(mixL, suction_pop(51), int(shot_at['S05'] * SR), 0.13)
+    add_into(mixR, suction_pop(52), int(shot_at['S05'] * SR) + 12, 0.125)
+    soundtrack.append('jar vacuum pop')
+
+    # one dollar: coins on formica
+    for tok in lock['word_tokens']:
+        if tok['w'].upper().strip('.,!?') in ('DOLLAR', 'ONE'):
+            add_into(mixL, coin_cluster(61), int(tok['t0'] * SR), 0.075)
+            add_into(mixR, coin_cluster(62), int(tok['t0'] * SR) + 17, 0.072)
+            break
+    soundtrack.append('coins')
+
+    # the shatter itself: a 14-splinter glass tail riding the impact at f466
+    sh = shard_sparkle(0.85, seed=71)
+    add_into(mixL, sh, frame_to_n(shatter_f) + int(0.03 * SR), 0.16)
+    add_into(mixR, sh, frame_to_n(shatter_f) + int(0.05 * SR), 0.15)
+    soundtrack.append('shatter splinters')
+
+    print(f'[sd] foley: {", ".join(soundtrack)}')
+
     # the market clock: a soft tick once a second through the outro, so the last
     # act breathes instead of flat-lining into the loop point
     tick_src = chime(2217.0, 0.09, seed=17)
     n_tick = int(SR * 0.09)
-    tick = tick_src[:n_tick]
+    tick_buf = tick_src[:n_tick]
     for k in range(int(29.0), 36):
         n0 = int(k * SR)
-        add_into(mixL, tick, n0, 0.045)
-        add_into(mixR, tick, n0 + 23, 0.042)
+        add_into(mixL, tick_buf, n0, 0.045)
+        add_into(mixR, tick_buf, n0 + 23, 0.042)
 
     # 4. mix + master --------------------------------------------------------
     for i in range(total_n):
         mixL[i] += vl[i]
         mixR[i] += vr[i]
+    # VACUUM GATES — mathematically silent windows, raised-cosine ramps (Amphitheater law)
+    vac_windows = []
+    if lock.get('vacuum_window_s'):
+        vac_windows.append(tuple(lock['vacuum_window_s']))
+    if lock.get('sacred_vacuum_window_s'):
+        vac_windows.append(tuple(lock['sacred_vacuum_window_s']))
+    for (v0, v1) in vac_windows:
+        gate_vacuum(mixL, v0, v1, 4.5)
+        gate_vacuum(mixR, v0, v1, 4.5)
+    print(f'[sd] vacuum windows forced silent: {[(round(a, 2), round(b, 2)) for a, b in vac_windows]}')
+
+    # LOOP-SEAM micro-fade (6 ms both ends) so the picture loop is click-free
+    n_seam = int(SR * 0.006)
+    for i in range(n_seam):
+        g = i / n_seam
+        mixL[i] *= g
+        mixR[i] *= g
+        mixL[total_n - 1 - i] *= g
+        mixR[total_n - 1 - i] *= g
+
     # soft-clip safety on the bus, then let ffmpeg do the loudness normalisation
     for i in range(total_n):
         mixL[i] = math.tanh(mixL[i] * 1.02)
@@ -630,10 +921,26 @@ def main():
     write_wav_float(premix, mixL, mixR)
     print(f'[sd] premix written -> {premix}')
 
+    pre_master = os.path.join(args.work, 'master_prelimiter.wav')
     subprocess.run([args.ffmpeg, '-hide_banner', '-v', 'error', '-y', '-i', premix,
                     '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9,alimiter=limit=0.841:level=false',
-                    '-c:a', 'pcm_s24le', '-ar', str(SR), args.out], check=True)
-    print(f'[sd] master -> {args.out}')
+                    '-c:a', 'pcm_s24le', '-ar', str(SR), pre_master], check=True)
+
+    # alimiter smears its look-ahead gain envelope across the vacuum windows and
+    # refills silence with programme material (measured: 0.000e+00 -> 3.3e-02 peak).
+    # The Amphitheater V15 master solved this the same way: re-zero AFTER the limiter.
+    ml, mr = read_wav(pre_master)
+    for (v0, v1) in vac_windows:
+        gate_vacuum(ml, v0, v1, 4.5)
+        gate_vacuum(mr, v0, v1, 4.5)
+    for i in range(n_seam):
+        g = i / n_seam
+        ml[i] *= g
+        mr[i] *= g
+        ml[total_n - 1 - i] *= g
+        mr[total_n - 1 - i] *= g
+    write_wav_pcm24(args.out, ml, mr)
+    print(f'[sd] master -> {args.out} (vacuum re-zeroed after the limiter)')
 
     # 5. report --------------------------------------------------------------
     freqs = {'sub': (45, 1.0), 'low_60_250': (150, 0.7), 'mid': (900, 1.2),
@@ -672,6 +979,15 @@ def main():
     print(f"  voice-only presence-minus-low: {gap_before:+.1f} dB -> {gap_after:+.1f} dB (target >= -3.0)")
     print(f"  4s-window sweep: {sweep}  (range {report['sweep_range_db']} dB)")
     print(f"  silence events > 0.30 s in master: {len(true_silences)}")
+    for (v0, v1) in vac_windows:
+        a = int(round(v0 * SR))
+        b = int(round(v1 * SR))
+        l, r = ml, mr
+        acc = 0.0
+        for i in range(a, min(b, len(l))):
+            acc += l[i] * l[i] + r[i] * r[i]
+        rms = math.sqrt(acc / max(1, (min(b, len(l)) - a) * 2))
+        print(f"  vacuum [{v0:.2f}..{v1:.2f}]s RMS: {rms:.3e} (target 0.000e+00)")
     with open(os.path.join(args.work, 'sound_design_report.json'), 'w') as f:
         json.dump(report, f, indent=2)
     print(f"[sd] report -> {os.path.join(args.work, 'sound_design_report.json')}")
