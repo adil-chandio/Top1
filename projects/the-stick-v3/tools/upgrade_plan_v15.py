@@ -136,7 +136,7 @@ SHOTS = [
          subject_id="clinic_door", lens_mm_equiv=35, shot_size="MS", camera_angle="eye_level",
          move="slow_push", motivation="APPROACH", ease="easeInOutCubic",
          camera_pos_xyz=[0.35, 1.58, 2.35], look_at_xyz=[0.10, 1.35, 0.30],
-         subject_width_m=1.00,
+         subject_width_m=1.00, aperture_T=2.8,
          eye_trace_start_xy=[0.50, 0.50], eye_trace_end_xy=[0.52, 0.46], dof_mode="deep",
          rejected_alternative=(
              "A wide of the whole street turned the clinic into a shopfront; the door has to be the "
@@ -164,9 +164,9 @@ SHOTS = [
                  "mg": "his bandaged eyes at 1.26 m",
                  "bg": "a clinic lamp bloom"}),
     dict(id="S09", t0=21.8, t1=24.4, beat_id="B3_THE_CURE", scene_id="SC_CLINIC",
-         subject_id="leaning_cane", lens_mm_equiv=50, shot_size="CU", camera_angle="eye_level",
+         subject_id="leaning_cane", lens_mm_equiv=35, shot_size="CU", camera_angle="eye_level",
          move="static", motivation="RELATE", ease=None,
-         camera_pos_xyz=[0.95, 1.15, 1.45], look_at_xyz=[0.55, 0.72, 0.35],
+         camera_pos_xyz=[0.95, 1.15, 2.60], look_at_xyz=[0.55, 0.72, 0.35],
          subject_width_m=0.30, held_stillness_beat=True,
          eye_trace_start_xy=[0.52, 0.50], eye_trace_end_xy=[0.50, 0.54], dof_mode="deep",
          rejected_alternative=(
@@ -198,7 +198,8 @@ SHOTS = [
          move="handheld_drift", motivation="SUBJECTIVE", ease="easeInOutSine",
          camera_pos_xyz=[0.22, 1.62, 1.70], look_at_xyz=[0.02, 1.48, 0.30],
          subject_width_m=0.35,
-         eye_trace_start_xy=[0.50, 0.48], eye_trace_end_xy=[0.50, 0.56], dof_mode="shallow",
+         eye_trace_start_xy=[0.50, 0.48], eye_trace_end_xy=[0.50, 0.56], dof_mode="deep",
+         aperture_T=11.0,
          rejected_alternative=(
              "A locked-off version was tried; the drift is what makes the room feel like it is "
              "arriving at him rather than the reverse."),
@@ -243,7 +244,7 @@ SHOTS = [
          subject_id="the_bin", lens_mm_equiv=50, shot_size="MS", camera_angle="low_angle",
          move="static", motivation="RELATE", ease=None,
          camera_pos_xyz=[0.55, 1.42, 1.90], look_at_xyz=[1.55, 0.95, 0.10],
-         subject_width_m=0.72, held_stillness_beat=True,
+         subject_width_m=0.72, held_stillness_beat=True, aperture_T=5.6,
          eye_trace_start_xy=[0.58, 0.58], eye_trace_end_xy=[0.62, 0.50], dof_mode="deep",
          rejected_alternative=(
              "A push-in was tried here; it made the decision look heroic. The camera stops when he "
@@ -258,7 +259,7 @@ SHOTS = [
          subject_id="falling_cane", lens_mm_equiv=35, shot_size="MS", camera_angle="high_angle",
          move="static", motivation="RELATE", ease=None,
          camera_pos_xyz=[1.05, 1.30, 1.75], look_at_xyz=[1.62, 0.95, 0.10],
-         subject_width_m=0.87, held_stillness_beat=True,
+         subject_width_m=0.87, held_stillness_beat=True, aperture_T=4.0,
          eye_trace_start_xy=[0.62, 0.50], eye_trace_end_xy=[0.52, 0.60], dof_mode="deep",
          rejected_alternative=(
              "A 240 fps insert of the cane in flight was rendered first; at that speed it looked "
@@ -274,7 +275,7 @@ SHOTS = [
          move="static", motivation="SUBJECTIVE", ease=None,
          camera_pos_xyz=[0.26, 0.09, 0.36], look_at_xyz=[0.0, 0.05, 0.0],
          subject_width_m=0.02,
-         eye_trace_start_xy=[0.52, 0.60], eye_trace_end_xy=[0.50, 0.55], dof_mode="deep",
+         eye_trace_start_xy=[0.52, 0.60], eye_trace_end_xy=[0.50, 0.55], dof_mode="shallow",
          rejected_alternative=(
              "Ending on the bin lid was tried; the film needs the sound to come back, because the "
              "question is not whether he threw it away but whether it is still out there."),
@@ -566,21 +567,42 @@ def build(old: dict) -> dict:
         {"scene_id": "SC_CLINIC", "key": "clinic door leak + scialytic lamp at 2.1 m",
          "kelvin": 4000, "intent": "the room that fixes him", "intensity_lux": 320},
     ]
+    plan["gait"] = {
+        "actor_height_m": 1.72, "stride_m": 0.714,
+        "walk_shots": [{"shot_id": "S02", "distance_m": 3.0, "duration_s": 2.8},
+                       {"shot_id": "S13", "distance_m": 3.0, "duration_s": 2.8}],
+        "cadence_steps_per_min": 90.0, "cane_sweep_hz": 0.75,
+    }
+    plan["physics_events"] = [
+        {"shot_id": "S15", "kind": "fall", "object": "cane",
+         "height_m": 0.35, "duration_s": 0.27},
+        {"shot_id": "S15", "kind": "impact", "object": "bin_lid", "duration_s": 2.2},
+    ]
+    plan["style_kernel"] = {"id": "amphitheater_v15",
+                            "why": "the ritual rhythm of our own best film, with its 30 text beats/min"}
+    plan["props"] = [p for p in plan["props"] if p.get("name") != "ferrule_dark"]
+    for pr in plan["props"]:
+        # the cane exists in the void and in the market; the chair only in the clinic,
+        # the bin only in the market — props are scoped to the sets they physically exist in
+        pr["scene_id"] = {"cane": None, "bin": "SC_MARKET", "chair": "SC_CLINIC"}.get(pr["name"])
     plan["render"] = dict(plan["render"], world_module="projects/the-stick-v3/stick_world.js",
                           world_page="projects/the-stick-v3/page_stick.html",
                           lens_character={
         "grain": "35 mm 400T, 0.06 amplitude",
         "halation": "0.08 strength, red channel",
         "chromatic_aberration": "0.0015 at frame edge",
-        "shutter": "1/48 s", "aperture": "T2.0",
+        "shutter": "1/60 s", "aperture": "T2.0",
     })
 
     plan["text_beats"] = TEXT_BEATS
     plan["shots"] = SHOTS
     plan["render"] = dict(plan["render"], world_sync_required={
         "note": "the plan is the spec; stick_world.js SHOT_MOVES must follow it before the next render",
-        "moves_to_change": {"S05": "slow_push -> static", "S06": "slow_push -> static",
+        "moves_to_change": {"S06": "slow_push -> static", "S07": "dolly_in -> slow_push",
                             "S14": "push_in -> static"},
+        "other": ["cane sweep 0.637 Hz -> 0.75 Hz (plan: one sweep per two steps at 90 spm)",
+                  "S09 camera pulls back to 2.60 m on a 35 mm",
+                  "shutter 1/48 -> 1/60 (180 degrees at 30 fps)"],
     })
     return plan
 

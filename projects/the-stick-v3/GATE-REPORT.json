@@ -1,6 +1,6 @@
 {
   "project_id": "the-stick-v3",
-  "generated_at": "2026-12-01T21:13:26+00:00",
+  "generated_at": "2026-12-01T21:24:27+00:00",
   "plan": "projects/the-stick-v3/director-plan.json",
   "verdict": "BLOCKED",
   "gate_0_5_director_linter": {
@@ -81,6 +81,34 @@
     "total": 54,
     "ok": true
   },
+  "gate_3_v5": {
+    "reports": [
+      {
+        "gate": "kinematics_v5",
+        "passed": 7,
+        "total": 7,
+        "ok": true,
+        "failures": []
+      },
+      {
+        "gate": "spatial_v5",
+        "passed": 4,
+        "total": 4,
+        "ok": true,
+        "failures": []
+      },
+      {
+        "gate": "craft_v5",
+        "passed": 5,
+        "total": 5,
+        "ok": true,
+        "failures": []
+      }
+    ],
+    "passed": 16,
+    "total": 16,
+    "ok": true
+  },
   "gate_2_v4": {
     "reports": [
       {
@@ -155,7 +183,7 @@
     "parts": {
       "contract": 1.0,
       "tabahi": 1.0,
-      "realism": 0.708,
+      "realism": 0.825,
       "feel": 1.0,
       "divergence": 0.928,
       "render_qa": 1.0
@@ -163,7 +191,7 @@
     "points": {
       "contract": 10.0,
       "tabahi": 15.0,
-      "realism": 14.2,
+      "realism": 16.5,
       "feel": 20.0,
       "divergence": 9.3,
       "render_qa": 25.0

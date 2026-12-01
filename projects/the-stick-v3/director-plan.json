@@ -1065,6 +1065,7 @@
         0.3
       ],
       "subject_width_m": 1.0,
+      "aperture_T": 2.8,
       "eye_trace_start_xy": [
         0.5,
         0.5
@@ -1135,7 +1136,7 @@
       "beat_id": "B3_THE_CURE",
       "scene_id": "SC_CLINIC",
       "subject_id": "leaning_cane",
-      "lens_mm_equiv": 50,
+      "lens_mm_equiv": 35,
       "shot_size": "CU",
       "camera_angle": "eye_level",
       "move": "static",
@@ -1144,7 +1145,7 @@
       "camera_pos_xyz": [
         0.95,
         1.15,
-        1.45
+        2.6
       ],
       "look_at_xyz": [
         0.55,
@@ -1247,7 +1248,8 @@
         0.5,
         0.56
       ],
-      "dof_mode": "shallow",
+      "dof_mode": "deep",
+      "aperture_T": 11.0,
       "rejected_alternative": "A locked-off version was tried; the drift is what makes the room feel like it is arriving at him rather than the reverse.",
       "start_frame_desc": "his eyes are open; the room is over-exposed two stops inside the reflection",
       "end_frame_desc": "a tear leaves the lower lid and reaches the jaw",
@@ -1370,6 +1372,7 @@
       ],
       "subject_width_m": 0.72,
       "held_stillness_beat": true,
+      "aperture_T": 5.6,
       "eye_trace_start_xy": [
         0.58,
         0.58
@@ -1414,6 +1417,7 @@
       ],
       "subject_width_m": 0.87,
       "held_stillness_beat": true,
+      "aperture_T": 4.0,
       "eye_trace_start_xy": [
         0.62,
         0.5
@@ -1465,7 +1469,7 @@
         0.5,
         0.55
       ],
-      "dof_mode": "deep",
+      "dof_mode": "shallow",
       "rejected_alternative": "Ending on the bin lid was tried; the film needs the sound to come back, because the question is not whether he threw it away but whether it is still out there.",
       "start_frame_desc": "black; the brass ferrule again, one tap already ringing",
       "end_frame_desc": "one tap; the frame holds black and the loop closes on the opening frame",
@@ -1491,16 +1495,21 @@
     "world_sync_required": {
       "note": "the plan is the spec; stick_world.js SHOT_MOVES must follow it before the next render",
       "moves_to_change": {
-        "S05": "slow_push -> static",
         "S06": "slow_push -> static",
+        "S07": "dolly_in -> slow_push",
         "S14": "push_in -> static"
-      }
+      },
+      "other": [
+        "cane sweep 0.637 Hz -> 0.75 Hz (plan: one sweep per two steps at 90 spm)",
+        "S09 camera pulls back to 2.60 m on a 35 mm",
+        "shutter 1/48 -> 1/60 (180 degrees at 30 fps)"
+      ]
     },
     "lens_character": {
       "grain": "35 mm 400T, 0.06 amplitude",
       "halation": "0.08 strength, red channel",
       "chromatic_aberration": "0.0015 at frame edge",
-      "shutter": "1/48 s",
+      "shutter": "1/60 s",
       "aperture": "T2.0"
     },
     "world_module": "projects/the-stick-v3/stick_world.js",
@@ -1625,7 +1634,8 @@
         "edge_wear",
         "finger_polish",
         "dirt"
-      ]
+      ],
+      "scene_id": null
     },
     {
       "name": "chair",
@@ -1656,7 +1666,8 @@
         "edge_wear",
         "dust",
         "water_stain"
-      ]
+      ],
+      "scene_id": "SC_CLINIC"
     },
     {
       "name": "bin",
@@ -1687,7 +1698,8 @@
         "edge_wear",
         "dirt",
         "scratches"
-      ]
+      ],
+      "scene_id": "SC_MARKET"
     }
   ],
   "creative_dna": {
@@ -2152,5 +2164,42 @@
     "normal_map": true,
     "wet": true,
     "pattern_break": "irregular slab widths, one cracked tile at 1.2 m, moss in the joints"
+  },
+  "gait": {
+    "actor_height_m": 1.72,
+    "stride_m": 0.714,
+    "walk_shots": [
+      {
+        "shot_id": "S02",
+        "distance_m": 3.0,
+        "duration_s": 2.8
+      },
+      {
+        "shot_id": "S13",
+        "distance_m": 3.0,
+        "duration_s": 2.8
+      }
+    ],
+    "cadence_steps_per_min": 90.0,
+    "cane_sweep_hz": 0.75
+  },
+  "physics_events": [
+    {
+      "shot_id": "S15",
+      "kind": "fall",
+      "object": "cane",
+      "height_m": 0.35,
+      "duration_s": 0.27
+    },
+    {
+      "shot_id": "S15",
+      "kind": "impact",
+      "object": "bin_lid",
+      "duration_s": 2.2
+    }
+  ],
+  "style_kernel": {
+    "id": "amphitheater_v15",
+    "why": "the ritual rhythm of our own best film, with its 30 text beats/min"
   }
 }

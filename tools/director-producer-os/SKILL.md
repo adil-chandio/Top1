@@ -111,3 +111,8 @@ python3 -m unittest discover -s tools/director-producer-os/tests -p "test_*.py"
 `gate_all.py` writes `GATE-REPORT.md` + `GATE-REPORT.json` next to the plan: every gate,
 every measured number, the level score, and — when something fails — the exact build list.
 A plan is not "ready" because the chat says so; it is ready when this file says `PASS`.
+
+- `references/13-v5-physics-craft-kernels.md` *(V5.0: kinematics (180° shutter, blur budget,
+  DoF from hyperfocal maths, gait cadence, cane/gait sync, √(2h/g)) · spatial (48-sample
+  swept camera clearance, scene-scoped props) · craft kernels (7 channels, measured ASL /
+  text cadence / lens language / motion bands — a film with no kernel is unaimed, not original))*

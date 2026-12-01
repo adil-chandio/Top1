@@ -26,6 +26,7 @@ from director_linter import lint_director_plan  # noqa: E402
 from tabahi_linter import run as run_tabahi  # noqa: E402
 from v4 import audit_realism, audit_feel, level_score  # noqa: E402
 from v4.world_impl_v4 import audit_world_impl, load_sources  # noqa: E402
+from v5 import audit_kinematics, audit_spatial, audit_craft  # noqa: E402
 from v4.score_v4 import WEIGHTS  # noqa: E402
 
 
@@ -59,7 +60,10 @@ def main(argv: list[str] | None = None) -> int:
     # V4 (INVINCIBLE) layer: realism and feel are gated the same way as everything else
     v4_reports = [audit_realism(plan), audit_feel(plan),
                   audit_world_impl(plan, load_sources(plan, ROOT))]
+    v5_reports = [audit_kinematics(plan), audit_spatial(plan), audit_craft(plan)]
+    v4_reports += v5_reports
     v4_ok = all(r.ok for r in v4_reports)
+    v5_ok = all(r.ok for r in v5_reports)
     for rep in v4_reports:
         passed = sum(1 for c in rep.checks if c.passed)
         rows.append({
@@ -72,8 +76,10 @@ def main(argv: list[str] | None = None) -> int:
     tabahi_rows = [r for r in rows if r["gate"].startswith(("psychology", "cinema", "physical", "creative"))]
     realism_row = next(r for r in rows if r["gate"] == "realism_v4")
     impl_row = next(r for r in rows if r["gate"] == "world_impl_v4")
-    realism_passed = realism_row["passed"] + impl_row["passed"]
-    realism_total = realism_row["total"] + impl_row["total"]
+    v5_pass = sum(r["passed"] for r in rows if r["gate"].endswith("_v5"))
+    v5_total = sum(r["total"] for r in rows if r["gate"].endswith("_v5"))
+    realism_passed = realism_row["passed"] + impl_row["passed"] + v5_pass
+    realism_total = realism_row["total"] + impl_row["total"] + v5_total
     feel_row = next(r for r in rows if r["gate"] == "feel_v4")
     score = level_score(
         plan,
@@ -83,10 +89,10 @@ def main(argv: list[str] | None = None) -> int:
         realism_passed=realism_passed, realism_total=realism_total,
         feel_passed=feel_row["passed"], feel_total=feel_row["total"],
         divergence_pct=(d_sum.get("anti_clone") or {}).get("divergence_vs_latest_pct"),
-        blocked=bool(d_err) or not tabahi_ok or not v4_ok,
+        blocked=bool(d_err) or not tabahi_ok or not v4_ok or not v5_ok,
     )
 
-    ok = not d_err and tabahi_ok and v4_ok
+    ok = not d_err and tabahi_ok and v4_ok and v5_ok
 
     report = {
         "project_id": plan.get("project_id"),
@@ -98,10 +104,16 @@ def main(argv: list[str] | None = None) -> int:
             "ok": not d_err,
         },
         "gate_1_tabahi": {
-            "reports": [r for r in rows if r["gate"] not in ("realism_v4", "feel_v4", "world_impl_v4")],
-            "passed": sum(r["passed"] for r in rows if r["gate"] not in ("realism_v4", "feel_v4", "world_impl_v4")),
-            "total": sum(r["total"] for r in rows if r["gate"] not in ("realism_v4", "feel_v4", "world_impl_v4")),
+            "reports": tabahi_rows,
+            "passed": sum(r["passed"] for r in tabahi_rows),
+            "total": sum(r["total"] for r in tabahi_rows),
             "ok": tabahi_ok,
+        },
+        "gate_3_v5": {
+            "reports": [r for r in rows if r["gate"].endswith("_v5")],
+            "passed": sum(r["passed"] for r in rows if r["gate"].endswith("_v5")),
+            "total": sum(r["total"] for r in rows if r["gate"].endswith("_v5")),
+            "ok": v5_ok,
         },
         "gate_2_v4": {
             "reports": [r for r in rows if r["gate"] in ("realism_v4", "feel_v4", "world_impl_v4")],
@@ -126,6 +138,9 @@ def main(argv: list[str] | None = None) -> int:
         f"| 1 tabahi | retention · density · render contract · assets · layout · DNA | "
         f"{'PASS' if tabahi_ok else 'FAIL'} — {report['gate_1_tabahi']['passed']}/"
         f"{report['gate_1_tabahi']['total']} checks |",
+        f"| 3 v5 physics + craft | shutter, blur, DoF, gait, gravity, clearance, kernel | "
+        f"{'PASS' if v5_ok else 'FAIL'} — {report['gate_3_v5']['passed']}/"
+        f"{report['gate_3_v5']['total']} checks |",
         f"| 2 v4 realism + feel | 85 mm survival, affect curve, senses, metaphor, attention | "
         f"{'PASS' if v4_ok else 'FAIL'} — {report['gate_2_v4']['passed']}/"
         f"{report['gate_2_v4']['total']} checks |",
