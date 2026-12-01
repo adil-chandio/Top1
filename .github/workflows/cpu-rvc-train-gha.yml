@@ -95,8 +95,23 @@ jobs:
       # With direct script execution the script dir lands first on sys.path and
       # shadows the `train` package with train/train.py -> circular import.
       # Turn the throwaway clone into regular packages so `python -m` works cleanly.
-      - name: Make throwaway clone regular packages
-        run: find /tmp/rvc -path /tmp/rvc/.git -prune -o -type d -print0 | xargs -r -0 -I{} touch {}/__init__.py
+      # Also patch train.py: on CPU upstream detaches a DDP child via mp.Process and
+      # never checks its exit code -> green step with ZERO training happened.
+      # Route the n_gpus==1 case through the direct single-process path instead.
+      - name: Prepare throwaway clone (packages + CPU single-process patch)
+        run: |
+          find /tmp/rvc -path /tmp/rvc/.git -prune -o -type d -print0 | xargs -r -0 -I{} touch {}/__init__.py
+          mkdir -p /tmp/rvc/assets/weights /tmp/rvc/assets/indices
+          python3 - <<'PY'
+          path = '/tmp/rvc/train/train.py'
+          src = open(path).read()
+          old = "    if single_cuda:\n        run(0, 1, hps, logger, False)\n        return"
+          new = "    if single_cuda or n_gpus == 1:\n        run(0, 1, hps, logger, False)\n        return"
+          assert old in src, 'train.py patch site not found'
+          assert src.count(old) == 1
+          open(path, 'w').write(src.replace(old, new))
+          print('train.py CPU single-process patch applied')
+          PY
 
       - name: Stage RVC assets from HF (private runner temp)
         run: |
@@ -190,9 +205,16 @@ jobs:
             -pg assets/pretrained_v2/f0G40k.pth -pd assets/pretrained_v2/f0D40k.pth \
             -l 1 -c 0 -sw 1 -v v2 2>&1 | tee /tmp/stage-train.log; then
             echo "::error::Train failed"
-            python3 "$GITHUB_WORKSPACE/tools/ci/annotate_tail.py" /tmp/stage-train.log 60
+            python3 "$GITHUB_WORKSPACE/tools/ci/annotate_tail.py" /tmp/stage-train.log 80
             exit 1
           fi
+          # hard gate: training must have produced a checkpoint or weight export
+          if ! ls /tmp/rvc/logs/${{ env.EXP }}/G_*.pth /tmp/rvc/assets/weights/*.pth >/dev/null 2>&1; then
+            echo "::error::training completed but produced NO checkpoints/weights (silent child detach or early exit)"
+            python3 "$GITHUB_WORKSPACE/tools/ci/annotate_tail.py" /tmp/stage-train.log 80
+            exit 1
+          fi
+          echo "checkpoint OK:"; ls -lh /tmp/rvc/logs/${{ env.EXP }}/G_*.pth /tmp/rvc/assets/weights/*.pth 2>&1 | sed 's/^/::error::ckpt /'
 
       - name: Build retrieval index
         run: |
@@ -223,6 +245,16 @@ jobs:
           print(json.dumps(rep, indent=1))
           PY
           du -sh /tmp/clone && find /tmp/clone -type f | sort
+          if ! find /tmp/clone -name '*.pth' -print -quit | grep -q .; then
+            echo "::error::packaged outputs contain NO .pth — aborting publish"
+            python3 "$GITHUB_WORKSPACE/tools/ci/annotate_tail.py" /tmp/stage-train.log 80
+            exit 1
+          fi
+          if ! find /tmp/clone -name '*.index' -print -quit | grep -q .; then
+            echo "::error::packaged outputs contain NO .index"
+            python3 "$GITHUB_WORKSPACE/tools/ci/annotate_tail.py" /tmp/stage-index.log 40
+            exit 1
+          fi
 
       - name: Failure diagnostics
         if: failure()
