@@ -96,7 +96,9 @@ jobs:
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 sovereign/llm.py probe
+        run: |
+          python3 sovereign/llm.py probe 2>&1 | tee sovereign/data/llm-probe.txt
+          exit ${PIPESTATUS[0]}
 
       - name: Capture transcripts and thumbnails (yt-dlp)
         if: github.event.inputs.capture_mode != 'none'
