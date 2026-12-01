@@ -1,0 +1,29 @@
+{
+ "kind": "social",
+ "topic": "repo activity",
+ "fetched_at": "2026-12-01T14:55:30Z",
+ "rows": [
+  {
+   "topic": "repo activity",
+   "source": "rss",
+   "url": "https://github.com/adil-chandio/Top1/commit/ebb5c007c4ee909f28f62ecb691c7339fe530662",
+   "title": "Merge pull request #70 from adil-chandio/arena/d10970b6-top1",
+   "author": "adil-chandio",
+   "published_at": "2026-12-01T14:45:08Z",
+   "engagement": {},
+   "fetched_at": "2026-12-01T14:55:30+00:00"
+  },
+  {
+   "topic": "repo activity",
+   "source": "rss",
+   "url": "https://github.com/adil-chandio/Top1/commit/d4698d90a84be184da39215e0381e003e776dd53",
+   "title": "Fix silent CPU training: single-process path + hard artifact gates",
+   "author": "adil-chandio",
+   "published_at": "2026-12-01T14:44:57Z",
+   "engagement": {},
+   "fetched_at": "2026-12-01T14:55:30+00:00"
+  }
+ ],
+ "failures": [],
+ "honesty": "every row is a fetched envelope item; failures are listed, never filled in"
+}

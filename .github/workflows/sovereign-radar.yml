@@ -23,7 +23,7 @@ on:
         required: false
         default: '10'
       signals_mode:
-        description: 'Free signals to collect after the pull: none | skips | rss | suggest'
+        description: 'Free signals to collect after the pull: none | skips | rss | suggest | social'
         required: false
         default: 'none'
       capture_mode:
@@ -199,6 +199,8 @@ jobs:
             skips)   python3 sovereign/signals.py skips  --video $ARGS   --out sovereign/data/signals-skips-$(date -u +%Y%m%d).json --json > /dev/null ;;
             rss)     python3 sovereign/signals.py rss    --channel $ARGS --out sovereign/data/signals-rss-$(date -u +%Y%m%d).json   --json > /dev/null ;;
             suggest) python3 sovereign/signals.py suggest --seed "$ARGS" --alphabet --out sovereign/data/signals-suggest-$(date -u +%Y%m%d).json --json > /dev/null ;;
+            social)  pip install --quiet agent-reach && agent-reach install rss
+                     python3 sovereign/social.py scan --topic "$ARGS" --out sovereign/data/signals-social-$(date -u +%Y%m%d).json ;;
             *) echo "unknown signals_mode: $MODE"; exit 1 ;;
           esac
           python3 - <<'PYEOF'
@@ -213,6 +215,8 @@ jobs:
                             f"skippable={v.get('skippable_share')}")
               elif d["kind"] == "suggest":
                   print(f"  {d['unique_terms']} demand phrases")
+              elif d["kind"] == "social":
+                  print(f"  {len(d.get('rows', []))} social rows · {len(d.get('failures', []))} fetch failure(s)")
               else:
                   print(f"  {len(d['channels'])} channels")
           PYEOF

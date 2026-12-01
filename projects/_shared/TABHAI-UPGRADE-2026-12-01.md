@@ -144,14 +144,14 @@ The25 Nov pass measured thumbnails. This pass found the recipe to **predict** th
 
 **This week (cheap, huge leverage):**
 1. ✅ DONE (1 Dec 2026): `proof.py` hardened — `SOVEREIGN_OPENALEX_KEY` support + auth diagnostics + ID-first note + `--retraction-dump` local Retraction Watch matching (`sovereign/data/proof-fixtures/retraction_watch_sample.csv` is the test fixture). Both workflows now pass the key secret.
-2. Install **Agent-Reach + last30days** as dispatch-time instruments for S1/S2 (zero-quota social eyes — the 25 Nov gap).
-3. GPU runner trial (RunsOn or GitHub GPU) with one `render-v6-imax` job — measure the speed delta before buying anything.
+2. ✅ DONE (1 Dec 2026): **Agent-Reach wired in as `sovereign/social.py`** — installed from PyPI, both keyless channels verified live (`rss.feed` proven end-to-end against a GitHub Atom feed; `youtube.info`/`youtube.transcript` via yt-dlp 2026.11.23). `sovereign-radar.yml` grew a 5th signals mode `social`. The last30days pattern is codified in `sovereign/skills/demand-scan.md`.
+3. GPU runner trial (RunsOn or GitHub GPU) with one `render-v6-imax` job — measure the speed delta before buying anything. Setup is written down in `projects/_shared/GPU-RUNNER-RUNBOOK.md` (needs the owner's AWS/trial step).
 
 **This month (build, don't buy):**
-4. `thumbs.py ab` — DIY Test & Compare rotation + watch-time-share readout (S4→S7 loop closer).
-5. Thumbnail scorer: CLIP + LightGBM trained on our own cohort (§4 recipe). It must pass `curiosity.py` + vetoes.
-6. `sovereign/skills/` — three skills from §2 (demand-scan, overnight-forensics, memory journal), all mission-gated.
-7. whisperX word timestamps → kinetic typography precision upgrade in the audio pipeline.
+4. ✅ DONE (1 Dec 2026): `sovereign/thumbab.py` — DIY Test & Compare: `plan` / `report` (watch-time-share winner rule, ≥5pp margin, ≥1000 impressions, CTR secondary) / `rotate` (OAuth `thumbnails.set`, refuses to run without a token). Demo fixture `sovereign/data/thumbab-demo.json` proves the decision rule.
+5. ✅ DONE v0 (1 Dec 2026): `sovereign/clickmodel.py` — cohort ridge click model (12 features, label log2-outlier) trained on the 8-thumb cohort: LOOCV r=0.277 (n=8 — descriptive, honestly labelled). CLIP+LightGBM stays the CI/Kaggle v2. Every score carries the curiosity/veto gate reminder.
+6. ✅ DONE (1 Dec 2026): `sovereign/skills/` — `demand-scan.md`, `overnight-forensics.md` (dispatch-gated, no-cron law intact), `memory-journal.md` (real `memory.py record/outcome/calibrate` interface), plus README with the three laws.
+7. ✅ SCRIPT DONE (1 Dec 2026): `tools/research-agent/whisperx_align.py` — audio → `word_aligner_v10`-schema rows + `--qc` read-aloud accuracy gate (≥0.97). First real alignment run needs whisperx installed (GPU in CI).
 
 **Keep watching (do not adopt yet):** video-gen inserts (LTX-2.5 / HunyuanVideo 1.5) behind the disclosure doctrine; innerTube fallbacks; soundbox for foley beds; deer-flow/OpenHands as possible S2 dossier engines.
 
