@@ -52,9 +52,17 @@ def now():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def opener():
+    proxy = os.environ.get("SOVEREIGN_PROXY")
+    if proxy:
+        return urllib.request.build_opener(
+            urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
+    return urllib.request.build_opener()
+
+
 def get(url, as_json=False):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+    with opener().open(req, timeout=TIMEOUT) as r:
         body = r.read().decode("utf-8", "replace")
     return json.loads(body) if as_json else body
 
@@ -149,16 +157,69 @@ def via_ytt(vid):
 ROUTES = [("youtube-transcript-api", via_ytapi), ("invidious", via_invidious),
           ("piped", via_piped), ("youtubetranscript", via_ytt)]
 
+STAMP = re.compile(r"^\s*(\d{1,2}:)?\d{1,2}:\d{2}\s+")
+
+
+def parse_pasted(text):
+    """A transcript copied out of the YouTube app: '0:02 sentence' per line.
+
+    The stamp is the only timing we accept. If a line has none it inherits the
+    previous one rather than being given a made-up number."""
+    lines, t = [], 0.0
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        m = re.match(r"^\s*(?:(\d{1,2}):)?(\d{1,2}):(\d{2})\s+(.*)$", line)
+        if m:
+            h = int(m.group(1)) if m.group(1) else 0
+            t = h * 3600 + int(m.group(2)) * 60 + int(m.group(3))
+            body = m.group(4)
+        else:
+            m2 = re.match(r"^\s*(?:(\d{1,2}):)?(\d{1,2}):(\d{2})$", line)
+            if m2:
+                continue
+            body = line
+        body = TAG.sub("", body).strip()
+        if body:
+            lines.append({"t": round(t, 2), "text": body})
+    return lines
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="transcripts with no key and no cookies")
     ap.add_argument("--video", required=True)
     ap.add_argument("--out", default=None)
     ap.add_argument("--probe", action="store_true", help="try every route, report all")
+    ap.add_argument("--from-text", default=None,
+                    help="a transcript copied out of the YouTube app (timestamps)")
     a = ap.parse_args(argv)
     if not a.video.strip():
         print("error: empty video id", file=sys.stderr)
         return 2
+
+    if a.from_text:
+        try:
+            raw = open(a.from_text, encoding="utf-8").read()
+        except Exception as e:  # noqa: BLE001
+            print(f"error: cannot read {a.from_text}: {e}", file=sys.stderr)
+            return 2
+        lines = parse_pasted(raw)
+        if len(lines) < 3:
+            print("error: fewer than 3 timed lines — the paste needs '0:05 sentence' lines",
+                  file=sys.stderr)
+            return 2
+        payload = {"id": a.video, "title": "", "duration_s": round(lines[-1]["t"], 1),
+                   "lines": lines, "source": "pasted from the YouTube app",
+                   "fetched_at": now(), "attempts": []}
+        out = json.dumps(payload, indent=1, ensure_ascii=False)
+        if a.out:
+            os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+            open(a.out, "w", encoding="utf-8").write(out)
+            print(f"wrote {a.out} · {len(lines)} lines")
+        else:
+            print(out)
+        return 0
 
     attempts, winner, lines = [], None, None
     for name, fn in ROUTES:
