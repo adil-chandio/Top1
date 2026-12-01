@@ -1,0 +1,54 @@
+name: Sovereign radar
+
+# SOVEREIGN is deliberately independent of the studio workflows.
+# It never renders, never touches the SDK, and never blocks a production run.
+
+on:
+  schedule:
+    - cron: '41 4 * * *'      # daily, 04:41 UTC — offset from the studio audit
+  workflow_dispatch:
+    inputs:
+      candidates:
+        description: 'Candidates JSON (default: the calibration set)'
+        required: false
+        default: 'sovereign/data/candidates.sample.json'
+
+permissions:
+  contents: write
+
+jobs:
+  radar:
+    name: boundary + slate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Isolation test — sovereign must stay separable
+        run: python3 sovereign/tests/test_isolation.py
+
+      - name: Score the slate
+        id: slate
+        run: |
+          set +e
+          python3 sovereign/recon_score.py "${{ github.event.inputs.candidates || 'sovereign/data/candidates.sample.json' }}" --explain
+          echo "exit=$?" >> "$GITHUB_OUTPUT"
+          python3 sovereign/recon_score.py "${{ github.event.inputs.candidates || 'sovereign/data/candidates.sample.json' }}" --json > sovereign/out/slate-$(date -u +%Y%m%d).json
+          exit 0
+
+      - name: Commit the slate
+        run: |
+          git config user.name  "sovereign-bot"
+          git config user.email "sovereign@users.noreply.github.com"
+          git add sovereign/out/slate-*.json
+          git diff --cached --quiet || git commit -m "sovereign: slate $(date -u +%F)"
+          git push
+
+      - name: Report
+        run: |
+          echo "Slate exit code: ${{ steps.slate.outputs.exit }}"
+          echo "0 = at least one candidate cleared every gate · 1 = no gap this cycle (a valid answer)"

@@ -1,6 +1,6 @@
 # MONARCH SOVEREIGN — the recon, psychology and packaging division
 
-**Codename:** `monarch-recon-os`
+**Space:** `sovereign/` — a separate, isolated folder. No imports from the studio, no writes into it. Boundary enforced by `tests/test_isolation.py`.
 **Purpose:** not to make videos. To find, before anyone else does, the **format gap** where a proven idea has not yet been told in a new visual language — and to convert that gap into a slate of 5 films with measured confidence.
 
 This is a **separate agent** from `director-producer-os`. The director makes a film beautiful. This one decides **which film is worth making at all**, and in **what format**, and **why a human will not scroll past it**.
@@ -197,14 +197,14 @@ G6 is the one everyone ignores. A format gap has a **window**, and a 3-week prod
 ## 5. What plugs into what
 
 ```
-monarch-recon-os                     director-producer-os (V14)
-  recon_score.py      ─── slate ───▶  director-plan.json
-  format_radar.py                         │
-  psyche_score.py                         ▼
-  lens (thumb grammar)                director_linter.py  (0 errors)
-        │                                   │
-        └── thumb_score.py                  ▼
+SOVEREIGN (isolated)                 STUDIO (separate, never imported)
+  recon_score.py                          director-producer-os
+  format_radar.py         ──brief──▶      director-plan.json
+  lens (thumb grammar)                    director_linter.py
                                           render-v6-imax.yml
+
+  one-way door: sovereign/out/<date>-<slug>.brief.json
+  production reads it, may ignore it, never writes back
 ```
 
 Existing instruments are reused, not duplicated: `outlier_scan.py` (cohort), `thumb_score.py` (thumbnails), `script_audit.py` (pacing), `director_linter.py` (anti-clone).
@@ -216,6 +216,7 @@ Existing instruments are reused, not duplicated: `outlier_scan.py` (cohort), `th
 | Phase | Deliverable | Effort | State |
 |---|---|---|---|
 | 1 | `recon_score.py` — arbitrage index + 6 gates, offline, testable | done | **built** |
+| 1b | `tests/test_isolation.py` — boundary test, proven to fail on violation | done | **built** |
 | 2 | `format_radar.py` — format detection from Data API pulls, writes candidates | 1 day | next |
 | 3 | `lens.py` — thumbnail grammar miner over a format's top 20 | 1 day | planned |
 | 4 | `slate.py` — weekly 5, ranked, one JSON the owner reads | half day | planned |
