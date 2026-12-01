@@ -62,7 +62,7 @@ print("clean wav written, samples =", len(y))
     return WORK, None
 
 def main():
-    run("nvidia-smi")
+    run("nvidia-smi", check=False)  # absent on CPU-only images
     work, err = prepare_voice()
     if err:
         raise SystemExit(f"FATAL: {err}")
