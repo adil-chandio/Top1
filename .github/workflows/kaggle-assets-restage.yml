@@ -1,8 +1,9 @@
 name: Kaggle — re-stage RVC assets dataset (one-shot, manual)
 
 # Kaggle's CLI silently DROPPED the raw assets/ folder (only mute.zip was
-# ingested, auto-extracted). Upload ONE store-only zip instead — Kaggle
-# auto-extracts zip uploads, which is proven by mute.zip -> mute/.
+# ingested, auto-extracted). Upload zip(s) instead — Kaggle auto-extracts
+# them, proven by mute.zip -> mute/.
+# Layout after ingest:  assets/...  and  mute/...   (kernel reads assets/)
 
 on:
   workflow_dispatch:
@@ -43,21 +44,21 @@ jobs:
           kaggle datasets delete compali/monarch-rvc-assets --yes >/tmp/del.log 2>&1
           echo "::error::delete rc=$?"
           HF=https://huggingface.co/lj1995/VoiceConversionWebUI/resolve/main
-          rm -rf /tmp/rvc-src /tmp/rvc-bundle && mkdir -p /tmp/rvc-src/assets/hubert_base /tmp/rvc-src/assets/rmvpe /tmp/rvc-src/assets/pretrained_v2
+          rm -rf /tmp/rvc-src && mkdir -p /tmp/rvc-src/assets/hubert_base /tmp/rvc-src/assets/rmvpe /tmp/rvc-src/assets/pretrained_v2
           cd /tmp/rvc-src || exit 1
           for f in hubert_base/config.json hubert_base/preprocessor_config.json hubert_base/pytorch_model.bin rmvpe/rmvpe.pt pretrained_v2/f0G40k.pth pretrained_v2/f0D40k.pth; do
             src="$f"; [ "$f" = "rmvpe/rmvpe.pt" ] && src="rmvpe.pt"
             curl -fL --retry 5 --retry-delay 5 -o "assets/$f" "$HF/$src"
             echo "::error::dl $f rc=$? size=$(stat -c%s assets/$f 2>/dev/null || echo 0)"
           done
-          mkdir -p /tmp/rvc-bundle
-          cd /tmp/rvc-src/assets && zip -0 -q -r /tmp/rvc-bundle/assets-bundle.zip . && cd /tmp/rvc-src && zip -0 -q /tmp/rvc-bundle/assets-bundle.zip mute.zip 2>/dev/null; curl -fL --retry 5 --retry-delay 5 -o /tmp/rvc-bundle/mute-src.zip "$HF/mute.zip"
-          cd /tmp/rvc-bundle && rm -f assets-bundle.zip && zip -0 -q -r assets-bundle.zip /tmp/rvc-src/assets >/dev/null 2>&1; ls -la /tmp/rvc-bundle
-          mkdir -p /tmp/rvc-bundle && cp /tmp/rvc-bundle/mute-src.zip /tmp/rvc-bundle/mute.zip 2>/dev/null
-          # final bundle: one zip with assets/ tree, plus mute.zip next to it
-          rm -f /tmp/bundle2 && mkdir -p /tmp/bundle2 && mv /tmp/rvc-bundle/assets-bundle.zip /tmp/bundle2/ && mv /tmp/rvc-bundle/mute.zip /tmp/bundle2/ 2>/dev/null
-          printf '{"id": "%s/monarch-rvc-assets", "title": "Monarch RVC Assets", "licenses": [{"name": "CC0-1.0"}]}\n' "$KAGGLE_USERNAME" > /tmp/bundle2/dataset-metadata.json
-          kaggle datasets create -p /tmp/bundle2 >/tmp/create.log 2>&1; RC=$?
+          curl -fL --retry 5 --retry-delay 5 -o mute.zip "$HF/mute.zip"
+          echo "::error::dl mute.zip rc=$? size=$(stat -c%s mute.zip)"
+          rm -rf /tmp/bundle && mkdir /tmp/bundle
+          zip -0 -q -r /tmp/bundle/assets-bundle.zip assets
+          cp mute.zip /tmp/bundle/mute.zip
+          printf '{"id": "%s/monarch-rvc-assets", "title": "Monarch RVC Assets", "licenses": [{"name": "CC0-1.0"}]}\n' "$KAGGLE_USERNAME" > /tmp/bundle/dataset-metadata.json
+          ls -la /tmp/bundle
+          kaggle datasets create -p /tmp/bundle >/tmp/create.log 2>&1; RC=$?
           echo "::error::create rc=$RC out: $(tail -c 300 /tmp/create.log | tr '\n' ' ')"
           if [ "$RC" -ne 0 ]; then echo "::error::CREATE FAILED"; exit 1; fi
           sleep 60
