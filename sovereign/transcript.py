@@ -60,6 +60,13 @@ def opener():
     return urllib.request.build_opener()
 
 
+def _err(e):
+    import urllib.error as _u
+    if isinstance(e, _u.HTTPError):
+        return f"HTTP {e.code}"
+    return type(e).__name__
+
+
 def get(url, as_json=False, headers=None, data=None):
     h = {"User-Agent": UA}
     if headers:
@@ -199,7 +206,7 @@ def via_tactiq(vid):
         lines = [l for l in lines if l["text"]]
         return (lines, "tactiq") if lines else (None, "tactiq — no captions in reply")
     except Exception as e:  # noqa: BLE001
-        return None, f"tactiq — {type(e).__name__}"
+        return None, f"tactiq — {_err(e)}"
 
 
 def via_notegpt(vid):
@@ -219,7 +226,7 @@ def via_notegpt(vid):
         lines = [l for l in lines if l["text"]]
         return (lines, "notegpt") if lines else (None, "notegpt — no captions in reply")
     except Exception as e:  # noqa: BLE001
-        return None, f"notegpt — {type(e).__name__}"
+        return None, f"notegpt — {_err(e)}"
 
 
 def via_kome(vid):
@@ -254,10 +261,66 @@ def via_y2t(vid):
         plain = re.findall(r'<span[^>]*class="[^"]*transcript-segment[^"]*"[^>]*>(.*?)</span>', html, re.S)
         return None, "youtubetotranscript.com — page had no segments"
     except Exception as e:  # noqa: BLE001
-        return None, f"youtubetotranscript.com — {type(e).__name__}"
+        return None, f"youtubetotranscript.com — {_err(e)}"
+
+
+PROXY_SOURCES = [
+    "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&protocol=http&proxy_format=ipport&format=text",
+    "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt",
+    "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt",
+]
+
+
+def fetch_proxies(limit=25):
+    """Free proxy lists. Most are dead; the point is that some are not."""
+    seen, out = set(), []
+    for url in PROXY_SOURCES:
+        try:
+            text = get(url, headers={"Accept": "text/plain"})
+        except Exception:  # noqa: BLE001
+            continue
+        for line in text.splitlines():
+            line = line.strip()
+            if not line or ":" not in line or line.startswith("#"):
+                continue
+            host, _, port = line.partition(":")
+            port = port.split(":")[0].strip()
+            if not port.isdigit():
+                continue
+            key = f"{host}:{port}"
+            if key not in seen:
+                seen.add(key)
+                out.append(key)
+            if len(out) >= limit:
+                return out
+    return out
+
+
+def via_proxy(vid):
+    """Route the timedtext request through a public proxy: the block is on our
+    IP, so the only fix is to stop using our IP."""
+    proxies = fetch_proxies()
+    if not proxies:
+        return None, "proxy — no list reachable"
+    tried = []
+    for hostport in proxies:
+        url = f"http://{hostport}"
+        os.environ["HTTP_PROXY"] = os.environ["HTTPS_PROXY"] = url
+        try:
+            got, detail = via_ytapi(vid)
+            if got and len(got) >= 5:
+                return got, f"proxy:{hostport}"
+            tried.append(hostport)
+        except Exception as e:  # noqa: BLE001
+            tried.append(f"{hostport}({_err(e)})")
+        finally:
+            os.environ.pop("HTTP_PROXY", None)
+            os.environ.pop("HTTPS_PROXY", None)
+    return None, f"proxy — {len(tried)} tried, none worked"
 
 
 ROUTES = [
+    ("proxy", via_proxy),
     ("tactiq", via_tactiq),
     ("notegpt", via_notegpt),
     ("youtubetotranscript", via_y2t),
