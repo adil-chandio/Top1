@@ -1,4 +1,4 @@
-== bJaLCK2msK0  mode=transcript  2026-12-01T12:01:26Z
+== bJaLCK2msK0  mode=transcript  2026-12-01T12:08:53Z
 -- transcript routes
   fail proxy                  proxy — 24/24 answered, none with captions
   fail tactiq                 tactiq — HTTP 401
@@ -69,10 +69,10 @@ Could not retrieve a transcript for the video https://www.youtube.com/wat
    "lines": 0
   }
  ],
- "checked_at": "2026-12-01T12:02:40Z"
+ "checked_at": "2026-12-01T12:10:19Z"
 }
 transcript exit=1
-== _br6V5BCreI  mode=transcript  2026-12-01T12:02:40Z
+== _br6V5BCreI  mode=transcript  2026-12-01T12:10:19Z
 -- transcript routes
   fail proxy                  proxy — 24/24 answered, none with captions
   fail tactiq                 tactiq — HTTP 401
@@ -143,10 +143,10 @@ Could not retrieve a transcript for the video https://www.youtube.com/wat
    "lines": 0
   }
  ],
- "checked_at": "2026-12-01T12:03:48Z"
+ "checked_at": "2026-12-01T12:11:34Z"
 }
 transcript exit=1
-== c_nBGCTXHsw  mode=transcript  2026-12-01T12:03:48Z
+== c_nBGCTXHsw  mode=transcript  2026-12-01T12:11:34Z
 -- transcript routes
   fail proxy                  proxy — 24/24 answered, none with captions
   fail tactiq                 tactiq — HTTP 401
@@ -201,7 +201,7 @@ Could not retrieve a transcript for the video https://www.youtube.com/wat
   {
    "route": "invidious",
    "ok": false,
-   "detail": "invidious \u2014 https://invidious.nerdvpn.de: RemoteDisconnected; https://yt.chocolatemoo53.com: HTTPError; https://inv.nadeko.net: KeyError; https://invidious.tiekoetter.com: HTTPError",
+   "detail": "invidious \u2014 https://invidious.nerdvpn.de: RemoteDisconnected; https://yt.chocolatemoo53.com: KeyError; https://inv.nadeko.net: KeyError; https://invidious.tiekoetter.com: HTTPError",
    "lines": 0
   },
   {
@@ -217,10 +217,10 @@ Could not retrieve a transcript for the video https://www.youtube.com/wat
    "lines": 0
   }
  ],
- "checked_at": "2026-12-01T12:05:35Z"
+ "checked_at": "2026-12-01T12:12:54Z"
 }
 transcript exit=1
-== j-XwFQWZZQo  mode=transcript  2026-12-01T12:05:35Z
+== j-XwFQWZZQo  mode=transcript  2026-12-01T12:12:54Z
 -- transcript routes
   fail proxy                  proxy — 24/24 answered, none with captions
   fail tactiq                 tactiq — HTTP 401
@@ -291,10 +291,10 @@ Could not retrieve a transcript for the video https://www.youtube.com/wat
    "lines": 0
   }
  ],
- "checked_at": "2026-12-01T12:06:51Z"
+ "checked_at": "2026-12-01T12:14:14Z"
 }
 transcript exit=1
-== 6j49ir8Ey00  mode=transcript  2026-12-01T12:06:51Z
+== 6j49ir8Ey00  mode=transcript  2026-12-01T12:14:14Z
 -- transcript routes
   fail proxy                  proxy — 24/24 answered, none with captions
   fail tactiq                 tactiq — HTTP 401
@@ -365,6 +365,6 @@ Could not retrieve a transcript for the video https://www.youtube.com/wat
    "lines": 0
   }
  ],
- "checked_at": "2026-12-01T12:08:09Z"
+ "checked_at": "2026-12-01T12:15:26Z"
 }
 transcript exit=1
