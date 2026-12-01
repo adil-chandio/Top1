@@ -5,9 +5,9 @@ recon_score.py — MONARCH SOVEREIGN arbitrage scorer.
 Scores a candidate as: proven idea x new format / clone risk, then runs six gates.
 Zero dependencies (stdlib only) so it runs anywhere, including CI.
 
-    python3 tools/monarch-recon-os/recon_score.py candidates.json
-    python3 tools/monarch-recon-os/recon_score.py candidates.json --json
-    python3 tools/monarch-recon-os/recon_score.py candidates.json --explain
+    python3 sovereign/recon_score.py candidates.json
+    python3 sovereign/recon_score.py candidates.json --json
+    python3 sovereign/recon_score.py candidates.json --explain
 
 Exit codes: 0 = at least one LAUNCH, 1 = no launch (watch/kill only), 2 = input error.
 """
