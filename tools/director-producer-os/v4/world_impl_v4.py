@@ -34,8 +34,9 @@ IMPLEMENTATION = {
     "impl.eyes.wetness": (
         r"cornea|Cornea|eyeWet|tearline|irisNormal",
         "cornea shell with refraction, wet tearline highlight, catchlight"),
+    # density must be a real number, not a token: >= 80 cards/head AND flyaways present
     "impl.hair.density": (
-        r"hairCard|cardsPerHead|alphaTest[\s\S]{0,80}hair|groomHair",
+        r"(cardsPerHead|hairCard\w*)\s*[:=]\s*([89]\d|\d{3,})[\s\S]{0,90}?[Ff]lyaway",
         "hair groomed at >= 80 cards per head with flyaways, hairline broken up"),
     "impl.face.involuntary_motion": (
         r"blink|Blink|swallow|microExpression",

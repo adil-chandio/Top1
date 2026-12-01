@@ -1,6 +1,6 @@
 {
   "project_id": "the-stick-v3",
-  "generated_at": "2026-12-01T21:24:27+00:00",
+  "generated_at": "2026-12-01T21:57:16+00:00",
   "plan": "projects/the-stick-v3/director-plan.json",
   "verdict": "BLOCKED",
   "gate_0_5_director_linter": {
@@ -127,49 +127,19 @@
       },
       {
         "gate": "world_impl_v4",
-        "passed": 4,
+        "passed": 10,
         "total": 11,
         "ok": false,
         "failures": [
           {
-            "id": "impl.skin.subsurface_scattering",
-            "severity": "error",
-            "detail": "not implemented in the world: skin material with varying subsurface (MeshPhysicalMaterial thickness + attenuation), stronger on ears and nostrils than the forehead"
-          },
-          {
-            "id": "impl.eyes.wetness",
-            "severity": "error",
-            "detail": "not implemented in the world: cornea shell with refraction, wet tearline highlight, catchlight"
-          },
-          {
             "id": "impl.hair.density",
             "severity": "error",
             "detail": "not implemented in the world: hair groomed at >= 80 cards per head with flyaways, hairline broken up"
-          },
-          {
-            "id": "impl.face.involuntary_motion",
-            "severity": "error",
-            "detail": "not implemented in the world: idle motion layer: blink, swallow, micro-brow, jaw settle"
-          },
-          {
-            "id": "impl.prop.wear",
-            "severity": "error",
-            "detail": "not implemented in the world: wear pass on hero props: edge wear, dust, finger polish"
-          },
-          {
-            "id": "impl.ground.pattern_break",
-            "severity": "error",
-            "detail": "not implemented in the world: ground breakup: irregular slab sizes, one crack, moss in joints"
-          },
-          {
-            "id": "impl.lens.character",
-            "severity": "error",
-            "detail": "not implemented in the world: lens character pass: grain, halation, chromatic aberration"
           }
         ]
       }
     ],
-    "passed": 26,
+    "passed": 32,
     "total": 33,
     "ok": false
   },
@@ -183,7 +153,7 @@
     "parts": {
       "contract": 1.0,
       "tabahi": 1.0,
-      "realism": 0.825,
+      "realism": 0.975,
       "feel": 1.0,
       "divergence": 0.928,
       "render_qa": 1.0
@@ -191,7 +161,7 @@
     "points": {
       "contract": 10.0,
       "tabahi": 15.0,
-      "realism": 16.5,
+      "realism": 19.5,
       "feel": 20.0,
       "divergence": 9.3,
       "render_qa": 25.0

@@ -1513,7 +1513,8 @@
       "aperture": "T2.0"
     },
     "world_module": "projects/the-stick-v3/stick_world.js",
-    "world_page": "projects/the-stick-v3/page_stick.html"
+    "world_page": "projects/the-stick-v3/page_stick.html",
+    "post_module": "projects/the-stick-v3/engine_laws.js"
   },
   "actors": [
     {

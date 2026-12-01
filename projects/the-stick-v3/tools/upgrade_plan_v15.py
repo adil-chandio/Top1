@@ -586,6 +586,7 @@ def build(old: dict) -> dict:
         # the bin only in the market — props are scoped to the sets they physically exist in
         pr["scene_id"] = {"cane": None, "bin": "SC_MARKET", "chair": "SC_CLINIC"}.get(pr["name"])
     plan["render"] = dict(plan["render"], world_module="projects/the-stick-v3/stick_world.js",
+                          post_module="projects/the-stick-v3/engine_laws.js",
                           world_page="projects/the-stick-v3/page_stick.html",
                           lens_character={
         "grain": "35 mm 400T, 0.06 amplitude",
