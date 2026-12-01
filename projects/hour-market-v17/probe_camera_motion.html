@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Hour Market — camera motion probe (numbers only, no rendering)</title></head>
+<body>
+<script type="module">
+// Pure geometry probe: computes the director's camera path for every frame and
+// hands the raw numbers to the harness. No WebGL, no canvas, no frames rendered.
+import {
+  computeShotCamera,
+  buildShotsAndSeams,
+  findShotIndex,
+} from './film_hourmarket.js';
+
+const lock = await fetch('./voice-lock-hourmarket-v17.json').then((r) => r.json());
+const { shots, seams } = buildShotsAndSeams(lock);
+const total = lock.total_frames || 1080;
+const impacts = [
+  { frame: lock.shatter_f || 466, amp: 1.05, decay: 0.17, durationFrames: 26 },
+  { frame: lock.dawn_f || 771, amp: 0.42, decay: 0.26, durationFrames: 16 },
+];
+
+const rows = [];
+for (let f = 0; f < total; f++) {
+  const idx = findShotIndex(shots, f, total);
+  const c = computeShotCamera(shots, idx, f, impacts, total);
+  rows.push({
+    f,
+    shot: c.shot.id,
+    px: c.pos.x, py: c.pos.y, pz: c.pos.z,
+    lx: c.look.x, ly: c.look.y, lz: c.look.z,
+    fov: c.fov,
+    roll: c.rollRad,
+    focusDist: c.focusDist,
+    aperture: c.aperture,
+  });
+}
+window.__CAM__ = { total, fps: lock.fps || 30, shots: shots.map((s) => ({ id: s.id, f0: s.f0, f1: s.f1, dof: s.dof })), seams, rows };
+window.__CAM_READY__ = true;
+</script>
+</body></html>
