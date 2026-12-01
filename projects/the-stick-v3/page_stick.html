@@ -8,7 +8,7 @@
 <body>
 <script type="module">
 import * as THREE from 'three';
-import { buildStickWorld, SHOT_CAM, W, H } from './stick_world.js';
+import { buildStickWorld, SHOT_CAM, W, H, cameraAt, animateWorld, shotIndexAt } from './stick_world.js';
 
 const canvas = document.createElement('canvas');
 canvas.width = W; canvas.height = H;
@@ -36,9 +36,10 @@ function studioEnv() {
       new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(pw), side: THREE.DoubleSide, toneMapped: false }));
     m.position.set(...pos); m.lookAt(new THREE.Vector3(...look)); s.add(m);
   };
-  box(0xffb457, 5.0, 4, 2.5, [0.5, 4, 2], [0, 1, 0]);
-  box(0x8fbaff, 1.4, 3, 2, [-3, 2, -2], [0, 1, 0]);
-  box(0xffffff, 0.8, 2, 1, [3, 1.2, 1], [0, 1, 0]);
+  box(0xffb457, 3.4, 4, 2.5, [0.5, 4, 2], [0, 1, 0]);
+  box(0xffd9a8, 0.7, 3, 1.2, [-2.5, 1.1, 3], [0, 1, 0]);   // low warm spill off the street
+  box(0x93a7c0, 0.32, 3, 2, [-3, 2, -2], [0, 1, 0]);       // faint cold rim, no blue cast
+  box(0xffffff, 0.5, 2, 1, [3, 1.2, 1], [0, 1, 0]);
   const pm = new THREE.PMREMGenerator(renderer);
   const rt = pm.fromScene(s, 0.03, 0.1, 40);
   pm.dispose();
@@ -67,6 +68,23 @@ window.renderShot = (i) => {
   return canvas.toDataURL('image/png');
 };
 
+window.renderFrameAt = (t) => {
+  animateWorld(world, t);
+  const c = cameraAt(t);
+  const scene = world.scenes[c.sc];
+  camera.fov = fovFromMM(c.mm);
+  camera.near = c.mm >= 85 ? 0.02 : 0.05;
+  camera.far = 80;
+  camera.position.set(...c.pos);
+  camera.lookAt(new THREE.Vector3(...c.look));
+  camera.updateProjectionMatrix();
+  renderer.toneMappingExposure = c.sc === 'clinic' ? 0.72 : 1.28;
+  renderer.setRenderTarget(null);
+  renderer.render(scene, camera);
+  return canvas.toDataURL('image/jpeg', 0.94).split(',')[1];
+};
+
+window.__STICK_WORLD__ = world;
 window.__STICK_READY__ = true;
 window.__STICK_INFO__ = {
   shots: SHOT_CAM.length,
