@@ -887,7 +887,7 @@ export async function createStickParadoxWorld() {
 
   function poseCast(cast, mode, o) {
     const common = {
-      floorY: 0, timeSec: o.t ?? 0, spineLean: o.lean ?? 0.10, breathAmp: o.breath ?? 0.018,
+      floorY: 0, timeSec: o.t ?? poseTime, spineLean: o.lean ?? 0.10, breathAmp: o.breath ?? 0.018,
       fingerCurl: o.curl ?? 0.45, leftHandWorld: o.lh || null, rightHandWorld: o.rh || null,
       gazeTargetWorld: o.gaze || null, allowCrossedArms: false,
     };
@@ -906,7 +906,22 @@ export async function createStickParadoxWorld() {
     return auditActorBiomechanicsWorld(cast, mode, 0);
   }
 
-  function placeShot(shotId) {
+  // ---- per-frame temporal driver: every IK pose breathes at `poseTime`, so a still
+  // (poseTime 0) and frame 1379 of the film share the identical solver path.
+  let poseTime = 0;
+  let handOverride = null;
+
+  // Colour IS the story: B1-B3 are graded near-monochrome cold, sight arrives warm at S09.
+  const COOL = [0.93, 0.97, 1.08], WARM = [1.06, 1.0, 0.92];
+  const GRADE = {
+    S01: [0.30, COOL], S02: [0.30, COOL], S03: [0.32, COOL], S04: [0.32, COOL], S05: [0.34, COOL],
+    S06: [0.28, COOL], S07: [0.34, COOL], S08: [0.28, COOL],
+    S09: [0.66, WARM], S10: [1.0, WARM], S11: [1.0, WARM], S12: [1.0, WARM],
+    S13: [0.82, WARM], S14: [1.0, WARM], S15: [1.0, WARM], S16: [1.0, WARM],
+  };
+
+  function placeShot(shotId, tSec = 0) {
+    poseTime = tSec;
     const A = {};
     for (const s of Object.values(sets)) s.visible = false;
     cane.visible = true; dustbin.visible = false; bandage.visible = false;
@@ -1005,7 +1020,9 @@ export async function createStickParadoxWorld() {
       case 'S11': { // THE THROW: a lifetime of trust released in one arcing clang
         put('street');
         const p = V3(-0.32, 0, 0.35), yaw = 0.30;
-        A.elder = poseCast(elder, 'standing', { pos: p, yaw, rh: V3(0.42, 1.98, 0.86), lean: -0.12, curl: 0.05, gaze: V3(1.08, 0.5, 0.02) });
+        // The follow-through is frame-driven: the page feeds the releasing hand target so the
+        // arm keeps its weight after the cane leaves it instead of freezing mid-throw.
+        A.elder = poseCast(elder, 'standing', { pos: p, yaw, rh: handOverride || V3(0.42, 1.98, 0.86), lean: -0.12, curl: 0.05, gaze: V3(1.08, 0.5, 0.02) });
         setCane(V3(0.82, 1.78, 0.9), V3(0.72, 0.25, 0.98)); // detached, mid-arc
         dustbin.position.set(1.08, 0, 0.02); dustbin.visible = true;
         break;
@@ -1033,10 +1050,17 @@ export async function createStickParadoxWorld() {
         cane.visible = false; dustbin.visible = false;
         break;
       }
-      case 'S16': { // end card: the cane enthroned in the bin, one blade of dawn on worn leather
-        put('street'); elder.rig.visible = false;
-        dustbin.visible = true; dustbin.position.set(0.15, 0, -0.15);
-        setCane(V3(0.15, 0.70, -0.16), V3(0.10, 0.5, 0.58));
+      case 'S16': { // B7 the loop closes ON Frame 0: same dawn, same stance, one upright man, NO cane
+        put('street');
+        const p = V3(-0.25, 0, 0.10), yaw = 0.72;                       // the S01 tableau, exactly
+        setCane(plant(p, yaw), V3(0.06, yaw * 0.2, -0.05));             // where the stick always was
+        const grip = caneGripWorld();                                    // the grip his hand remembers
+        A.elder = poseCast(elder, 'standing', {
+          pos: p, yaw, rh: grip, lean: 0.20, curl: 0.10,
+          gaze: V3(-6.0, 2.15, -10.0),                                   // same azimuth as the blind VOID gaze, 0.45 m lower: focus, not drift
+        });
+        dustbin.visible = true; dustbin.position.set(0.92, 0, -0.44);   // tucked to the frame edge so the loop seam stays quiet
+        setCane(V3(0.92, 0.42, -0.44), V3(0.05, 0.42, 0.06));           // ...now it lives in the drum instead
         break;
       }
       default: put('street');
@@ -1050,16 +1074,6 @@ export async function createStickParadoxWorld() {
     binAO.visible = dustbin.visible;
     if (puddleRef) puddleRef.visible = (shotId === 'S05');
 
-    // ---- B1-B3: the world he has never seen is graded near-monochrome and cold.
-    // Colour arrives WITH his sight (S09 lift -> S10 onward warm), which is the script's
-    // whole point: the first thing he does with colour is throw the cane away. ----
-    const COOL = [0.93, 0.97, 1.08], WARM = [1.06, 1.0, 0.92];
-    const GRADE = {
-      S01: [0.30, COOL], S02: [0.30, COOL], S03: [0.32, COOL], S04: [0.32, COOL], S05: [0.34, COOL],
-      S06: [0.28, COOL], S07: [0.34, COOL], S08: [0.28, COOL],
-      S09: [0.66, WARM], S10: [1.0, WARM], S11: [1.0, WARM], S12: [1.0, WARM],
-      S13: [0.82, WARM], S14: [1.0, WARM], S15: [1.0, WARM], S16: [1.0, WARM],
-    };
     const [gk, gt] = GRADE[shotId] ?? [1.0, WARM];
     applyGrade(gk, gt);
 
@@ -1070,5 +1084,15 @@ export async function createStickParadoxWorld() {
     return shotAudit.current;
   }
 
-  return { scene, camera, sets, elder, doctor, cane, dustbin, bandage, motes, placeShot, getShotAudit: () => shotAudit.current };
+  return {
+    scene, camera, sets, elder, doctor, cane, dustbin, bandage, motes,
+    placeShot, getShotAudit: () => shotAudit.current,
+    // frame-driver API (used by the film renderer; the stills pipeline ignores it)
+    GRADE, COOL, WARM,
+    setGrade: (k, tint) => applyGrade(k, tint),
+    setRightHandOverride: (v) => { handOverride = v; },
+    boneWorld: (cast, bone) => boneWorld(cast, bone),
+    caneGripWorld: () => caneGripWorld(),
+    poseTime: () => poseTime,
+  };
 }

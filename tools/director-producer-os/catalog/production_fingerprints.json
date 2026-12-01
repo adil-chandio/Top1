@@ -99,6 +99,17 @@
       "hud_philosophy": "H0_PURE_CINEMA",
       "format": "9:16_short",
       "completed_date": "2026-11-29"
+    },
+    {
+      "project_id": "the-stick-paradox",
+      "channel": "monarch-edits",
+      "archetype_id": "W01_SUNLIT_DOMESTIC_MORNING",
+      "staging_topology": "lived_in_human_interior",
+      "primary_prop_anchor": "worn_handforged_wooden_walking_cane_leather_grip",
+      "palette_family": "warm_linen_terracotta_daylight",
+      "opening_hook_grammar": "FAMILIAR_OBJECT_STRANGE_BEHAVIOR",
+      "dominant_sequence_pattern": "orient_escalate_payoff",
+      "hud_philosophy": "H0_PURE_CINEMA"
     }
   ]
 }

@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "project_id": "the-stick-paradox",
+  "language": "ur",
+  "script_source": "USER SCRIPT - VERBATIM. The user dictated this line and instructed `isko change mat karo`; the display tokens below are their exact words in their exact order. Only two pronunciation spellings were normalized for the TTS engine (`1` -> `ek`, `phr` -> `phir`); no word was added, removed or reordered.",
+  "script": "1 andha insan tha jiski Zindagi me uska 1 hi sahara tha uska danda 1 stick Jo usko har jagah guide karta usko support karta uski madad karta phr 1 din uski ankhon ka ilaj hone Wala tha or woh ilaj successful bhi raha, lekin ankhen Milne ke bad us insan ne sab se pehle pata ha Kya Kiya usne sab se pehle Apne us dande ko kachre me phenk diya. Or yeh baat dande ke Liye NAHI thi.",
+  "speech_rate": 1.0,
+  "time_stretch": "none (natural 1.000x per V15 Step 3)",
+  "chunks": [
+    {
+      "id": "CH1",
+      "tts": "ek andha insan tha, jiski Zindagi me uska ek hi sahara tha, uska danda, ek stick, jo usko har jagah guide karta, usko support karta, uski madad karta.",
+      "display": "1 andha insan tha jiski Zindagi me uska 1 hi sahara tha uska danda 1 stick Jo usko har jagah guide karta usko support karta uski madad karta",
+      "beat": "B1_BLIND_DAWN_HOOK -> B2_THE_ONLY_COMPANION",
+      "t0": 0.6,
+      "gloss": "A blind man lived his whole life with one support: his stick."
+    },
+    {
+      "id": "CH2",
+      "tts": "phir ek din uski ankhon ka ilaj hone wala tha, or woh ilaj successful bhi raha.",
+      "display": "phr 1 din uski ankhon ka ilaj hone Wala tha or woh ilaj successful bhi raha",
+      "beat": "B3_THE_PROMISE_OF_LIGHT",
+      "t0": 13.4,
+      "gloss": "Then one day his eyes were going to be treated, and the treatment worked."
+    },
+    {
+      "id": "CH3A",
+      "tts": "lekin ankhen milne ke baad us insan ne sab se pehle, pata ha kya kiya usne?",
+      "display": "lekin ankhen Milne ke bad us insan ne sab se pehle pata ha Kya Kiya usne",
+      "beat": "B4_BANDAGES_CAME_OFF",
+      "t0": 20.6,
+      "gloss": "But the first thing he did after he could see - guess what?"
+    },
+    {
+      "id": "CH3B",
+      "tts": "sab se pehle apne us dande ko kachre me phenk diya.",
+      "display": "sab se pehle Apne us dande ko kachre me phenk diya",
+      "beat": "B5_THE_THROW",
+      "t0": 27.0,
+      "gloss": "He threw that very stick into the garbage."
+    },
+    {
+      "id": "CH4",
+      "tts": "or yeh baat dande ke liye nahi thi.",
+      "display": "Or yeh baat dande ke Liye NAHI thi",
+      "beat": "B6_YEH_BAAT_DANDE_KE_LIYE_NAHI_THI",
+      "t0": 33.6,
+      "gloss": "And this was never about the stick."
+    }
+  ],
+  "protected_windows": {
+    "vo_silence_s": [
+      26.2,
+      26.9
+    ],
+    "hud_free_climax_s": [
+      29.0,
+      33.0
+    ],
+    "note": "No voice inside the 0.7 s pre-throw vacuum. During 29.0-33.0 the 2D HUD chrome (tickers, shot label, telemetry) is fully suppressed so the throw reads clean; only the VO kinetic caption words and the 3D background sculptures remain."
+  },
+  "throw": {
+    "release_s": 29.5,
+    "clang_s": 29.98,
+    "note": "Direct, unhurried hurl: the arm lofts the stick for 0.48 s and the ferrule strikes the drum on the frame the audio clangs."
+  }
+}
