@@ -315,30 +315,66 @@ def remembered_proxy():
         return None
 
 
+CAPTRACKS = re.compile(r'"captionTracks":(\[.*?\])', re.S)
+
+
+def _proxy_watch(vid, hostport, timeout=8):
+    """Fetch the watch page and the json3 captions ourselves, through one proxy.
+
+    Doing it by hand instead of through the library means we own the timeout: a
+    dead proxy costs 8 seconds, not a minute."""
+    proxy = f"http://{hostport}"
+    op = urllib.request.build_opener(
+        urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
+    watch = urllib.request.Request(
+        f"https://www.youtube.com/watch?v={vid}",
+        headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
+    with op.open(watch, timeout=timeout) as r:
+        html = r.read().decode("utf-8", "replace")
+    m = CAPTRACKS.search(html)
+    if not m:
+        raise ValueError("no captionTracks")
+    tracks = json.loads(m.group(1).replace("\\u0026", "&"))
+    if not tracks:
+        raise ValueError("empty captionTracks")
+    track = next((t for t in tracks if str(t.get("languageCode", "")).startswith("en")), tracks[0])
+    url = track["baseUrl"] + "&fmt=json3"
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with op.open(req, timeout=timeout) as r:
+        data = json.loads(r.read().decode("utf-8", "replace"))
+    lines = []
+    for ev in data.get("events", []):
+        segs = ev.get("segs") or []
+        text = TAG.sub("", "".join(sg.get("utf8", "") for sg in segs)).strip()
+        if text and "start" in ev:
+            lines.append({"t": round(float(ev["start"]), 2), "text": text.replace("\n", " ")})
+    seen, clean = set(), []
+    for l in lines:
+        k = re.sub(r"\W+", "", l["text"].lower())[:40]
+        if k not in seen:
+            seen.add(k)
+            clean.append(l)
+    return clean
+
+
 def via_proxy(vid):
-    """Route the timedtext request through a public proxy: the block is on our
-    IP, so the only fix is to stop using our IP. A proxy that worked once is
-    tried first, because these lists are mostly dead."""
+    """Try the remembered proxy first, then a live-checked pool, all at once."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
     known = remembered_proxy()
-    proxies = ([known] if known else []) + [p for p in fetch_proxies(limit=12) if p != known]
-    if not proxies:
-        return None, "proxy — no list reachable"
-    tried = []
-    for hostport in proxies:
-        url = f"http://{hostport}"
-        os.environ["HTTP_PROXY"] = os.environ["HTTPS_PROXY"] = url
-        try:
-            got, detail = via_ytapi(vid)
-            if got and len(got) >= 5:
-                remember_proxy(hostport)
-                return got, f"proxy:{hostport}"
-            tried.append(hostport)
-        except Exception as e:  # noqa: BLE001
-            tried.append(f"{hostport}({_err(e)})")
-        finally:
-            os.environ.pop("HTTP_PROXY", None)
-            os.environ.pop("HTTPS_PROXY", None)
-    return None, f"proxy — {len(tried)} tried, none worked"
+    pool = ([known] if known else []) + [p for p in fetch_proxies(limit=24) if p != known]
+    failures = 0
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        futs = {ex.submit(_proxy_watch, vid, hp): hp for hp in pool[:24]}
+        for fu in as_completed(futs, timeout=90):
+            try:
+                lines = fu.result()
+            except Exception:  # noqa: BLE001
+                failures += 1
+                continue
+            if lines and len(lines) >= 5:
+                remember_proxy(futs[fu])
+                return lines, f"proxy:{futs[fu]}"
+    return None, f"proxy — {failures}/{min(len(pool),24)} answered, none with captions"
 
 
 ROUTES = [
