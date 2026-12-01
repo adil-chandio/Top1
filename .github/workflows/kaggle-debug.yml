@@ -36,6 +36,10 @@ jobs:
           REF="${{ inputs.kernel_ref }}"
           S=$(kaggle kernels status "$REF" 2>&1 || true)
           echo "::error::status: $(echo "$S" | tr '\n' ' ' | head -c 110)"
+          L=$(kaggle datasets list --mine -v 2>&1 | head -n 12)
+          echo "::error::mine: $(echo "$L" | tr '\n' '|' | head -c 380)"
+          F=$(kaggle datasets files compali/monarch-rvc-assets 2>&1 | tail -n 12)
+          echo "::error::assets-files: $(echo "$F" | tr '\n' '|' | head -c 380)"
           rm -rf /tmp/kout && mkdir -p /tmp/kout
           kaggle kernels output "$REF" -p /tmp/kout >/tmp/kout.log 2>&1 || true
           python3 - <<'PY'
@@ -54,9 +58,11 @@ jobs:
               print('::error::lines=%d' % len(lines))
               hits = [l[:160] for l in lines if pat.search(l)]
               print('::error::matches=%d' % len(hits))
-              for i, l in enumerate(hits[:14]):
+              for i, l in enumerate(hits[:2]):
                   print('::error::M%02d: %s' % (i, l))
-              for j, l in enumerate(lines[30:44]):
-                  print('::error::L%02d: %s' % (30 + j, l[:160]))
+              tree = [l[:150] for l in lines if l.startswith('INPUT-TREE')]
+              print('::error::tree=%d' % len(tree))
+              for k, l in enumerate(tree[:9]):
+                  print('::error::TREE%d: %s' % (k, l))
           PY
           exit 1

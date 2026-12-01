@@ -18,6 +18,7 @@ from pathlib import Path
 TOTAL_EPOCHS = int(os.environ.get("RVC_TOTAL_EPOCHS", "60"))
 SAVE_EVERY   = int(os.environ.get("RVC_SAVE_EVERY", "15"))
 BATCH_SIZE   = int(os.environ.get("RVC_BATCH_SIZE", "8"))
+DEVICE       = os.environ.get("RVC_DEVICE", "cuda")
 SAMPLE_RATE  = "40000"
 EXP          = "monarch-voice"
 REPO         = Path("/kaggle/working/Retrieval-based-Voice-Conversion-WebUI")
@@ -61,7 +62,7 @@ print("clean wav written, samples =", len(y))
     return WORK, None
 
 def main():
-    run("nvidia-smi")
+    run("nvidia-smi", check=False)  # absent on CPU-only images
     work, err = prepare_voice()
     if err:
         raise SystemExit(f"FATAL: {err}")
@@ -77,25 +78,33 @@ def main():
     run("python -m pip install --no-cache-dir "
         "'numpy<2' scipy soundfile librosa praat-parselmouth scikit-learn faiss-cpu "
         "ffmpeg-python 'transformers>=4.49,<5' tensorboard PyYAML tqdm")
-    os.environ["HF_HUB_DISABLE_XET"] = "1"  # xet stalls on Kaggle; use plain HTTPS
+    # Assets are PRE-STAGED in the PRIVATE dataset `monarch-rvc-assets`
+    # (bind-mounted at /kaggle/input/monarch-rvc-assets). The kernel runs with
+    # ZERO network downloads: a stalled/slow Hub connection inside the GPU
+    # session previously caused the platform to kill the session.
+    import shutil
+    # Kaggle mounts API-pushed datasets at /kaggle/input/datasets/<user>/<slug>/
+    # (legacy: /kaggle/input/<slug>/). Find it either way.
+    hits = glob.glob("/kaggle/input/**/monarch-rvc-assets/assets", recursive=True)
+    if not hits:
+        for root, dirs, files in os.walk("/kaggle/input"):
+            print("INPUT-TREE", root, dirs[:8], files[:8], flush=True)
+        raise SystemExit("FATAL: assets dataset 'monarch-rvc-assets' not mounted under /kaggle/input")
+    SRC = Path(hits[0])
+    print("assets source:", SRC, flush=True)
     assets = REPO / "assets"
-    # Use the python API: the `hf` CLI mis-parses a second --include pattern as
-    # a positional filename (v14 kernel died on 'pretrained_v2/%2A' 404).
-    # v1 'pretrained/*' is NOT downloaded — fine-tune only needs pretrained_v2.
-    run(f"""python - <<'PY'
-from huggingface_hub import snapshot_download
-common = dict(revision="main", repo_type="model")
-snapshot_download('lj1995/VoiceConversionWebUI', allow_patterns=['hubert_base/*'], local_dir='{assets}', **common)
-snapshot_download('lj1995/VoiceConversionWebUI', allow_patterns=['rmvpe.pt'], local_dir='{assets}/rmvpe', **common)
-snapshot_download('lj1995/VoiceConversionWebUI', allow_patterns=['pretrained_v2/*'], local_dir='{assets}', **common)
-snapshot_download('lj1995/VoiceConversionWebUI', allow_patterns=['mute.zip'], local_dir='{REPO}/.model-downloads', **common)
-print('assets downloaded', flush=True)
-PY""")
-    run(f"python -m zipfile -e {REPO}/.model-downloads/mute.zip {REPO}/logs")
+    shutil.copytree(SRC, assets, dirs_exist_ok=True)
+    print("assets copied:", sorted(p.name for p in assets.rglob("*"))[:40], flush=True)
+    mute_hits = glob.glob("/kaggle/input/**/monarch-rvc-assets/mute.zip", recursive=True)
+    md = REPO / ".model-downloads"
+    md.mkdir(parents=True, exist_ok=True)
+    if mute_hits:
+        shutil.copy2(mute_hits[0], md / "mute.zip")
+        run(f"python -m zipfile -e {md}/mute.zip {REPO}/logs")
 
     run(f'python train/preprocess.py "{WORK}" {SAMPLE_RATE} 4 logs/{EXP} True 3.7', cwd=REPO, env=RPY)
     run(f"python train/dataset/extract_f0.py cpu logs/{EXP} 4 rmvpe", cwd=REPO, env=RPY)
-    run(f"python train/dataset/extract_hubert_feature.py cuda 1 0 0 logs/{EXP} v2 True", cwd=REPO, env=RPY)
+    run(f"python train/dataset/extract_hubert_feature.py {DEVICE} 1 0 0 logs/{EXP} v2 True", cwd=REPO, env=RPY)
     run(f"python train/train.py -e {EXP} -sr 40k -f0 1 -bs {BATCH_SIZE} -g 0 "
         f"-te {TOTAL_EPOCHS} -se {SAVE_EVERY} "
         f"-pg assets/pretrained_v2/f0G40k.pth -pd assets/pretrained_v2/f0D40k.pth "

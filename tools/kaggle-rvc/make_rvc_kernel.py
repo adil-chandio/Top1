@@ -19,13 +19,18 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--user", required=True, help="Kaggle handle of the dataset owner")
     ap.add_argument("--slug", default="monarch-rvc-train")
-    ap.add_argument("--dataset", default="monarch-voice-data", help="private dataset slug")
+    ap.add_argument("--dataset", default="monarch-voice-data", help="private voice dataset slug")
+    ap.add_argument("--assets-dataset", default="monarch-rvc-assets", help="private pre-staged assets dataset slug")
+    ap.add_argument("--cpu", action="store_true", help="package as CPU-only kernel (no GPU quota needed)")
     ap.add_argument("--epochs", type=int, default=60)
     ap.add_argument("--save-every", type=int, default=15)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
     src = KERNEL.read_text()
+    if args.cpu:
+        src = src.replace('DEVICE       = os.environ.get("RVC_DEVICE", "cuda")',
+                          'DEVICE       = "cpu"')
     src = src.replace('TOTAL_EPOCHS = int(os.environ.get("RVC_TOTAL_EPOCHS", "60"))',
                       f'TOTAL_EPOCHS = {args.epochs}')
     src = src.replace('SAVE_EVERY   = int(os.environ.get("RVC_SAVE_EVERY", "15"))',
@@ -44,9 +49,9 @@ def main() -> int:
         "language": "python",
         "kernel_type": "script",
         "is_private": True,
-        "enable_gpu": True,
+        "enable_gpu": not args.cpu,
         "enable_internet": True,
-        "dataset_sources": [f"{args.user}/{args.dataset}"],
+        "dataset_sources": [f"{args.user}/{args.dataset}", f"{args.user}/{args.assets_dataset}"],
         "competition_sources": [],
         "kernel_sources": [],
     }

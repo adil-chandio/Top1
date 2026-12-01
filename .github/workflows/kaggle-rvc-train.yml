@@ -25,6 +25,12 @@ on:
         required: true
         default: "8"
         type: string
+      accelerator:
+        description: "gpu (fast, quota-limited) or cpu (slow, no quota)"
+        required: true
+        default: "gpu"
+        type: choice
+        options: [gpu, cpu]
 
 permissions:
   contents: write   # diagnostics commits on failure (text only, never audio)
@@ -89,6 +95,33 @@ jobs:
           COMPALI: ${{ secrets.COMPALI }}
         run: python tools/kaggle-rvc/resolve_creds.py
 
+      - name: Stage private RVC assets dataset (one-time, ~0.6 GB)
+        run: |
+          set +e
+          if kaggle datasets files compali/monarch-rvc-assets >/dev/null 2>&1; then
+            echo "assets dataset already exists - skipping upload"
+            exit 0
+          fi
+          HF=https://huggingface.co/lj1995/VoiceConversionWebUI/resolve/main
+          rm -rf /tmp/rvc-assets && mkdir -p /tmp/rvc-assets/assets/hubert_base /tmp/rvc-assets/assets/rmvpe /tmp/rvc-assets/assets/pretrained_v2
+          cd /tmp/rvc-assets || exit 1
+          curl -fL --retry 5 --retry-delay 5 -o assets/hubert_base/config.json $HF/hubert_base/config.json || exit 1
+          curl -fL --retry 5 --retry-delay 5 -o assets/hubert_base/preprocessor_config.json $HF/hubert_base/preprocessor_config.json || exit 1
+          curl -fL --retry 5 --retry-delay 5 -o assets/hubert_base/pytorch_model.bin $HF/hubert_base/pytorch_model.bin || exit 1
+          curl -fL --retry 5 --retry-delay 5 -o assets/rmvpe/rmvpe.pt $HF/rmvpe.pt || exit 1
+          curl -fL --retry 5 --retry-delay 5 -o assets/pretrained_v2/f0G40k.pth $HF/pretrained_v2/f0G40k.pth || exit 1
+          curl -fL --retry 5 --retry-delay 5 -o assets/pretrained_v2/f0D40k.pth $HF/pretrained_v2/f0D40k.pth || exit 1
+          curl -fL --retry 5 --retry-delay 5 -o mute.zip $HF/mute.zip || exit 1
+          du -sh /tmp/rvc-assets
+          printf '{"id": "%s/monarch-rvc-assets", "title": "Monarch RVC Assets", "licenses": [{"name": "CC0-1.0"}]}\n' "$KAGGLE_USERNAME" > dataset-metadata.json
+          kaggle datasets create -p /tmp/rvc-assets >/tmp/assets-create.log 2>&1; RC=$?
+          tail -n 5 /tmp/assets-create.log
+          if [ "$RC" -ne 0 ]; then
+            echo "::error::assets dataset create failed rc=$RC: $(tail -c 120 /tmp/assets-create.log | tr '\n' ' ')"
+            exit 1
+          fi
+          echo "assets dataset staged (private)"
+
       - name: Create or update the PRIVATE Kaggle dataset
         id: dataset
         run: |
@@ -99,7 +132,7 @@ jobs:
           META
           kaggle --version >>"$LOG" 2>&1
           kaggle datasets list --mine -v >>"$LOG" 2>&1 || echo "LIST_RC=$?" >>"$LOG"
-          if grep -q "monarch-voice-data" "$LOG"; then
+          if kaggle datasets files compali/monarch-voice-data >/dev/null 2>&1; then
             ACTION="version"
             kaggle datasets version -p /tmp/kds -m "auto: voice refresh" >>"$LOG" 2>&1; RC=$?
           else
@@ -119,10 +152,20 @@ jobs:
 
       - name: Package the RVC training kernel
         run: |
+          if [ "${{ inputs.accelerator }}" = "cpu" ]; then
+            SLUG="monarch-rvc-cpu-${{ github.run_number }}"
+            CPU_FLAG="--cpu"
+          else
+            SLUG="${KERNEL_SLUG_PREFIX}-${{ github.run_number }}"
+            CPU_FLAG=""
+          fi
+          echo "SLUG=$SLUG" >> "$GITHUB_ENV"
           python tools/kaggle-rvc/make_rvc_kernel.py \
             --user "$KAGGLE_USERNAME" \
-            --slug "${KERNEL_SLUG_PREFIX}-${{ github.run_number }}" \
+            --slug "$SLUG" \
             --dataset "$DATASET_SLUG" \
+            --assets-dataset monarch-rvc-assets \
+            $CPU_FLAG \
             --epochs "${{ inputs.total_epochs }}" \
             --save-every "${{ inputs.save_every }}" \
             --out /tmp/rvc-kernel
@@ -142,14 +185,16 @@ jobs:
         id: gpu
         run: |
           set +e
-          REF="${KAGGLE_USERNAME}/${KERNEL_SLUG_PREFIX}-${{ github.run_number }}"
+          REF="${KAGGLE_USERNAME}/${SLUG:-${KERNEL_SLUG_PREFIX}-${{ github.run_number }}}"
           echo "::notice::pushing ${REF}"
           OUT=$(kaggle kernels push -p /tmp/rvc-kernel 2>&1); PUSH_RC=$?
           echo "push rc=$PUSH_RC output: $OUT"
           if [ "$PUSH_RC" -ne 0 ] || echo "$OUT" | grep -qi "error"; then echo "::error::push failed rc=$PUSH_RC: $OUT"; exit 1; fi
           FIRST=$(kaggle kernels status "$REF" 2>&1 || true)
           echo "::notice::status after push: $FIRST"
-          for i in $(seq 1 210); do
+          POLL=210
+          if [ "${{ inputs.accelerator }}" = "cpu" ]; then POLL=720; fi
+          for i in $(seq 1 $POLL); do
             STATUS=$(kaggle kernels status "$REF" 2>&1 | tail -n 1)
             echo "[$(date -u +%H:%M:%S)] ${STATUS}"
             case "$STATUS" in
@@ -165,7 +210,7 @@ jobs:
             esac
             sleep 20
           done
-          echo "::error::kernel still not complete after ~70 min of polling"
+          echo "::error::kernel still not complete after polling (accelerator=${{ inputs.accelerator }})"
           exit 1
 
       - name: Report
@@ -173,7 +218,7 @@ jobs:
         run: |
           {
             echo "## RVC voice-clone run"
-            echo "Kernel: https://www.kaggle.com/code/${KAGGLE_USERNAME:-unknown}/${KERNEL_SLUG_PREFIX}-${{ github.run_number }}"
+            echo "Kernel: https://www.kaggle.com/code/${KAGGLE_USERNAME:-unknown}/${SLUG:-${KERNEL_SLUG_PREFIX}-${{ github.run_number }}}"
             echo "Status: ${{ steps.gpu.outcome }}"
             echo "Outputs (private, in the kernel's Output tab): monarch-voice-clone/weights/*.pth, indices/*.index, report.json"
             echo "Nothing voice-derived is committed to this (public) repository."
