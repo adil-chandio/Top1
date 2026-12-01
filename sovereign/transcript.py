@@ -296,10 +296,31 @@ def fetch_proxies(limit=25):
     return out
 
 
+PROXY_MEMO = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                          "data", "proxy-last.json")
+
+
+def remember_proxy(hostport):
+    try:
+        os.makedirs(os.path.dirname(PROXY_MEMO), exist_ok=True)
+        json.dump({"proxy": hostport, "at": now()}, open(PROXY_MEMO, "w"))
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def remembered_proxy():
+    try:
+        return json.load(open(PROXY_MEMO)).get("proxy")
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def via_proxy(vid):
     """Route the timedtext request through a public proxy: the block is on our
-    IP, so the only fix is to stop using our IP."""
-    proxies = fetch_proxies()
+    IP, so the only fix is to stop using our IP. A proxy that worked once is
+    tried first, because these lists are mostly dead."""
+    known = remembered_proxy()
+    proxies = ([known] if known else []) + [p for p in fetch_proxies(limit=12) if p != known]
     if not proxies:
         return None, "proxy — no list reachable"
     tried = []
@@ -309,6 +330,7 @@ def via_proxy(vid):
         try:
             got, detail = via_ytapi(vid)
             if got and len(got) >= 5:
+                remember_proxy(hostport)
                 return got, f"proxy:{hostport}"
             tried.append(hostport)
         except Exception as e:  # noqa: BLE001
