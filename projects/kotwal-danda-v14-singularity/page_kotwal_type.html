@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8"/>
+<title>Kotwal — typography pass</title>
+<style>
+  html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js" } }
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+
+const params = new URLSearchParams(location.search);
+const W = parseInt(params.get('w') || '1080', 10);
+const H = parseInt(params.get('h') || '1920', 10);
+
+const canvas = document.createElement('canvas');
+canvas.width = W; canvas.height = H;
+document.body.appendChild(canvas);
+const ctx = canvas.getContext('2d');
+
+const lock = await fetch('/projects/kotwal-danda-v14-singularity/voice-lock-kotwal-v14.json')
+  .then(r => r.json());
+
+// SDK font loader points at a vite dev path; not available under this server.
+// System stack it is — the film's type is Roman Urdu, no Arabic shaping needed.
+
+// Which words get set in type. Not all 71 — the ones the film is arguing about.
+const EMPHASIS = new Set([
+  'andha', 'sahara', 'danda', 'stick', 'guarantee',
+  'ilaj', 'kaamyab', 'aankhen', 'pehle', 'kachre', 'phenk', 'baat', 'nahi',
+]);
+
+// Group tokens per line so a line's words can be laid out as one block.
+const LINES = {};
+for (const t of lock.word_tokens) {
+  (LINES[t.line_id] ||= []).push(t);
+}
+
+function lineProgress(lineId, tSec) {
+  const L = LINES[lineId];
+  if (!L || !L.length) return null;
+  const t0 = L[0].t0, t1 = L[L.length - 1].t1;
+  if (tSec < t0 - 0.06 || tSec > t1 + 0.52) return null;
+  return { L, t0, t1 };
+}
+
+function drawWord(tok, emphasis, alpha, lift) {
+  const size = emphasis ? 74 : 52;
+  const weight = emphasis ? 700 : 500;
+  ctx.font = `${weight} ${size}px "Inter", "Montserrat", system-ui, sans-serif`;
+  ctx.fillStyle = emphasis
+    ? `rgba(255,214,140,${alpha})`
+    : `rgba(226,232,240,${alpha * 0.78})`;
+  ctx.shadowColor = 'rgba(0,0,0,0.85)';
+  ctx.shadowBlur = emphasis ? 26 : 16;
+  ctx.shadowOffsetY = 4;
+  ctx.fillText(tok.w, tok.x, tok.y + lift);
+}
+
+window.drawTypeFrame = (tSec) => {
+  ctx.clearRect(0, 0, W, H);
+
+  // One line at a time. Never two. This is a 9:16 frame, not a slide.
+  let active = null;
+  for (const id of Object.keys(LINES)) {
+    const p = lineProgress(id, tSec);
+    if (p) { active = p; break; }
+  }
+  if (!active) return false;
+
+  const { L, t0, t1 } = active;
+  const span = Math.max(0.001, t1 - t0);
+
+  // Lay the line out at the BOTTOM SAFE AREA — 9:16 loses everything above
+  // 78% to platform chrome, so type lives at 0.72-0.82 of frame height.
+  const baseY = H * 0.795;
+  const maxW = W * 0.86;
+
+  // First pass: measure at base sizes to find a scale that fits.
+  let totalW = 0;
+  const metrics = L.map((tok) => {
+    const emph = EMPHASIS.has(tok.w.replace(/[.,?]/g, '').toLowerCase());
+    const size = emph ? 74 : 52;
+    ctx.font = `${emph ? 700 : 500} ${size}px "Inter","Montserrat",system-ui,sans-serif`;
+    const w = ctx.measureText(tok.w).width;
+    totalW += w + 26;
+    return { tok, emph, size, w };
+  });
+  const scale = Math.min(1.0, maxW / Math.max(1, totalW));
+
+  // Second pass: place, and stagger each word in on its own syllable.
+  let x = (W - totalW * scale) * 0.5;
+  ctx.save();
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  for (const m of metrics) {
+    const appear = THREE.MathUtils.clamp((tSec - m.tok.t0) / 0.16, 0, 1);
+    const out = THREE.MathUtils.clamp((tSec - (t1 - 0.28)) / 0.28, 0, 1);
+    const a = appear * (1 - out);
+    if (a > 0.01) {
+      const lift = (1 - appear) * 16;
+      ctx.save();
+      ctx.translate(x, baseY);
+      ctx.scale(scale, scale);
+      drawWord({ ...m.tok, x: 0, y: 0 }, m.emph, a, lift);
+      ctx.restore();
+    }
+    x += (m.w + 26) * scale;
+  }
+  ctx.restore();
+
+  // A hairline under the line, drawing left to right with the speech.
+  const prog = THREE.MathUtils.clamp((tSec - t0) / span, 0, 1);
+  const yLine = baseY + 26;
+  const wLine = totalW * scale;
+  const x0 = (W - wLine) * 0.5;
+  ctx.strokeStyle = `rgba(255,183,3,${0.42 * (1 - THREE.MathUtils.clamp((tSec - (t1 - 0.2)) / 0.2, 0, 1))})`;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x0, yLine);
+  ctx.lineTo(x0 + wLine * prog, yLine);
+  ctx.stroke();
+  return true;
+};
+
+window.TYPE_READY = true;
+console.log('[type] ready', Object.keys(LINES).length, 'lines');
+</script>
+</body>
+</html>
