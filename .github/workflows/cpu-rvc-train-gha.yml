@@ -84,7 +84,7 @@ jobs:
             python -m pip install --disable-pip-version-check -q torch
           python -m pip install --disable-pip-version-check -q \
             'numpy<2' scipy soundfile librosa praat-parselmouth scikit-learn faiss-cpu \
-            ffmpeg-python av 'transformers>=4.49,<5' tensorboard PyYAML tqdm
+            ffmpeg-python av 'transformers>=4.49,<5' tensorboard PyYAML tqdm matplotlib pillow
 
       - name: Clone RVC source
         run: |
@@ -102,6 +102,18 @@ jobs:
         run: |
           find /tmp/rvc -path /tmp/rvc/.git -prune -o -type d -print0 | xargs -r -0 -I{} touch {}/__init__.py
           mkdir -p /tmp/rvc/assets/weights /tmp/rvc/assets/indices
+          # upstream DataLoader spawns 4 workers with persistent_workers + prefetch 8;
+          # for ~18 training clips that is pure overhead and a memory multiplier killed by CI runners.
+          python3 - <<'PY'
+          path = '/tmp/rvc/train/train.py'
+          src = open(path).read()
+          src = src.replace('        num_workers=4,\n', '        num_workers=0,\n')
+          src = src.replace('        pin_memory=True,\n', '        pin_memory=False,\n')
+          src = src.replace('        persistent_workers=True,\n', '')
+          src = src.replace('        prefetch_factor=8,\n', '')
+          open(path, 'w').write(src)
+          print('dataloader patched: num_workers=0, pin_memory=False')
+          PY
           python3 - <<'PY'
           path = '/tmp/rvc/train/train.py'
           src = open(path).read()
@@ -199,7 +211,8 @@ jobs:
         run: |
           set -o pipefail
           cd /tmp/rvc
-          if ! python -m train.train -e ${{ env.EXP }} -sr 40k -f0 1 \
+          free -m | head -3
+          if ! PYTHONUNBUFFERED=1 PYTHONFAULTHANDLER=1 python -m train.train -e ${{ env.EXP }} -sr 40k -f0 1 \
             -bs ${{ inputs.batch_size }} -g 0 \
             -te ${{ inputs.total_epochs }} -se ${{ inputs.save_every }} \
             -pg assets/pretrained_v2/f0G40k.pth -pd assets/pretrained_v2/f0D40k.pth \
