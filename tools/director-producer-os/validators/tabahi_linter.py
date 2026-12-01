@@ -25,7 +25,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "director-producer-os"))
 
 from v3 import (  # noqa: E402
-    audit_assets, audit_dna, audit_layout, audit_render_contract, audit_retention,
+    audit_assets, audit_density, audit_dna, audit_layout, audit_render_contract, audit_retention,
 )
 from v3.creative_dna import DEFAULT_FLOOR, load_fingerprints  # noqa: E402
 
@@ -35,6 +35,7 @@ GREEN, RED, YELLOW, DIM, RESET = "\033[32m", "\033[31m", "\033[33m", "\033[2m", 
 def run(plan: dict, floor: float = DEFAULT_FLOOR, fingerprints=None):
     reports = [
         audit_retention(plan),
+        audit_density(plan),
         audit_render_contract(plan),
         audit_assets(plan),
         audit_layout(plan),

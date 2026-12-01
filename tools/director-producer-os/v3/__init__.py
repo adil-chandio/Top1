@@ -12,10 +12,11 @@ gate every film before production spend.
 """
 
 from .psychology_v3 import audit_retention, Report, Check
+from .cinema_density import audit_density
 from .physical_v3 import audit_render_contract, audit_assets, audit_layout
 from .creative_dna import audit_dna, genome_from_plan, divergence
 
 __all__ = [
     "audit_retention", "audit_render_contract", "audit_assets", "audit_layout",
-    "audit_dna", "genome_from_plan", "divergence", "Report", "Check",
+    "audit_density", "audit_dna", "genome_from_plan", "divergence", "Report", "Check",
 ]

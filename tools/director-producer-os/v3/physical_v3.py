@@ -199,7 +199,9 @@ def audit_layout(plan: dict) -> Report:
     for i in range(len(props)):
         for j in range(i + 1, len(props)):
             a, b = props[i], props[j]
-            if a.get("contact_with") and b.get("name") in (a.get("contact_with") or []):
+            contact = ((a.get("name") in (b.get("contact_with") or [])) or
+                       (b.get("name") in (a.get("contact_with") or [])))
+            if contact:
                 continue
             if _aabb_overlap(a["aabb"], b["aabb"]):
                 overlaps += 1

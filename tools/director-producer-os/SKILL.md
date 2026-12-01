@@ -49,14 +49,17 @@ Whenever the user gives **any** script or topic in a new chat, translate every s
    ```bash
    python3 tools/director-producer-os/validators/tabahi_linter.py projects/<slug>/director-plan.json
    ```
-   The gate audits 29 declared decisions across five blocks: `psychology_v3.retention`
+   The gate audits 56 checks across six blocks: `psychology_v3.retention`
    (hook archetype + first-frame action, cut cadence, micro-hooks, open loops, on-screen
    text velocity, payoff window, loop resolution, dead air), `physical_v3.render_contract`
    (anti-aliasing, soft + contact shadows, tone curve, sRGB piecewise encode, environment),
    `physical_v3.assets` (rigged, textured, subsurface body; eye refraction; hair cards;
    blendshape range; prop surface maps and variants), `physical_v3.layout`
    (no interpenetration, nothing floats, camera never inside geometry) and `creative_dna`
-   (all eight genome axes, anti-clone floor, signature frame, physical metaphor).
+   (all eight genome axes, anti-clone floor, signature frame, physical metaphor) and
+   `cinema_density` (the no-dead-second law: every second of runtime must carry an event
+   that is not a caption, no gap over 1.2 s without an event, and the hero prop must change
+   physical state at least every 6 s).
    A plan that has not declared a decision **fails** that decision — silence is not a pass.
 
    ```bash

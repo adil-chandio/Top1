@@ -17,8 +17,8 @@ sys.path.insert(0, str(ROOT / "tools" / "director-producer-os"))
 sys.path.insert(0, str(ROOT / "tools" / "director-producer-os" / "validators"))
 
 from v3 import (  # noqa: E402
-    audit_assets, audit_dna, audit_layout, audit_render_contract, audit_retention, divergence,
-    genome_from_plan,
+    audit_assets, audit_density, audit_dna, audit_layout, audit_render_contract, audit_retention,
+    divergence, genome_from_plan,
 )
 
 
@@ -186,6 +186,49 @@ class TestCreativeDNA(unittest.TestCase):
         plan.pop("signature_frame")
         rep = audit_dna(plan, [], floor=0.65)
         self.assertIn("dna.signature_frame", {c.id for c in rep.failures})
+
+
+class TestCinemaDensity(unittest.TestCase):
+    def test_dead_seconds_are_caught(self):
+        plan = cinema_plan()
+        plan["hero_prop"] = {"name": "jar"}
+        plan["event_ledger"] = [{"t": 0.5, "kind": "visual", "what": "jar catches the key light"},
+                                {"t": 2.0, "kind": "sonic", "what": "glass tick"}]
+        rep = audit_density(plan)
+        ids = {c.id for c in rep.failures}
+        self.assertIn("density.no_dead_seconds", ids)
+
+    def test_text_only_seconds_are_caught(self):
+        plan = cinema_plan()
+        plan["hero_prop"] = {"name": "jar"}
+        plan["duration_s"] = 4.0
+        plan["event_ledger"] = [
+            {"t": 0.2 + i * 0.9, "kind": "text", "what": "a caption lands"} for i in range(4)
+        ] + [{"t": 0.0, "kind": "physical", "what": "jar rocks on the shelf"}]
+        rep = audit_density(plan)
+        self.assertIn("density.no_text_only_seconds", {c.id for c in rep.failures})
+
+    def test_hero_that_never_changes_is_caught(self):
+        plan = cinema_plan()
+        plan["hero_prop"] = {"name": "jar"}
+        plan["duration_s"] = 12.0
+        plan["event_ledger"] = [{"t": i * 0.5, "kind": "sonic", "what": "room tone tick"}
+                                for i in range(24)] + \
+                               [{"t": 0.0, "kind": "physical", "what": "jar sits still"}]
+        rep = audit_density(plan)
+        self.assertIn("density.hero_state_changes", {c.id for c in rep.failures})
+
+    def test_clean_ledger_passes(self):
+        plan = cinema_plan()
+        plan["hero_prop"] = {"name": "jar"}
+        plan["duration_s"] = 6.0
+        plan["event_ledger"] = []
+        for i in range(12):
+            t = round(i * 0.5, 2)
+            kind = "physical" if i % 2 == 0 else "sonic"
+            what = "jar turns on the shelf" if kind == "physical" else "glass tick under the voice"
+            plan["event_ledger"].append({"t": t, "kind": kind, "what": what})
+        self.assertTrue(audit_density(plan).ok, [c.id for c in audit_density(plan).failures])
 
 
 class TestShippedPlan(unittest.TestCase):
