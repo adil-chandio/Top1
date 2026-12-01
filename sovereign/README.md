@@ -34,6 +34,8 @@ sovereign/
   proof.py                     claim -> DOI -> retraction status (OpenAlex/Crossref)
   novelty.py                   clone distance without a model (idea + format axes)
   signals.py                   free signals: channel RSS, real demand, crowd skips
+  fetch.py                     transcripts + thumbnails via yt-dlp (no key, no quota)
+  llm.py                       reasoning layer probe (GitHub Models), off unless alive
   judge.py                     adversarial tests; a constant that fails it does not ship
   teardown.py                  forensic reverse-engineering of any transcript
   curiosity.py                 the curiosity optimum (information-density band)
