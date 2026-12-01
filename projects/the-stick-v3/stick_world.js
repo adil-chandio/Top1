@@ -217,6 +217,22 @@ function buildDark() {
   rim.position.set(-0.55, 0.55, 0.75);
   rim.target.position.set(0, 0.02, 0);
   scene.add(rim, rim.target);
+  // the gold ripple the tap leaves on the wet stone — the film's graphic signature
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(0.11, 0.0032, 8, 72),
+    new THREE.MeshBasicMaterial({
+      color: 0xd9a13b, transparent: true, opacity: 0.0,
+      blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
+    })
+  );
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = 0.003;
+  scene.add(ring);
+  const ring2 = ring.clone();
+  ring2.material = ring.material.clone();
+  scene.add(ring2);
+  scene.userData.darkRing = ring;
+  scene.userData.darkRing2 = ring2;
   scene.userData.darkCane = cane;
   return scene;
 }
@@ -279,6 +295,16 @@ export function animateWorld(world, t) {
   const p = (t - a) / (b - a);
 
   // --- the dark-scene cane: two taps, the hero sound of the film
+  const dk = world.scenes.dark?.userData;
+  if (dk?.darkRing) {
+    const period = 1.3;
+    const ph = (t % period) / period;
+    const k = ph < 0.72 ? ph / 0.72 : 0;
+    dk.darkRing.scale.setScalar(0.55 + k * 4.2);
+    dk.darkRing.material.opacity = 0.95 * (1 - k) * (1 - k);
+    dk.darkRing2.scale.setScalar(0.35 + Math.max(0, k - 0.35) * 5.0);
+    dk.darkRing2.material.opacity = k > 0.35 ? 0.7 * (1 - (k - 0.35) / 0.65) : 0;
+  }
   const dc = world.scenes.dark?.userData?.darkCane;
   if (dc) {
     const period = 1.3;
