@@ -1,5 +1,9 @@
 name: Kaggle — re-stage RVC assets dataset (one-shot, manual)
 
+# Kaggle's CLI silently DROPPED the raw assets/ folder (only mute.zip was
+# ingested, auto-extracted). Upload ONE store-only zip instead — Kaggle
+# auto-extracts zip uploads, which is proven by mute.zip -> mute/.
+
 on:
   workflow_dispatch:
     inputs:
@@ -24,42 +28,45 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install Kaggle CLI
-        run: python -m pip install --disable-pip-version-check -q -U kaggle six requests
+      - name: Install Kaggle CLI + zip
+        run: python -m pip install --disable-pip-version-check -q -U kaggle six requests && sudo apt-get update -qq && sudo apt-get install -y -qq zip >/dev/null
       - name: Resolve Kaggle credential (COMPALI)
         env:
           COMPALI: ${{ secrets.COMPALI }}
         run: python tools/kaggle-rvc/resolve_creds.py
-      - name: Delete + re-download + recreate + verify
+      - name: Delete + download + zip + recreate + verify
         run: |
           set +e
           if [ "${{ inputs.confirm }}" != "RESTAGE" ]; then
             echo "::error::confirm must be RESTAGE"; exit 1
           fi
           kaggle datasets delete compali/monarch-rvc-assets --yes >/tmp/del.log 2>&1
-          echo "::error::delete rc=$? out: $(tail -c 60 /tmp/del.log | tr '\n' ' ')"
+          echo "::error::delete rc=$?"
           HF=https://huggingface.co/lj1995/VoiceConversionWebUI/resolve/main
-          rm -rf /tmp/rvc-assets && mkdir -p /tmp/rvc-assets/assets/hubert_base /tmp/rvc-assets/assets/rmvpe /tmp/rvc-assets/assets/pretrained_v2
-          cd /tmp/rvc-assets || exit 1
+          rm -rf /tmp/rvc-src /tmp/rvc-bundle && mkdir -p /tmp/rvc-src/assets/hubert_base /tmp/rvc-src/assets/rmvpe /tmp/rvc-src/assets/pretrained_v2
+          cd /tmp/rvc-src || exit 1
           for f in hubert_base/config.json hubert_base/preprocessor_config.json hubert_base/pytorch_model.bin rmvpe/rmvpe.pt pretrained_v2/f0G40k.pth pretrained_v2/f0D40k.pth; do
-            n=$(basename "$f")
             src="$f"; [ "$f" = "rmvpe/rmvpe.pt" ] && src="rmvpe.pt"
             curl -fL --retry 5 --retry-delay 5 -o "assets/$f" "$HF/$src"
             echo "::error::dl $f rc=$? size=$(stat -c%s assets/$f 2>/dev/null || echo 0)"
           done
-          curl -fL --retry 5 --retry-delay 5 -o mute.zip "$HF/mute.zip"
-          echo "::error::dl mute.zip rc=$? size=$(stat -c%s mute.zip)"
-          printf '{"id": "%s/monarch-rvc-assets", "title": "Monarch RVC Assets", "licenses": [{"name": "CC0-1.0"}]}\n' "$KAGGLE_USERNAME" > dataset-metadata.json
-          kaggle datasets create -p /tmp/rvc-assets >/tmp/create.log 2>&1; RC=$?
-          echo "::error::create rc=$RC out: $(tail -c 150 /tmp/create.log | tr '\n' ' ')"
+          mkdir -p /tmp/rvc-bundle
+          cd /tmp/rvc-src/assets && zip -0 -q -r /tmp/rvc-bundle/assets-bundle.zip . && cd /tmp/rvc-src && zip -0 -q /tmp/rvc-bundle/assets-bundle.zip mute.zip 2>/dev/null; curl -fL --retry 5 --retry-delay 5 -o /tmp/rvc-bundle/mute-src.zip "$HF/mute.zip"
+          cd /tmp/rvc-bundle && rm -f assets-bundle.zip && zip -0 -q -r assets-bundle.zip /tmp/rvc-src/assets >/dev/null 2>&1; ls -la /tmp/rvc-bundle
+          mkdir -p /tmp/rvc-bundle && cp /tmp/rvc-bundle/mute-src.zip /tmp/rvc-bundle/mute.zip 2>/dev/null
+          # final bundle: one zip with assets/ tree, plus mute.zip next to it
+          rm -f /tmp/bundle2 && mkdir -p /tmp/bundle2 && mv /tmp/rvc-bundle/assets-bundle.zip /tmp/bundle2/ && mv /tmp/rvc-bundle/mute.zip /tmp/bundle2/ 2>/dev/null
+          printf '{"id": "%s/monarch-rvc-assets", "title": "Monarch RVC Assets", "licenses": [{"name": "CC0-1.0"}]}\n' "$KAGGLE_USERNAME" > /tmp/bundle2/dataset-metadata.json
+          kaggle datasets create -p /tmp/bundle2 >/tmp/create.log 2>&1; RC=$?
+          echo "::error::create rc=$RC out: $(tail -c 300 /tmp/create.log | tr '\n' ' ')"
           if [ "$RC" -ne 0 ]; then echo "::error::CREATE FAILED"; exit 1; fi
-          sleep 45
+          sleep 60
           kaggle datasets files compali/monarch-rvc-assets >/tmp/files.log 2>&1; FRC=$?
           echo "::error::files rc=$FRC table-lines=$(wc -l </tmp/files.log)"
           python3 - <<'PY'
           import pathlib
           t = pathlib.Path('/tmp/files.log').read_text()
-          for pat in ['assets/hubert_base/pytorch_model.bin', 'assets/rmvpe/rmvpe.pt', 'assets/pretrained_v2/f0G40k.pth', 'assets/pretrained_v2/f0D40k.pth', 'hubert_base/config.json', 'mute.zip']:
+          for pat in ['pytorch_model.bin', 'rmvpe.pt', 'f0G40k.pth', 'f0D40k.pth', 'hubert_base', 'pretrained_v2', 'mute/0_gt_wavs']:
               print('::error::have %s: %s' % (pat, 'YES' if pat in t else 'NO'))
           PY
           exit 1
