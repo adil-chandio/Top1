@@ -90,3 +90,30 @@ Nothing voice-derived is ever committed here (`/voice/` and raw audio gitignored
   (pre-zip-fix). Retrain dispatched with zip-bundle publish (run 46688920289).
 - Temp Drive mp3 `1tN3-hhlkGEgaEt3Zb0HvRkdgfrOLNLse` RETAINED until the private
   dataset is verified GREEN with real weights.
+
+## FINAL — Dec 1, ~19:00 UTC: VERIFIED DELIVERED (private)
+- Runner train run **46688920289**: ALL steps green. Train (CPU, single-process)
+  ~60 epochs in ~72 min; f0(rmvpe) -> HuBERT(v2, 768-d) -> train -> faiss index.
+- Publish: payload zipped (`monarch-voice-clone.zip`, auto-extracted) with payload
+  gate pth=6 index=1; publish log annotated; job green.
+- Verifier run **46701076264**: `kaggle datasets files compali/monarch-voice-clone`
+  confirms private dataset now holds:
+  - weights/monarch-voice.pth (55,220,487) — final export
+  - weights/monarch-voice_e15_s60.pth, _e30_s120.pth, _e45_s180.pth, _e60_s240.pth
+    (55,224,xxx) — per-save exports
+  - weights/G_2333333.pth (438,158,755) — full checkpoint (latest)
+  - indices/monarch-voice_added_IVF79_Flat_nprobe_1_monarch-voice_v2.index (9,779,139)
+  - config.json (1,628), report.json (477, status=complete)
+  Total ~700 MB across 9 files. NOTHING committed to this public repo;
+  weights live ONLY in the private Kaggle dataset.
+- Temp Drive transport mp3 `1tN3-hhlkGEgaEt3Zb0HvRkdgfrOLNLse` PERMANENTLY DELETED
+  (verified green run + private dataset verification first).
+- PRs merged this phase: #63 restage v1, #64 restage v2 (zip), #65 runner-CPU
+  train v1, #66 filelist/config bootstrap, #67 PyAV + annotated stage logs,
+  #68 python -m invocation (circular import), #69 verifier, #70 single-process
+  CPU patch + artifact gates, #71 unbuffered logs + workers=0 + matplotlib,
+  #72 zip-bundle publish + fail-loud verifier.
+- Known inert issue: pre16 publish dropped the weights folder (silent) — fixed in #72;
+  stale tiny "config.json" at dataset root (1,628 B) from the earlier publish is
+  harmless; zip-extracted payload carries its own config.json.
+- Kaggle public GPU/CPU sessions: still reclaimed by platform; not used.
