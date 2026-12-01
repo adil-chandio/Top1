@@ -198,7 +198,10 @@ def analyse(d):
 
     syll = _syl(full)
     syll_rate = round(syll / dur, 2) if dur else None
-    breaths = re.split(r"[,;:—–()]|\.\s|\!\s|\?\s", full)
+    # lines are cue units — a voice actor breathes at line boundaries even when
+    # the caption carries no punctuation, so join with a pause marker first.
+    breaths = re.split(r"[,;:—–()]|\.\s|\!\s|\?\s",
+                       " ; ".join(l["text"] for l in d["lines"]))
     breath_words = max((len(b.split()) for b in breaths if b.strip()), default=0)
     bad_numbers = sorted(set(re.findall(r"\b\d{5,}\b|\b\d+\.\d{3,}\b", full)))
     readaloud = {

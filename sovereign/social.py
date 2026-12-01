@@ -137,9 +137,9 @@ def cmd_scan(a):
     with open(path, "w") as fh:
         json.dump(out, fh, indent=1)
     print(f"\n{len(rows)} row(s) -> {path}")
-    if failures and not rows:
-        return 2
-    return 0 if rows else 1
+    # An empty scan is a real answer, not an error (README honesty rule 4).
+    # Exit 2 only when the instrument itself was unusable.
+    return 2 if (failures and not rows) else 0
 
 
 def main(argv=None):

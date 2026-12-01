@@ -69,7 +69,7 @@ jobs:
       - name: Record the mission
         run: |
           mkdir -p sovereign/missions
-          cat > sovereign/missions/$(date -u +%F)-${{ github.event.inputs.niche }}.json <<JSON
+          cat > sovereign/missions/$(date -u +%F-%H%M%S)-${{ github.event.inputs.niche }}.json <<JSON
           {
             "activated_at": "$(date -u +%FT%TZ)",
             "activated_by": "${{ github.actor }}",

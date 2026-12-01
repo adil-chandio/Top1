@@ -1,70 +1,112 @@
 {
- "kind": "clickmodel-v0-ridge",
- "trained_at": "2026-12-01T14:56:09Z",
- "features": [
-  "contrast",
-  "bright",
-  "saturation",
-  "colour",
-  "edges",
-  "near_white",
-  "aspect",
-  "t_words",
-  "t_chars",
-  "t_question",
-  "t_digit",
-  "t_caps"
- ],
+ "kind": "clickmodel-v0.5-ridge",
+ "trained_at": "2026-12-01T15:46:29Z",
  "label": "log2(outlier = views / channel_median)",
- "weights": [
-  7.31444,
-  0.63931,
-  -0.08533,
-  -0.89,
-  -0.24904,
-  0.54523,
-  -0.89769,
-  0.0,
-  0.30049,
-  1.0196,
-  0.0,
-  -0.5597,
-  0.14162
- ],
- "mean": [
-  52.725,
-  85.2875,
-  0.32288,
-  34.6375,
-  6.62625,
-  4.375,
-  1.778,
-  8.625,
-  52.0,
-  0.0,
-  0.25,
-  0.17275
- ],
- "std": [
-  4.97462,
-  30.20954,
-  0.13363,
-  16.83567,
-  5.9153,
-  3.59157,
-  1.0,
-  1.49478,
-  13.87444,
-  1.0,
-  0.43301,
-  0.08275
- ],
- "n_train": 8,
- "n_dropped": 0,
- "loocv": {
-  "r_loocv": 0.277,
-  "rmse_loocv": 2.709,
-  "r2_loocv": -0.367
+ "warning": "cohort models \u2014 descriptive rankings of OUR options, not general CTR predictors. Every score must still clear curiosity.py + safety vetoes.",
+ "thumb_model": {
+  "features": [
+   "contrast",
+   "bright",
+   "saturation",
+   "colour",
+   "edges",
+   "near_white",
+   "aspect",
+   "t_words",
+   "t_chars",
+   "t_question",
+   "t_digit",
+   "t_caps"
+  ],
+  "label": "log2(outlier = views / channel_median)",
+  "weights": [
+   7.31444,
+   0.63931,
+   -0.08533,
+   -0.89,
+   -0.24904,
+   0.54523,
+   -0.89769,
+   0.0,
+   0.30049,
+   1.0196,
+   0.0,
+   -0.5597,
+   0.14162
+  ],
+  "mean": [
+   52.725,
+   85.2875,
+   0.32288,
+   34.6375,
+   6.62625,
+   4.375,
+   1.778,
+   8.625,
+   52.0,
+   0.0,
+   0.25,
+   0.17275
+  ],
+  "std": [
+   4.97462,
+   30.20954,
+   0.13363,
+   16.83567,
+   5.9153,
+   3.59157,
+   1.0,
+   1.49478,
+   13.87444,
+   1.0,
+   0.43301,
+   0.08275
+  ],
+  "n_train": 8,
+  "n_dropped": 0,
+  "loocv": {
+   "r_loocv": 0.277,
+   "rmse_loocv": 2.709,
+   "r2_loocv": -0.367
+  }
  },
- "warning": "n=8 \u2014 descriptive fit on our own cohort, not a general CTR model. Every score must still clear curiosity.py + safety vetoes."
+ "title_model": {
+  "features": [
+   "t_words",
+   "t_chars",
+   "t_question",
+   "t_digit",
+   "t_caps"
+  ],
+  "label": "log2(outlier = views / channel_median)",
+  "weights": [
+   6.82059,
+   -0.66414,
+   0.95407,
+   0.0,
+   -1.63485,
+   -0.40243
+  ],
+  "mean": [
+   10.08333,
+   58.5,
+   0.0,
+   0.41667,
+   0.17292
+  ],
+  "std": [
+   3.68462,
+   17.59498,
+   1.0,
+   0.49301,
+   0.09311
+  ],
+  "n_train": 12,
+  "n_dropped": 80,
+  "loocv": {
+   "r_loocv": 0.479,
+   "rmse_loocv": 2.323,
+   "r2_loocv": 0.151
+  }
+ }
 }

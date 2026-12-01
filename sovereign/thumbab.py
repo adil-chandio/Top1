@@ -141,20 +141,48 @@ def cmd_report(a):
     return 0 if d["verdict"] == "winner" else 1
 
 
+def get_access_token():
+    """OAuth owner token for thumbnails.set. Three routes, in order:
+
+    1. YT_ACCESS_TOKEN                    — already have a bearer token
+    2. YT_REFRESH_TOKEN + YT_CLIENT_ID    — exchange a refresh token for a fresh
+       + YT_CLIENT_SECRET                    bearer (the CI-friendly route)
+    3. nothing                            — refuse; never fake a rotation
+    """
+    tok = (os.environ.get("YT_ACCESS_TOKEN") or "").strip()
+    if tok:
+        return tok
+    rid = (os.environ.get("YT_CLIENT_ID") or "").strip()
+    rsec = (os.environ.get("YT_CLIENT_SECRET") or "").strip()
+    ref = (os.environ.get("YT_REFRESH_TOKEN") or "").strip()
+    if rid and rsec and ref:
+        data = urllib.parse.urlencode({
+            "client_id": rid, "client_secret": rsec,
+            "refresh_token": ref, "grant_type": "refresh_token",
+        }).encode()
+        req = urllib.request.Request("https://oauth2.googleapis.com/token", data=data)
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r).get("access_token", "")
+        except Exception:
+            return ""
+    return ""
+
+
 def cmd_rotate(a):
     """Live rotation: thumbnails.set needs an OAuth owner token, never an API key."""
-    token = (os.environ.get("YT_ACCESS_TOKEN") or "").strip()
     try:
         with open(a.plan) as fh:
             plan = json.load(fh)
     except Exception as e:
         print(f"error: cannot read plan: {e}", file=sys.stderr)
         return 2
+    token = get_access_token()
     if not token:
-        print("rotate needs YT_ACCESS_TOKEN (OAuth owner token — thumbnails.set "
-              "refuses API keys). Create an OAuth client for the channel, then either "
-              "export YT_ACCESS_TOKEN or run with --step after a refresh-token flow.",
-              file=sys.stderr)
+        print("rotate needs OAuth owner credentials. Either export YT_ACCESS_TOKEN, "
+              "or set YT_REFRESH_TOKEN + YT_CLIENT_ID + YT_CLIENT_SECRET (a refresh "
+              "token from the channel's OAuth client — CI-friendly). thumbnails.set "
+              "refuses plain API keys.", file=sys.stderr)
         return 2
     step = a.step
     variants = plan.get("variants") or []

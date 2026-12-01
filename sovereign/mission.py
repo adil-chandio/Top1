@@ -305,7 +305,9 @@ def stage4(st, mdir):
 
     r = subprocess.run([sys.executable, os.path.join(mshell, "teardown.py"), draft, "--json"],
                        capture_output=True, text=True)
-    if r.returncode != 0:
+    # teardown exits 0 = clean, 1 = weak opening (fixes required — still a full
+    # analysis), 2 = bad input. Only 2 means "could not read".
+    if r.returncode == 2 or not r.stdout.strip():
         return 1, ["teardown.py could not read the draft: " + r.stderr.strip()[:160]], []
     td = json.loads(r.stdout)
 
@@ -378,10 +380,12 @@ def stage4(st, mdir):
     jpath = os.path.join(mdir, "s4-audit.json")
     json.dump(report, open(jpath, "w"), indent=1)
 
+    twist_str = (f"{td['twist']['at_ratio']*100:.0f}%"
+                 if td['twist'].get('at_ratio') is not None else "none")
     lines = ["# S4 audit — the machine's read of the draft", "",
              f"format: **{fmt}** · {td['duration_s']}s · {td['words']} words · {td['wpm']} wpm · "
              f"ASL {td['asl']} · longest {td['longest_sentence']} · "
-             f"twist {td['twist']['at_ratio']*100:.0f}% · loop {td['loop_overlap']:.2f}", "",
+             f"twist {twist_str} · loop {td['loop_overlap']:.2f}", "",
              "| gate | result |", "|---|---|"]
     lines += [f"| {k} | {'PASS' if v else 'FAIL'} |" for k, v in checks.items()]
     if claims_info:
@@ -441,8 +445,10 @@ def stage5(st, mdir):
     for i, (t0, txt) in enumerate(lines, 1):
         L.append(f"{i}. {'' if t0 is None else f'{t0:>5.1f}s  '}{txt}")
     L += ["", f"_{td['teardown']['duration_s']}s · {td['teardown']['words']} words · "
-              f"ASL {td['teardown']['asl']} · twist {td['teardown']['twist']['at_ratio']*100:.0f}% · "
-              f"loop {td['teardown']['loop_overlap']:.2f}_", "",
+              f"ASL {td['teardown']['asl']} · twist "
+              + (f"{td['teardown']['twist']['at_ratio']*100:.0f}%"
+                 if td['teardown']['twist'].get('at_ratio') is not None else "none")
+              + f" · loop {td['teardown']['loop_overlap']:.2f}_", "",
           "gates: " + ("all pass" if td["pass"] else "FAILING — " +
                        ", ".join(k for k, v in td["checks"].items() if not v)), "",
           "## 5 · production (S5)", "",

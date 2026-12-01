@@ -105,7 +105,7 @@ def cmd_calibrate(con, a):
     n = len(rows)
     if n == 0:
         print("no scored missions yet — calibration needs outcomes, not intentions")
-        return 1
+        return 0
     brier = sum((p - y) ** 2 for _, p, y, _ in rows) / n
     hits = sum(y for _, _, y, _ in rows)
     print()
@@ -126,7 +126,8 @@ def cmd_calibrate(con, a):
     if n < MIN_N:
         print(f"  ! n={n} < {MIN_N}: this is a hint, not a verdict. Keep recording.")
     print()
-    return 0 if n >= MIN_N else 1
+    # healthy run with sparse data is still a healthy run (exit-code doctrine)
+    return 0
 
 
 def cmd_list(con, a):
