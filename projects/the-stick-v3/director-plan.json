@@ -1,0 +1,1238 @@
+{
+  "schema_version": "3.0.0",
+  "project_id": "the-stick-v3",
+  "channel": "monarch-edits",
+  "format": "9:16_short",
+  "fps": 30,
+  "duration_s": 42.0,
+  "producer_brief": {
+    "one_sentence_premise": "A blind man's cane guides him everywhere until the day his sight returns, and the first thing he does is throw it in the bin.",
+    "metaphor": "the cane is the person who carried you while you could not walk alone, and what you do with them when you can",
+    "why_it_stops_the_scroll": "the first two seconds are a cane tapping in pure black - you cannot place the sound and you cannot look away"
+  },
+  "hook": {
+    "archetype": "curiosity_gap",
+    "t_end": 2.6,
+    "opens_on_title_card": false,
+    "first_frame_action": "a white cane tip taps wet stone in total darkness, then lifts and vanishes",
+    "promise_made_to_viewer": "you will find out whose cane this is"
+  },
+  "signature_frame": {
+    "description": "the cane alone on the clinic chair in a sodium rim light while the man walks out of frame without it",
+    "t": 31.2
+  },
+  "dramaturgy": {
+    "narrative_mode": "REVEAL_PIVOT",
+    "beats": [
+      {
+        "beat_id": "B1_THE_TAP",
+        "t0": 0.0,
+        "t1": 11.0,
+        "intensity_0_to_100": 58,
+        "dominant_emotion": "disorientation",
+        "viewer_knows": "a blind man and his cane"
+      },
+      {
+        "beat_id": "B2_THE_DEPENDENCE",
+        "t0": 11.0,
+        "t1": 19.0,
+        "intensity_0_to_100": 74,
+        "dominant_emotion": "tenderness for an object",
+        "viewer_knows": "the cane has saved him more than once"
+      },
+      {
+        "beat_id": "B3_THE_CURE",
+        "t0": 19.0,
+        "t1": 30.0,
+        "intensity_0_to_100": 92,
+        "dominant_emotion": "hope, at its most dangerous",
+        "viewer_knows": "the treatment is working"
+      },
+      {
+        "beat_id": "B4_THE_BIN",
+        "t0": 30.0,
+        "t1": 40.2,
+        "intensity_0_to_100": 100,
+        "dominant_emotion": "shock at our own ingratitude",
+        "viewer_knows": "what he did first"
+      },
+      {
+        "beat_id": "B5_THE_TAP",
+        "t0": 40.2,
+        "t1": 42.0,
+        "intensity_0_to_100": 80,
+        "dominant_emotion": "the question the film leaves open",
+        "viewer_knows": "the cane is still tapping somewhere"
+      }
+    ],
+    "motifs": [
+      "cane as the person who carried you",
+      "sodium light as memory",
+      "the bin as forgetting"
+    ],
+    "see_hide_pairs": [
+      {
+        "id": "P1",
+        "see": "a cane tapping",
+        "hide": "whose cane and why it matters",
+        "reveal": "it is the only thing that ever guided him"
+      },
+      {
+        "id": "P2",
+        "see": "the cure succeed",
+        "hide": "what he will do first",
+        "reveal": "he throws the cane away"
+      }
+    ]
+  },
+  "micro_hooks": [
+    {
+      "t": 5.0,
+      "what": "the cane saves him from a drain"
+    },
+    {
+      "t": 13.6,
+      "what": "the ferrule is worn flat - years"
+    },
+    {
+      "t": 21.8,
+      "what": "the cane waits alone"
+    },
+    {
+      "t": 27.2,
+      "what": "his eyes open"
+    },
+    {
+      "t": 35.4,
+      "what": "he stops at a bin"
+    }
+  ],
+  "open_loops": [
+    {
+      "opened_t": 0.0,
+      "closed_t": 38.0,
+      "question": "whose cane is this"
+    },
+    {
+      "opened_t": 27.2,
+      "closed_t": 40.8,
+      "question": "what will he do first"
+    }
+  ],
+  "payoff": {
+    "t": 38.0,
+    "what": "the cane falls into the bin - the thing that saved him, discarded first"
+  },
+  "loop_resolves_to_opening": true,
+  "text_beats": [
+    {
+      "t": 1.4,
+      "text": "line_1"
+    },
+    {
+      "t": 3.35,
+      "text": "line_2"
+    },
+    {
+      "t": 5.3,
+      "text": "line_3"
+    },
+    {
+      "t": 7.25,
+      "text": "line_4"
+    },
+    {
+      "t": 9.2,
+      "text": "line_5"
+    },
+    {
+      "t": 11.15,
+      "text": "line_6"
+    },
+    {
+      "t": 13.1,
+      "text": "line_7"
+    },
+    {
+      "t": 15.05,
+      "text": "line_8"
+    },
+    {
+      "t": 17.0,
+      "text": "line_9"
+    },
+    {
+      "t": 18.95,
+      "text": "line_10"
+    },
+    {
+      "t": 20.9,
+      "text": "line_11"
+    },
+    {
+      "t": 22.85,
+      "text": "line_12"
+    },
+    {
+      "t": 24.8,
+      "text": "line_13"
+    },
+    {
+      "t": 26.75,
+      "text": "line_14"
+    },
+    {
+      "t": 28.7,
+      "text": "line_15"
+    },
+    {
+      "t": 30.65,
+      "text": "line_16"
+    },
+    {
+      "t": 32.6,
+      "text": "line_17"
+    },
+    {
+      "t": 34.55,
+      "text": "line_18"
+    },
+    {
+      "t": 36.5,
+      "text": "line_19"
+    },
+    {
+      "t": 38.45,
+      "text": "line_20"
+    },
+    {
+      "t": 40.4,
+      "text": "line_21"
+    }
+  ],
+  "silence_windows": [
+    {
+      "t0": 26.6,
+      "t1": 26.9,
+      "designed": true,
+      "why": "vacuum before sight returns"
+    }
+  ],
+  "hero_prop": {
+    "name": "cane",
+    "states": [
+      "tapping_dark",
+      "in_hand",
+      "folded",
+      "leaning_alone",
+      "in_fist",
+      "in_bin"
+    ]
+  },
+  "event_ledger": [
+    {
+      "t": 0.0,
+      "kind": "sonic",
+      "what": "cane tip strikes wet stone, hard, dry"
+    },
+    {
+      "t": 0.45,
+      "kind": "visual",
+      "what": "the tip lifts and vanishes into black"
+    },
+    {
+      "t": 1.1,
+      "kind": "sonic",
+      "what": "a second tap, closer, closer"
+    },
+    {
+      "t": 1.7,
+      "kind": "visual",
+      "what": "water shivers in the reflection of a sodium lamp"
+    },
+    {
+      "t": 2.2,
+      "kind": "sonic",
+      "what": "breath enters under the taps"
+    },
+    {
+      "t": 2.6,
+      "kind": "visual",
+      "what": "cut wide: a man shape walks the aisle"
+    },
+    {
+      "t": 3.1,
+      "kind": "physical",
+      "what": "cane sweeps left, finds the shelf edge"
+    },
+    {
+      "t": 3.7,
+      "kind": "sonic",
+      "what": "shelf tin rings under the tip"
+    },
+    {
+      "t": 4.3,
+      "kind": "visual",
+      "what": "his shoulders take the shape of the aisle"
+    },
+    {
+      "t": 4.9,
+      "kind": "physical",
+      "what": "cane taps a stool leg and he steps around it"
+    },
+    {
+      "t": 5.4,
+      "kind": "visual",
+      "what": "cut to his eyes, clouded, no focus"
+    },
+    {
+      "t": 5.9,
+      "kind": "sonic",
+      "what": "ambient market murmur drops under the taps"
+    },
+    {
+      "t": 6.4,
+      "kind": "physical",
+      "what": "cane finds the step edge and stops him"
+    },
+    {
+      "t": 7.0,
+      "kind": "visual",
+      "what": "his foot hangs over the edge, then withdraws"
+    },
+    {
+      "t": 7.6,
+      "kind": "sonic",
+      "what": "a dry swallow"
+    },
+    {
+      "t": 8.2,
+      "kind": "camera",
+      "what": "high angle reveals the open drain ahead"
+    },
+    {
+      "t": 8.6,
+      "kind": "physical",
+      "what": "cane tests the drain lip twice, steady"
+    },
+    {
+      "t": 9.1,
+      "kind": "sonic",
+      "what": "metal grate clink, panned left"
+    },
+    {
+      "t": 9.7,
+      "kind": "visual",
+      "what": "his body shifts weight back"
+    },
+    {
+      "t": 10.3,
+      "kind": "sonic",
+      "what": "distant scooter horn, ignored"
+    },
+    {
+      "t": 11.0,
+      "kind": "visual",
+      "what": "cut to his hand on the handle"
+    },
+    {
+      "t": 11.6,
+      "kind": "physical",
+      "what": "his thumb presses the worn groove in the cane handle"
+    },
+    {
+      "t": 12.2,
+      "kind": "visual",
+      "what": "the cane's shaft catches the sodium key"
+    },
+    {
+      "t": 12.8,
+      "kind": "sonic",
+      "what": "dry leather creak of his grip"
+    },
+    {
+      "t": 13.6,
+      "kind": "visual",
+      "what": "cut to the ferrule, flat and grooved"
+    },
+    {
+      "t": 14.2,
+      "kind": "physical",
+      "what": "the cane ferrule rolls half a turn on stone"
+    },
+    {
+      "t": 14.8,
+      "kind": "sonic",
+      "what": "scrape, low, close-mic"
+    },
+    {
+      "t": 15.4,
+      "kind": "visual",
+      "what": "dust in the lamplight above the tip"
+    },
+    {
+      "t": 16.0,
+      "kind": "sonic",
+      "what": "a door hinge, clinic, cold"
+    },
+    {
+      "t": 16.4,
+      "kind": "visual",
+      "what": "cut to the clinic doorway"
+    },
+    {
+      "t": 17.0,
+      "kind": "physical",
+      "what": "the cane folds under his arm, held tight"
+    },
+    {
+      "t": 17.6,
+      "kind": "sonic",
+      "what": "voices behind glass, muffled"
+    },
+    {
+      "t": 18.2,
+      "kind": "visual",
+      "what": "the doctor's hand appears at his elbow"
+    },
+    {
+      "t": 18.6,
+      "kind": "physical",
+      "what": "his grip tightens before he lets go"
+    },
+    {
+      "t": 19.0,
+      "kind": "visual",
+      "what": "cut to gauze unspooling"
+    },
+    {
+      "t": 19.6,
+      "kind": "sonic",
+      "what": "scissors snip, twice"
+    },
+    {
+      "t": 20.2,
+      "kind": "visual",
+      "what": "his jaw sets under the bandage"
+    },
+    {
+      "t": 20.8,
+      "kind": "physical",
+      "what": "the cane leans against the chair, alone"
+    },
+    {
+      "t": 21.4,
+      "kind": "sonic",
+      "what": "the room tone thins to a hiss"
+    },
+    {
+      "t": 21.8,
+      "kind": "visual",
+      "what": "cut to the cane on the chair, sodium rim"
+    },
+    {
+      "t": 22.4,
+      "kind": "physical",
+      "what": "the cane slides a centimetre, unsupported"
+    },
+    {
+      "t": 23.0,
+      "kind": "sonic",
+      "what": "a clock second hand, loud"
+    },
+    {
+      "t": 23.6,
+      "kind": "visual",
+      "what": "his hands clench on the armrests"
+    },
+    {
+      "t": 24.4,
+      "kind": "visual",
+      "what": "cut to fingers at the gauze edge"
+    },
+    {
+      "t": 25.0,
+      "kind": "sonic",
+      "what": "breath held, no release"
+    },
+    {
+      "t": 25.6,
+      "kind": "physical",
+      "what": "the gauze lifts one millimetre"
+    },
+    {
+      "t": 26.2,
+      "kind": "visual",
+      "what": "a sliver of light crosses his pupil"
+    },
+    {
+      "t": 26.6,
+      "kind": "sonic",
+      "what": "designed vacuum: everything stops for 300 ms"
+    },
+    {
+      "t": 27.2,
+      "kind": "physical",
+      "what": "his eyes open and take the light"
+    },
+    {
+      "t": 27.8,
+      "kind": "visual",
+      "what": "the room floods, overexposed for two frames"
+    },
+    {
+      "t": 28.4,
+      "kind": "sonic",
+      "what": "first breath out, ragged"
+    },
+    {
+      "t": 29.0,
+      "kind": "visual",
+      "what": "tears break and run"
+    },
+    {
+      "t": 29.6,
+      "kind": "sonic",
+      "what": "a chair leg scrapes as he stands"
+    },
+    {
+      "t": 30.0,
+      "kind": "physical",
+      "what": "he stands without reaching for the cane"
+    },
+    {
+      "t": 30.6,
+      "kind": "camera",
+      "what": "crane up as he walks out"
+    },
+    {
+      "t": 31.2,
+      "kind": "visual",
+      "what": "the cane stays leaning on the chair"
+    },
+    {
+      "t": 31.9,
+      "kind": "sonic",
+      "what": "door closes; the cane is alone with the room"
+    },
+    {
+      "t": 32.6,
+      "kind": "visual",
+      "what": "cut to the street, upright, hands free"
+    },
+    {
+      "t": 33.2,
+      "kind": "physical",
+      "what": "he steps off a kerb without testing it"
+    },
+    {
+      "t": 33.8,
+      "kind": "sonic",
+      "what": "traffic swells, no fear in the mix"
+    },
+    {
+      "t": 34.4,
+      "kind": "visual",
+      "what": "he looks up at the buildings, first time"
+    },
+    {
+      "t": 35.0,
+      "kind": "sonic",
+      "what": "footsteps change rhythm"
+    },
+    {
+      "t": 35.4,
+      "kind": "visual",
+      "what": "cut to his face: a bin ahead"
+    },
+    {
+      "t": 36.0,
+      "kind": "physical",
+      "what": "his fist locks on the cane shaft"
+    },
+    {
+      "t": 36.6,
+      "kind": "sonic",
+      "what": "the cane's joints creak as it is gripped"
+    },
+    {
+      "t": 37.2,
+      "kind": "visual",
+      "what": "his knuckles whiten"
+    },
+    {
+      "t": 37.8,
+      "kind": "sonic",
+      "what": "a single held note, no music, room only"
+    },
+    {
+      "t": 38.0,
+      "kind": "physical",
+      "what": "the cane leaves his hand and falls into the bin"
+    },
+    {
+      "t": 38.6,
+      "kind": "sonic",
+      "what": "hollow clatter, lid slam"
+    },
+    {
+      "t": 39.2,
+      "kind": "visual",
+      "what": "the bin lid settles"
+    },
+    {
+      "t": 39.8,
+      "kind": "sonic",
+      "what": "footsteps walk away, unhurried"
+    },
+    {
+      "t": 40.2,
+      "kind": "visual",
+      "what": "cut to black, then the cane's tip"
+    },
+    {
+      "t": 40.8,
+      "kind": "physical",
+      "what": "the cane tip taps once in the dark"
+    },
+    {
+      "t": 41.4,
+      "kind": "sonic",
+      "what": "the same tap from frame one, same pitch"
+    },
+    {
+      "t": 41.8,
+      "kind": "visual",
+      "what": "the tap stops; the frame holds"
+    },
+    {
+      "t": 23.9,
+      "kind": "physical",
+      "what": "the cane leans, untouched, on the chair"
+    },
+    {
+      "t": 25.3,
+      "kind": "physical",
+      "what": "the cane's ferrule sweats condensation on the tile"
+    },
+    {
+      "t": 26.3,
+      "kind": "visual",
+      "what": "the cane is the only object still in focus"
+    },
+    {
+      "t": 28.6,
+      "kind": "physical",
+      "what": "the cane slips a centimetre down the chair arm"
+    },
+    {
+      "t": 29.2,
+      "kind": "sonic",
+      "what": "the cane's shaft ticks against the frame"
+    },
+    {
+      "t": 31.6,
+      "kind": "physical",
+      "what": "the cane stays on the chair as he passes it"
+    },
+    {
+      "t": 33.6,
+      "kind": "visual",
+      "what": "his free hand stays open, no cane to hold"
+    },
+    {
+      "t": 34.8,
+      "kind": "sonic",
+      "what": "the cane is out of earshot; the mix widens"
+    },
+    {
+      "t": 36.9,
+      "kind": "physical",
+      "what": "the cane is dragged out of the coat, in his fist"
+    },
+    {
+      "t": 39.6,
+      "kind": "visual",
+      "what": "the bin lid rocks once and settles"
+    },
+    {
+      "t": 41.0,
+      "kind": "sonic",
+      "what": "reverb tail collapses into the loop point"
+    },
+    {
+      "t": 41.6,
+      "kind": "visual",
+      "what": "the frame holds on black for four frames"
+    },
+    {
+      "t": 7.9,
+      "kind": "sonic",
+      "what": "a market vendor calls, ignored"
+    },
+    {
+      "t": 12.6,
+      "kind": "visual",
+      "what": "his breath fogs in the sodium light"
+    },
+    {
+      "t": 18.9,
+      "kind": "sonic",
+      "what": "the door clicks shut behind him"
+    },
+    {
+      "t": 24.6,
+      "kind": "sonic",
+      "what": "gauze whispers as it peels"
+    },
+    {
+      "t": 32.1,
+      "kind": "visual",
+      "what": "the clinic light spills onto the street"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "t0": 0.0,
+      "t1": 2.6,
+      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "lens_mm_equiv": 85,
+      "shot_size": "ECU",
+      "camera_angle": "eye_level",
+      "move": "static",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.45,
+        "z": 2.4
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.3,
+        "z": 0.0
+      },
+      "start_frame_desc": "a white cane tip taps wet stone in total darkness",
+      "dramatic_purpose": "a white cane tip taps wet stone in total darkness",
+      "motivation": "the cane is the only thing that ever answered him"
+    },
+    {
+      "id": "S02",
+      "t0": 2.6,
+      "t1": 5.4,
+      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "lens_mm_equiv": 35,
+      "shot_size": "MS",
+      "camera_angle": "low_angle",
+      "move": "slow_push",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.45,
+        "z": 2.4
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.3,
+        "z": 0.0
+      },
+      "start_frame_desc": "the blind man walks a market aisle, cane sweeping ahead",
+      "dramatic_purpose": "the blind man walks a market aisle, cane sweeping ahead",
+      "motivation": "the cane is the only thing that ever answered him"
+    },
+    {
+      "id": "S03",
+      "t0": 5.4,
+      "t1": 8.2,
+      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "lens_mm_equiv": 85,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "move": "handheld_drift",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.45,
+        "z": 2.4
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.3,
+        "z": 0.0
+      },
+      "start_frame_desc": "his clouded eyes, unblinking; the cane finds a step edge",
+      "dramatic_purpose": "his clouded eyes, unblinking; the cane finds a step edge",
+      "motivation": "the cane is the only thing that ever answered him"
+    },
+    {
+      "id": "S04",
+      "t0": 8.2,
+      "t1": 11.0,
+      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "lens_mm_equiv": 35,
+      "shot_size": "WS",
+      "camera_angle": "high_angle",
+      "move": "tracking",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.45,
+        "z": 2.4
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.3,
+        "z": 0.0
+      },
+      "start_frame_desc": "cane stops him one pace before an open drain",
+      "dramatic_purpose": "cane stops him one pace before an open drain",
+      "motivation": "the cane is the only thing that ever answered him"
+    },
+    {
+      "id": "S05",
+      "t0": 11.0,
+      "t1": 13.6,
+      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "lens_mm_equiv": 50,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "move": "static",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.45,
+        "z": 2.4
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.3,
+        "z": 0.0
+      },
+      "start_frame_desc": "his hand closes on the cane handle, thumb worn into it",
+      "dramatic_purpose": "his hand closes on the cane handle, thumb worn into it",
+      "motivation": "the cane is the only thing that ever answered him"
+    },
+    {
+      "id": "S06",
+      "t0": 13.6,
+      "t1": 16.4,
+      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "lens_mm_equiv": 85,
+      "shot_size": "ECU",
+      "camera_angle": "eye_level",
+      "move": "slow_push",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.45,
+        "z": 2.4
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.3,
+        "z": 0.0
+      },
+      "start_frame_desc": "the cane's ferrule, grooved flat from years of use",
+      "dramatic_purpose": "the cane's ferrule, grooved flat from years of use",
+      "motivation": "the cane is the only thing that ever answered him"
+    },
+    {
+      "id": "S07",
+      "t0": 16.4,
+      "t1": 19.0,
+      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "lens_mm_equiv": 50,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "move": "dolly_in",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.45,
+        "z": 2.4
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.3,
+        "z": 0.0
+      },
+      "start_frame_desc": "a clinic doorway; a doctor's hand guides him inside",
+      "dramatic_purpose": "a clinic doorway; a doctor's hand guides him inside",
+      "motivation": "the cane is the only thing that ever answered him"
+    },
+    {
+      "id": "S08",
+      "t0": 19.0,
+      "t1": 21.8,
+      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "lens_mm_equiv": 85,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "move": "static",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.45,
+        "z": 2.4
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.3,
+        "z": 0.0
+      },
+      "start_frame_desc": "gauze unspooling over his eyes, scissors glint",
+      "dramatic_purpose": "gauze unspooling over his eyes, scissors glint",
+      "motivation": "the cane is the only thing that ever answered him"
+    },
+    {
+      "id": "S09",
+      "t0": 21.8,
+      "t1": 24.4,
+      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "lens_mm_equiv": 35,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "move": "static",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.45,
+        "z": 2.4
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.3,
+        "z": 0.0
+      },
+      "start_frame_desc": "the cane leans alone against the clinic chair",
+      "dramatic_purpose": "the cane leans alone against the clinic chair",
+      "motivation": "the cane is the only thing that ever answered him"
+    },
+    {
+      "id": "S10",
+      "t0": 24.4,
+      "t1": 27.2,
+      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "lens_mm_equiv": 85,
+      "shot_size": "ECU",
+      "camera_angle": "eye_level",
+      "move": "slow_push",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.45,
+        "z": 2.4
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.3,
+        "z": 0.0
+      },
+      "start_frame_desc": "fingers lift the last gauze edge; a sliver of light",
+      "dramatic_purpose": "fingers lift the last gauze edge; a sliver of light",
+      "motivation": "the cane is the only thing that ever answered him"
+    },
+    {
+      "id": "S11",
+      "t0": 27.2,
+      "t1": 30.0,
+      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "lens_mm_equiv": 50,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "move": "handheld_drift",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.45,
+        "z": 2.4
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.3,
+        "z": 0.0
+      },
+      "start_frame_desc": "his eyes open; the room floods; tears break loose",
+      "dramatic_purpose": "his eyes open; the room floods; tears break loose",
+      "motivation": "the cane is the only thing that ever answered him"
+    },
+    {
+      "id": "S12",
+      "t0": 30.0,
+      "t1": 32.6,
+      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "lens_mm_equiv": 35,
+      "shot_size": "WS",
+      "camera_angle": "high_angle",
+      "move": "crane_up",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.45,
+        "z": 2.4
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.3,
+        "z": 0.0
+      },
+      "start_frame_desc": "he stands and walks out, the cane left leaning",
+      "dramatic_purpose": "he stands and walks out, the cane left leaning",
+      "motivation": "the cane is the only thing that ever answered him"
+    },
+    {
+      "id": "S13",
+      "t0": 32.6,
+      "t1": 35.4,
+      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "lens_mm_equiv": 50,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "move": "tracking",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.45,
+        "z": 2.4
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.3,
+        "z": 0.0
+      },
+      "start_frame_desc": "he crosses the street upright, no cane, hands free",
+      "dramatic_purpose": "he crosses the street upright, no cane, hands free",
+      "motivation": "the cane is the only thing that ever answered him"
+    },
+    {
+      "id": "S14",
+      "t0": 35.4,
+      "t1": 38.0,
+      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "lens_mm_equiv": 85,
+      "shot_size": "CU",
+      "camera_angle": "low_angle",
+      "move": "push_in",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.45,
+        "z": 2.4
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.3,
+        "z": 0.0
+      },
+      "start_frame_desc": "he stops at a bin, the cane in his fist",
+      "dramatic_purpose": "he stops at a bin, the cane in his fist",
+      "motivation": "the cane is the only thing that ever answered him"
+    },
+    {
+      "id": "S15",
+      "t0": 38.0,
+      "t1": 40.2,
+      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "lens_mm_equiv": 35,
+      "shot_size": "WS",
+      "camera_angle": "high_angle",
+      "move": "static",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.45,
+        "z": 2.4
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.3,
+        "z": 0.0
+      },
+      "start_frame_desc": "the cane falls into the bin; the lid closes",
+      "dramatic_purpose": "the cane falls into the bin; the lid closes",
+      "motivation": "the cane is the only thing that ever answered him"
+    },
+    {
+      "id": "S16",
+      "t0": 40.2,
+      "t1": 42.0,
+      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "lens_mm_equiv": 85,
+      "shot_size": "ECU",
+      "camera_angle": "eye_level",
+      "move": "static",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.45,
+        "z": 2.4
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.3,
+        "z": 0.0
+      },
+      "start_frame_desc": "in the dark again, the cane's tip taps once and stops",
+      "dramatic_purpose": "in the dark again, the cane's tip taps once and stops",
+      "motivation": "the cane is the only thing that ever answered him"
+    }
+  ],
+  "render": {
+    "antialiasing": "fxaa",
+    "shadow_map": "pcfsoft",
+    "contact_shadows": true,
+    "tone_curve": "agx",
+    "encode": "srgb_piecewise",
+    "environment": {
+      "key": "sodium_night",
+      "intensity": 1.0
+    },
+    "resolution": "1080x1920"
+  },
+  "actors": [
+    {
+      "name": "the_man",
+      "rigged": true,
+      "textures": [
+        "albedo",
+        "normal",
+        "roughness"
+      ],
+      "skin": {
+        "subsurface": true
+      },
+      "eyes": {
+        "model": "cornea",
+        "refraction": true,
+        "wetness": true
+      },
+      "hair": {
+        "type": "cards"
+      },
+      "blendshapes": 52
+    },
+    {
+      "name": "the_doctor",
+      "rigged": true,
+      "textures": [
+        "albedo",
+        "normal",
+        "roughness"
+      ],
+      "skin": {
+        "subsurface": true
+      },
+      "eyes": {
+        "model": "cornea",
+        "refraction": true
+      },
+      "hair": {
+        "type": "cards"
+      },
+      "blendshapes": 52
+    }
+  ],
+  "props": [
+    {
+      "name": "cane",
+      "maps": [
+        "normal",
+        "roughness",
+        "ao"
+      ],
+      "variants": 3,
+      "rests_on": "floor",
+      "contact_with": [
+        "floor",
+        "chair",
+        "bin"
+      ],
+      "aabb": {
+        "min": [
+          -0.05,
+          0.0,
+          -0.05
+        ],
+        "max": [
+          0.05,
+          1.4,
+          0.05
+        ]
+      }
+    },
+    {
+      "name": "chair",
+      "maps": [
+        "normal",
+        "roughness"
+      ],
+      "variants": 3,
+      "rests_on": "floor",
+      "contact_with": [
+        "floor"
+      ],
+      "aabb": {
+        "min": [
+          -0.35,
+          0.0,
+          -0.35
+        ],
+        "max": [
+          0.35,
+          1.0,
+          0.35
+        ]
+      }
+    },
+    {
+      "name": "bin",
+      "maps": [
+        "normal",
+        "roughness"
+      ],
+      "variants": 3,
+      "rests_on": "floor",
+      "contact_with": [
+        "floor"
+      ],
+      "aabb": {
+        "min": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          1.5,
+          0.9,
+          0.5
+        ]
+      }
+    }
+  ],
+  "creative_dna": {
+    "palette": [
+      "#05060a",
+      "#c9d3dd",
+      "#e0b072",
+      "#f2f4f7"
+    ],
+    "light": {
+      "key": "sodium_street_area",
+      "ratio": "12:1",
+      "kelvin": 2100,
+      "source_story": "one sodium lamp per frame, nothing else"
+    },
+    "texture": [
+      "wet_stone",
+      "cotton_kurta",
+      "gauze",
+      "brushed_aluminium"
+    ],
+    "motion": [
+      "slow_push",
+      "handheld_drift",
+      "tracking",
+      "crane_up",
+      "static"
+    ],
+    "sound": {
+      "foley": [
+        "cane_tip",
+        "scissors",
+        "gauze",
+        "bin"
+      ],
+      "silence": "designed_vacuum",
+      "music": "none"
+    },
+    "type": [
+      "condensed_slab",
+      "mono_numerals"
+    ],
+    "metaphor": "the cane is the person who carried you"
+  }
+}
