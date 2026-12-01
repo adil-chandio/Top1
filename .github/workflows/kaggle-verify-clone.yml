@@ -1,0 +1,40 @@
+name: Kaggle — verify private clone dataset (read-only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-verify-clone
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Kaggle CLI
+        run: python -m pip install --disable-pip-version-check -q -U kaggle six requests
+      - name: Resolve Kaggle credential (COMPALI)
+        env:
+          COMPALI: ${{ secrets.COMPALI }}
+        run: python tools/kaggle-rvc/resolve_creds.py
+      - name: Inspect private dataset
+        run: |
+          set +e
+          kaggle datasets files compali/monarch-voice-clone > /tmp/files.txt 2>&1; echo "files rc=$?"
+          cat /tmp/files.txt
+          rm -rf /tmp/vfy && mkdir -p /tmp/vfy
+          kaggle datasets download compali/monarch-voice-clone -p /tmp/vfy --unzip >/tmp/dl.log 2>&1; echo "download rc=$?"
+          tail -n 3 /tmp/dl.log
+          echo "::error::verify :: listing:"
+          find /tmp/vfy -type f -printf '%P %s bytes\n' | sort | sed 's/^/::error::verify:: /'
+          echo "::error::verify :: report.json:"
+          cat /tmp/vfy/report.json 2>/dev/null | sed 's/^/::error::verify:: /' | head -n 40
+          exit 0
