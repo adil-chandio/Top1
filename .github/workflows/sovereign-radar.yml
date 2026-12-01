@@ -111,6 +111,7 @@ jobs:
         if: github.event.inputs.capture_mode != 'none'
         env:
           YT_COOKIES: ${{ secrets.YT_COOKIES }}
+          SOVEREIGN_BRIDGE_URL: ${{ secrets.SOVEREIGN_BRIDGE_URL }}
         run: |
           set +e
           pip install --quiet yt-dlp youtube-transcript-api

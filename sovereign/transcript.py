@@ -401,7 +401,38 @@ def via_proxy(vid):
     return None, f"proxy — {tried}/{min(len(pool), 20)} tried, none returned captions"
 
 
+def via_bridge(vid):
+    """The owner's own bridge (Supabase edge fn or Google Apps Script).
+
+    Its IP faces YouTube instead of ours — the one route the datacenter
+    bot-wall cannot see. Activated by exporting SOVEREIGN_BRIDGE_URL
+    (the full /exec or /functions URL including ?key=).
+    """
+    base = (os.environ.get("SOVEREIGN_BRIDGE_URL") or "").strip()
+    if not base:
+        cfg = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           "bridge", "bridge-url.txt")
+        try:
+            with open(cfg) as fh:
+                base = fh.read().strip()
+        except OSError:
+            base = ""
+    if not base:
+        return None, "bridge — SOVEREIGN_BRIDGE_URL not set and no bridge/bridge-url.txt"
+    sep = "&" if "?" in base else "?"
+    try:
+        data = get(f"{base}{sep}action=captions&video={vid}", as_json=True)
+        lines = [{"t": round(float(l["t"]), 2), "text": str(l["text"]).strip()}
+                 for l in (data.get("lines") or []) if l.get("text")]
+        if lines:
+            return lines, f"bridge:{data.get('source') or 'unknown'}"
+        return None, f"bridge — empty ({data.get('error') or data.get('source') or 'no lines'})"
+    except Exception as e:  # noqa: BLE001
+        return None, f"bridge — {_err(e)}"
+
+
 ROUTES = [
+    ("bridge", via_bridge),
     ("proxy", via_proxy),
     ("tactiq", via_tactiq),
     ("notegpt", via_notegpt),
