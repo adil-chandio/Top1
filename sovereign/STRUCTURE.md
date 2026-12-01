@@ -83,6 +83,31 @@ of public proxies — returned real auto-captions.
 **The finding that decided the film:** four channels, four different sizes, and not
 one of them returns to its opening line. Loop overlap 0.00 across the board.
 
+### S2, second pass — the evergreen eight
+
+A second pull, 1095 days deep, found **91 videos and 8 that are both 365+ days old and
+10× their channel's baseline**. Those are the ones that keep winning without a feed
+behind them. All eight transcripts captured; all eight thumbnails downloaded.
+
+| outlier | length | wpm | twist | **loop** | what the script actually opens with |
+|---:|---:|---:|---:|---:|---|
+| 1356× | 600 s | 52 | 56% | 0.00 | *A man, while photographing the snowy scenery, discovered a frozen little puppy.* |
+| 583× | 23 s | 254 | 93% | 0.00 | *this father and son found a fish Frozen in the ice* |
+| 490× | 34 s | 186 | none | 0.09 | *in the middle of a frozen lake you might see a crocodile* |
+| 386× | 29 s | 208 | 61% | 0.00 | *What's the craziest thing ever found frozen in ice?* |
+| 267× | 58 s | 78 | 92% | 0.00 | *(song lyrics, not narration — says nothing about writing)* |
+| 30× | 671 s | 163 | 46% | 0.00 | *Imagine walking through the frozen Arctic and stumbling upon something…* |
+| 20× | 53 s | 147 | none | 0.00 | *just a few years ago locals of the yakutia Republic discovered something remarkable* |
+| 17× | 662 s | 155 | 47% | 0.12 | *did you know that scientists have recently discovered a 42,000 year-old animal* |
+
+Three shapes: **rescue narrative** (3 videos, vetoed — needs real footage),
+**found-frozen listicle** (Galante, two 11-minute films, 283 and 255 caption lines),
+**rapid reveal short** (Discovery Dose, Legend Shorts — 29 s and 34 s).
+
+Full quotes and the shape-by-shape analysis: `missions/<id>/s2-winner-scripts.md`.
+The uneasy number lives there too: `curiosity.py` scores all eight winners **0.00–0.18**
+and our hook **0.19** — highest score, weakest evidence. A 0.19 is not safety.
+
 ### S3 — idea, title, thumbnail · `done`
 
 | # | title | curiosity | novelty |
@@ -90,8 +115,23 @@ one of them returns to its opening line. Loop overlap 0.00 across the board.
 | A | Her Last Meal Was Still Inside Her After 57,000 Years | 0.28 OPTIMAL | 0.69 DISTINCT |
 | B | This Wolf Ate Salmon in a Place With No River | 0.15 OPTIMAL | 0.90 DISTINCT |
 
-Both pass both gates. Thumbnail direction: `STILL INSIDE HER`, three words, no
-arrows, no red, no faces, and a 16:9 companion built separately rather than cropped.
+Both pass both gates. The owner delegated the pick; direction **B — THE STOMACH** was
+built and measured against the eight winners' own thumbnails:
+
+| metric | ours | winners' median | winners' range |
+|---|---:|---:|---|
+| size | **1080×1920 vertical** | 16:9 canvas holding 9:16 content | — |
+| luminance | 51.6 | 73.4 | 45.2–138.2 |
+| contrast | 62.1 | 53.7 | 45.4–61.9 |
+| near-white | 4.9% | 3.3% | 0.1–11.0% |
+
+One word, `FISH?`, placed by script — not by eye. The 16:9 file is a *companion canvas*
+of the same vertical frame, because that is exactly what the winners' files are. The
+first attempt was landscape; that was the mistake and it is kept only as a record.
+
+The image is an **AI render, disclosed as such**. No camera has seen fish bones inside
+that pup; the diet is isotope evidence. Any use inside the film must label it a
+reconstruction.
 
 ### S4 — script · `done`
 
@@ -105,7 +145,11 @@ loop overlap 1.00   ·   0 superlatives   ·   title 9 words / 53 chars
 teardown.py → FIXES none — clean on every rule
 ```
 
-Three claims, one DOI. `proof.py`: all three resolve, no retraction on record.
+Three claims, one DOI. `proof.py` ran **live on the CI runner, not from cache**:
+all three resolve, no retraction on record, checked 2026-12-01T13:18Z.
+
+`mission.py` stage 4 now audits the draft against seven gates and refuses to pass a
+script that fails one: `missions/<id>/s4-audit.md` → **7/7**.
 
 ### S5 — the brief · `done`
 
@@ -113,6 +157,11 @@ Three claims, one DOI. `proof.py`: all three resolve, no retraction on record.
 sovereign/out/2026-12-01-zhur-last-meal.brief.json
   idea · title · thumbnail · script · 9 gates passed · evidence
 ```
+
+`mission.py` stage 5 composes `missions/<id>/plan.md` out of the artifacts on disk —
+market, forensics, picture, the eleven scripted lines with timings, production spec,
+handoff path, and what is still open. Nothing is retyped from memory, so the plan
+cannot drift from the work.
 
 This is where SOVEREIGN stops. The studio picks the file up from here.
 
@@ -156,19 +205,35 @@ the system is doing something you did not ask for.
 |---|---|---|
 | market pull | working | run 46627519578, 38 videos |
 | RSS / demand / skips | working | `signals-*.json` |
-| transcripts | working through proxies, flaky by nature | 4 real transcripts |
+| transcripts | working through proxies, flaky by nature | **12 real transcripts** (8 evergreen + 4 cohort) |
 | teardown | working, 3 defects found and fixed on real input | `FIXES none` on our script |
 | curiosity / novelty / proof | working | calibration + fixtures |
 | judge | working, and it fails when it should | 5/5 properties, proved by mutation |
 | memory / calibration | built, waiting for outcomes | needs a published video |
-| thumbnail images | not generated yet | next step |
+| thumbnail images | built, measured, vertical | `thumb-B-vertical.png`, 1080×1920 |
+| winner scripts | read, not just counted | `s2-winner-scripts.md` |
 | render / upload | studio's job | not started |
 
 ---
 
-## 6. The next three moves
+## 6. Where the director sits
 
-1. **Thumbnails** — three options generated, you pick one. The rule is that you pick.
-2. **Voice** — the narration read aloud, so you can hear the timing before any 3D.
-3. **Handoff** — the brief goes to the studio, which turns it into a director plan
-   and a render. Nothing in SOVEREIGN changes after that.
+The director is **not** in this folder. The studio's director is
+`top1-film-director-and-creative-producer-os` — the "V14.0 Singularity" film-director and
+creative-producer brain, which fuses five viral grammar sources and holds the pre-production
+lock that every 3D film must pass before a line of scene code is written.
+
+| | SOVEREIGN | the director |
+|---|---|---|
+| answers | *should we make this, and about what* | *how is it shot* |
+| owns | market, forensics, the claim, the script's words | lenses, lighting, staging, cuts, sound |
+| stops at | one brief file | a rendered film |
+
+The brief crosses the door; nothing comes back through it.
+
+## 7. The next three moves
+
+1. **Title** — A or B, still your call; the script is written for either.
+2. **Voice** — the narration read aloud, so the timing can be heard before any 3D.
+3. **Handoff** — `sovereign/out/2026-12-01-zhur-last-meal.brief.json` goes to the
+   director, who turns it into a shot plan. Nothing in SOVEREIGN changes after that.
