@@ -1,0 +1,121 @@
+{
+  "cycle": "2026-12-01",
+  "note": "Sample slate. Every figure here is a placeholder for a real Data API pull — the tool refuses to run on missing data and marks it KILL.",
+  "candidates": [
+    {
+      "id": "stickman-crime-psych",
+      "idea": "Why an ordinary person decides to commit a crime — and never tells anyone it started three weeks earlier",
+      "format": "stickman animation",
+      "channel": "monarch-cam",
+      "baseline_views": 4200000,
+      "baseline_age_months": 20,
+      "format_age_days": 40,
+      "channels_using": 3,
+      "format_top_views": 9500000,
+      "claim_confidence": 0.9,
+      "clone_distance": 0.71,
+      "production_days": 3,
+      "triggers": {
+        "cognitive_violation": 4, "threat": 4, "curiosity": 5, "pattern_break": 4,
+        "loss_aversion": 2, "identity_threat": 5, "awe": 2, "social_proof": 2,
+        "unfinished_action": 4, "taboo_proximity": 3, "recognition": 4, "justice": 3
+      }
+    },
+    {
+      "id": "xray-everyday-object",
+      "idea": "The object you touched ten times today has a mechanism you have never seen",
+      "format": "x-ray cutaway macro",
+      "channel": "monarch-cam",
+      "baseline_views": 8000000,
+      "baseline_age_months": 14,
+      "format_age_days": 65,
+      "channels_using": 2,
+      "format_top_views": 15000000,
+      "claim_confidence": 0.95,
+      "clone_distance": 0.78,
+      "production_days": 2,
+      "triggers": {
+        "cognitive_violation": 4, "threat": 1, "curiosity": 5, "pattern_break": 3,
+        "loss_aversion": 1, "identity_threat": 2, "awe": 4, "social_proof": 2,
+        "unfinished_action": 3, "taboo_proximity": 1, "recognition": 5, "justice": 2
+      }
+    },
+    {
+      "id": "iceberg-money",
+      "idea": "Ranked iceberg of financial collapses",
+      "format": "iceberg tier-list",
+      "channel": "monarch-edits",
+      "baseline_views": 12000000,
+      "baseline_age_months": 30,
+      "format_age_days": 400,
+      "channels_using": 11,
+      "format_top_views": 22000000,
+      "claim_confidence": 0.85,
+      "clone_distance": 0.6,
+      "production_days": 2,
+      "triggers": {
+        "cognitive_violation": 2, "threat": 3, "curiosity": 4, "pattern_break": 1,
+        "loss_aversion": 5, "identity_threat": 2, "awe": 2, "social_proof": 5,
+        "unfinished_action": 1, "taboo_proximity": 3, "recognition": 2, "justice": 3
+      }
+    },
+    {
+      "id": "ai-brainrot-shock",
+      "idea": "AI-generated gross-out loop to farm retention",
+      "format": "brainrot loop",
+      "channel": "none",
+      "baseline_views": 9000000,
+      "baseline_age_months": 6,
+      "format_age_days": 20,
+      "channels_using": 2,
+      "format_top_views": 30000000,
+      "claim_confidence": 0.9,
+      "clone_distance": 0.8,
+      "production_days": 1,
+      "triggers": {
+        "cognitive_violation": 5, "threat": 5, "curiosity": 4, "pattern_break": 5,
+        "loss_aversion": 1, "identity_threat": 1, "awe": 1, "social_proof": 4,
+        "unfinished_action": 3, "taboo_proximity": 5, "recognition": 1, "justice": 1,
+        "disgust_bait": 4
+      }
+    },
+    {
+      "id": "silent-broll-essay",
+      "idea": "A frozen animal reconstruction told with no narration, only diegetic sound",
+      "format": "silent b-roll essay",
+      "channel": "extinct-life",
+      "baseline_views": 8000000,
+      "baseline_age_months": 18,
+      "format_age_days": 25,
+      "channels_using": 1,
+      "format_top_views": 3000000,
+      "claim_confidence": 0.92,
+      "clone_distance": 0.82,
+      "production_days": 4,
+      "triggers": {
+        "cognitive_violation": 4, "threat": 2, "curiosity": 5, "pattern_break": 5,
+        "loss_aversion": 2, "identity_threat": 1, "awe": 5, "social_proof": 1,
+        "unfinished_action": 4, "taboo_proximity": 2, "recognition": 3, "justice": 2
+      }
+    },
+    {
+      "id": "unverified-rumor",
+      "idea": "A claim with no source that would look incredible on screen",
+      "format": "found footage stitch",
+      "channel": "none",
+      "baseline_views": 2000000,
+      "baseline_age_months": 8,
+      "format_age_days": 30,
+      "channels_using": 2,
+      "format_top_views": 4000000,
+      "claim_confidence": 0.35,
+      "clone_distance": 0.7,
+      "production_days": 2,
+      "triggers": {
+        "cognitive_violation": 5, "threat": 4, "curiosity": 5, "pattern_break": 4,
+        "loss_aversion": 1, "identity_threat": 1, "awe": 3, "social_proof": 2,
+        "unfinished_action": 3, "taboo_proximity": 2, "recognition": 2, "justice": 1
+      }
+    }
+  ]
+}
