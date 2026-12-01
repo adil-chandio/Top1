@@ -4,7 +4,7 @@
   "frozen animal found"
  ],
  "window_days": 30,
- "fetched_at": "2026-12-01T10:59:11Z",
+ "fetched_at": "2026-12-01T11:00:06Z",
  "source": "youtube-data-api-v3",
  "channel_baselines": {
   "UC359rnzYXH-20Qq0-LXvHTw": {
@@ -32,7 +32,7 @@
    "channel_median_views": 19179,
    "outlier": 10.89,
    "source": "youtube-data-api-v3",
-   "fetched_at": "2026-12-01T10:59:11Z"
+   "fetched_at": "2026-12-01T11:00:06Z"
   },
   {
    "video_id": "thYx7pWUGWA",
@@ -47,7 +47,7 @@
    "channel_median_views": 45989,
    "outlier": 9.03,
    "source": "youtube-data-api-v3",
-   "fetched_at": "2026-12-01T10:59:11Z"
+   "fetched_at": "2026-12-01T11:00:06Z"
   }
  ]
 }
