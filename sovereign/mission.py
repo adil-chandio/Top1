@@ -44,8 +44,14 @@ def mshell_path():
 MISSIONS = os.path.join(HERE, "missions")
 DATA = os.path.join(HERE, "data")
 
-SCRIPT_GATES = {"duration_s": [25, 35], "words": [70, 85], "longest_sentence": [0, 12],
-                "loop_overlap": [0.8, 1.0], "superlatives": 0}
+SCRIPT_GATES = {
+    "short": {"duration_s": [25, 35], "words": [70, 85], "wpm": [150, 195],
+              "longest_sentence": [0, 12], "loop_overlap": [0.8, 1.0],
+              "superlatives": 0, "claims": "bound, none hard-failed"},
+    "long": {"duration_s": [120, 360], "wpm": [120, 175],
+             "longest_sentence": [0, 22], "twist_at_ratio": [0.40, 0.80],
+             "superlatives": 0, "claims": "bound, none hard-failed"},
+}
 
 TIER_SPLIT = {"our_niche": 0.60, "adjacent": 0.30, "overall": 0.10}
 QUERIES_PER_TIER = {"our_niche": 12, "adjacent": 6, "overall": 2}
@@ -303,26 +309,88 @@ def stage4(st, mdir):
         return 1, ["teardown.py could not read the draft: " + r.stderr.strip()[:160]], []
     td = json.loads(r.stdout)
 
-    checks = {
-        "duration 25-35s": 25 <= td["duration_s"] <= 35,
-        "words 70-85": 70 <= td["words"] <= 85,
-        "longest sentence <=12": td["longest_sentence"] <= 12,
-        "loop overlap >=0.8": td["loop_overlap"] >= 0.8,
-        "twist identified": bool(td["twist"]["at_s"]),
+    checks = {}
+    fmt = "long" if td["duration_s"] >= 120 else "short"
+    if fmt == "short":
+        checks.update({
+            "duration 25-35s": 25 <= td["duration_s"] <= 35,
+            "words 70-85": 70 <= td["words"] <= 85,
+            "wpm 150-195": 150 <= td["wpm"] <= 195,
+            "longest sentence <=12": td["longest_sentence"] <= 12,
+            "loop overlap >=0.8": td["loop_overlap"] >= 0.8,
+            "twist identified": bool(td["twist"]["at_s"]),
+        })
+    else:
+        checks.update({
+            "duration 120-360s": 120 <= td["duration_s"] <= 360,
+            "wpm 120-175": 120 <= td["wpm"] <= 175,
+            "longest sentence <=22": td["longest_sentence"] <= 22,
+            "twist in 40-80%": bool(td["twist"]["at_s"]) and 0.40 <= td["twist"]["at_ratio"] <= 0.80,
+        })
+    checks.update({
         "zero superlatives": td["superlatives"] == 0,
         "no fixes": not td["fixes"],
-    }
-    report = {"generated_at": now(), "teardown": td, "checks": checks,
-              "pass": all(checks.values())}
+    })
+
+    # claim ledger: every bound claim must resolve and none may hard-fail proof.
+    # Factual-looking lines without a binding are REVIEW, not auto-fail — the
+    # owner either binds a source, softens the line, or accepts it as framing.
+    import re as _re
+    with open(draft) as fh:
+        doc = json.load(fh)
+    claims_info = None
+    claims_path = os.path.join(mdir, "claims.json")
+    if os.path.exists(claims_path):
+        with open(claims_path) as fh:
+            ledger = json.load(fh)
+        known = {c.get("id") for c in ledger}
+        refs = {}
+        for ln in (doc.get("lines") or []):
+            if isinstance(ln, dict) and ln.get("claim"):
+                refs.setdefault(ln["claim"], []).append(ln.get("t"))
+        unresolved = sorted(r for r in refs if r not in known)
+        checks["claim refs resolve"] = not unresolved
+
+        mshell = os.path.dirname(os.path.abspath(__file__))
+        p = subprocess.run([sys.executable, os.path.join(mshell, "proof.py"), claims_path,
+                            "--offline", "--cache", os.path.join(mshell, "data", "proof-cache"),
+                            "--json"], capture_output=True, text=True)
+        try:
+            proof = json.loads(p.stdout)
+        except Exception:
+            proof = None
+        verdicts = {c["id"]: c["verdict"] for c in (proof or {}).get("claims", [])}
+        bad_bound = sorted(r for r in refs if verdicts.get(r) in ("retracted", "contradicted"))
+        checks["no hard-failed claim ships"] = not bad_bound
+
+        FACT = _re.compile(r"\b\d[\d,\.]*\b|\b(19|20)\d{2}\b|"
+                           r"\b(was|were|been|found|showed|died|ate|eating|contained)\b", _re.I)
+        unbound = [ln.get("text", "") for ln in (doc.get("lines") or [])
+                   if isinstance(ln, dict) and FACT.search(ln.get("text", "")) and not ln.get("claim")]
+        claims_info = {"bound": {k: v for k, v in refs.items()},
+                       "unresolved_refs": unresolved, "hard_failed_bound": bad_bound,
+                       "unbound_factual": unbound, "verdicts": verdicts,
+                       "proof_summary": (proof or {}).get("summary"),
+                       "note": "offline cache only here — the live proof is the CI's job"}
+
+    report = {"generated_at": now(), "format": fmt, "teardown": td, "checks": checks,
+              "claims": claims_info, "pass": all(checks.values())}
     jpath = os.path.join(mdir, "s4-audit.json")
     json.dump(report, open(jpath, "w"), indent=1)
 
     lines = ["# S4 audit — the machine's read of the draft", "",
-             f"{td['duration_s']}s · {td['words']} words · {td['wpm']} wpm · "
+             f"format: **{fmt}** · {td['duration_s']}s · {td['words']} words · {td['wpm']} wpm · "
              f"ASL {td['asl']} · longest {td['longest_sentence']} · "
              f"twist {td['twist']['at_ratio']*100:.0f}% · loop {td['loop_overlap']:.2f}", "",
              "| gate | result |", "|---|---|"]
     lines += [f"| {k} | {'PASS' if v else 'FAIL'} |" for k, v in checks.items()]
+    if claims_info:
+        lines += ["", "## claim ledger", "",
+                  f"bound: {', '.join(sorted(claims_info['bound'])) or 'none'} · "
+                  f"verdicts: {claims_info['verdicts'] or 'unverified (no cache)'}", ""]
+        if claims_info["unbound_factual"]:
+            lines += ["unbound factual lines — bind a source, soften, or accept as framing:", ""]
+            lines += [f"- {t[:72]}" for t in claims_info["unbound_factual"]]
     if td["fixes"]:
         lines += ["", "## fixes the tool wants", ""] + [f"- {f}" for f in td["fixes"]]
     mpath = os.path.join(mdir, "s4-audit.md")
