@@ -1,0 +1,926 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "log-kya-kahenge-amphitheater",
+  "channel": "monarch-edits",
+  "format": "9:16_short",
+  "fps": 30,
+  "duration_s": 38.0,
+  "producer_brief": {
+    "one_sentence_premise": "Inside a colossal Caravaggio-lit Amphitheater of 1,000 Eyes, an aging father whose marriage, child's dreams, and clockwork heart were sacrificed to public judgment flips on the stadium floodlights to reveal every gallery bench has been completely empty all along.",
+    "target_audience_persona": "South Asian Urdu and Hindi viewers scrolling mobile Shorts who feel watched, judged, and paralyzed by 'Log kya kahenge' in marriage, career, and personal choices.",
+    "core_viewer_feeling_at_end": "Visceral psychological liberation, stunned realization, and sacred humility upon seeing the empty tribunal seats and Fajr Janazah oculus.",
+    "central_curiosity_paradox": "When you stand on trial for forty years before a thousand watching eyes of society, who is actually sitting in those stadium seats when your life falls apart at 2 AM?",
+    "opening_hook_grammar": "THEATRICAL_SURVEILLANCE_TRIBUNAL_DIVE",
+    "hook_lands_within_s": 1.25,
+    "seamless_loop": true,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "Original 1.000x Urdu-Arabic spoken performance on voice-01 contrasting forty years of obeying 'Log kya kahenge' with complete social absence in private suffering and the four-word funeral phrase 'Acha insan tha — Inna lillahi wa inna ilayhi raji'un'."
+      ],
+      "scientific_inferences": [
+        "Psychological spotlight-effect research demonstrates that individuals chronically overestimate how closely peers monitor their choices while facing acute bystander apathy during crisis."
+      ],
+      "illustrative_abstractions": [
+        "A three-tier dark marble Amphitheater of 1,000 ivory mask-eyes and crimson sightlines in S01-S02, 24K golden wrist shackles locking onto a groom in S03, a blueprint petrification wave turning a child's guitar and telescope to stone in S04, a live surgical ribcage cross-section exposing brass clockwork gears in S05, floodlights revealing 100% empty amphitheater benches as 36 porcelain masks shatter in 240 Hz Bullet-Time in S09, a 2 AM bedside ECG monitor in S10, red-stamped overdue dossiers in S11, a circle of eight empty wet chairs under a single streetlamp in S12, and an oculus Fajr god-ray over a rose-draped Janazah bier in S14."
+      ]
+    }
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W20_STARK_CHIAROSCURO_VOID_SPOTLIGHT",
+    "staging_topology": "minimalist_sculptural_stage",
+    "primary_prop_anchor": "three_tier_dark_marble_amphitheater_caravaggio_spotlight_dais_brass_life_hourglass_clockwork_ribcage_and_shattering_porcelain_masks",
+    "palette_family": "pure_black_warm_ivory_crimson",
+    "dominant_sequence_pattern": "amphitheater_surveillance_dive_to_shackled_altar_to_clockwork_ribcage_cutaway_to_empty_stadium_floodlight_twist_to_oculus_janazah_loop",
+    "hud_philosophy": "H0_PURE_CINEMA",
+    "why_not_previous_template": "Eliminates 100% of the previous domestic terracotta rooftop chhat, charpai, chai chowki, and veranda colonnade (W22), re-imagining the script as a psychological Caravaggio chiaroscuro courtroom-amphitheater thriller (W20) with pure #030304 void contrast, crimson laser sightlines, golden wrist manacles, live surgical clockwork-heart cutaway, and an empty-stadium floodlight twist."
+  },
+  "dramaturgy": {
+    "narrative_mode": "SURPRISE_PIVOT",
+    "beats": [
+      {
+        "beat_id": "B1_THE_TRIBUNAL_OF_THOUSAND_EYES",
+        "t0": 0.0,
+        "t1": 10.5,
+        "anchor_line": "Log kya kahenge? Yeh sawal na unse jaake poochna jinki shaadi hogai, jinke bache hen, jinki saari zindagi guzar gai unhi logon ki baat maan maan kar.",
+        "dominant_emotion": "Hypnotic dread plunging from dark gallery tiers of watching eyes into golden wedding shackles, petrified childhood dreams, and a surgical clockwork-heart cutaway.",
+        "intensity_0_to_100": 72,
+        "viewer_knows": "Every milestone of this man's forty-year life — marriage, parenthood, and aging — was chained to an unseen gallery of watching eyes.",
+        "viewer_must_not_know_yet": "That the entire three-tier amphitheater watching him is actually empty.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      },
+      {
+        "beat_id": "B2_CARAVAGGIO_CONFRONTATION_AND_VACUUM",
+        "t0": 10.5,
+        "t1": 16.4,
+        "anchor_line": "Ab agar aap unse sawal karoge na, log kya kahenge? Unka jawab pata ha kya hoga? Me batata hun.",
+        "dominant_emotion": "Razor-sharp 16:1 Caravaggio suspense building across 36 hovering porcelain society masks into -240 dBFS dead acoustic silence.",
+        "intensity_0_to_100": 86,
+        "viewer_knows": "The elder confronts the camera directly inside a narrowing spotlight cone just before revealing the verdict.",
+        "viewer_must_not_know_yet": "The shocking floodlight reveal of the completely deserted stadium benches.",
+        "visual_route": "SCALE_ANALOGY"
+      },
+      {
+        "beat_id": "B3_EMPTY_STADIUM_SHATTER_AND_SOLITUDE",
+        "t0": 16.4,
+        "t1": 27.133,
+        "anchor_line": "Dekh Bhai koi kuch nahi kehta. Koi nahi kehta tu kesa ha, koi nahi kehta bata kis tension me he kis problem me he, koi nahi kehta me tere sath khara hun.",
+        "dominant_emotion": "Jaw-dropping revelation as stadium floodlights expose empty marble tiers while 36 porcelain masks shatter in 240 Hz Bullet-Time, cutting to a 2 AM hospital monitor, red-stamped bills, and eight empty rain-soaked chairs.",
+        "intensity_0_to_100": 93,
+        "viewer_knows": "The crowd never existed when needed: zero calls beside the 2 AM ECG monitor, zero hands lifting 3 AM debt dossiers, and eight empty chairs in the rain.",
+        "viewer_must_not_know_yet": "When the empty chairs are finally visited — only after the center chair itself falls empty.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B4_EMPTY_SPOTLIGHT_CHAIR_TO_OCULUS_JANAZAH",
+        "t0": 27.133,
+        "t1": 36.4,
+        "anchor_line": "Akhir me sab yehi kehte hen, acha insan tha. Inna lillahi wa inna ilayhi raji'un.",
+        "dominant_emotion": "Chilling irony and sacred awe as his stopped gold Rolex rests on the empty center chair before a single oculus god-ray illuminates his rose-draped Janazah bier.",
+        "intensity_0_to_100": 99,
+        "viewer_knows": "Society speaks only four detached words once the sand in your hourglass hits 0% and your Janazah rests beneath the dawn oculus.",
+        "viewer_must_not_know_yet": "How the vertical oculus beam pulls us seamlessly back into Frame 0's spotlight dais.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B5_OCULUS_TO_SPOTLIGHT_LOOP_RETURN",
+        "t0": 36.4,
+        "t1": 38.0,
+        "anchor_line": "Oculus light shaft converging back onto the living elder inside the Caravaggio amphitheater spotlight.",
+        "dominant_emotion": "Urgent awakening to break free of imaginary spectators while time still remains in the hourglass.",
+        "intensity_0_to_100": 50,
+        "viewer_knows": "The spotlight returns to the living man at Frame 0 so the viewer can choose differently today.",
+        "viewer_must_not_know_yet": "Seamless sub-pixel loop seam back into 0.00s.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "Grinding brass clockwork escapement gears replacing the living human heart inside the walking father's chest",
+        "hide_shot_id": "S04",
+        "hide_method": "opaque_exterior_before_cutaway",
+        "reveal_shot_id": "S05",
+        "reveal_method": "surgical_xray_cross_section"
+      },
+      {
+        "hidden_element": "All three curved marble gallery tiers of the Amphitheater of 1,000 Eyes are 100% empty — only floating hollow porcelain masks were watching",
+        "hide_shot_id": "S08",
+        "hide_method": "chiaroscuro_darkness_conceals_benches",
+        "reveal_shot_id": "S09",
+        "reveal_method": "stadium_floodlight_ignition_and_shatter"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "2.2 m sculpted brass-and-quartz Life-Hourglass draining golden sand beside the protagonist",
+        "planted_shot_id": "S02",
+        "callback_shot_id": "S13",
+        "meaning_shift": "Planted nearly full on the tribunal dais as society dictates his youth; returns completely empty beside his stopped watch and empty chair."
+      }
+    ]
+  },
+  "production_design": {
+    "color_script": {
+      "base_hex": [
+        "#030304",
+        "#171516",
+        "#E8DEC8"
+      ],
+      "reserved_accent_hex": "#B81D24",
+      "reserved_accent_purpose": "Crimson surveillance laser sightlines, red-stamped overdue debt seals, surgical incision rim, and crimson Janazah roses.",
+      "motif_hex": "#D4AF37"
+    },
+    "lighting_motivation": {
+      "primary_key_source": "16:1 Caravaggio 3400K overhead theatrical snoot cone falling off rapidly into #030304 obsidian darkness, erupting into cool stadium floodlights in S09 and a celestial ivory-gold oculus beam in S14.",
+      "kelvin_key": 3400,
+      "kelvin_fill": 5600,
+      "contrast_ratio": "16:1",
+      "atmospheric_medium": "Crisp axis-locked volumetric spotlight dust shafts, crimson laser sightlines, and rising sacred loban incense wisps."
+    },
+    "bruce_block_visual_arc": {
+      "climax_beat_id": "B4_EMPTY_SPOTLIGHT_CHAIR_TO_OCULUS_JANAZAH",
+      "climax_visual_contrast_0_to_100": 97,
+      "resolution_visual_affinity_0_to_100": 82,
+      "contrast_components_at_climax": [
+        "tone_16_to_1_single_oculus_god_ray_piercing_pure_030304_marble_sanctuary",
+        "color_warm_ivory_kafan_crimson_roses_and_24k_gold_arabic_against_pitch_black_void",
+        "movement_floating_crimson_petals_against_monumental_carved_marble_stillness",
+        "space_vertical_cathedral_oculus_height_after_tight_claustrophobic_isolation"
+      ]
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "SET_TRIBUNAL_AMPHITHEATER",
+      "environment_summary": "Colossal circular black-veined marble amphitheater with three stepped curved gallery tiers, central brass-inlaid spotlight dais, 144 glowing ivory mask-eyes, crimson sightlines, and 2.2 m brass Life-Hourglass.",
+      "bounds_xyz_m": [
+        20.0,
+        12.0,
+        20.0
+      ],
+      "key_light_direction_xyz": [
+        -0.18,
+        0.94,
+        0.28
+      ],
+      "line_of_action_xz": [
+        -9.0,
+        0.0,
+        9.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "1.74 m rigged elder standing on a 2.6 m circular marble-and-brass spotlight dais beside a 2.2 m Life-Hourglass"
+    },
+    {
+      "scene_id": "SET_SHACKLED_ALTAR_STAGE",
+      "environment_summary": "Stark Caravaggio-lit obsidian-and-ivory ceremonial podium where heavy 24K gold hinged shackles and chains lock onto the groom's wrists beside his crimson-draped bride.",
+      "bounds_xyz_m": [
+        14.0,
+        10.0,
+        14.0
+      ],
+      "key_light_direction_xyz": [
+        0.24,
+        0.90,
+        0.36
+      ],
+      "line_of_action_xz": [
+        -7.0,
+        0.0,
+        7.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "1.74 m rigged groom in royal pagri and 1.64 m bride flanked by sculpted 24K gold wrist shackles"
+    },
+    {
+      "scene_id": "SET_PETRIFIED_DREAMS_ATELIER",
+      "environment_summary": "Chiaroscuro walnut-and-slate atelier where a cyan-crimson scan wave petrifies a child's guitar and brass telescope into cold stone, later buried under red-stamped 3D debt dossiers and basalt blocks.",
+      "bounds_xyz_m": [
+        12.0,
+        9.0,
+        12.0
+      ],
+      "key_light_direction_xyz": [
+        -0.30,
+        0.86,
+        0.41
+      ],
+      "line_of_action_xz": [
+        -6.0,
+        0.0,
+        6.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "1.74 m rigged father beside a 1.12 m seated son at a 0.75 m walnut desk"
+    },
+    {
+      "scene_id": "SET_CLOCKWORK_RIBCAGE_CORRIDOR",
+      "environment_summary": "Monumental obsidian-and-brass surgical corridor featuring a live-sliced anatomical ribcage revealing spinning 24K brass clockwork gears and six elevated podiums of pointing silhouettes.",
+      "bounds_xyz_m": [
+        18.0,
+        11.0,
+        20.0
+      ],
+      "key_light_direction_xyz": [
+        -0.36,
+        0.82,
+        0.44
+      ],
+      "line_of_action_xz": [
+        -9.0,
+        0.0,
+        9.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "1.74 m walking father framed against a 2.4 m surgical clockwork-ribcage sculpture"
+    },
+    {
+      "scene_id": "SET_ISOLATION_WARD_NIGHT",
+      "environment_summary": "Intimate pitch-dark 2 AM hospital bedside corner with stainless IV drip stand, pulsing green ECG vital-signs monitor, folded gold spectacles, and an unlit silent smartphone.",
+      "bounds_xyz_m": [
+        10.0,
+        8.0,
+        10.0
+      ],
+      "key_light_direction_xyz": [
+        0.28,
+        0.84,
+        0.46
+      ],
+      "line_of_action_xz": [
+        -5.0,
+        0.0,
+        5.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "0.15 m silent smartphone beside a 0.42 m bedside ECG monitor and 1.85 m IV drip stand"
+    },
+    {
+      "scene_id": "SET_RAIN_CIRCLE_OF_EMPTY_CHAIRS",
+      "environment_summary": "Rain-lashed black slate circular stage beneath a single 3200K spotlight cone surrounded by a ring of eight empty carved walnut chairs.",
+      "bounds_xyz_m": [
+        18.0,
+        11.0,
+        18.0
+      ],
+      "key_light_direction_xyz": [
+        0.08,
+        0.96,
+        0.26
+      ],
+      "line_of_action_xz": [
+        -9.0,
+        0.0,
+        9.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "1.74 m solitary father surrounded by eight 0.92 m carved walnut armchairs"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B1_THE_TRIBUNAL_OF_THOUSAND_EYES",
+      "scene_id": "SET_TRIBUNAL_AMPHITHEATER",
+      "t0": 0.0,
+      "t1": 1.3,
+      "dramatic_purpose": "Launch with a breathtaking speed-ramped dive from the dark amphitheater gallery of glowing eyes and crimson sightlines straight into the elder standing inside the Caravaggio spotlight cone.",
+      "subject_id": "elder_on_tribunal_dais",
+      "subject_width_m": 1.25,
+      "shot_size": "MWS",
+      "camera_angle": "high_angle",
+      "lens_mm_equiv": 32,
+      "camera_pos_xyz": [
+        0.38,
+        1.68,
+        3.45
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.18,
+        0.0
+      ],
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "ease": "easeOutCubic",
+      "start_frame_desc": "High chiaroscuro view of the elder isolated in a vertical 3400K spotlight cone on a brass-inlaid marble dais while 144 ivory mask-eyes and crimson lasers aim at him from dark curved tiers.",
+      "end_frame_desc": "Tighter eye-level framing locking onto his silver-bearded face and gold spectacles inside the dust-filled spotlight.",
+      "layers_fg_mg_bg": {
+        "fg": "Crimson laser sightlines slicing past lens edges",
+        "mg": "Rigged elder standing on the illuminated circular marble judgment dais",
+        "bg": "Three curved dark marble amphitheater tiers of glowing ivory eyes and 3D '1000 AANKHEIN' monument"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "held_stillness_beat": false,
+      "rejected_alternative": "Rejected domestic rooftop seating in favor of an unforgettable theatrical surveillance tribunal."
+    },
+    {
+      "id": "S02",
+      "beat_id": "B1_THE_TRIBUNAL_OF_THOUSAND_EYES",
+      "scene_id": "SET_TRIBUNAL_AMPHITHEATER",
+      "t0": 1.3,
+      "t1": 3.733,
+      "dramatic_purpose": "Cut 40 degrees laterally across the 2.2 m draining brass Life-Hourglass on 'Yeh sawal na unse jaake poochna' as crimson judgment ribbons orbit the elder.",
+      "subject_id": "life_hourglass_and_elder",
+      "subject_width_m": 0.85,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 55,
+      "camera_pos_xyz": [
+        -1.65,
+        1.32,
+        2.28
+      ],
+      "look_at_xyz": [
+        0.04,
+        1.26,
+        0.06
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "55mm diagonal portrait framing the elder beside the sculpted 2.2 m brass-and-quartz Life-Hourglass streaming golden sand.",
+      "end_frame_desc": "Smooth lateral glide as luminous crimson trajectory ribbons spiral past his shoulders.",
+      "layers_fg_mg_bg": {
+        "fg": "Streaming golden sand inside the sculpted brass Life-Hourglass in right foreground",
+        "mg": "Elder in tailored charcoal-ivory sherwani coat under dramatic side-top snoot light",
+        "bg": "Dark curved amphitheater arches and watching ivory spectacle glints"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.51,
+        0.49
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S03",
+      "beat_id": "B1_THE_TRIBUNAL_OF_THOUSAND_EYES",
+      "scene_id": "SET_SHACKLED_ALTAR_STAGE",
+      "t0": 3.733,
+      "t1": 5.133,
+      "dramatic_purpose": "Visualize 'jinki shaadi hogai' with visceral symbolism as two heavy 24K gold hinged shackles snap shut onto the groom's wrists beside his crimson-draped bride.",
+      "subject_id": "shackled_groom_and_bride",
+      "subject_width_m": 1.65,
+      "shot_size": "MS",
+      "camera_angle": "low_angle",
+      "lens_mm_equiv": 35,
+      "camera_pos_xyz": [
+        0.18,
+        1.16,
+        3.42
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.28,
+        0.0
+      ],
+      "move": "push_in",
+      "motivation": "EXPRESSIVE",
+      "ease": "easeOutCubic",
+      "start_frame_desc": "Low-angle Caravaggio two-shot of the groom in royal crimson-gold pagri and bride in zari lehenga on an obsidian altar as open 24K gold shackles hover around his wrists.",
+      "end_frame_desc": "Analytic spring slam locks both golden wrist shackles taut to heavy floor chains.",
+      "layers_fg_mg_bg": {
+        "fg": "Gleaming 24K gold shackle cuffs and tensioned chain links",
+        "mg": "Rigged groom and bride standing on the crimson-inlaid obsidian podium",
+        "bg": "Volumetric 3400K spotlight shaft and dark cathedral arches"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [
+        0.51,
+        0.49
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S04",
+      "beat_id": "B1_THE_TRIBUNAL_OF_THOUSAND_EYES",
+      "scene_id": "SET_PETRIFIED_DREAMS_ATELIER",
+      "t0": 5.133,
+      "t1": 6.267,
+      "dramatic_purpose": "On 'jinke bache hen', sweep a Fern blueprint scan-wave across the child's golden guitar and brass telescope, petrifying them into cold grey stone as the father rests a hand on his son's shoulder.",
+      "subject_id": "father_son_petrified_dreams",
+      "subject_width_m": 1.35,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 42,
+      "camera_pos_xyz": [
+        -1.15,
+        1.24,
+        2.95
+      ],
+      "look_at_xyz": [
+        -0.04,
+        0.96,
+        -0.18
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Warm cedar guitar and brass telescope glow in foreground while the father stands clear beside the walnut desk with his near hand on his seated son's shoulder.",
+      "end_frame_desc": "Glowing crimson-cyan scan plane sweeps across the guitar and telescope, turning them into monochrome grey stone.",
+      "layers_fg_mg_bg": {
+        "fg": "Acoustic guitar and telescope undergoing live wireframe-to-stone petrification",
+        "mg": "Standing father and seated schoolboy son at the carved walnut desk",
+        "bg": "Shadowed floor-to-ceiling bookshelves and chiaroscuro window mullions"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.51
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S05",
+      "beat_id": "B1_THE_TRIBUNAL_OF_THOUSAND_EYES",
+      "scene_id": "SET_CLOCKWORK_RIBCAGE_CORRIDOR",
+      "t0": 6.267,
+      "t1": 8.2,
+      "dramatic_purpose": "Deliver WTF Moment #1 on 'jinki saari zindagi guzar gai': a live Zack D. surgical cross-section slices open a monumental anatomical ribcage behind the walking father, exposing grinding 24K brass clockwork gears inside.",
+      "subject_id": "walking_father_clockwork_ribcage",
+      "subject_width_m": 1.55,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 35,
+      "camera_pos_xyz": [
+        0.48,
+        1.34,
+        3.68
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.24,
+        -0.25
+      ],
+      "move": "pull_back",
+      "motivation": "FOLLOW",
+      "ease": "linear",
+      "start_frame_desc": "Tracking ahead of the walking father as a glowing crimson surgical laser plane slices vertically across a sculpted ivory-marble ribcage behind him.",
+      "end_frame_desc": "Cross-section fully reveals spinning 24K gold chronograph gears and escapement wheels grinding inside the thoracic cavity.",
+      "layers_fg_mg_bg": {
+        "fg": "Walking rigged father striding forward through drifting gold dust",
+        "mg": "Live-sliced ivory anatomical ribcage housing spinning 24K brass clockwork movement gears",
+        "bg": "3D 'ZINDAGI' monument and obsidian corridor arches"
+      },
+      "dof_mode": "deep",
+      "eye_trace_start_xy": [
+        0.5,
+        0.51
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "held_stillness_beat": false,
+      "rejected_alternative": "Rejected standard walking corridor in favor of a live surgical ribcage cross-section exposing grinding brass clockwork gears."
+    },
+    {
+      "id": "S06",
+      "beat_id": "B1_THE_TRIBUNAL_OF_THOUSAND_EYES",
+      "scene_id": "SET_CLOCKWORK_RIBCAGE_CORRIDOR",
+      "t0": 8.2,
+      "t1": 10.5,
+      "dramatic_purpose": "Angle 38 degrees lower on 'unhi logon ki baat maan maan kar' as six elevated dark-podium silhouettes point downward with crimson laser beams pinning the bowed father.",
+      "subject_id": "six_judges_pointing_at_father",
+      "subject_width_m": 1.85,
+      "shot_size": "WS",
+      "camera_angle": "low_angle",
+      "lens_mm_equiv": 26,
+      "camera_pos_xyz": [
+        -1.52,
+        0.88,
+        3.48
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.22,
+        -0.15
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "26mm low-angle chiaroscuro wide shot of six towering backlit society figures on dark marble pedestals pointing down at the bowed father.",
+      "end_frame_desc": "Tightening push as crimson sightline beams converge onto his hunched shoulders.",
+      "layers_fg_mg_bg": {
+        "fg": "Left-foreground silhouette podium and crimson sightline beam",
+        "mg": "Bowed aging father standing at the center of the obsidian seal",
+        "bg": "Elevated pointing judge silhouettes and spinning brass clockwork ribcage"
+      },
+      "dof_mode": "deep",
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S07",
+      "beat_id": "B2_CARAVAGGIO_CONFRONTATION_AND_VACUUM",
+      "scene_id": "SET_TRIBUNAL_AMPHITHEATER",
+      "t0": 10.5,
+      "t1": 13.8,
+      "dramatic_purpose": "Lock an intimate 85mm Caravaggio macro close-up on 'Ab agar aap unse sawal karoge na, log kya kahenge?' with 16:1 chiaroscuro sculpting his silver beard and crystal-clear spectacles.",
+      "subject_id": "elder_caravaggio_closeup",
+      "subject_width_m": 0.44,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 85,
+      "camera_pos_xyz": [
+        0.16,
+        1.64,
+        1.56
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.62,
+        0.04
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "85mm extreme portrait of the elder under a steep 3400K Caravaggio key light, half his face illuminated and half disappearing into #030304 void.",
+      "end_frame_desc": "Imperceptible slow push into his steady eyes behind 24K gold spectacle rims.",
+      "layers_fg_mg_bg": {
+        "fg": "Warm spotlight dust motes drifting across lens",
+        "mg": "Weathered South Asian elder's eyes, sub-pixel silver hairline, and gold spectacles",
+        "bg": "Out-of-focus crimson and ivory amphitheater bokeh glints"
+      },
+      "dof_mode": "macro",
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.47
+      ],
+      "held_stillness_beat": true
+    },
+    {
+      "id": "S08",
+      "beat_id": "B2_CARAVAGGIO_CONFRONTATION_AND_VACUUM",
+      "scene_id": "SET_TRIBUNAL_AMPHITHEATER",
+      "t0": 13.8,
+      "t1": 16.4,
+      "dramatic_purpose": "Pull back 42 degrees on 'Unka jawab pata ha kya hoga? Me batata hun.' to show 36 hovering ivory-porcelain society masks trembling in mid-air before freezing in the -240 dBFS vacuum.",
+      "subject_id": "hovering_porcelain_masks_monolith",
+      "subject_width_m": 1.65,
+      "shot_size": "MWS",
+      "camera_angle": "low_angle",
+      "lens_mm_equiv": 35,
+      "camera_pos_xyz": [
+        1.58,
+        1.18,
+        3.25
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.45,
+        -0.35
+      ],
+      "move": "push_in",
+      "motivation": "REVEAL",
+      "ease": "easeInCubic",
+      "start_frame_desc": "Over-the-elder's-shoulder view of 36 sculpted ivory-and-obsidian judgment masks suspended inside a towering brass tribunal frame.",
+      "end_frame_desc": "Crimson fracture fissures ignite across the suspended mask wall as all audio drops to -240 dBFS silence.",
+      "layers_fg_mg_bg": {
+        "fg": "Elder's silver-haired head and tailored coat shoulder in right foreground",
+        "mg": "36 suspended porcelain-obsidian tribunal shards glowing with crimson stress veins",
+        "bg": "Shadowed three-tier amphitheater gallery in pitch darkness"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [
+        0.5,
+        0.47
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.49
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S09",
+      "beat_id": "B3_EMPTY_STADIUM_SHATTER_AND_SOLITUDE",
+      "scene_id": "SET_TRIBUNAL_AMPHITHEATER",
+      "t0": 16.4,
+      "t1": 18.567,
+      "dramatic_purpose": "Execute WTF Moment #2 on 'Dekh Bhai — koi kuch nahi kehta!': ignite 5600K stadium floodlights across all three amphitheater tiers to expose 100% empty marble benches while all 36 masks explode in 240 Hz Bullet-Time.",
+      "subject_id": "empty_amphitheater_shatter_reveal",
+      "subject_width_m": 2.1,
+      "shot_size": "WS",
+      "camera_angle": "low_angle",
+      "lens_mm_equiv": 26,
+      "camera_pos_xyz": [
+        -1.35,
+        1.12,
+        3.62
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.48,
+        -0.35
+      ],
+      "move": "orbit",
+      "motivation": "EXPRESSIVE",
+      "ease": "easeOutCubic",
+      "start_frame_desc": "Blinding floodlights ignite across the entire curved amphitheater revealing zero spectators on any bench as 36 tribunal masks blast outward.",
+      "end_frame_desc": "240 Hz Bullet-Time orbital glide among tumbling ivory-obsidian shards and sparkling splinters in front of colossal '0 LOG' sculpture.",
+      "layers_fg_mg_bg": {
+        "fg": "Tumbling rigid-body shards and crystalline micro-splinters suspended in slow motion",
+        "mg": "Elder standing before the shattered brass frame and luminous '0 LOG' 3D monument",
+        "bg": "Fully floodlit, hauntingly empty three-tier marble amphitheater benches"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [
+        0.5,
+        0.49
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "held_stillness_beat": false,
+      "rejected_alternative": "Rejected isolated dark-room mirror shatter in favor of igniting stadium floodlights to expose a completely deserted three-tier amphitheater."
+    },
+    {
+      "id": "S10",
+      "beat_id": "B3_EMPTY_STADIUM_SHATTER_AND_SOLITUDE",
+      "scene_id": "SET_ISOLATION_WARD_NIGHT",
+      "t0": 18.567,
+      "t1": 20.4,
+      "dramatic_purpose": "Cut to a clinical 2 AM bedside macro on 'Koi nahi kehta, tu kesa ha?': a pulsing green ECG heart monitor, stainless IV stand, and a pitch-black silent smartphone showing '0 CALLS'.",
+      "subject_id": "silent_phone_and_ecg_monitor",
+      "subject_width_m": 0.52,
+      "shot_size": "CU",
+      "camera_angle": "high_angle",
+      "lens_mm_equiv": 65,
+      "camera_pos_xyz": [
+        0.24,
+        1.04,
+        1.48
+      ],
+      "look_at_xyz": [
+        -0.04,
+        0.72,
+        0.18
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "65mm bedside tabletop macro of a dark smartphone ('0 CALLS — 02:14') beside folded 24K gold spectacles and a glowing green ECG waveform monitor.",
+      "end_frame_desc": "Slow push toward the silent glass screen reflecting only the lonely green ECG trace.",
+      "layers_fg_mg_bg": {
+        "fg": "Folded 24K gold spectacles and medicine vial on dark slate bedside tray",
+        "mg": "Unlit smartphone with '0 CALLS' spatial callout",
+        "bg": "Glowing green ECG vital-signs monitor and chrome IV drip pole in soft bokeh"
+      },
+      "dof_mode": "macro",
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.49,
+        0.52
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S11",
+      "beat_id": "B3_EMPTY_STADIUM_SHATTER_AND_SOLITUDE",
+      "scene_id": "SET_PETRIFIED_DREAMS_ATELIER",
+      "t0": 20.4,
+      "t1": 24.233,
+      "dramatic_purpose": "Show 'bata kis tension me he, kis problem me he?' as red-stamped 3D overdue dossiers and six heavy basalt boulders crash onto the brass scale beside the anguished father.",
+      "subject_id": "father_dossiers_and_basalt_scale",
+      "subject_width_m": 1.28,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 35,
+      "camera_pos_xyz": [
+        0.42,
+        1.26,
+        3.15
+      ],
+      "look_at_xyz": [
+        0.04,
+        0.94,
+        -0.15
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "Father seated with hands pressed cleanly against left and right temples as 3D red-stamped 'FINAL NOTICE' dossiers hover and highlight.",
+      "end_frame_desc": "Six cleaved basalt burden stones crash down onto the iron scale pan beside the desk.",
+      "layers_fg_mg_bg": {
+        "fg": "3D cast-shadow overdue dossier card with live crimson highlighter sweep",
+        "mg": "Seated father at desk beside crashing 240 Hz basalt burden stones",
+        "bg": "3D 'BOJH' sculpture and dark chiaroscuro bookshelves"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [
+        0.49,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S12",
+      "beat_id": "B3_EMPTY_STADIUM_SHATTER_AND_SOLITUDE",
+      "scene_id": "SET_RAIN_CIRCLE_OF_EMPTY_CHAIRS",
+      "t0": 24.233,
+      "t1": 27.133,
+      "dramatic_purpose": "Deliver haunting Deakins wide framing on 'Koi nahi kehta, me tere sath khara hun': the father stands drenched in rain at the center of eight empty carved chairs under one spotlight cone.",
+      "subject_id": "solitary_man_in_ring_of_empty_chairs",
+      "subject_width_m": 2.2,
+      "shot_size": "WS",
+      "camera_angle": "high_angle",
+      "lens_mm_equiv": 28,
+      "camera_pos_xyz": [
+        -0.32,
+        1.88,
+        4.15
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.92,
+        0.0
+      ],
+      "move": "pull_back",
+      "motivation": "WITHDRAW",
+      "ease": "easeOutCubic",
+      "start_frame_desc": "High-angle chiaroscuro tableau of the father in espresso wool coat standing in pouring rain surrounded by eight empty carved chairs.",
+      "end_frame_desc": "Slow pull-back emphasizing the vast pitch-black void outside the single spotlight ring of empty chairs.",
+      "layers_fg_mg_bg": {
+        "fg": "Falling rain streaks and empty foreground carved chair silhouettes",
+        "mg": "Solitary rigged father standing inside the 3200K spotlight pool on wet black slate",
+        "bg": "Rear semicircle of empty chairs, volumetric rain cone, and 3D 'TANHA' sculpture"
+      },
+      "dof_mode": "deep",
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "held_stillness_beat": false
+    },
+    {
+      "id": "S13",
+      "beat_id": "B4_EMPTY_SPOTLIGHT_CHAIR_TO_OCULUS_JANAZAH",
+      "scene_id": "SET_RAIN_CIRCLE_OF_EMPTY_CHAIRS",
+      "t0": 27.133,
+      "t1": 30.333,
+      "dramatic_purpose": "Cut 36 degrees closer on 'Akhir me sab yehi kehte hen — acha insan tha' to show the center carved chair now empty — holding only his stopped gold Rolex and folded spectacles beside the 0%-empty Life-Hourglass while two mourners bow behind.",
+      "subject_id": "empty_center_chair_with_stopped_rolex",
+      "subject_width_m": 0.96,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 45,
+      "camera_pos_xyz": [
+        0.95,
+        1.18,
+        2.96
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.74,
+        0.0
+      ],
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "start_frame_desc": "45mm portrait of the empty carved walnut armchair illuminated by a soft ivory spotlight, holding his stopped gold Rolex and folded 24K gold spectacles beside the drained Life-Hourglass.",
+      "end_frame_desc": "Statuesque held stillness on the motionless watch face while two mourners in Jinnah caps bow in shadowed background.",
+      "layers_fg_mg_bg": {
+        "fg": "Drained brass Life-Hourglass edge in right foreground",
+        "mg": "Empty carved walnut armchair holding the stopped gold Rolex and folded spectacles",
+        "bg": "Two bowed mourners in Jinnah caps emerging dimly from the #030304 darkness"
+      },
+      "dof_mode": "shallow",
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "held_stillness_beat": true,
+      "rejected_alternative": "Rejected crowded funeral procession in favor of a statuesque spotlight on his empty chair, stopped Rolex, and 0%-drained Life-Hourglass."
+    },
+    {
+      "id": "S14",
+      "beat_id": "B4_EMPTY_SPOTLIGHT_CHAIR_TO_OCULUS_JANAZAH",
+      "scene_id": "SET_TRIBUNAL_AMPHITHEATER",
+      "t0": 30.333,
+      "t1": 38.0,
+      "dramatic_purpose": "Bathe the silent marble amphitheater dais in a celestial Fajr oculus god-ray over the rose-adorned pleated white Janazah bier and 24K gold Arabic calligraphy 'Inna lillahi wa inna ilayhi raji'un', then converge seamlessly back to Frame 0.",
+      "subject_id": "oculus_janazah_bier_to_spotlight_loop",
+      "subject_width_m": 1.5,
+      "shot_size": "MWS",
+      "camera_angle": "high_angle",
+      "lens_mm_equiv": 32,
+      "camera_pos_xyz": [
+        0.38,
+        1.68,
+        3.45
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.18,
+        0.0
+      ],
+      "move": "crane_arc",
+      "motivation": "EXPRESSIVE",
+      "ease": "easeInOutSine",
+      "start_frame_desc": "Sacred cathedral oculus shaft of ivory-gold light illuminating the pleated white cotton Janazah bier and 30 crimson roses on the central amphitheater dais as four bowed mourners pray in shadow.",
+      "end_frame_desc": "Seamless transformation back to the exact Frame 0 Caravaggio spotlight dais, crimson sightlines, and living elder.",
+      "layers_fg_mg_bg": {
+        "fg": "Drifting crimson rose petals and delicate loban incense wisps",
+        "mg": "Pleated white cotton Janazah bier adorned with 3D crimson roses inside the vertical oculus beam",
+        "bg": "Four bowed white-kurta mourners and silent dark marble amphitheater arches"
+      },
+      "dof_mode": "medium",
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "held_stillness_beat": false
+    }
+  ],
+  "sound_dramaturgy": {
+    "silence_drop_timestamp_s": 16.18,
+    "silence_drop_duration_ms": 225,
+    "silence_drop_target_dbfs": -180,
+    "silence_dramatic_reason": "Total -240 dBFS acoustic vacuum right before 'Dekh Bhai — koi kuch nahi kehta!' so the stadium floodlight switch-on and 240 Hz Bullet-Time shatter of 36 porcelain masks detonate with maximum psychological shock, followed by a second 245ms sacred silence at 30.15s before 'Inna lillahi wa inna ilayhi raji'un'.",
+    "protected_hud_free_climax_windows_s": [
+      [
+        27.133,
+        38.0
+      ]
+    ],
+    "foley_anchors": [
+      {
+        "t_s": 0.45,
+        "sound": "Hyper speed-ramp whoosh + low amphitheater sub-braam + whisper sightline hum",
+        "motivates_visual": "High-gallery speed-ramp dive through crimson sightlines onto the spotlight dais in S01"
+      },
+      {
+        "t_s": 4.05,
+        "sound": "Crisp mechanical ratchet metallic shackle lock + heavy gold chain tension clink",
+        "motivates_visual": "24K golden wrist shackles snapping shut around the groom's wrists in S03"
+      },
+      {
+        "t_s": 6.65,
+        "sound": "Metallic surgical laser shing + rhythmic brass clockwork escapement grinding",
+        "motivates_visual": "Live surgical cross-section slicing open the anatomical ribcage to expose spinning brass gears in S05"
+      },
+      {
+        "t_s": 16.46,
+        "sound": "Stadium floodlight relay clack + 36 Hz sub-bass impact + 3D binaural porcelain-obsidian shatter",
+        "motivates_visual": "Floodlights exposing the 100% empty amphitheater benches as 36 masks shatter in S09"
+      },
+      {
+        "t_s": 19.1,
+        "sound": "Faint clinical ECG monitor pulse beep + neural heartbeat thump in pitch-dark ward",
+        "motivates_visual": "Pulsing green ECG trace beside the silent '0 CALLS' 2 AM smartphone in S10"
+      }
+    ],
+    "musical_arc_summary": "Preserves the untouched 1.000x Urdu-Arabic spoken voiceover and D-minor harmonic bed while layering bespoke amphitheater floodlight relays, golden shackle ratchet locks, surgical clockwork-heart escapement ticks, 2 AM ECG monitor pulses, and velvet-convolved oculus Fajr resonance."
+  }
+}
