@@ -77,21 +77,21 @@ def main():
     run("python -m pip install --no-cache-dir "
         "'numpy<2' scipy soundfile librosa praat-parselmouth scikit-learn faiss-cpu "
         "ffmpeg-python 'transformers>=4.49,<5' tensorboard PyYAML tqdm")
-    os.environ["HF_HUB_DISABLE_XET"] = "1"  # xet stalls on Kaggle; use plain HTTPS
+    # Assets are PRE-STAGED in the PRIVATE dataset `monarch-rvc-assets`
+    # (bind-mounted at /kaggle/input/monarch-rvc-assets). The kernel runs with
+    # ZERO network downloads: a stalled/slow Hub connection inside the GPU
+    # session previously caused the platform to kill the session.
+    import shutil
+    SRC = Path("/kaggle/input/monarch-rvc-assets/assets")
+    if not SRC.is_dir():
+        raise SystemExit("FATAL: assets dataset not mounted at /kaggle/input/monarch-rvc-assets")
     assets = REPO / "assets"
-    # Use the python API: the `hf` CLI mis-parses a second --include pattern as
-    # a positional filename (v14 kernel died on 'pretrained_v2/%2A' 404).
-    # v1 'pretrained/*' is NOT downloaded — fine-tune only needs pretrained_v2.
-    run(f"""python - <<'PY'
-from huggingface_hub import snapshot_download
-common = dict(revision="main", repo_type="model")
-snapshot_download('lj1995/VoiceConversionWebUI', allow_patterns=['hubert_base/*'], local_dir='{assets}', **common)
-snapshot_download('lj1995/VoiceConversionWebUI', allow_patterns=['rmvpe.pt'], local_dir='{assets}/rmvpe', **common)
-snapshot_download('lj1995/VoiceConversionWebUI', allow_patterns=['pretrained_v2/*'], local_dir='{assets}', **common)
-snapshot_download('lj1995/VoiceConversionWebUI', allow_patterns=['mute.zip'], local_dir='{REPO}/.model-downloads', **common)
-print('assets downloaded', flush=True)
-PY""")
-    run(f"python -m zipfile -e {REPO}/.model-downloads/mute.zip {REPO}/logs")
+    shutil.copytree(SRC, assets, dirs_exist_ok=True)
+    print("assets copied:", sorted(p.name for p in assets.rglob("*"))[:40], flush=True)
+    md = REPO / ".model-downloads"
+    md.mkdir(parents=True, exist_ok=True)
+    shutil.copy2("/kaggle/input/monarch-rvc-assets/mute.zip", md / "mute.zip")
+    run(f"python -m zipfile -e {md}/mute.zip {REPO}/logs")
 
     run(f'python train/preprocess.py "{WORK}" {SAMPLE_RATE} 4 logs/{EXP} True 3.7', cwd=REPO, env=RPY)
     run(f"python train/dataset/extract_f0.py cpu logs/{EXP} 4 rmvpe", cwd=REPO, env=RPY)
