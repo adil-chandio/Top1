@@ -144,7 +144,7 @@ def main() -> None:
         {
             "id": "L05_PRESSURE_SCREEN",
             "file": "vo_L05_pressure.wav",
-            "gap_after_s": 1.88,  # Intentional dramatic dread-hold: heartbeat + suction + strain fill it (no dead air!)
+            "gap_after_s": 2.24,  # V14-retune: +0.36s dread-hold restores 75.0% vacuum with regen VO (dread braam + strain fills it, no dead air!)
             "roman_words": ["DABAO", "BARH", "RAHA", "HAI.", "NEEND", "MAR", "CHUKI.", "AB", "SIRF", "SCREEN", "ZINDA", "HAI."],
         },
         {
