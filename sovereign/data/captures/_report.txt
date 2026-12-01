@@ -1,4 +1,4 @@
-== bJaLCK2msK0  mode=all  2026-12-01T15:59:14Z
+== bJaLCK2msK0  mode=all  2026-12-01T17:20:25Z
 -- transcript routes
   fail proxy                  proxy — 20/20 tried, none returned captions
   fail tactiq                 tactiq — HTTP 401
@@ -7,7 +7,7 @@
   fail kome                   kome.ai — HTTPError
   fail youtube-transcript-api RequestBlocked: 
 Could not retrieve a transcript for the video https://www.youtube.com/wat
-  fail invidious              invidious — https://invidious.nerdvpn.de: URLError; https://yt.chocolatemoo53.com: KeyErro
+  fail invidious              invidious — https://invidious.nerdvpn.de: RemoteDisconnected; https://yt.chocolatemoo53.co
   fail piped                  piped — https://pipedapi.kavin.rocks: HTTPError; https://pipedapi.adminforge.de: HTTPError
   fail youtubetranscript      youtubetranscript.com — empty
 {
@@ -53,7 +53,7 @@ Could not retrieve a transcript for the video https://www.youtube.com/wat
   {
    "route": "invidious",
    "ok": false,
-   "detail": "invidious \u2014 https://invidious.nerdvpn.de: URLError; https://yt.chocolatemoo53.com: KeyError; https://inv.nadeko.net: KeyError; https://invidious.tiekoetter.com: HTTPError",
+   "detail": "invidious \u2014 https://invidious.nerdvpn.de: RemoteDisconnected; https://yt.chocolatemoo53.com: KeyError; https://inv.nadeko.net: KeyError; https://invidious.tiekoetter.com: HTTPError",
    "lines": 0
   },
   {
@@ -69,14 +69,17 @@ Could not retrieve a transcript for the video https://www.youtube.com/wat
    "lines": 0
   }
  ],
- "checked_at": "2026-12-01T16:00:48Z"
+ "checked_at": "2026-12-01T17:21:46Z"
 }
 transcript exit=1
-nothing found: no captions for bJaLCK2msK0 after 6 clients — ERROR: [youtube] bJaLCK2msK0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authenticat
+nothing found: no captions for bJaLCK2msK0 after 10 clients — ERROR: [youtube] bJaLCK2msK0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authenticat
 subs exit=1
+-- whisper fallback (audio -> speech recognition)
+audio: nothing downloaded for bJaLCK2msK0 — ERROR: [youtube] bJaLCK2msK0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authenticat
+whisper: skipped — no audio track either
 error: yt-dlp failed: -from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
 meta exit=1
-== c_nBGCTXHsw  mode=all  2026-12-01T16:00:58Z
+== c_nBGCTXHsw  mode=all  2026-12-01T17:22:26Z
 -- transcript routes
   fail proxy                  proxy — 20/20 tried, none returned captions
   fail tactiq                 tactiq — HTTP 401
@@ -85,7 +88,7 @@ meta exit=1
   fail kome                   kome.ai — HTTPError
   fail youtube-transcript-api RequestBlocked: 
 Could not retrieve a transcript for the video https://www.youtube.com/wat
-  fail invidious              invidious — https://invidious.nerdvpn.de: URLError; https://yt.chocolatemoo53.com: KeyErro
+  fail invidious              invidious — https://invidious.nerdvpn.de: RemoteDisconnected; https://yt.chocolatemoo53.co
   fail piped                  piped — https://pipedapi.kavin.rocks: HTTPError; https://pipedapi.adminforge.de: HTTPError
   fail youtubetranscript      youtubetranscript.com — empty
 {
@@ -131,7 +134,7 @@ Could not retrieve a transcript for the video https://www.youtube.com/wat
   {
    "route": "invidious",
    "ok": false,
-   "detail": "invidious \u2014 https://invidious.nerdvpn.de: URLError; https://yt.chocolatemoo53.com: KeyError; https://inv.nadeko.net: KeyError; https://invidious.tiekoetter.com: HTTPError",
+   "detail": "invidious \u2014 https://invidious.nerdvpn.de: RemoteDisconnected; https://yt.chocolatemoo53.com: KeyError; https://inv.nadeko.net: KeyError; https://invidious.tiekoetter.com: HTTPError",
    "lines": 0
   },
   {
@@ -147,14 +150,17 @@ Could not retrieve a transcript for the video https://www.youtube.com/wat
    "lines": 0
   }
  ],
- "checked_at": "2026-12-01T16:02:33Z"
+ "checked_at": "2026-12-01T17:23:37Z"
 }
 transcript exit=1
-nothing found: no captions for c_nBGCTXHsw after 6 clients — ERROR: [youtube] c_nBGCTXHsw: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authenticat
+nothing found: no captions for c_nBGCTXHsw after 10 clients — ERROR: [youtube] c_nBGCTXHsw: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authenticat
 subs exit=1
+-- whisper fallback (audio -> speech recognition)
+audio: nothing downloaded for c_nBGCTXHsw — ERROR: [youtube] c_nBGCTXHsw: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authenticat
+whisper: skipped — no audio track either
 error: yt-dlp failed: -from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
 meta exit=1
-== j-XwFQWZZQo  mode=all  2026-12-01T16:02:42Z
+== j-XwFQWZZQo  mode=all  2026-12-01T17:24:14Z
 -- transcript routes
   fail proxy                  proxy — 20/20 tried, none returned captions
   fail tactiq                 tactiq — HTTP 401
@@ -163,7 +169,7 @@ meta exit=1
   fail kome                   kome.ai — HTTPError
   fail youtube-transcript-api RequestBlocked: 
 Could not retrieve a transcript for the video https://www.youtube.com/wat
-  fail invidious              invidious — https://invidious.nerdvpn.de: URLError; https://yt.chocolatemoo53.com: KeyErro
+  fail invidious              invidious — https://invidious.nerdvpn.de: RemoteDisconnected; https://yt.chocolatemoo53.co
   fail piped                  piped — https://pipedapi.kavin.rocks: HTTPError; https://pipedapi.adminforge.de: HTTPError
   fail youtubetranscript      youtubetranscript.com — empty
 {
@@ -209,7 +215,7 @@ Could not retrieve a transcript for the video https://www.youtube.com/wat
   {
    "route": "invidious",
    "ok": false,
-   "detail": "invidious \u2014 https://invidious.nerdvpn.de: URLError; https://yt.chocolatemoo53.com: KeyError; https://inv.nadeko.net: KeyError; https://invidious.tiekoetter.com: HTTPError",
+   "detail": "invidious \u2014 https://invidious.nerdvpn.de: RemoteDisconnected; https://yt.chocolatemoo53.com: KeyError; https://inv.nadeko.net: KeyError; https://invidious.tiekoetter.com: HTTPError",
    "lines": 0
   },
   {
@@ -225,10 +231,13 @@ Could not retrieve a transcript for the video https://www.youtube.com/wat
    "lines": 0
   }
  ],
- "checked_at": "2026-12-01T16:04:15Z"
+ "checked_at": "2026-12-01T17:25:27Z"
 }
 transcript exit=1
-nothing found: no captions for j-XwFQWZZQo after 6 clients — ERROR: [youtube] j-XwFQWZZQo: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authenticat
+nothing found: no captions for j-XwFQWZZQo after 10 clients — ERROR: [youtube] j-XwFQWZZQo: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authenticat
 subs exit=1
+-- whisper fallback (audio -> speech recognition)
+audio: nothing downloaded for j-XwFQWZZQo — ERROR: [youtube] j-XwFQWZZQo: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authenticat
+whisper: skipped — no audio track either
 error: yt-dlp failed: -from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
 meta exit=1
