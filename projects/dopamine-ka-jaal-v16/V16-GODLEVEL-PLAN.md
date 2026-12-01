@@ -243,11 +243,13 @@ Shattering (money-shot) · S14 The Release (phone down) · S15 The Dawn (earned 
 ## PART D — TECH PLAN
 
 ### Phase A — code-only (agent-executable, zero downloads)
-- **A1 Finish chain:** vendor three-look (MIT, keep license header) →
-  `tools/monarch-v6-imax-sdk/core/cine_finish.js`; rewrite imports to `three/examples/jsm/`;
-  deterministic grain (seed = frame), fixed per-shot exposure w/ smoothed transitions (no
-  auto-flicker); AgX + HighContrast compare gate vs ACES. Seam: film `:445` + page
-  `renderFramePNG`. Fallback: pmndrs `postprocessing` 6.39.6 + `n8ao` from npm (verified live).
+- **A1 Finish chain (REVISED after SDK restore):** GodV2 composer (866 lines, now on-branch)
+  is the base — it already has HDR dual-FBO + GTAO + 6 seam transitions + SSS/sheen materials +
+  silhouette gate. V16 ports the three-look grade math (split-tone/S-curve/lifted-blacks/
+  luma-weighted grain/micro-CA, MIT, keep license header) INTO the compose path as a `cine_finish`
+  grade module with deterministic seeding (seed = frame) + fixed per-shot exposure w/ smoothed
+  transitions (no auto-flicker) + AgX compare gate vs ACES. Seam: `composePreRendered` opts.
+  Fallback: pmndrs `postprocessing` 6.39.6 + `n8ao` from npm (verified live).
 - **A2 AO/shadows:** GTAOPass native (radius 0.14, 16 samples); PCSS patch on key light only;
   shadow map 2048; contact blobs under hero props.
 - **A3 DOF:** BokehPass, focus keyframed per shot (near→far pull on S02/S13), aperture discipline
@@ -302,3 +304,16 @@ Shattering (money-shot) · S14 The Release (phone down) · S15 The Dawn (earned 
 - Uncanny valley [3](https://grokipedia.com/page/Uncanny_valley) [2](https://www.academia.edu/129871861/The_Impact_of_the_Uncanny_Valley_Effect_on_the_Perception_of_Animated_Three-Dimensional_Humanlike_Characters)
 - Trailer sound toolkit/craft [1](https://cinematicsfx.com/how-to-add-sound-effects-to-a-movie-trailer) [2](https://cinematicsfx.com/how-to-make-videos-sound-cinematic) [3](https://www.sykstudios.in/post/implementing-sound-design-techniques-for-epic-trailer-impacts)
 - Post chain order [1](https://heartindraftmode.me/en/notes/threejs-basics/13%20-%20advanced-rendering-and-post-processing); N8AO [1](https://github.com/N8python/n8ao) [2](https://npm.io/package/n8ao); three-look [repo](https://github.com/zhaoyilun/three-look/tree/main); AgX vs ACES [1](https://discourse.threejs.org/t/is-agx-tonemapping-implemented-correctly/60609) [2](https://github.com/mrdoob/three.js/issues/27362) [3](https://modelviewer.dev/examples/lightingandenv/index.html)
+
+## ADDENDUM — Phase 0.5: SDK restore (2026-12-01, committed)
+- Our branch was missing 5 SDK files the V15/V16 film imports (they live on mainline c4c867e):
+  god_v2_postfx_sdk.js (866), god_v2_vfx_fracture_sdk.js (485), singularity_v14_cinema_sdk.js
+  (772), biomechanics_ik_garment_sdk.js (2768), cinematic_camera_env_sdk.js (294) + index.js
+  barrel lines. Pulled read-only via `git show` onto OUR branch — no branch switches.
+- CORRECTION to §0: the finish chain was never "missing" — GodV2 (HDR FBO + GTAO + SSS/sheen +
+  6 transitions + silhouette gate) rendered V15. The toy look comes from materials/light/
+  character/density, not the composer. V16 extends GodV2, not replaces it.
+- Bootstrap fix: added @fontsource/amiri + noto-naskh-arabic (fracture font loader needs them;
+  missing → 404 HTML → "Invalid font data in ArrayBuffer" crash).
+- V16 baseline verified: S12/S13 probe renders, loop MAE 0.015. Forensic audit visually confirmed
+  (chrome-toy chain, rubber mannequin arm, flat blue wash, pink toy blob).

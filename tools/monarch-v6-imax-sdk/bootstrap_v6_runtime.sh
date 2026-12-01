@@ -22,6 +22,8 @@ if [ ! -d "/tmp/v6_runtime/node_modules/three" ] || [ ! -d "/tmp/v6_runtime/node
     "@fontsource-variable/space-grotesk": "^5.2.0",
     "@fontsource/bebas-neue": "^5.2.0",
     "@fontsource/ibm-plex-mono": "^5.2.0",
+    "@fontsource/amiri": "^5.2.0",
+    "@fontsource/noto-naskh-arabic": "^5.2.0",
     "@sparticuz/chromium": "^133.0.0",
     "cannon-es": "^0.20.0",
     "playwright-core": "^1.51.0",

@@ -1,0 +1,366 @@
+{
+  "shards": [
+    {
+      "index": 0,
+      "name": "PhoneShard_00",
+      "restPos": [
+        -0.27705,
+        0.17322,
+        -0.0
+      ],
+      "halfExtents": [
+        0.1125,
+        0.1485,
+        0.0432
+      ],
+      "volume": 0.00514
+    },
+    {
+      "index": 1,
+      "name": "PhoneShard_01",
+      "restPos": [
+        -0.27332,
+        0.46095,
+        0.0
+      ],
+      "halfExtents": [
+        0.0986,
+        0.1404,
+        0.0432
+      ],
+      "volume": 0.00483
+    },
+    {
+      "index": 2,
+      "name": "PhoneShard_02",
+      "restPos": [
+        -0.26781,
+        0.71456,
+        0.0
+      ],
+      "halfExtents": [
+        0.1047,
+        0.1276,
+        0.0432
+      ],
+      "volume": 0.00454
+    },
+    {
+      "index": 3,
+      "name": "PhoneShard_03",
+      "restPos": [
+        -0.27263,
+        0.97594,
+        0.0
+      ],
+      "halfExtents": [
+        0.1032,
+        0.1414,
+        0.0432
+      ],
+      "volume": 0.00496
+    },
+    {
+      "index": 4,
+      "name": "PhoneShard_04",
+      "restPos": [
+        -0.30193,
+        1.23708,
+        0.0
+      ],
+      "halfExtents": [
+        0.0866,
+        0.1627,
+        0.0432
+      ],
+      "volume": 0.00489
+    },
+    {
+      "index": 5,
+      "name": "PhoneShard_05",
+      "restPos": [
+        -0.26958,
+        1.48477,
+        -0.0
+      ],
+      "halfExtents": [
+        0.1033,
+        0.1163,
+        0.0432
+      ],
+      "volume": 0.00435
+    },
+    {
+      "index": 6,
+      "name": "PhoneShard_06",
+      "restPos": [
+        -0.09242,
+        0.15295,
+        0.0
+      ],
+      "halfExtents": [
+        0.1165,
+        0.1301,
+        0.0432
+      ],
+      "volume": 0.00445
+    },
+    {
+      "index": 7,
+      "name": "PhoneShard_07",
+      "restPos": [
+        -0.09559,
+        0.41273,
+        0.0
+      ],
+      "halfExtents": [
+        0.1067,
+        0.1474,
+        0.0432
+      ],
+      "volume": 0.00486
+    },
+    {
+      "index": 8,
+      "name": "PhoneShard_08",
+      "restPos": [
+        -0.07422,
+        0.68243,
+        0.0
+      ],
+      "halfExtents": [
+        0.1295,
+        0.1289,
+        0.0432
+      ],
+      "volume": 0.00482
+    },
+    {
+      "index": 9,
+      "name": "PhoneShard_09",
+      "restPos": [
+        -0.10948,
+        0.91221,
+        -0.0
+      ],
+      "halfExtents": [
+        0.1158,
+        0.1387,
+        0.0432
+      ],
+      "volume": 0.00442
+    },
+    {
+      "index": 10,
+      "name": "PhoneShard_10",
+      "restPos": [
+        -0.10818,
+        1.23072,
+        0.0
+      ],
+      "halfExtents": [
+        0.1219,
+        0.1576,
+        0.0432
+      ],
+      "volume": 0.00607
+    },
+    {
+      "index": 11,
+      "name": "PhoneShard_11",
+      "restPos": [
+        -0.08148,
+        1.50794,
+        -0.0
+      ],
+      "halfExtents": [
+        0.1184,
+        0.1103,
+        0.0432
+      ],
+      "volume": 0.00396
+    },
+    {
+      "index": 12,
+      "name": "PhoneShard_12",
+      "restPos": [
+        0.09395,
+        0.12278,
+        -0.0
+      ],
+      "halfExtents": [
+        0.1267,
+        0.1209,
+        0.0432
+      ],
+      "volume": 0.00475
+    },
+    {
+      "index": 13,
+      "name": "PhoneShard_13",
+      "restPos": [
+        0.07799,
+        0.34058,
+        -0.0
+      ],
+      "halfExtents": [
+        0.1006,
+        0.1417,
+        0.0432
+      ],
+      "volume": 0.00431
+    },
+    {
+      "index": 14,
+      "name": "PhoneShard_14",
+      "restPos": [
+        0.10304,
+        0.62711,
+        0.0
+      ],
+      "halfExtents": [
+        0.1203,
+        0.1517,
+        0.0432
+      ],
+      "volume": 0.0044
+    },
+    {
+      "index": 15,
+      "name": "PhoneShard_15",
+      "restPos": [
+        0.09294,
+        0.94835,
+        0.0
+      ],
+      "halfExtents": [
+        0.1337,
+        0.1375,
+        0.0432
+      ],
+      "volume": 0.00483
+    },
+    {
+      "index": 16,
+      "name": "PhoneShard_16",
+      "restPos": [
+        0.09174,
+        1.21057,
+        -0.0
+      ],
+      "halfExtents": [
+        0.1121,
+        0.1237,
+        0.0432
+      ],
+      "volume": 0.00406
+    },
+    {
+      "index": 17,
+      "name": "PhoneShard_17",
+      "restPos": [
+        0.10135,
+        1.44194,
+        0.0
+      ],
+      "halfExtents": [
+        0.1157,
+        0.1388,
+        0.0432
+      ],
+      "volume": 0.00441
+    },
+    {
+      "index": 18,
+      "name": "PhoneShard_18",
+      "restPos": [
+        0.27091,
+        0.16425,
+        0.0
+      ],
+      "halfExtents": [
+        0.1108,
+        0.149,
+        0.0432
+      ],
+      "volume": 0.00494
+    },
+    {
+      "index": 19,
+      "name": "PhoneShard_19",
+      "restPos": [
+        0.27039,
+        0.43464,
+        0.0
+      ],
+      "halfExtents": [
+        0.1119,
+        0.1415,
+        0.0432
+      ],
+      "volume": 0.00525
+    },
+    {
+      "index": 20,
+      "name": "PhoneShard_20",
+      "restPos": [
+        0.26591,
+        0.71121,
+        0.0
+      ],
+      "halfExtents": [
+        0.1196,
+        0.1369,
+        0.0432
+      ],
+      "volume": 0.0048
+    },
+    {
+      "index": 21,
+      "name": "PhoneShard_21",
+      "restPos": [
+        0.29054,
+        0.9463,
+        -0.0
+      ],
+      "halfExtents": [
+        0.1082,
+        0.1337,
+        0.0432
+      ],
+      "volume": 0.00457
+    },
+    {
+      "index": 22,
+      "name": "PhoneShard_22",
+      "restPos": [
+        0.26134,
+        1.21256,
+        0.0
+      ],
+      "halfExtents": [
+        0.1068,
+        0.1428,
+        0.0432
+      ],
+      "volume": 0.00525
+    },
+    {
+      "index": 23,
+      "name": "PhoneShard_23",
+      "restPos": [
+        0.28728,
+        1.48836,
+        0.0
+      ],
+      "halfExtents": [
+        0.1108,
+        0.1286,
+        0.0432
+      ],
+      "volume": 0.00488
+    }
+  ],
+  "authorScale": 10.0,
+  "filmScale": 0.1
+}
