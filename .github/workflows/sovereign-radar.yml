@@ -1,0 +1,102 @@
+name: Sovereign radar (on demand)
+
+# ON-DEMAND ONLY. There is no schedule and there will not be one.
+# SOVEREIGN starts when the owner activates a mission, and stops after the brief.
+
+on:
+  workflow_dispatch:
+    inputs:
+      niche:
+        description: 'Mission niche (e.g. extinct-life, monarch-cam, true-crime)'
+        required: true
+        default: 'extinct-life'
+      keywords:
+        description: 'Comma-separated search keywords'
+        required: true
+        default: 'frozen animal found,ice age animal,mummified animal'
+      days:
+        description: 'Look-back window in days'
+        required: false
+        default: '180'
+      per_keyword:
+        description: 'Results per keyword (10 = 100 quota units each)'
+        required: false
+        default: '10'
+
+permissions:
+  contents: read
+
+jobs:
+  radar:
+    name: boundary + live pull
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Isolation test — sovereign must stay separable
+        run: python3 sovereign/tests/test_isolation.py
+
+      - name: Record the mission
+        run: |
+          mkdir -p sovereign/missions
+          cat > sovereign/missions/$(date -u +%F)-${{ github.event.inputs.niche }}.json <<JSON
+          {
+            "activated_at": "$(date -u +%FT%TZ)",
+            "activated_by": "${{ github.actor }}",
+            "niche": "${{ github.event.inputs.niche }}",
+            "keywords": "${{ github.event.inputs.keywords }}",
+            "window_days": ${{ github.event.inputs.days }},
+            "mode": "on-demand",
+            "trigger": "workflow_dispatch"
+          }
+          JSON
+
+      - name: Live pull (YouTube Data API v3)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          if [ -z "$YOUTUBE_API_KEY" ]; then
+            echo "::error::YOUTUBE_API_KEY secret is missing. This workflow refuses to fabricate data."
+            exit 1
+          fi
+          python3 sovereign/ingest.py \
+            --niche "${{ github.event.inputs.niche }}" \
+            --keywords "${{ github.event.inputs.keywords }}" \
+            --days "${{ github.event.inputs.days }}" \
+            --per-keyword "${{ github.event.inputs.per_keyword }}"
+
+      - name: Keep the pull (never pushes to main)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sovereign-pull
+          path: |
+            sovereign/data/ingest-*.json
+            sovereign/missions/*.json
+          retention-days: 30
+
+      - name: Summary
+        run: |
+          python3 - <<'PY'
+          import glob, json, os
+          files = sorted(glob.glob("sovereign/data/ingest-*.json"))
+          if not files:
+              print("no data written")
+              raise SystemExit(0)
+          d = json.load(open(files[-1]))
+          vids = d["videos"]
+          out = [v for v in vids if (v.get("outlier") or 0) >= 3]
+          print(f"{d['niche']} · {len(vids)} videos · {len(out)} outliers >=3x · fetched {d['fetched_at']}")
+          for v in out[:10]:
+              print(f"  {v['outlier']:>6.1f}x  {v['views']:>10,}  {v['title'][:60]}")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
+              fh.write(f"## {d['niche']}\n\n")
+              fh.write(f"{len(vids)} videos · {len(out)} outliers ≥3× · fetched `{d['fetched_at']}`\n\n")
+              fh.write("| outlier | views | channel | title |\n|---:|---:|---|---|\n")
+              for v in out[:15]:
+                  fh.write(f"| {v['outlier']}× | {v['views']:,} | {v['channel_title']} | {v['title'][:70]} |\n")
+          PY
