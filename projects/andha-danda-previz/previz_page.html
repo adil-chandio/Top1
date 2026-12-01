@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8"/>
+<title>Andha Insaan Aur Danda — 3D Previz Contact Sheet</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #030409; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { createGodV2CinemaComposer } from '/tools/monarch-v6-imax-sdk/core/god_v2_postfx_sdk.js';
+import { TOTAL_SHOTS, SHOT_CAPTIONS, createPrevizStage } from '/projects/andha-danda-previz/previz_world.js';
+
+const params = new URLSearchParams(window.location.search);
+const RENDER_W = parseInt(params.get('w') || '1080', 10);
+const RENDER_H = parseInt(params.get('h') || '1920', 10);
+
+const webglCanvas = document.createElement('canvas');
+webglCanvas.width = RENDER_W;
+webglCanvas.height = RENDER_H;
+webglCanvas.style.display = 'none';
+document.body.appendChild(webglCanvas);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: webglCanvas,
+  antialias: false,
+  alpha: false,
+  powerPreference: 'high-performance',
+  preserveDrawingBuffer: true,
+});
+renderer.setSize(RENDER_W, RENDER_H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.sortObjects = true;
+renderer.autoClear = false;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const camera = new THREE.PerspectiveCamera(38, RENDER_W / RENDER_H, 0.05, 60.0);
+const camAux = camera.clone();
+const stage = createPrevizStage();
+const composer = createGodV2CinemaComposer(renderer, RENDER_W, RENDER_H);
+
+// 2D caption card (contact-sheet labels burned per still)
+const card = document.createElement('canvas');
+card.width = RENDER_W;
+card.height = RENDER_H;
+const cardCtx = card.getContext('2d');
+
+function renderShot3D(f) {
+  const cam = stage.stageShot(f);
+  camera.fov = cam.fov;
+  camera.near = 0.05;
+  camera.far = 60.0;
+  camera.up.set(0, 1, 0);
+  camera.position.set(cam.pos[0], cam.pos[1], cam.pos[2]);
+  camera.lookAt(cam.look[0], cam.look[1], cam.look[2]);
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld(true);
+  renderer.setRenderTarget(composer.rtA);
+  renderer.clear(true, true, true);
+  renderer.render(stage.scene, camera);
+  renderer.setRenderTarget(null);
+  composer.composePreRendered(camera, camAux, null, {
+    gtaoStrength: 0.46,
+    focusDist: camera.position.distanceTo(new THREE.Vector3(cam.look[0], cam.look[1], cam.look[2])),
+    aperture: 0.0022,
+    bloomStrength: 0.30,
+    exposure: 1.02,
+    time: f * 0.5,
+    vignette: 0.30,
+    grain: 0.022,
+    chromatic: 0.0020,
+    grade: 1.0,
+    motionVec: [0, 0],
+    audioSub: 0,
+    audioTrans: 0,
+    rainAmount: 0,
+    warmMemoryMix: 0,
+    scopeCrop: 0,
+  });
+}
+
+function burnCaption(f) {
+  cardCtx.clearRect(0, 0, RENDER_W, RENDER_H);
+  cardCtx.drawImage(webglCanvas, 0, 0);
+  const [title, sub] = SHOT_CAPTIONS[f] || [`SHOT ${f}`, ''];
+  cardCtx.fillStyle = 'rgba(2,4,9,0.72)';
+  cardCtx.fillRect(0, RENDER_H - 210, RENDER_W, 210);
+  cardCtx.fillStyle = '#ffb703';
+  cardCtx.fillRect(0, RENDER_H - 210, RENDER_W, 6);
+  cardCtx.textAlign = 'center';
+  cardCtx.fillStyle = '#f2f6ff';
+  cardCtx.font = '700 54px "Space Grotesk", system-ui, sans-serif';
+  cardCtx.fillText(title, RENDER_W / 2, RENDER_H - 118);
+  cardCtx.fillStyle = '#9fb4d8';
+  cardCtx.font = '400 40px system-ui, sans-serif';
+  cardCtx.fillText(sub, RENDER_W / 2, RENDER_H - 52);
+}
+
+window.renderFramePNG = (frame) => {
+  const f = THREE.MathUtils.clamp(Math.round(frame), 0, TOTAL_SHOTS - 1);
+  renderShot3D(f);
+  burnCaption(f);
+  return card.toDataURL('image/png');
+};
+
+window.renderCoverPNG = () => window.renderFramePNG(0);
+
+window.__duration = TOTAL_SHOTS;
+window.__totalFrames = TOTAL_SHOTS;
+window.__IMAX_READY__ = true;
+window.__SHORT_V6_READY__ = true;
+</script>
+</body>
+</html>
