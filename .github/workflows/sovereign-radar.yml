@@ -34,6 +34,10 @@ on:
         description: 'space separated video ids for capture_mode'
         required: false
         default: ''
+      proof_path:
+        description: 'Claims file to verify LIVE against OpenAlex + Crossref (blank = skip)'
+        required: false
+        default: ''
       llm_probe:
         description: 'Probe the free reasoning layer (GitHub Models)'
         required: false
@@ -150,6 +154,19 @@ jobs:
             echo "=== $f"
             python3 sovereign/teardown.py "$f" | head -30 || true
           done
+
+      - name: Live proof (OpenAlex + Crossref, from the runner)
+        if: github.event.inputs.proof_path != ''
+        continue-on-error: true
+        run: |
+          set +e
+          P="${{ github.event.inputs.proof_path }}"
+          python3 sovereign/proof.py "$P" --cache sovereign/data/proof-cache \
+            --json > sovereign/data/proof-live.json 2> sovereign/data/proof-live.txt
+          python3 sovereign/proof.py "$P" --cache sovereign/data/proof-cache \
+            > sovereign/data/proof-live.txt 2>&1
+          echo "--- report ---"
+          cat sovereign/data/proof-live.txt
 
       - name: Free signals (no key, no quota)
         if: github.event.inputs.signals_mode != 'none'
