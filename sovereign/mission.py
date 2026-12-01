@@ -237,11 +237,37 @@ def stage2(st, mdir):
 
 
 def stage3(st, mdir):
-    with open(os.path.join(mdir, "s3-queries.json"), "w") as fh:
+    """Thumbnail + idea. The machine measures the cohort's thumbnails; the owner
+    writes the directions. Neither half is allowed to fake the other: no images on
+    disk means no measurement, no directions file means no stage."""
+    import subprocess
+    queries = os.path.join(mdir, "s3-queries.json")
+    with open(queries, "w") as fh:
         json.dump({"generated_at": now(), "unit": "thumbnail", "tiers": list(TIER_SPLIT),
                    "ages": ["recent boom (<90d)", "old boom (>365d)"]}, fh, indent=1)
-    return 1, ["thumbnail pass needs the cohort's thumbnails downloaded",
-               "that runs on the CI runner, not here"], []
+
+    mshell = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.dirname(mshell)
+    jpath = os.path.join(mdir, "s3-thumb-metrics.json")
+    mpath = os.path.join(mdir, "s3-thumbnails.md")
+    r = subprocess.run([sys.executable, os.path.join(mshell, "thumbs.py"),
+                        "--dir", os.path.join(mshell, "data", "thumbs"),
+                        "--ingest", os.path.join(mshell, "data", "ingest-*.json"),
+                        "--json", jpath, "--md", mpath, "--quiet"],
+                       capture_output=True, text=True)
+    measured = json.load(open(jpath)) if os.path.exists(jpath) else {"rows": []}
+    n = len(measured.get("rows", []))
+
+    directions = os.path.join(mdir, "s3-directions.md")
+    blockers = []
+    if n == 0:
+        blockers.append("no thumbnails on disk — run capture_mode=thumb on the CI runner")
+    if not os.path.exists(directions):
+        blockers.append("s3-directions.md is missing — the owner picks, the machine does not")
+    if blockers:
+        return 1, blockers, []
+    print(f"  measured {n} thumbnails")
+    return 0, [], [mpath, directions]
 
 
 def stage4(st, mdir):
