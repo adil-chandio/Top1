@@ -119,6 +119,15 @@ def analyse(d):
     w = words(full)
     dur = dur_of(d)
     sentences = [s for s in SENT_SPLIT.split(full) if s.strip()]
+    # Auto-captions for Shorts often carry no punctuation at all. Splitting on
+    # full stops then yields one enormous "sentence" and an ASL in the hundreds,
+    # which is a parser artefact, not a fact about the video. Fall back to
+    # caption lines and say so.
+    marks = len(re.findall(r"[.!?]", full))
+    punctuation = "present" if (marks / max(len(w), 1) * 100) >= 2 else "absent"
+    if punctuation == "absent" and len(d["lines"]) >= 5:
+        sentences = [l["text"] for l in d["lines"] if l["text"].strip()]
+    asl_note = None if punctuation == "present" else "line-based fallback (no punctuation in captions)"
     asl = round(len(w) / max(len(sentences), 1), 2)
     wpm = round(len(w) / max(dur, 1e-9) * 60, 1)
     longest = max((len(words(s)) for s in sentences), default=0)
@@ -184,6 +193,8 @@ def analyse(d):
         "words": len(w),
         "wpm": wpm,
         "asl": asl,
+        "punctuation": punctuation,
+        "asl_note": asl_note,
         "longest_sentence": longest,
         "outlier_multiple": multiple,
         "hook": {
