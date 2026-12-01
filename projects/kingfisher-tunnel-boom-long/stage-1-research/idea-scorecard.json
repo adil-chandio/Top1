@@ -1,0 +1,24 @@
+{
+  "createdAt": "2026-11-28T17:05:00Z",
+  "projectId": "kingfisher-tunnel-boom-long",
+  "pilotId": "monarch-cam-long-16x9",
+  "scores": {
+    "viewerPromiseClarity": 19,
+    "visibleProofPotential": 19,
+    "novelty": 12,
+    "evidenceStrength": 14,
+    "emotionalStakesValue": 8,
+    "shortLongFormatFit": 8,
+    "rightsCertainty": 5,
+    "productionFeasibility": 4
+  },
+  "total": 89,
+  "gates": {
+    "claimLedgerComplete": false,
+    "titlePromiseClear": true,
+    "proofPossible": true,
+    "ownerSelection": false
+  },
+  "decision": "not-yet",
+  "notes": "First-hand Nakatsu interview plus a 433.5x short-form outlier. Long-format demand is inferred, not proven, and the format gate is the weakest score at 8/10. Two gates red, no thumbnail audit."
+}

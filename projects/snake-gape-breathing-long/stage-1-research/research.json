@@ -1,0 +1,128 @@
+{
+  "projectId": "snake-gape-breathing-long",
+  "createdAt": "2026-11-28T18:40:00Z",
+  "sources": [
+    {
+      "id": "scan-46185805473",
+      "url": "https://github.com/adil-chandio/Top1/actions/runs/46185805473",
+      "type": "data",
+      "license": "Public GitHub Actions run; official YouTube Data API v3 metadata only",
+      "accessedAt": "2026-11-28T18:40:00Z"
+    },
+    {
+      "id": "comp-snake-3d",
+      "url": "https://www.youtube.com/watch?v=ky2ff3OckJg",
+      "type": "video",
+      "license": "Public watch page; metadata only, no media reuse",
+      "accessedAt": "2026-11-28T18:40:00Z"
+    },
+    {
+      "id": "hsi-jaw",
+      "url": "https://thehsi.org/2015/05/06/biting-off-more-than-they-can-chew-how-snakes-swallow-large-prey/",
+      "type": "document",
+      "license": "Herpetological Society of Ireland educational article; cite only",
+      "accessedAt": "2026-11-28T18:40:00Z"
+    },
+    {
+      "id": "news-jayne-2022",
+      "url": "https://www.yahoo.com/news/science/articles/115-pound-python-swallowed-77-210208425.html",
+      "type": "document",
+      "license": "News report referencing Jayne et al. 2022 gape-scaling study; secondary source",
+      "accessedAt": "2026-11-28T18:40:00Z"
+    },
+    {
+      "id": "snap-zack",
+      "url": "https://www.snapchat.com/@zackd-films/spotlight/W7_EDlXWTBiXAEEniNoMPwAAYZmVkb21kcXNpAZUSgbzIAZUSgby5AAAAAQ",
+      "type": "video",
+      "license": "Public Snapchat spotlight page; reference only",
+      "accessedAt": "2026-11-28T18:40:00Z"
+    },
+    {
+      "id": "paper-jayne-2022",
+      "url": "https://doi.org/10.1093/iob/obac033",
+      "type": "paper",
+      "license": "Integrative Organismal Biology 2022, open access; cite figures, no reuse",
+      "accessedAt": "2026-11-28T19:05:00Z"
+    },
+    {
+      "id": "uc-2024-gape",
+      "url": "https://www.eurekalert.org/news-releases/1062902",
+      "type": "document",
+      "license": "University of Cincinnati press release via EurekAlert; quotes only",
+      "accessedAt": "2026-11-28T19:05:00Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "statement": "Long-format scan run 46185805473 returned 40 qualified outliers from 50 candidates with 0 errors; only two genuine long videos appeared, and neither was on-spine for animal biomechanics.",
+      "classification": "directly-observed"
+    },
+    {
+      "id": "f2",
+      "statement": "A 21 s 3D anatomy Short on how a snake swallows prey reached 403,020 views and a 2051x multiple, proving the 3D-anatomy framing of snake feeding works at short length.",
+      "classification": "measured"
+    },
+    {
+      "id": "f3",
+      "statement": "Public explainers across text and short video repeat the same three beats: do not dislocate the jaw, unfused mandibles move independently, quadrate bone acts as a hinge.",
+      "classification": "directly-observed"
+    },
+    {
+      "id": "f4",
+      "statement": "Maximum prey size is limited less by gape width than by the area of the buccal cavity the prey must pass through, which is set by head width.",
+      "classification": "published-finding"
+    },
+    {
+      "id": "f5",
+      "statement": "Jayne et al. 2022 (Integrative Organismal Biology, DOI 10.1093/iob/obac033) measured maximal gape in Burmese pythons and brown treesnakes; at similar snout-vent length pythons had 4 to 6 times greater gape area, driven mainly by intermandibular soft tissue (43 percent of gape area versus 17 percent).",
+      "classification": "published-finding"
+    },
+    {
+      "id": "f6",
+      "statement": "The breathing problem is rarely covered: a swallowing snake must keep its airway open while the mouth is full, using the glottis positioned forward in the floor of the mouth.",
+      "classification": "published-finding"
+    },
+    {
+      "id": "f7",
+      "statement": "Because generic snake-swallowing content is saturated but the breathing-plus-buccal-limit mechanism is thin in video form, the viable angle is the airway problem, not the jaw myth.",
+      "classification": "derived-calculation"
+    },
+    {
+      "id": "f8",
+      "statement": "No long-form 3D video was found that couples gape scaling data, the buccal-cavity limit and glottal breathing in one build.",
+      "classification": "unknown-limitation"
+    },
+    {
+      "id": "f9",
+      "statement": "Demand evidence for this specific angle is adjacent, not direct: the 2051x proof is a 21 s Short, and no long outlier on this exact claim was measured.",
+      "classification": "unknown-limitation"
+    },
+    {
+      "id": "f10",
+      "statement": "All geometry, cutaways and pressure/airflow visualisations must be original 3D and labelled as illustration, never as dissection footage.",
+      "classification": "hypothesis"
+    },
+    {
+      "id": "f11",
+      "statement": "Jayne et al. 2022 found that predicted relative prey mass at maximal gape decreases as snake size increases, so a large python eats a relatively smaller meal than a small one.",
+      "classification": "published-finding"
+    },
+    {
+      "id": "f12",
+      "statement": "A follow-up study of the three largest Florida pythons measured a maximal gape of 26 cm diameter, 40 percent more gape area than the previous 22 cm record, and found intermandibular soft tissue made up 56 to 59 percent of that area.",
+      "classification": "published-finding"
+    },
+    {
+      "id": "f13",
+      "statement": "The glottis sits on the floor of the mouth and can be extended forward past the prey, acting as a snorkel; the trachea is reinforced by cartilaginous rings.",
+      "classification": "published-finding"
+    }
+  ],
+  "gaps": [
+    "Glottal-snorkel mechanism is documented in secondary anatomy sources in this pass; no experimental paper was located yet, so it must be labelled as textbook anatomy.",
+    "No long-form demand outlier measured on this exact claim; only short-form proof exists.",
+    "No thumbnail visual audit possible in this environment.",
+    "Claim ledger, title lock and owner selection still open."
+  ]
+}

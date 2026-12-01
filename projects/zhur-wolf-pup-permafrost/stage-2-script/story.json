@@ -1,0 +1,83 @@
+{
+  "projectId": "zhur-wolf-pup-permafrost",
+  "createdAt": "2026-11-28T16:20:00Z",
+  "premise": "A 57,000-year-old mummified wolf pup from Yukon permafrost carries a documented surprise: her isotopes say salmon, not bison, and her lineage is not the one alive today.",
+  "claimCheck": {
+    "claimsSupported": [
+      "about 57,000 years old",
+      "six to seven weeks old female",
+      "most complete mummified gray wolf",
+      "died in den collapse",
+      "aquatic diet, likely salmon",
+      "basal clade not ancestral to living Yukon wolves",
+      "named Zhur by Tr'ondek Hwech'in"
+    ],
+    "claimsNotSupported": [
+      "an exact death date",
+      "the mother abandoned her",
+      "a separate species",
+      "cloning is planned",
+      "that any reconstruction is real footage"
+    ]
+  },
+  "narration": "This puppy is fifty-seven thousand years old. A miner found her melting out of frozen mud. Her fur, her lips, her teeth. All still there. She died when her den roof collapsed. Wait. Look at her hair. Her last meal was salmon, not bison. A wolf pup eating fish in Ice Age Yukon. And she is not the ancestor of today's wolves. Her line vanished. They did not. She was alone in that den. This puppy is fifty-seven thousand years old.",
+  "screenDescription": "9:16 original 3D: permafrost cliff with water jet, mummy reveal in fur shell shader, CT sweep, den collapse cross-section, isotope plot, salmon run labelled reconstruction, mitochondrial tree, pull back to mud wall.",
+  "plannedSeconds": 33,
+  "beats": [
+    {
+      "id": "b1",
+      "seconds": 3,
+      "caption": "This puppy is fifty-seven thousand years old."
+    },
+    {
+      "id": "b2",
+      "seconds": 3,
+      "caption": "A miner found her melting out of frozen mud."
+    },
+    {
+      "id": "b3",
+      "seconds": 3,
+      "caption": "Her fur, her lips, her teeth. All still there."
+    },
+    {
+      "id": "b4",
+      "seconds": 3,
+      "caption": "She died when her den roof collapsed."
+    },
+    {
+      "id": "b5",
+      "seconds": 2,
+      "caption": "Wait. Look at her hair."
+    },
+    {
+      "id": "b6",
+      "seconds": 3,
+      "caption": "Her last meal was salmon, not bison."
+    },
+    {
+      "id": "b7",
+      "seconds": 3,
+      "caption": "A wolf pup eating fish in Ice Age Yukon."
+    },
+    {
+      "id": "b8",
+      "seconds": 4,
+      "caption": "And she is not the ancestor of today's wolves."
+    },
+    {
+      "id": "b9",
+      "seconds": 3,
+      "caption": "Her line vanished. They did not."
+    },
+    {
+      "id": "b10",
+      "seconds": 3,
+      "caption": "She was alone in that den."
+    },
+    {
+      "id": "b11",
+      "seconds": 3,
+      "caption": "This puppy is fifty-seven thousand years old."
+    }
+  ]
+}
