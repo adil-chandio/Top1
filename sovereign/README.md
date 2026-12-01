@@ -33,6 +33,7 @@ sovereign/
   ingest.py                    live YouTube Data API pull, every number dated and sourced
   proof.py                     claim -> DOI -> retraction status (OpenAlex/Crossref)
   novelty.py                   clone distance without a model (idea + format axes)
+  signals.py                   free signals: channel RSS, real demand, crowd skips
   judge.py                     adversarial tests; a constant that fails it does not ship
   teardown.py                  forensic reverse-engineering of any transcript
   curiosity.py                 the curiosity optimum (information-density band)
@@ -70,7 +71,12 @@ python3 sovereign/curiosity.py "THEY FOUND THIS IN THE MUD"
 python3 sovereign/novelty.py --corpus corpus.json --candidates slate.json
 python3 sovereign/novelty.py --corpus corpus.json --text "one idea"
 
-# 7. PROOF — verify every claim against the literature + retraction watch
+# 7. FREE SIGNALS — no key, no quota
+python3 sovereign/signals.py rss --channel UCxxxx UCyyyy
+python3 sovereign/signals.py suggest --seed "mummified animal" --alphabet
+python3 sovereign/signals.py skips --video VIDEOID
+
+# 8. PROOF — verify every claim against the literature + retraction watch
 python3 sovereign/proof.py claims.json                 # live
 python3 sovereign/proof.py claims.json --offline       # cache only, never guesses
 python3 sovereign/proof.py --template > claims.json
