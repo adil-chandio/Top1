@@ -27,17 +27,36 @@ const _q1 = new THREE.Quaternion();
 
 function buildVoidYouthCharacter(actor, heightM = 1.72) {
   actor.resetAll();
+  // V16.1 JAGTA doctrine: one shroud for the body, collapsed face, ember-ring icon head
+  const shroudMat = new THREE.MeshStandardMaterial({ color: 0x161a22, roughness: 0.92, metalness: 0.0 });
+  const ceramicMat = new THREE.MeshStandardMaterial({ color: 0x8a8478, roughness: 0.7, metalness: 0.0 }); // V16.3: de-blown
+  const visorMat = new THREE.MeshBasicMaterial({ color: 0xffb703 });
+  const hoodMat = new THREE.MeshStandardMaterial({ color: 0x0e1118, roughness: 0.95, metalness: 0.0, side: THREE.DoubleSide });
+  let headBone = null;
   actor.root.traverse((obj) => {
-    if (obj.isMesh && obj.material && obj.material.color) {
-      obj.material.color.multiply(new THREE.Color('#cfd6de'));
-    }
+    if (obj.isMesh) { obj.material = shroudMat; obj.castShadow = true; }
+    if (obj.isBone && !headBone && /head/i.test(obj.name || '')) headBone = obj;
   });
+  if (headBone) headBone.scale.setScalar(0.0001); // collapse the mannequin face
   actor.root.scale.setScalar(heightM);
   actor.root.rotation.set(0, -Math.PI * 0.5, 0);
   const rig = new THREE.Group();
   rig.name = 'CharRig_youth';
   rig.add(actor.root);
-  return { rig, actor, heightM, preset: 'youth', label: 'youth', currentPoseMode: 'seated', currentFloorY: 0.0 };
+  const jagtaHead = new THREE.Group();
+  jagtaHead.name = 'JAGTA_head';
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.105, 24, 18), ceramicMat);
+  skull.castShadow = true;
+  const visorRing = new THREE.Mesh(new THREE.TorusGeometry(0.088, 0.018, 12, 40), visorMat);
+  visorRing.rotation.x = Math.PI / 2;
+  visorRing.position.y = 0.012;
+  const hood = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.18, 24, 1, true), hoodMat);
+  hood.position.set(0, 0.17, -0.03);
+  jagtaHead.add(skull, visorRing, hood);
+  jagtaHead.visible = false;
+  rig.add(jagtaHead);
+  if (typeof console !== 'undefined') console.log(`[V16-JAGTA] headBone=${headBone ? headBone.name : 'NONE'}`);
+  return { rig, actor, heightM, preset: 'youth', label: 'youth', currentPoseMode: 'seated', currentFloorY: 0.0, headBone, jagtaHead, visorMat };
 }
 
 export async function createDopamineWorldV16(renderer, width = 1080, height = 1920, voiceLock = null) {
@@ -61,7 +80,7 @@ export async function createDopamineWorldV16(renderer, width = 1080, height = 19
   scene.add(keySpot);
   scene.add(keySpot.target);
 
-  const rimDir = new THREE.DirectionalLight(0x38e0ff, 2.4);
+  const rimDir = new THREE.DirectionalLight(0x38e0ff, 3.2); // V16.1: brand edge up
   rimDir.position.set(-4.5, 3.4, -5.5);
   scene.add(rimDir);
 
@@ -70,11 +89,11 @@ export async function createDopamineWorldV16(renderer, width = 1080, height = 19
   kickMag.position.set(4.5, 2.0, 3.5);
   scene.add(kickMag);
 
-  const topFill = new THREE.PointLight(0x9fc8ff, 8.0, 14.0, 1.7);
+  const topFill = new THREE.PointLight(0x9fc8ff, 5.0, 14.0, 1.7); // V16.1: tamed
   topFill.position.set(0.0, 6.0, 0.0);
   scene.add(topFill);
 
-  const hemi = new THREE.HemisphereLight(0x223349, 0x05070c, 0.85); // V16: lifted fill floor
+  const hemi = new THREE.HemisphereLight(0x223349, 0x05070c, 0.55); // V16.1: darkness discipline
   scene.add(hemi);
 
   const phoneLight = new THREE.PointLight(0x46c8ff, 14.0, 4.5, 1.8);
@@ -93,6 +112,17 @@ export async function createDopamineWorldV16(renderer, width = 1080, height = 19
   const dawnSun = new THREE.DirectionalLight(0xffb45e, 0.0);
   dawnSun.position.set(0.5, 2.6, -8.0);
   scene.add(dawnSun);
+
+  // V16.1: vacuum anchor droplet — the one frozen thing in the void
+  const vacDrop = new THREE.Mesh(
+    new THREE.SphereGeometry(0.07, 24, 18),
+    new THREE.MeshPhysicalMaterial({ color: 0x9fd8ff, metalness: 0.0, roughness: 0.06, transparent: true, opacity: 0.88, emissive: 0x14425e, emissiveIntensity: 1.2, clearcoat: 1.0 })
+  );
+  vacDrop.position.set(0.62, 1.72, 0.72); // V16.3: clear sky above torso
+  vacDrop.visible = false;
+  scene.add(vacDrop);
+  const _jagPos = new THREE.Vector3();
+  const _jagQuat = new THREE.Quaternion();
 
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -383,6 +413,7 @@ export async function createDopamineWorldV16(renderer, width = 1080, height = 19
   const VAULT_SHOTS = new Set(['S01_SKULL_MACRO_HOOK', 'S02_VOID_PULLBACK_REVEAL', 'S03_FACE_PHONE_GLOW',
     'S04_SOCKET_PORTAL_DIVE', 'S05_RIVER_RIBBONS_MECHANISM', 'S06_WRIST_LINK_SNAP', 'S07_CHAIN_TALLY_SPAN',
     'S10_BREACHING_FLOOD', 'S11_VERTIGO_DOLLY_STRETCH', 'S12_VACUUM_FINAL_LINK', 'S13_RUPTURE_BULLET_TIME']);
+  const RUKO_SHOTS = new Set(['S10_BREACHING_FLOOD', 'S11_VERTIGO_DOLLY_STRETCH', 'S12_VACUUM_FINAL_LINK', 'S13_RUPTURE_BULLET_TIME']);
   const DOSSIER_SHOTS = new Set(['S08_DOSSIER_RING_ORBIT', 'S09_MASTER_TOTAL_CARD']);
   const DAWN_SHOTS = new Set(['S14_DAWN_STANDING_FREE', 'S15_GOLDEN_LOOP_RETURN']);
   const SEATED_SHOTS = new Set(['S02_VOID_PULLBACK_REVEAL', 'S03_FACE_PHONE_GLOW', 'S06_WRIST_LINK_SNAP',
@@ -399,6 +430,75 @@ export async function createDopamineWorldV16(renderer, width = 1080, height = 19
 
   const _seatPos = new THREE.Vector3();
   const _standPos = new THREE.Vector3();
+
+  const entityMeshes = []; // V16.4 RUKO entity meshes (visibility-gated to RUKO shots)
+  // V16.1 MATERIAL TRUTH: procedural roughness variation + chain taint + pink-hunt (runs once)
+  {
+    const nz = document.createElement('canvas'); nz.width = nz.height = 32;
+    const nctx = nz.getContext('2d');
+    const img = nctx.createImageData(32, 32);
+    let seed = 777;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < img.data.length; i += 4) {
+      const v = 110 + Math.floor(rnd() * 90);
+      img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255;
+    }
+    nctx.putImageData(img, 0, 0);
+    const roughTex = new THREE.CanvasTexture(nz);
+    roughTex.wrapS = roughTex.wrapT = THREE.RepeatWrapping;
+    roughTex.colorSpace = THREE.NoColorSpace;
+    let tainted = 0, retinted = 0;
+    chainGlb.scene.traverse((o) => {
+      if (o.isMesh && o.material) {
+        o.material.roughness = 0.55;
+        o.material.metalness = 0.7; // V16.3: brushed, not mirror
+        o.material.roughnessMap = roughTex;
+        o.material.needsUpdate = true;
+        if (/ChainLink_2$/.test(o.name || '')) {
+          o.material = new THREE.MeshPhysicalMaterial({ color: 0x8a93a0, metalness: 0.85, roughness: 0.35, iridescence: 0.65, iridescenceIOR: 1.3, roughnessMap: roughTex });
+          tainted++;
+        }
+      }
+    });
+    scene.traverse((o) => {
+      if (o.isMesh && o.material && o.material.color) {
+        const c = o.material.color;
+        if (c.r > 0.72 && c.g < 0.72 && c.b > 0.5) {
+          o.material.color.set(0x4a4f57);
+          o.material.roughness = 0.3;
+          o.material.metalness = 0.05;
+          o.material.roughnessMap = roughTex;
+          o.material.needsUpdate = true;
+          retinted++;
+        }
+      }
+    });
+    let retintedImax = 0;
+    scene.traverse((o) => {
+      const um = o.material && o.material.uniforms;
+      const bc = um && um.uBaseColor && um.uBaseColor.value;
+      if (o.isMesh && bc && bc.isColor && bc.r > 0.72 && bc.g < 0.72 && bc.b > 0.5) {
+        bc.set(0x4a4f57);
+        retintedImax++;
+      }
+    });
+    const ENT_RE = /Cranium|Nasal|Teeth|Ruko|Entity|Witness|Drip|Jaw|Palm|Finger|Limb|Talon|Claw|Hand(?!.*Totem)/i;
+    for (const glbScene of [skullGlb.scene, arenaGlb.scene]) {
+      glbScene.traverse((o) => {
+        if (o.isMesh && ENT_RE.test(o.name || '')) {
+          entityMeshes.push(o);
+          if (o.material && o.material.color) { // graphite + wet (doctrine: verdict god, not toy)
+            o.material.color.set(0x4a4f57);
+            o.material.roughness = 0.3;
+            o.material.metalness = 0.05;
+            o.material.roughnessMap = roughTex;
+            o.material.needsUpdate = true;
+          }
+        }
+      });
+    }
+    console.log(`[V16-MAT] chain tainted=${tainted} pink retinted=${retinted} imax=${retintedImax} entity=${entityMeshes.length}`);
+  }
 
   function activateSet(setId, state = {}) {
     const tSec = state.tSec ?? 0;
@@ -421,6 +521,7 @@ export async function createDopamineWorldV16(renderer, width = 1080, height = 19
     } else {
       setVoid.visible = !isDawn && (VOID_SHOTS.has(shotId) || isDossier);
       setVault.visible = !isDawn && VAULT_SHOTS.has(shotId);
+      for (const em of entityMeshes) em.visible = RUKO_SHOTS.has(shotId) && !isDawn;
       setDossier.visible = isDossier;
       setDawn.visible = isDawn;
       if (isDawn) setVoid.visible = true; // arena floor grounds the dawn return
@@ -499,6 +600,22 @@ export async function createDopamineWorldV16(renderer, width = 1080, height = 19
       });
     } else {
       youth.rig.visible = false;
+    }
+
+    // ---- V16.1 JAGTA head-follow + vacuum droplet ----
+    youth.jagtaHead.visible = youth.rig.visible;
+    if (youth.rig.visible && youth.headBone) {
+      youth.headBone.getWorldPosition(_jagPos);
+      youth.headBone.getWorldQuaternion(_jagQuat);
+      youth.jagtaHead.position.copy(_jagPos);
+      youth.jagtaHead.quaternion.copy(_jagQuat);
+      const flick = isVacuum ? 1.0 : 1.0 + 0.07 * Math.sin(tSec * 2.1) + 0.03 * Math.sin(tSec * 5.7);
+      youth.visorMat.color.setHex(0xffb703).multiplyScalar(flick);
+    }
+    vacDrop.visible = isVacuum || (frame >= ruptureF - 8 && frame < ruptureF + 24);
+    if (vacDrop.visible) {
+      const bs = isVacuum ? 1.0 : 1.0 + 0.06 * Math.sin(tSec * 3.0);
+      vacDrop.scale.setScalar(bs);
     }
 
     // ---- Hero phone + vacuum death ----
@@ -628,7 +745,7 @@ export async function createDopamineWorldV16(renderer, width = 1080, height = 19
       kickMag.intensity = 1.1 + rupFlash * 1.5;
       topFill.intensity = 8.0;
       hemi.intensity = 0.85; // V16 readability law
-      for (const lm of linkMeshes) { if (lm.material) lm.material.envMapIntensity = 0.7; } // V16: chrome tamed outside vacuum
+      for (const lm of linkMeshes) { if (lm.material) lm.material.envMapIntensity = 0.5; } // V16: chrome tamed outside vacuum
       dawnSun.intensity = 0.0;
       scene.fog.color.copy(fogVoid);
       scene.background.copy(bgVoid);
