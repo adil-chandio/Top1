@@ -89,6 +89,28 @@ jobs:
           COMPALI: ${{ secrets.COMPALI }}
         run: python tools/kaggle-rvc/resolve_creds.py
 
+      - name: Stage private RVC assets dataset (one-time, ~0.6 GB)
+        run: |
+          set +e
+          if kaggle datasets list --mine -v 2>&1 | grep -q "monarch-rvc-assets"; then
+            echo "assets dataset already exists - skipping upload"
+            exit 0
+          fi
+          HF=https://huggingface.co/lj1995/VoiceConversionWebUI/resolve/main
+          rm -rf /tmp/rvc-assets && mkdir -p /tmp/rvc-assets/assets/hubert_base /tmp/rvc-assets/assets/rmvpe /tmp/rvc-assets/assets/pretrained_v2
+          cd /tmp/rvc-assets || exit 1
+          curl -fL --retry 5 --retry-delay 5 -o assets/hubert_base/config.json $HF/hubert_base/config.json || exit 1
+          curl -fL --retry 5 --retry-delay 5 -o assets/hubert_base/preprocessor_config.json $HF/hubert_base/preprocessor_config.json || exit 1
+          curl -fL --retry 5 --retry-delay 5 -o assets/hubert_base/pytorch_model.bin $HF/hubert_base/pytorch_model.bin || exit 1
+          curl -fL --retry 5 --retry-delay 5 -o assets/rmvpe/rmvpe.pt $HF/rmvpe.pt || exit 1
+          curl -fL --retry 5 --retry-delay 5 -o assets/pretrained_v2/f0G40k.pth $HF/pretrained_v2/f0G40k.pth || exit 1
+          curl -fL --retry 5 --retry-delay 5 -o assets/pretrained_v2/f0D40k.pth $HF/pretrained_v2/f0D40k.pth || exit 1
+          curl -fL --retry 5 --retry-delay 5 -o mute.zip $HF/mute.zip || exit 1
+          du -sh /tmp/rvc-assets
+          printf '{"id": "%s/monarch-rvc-assets", "title": "Monarch RVC Assets", "licenses": [{"name": "CC0-1.0"}]}\n' "$KAGGLE_USERNAME" > dataset-metadata.json
+          kaggle datasets create -p /tmp/rvc-assets 2>&1 | tail -n 5
+          echo "assets dataset staged (private)"
+
       - name: Create or update the PRIVATE Kaggle dataset
         id: dataset
         run: |
@@ -123,6 +145,7 @@ jobs:
             --user "$KAGGLE_USERNAME" \
             --slug "${KERNEL_SLUG_PREFIX}-${{ github.run_number }}" \
             --dataset "$DATASET_SLUG" \
+            --assets-dataset monarch-rvc-assets \
             --epochs "${{ inputs.total_epochs }}" \
             --save-every "${{ inputs.save_every }}" \
             --out /tmp/rvc-kernel
