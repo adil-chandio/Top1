@@ -375,7 +375,7 @@ def stage5(st, mdir):
           "Handoff brief: " + (os.path.relpath(briefs[-1], os.path.dirname(mshell_path()))
                                if briefs else "**missing**"), "",
           "Short 9:16 30-45s loopable · Long 16:9 1920x1080 30 fps · -19 LUFS · -1.5 dBTP.",
-          "Engine: tools/monarch-v6-imax-sdk/. Audio and 3D live there, never here.", "",
+          "Audio and 3D live in the studio, never here. This directory hands off a file and stops.", "",
           "## open before production", ""]
     opens = []
     if not briefs:

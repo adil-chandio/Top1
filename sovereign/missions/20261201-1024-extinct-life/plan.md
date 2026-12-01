@@ -1,6 +1,6 @@
 # Plan — extinct-life · 20261201-1024-extinct-life
 
-composed 2026-12-01T13:39:49Z from artifacts on disk. nothing here is retyped from memory.
+composed 2026-12-01T13:40:04Z from artifacts on disk. nothing here is retyped from memory.
 
 ## 1 · the market (S1)
 
@@ -41,7 +41,7 @@ gates: all pass
 Handoff brief: sovereign/out/2026-12-01-zhur-last-meal.brief.json
 
 Short 9:16 30-45s loopable · Long 16:9 1920x1080 30 fps · -19 LUFS · -1.5 dBTP.
-Engine: tools/monarch-v6-imax-sdk/. Audio and 3D live there, never here.
+Audio and 3D live in the studio, never here. This directory hands off a file and stops.
 
 ## open before production
 
