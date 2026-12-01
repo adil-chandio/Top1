@@ -1,0 +1,22 @@
+{
+ "_fixture": true,
+ "meta": {
+  "count": 2
+ },
+ "results": [
+  {
+   "id": "W1",
+   "doi": "https://doi.org/10.1/x",
+   "title": "Cave lion predation on Pleistocene carnivores",
+   "publication_year": 2015,
+   "is_retracted": false
+  },
+  {
+   "id": "W2",
+   "doi": "https://doi.org/10.1/y",
+   "title": "Ancient DNA from Yukon permafrost fauna",
+   "publication_year": 2021,
+   "is_retracted": false
+  }
+ ]
+}

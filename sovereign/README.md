@@ -30,6 +30,7 @@ python3 sovereign/tests/test_isolation.py      # exit 0 = isolated
 sovereign/
   activate.py                  THE ONLY ENTRY POINT — owner-triggered, stops after the brief
   ingest.py                    live YouTube Data API pull, every number dated and sourced
+  proof.py                     claim -> DOI -> retraction status (OpenAlex/Crossref)
   teardown.py                  forensic reverse-engineering of any transcript
   curiosity.py                 the curiosity optimum (information-density band)
   recon_score.py               arbitrage scorer — stdlib only
@@ -61,6 +62,11 @@ python3 sovereign/teardown.py sovereign/data/example-teardown-wolf.json
 
 # 5. check copy against the curiosity optimum
 python3 sovereign/curiosity.py "THEY FOUND THIS IN THE MUD"
+
+# 6. PROOF — verify every claim against the literature + retraction watch
+python3 sovereign/proof.py claims.json                 # live
+python3 sovereign/proof.py claims.json --offline       # cache only, never guesses
+python3 sovereign/proof.py --template > claims.json
 ```
 
 Exit `0` = at least one candidate cleared every gate. Exit `1` = nothing worth making this cycle. **An empty slate is a real answer.**

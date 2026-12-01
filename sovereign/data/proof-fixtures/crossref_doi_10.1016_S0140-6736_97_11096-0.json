@@ -1,0 +1,25 @@
+{
+ "_fixture": true,
+ "status": "ok",
+ "message": {
+  "DOI": "10.1016/S0140-6736(97)11096-0",
+  "title": [
+   "RETRACTED: Ileal-lymphoid-nodular hyperplasia, non-specific colitis, and pervasive developmental disorder in children"
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     1998,
+     2,
+     28
+    ]
+   ]
+  },
+  "update-to": [
+   {
+    "type": "retraction",
+    "DOI": "10.1016/S0140-6736(10)60175-4"
+   }
+  ]
+ }
+}
