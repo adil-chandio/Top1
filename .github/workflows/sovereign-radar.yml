@@ -27,7 +27,7 @@ on:
         required: false
         default: 'none'
       capture_mode:
-        description: 'Capture competitor material with yt-dlp: none | subs | meta | thumb | all'
+        description: 'Capture: none | transcript | subs | meta | thumb | all'
         required: false
         default: 'none'
       capture_videos:
@@ -109,7 +109,7 @@ jobs:
           YT_COOKIES: ${{ secrets.YT_COOKIES }}
         run: |
           set +e
-          pip install --quiet yt-dlp
+          pip install --quiet yt-dlp youtube-transcript-api
           if [ -n "$YT_COOKIES" ]; then
             printf '%s\n' "$YT_COOKIES" > "$RUNNER_TEMP/yt-cookies.txt"
             export YT_COOKIES_FILE="$RUNNER_TEMP/yt-cookies.txt"
@@ -123,6 +123,12 @@ jobs:
           : > "$REPORT"
           for VID in ${{ github.event.inputs.capture_videos }}; do
             echo "== $VID  mode=$MODE  $(date -u +%FT%TZ)" >> "$REPORT"
+            if [ "$MODE" = "transcript" ] || [ "$MODE" = "all" ]; then
+              echo "-- transcript routes" >> "$REPORT"
+              python3 sovereign/transcript.py --video "$VID" --probe \
+                --out "sovereign/data/captures/$VID.transcript.json" >> "$REPORT" 2>&1
+              echo "transcript exit=$?" >> "$REPORT"
+            fi
             if [ "$MODE" = "subs" ] || [ "$MODE" = "all" ]; then
               python3 sovereign/fetch.py subs --video "$VID" \
                 --out "sovereign/data/captures/$VID.transcript.json" >> "$REPORT" 2>&1
@@ -137,7 +143,7 @@ jobs:
           cat "$REPORT"
 
       - name: Tear down whatever we captured
-        if: github.event.inputs.capture_mode == 'subs' || github.event.inputs.capture_mode == 'all'
+        if: github.event.inputs.capture_mode == 'subs' || github.event.inputs.capture_mode == 'transcript' || github.event.inputs.capture_mode == 'all'
         run: |
           for f in sovereign/data/captures/*.transcript.json; do
             [ -e "$f" ] || continue
