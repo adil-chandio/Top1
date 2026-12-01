@@ -36,6 +36,10 @@ jobs:
           REF="${{ inputs.kernel_ref }}"
           S=$(kaggle kernels status "$REF" 2>&1 || true)
           echo "::error::status: $(echo "$S" | tr '\n' ' ' | head -c 110)"
+          L=$(kaggle datasets list --mine -v 2>&1 | head -n 12)
+          echo "::error::mine: $(echo "$L" | tr '\n' '|' | head -c 380)"
+          F=$(kaggle datasets files compali/monarch-rvc-assets 2>&1 | tail -n 12)
+          echo "::error::assets-files: $(echo "$F" | tr '\n' '|' | head -c 380)"
           rm -rf /tmp/kout && mkdir -p /tmp/kout
           kaggle kernels output "$REF" -p /tmp/kout >/tmp/kout.log 2>&1 || true
           python3 - <<'PY'
