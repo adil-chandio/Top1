@@ -58,13 +58,11 @@ jobs:
               print('::error::lines=%d' % len(lines))
               hits = [l[:160] for l in lines if pat.search(l)]
               print('::error::matches=%d' % len(hits))
-              for i, l in enumerate(hits[:14]):
+              for i, l in enumerate(hits[:2]):
                   print('::error::M%02d: %s' % (i, l))
-              for j, l in enumerate(lines[30:44]):
-                  print('::error::L%02d: %s' % (30 + j, l[:160]))
               tree = [l[:150] for l in lines if l.startswith('INPUT-TREE')]
               print('::error::tree=%d' % len(tree))
-              for k, l in enumerate(tree[:10]):
+              for k, l in enumerate(tree[:9]):
                   print('::error::TREE%d: %s' % (k, l))
           PY
           exit 1
