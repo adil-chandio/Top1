@@ -45,7 +45,7 @@ The old pipeline optimises a video. This one optimises **timing**.
                     └───────────────┬──────────────────────────┘
                                     │
                     ┌───────────────▼──────────────────────────┐
-                    │  HANDOFF → director-producer-os (V14)     │
+                    │  HANDOFF → director-producer-os (V15)     │
                     │  director-plan.json → linter → render     │
                     └──────────────────────────────────────────┘
 ```
@@ -188,7 +188,7 @@ G6 is the one everyone ignores. A format gap has a **window**, and a 3-week prod
 | Daily (03:17 UTC, existing workflow) | cohort refresh + audits |
 | Daily | **radar pass**: new formats detected in the 3 channels' niches, scored, written to `research/recon/formats-YYYYMMDD.json` |
 | Weekly | **slate**: 5 ranked candidates → owner picks 1 |
-| Per pick | brief → script (with `script_audit.py`) → thumbnail (with `thumb_score.py`) → V14 director-plan → `director_linter.py` → render |
+| Per pick | brief → script (with `script_audit.py`) → thumbnail (with `thumb_score.py`) → V15 director-plan (+`prestige_gate`) → `director_linter.py --require-prestige` → render |
 
 **Autonomy level this unlocks:** L3 — the system proposes; the owner only chooses. L4 (self-correcting weights) still needs real CTR/retention from YouTube Analytics, and that needs the owner's OAuth.
 

@@ -94,6 +94,7 @@ def lint_director_plan(
     plan: dict[str, Any],
     check_history: bool = True,
     history_override: list[dict[str, Any]] | None = None,
+    require_prestige: bool = False,
 ) -> tuple[list[str], list[str], dict[str, Any]]:
     errors: list[str] = []
     warnings: list[str] = []
@@ -403,6 +404,97 @@ def lint_director_plan(
                 f"({s_last['eye_trace_end_xy']} -> {s_first['eye_trace_start_xy']})."
             )
 
+    # 11. V15.0 PRESTIGE Gate — Research Depth, Engineered WTF Moments, Fidelity Attestation
+    #     (references/12-trendsetter-benchmark-forensics…, references/13-v15-prestige-fidelity…)
+    pg = plan.get("prestige_gate")
+    prestige_status = "absent"
+    if require_prestige and pg is None:
+        errors.append(
+            "prestige_gate block missing: Gate 0 (Lemmino-grade research ledger) and the V15 Frame Autopsy "
+            "attestation are mandatory; see references/12 and references/13."
+        )
+    if pg is not None:
+        prestige_status = "present"
+        if not isinstance(pg, dict):
+            errors.append("prestige_gate must be a JSON object.")
+        else:
+            rsc = int(pg.get("research_source_count", 0) or 0)
+            if rsc < 3:
+                errors.append(
+                    f"prestige_gate.research_source_count={rsc} < 3 — MagnatesMedia/Lemmino-grade research "
+                    f"requires >= 3 verifiable sources per film (references/12 §1.1/§1.3, §3.1)."
+                )
+            if not bool(pg.get("named_sources_on_screen", False)):
+                errors.append(
+                    "prestige_gate.named_sources_on_screen must be true — surface at least one cited source "
+                    "on-screen (dossier/lower-third/end-card); references/12 §1.3."
+                )
+            wtf = pg.get("wtf_moments")
+            if not isinstance(wtf, list) or len(wtf) < 2:
+                errors.append(
+                    "prestige_gate.wtf_moments must list >= 2 engineered WTF moments "
+                    "(hook_shock + climax_catharsis); references/11 §3, references/12 §5."
+                )
+            else:
+                kinds: set[Any] = set()
+                for w in wtf:
+                    if not isinstance(w, dict):
+                        errors.append("prestige_gate.wtf_moments entries must be objects {t_s, kind, description}.")
+                        continue
+                    kinds.add(w.get("kind"))
+                    try:
+                        t_s = float(w.get("t_s", -1.0))
+                    except (TypeError, ValueError):
+                        t_s = -1.0
+                    if not (0.0 <= t_s <= dur + tol):
+                        errors.append(f"prestige_gate wtf moment t_s={t_s} outside [0, {dur}].")
+                    if w.get("kind") not in ("hook_shock", "climax_catharsis", "midpoint_rupture"):
+                        errors.append(
+                            f"prestige_gate wtf moment kind '{w.get('kind')}' invalid "
+                            f"(hook_shock|climax_catharsis|midpoint_rupture)."
+                        )
+                    if len(str(w.get("description", "")).strip()) < 20:
+                        errors.append(
+                            f"prestige_gate wtf moment ({w.get('kind')}) description must be >= 20 chars and concrete."
+                        )
+                if "hook_shock" not in kinds:
+                    errors.append("prestige_gate.wtf_moments missing 'hook_shock' (Frame-0 impossibility, t_s <= 3.2s).")
+                if "climax_catharsis" not in kinds:
+                    errors.append("prestige_gate.wtf_moments missing 'climax_catharsis' (72-82% detonation).")
+                hook_ok = any(
+                    isinstance(w, dict) and w.get("kind") == "hook_shock" and float(w.get("t_s", 99.0)) <= 3.2
+                    for w in wtf
+                )
+                if not hook_ok:
+                    errors.append("prestige_gate hook_shock wtf moment must land at t_s <= 3.2s.")
+                climax_ok = any(
+                    isinstance(w, dict) and w.get("kind") == "climax_catharsis" and float(w.get("t_s", -1.0)) >= dur * 0.6
+                    for w in wtf
+                )
+                if not climax_ok:
+                    errors.append("prestige_gate climax_catharsis wtf moment must land at t_s >= 60% of duration.")
+            mpg = float(pg.get("micro_pulse_max_gap_s", 99.0))
+            if mpg > 1.2:
+                errors.append(
+                    f"prestige_gate.micro_pulse_max_gap_s={mpg} > 1.2s — Zero Dead Seconds Law (references/11 §3)."
+                )
+            meso = float(pg.get("meso_beat_max_gap_s", 99.0))
+            if meso > 3.8:
+                errors.append(
+                    f"prestige_gate.meso_beat_max_gap_s={meso} > 3.8s — meso-beat cadence ceiling (references/11 §3)."
+                )
+            weapons = pg.get("v15_engine_weapons")
+            if not isinstance(weapons, list) or len(weapons) < 2:
+                errors.append(
+                    "prestige_gate.v15_engine_weapons must name >= 2 real V14/V15 SDK weapons used in this film "
+                    "(e.g. loadV15PrestigeDesiActor, enableSurgicalCrossSectionOnMaterial, createDiegeticEvidenceCard3D)."
+                )
+            if not bool(pg.get("fidelity_frame_autopsy", False)):
+                errors.append(
+                    "prestige_gate.fidelity_frame_autopsy must be true — per-beat full-res Frame Autopsy attestation "
+                    "(references/13 §H/§I); a 4x4 contact sheet alone never clears this gate."
+                )
+
     summary = {
         "project_id": plan["project_id"],
         "format": fmt,
@@ -414,6 +506,7 @@ def lint_director_plan(
         "shallow_dof_ratio": round(shallow_ratio, 3),
         "stillness_beats": stillness_beats,
         "protected_climax_total_s": round(total_pw, 2),
+        "prestige_gate": prestige_status,
         "anti_clone": ac_report,
     }
     return errors, warnings, summary
@@ -423,12 +516,17 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Validate a Top1 Pre-Production director-plan.json")
     parser.add_argument("plan_json", help="Path to director-plan.json")
     parser.add_argument("--no-history", action="store_true", help="Skip historical anti-clone check")
+    parser.add_argument(
+        "--require-prestige",
+        action="store_true",
+        help="Fail if the plan lacks the mandatory V15.0 prestige_gate block (Gate 0 research + Frame Autopsy)",
+    )
     args = parser.parse_args(argv)
 
     with open(args.plan_json, "r", encoding="utf-8") as fh:
         plan = json.load(fh)
 
-    errors, warnings, summary = lint_director_plan(plan, check_history=not args.no_history)
+    errors, warnings, summary = lint_director_plan(plan, check_history=not args.no_history, require_prestige=args.require_prestige)
     for w in warnings:
         print(f"[WARN]  {w}")
     for e in errors:

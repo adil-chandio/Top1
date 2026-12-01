@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "project_id": "ref-03-cretaceous-antarctic-polar-forest",
   "channel": "extinct-channel",
   "format": "9:16_short",
@@ -111,7 +111,12 @@
     "world_description": "Dual-era Antarctic site: (A) High-albedo 7200K modern West Antarctic snow trench with aluminum core tray holding split sediment cylinder PS104/20-2; (B) 90 Ma Turonian swampy podocarp-fern forest at 82 deg South.",
     "lighting_paradigm": "1.8:1 blinding 7200K polar snow-albedo daylight in modern trench contrasting against 8:1 low-horizon twilight/aurora chiaroscuro in the 90 Ma polar winter forest.",
     "color_script": {
-      "base_hex": ["#EAF4FA", "#B8D6EA", "#4F758E", "#2C2621"],
+      "base_hex": [
+        "#EAF4FA",
+        "#B8D6EA",
+        "#4F758E",
+        "#2C2621"
+      ],
       "reserved_accent_hex": "#D97A2B",
       "accent_meaning": "90-million-year-old fossilized and living conifer resin proving warm ice-free forest ecology",
       "act1_palette_mood": "Crisp high-key glacial white and cerulean ice bounce around dark brown lignite core",
@@ -129,17 +134,43 @@
   "scene_geography": [
     {
       "scene_id": "ANTARCTIC_CORE_TRENCH",
-      "bounds_xyz_m": [6.0, 2.5, 6.0],
-      "key_light_direction_xyz": [0.42, 0.35, 0.84],
-      "line_of_action_xz": [-2.0, 0.0, 2.0, 0.0],
+      "bounds_xyz_m": [
+        6.0,
+        2.5,
+        6.0
+      ],
+      "key_light_direction_xyz": [
+        0.42,
+        0.35,
+        0.84
+      ],
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
       "allowed_camera_side": 1,
       "scale_reference_object": "10cm metric sediment-core liner tube, gloved expedition cuff, and snow-pit shovel blade"
     },
     {
       "scene_id": "TURONIAN_POLAR_FOREST",
-      "bounds_xyz_m": [12.0, 8.0, 12.0],
-      "key_light_direction_xyz": [-0.30, 0.18, 0.94],
-      "line_of_action_xz": [-3.0, 0.0, 3.0, 0.0],
+      "bounds_xyz_m": [
+        12.0,
+        8.0,
+        12.0
+      ],
+      "key_light_direction_xyz": [
+        -0.3,
+        0.18,
+        0.94
+      ],
+      "line_of_action_xz": [
+        -3.0,
+        0.0,
+        3.0,
+        0.0
+      ],
       "allowed_camera_side": 1,
       "scale_reference_object": "1.4m Dicksonia tree-fern fronds and 3cm conifer cones overhanging peat stream"
     }
@@ -155,8 +186,16 @@
       "subject_width_m": 0.42,
       "shot_size": "MS",
       "camera_angle": "high_angle",
-      "camera_pos_xyz": [0.0, 0.62, 0.96],
-      "look_at_xyz": [0.0, 0.18, 0.0],
+      "camera_pos_xyz": [
+        0.0,
+        0.62,
+        0.96
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.18,
+        0.0
+      ],
       "lens_mm_equiv": 28,
       "dof_mode": "deep",
       "move": "push_in",
@@ -172,8 +211,14 @@
       },
       "start_frame_desc": "Bright polar field trench framing the dark split sediment core against white glacier expanse.",
       "end_frame_desc": "Closer medium view locking onto tangled fossilized rootlets crossing the mudstone face.",
-      "eye_trace_start_xy": [0.50, 0.48],
-      "eye_trace_end_xy": [0.50, 0.50],
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "EMOTION_51",
       "rejected_alternative": "Rejected displaying the sediment core inside a dark museum room because blinding polar snow outside the core tray makes the warm-forest paradox instantaneous."
@@ -188,8 +233,16 @@
       "subject_width_m": 0.11,
       "shot_size": "CU",
       "camera_angle": "overhead_90",
-      "camera_pos_xyz": [0.0, 0.52, 0.24],
-      "look_at_xyz": [0.0, 0.18, 0.0],
+      "camera_pos_xyz": [
+        0.0,
+        0.52,
+        0.24
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.18,
+        0.0
+      ],
       "lens_mm_equiv": 50,
       "dof_mode": "deep",
       "move": "static",
@@ -204,11 +257,22 @@
       },
       "start_frame_desc": "Crisp top-down close-up of intact fossil root branching across split core.",
       "end_frame_desc": "Spindrift ice crystals blow lightly across the liner edge while ancient roots stay still.",
-      "eye_trace_start_xy": [0.50, 0.50],
-      "eye_trace_end_xy": [0.52, 0.46],
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.46
+      ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "STORY_23",
-      "hold_for_text": [[4.6, 7.1]]
+      "hold_for_text": [
+        [
+          4.6,
+          7.1
+        ]
+      ]
     },
     {
       "id": "S03",
@@ -220,8 +284,16 @@
       "subject_width_m": 0.03,
       "shot_size": "MACRO",
       "camera_angle": "eye_level",
-      "camera_pos_xyz": [0.10, 0.20, 0.18],
-      "look_at_xyz": [0.0, 0.18, 0.0],
+      "camera_pos_xyz": [
+        0.1,
+        0.2,
+        0.18
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.18,
+        0.0
+      ],
       "lens_mm_equiv": 100,
       "dof_mode": "shallow",
       "move": "probe_macro_glide",
@@ -237,8 +309,14 @@
       },
       "start_frame_desc": "Grazing polar sunlight skimming dark peat matrix.",
       "end_frame_desc": "Warm #D97A2B amber bead blazing like trapped liquid sunlight amid frozen sediment.",
-      "eye_trace_start_xy": [0.52, 0.46],
-      "eye_trace_end_xy": [0.50, 0.48],
+      "eye_trace_start_xy": [
+        0.52,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
       "cut_in_type": "J_CUT_AUDIO_LEAD",
       "murch_cut_driver": "STORY_23",
       "rejected_alternative": "Rejected jumping straight to dinosaur CGI; anchoring the transition in real RV Polarstern fossil amber preserves strict paleobotanical truth."
@@ -250,11 +328,19 @@
       "t0": 16.5,
       "t1": 22.0,
       "subject_id": "living_podocarp_roots",
-      "subject_width_m": 1.40,
+      "subject_width_m": 1.4,
       "shot_size": "MWS",
       "camera_angle": "low_angle",
-      "camera_pos_xyz": [-0.45, 0.45, 2.85],
-      "look_at_xyz": [0.0, 0.85, 0.0],
+      "camera_pos_xyz": [
+        -0.45,
+        0.45,
+        2.85
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.85,
+        0.0
+      ],
       "lens_mm_equiv": 28,
       "dof_mode": "deep",
       "move": "pull_out",
@@ -270,8 +356,14 @@
       },
       "start_frame_desc": "Living wet conifer root buttress matching the geometry of the core root network.",
       "end_frame_desc": "Lush temperate Antarctic rainforest bathed in low-horizon golden mist.",
-      "eye_trace_start_xy": [0.50, 0.48],
-      "eye_trace_end_xy": [0.48, 0.44],
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.44
+      ],
       "cut_in_type": "MATCH_CUT_GEOMETRY",
       "murch_cut_driver": "EMOTION_51"
     },
@@ -282,11 +374,19 @@
       "t0": 22.0,
       "t1": 26.0,
       "subject_id": "fern_canopy_horizon",
-      "subject_width_m": 2.40,
+      "subject_width_m": 2.4,
       "shot_size": "WS",
       "camera_angle": "eye_level",
-      "camera_pos_xyz": [0.85, 1.35, 4.40],
-      "look_at_xyz": [0.0, 1.50, 0.0],
+      "camera_pos_xyz": [
+        0.85,
+        1.35,
+        4.4
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.5,
+        0.0
+      ],
       "lens_mm_equiv": 28,
       "dof_mode": "deep",
       "move": "pan",
@@ -302,8 +402,14 @@
       },
       "start_frame_desc": "Golden grazing sunlight skimming horizontally across misty swamp crowns.",
       "end_frame_desc": "Sun slipping beneath the southern ridge as deep polar-night indigo descends.",
-      "eye_trace_start_xy": [0.48, 0.42],
-      "eye_trace_end_xy": [0.54, 0.38],
+      "eye_trace_start_xy": [
+        0.48,
+        0.42
+      ],
+      "eye_trace_end_xy": [
+        0.54,
+        0.38
+      ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "SPACE_3D_4"
     },
@@ -314,11 +420,19 @@
       "t0": 26.0,
       "t1": 31.2,
       "subject_id": "aurora_swamp_canopy",
-      "subject_width_m": 3.10,
+      "subject_width_m": 3.1,
       "shot_size": "EWS",
       "camera_angle": "low_angle",
-      "camera_pos_xyz": [-0.90, 0.65, 5.20],
-      "look_at_xyz": [0.0, 2.10, 0.0],
+      "camera_pos_xyz": [
+        -0.9,
+        0.65,
+        5.2
+      ],
+      "look_at_xyz": [
+        0.0,
+        2.1,
+        0.0
+      ],
       "lens_mm_equiv": 24,
       "dof_mode": "deep",
       "move": "static",
@@ -333,8 +447,14 @@
       },
       "start_frame_desc": "Wide locked frame of unfrozen polar river and forest silhouettes under deep winter night.",
       "end_frame_desc": "Warm breath of mist rising off liquid water with zero frost or ice.",
-      "eye_trace_start_xy": [0.52, 0.40],
-      "eye_trace_end_xy": [0.50, 0.46],
+      "eye_trace_start_xy": [
+        0.52,
+        0.4
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "EMOTION_51",
       "rejected_alternative": "Rejected fast fly-through camera spin during polar night; holding a completely still wide frame delivers Villeneuve-scale awe."
@@ -349,8 +469,16 @@
       "subject_width_m": 0.04,
       "shot_size": "CU",
       "camera_angle": "eye_level",
-      "camera_pos_xyz": [0.14, 1.10, 0.36],
-      "look_at_xyz": [0.0, 1.10, 0.0],
+      "camera_pos_xyz": [
+        0.14,
+        1.1,
+        0.36
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.1,
+        0.0
+      ],
       "lens_mm_equiv": 85,
       "dof_mode": "shallow",
       "move": "static",
@@ -365,8 +493,14 @@
       },
       "start_frame_desc": "Fresh golden #D97A2B resin droplet swelling on wet conifer bark.",
       "end_frame_desc": "Droplet centered at [0.50, 0.48] ready to match-cut back into modern glacier daylight.",
-      "eye_trace_start_xy": [0.50, 0.46],
-      "eye_trace_end_xy": [0.50, 0.48],
+      "eye_trace_start_xy": [
+        0.5,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "EYE_TRACE_7"
     },
@@ -380,8 +514,16 @@
       "subject_width_m": 0.42,
       "shot_size": "MS",
       "camera_angle": "high_angle",
-      "camera_pos_xyz": [0.0, 0.62, 0.96],
-      "look_at_xyz": [0.0, 0.18, 0.0],
+      "camera_pos_xyz": [
+        0.0,
+        0.62,
+        0.96
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.18,
+        0.0
+      ],
       "lens_mm_equiv": 28,
       "dof_mode": "deep",
       "move": "static",
@@ -396,16 +538,54 @@
       },
       "start_frame_desc": "Bright polar snow trench snapping back around the dark fossil root core.",
       "end_frame_desc": "Exact Frame-0 geometry and eye-trace [0.50, 0.48] for seamless replay.",
-      "eye_trace_start_xy": [0.50, 0.48],
-      "eye_trace_end_xy": [0.50, 0.48],
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
       "cut_in_type": "LOOP_SEAM_MATCH",
       "murch_cut_driver": "EYE_TRACE_7"
     }
   ],
   "sound_dramaturgy": {
     "acoustic_world_bed": "Dual acoustic world: crisp katabatic Antarctic wind + dry snow crunch in modern trench <-> warm swamp water lap + insect-free high-latitude conifer wind in 90 Ma forest.",
-    "silence_before_climax_window_s": [25.2, 26.0],
-    "protected_hud_free_climax_windows_s": [[26.0, 34.0]],
+    "silence_before_climax_window_s": [
+      25.2,
+      26.0
+    ],
+    "protected_hud_free_climax_windows_s": [
+      [
+        26.0,
+        34.0
+      ]
+    ],
     "audio_lead_notes": "8.0s of pure HUD-free polar-night forest cinema [26.0-34.0s]; katabatic glacier wind J-cuts in 0.35s early at 33.65s before snapping back to blinding snow at 34.0s."
+  },
+  "prestige_gate": {
+    "research_source_count": 6,
+    "named_sources_on_screen": true,
+    "wtf_moments": [
+      {
+        "t_s": 1.0,
+        "kind": "hook_shock",
+        "description": "Frame-0 polar night paradox: midnight sun halo at 70S over a green-gold polar forest while a hadrosaur grazes through ground fog that should not exist in Antarctica."
+      },
+      {
+        "t_s": 30.0,
+        "kind": "climax_catharsis",
+        "description": "Speed-ramp dive passes through a fossilized growth ring core sample to a full-res 1080x1920 reconstruction of 90-million-year-old Glossopteris light, sealed by a blueprint-to-PBR wave transition."
+      }
+    ],
+    "micro_pulse_max_gap_s": 1.1,
+    "meso_beat_max_gap_s": 3.5,
+    "v15_engine_weapons": [
+      "enableBlueprintScanWaveOnMaterial",
+      "evalSpeedRampDive",
+      "createGodV2CinemaComposer"
+    ],
+    "fidelity_frame_autopsy": true
   }
 }

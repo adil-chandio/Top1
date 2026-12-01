@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>THE STICK PARADOX — V15 Prestige Render (contact-sheet stills)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #050505; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { createStickParadoxWorld } from '/projects/the-stick-paradox/world_stick_paradox.js';
+
+const params = new URLSearchParams(window.location.search);
+const RENDER_W = parseInt(params.get('w') || '1080', 10);
+const RENDER_H = parseInt(params.get('h') || '1920', 10);
+const plan = await (await fetch('/projects/the-stick-paradox/director-plan.json')).json();
+const shotById = Object.fromEntries(plan.shots.map((s) => [s.id, s]));
+
+const canvas = document.createElement('canvas');
+canvas.width = RENDER_W; canvas.height = RENDER_H;
+document.body.appendChild(canvas);
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+renderer.setSize(RENDER_W, RENDER_H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const world = createStickParadoxWorld();
+const { scene, camera } = world;
+
+// PMREM environment for PBR metals/leather
+const pmrem = new THREE.PMREMGenerator(renderer);
+const { RoomEnvironment } = await import('three/examples/jsm/environments/RoomEnvironment.js');
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.06).texture;
+
+camera.aspect = RENDER_W / RENDER_H;
+camera.near = 0.06; camera.far = 140.0;
+
+// ---------- lights (one authored rig per set; street also re-tinted per act) ----------
+const streetHemi = new THREE.HemisphereLight('#ffedd0', '#463a30', 0.34);
+const streetSun = new THREE.DirectionalLight('#ffdfae', 2.55);
+streetSun.position.set(-8.0, 3.1, -6.8); // low dawn behind-left: backlit rim vs the framed sunrise (art-dept override of plan key_light sign for the Frame-0 tableau)
+streetSun.castShadow = true;
+streetSun.shadow.mapSize.set(2048, 2048);
+streetSun.shadow.camera.left = -8; streetSun.shadow.camera.right = 8;
+streetSun.shadow.camera.top = 9; streetSun.shadow.camera.bottom = -6;
+streetSun.shadow.camera.near = 1; streetSun.shadow.camera.far = 60;
+streetSun.shadow.bias = -0.0005; streetSun.shadow.radius = 2;
+streetSun.shadow.camera.updateProjectionMatrix();
+const streetFill = new THREE.DirectionalLight('#9db1d4', 0.22); streetFill.position.set(6.5, 3.6, 6.5);
+const streetBounce = new THREE.PointLight('#ffd0a0', 8, 13, 2); streetBounce.position.set(2.6, 2.3, 3.4);
+
+const clinicHemi = new THREE.HemisphereLight('#eef0ee', '#332e28', 0.42);
+const clinicKey = new THREE.DirectionalLight('#fff0d2', 1.55);
+clinicKey.position.set(7.4, 4.6, 0.8); // through the venetian slat window (right wall)
+clinicKey.castShadow = true;
+clinicKey.shadow.mapSize.set(2048, 2048);
+clinicKey.shadow.camera.left = -5; clinicKey.shadow.camera.right = 5;
+clinicKey.shadow.camera.top = 6; clinicKey.shadow.camera.bottom = -3;
+clinicKey.shadow.camera.near = 1; clinicKey.shadow.camera.far = 30;
+clinicKey.shadow.bias = -0.0005; clinicKey.shadow.radius = 4;
+clinicKey.shadow.camera.updateProjectionMatrix();
+const chaiWarm = new THREE.PointLight('#ffb066', 3.4, 3.6, 2); chaiWarm.position.set(-1.7, 0.95, -1.5);
+const doorSpill = new THREE.SpotLight('#ffedcd', 8.5, 9, 0.62, 0.65, 1.4);
+doorSpill.position.set(-2.2, 1.9, -3.4); doorSpill.target.position.set(0.1, 0.6, -1.2);
+
+const workshopHemi = new THREE.HemisphereLight('#d8c9a2', '#0e0b08', 0.42);
+const workshopShaft = new THREE.SpotLight('#ffd88e', 32, 13, 0.42, 0.55, 1.6);
+const dawnBlade = new THREE.PointLight('#ffc96e', 5.2, 2.4, 2); dawnBlade.position.set(-0.42, 1.32, -0.72); // active only for S16
+workshopShaft.position.set(3.1, 3.25, -0.35); workshopShaft.target.position.set(-0.6, 0.35, -1.6);
+workshopShaft.castShadow = true;
+workshopShaft.shadow.mapSize.set(1024, 1024);
+workshopShaft.shadow.bias = -0.0004;
+
+const rig = {
+  street: { hemi: streetHemi, key: streetSun, extras: [streetFill, streetBounce], exposure: 1.00, fog: '#f2cf9a', fogNear: 15, fogFar: 46, bg: '#f5d9a8' },
+  clinic: { hemi: clinicHemi, key: clinicKey, extras: [chaiWarm, doorSpill], exposure: 1.00, fog: '#d9d6cc', fogNear: 14, fogFar: 34, bg: '#1a1815' },
+  workshop: { hemi: workshopHemi, key: workshopShaft, extras: [], exposure: 0.98, fog: '#141010', fogNear: 9, fogFar: 24, bg: '#0e0c0a' },
+};
+let active = [];
+function bindRig(name) {
+  for (const l of active) scene.remove(l);
+  active = [];
+  const r = rig[name];
+  active.push(r.hemi, r.key, ...r.extras);
+  for (const l of active) scene.add(l);
+  if (r.key.target) scene.add(r.key.target);
+  renderer.toneMappingExposure = r.exposure;
+  scene.fog = new THREE.Fog(r.fog, r.fogNear, r.fogFar);
+  scene.background = new THREE.Color(r.bg);
+}
+
+// ---------- shot staging ----------
+const SENSOR_H_MM = 36.0; // 9:16 vertical portrait cinema gate
+function fovYForLens(lensMm) { return THREE.MathUtils.radToDeg(2 * Math.atan((SENSOR_H_MM * 0.5) / lensMm)); }
+
+const SET_OF = { S01: 'street', S02: 'street', S03: 'street', S04: 'street', S05: 'street', S06: 'clinic', S07: 'clinic', S08: 'clinic', S09: 'clinic', S10: 'street', S11: 'street', S12: 'street', S13: 'workshop', S14: 'street', S15: 'street', S16: 'street' };
+
+function stageCamera(shot) {
+  const [cx, cy, cz] = shot.camera_pos_xyz;
+  const [tx, ty, tz] = shot.look_at_xyz;
+  camera.fov = fovYForLens(shot.lens_mm_equiv);
+  camera.position.set(cx, cy, cz);
+  camera.lookAt(tx, ty, tz);
+  camera.updateProjectionMatrix();
+}
+
+window.renderShotPNG = (shotId) => {
+  const shot = shotById[shotId];
+  if (!shot) throw new Error('unknown shot ' + shotId);
+  bindRig(SET_OF[shotId]);
+  world.placeShot(shotId);
+  stageCamera(shot);
+  // clinic door-spill target must follow scene
+  if (shotId === 'S09') { chaiWarm.intensity = 1.5; } else { chaiWarm.intensity = 3.4; }
+  scene.remove(dawnBlade);
+  if (shotId === 'S16') scene.add(dawnBlade);
+  renderer.render(scene, camera);
+  return canvas.toDataURL('image/png');
+};
+window.__shots = plan.shots.map((s) => s.id);
+window.__ready = true;
+console.log('[StickParadox] world ready —', window.__shots.length, 'shots staged');
+</script>
+</body>
+</html>

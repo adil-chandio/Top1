@@ -481,6 +481,67 @@
           "items": { "type": "string" }
         }
       }
+    },
+    "prestige_gate": {
+      "type": "object",
+      "description": "V15.0 PRESTIGE Gate (optional in schema; REQUIRED via director_linter.py --require-prestige). Gate 0 Lemmino-grade research + Frame Autopsy attestation. See references/12 and references/13.",
+      "required": [
+        "research_source_count",
+        "named_sources_on_screen",
+        "wtf_moments",
+        "micro_pulse_max_gap_s",
+        "meso_beat_max_gap_s",
+        "v15_engine_weapons",
+        "fidelity_frame_autopsy"
+      ],
+      "properties": {
+        "research_source_count": {
+          "type": "integer",
+          "minimum": 3,
+          "description": "Number of verifiable sources consulted for factual claims (Lemmino-grade; >= 3)."
+        },
+        "named_sources_on_screen": {
+          "type": "boolean",
+          "description": "At least one cited source/dossier appears on-screen (lower-third, evidence card, or end-card citation)."
+        },
+        "wtf_moments": {
+          "type": "array",
+          "minItems": 2,
+          "description": "Engineered 'How did they do that?!' detonation points. Must include hook_shock (t_s <= 3.2) and climax_catharsis (t_s >= 60% of duration).",
+          "items": {
+            "type": "object",
+            "required": ["t_s", "kind", "description"],
+            "properties": {
+              "t_s": { "type": "number", "minimum": 0.0 },
+              "kind": {
+                "type": "string",
+                "enum": ["hook_shock", "climax_catharsis", "midpoint_rupture"]
+              },
+              "description": { "type": "string", "minLength": 20 }
+            }
+          }
+        },
+        "micro_pulse_max_gap_s": {
+          "type": "number",
+          "maximum": 1.2,
+          "description": "Largest allowed gap between micro-sensory pulses (Zero Dead Seconds Law)."
+        },
+        "meso_beat_max_gap_s": {
+          "type": "number",
+          "maximum": 3.8,
+          "description": "Largest allowed gap between meso-beat state mutations / camera perspective shifts."
+        },
+        "v15_engine_weapons": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string", "minLength": 4 },
+          "description": "Real V14/V15 SDK weapons used in this film (e.g. loadV15PrestigeDesiActor, enableSurgicalCrossSectionOnMaterial, createDiegeticEvidenceCard3D)."
+        },
+        "fidelity_frame_autopsy": {
+          "type": "boolean",
+          "description": "Attestation that per-beat full-resolution (1080x1920) Frame Autopsy was run/planned (references/13), not just a 4x4 contact sheet."
+        }
+      }
     }
   }
 }

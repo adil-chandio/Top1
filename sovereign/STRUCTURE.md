@@ -222,7 +222,7 @@ the system is doing something you did not ask for.
 ## 6. Where the director sits
 
 The director is **not** in this folder. The studio's director is
-`top1-film-director-and-creative-producer-os` — the "V14.0 Singularity" film-director and
+`top1-film-director-and-creative-producer-os` — the "V15.0 Prestige Cinema" film-director and
 creative-producer brain, which fuses five viral grammar sources and holds the pre-production
 lock that every 3D film must pass before a line of scene code is written.
 
