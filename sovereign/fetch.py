@@ -25,6 +25,11 @@ import subprocess
 import sys
 import tempfile
 
+# YouTube refuses the default player client from datacenter IPs ("sign in to
+# confirm you're not a bot"). These clients answer far more often; we try them in
+# order and record which one worked, so the fact is in the artifact.
+CLIENTS = ["tv", "android_vr", "ios", "web_safari", "mweb", "web"]
+
 VTT_TS = re.compile(r"(\d{2}):(\d{2}):(\d{2})[.,](\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2})[.,](\d{3})")
 TAG = re.compile(r"<[^>]+>")
 
@@ -109,20 +114,35 @@ def cmd_meta(a):
     return 0
 
 
+def subs_once(exe, video, langs, tmp, client):
+    """One attempt with a specific player client. Returns the yt-dlp result."""
+    args = [exe, "--skip-download", "--write-auto-subs", "--write-subs",
+            "--sub-langs", langs, "--sub-format", "vtt", "--no-warnings",
+            "-o", os.path.join(tmp, "%(id)s.%(ext)s")]
+    if client:
+        args += ["--extractor-args", f"youtube:player_client={client}"]
+    args += [f"https://www.youtube.com/watch?v={video}"]
+    return run(args, timeout=240)
+
+
 def cmd_subs(a):
     exe = ytdlp()
     if not exe:
         return 2
     tmp = tempfile.mkdtemp(prefix="sov-subs-")
     langs = a.lang or "en.*,en"
-    p = run([exe, "--skip-download", "--write-auto-subs", "--write-subs",
-             "--sub-langs", langs, "--sub-format", "vtt",
-             "--no-warnings", "-o", os.path.join(tmp, "%(id)s.%(ext)s"),
-             f"https://www.youtube.com/watch?v={a.video}"], timeout=240)
+    clients = [a.client] if a.client else CLIENTS
+    used, p = None, None
+    for client in clients:
+        p = subs_once(exe, a.video, langs, tmp, client)
+        if any(f.endswith(".vtt") for f in os.listdir(tmp)):
+            used = client
+            break
     vtts = [f for f in os.listdir(tmp) if f.endswith(".vtt")]
     if not vtts:
-        print(f"nothing found: no captions for {a.video}"
-              + (f" ({p.stderr.strip()[-160:]})" if p.stderr else ""), file=sys.stderr)
+        tail = (p.stderr or "").strip().splitlines()
+        print(f"nothing found: no captions for {a.video} after {len(clients)} clients"
+              + (f" — {tail[-1][:160]}" if tail else ""), file=sys.stderr)
         return 1
     vtts.sort(key=len)          # shortest name = least locale suffix
     lines = parse_vtt(os.path.join(tmp, vtts[0]))
@@ -135,6 +155,7 @@ def cmd_subs(a):
         "duration_s": round(lines[-1]["t"], 1),
         "lines": lines,
         "caption_lang": vtts[0].replace(a.video + ".", "").replace(".vtt", ""),
+        "yt_client": used,
         "source": "youtube auto-captions via yt-dlp",
     }
     text = json.dumps(payload, indent=1, ensure_ascii=False)
@@ -175,6 +196,7 @@ def main(argv=None):
     s = sub.add_parser("subs")
     s.add_argument("--video", required=True)
     s.add_argument("--lang", default=None)
+    s.add_argument("--client", default=None, help="force one player client")
     s.add_argument("--title", default=None)
     s.add_argument("--out", default=None)
 
