@@ -44,6 +44,21 @@ Whenever the user gives **any** script or topic in a new chat, translate every s
 1. **Inspect Studio Fingerprint History (`catalog/production_fingerprints.json`):** Check cooldowns so every new video feels completely fresh in world, palette, prop anchor, and opening hook.
 2. **Select Fresh World Archetype & HUD Mode (`catalog/world_archetypes.json`):** Choose `W01`–`W24` + `H0_PURE_CINEMA` (default for `9:16` Shorts!) .. `H5`.
 3. **Author `projects/<slug>/director-plan.json` & Pass Deterministic Linter (`0` Errors, `0` Warnings!):**
+   **And it must pass the TABAHI V3 gate — this is the step that decides whether the film
+   feels premium or like a toy, and it is not optional:**
+   ```bash
+   python3 tools/director-producer-os/validators/tabahi_linter.py projects/<slug>/director-plan.json
+   ```
+   The gate audits 29 declared decisions across five blocks: `psychology_v3.retention`
+   (hook archetype + first-frame action, cut cadence, micro-hooks, open loops, on-screen
+   text velocity, payoff window, loop resolution, dead air), `physical_v3.render_contract`
+   (anti-aliasing, soft + contact shadows, tone curve, sRGB piecewise encode, environment),
+   `physical_v3.assets` (rigged, textured, subsurface body; eye refraction; hair cards;
+   blendshape range; prop surface maps and variants), `physical_v3.layout`
+   (no interpenetration, nothing floats, camera never inside geometry) and `creative_dna`
+   (all eight genome axes, anti-clone floor, signature frame, physical metaphor).
+   A plan that has not declared a decision **fails** that decision — silence is not a pass.
+
    ```bash
    python3 tools/director-producer-os/validators/director_linter.py projects/<slug>/director-plan.json
    ```
