@@ -1,0 +1,7 @@
+[0:v]scale=1080:1920,eq=brightness=-0.05:contrast=1.08:saturation=0.95,vignette=PI/5,
+drawtext=fontfile=/tmp/fonts/fonts/Open_Sans/OpenSans-Bold.ttf:textfile=/tmp/cover_cand/t1.txt:fontsize=40:fontcolor=0xE8C15A@0.95:x=(w-text_w)/2:y=118:shadowcolor=black@0.7:shadowx=0:shadowy=3,
+drawtext=fontfile=/tmp/fonts/fonts/Open_Sans/OpenSans-Bold.ttf:textfile=/tmp/cover_cand/t2.txt:fontsize=118:fontcolor=white:x=(w-text_w)/2:y=1120:shadowcolor=black@0.85:shadowx=0:shadowy=6,
+drawtext=fontfile=/tmp/fonts/fonts/Open_Sans/OpenSans-Bold.ttf:textfile=/tmp/cover_cand/t3.txt:fontsize=190:fontcolor=0xE8C15A:x=(w-text_w)/2:y=1258:shadowcolor=black@0.9:shadowx=0:shadowy=8,
+drawbox=x=330:y=1505:w=420:h=3:color=0xE8C15A@0.85:t=fill,
+drawtext=fontfile=/tmp/fonts/fonts/Open_Sans/OpenSans-Bold.ttf:textfile=/tmp/cover_cand/t4.txt:fontsize=46:fontcolor=white@0.96:x=(w-text_w)/2:y=1552:shadowcolor=black@0.85:shadowx=0:shadowy=4,
+drawtext=fontfile=/tmp/fonts/fonts/Open_Sans/OpenSans-Bold.ttf:textfile=/tmp/cover_cand/t5.txt:fontsize=46:fontcolor=0xF2D98A:x=(w-text_w)/2:y=1620:shadowcolor=black@0.85:shadowx=0:shadowy=4

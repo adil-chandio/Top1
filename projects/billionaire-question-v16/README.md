@@ -15,6 +15,7 @@ A gilded billionaire offers a young boy $1 for one hour of his life. The boy lau
 - Assets: `assets_glb/` (6 bespoke GLBs + 240Hz physics)
 - Render: `render_imax_ws.mjs --mode master --frames 1080`
 - Master: `exports/billionaire-question-v16/billionaire_question_v16_master.mp4` (45.25 MiB)
+- Cover: `exports/billionaire-question-v16/billionaire_question_v16_cover.png` — designed poster, reproducible via `cover/build_cover.sh` (hero frame 33.0s + type lockup)
 
 ## Forensics
 - Biomechanics: 26/26 passed, Loop Seam MAE 0.0000
