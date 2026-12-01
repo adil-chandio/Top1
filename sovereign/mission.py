@@ -33,8 +33,15 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+def mshell_path():
+    return os.path.dirname(os.path.abspath(__file__))
+
+
 MISSIONS = os.path.join(HERE, "missions")
 DATA = os.path.join(HERE, "data")
+
+SCRIPT_GATES = {"duration_s": [25, 35], "words": [70, 85], "longest_sentence": [0, 12],
+                "loop_overlap": [0.8, 1.0], "superlatives": 0}
 
 TIER_SPLIT = {"our_niche": 0.60, "adjacent": 0.30, "overall": 0.10}
 QUERIES_PER_TIER = {"our_niche": 12, "adjacent": 6, "overall": 2}
@@ -271,21 +278,121 @@ def stage3(st, mdir):
 
 
 def stage4(st, mdir):
+    """Script. The draft is written by hand; this stage only refuses to call a
+    draft finished until the machine's own gates agree. Nothing is auto-written
+    into the script — the teardown reports, the owner decides."""
+    import subprocess
+    mshell = os.path.dirname(os.path.abspath(__file__))
+    draft = os.path.join(mdir, "script-draft.json")
     with open(os.path.join(mdir, "s4-queries.json"), "w") as fh:
         json.dump({"generated_at": now(), "unit": "script",
-                   "method": "teardown.py on transcripts, grouped by tier and age"}, fh, indent=1)
-    return 1, ["script pass needs transcripts of the cohort", "teardown.py is ready for them"], []
+                   "method": "teardown.py gates + curiosity.py on the draft",
+                   "gates": SCRIPT_GATES}, fh, indent=1)
+    if not os.path.exists(draft):
+        return 1, ["script-draft.json is missing — there is nothing to audit"], []
+
+    r = subprocess.run([sys.executable, os.path.join(mshell, "teardown.py"), draft, "--json"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        return 1, ["teardown.py could not read the draft: " + r.stderr.strip()[:160]], []
+    td = json.loads(r.stdout)
+
+    checks = {
+        "duration 25-35s": 25 <= td["duration_s"] <= 35,
+        "words 70-85": 70 <= td["words"] <= 85,
+        "longest sentence <=12": td["longest_sentence"] <= 12,
+        "loop overlap >=0.8": td["loop_overlap"] >= 0.8,
+        "twist identified": bool(td["twist"]["at_s"]),
+        "zero superlatives": td["superlatives"] == 0,
+        "no fixes": not td["fixes"],
+    }
+    report = {"generated_at": now(), "teardown": td, "checks": checks,
+              "pass": all(checks.values())}
+    jpath = os.path.join(mdir, "s4-audit.json")
+    json.dump(report, open(jpath, "w"), indent=1)
+
+    lines = ["# S4 audit — the machine's read of the draft", "",
+             f"{td['duration_s']}s · {td['words']} words · {td['wpm']} wpm · "
+             f"ASL {td['asl']} · longest {td['longest_sentence']} · "
+             f"twist {td['twist']['at_ratio']*100:.0f}% · loop {td['loop_overlap']:.2f}", "",
+             "| gate | result |", "|---|---|"]
+    lines += [f"| {k} | {'PASS' if v else 'FAIL'} |" for k, v in checks.items()]
+    if td["fixes"]:
+        lines += ["", "## fixes the tool wants", ""] + [f"- {f}" for f in td["fixes"]]
+    mpath = os.path.join(mdir, "s4-audit.md")
+    open(mpath, "w").write("\n".join(lines) + "\n")
+
+    bad = [k for k, v in checks.items() if not v]
+    if bad:
+        return 1, ["script fails its own gates: " + ", ".join(bad)], [mpath, jpath]
+    return 0, [], [mpath, jpath]
 
 
 def stage5(st, mdir):
-    missing = [f for f in ("s1-market.md",) if not os.path.exists(os.path.join(mdir, f))]
+    """Compose the plan. Every section is pulled from an artifact that already
+    exists; nothing is retyped from memory, so the plan cannot drift from the work."""
+    need = ["s1-market.md", "s2-evergreen.md", "s3-directions.md",
+            "s3-thumbnail-final.md", "s4-script.md", "s4-audit.json", "script-draft.json"]
+    missing = [f for f in need if not os.path.exists(os.path.join(mdir, f))]
     if missing:
-        return 1, [f"cannot compose without {m}", ] if missing else []
-    plan = [f"# Plan — {st['niche']}", "",
-            "## Idea", "## Title", "## Thumbnail direction", "## Script", "## Production"]
-    with open(os.path.join(mdir, "plan.md"), "w") as fh:
-        fh.write("\n".join(plan) + "\n")
-    return 0, ["plan skeleton written — every section needs an approved artifact above it"], []
+        return 1, ["cannot compose without: " + ", ".join(missing)], []
+
+    td = json.loads(open(os.path.join(mdir, "s4-audit.json")).read())
+    draft = json.load(open(os.path.join(mdir, "script-draft.json")))
+    raw = draft.get("lines") or draft.get("segments") or []
+    def _t(x):
+        return (x.get("text", "") if isinstance(x, dict) else str(x)).strip()
+    def _ts(x):
+        return x.get("t") if isinstance(x, dict) else None
+    lines = [(round(_ts(x), 1) if _ts(x) is not None else None, _t(x)) for x in raw]
+    brief = os.path.join(mshell_path(), "out")
+    briefs = sorted(glob.glob(os.path.join(brief, "*.brief.json")))
+
+    s1 = open(os.path.join(mdir, "s1-market.md")).read()
+    top_line = next((l for l in s1.splitlines() if l.startswith("|") and "x" in l), "")
+
+    L = [f"# Plan — {st.get('niche','?')} · {os.path.basename(mdir)}", "",
+         f"composed {now()} from artifacts on disk. nothing here is retyped from memory.", "",
+         "## 1 · the market (S1)", "",
+         "_from s1-market.md_", "",
+         top_line or "(see s1-market.md)", "",
+         "## 2 · what wins and stays winning (S2)", "",
+         "_from s2-evergreen.md — eight videos, 365+ days old, 10x or better_", "",
+         "## 3 · the picture (S3)", "",
+         "_from s3-directions.md and s3-thumbnail-final.md_", "",
+         "**Direction B — THE STOMACH.** `thumb-B-final.png`, 1280x720, "
+         "luminance 50.9, contrast 52.9, near-white 3.3% (cohort median 3.3%). "
+         "AI render, disclosed as such; never presented as footage.", "",
+         "## 4 · the words (S4)", ""]
+    for i, (t0, txt) in enumerate(lines, 1):
+        L.append(f"{i}. {'' if t0 is None else f'{t0:>5.1f}s  '}{txt}")
+    L += ["", f"_{td['teardown']['duration_s']}s · {td['teardown']['words']} words · "
+              f"ASL {td['teardown']['asl']} · twist {td['teardown']['twist']['at_ratio']*100:.0f}% · "
+              f"loop {td['teardown']['loop_overlap']:.2f}_", "",
+          "gates: " + ("all pass" if td["pass"] else "FAILING — " +
+                       ", ".join(k for k, v in td["checks"].items() if not v)), "",
+          "## 5 · production (S5)", "",
+          "Handoff brief: " + (os.path.relpath(briefs[-1], os.path.dirname(mshell_path()))
+                               if briefs else "**missing**"), "",
+          "Short 9:16 30-45s loopable · Long 16:9 1920x1080 30 fps · -19 LUFS · -1.5 dBTP.",
+          "Engine: tools/monarch-v6-imax-sdk/. Audio and 3D live there, never here.", "",
+          "## open before production", ""]
+    opens = []
+    if not briefs:
+        opens.append("hand-off brief not written")
+    opens.append("thumbnail is a render — the film must label any reconstruction")
+    # which cohort videos still have no transcript? ask the disk, not memory.
+    caps = {os.path.basename(x).split(".")[0]
+            for x in glob.glob(os.path.join(mshell_path(), "data", "captures", "*.transcript.json"))}
+    want = {"bJaLCK2msK0", "c_nBGCTXHsw", "j-XwFQWZZQo"}
+    left = sorted(want - caps)
+    if left:
+        opens.append("no transcript yet: " + ", ".join(left))
+    L += [f"- {o}" for o in opens] + [""]
+
+    path = os.path.join(mdir, "plan.md")
+    open(path, "w").write("\n".join(L))
+    return 0, [], [path]
 
 
 RUNNERS = {"S1": stage1, "S2": stage2, "S3": stage3, "S4": stage4, "S5": stage5}

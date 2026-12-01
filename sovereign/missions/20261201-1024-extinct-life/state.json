@@ -1,7 +1,7 @@
 {
  "id": "20261201-1024-extinct-life",
  "created_at": "2026-12-01T10:24:59Z",
- "updated_at": "2026-12-01T13:25:54Z",
+ "updated_at": "2026-12-01T13:39:38Z",
  "niche": "extinct-life",
  "channel": "monarch-cam",
  "keywords": [
@@ -56,26 +56,31 @@
    "blockers": [],
    "started_at": "2026-12-01T13:25:53Z",
    "finished_at": "2026-12-01T13:25:54Z",
-   "approved_at": null
+   "approved_at": "2026-12-01T13:39:25Z"
   },
   "S4": {
    "title": "script",
    "desc": "script mechanics only: how the first 30 seconds and the twist are built",
-   "status": "pending",
-   "artifacts": [],
+   "status": "done",
+   "artifacts": [
+    "/home/user/Top1/sovereign/missions/20261201-1024-extinct-life/s4-audit.md",
+    "/home/user/Top1/sovereign/missions/20261201-1024-extinct-life/s4-audit.json"
+   ],
    "blockers": [],
-   "started_at": null,
-   "finished_at": null,
-   "approved_at": null
+   "started_at": "2026-12-01T13:39:25Z",
+   "finished_at": "2026-12-01T13:39:25Z",
+   "approved_at": "2026-12-01T13:39:38Z"
   },
   "S5": {
    "title": "compose the plan",
    "desc": "one plan: idea, title, thumbnail direction, full script, production notes",
-   "status": "pending",
-   "artifacts": [],
+   "status": "done",
+   "artifacts": [
+    "/home/user/Top1/sovereign/missions/20261201-1024-extinct-life/plan.md"
+   ],
    "blockers": [],
-   "started_at": null,
-   "finished_at": null,
+   "started_at": "2026-12-01T13:39:38Z",
+   "finished_at": "2026-12-01T13:39:38Z",
    "approved_at": null
   }
  }

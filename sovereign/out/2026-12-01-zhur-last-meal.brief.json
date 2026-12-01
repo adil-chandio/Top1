@@ -16,15 +16,33 @@
  "title": "Her Last Meal Was Still Inside Her After 57,000 Years",
  "title_alternate": "This Wolf Ate Salmon in a Place With No River",
  "thumbnail": {
-  "text": "STILL INSIDE HER",
-  "shape": "9:16 master, 16:9 companion built separately",
-  "subject": "pup's head emerging from mud, ice crystals on fur, nothing else in frame",
-  "banned": [
-   "arrows",
-   "circles",
-   "red",
-   "faces",
-   "corner marks"
+  "direction": "B \u00b7 the stomach",
+  "file": "sovereign/missions/20261201-1024-extinct-life/thumb-B-final.png",
+  "raw_render": "sovereign/missions/20261201-1024-extinct-life/thumb-B-clean.png",
+  "size": "1280x720",
+  "word": "FISH?",
+  "measured": {
+   "luminance": 50.9,
+   "contrast": 52.9,
+   "near_white_pct": 3.3,
+   "saturation": 0.48,
+   "cohort_median": {
+    "luminance": 73.4,
+    "contrast": 53.7,
+    "near_white_pct": 3.3
+   }
+  },
+  "provenance": "AI render, not footage. used as poster only. any in-video use must be labelled a reconstruction.",
+  "chosen_by": "machine, on the owner's delegation 2026-12-01",
+  "researched_from": [
+   "njBDg5pEp1s",
+   "mZRd3vIT67Y",
+   "ribxtqAGYh8",
+   "iFrwNoB995U",
+   "tXvgRS5rxBA",
+   "Co2ty7qNAeE",
+   "kPua7OBGoAQ",
+   "eQop5D8rRD8"
   ]
  },
  "script": {
@@ -69,5 +87,6 @@
   "3d code",
   "upload"
  ],
- "handoff": "the studio reads this file; it never writes back"
+ "handoff": "the studio reads this file; it never writes back",
+ "disclosure": "the thumbnail is a render. no camera has seen fish bones inside this pup; the diet is isotope evidence. if the frame appears in the film it is labelled a reconstruction."
 }
