@@ -60,10 +60,16 @@ const renderer = new THREE.WebGLRenderer({
 });
 renderer.setSize(RENDER_W, RENDER_H, false);
 renderer.setPixelRatio(1);
+// V3 look (?v3=1): AgX view transform, true sRGB output, soft shadows and an
+// anti-aliasing stage. Off by default so the shipped master path is untouched.
+const V3_LOOK = params.get('v3') === '1';
+// The composer owns the view transform (ACES by default, AgX when V3_LOOK), so the
+// renderer must stay linear and untone-mapped or the image is transformed twice.
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
 renderer.toneMapping = THREE.NoToneMapping;
+renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.BasicShadowMap;
+renderer.shadowMap.type = V3_LOOK ? THREE.PCFSoftShadowMap : THREE.BasicShadowMap;
 renderer.sortObjects = true;
 renderer.autoClear = false;
 
@@ -72,7 +78,11 @@ const camera = new THREE.PerspectiveCamera(37.5, RENDER_W / RENDER_H, 0.06, 60.0
 const voiceLock = await fetch('/projects/hour-market-v17/voice-lock-hourmarket-v17.json').then((r) => r.json());
 const world = await createHourMarketWorldV17(renderer, RENDER_W, RENDER_H, voiceLock);
 
-const composer = createGodV2CinemaComposer(renderer, RENDER_W, RENDER_H, { linearHdrScene: true });
+const composer = createGodV2CinemaComposer(renderer, RENDER_W, RENDER_H, {
+  linearHdrScene: true,
+  v3: V3_LOOK,
+});
+if (V3_LOOK && world.scene) world.scene.environmentIntensity = 1.0;
 const director = createHourMarketDirectorV17(renderer, world, composer, camera, voiceLock, RENDER_W, RENDER_H);
 const hud = createGpuHudCompositor(renderer, RENDER_W, RENDER_H);
 const gl = renderer.getContext();

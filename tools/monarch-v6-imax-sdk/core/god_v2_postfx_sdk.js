@@ -201,6 +201,8 @@ export function createGodV2CinemaComposer(renderer, width, height, composerOpts 
   const canHalfFloat = !!(gl && gl.getExtension('EXT_color_buffer_float'));
   const rtType = canHalfFloat ? THREE.HalfFloatType : THREE.UnsignedByteType;
   const isLinearHdr = (composerOpts.linearHdrScene !== false && canHalfFloat) ? 1.0 : 0.0;
+  // V3 look: AgX + sRGB piecewise + FXAA. Opt-in, because it changes every pixel.
+  const V3 = composerOpts.v3 === true;
 
   function makeSceneRT() {
     return new THREE.WebGLRenderTarget(width, height, {
@@ -283,6 +285,7 @@ export function createGodV2CinemaComposer(renderer, width, height, composerOpts 
       uniform float uZoomSign;
       uniform vec3 uFlashTint;
       uniform float uIsLinearHdr;
+      uniform float uV3;
       varying vec2 vUv;
 
       float hash21(vec2 p) {
@@ -491,12 +494,14 @@ export function createGodV2CinemaComposer(renderer, width, height, composerOpts 
       tInput: { value: rtTransition.texture },
       uTexel: { value: new THREE.Vector2(1.0 / bw, 1.0 / bh) },
       uIsLinearHdr: { value: isLinearHdr },
+      uV3: { value: V3 ? 1.0 : 0.0 },
     },
     vertexShader: vertCommon,
     fragmentShader: `
       uniform sampler2D tInput;
       uniform vec2 uTexel;
       uniform float uIsLinearHdr;
+      uniform float uV3;
       varying vec2 vUv;
       vec3 brightExtract(vec2 uv) {
         vec3 s = max(vec3(0.0), texture2D(tInput, clamp(uv, 0.001, 0.999)).rgb);
@@ -570,6 +575,7 @@ export function createGodV2CinemaComposer(renderer, width, height, composerOpts 
       uWarmMemoryMix: { value: 0.0 },
       uScopeCrop: { value: 0.0 },
       uIsLinearHdr: { value: isLinearHdr },
+      uV3: { value: V3 ? 1.0 : 0.0 },
     },
     vertexShader: vertCommon,
     fragmentShader: `
@@ -594,6 +600,7 @@ export function createGodV2CinemaComposer(renderer, width, height, composerOpts 
       uniform float uWarmMemoryMix;
       uniform float uScopeCrop;
       uniform float uIsLinearHdr;
+      uniform float uV3;
       varying vec2 vUv;
 
       float linearizeDepth(float d) {
@@ -604,6 +611,53 @@ export function createGodV2CinemaComposer(renderer, width, height, composerOpts 
       vec3 decodeLin(vec3 s) {
         vec3 c = max(vec3(0.0), s);
         return (uIsLinearHdr > 0.5) ? c : (c * c);
+      }
+
+      // --- V3: AgX view transform (Sobotka / Filament fit) + true sRGB encode ----
+      vec3 agxContrast(vec3 x) {
+        vec3 x2 = x * x;
+        vec3 x4 = x2 * x2;
+        return 15.5 * x4 * x2 - 40.14 * x4 * x + 31.96 * x4
+             - 6.868 * x2 * x + 0.4298 * x2 + 0.1191 * x - 0.00232;
+      }
+      // Verbatim port of three's AgXToneMapping (r174 shader chunk), including the
+      // Rec.2020 gamut round-trip and the final 2.2 linearisation. The earlier
+      // hand-rolled fit skipped those and produced a milky frame.
+      vec3 agxLook(vec3 color) {
+        const mat3 AgXInsetMatrix = mat3(
+          vec3( 0.856627153315983, 0.137318972929847, 0.11189821299995 ),
+          vec3( 0.0951212405381588, 0.761241990602591, 0.0767994186031903 ),
+          vec3( 0.0482516061458583, 0.101439036467562, 0.811302368396859 ));
+        const mat3 AgXOutsetMatrix = mat3(
+          vec3( 1.1271005818144368, -0.1413297634984383, -0.14132976349843826 ),
+          vec3( -0.11060664309660323, 1.157823702216272, -0.11060664309660294 ),
+          vec3( -0.016493938717834573, -0.016493938717834257, 1.2519364065950405 ));
+        const mat3 LINEAR_SRGB_TO_LINEAR_REC2020 = mat3(
+          vec3( 0.6274, 0.0691, 0.0164 ),
+          vec3( 0.3293, 0.9195, 0.0880 ),
+          vec3( 0.0433, 0.0113, 0.8956 ));
+        const mat3 LINEAR_REC2020_TO_LINEAR_SRGB = mat3(
+          vec3( 1.6605, -0.1246, -0.0182 ),
+          vec3( -0.5876, 1.1329, -0.1006 ),
+          vec3( -0.0728, -0.0083, 1.1187 ));
+        const float AgxMinEv = -12.47393;
+        const float AgxMaxEv = 4.026069;
+        color = LINEAR_SRGB_TO_LINEAR_REC2020 * color;
+        color = AgXInsetMatrix * color;
+        color = max(color, vec3(1e-10));
+        color = log2(color);
+        color = (color - AgxMinEv) / (AgxMaxEv - AgxMinEv);
+        color = clamp(color, 0.0, 1.0);
+        color = agxContrast(color);
+        color = AgXOutsetMatrix * color;
+        color = pow(max(vec3(0.0), color), vec3(2.2));
+        color = LINEAR_REC2020_TO_LINEAR_SRGB * color;
+        return clamp(color, 0.0, 1.0);
+      }
+
+      vec3 srgbEncode(vec3 c) {
+        c = clamp(c, 0.0, 1.0);
+        return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
       }
 
       vec3 acesFilm(vec3 x) {
@@ -704,9 +758,18 @@ export function createGodV2CinemaComposer(renderer, width, height, composerOpts 
         float dist = length((baseUv - 0.5) * vec2(1.0, 1.24));
         colLin *= 1.0 - smoothstep(0.36, 0.98, dist) * uVignette;
 
+        float g = (hash12(baseUv * uResolution + fract(uTime * 37.0) * 100.0) - 0.5) * uGrain;
+
+        if (uV3 > 0.5) {
+          // Applied here, not via renderer.toneMapping: the scene targets stay linear,
+          // so there is exactly one view transform in the whole chain.
+          vec3 outAgx = srgbEncode(agxLook(colLin * uExposure));
+          gl_FragColor = vec4(clamp(outAgx + vec3(g), 0.0, 1.0), 1.0);
+          return;
+        }
+
         vec3 mapped = acesFilm(colLin * uExposure);
         vec3 outSrgb = pow(max(mapped, vec3(0.0)), vec3(1.0 / 2.2));
-        float g = (hash12(baseUv * uResolution + fract(uTime * 37.0) * 100.0) - 0.5) * uGrain;
         outSrgb = clamp(outSrgb + vec3(g), 0.0, 1.0);
 
         gl_FragColor = vec4(outSrgb, 1.0);
@@ -716,6 +779,52 @@ export function createGodV2CinemaComposer(renderer, width, height, composerOpts 
     depthWrite: false,
   });
   finalScene.add(new THREE.Mesh(quadGeo, finalMat));
+
+  // ---- V3 anti-aliasing: the composer had no AA stage at all -----------------
+  const rtScreen = V3 ? new THREE.WebGLRenderTarget(width, height, {
+    minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
+    format: THREE.RGBAFormat, type: THREE.UnsignedByteType, depthBuffer: false,
+  }) : null;
+  const fxaaScene = new THREE.Scene();
+  const fxaaMat = new THREE.ShaderMaterial({
+    uniforms: {
+      tDiffuse: { value: null },
+      uTexel: { value: new THREE.Vector2(1 / width, 1 / height) },
+    },
+    vertexShader: vertCommon,
+    fragmentShader: `
+      uniform sampler2D tDiffuse;
+      uniform vec2 uTexel;
+      varying vec2 vUv;
+      void main() {
+        vec3 nw = texture2D(tDiffuse, vUv + vec2(-1.0, -1.0) * uTexel).rgb;
+        vec3 ne = texture2D(tDiffuse, vUv + vec2( 1.0, -1.0) * uTexel).rgb;
+        vec3 sw = texture2D(tDiffuse, vUv + vec2(-1.0,  1.0) * uTexel).rgb;
+        vec3 se = texture2D(tDiffuse, vUv + vec2( 1.0,  1.0) * uTexel).rgb;
+        vec3 m  = texture2D(tDiffuse, vUv).rgb;
+        vec3 lw = vec3(0.299, 0.587, 0.114);
+        float lnw = dot(nw, lw), lne = dot(ne, lw), lsw = dot(sw, lw), lse = dot(se, lw), lm = dot(m, lw);
+        float lmin = min(lm, min(min(lnw, lne), min(lsw, lse)));
+        float lmax = max(lm, max(max(lnw, lne), max(lsw, lse)));
+        vec2 dir = vec2(-((lnw + lne) - (lsw + lse)), ((lnw + lsw) - (lne + lse)));
+        float reduce = max((lnw + lne + lsw + lse) * 0.0078125, 0.0078125);
+        float rcp = 1.0 / (min(abs(dir.x), abs(dir.y)) + reduce);
+        dir = clamp(dir * rcp, vec2(-8.0), vec2(8.0)) * uTexel;
+        vec3 rgbA = 0.5 * (texture2D(tDiffuse, vUv + dir * (1.0 / 3.0 - 0.5)).rgb +
+                           texture2D(tDiffuse, vUv + dir * (2.0 / 3.0 - 0.5)).rgb);
+        vec3 rgbB = rgbA * 0.5 + 0.25 * (texture2D(tDiffuse, vUv + dir * -0.5).rgb +
+                                         texture2D(tDiffuse, vUv + dir * 0.5).rgb);
+        float lb = dot(rgbB, lw);
+        gl_FragColor = vec4((lb < lmin || lb > lmax) ? rgbA : rgbB, 1.0);
+      }
+    `,
+    depthTest: false,
+    depthWrite: false,
+  });
+  if (V3) {
+    fxaaScene.add(new THREE.Mesh(quadGeo, fxaaMat));
+    fxaaMat.uniforms.tDiffuse.value = rtScreen.texture;
+  }
 
   return {
     rtA,
@@ -827,9 +936,17 @@ export function createGodV2CinemaComposer(renderer, width, height, composerOpts 
       u.uWarmMemoryMix.value = opts.warmMemoryMix ?? 0.0;
       u.uScopeCrop.value = opts.scopeCrop ?? 0.0;
 
-      renderer.setRenderTarget(null);
-      renderer.render(finalScene, postCam);
+      if (V3) {
+        renderer.setRenderTarget(rtScreen);
+        renderer.render(finalScene, postCam);
+        renderer.setRenderTarget(null);
+        renderer.render(fxaaScene, postCam);
+      } else {
+        renderer.setRenderTarget(null);
+        renderer.render(finalScene, postCam);
+      }
     },
+    v3: V3,
   };
 }
 
