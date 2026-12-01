@@ -1,0 +1,7 @@
+endpoint https://models.github.ai/inference
+  openai/gpt-4o-mini                 REFUSED  JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+  openai/gpt-4.1-mini                REFUSED  JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+  meta/Llama-3.3-70B-Instruct        REFUSED  JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+no model answered — the reasoning layer stays off, and every stage
+that needs it will say so instead of faking it.
