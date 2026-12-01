@@ -1,4 +1,7 @@
-# SOVEREIGN — the full structure, start to finish
+# SOVEREIGN-5 — the full structure, start to finish
+
+**SOVEREIGN-5** is the name of this pipeline: five stages, one command,
+a hard stop after each. `market → forensic → idea → script → brief`.
 
 You say one line: **"`monarch-cam` ka extinct-life niche start karo."**
 Everything below is what happens next, in order, and where you have to speak.

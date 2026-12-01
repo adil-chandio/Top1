@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+"""SOVEREIGN-5 — the five-stage pipeline.
+
+market → forensic → idea → script → brief, one command, a hard stop after each.
+"""
 """
 mission.py — the five-stage protocol, with a hard stop after every stage.
 
@@ -45,6 +49,8 @@ SCRIPT_GATES = {"duration_s": [25, 35], "words": [70, 85], "longest_sentence": [
 
 TIER_SPLIT = {"our_niche": 0.60, "adjacent": 0.30, "overall": 0.10}
 QUERIES_PER_TIER = {"our_niche": 12, "adjacent": 6, "overall": 2}
+
+PIPELINE = "SOVEREIGN-5"
 
 STAGES = [
     ("S1", "market scan 60/30/10",

@@ -1,4 +1,7 @@
-# SOVEREIGN — the whole structure, one page, with a real worked example
+# SOVEREIGN-5 — the whole structure, one page, with a real worked example
+
+**SOVEREIGN-5**: market → forensics → idea → script → brief. One command, five
+stops, one file leaves.
 
 You say one sentence: **"monarch-cam ka kaam start karo."**
 Everything below is what that sentence sets in motion.

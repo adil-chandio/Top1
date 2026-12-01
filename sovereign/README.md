@@ -1,4 +1,7 @@
-# SOVEREIGN — a separate space
+# SOVEREIGN-5 — a separate space
+
+**SOVEREIGN-5** = the workflow: market research → winner forensics → idea and
+thumbnail → script → one brief. `python3 sovereign/mission.py run`.
 
 **Status:** isolated. Nothing here touches the production studio.
 
