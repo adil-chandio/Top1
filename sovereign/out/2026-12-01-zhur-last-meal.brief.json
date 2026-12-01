@@ -1,0 +1,73 @@
+{
+ "brief_version": "1.0",
+ "created_at": "2026-12-01T12:25:00Z",
+ "for": {
+  "channel": "monarch-cam",
+  "niche": "extinct-life"
+ },
+ "format": {
+  "aspect": "9:16",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "target_seconds": 30,
+  "loop": "frame 0 == final frame"
+ },
+ "idea": "Her last meal was still inside her \u2014 and what she ate proves a river ran through land that is now frozen tundra.",
+ "title": "Her Last Meal Was Still Inside Her After 57,000 Years",
+ "title_alternate": "This Wolf Ate Salmon in a Place With No River",
+ "thumbnail": {
+  "text": "STILL INSIDE HER",
+  "shape": "9:16 master, 16:9 companion built separately",
+  "subject": "pup's head emerging from mud, ice crystals on fur, nothing else in frame",
+  "banned": [
+   "arrows",
+   "circles",
+   "red",
+   "faces",
+   "corner marks"
+  ]
+ },
+ "script": {
+  "file": "s4-script.md",
+  "words": 82,
+  "wpm": 164,
+  "asl": 6.83,
+  "twist_at_ratio": 0.72,
+  "loop_overlap": 1.0,
+  "superlatives": 0,
+  "teardown_fixes": 0
+ },
+ "gates_passed": [
+  "runtime",
+  "words",
+  "sentence_length",
+  "number_in_5s",
+  "second_person_15s",
+  "gap_words",
+  "twist_band",
+  "loop",
+  "title"
+ ],
+ "evidence": {
+  "cohort_size": 4,
+  "cohort_source": "real auto-captions, sovereign/data/captures/*.transcript.json",
+  "cohort_loop_overlap": "0.00 on all four",
+  "cohort_twist_positions": [
+   "45%",
+   "47%",
+   "48%",
+   "none"
+  ],
+  "market_pull": "sovereign/data/ingest-extinct-life-20261201.json",
+  "claim_ledger": "claims.json",
+  "proof_service": "OpenAlex + Crossref, checked 2026-12-01"
+ },
+ "not_in_scope": [
+  "audio",
+  "tts",
+  "dsp",
+  "3d code",
+  "upload"
+ ],
+ "handoff": "the studio reads this file; it never writes back"
+}

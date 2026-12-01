@@ -251,7 +251,10 @@ def report(r, d):
     print(f"  number density {r['number_density_per_100w']} / 100 words")
     print(f"  metaphors {r['metaphors']} · superlatives {r['superlatives']}")
     tw = r["twist"]
-    print(f"  twist at {tw['at_s']}s ({tw['at_ratio']:.0%}) · loop overlap {r['loop_overlap']:.2f}")
+    if tw["at_s"] is None:
+        print(f"  twist none · loop overlap {r['loop_overlap']:.2f}")
+    else:
+        print(f"  twist at {tw['at_s']}s ({tw['at_ratio']:.0%}) · loop overlap {r['loop_overlap']:.2f}")
     if tw["line"]:
         print(f"  twist line: {tw['line'][:80]}")
     print()
