@@ -1224,13 +1224,13 @@
    "text": "video. Bye."
   }
  ],
- "source": "proxy:27.69.70.18:2031",
- "fetched_at": "2026-12-01T11:29:14Z",
+ "source": "proxy:113.23.66.71:3128",
+ "fetched_at": "2026-12-01T11:40:43Z",
  "attempts": [
   {
    "route": "proxy",
    "ok": true,
-   "detail": "proxy:27.69.70.18:2031",
+   "detail": "proxy:113.23.66.71:3128",
    "lines": 305
   }
  ]
