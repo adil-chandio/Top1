@@ -138,6 +138,21 @@ jobs:
                 --out "sovereign/data/captures/$VID.transcript.json" >> "$REPORT" 2>&1
               echo "subs exit=$?" >> "$REPORT"
             fi
+            if { [ "$MODE" = "transcript" ] || [ "$MODE" = "all" ]; } \
+               && [ ! -s "sovereign/data/captures/$VID.transcript.json" ]; then
+              echo "-- whisper fallback (audio -> speech recognition)" >> "$REPORT"
+              python3 sovereign/fetch.py audio --video "$VID" \
+                --out "$RUNNER_TEMP/$VID.m4a" >> "$REPORT" 2>&1
+              if [ -s "$RUNNER_TEMP/$VID.m4a" ]; then
+                pip install --quiet faster-whisper >> "$REPORT" 2>&1
+                python3 sovereign/whisper_fallback.py --audio "$RUNNER_TEMP/$VID.m4a" \
+                  --video "$VID" --out "sovereign/data/captures/$VID.transcript.json" \
+                  >> "$REPORT" 2>&1
+                echo "whisper exit=$?" >> "$REPORT"
+              else
+                echo "whisper: skipped — no audio track either" >> "$REPORT"
+              fi
+            fi
             if [ "$MODE" = "meta" ] || [ "$MODE" = "all" ]; then
               python3 sovereign/fetch.py meta --video "$VID" \
                 > "sovereign/data/captures/$VID.meta.json" 2>> "$REPORT"

@@ -28,7 +28,8 @@ import tempfile
 # YouTube refuses the default player client from datacenter IPs ("sign in to
 # confirm you're not a bot"). These clients answer far more often; we try them in
 # order and record which one worked, so the fact is in the artifact.
-CLIENTS = ["tv", "android_vr", "ios", "web_safari", "mweb", "web"]
+CLIENTS = ["android", "tv_embedded", "tv", "android_vr", "web_embedded",
+           "ios", "web_safari", "mweb", "android_testsuite", "web"]
 
 VTT_TS = re.compile(r"(\d{2}):(\d{2}):(\d{2})[.,](\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2})[.,](\d{3})")
 TAG = re.compile(r"<[^>]+>")
@@ -100,8 +101,18 @@ def cmd_meta(a):
     exe = ytdlp()
     if not exe:
         return 2
+    # meta needs the same player-client rotation as subs: the web client gets
+    # "Sign in to confirm you're not a bot" from datacenter IPs.
+    clients = [a.client] if getattr(a, "client", None) else CLIENTS
     p = run([exe, "--skip-download", "--dump-single-json", "--no-warnings"]
             + cookie_args() + [f"https://www.youtube.com/watch?v={a.video}"])
+    if p.returncode != 0:
+        for client in clients:
+            p = run([exe, "--skip-download", "--dump-single-json", "--no-warnings",
+                     "--extractor-args", f"youtube:player_client={client}"]
+                    + cookie_args() + [f"https://www.youtube.com/watch?v={a.video}"])
+            if p.returncode == 0:
+                break
     if p.returncode != 0:
         print(f"error: yt-dlp failed: {p.stderr.strip()[-300:]}", file=sys.stderr)
         return 1
@@ -177,6 +188,37 @@ def cmd_subs(a):
     return 0
 
 
+def cmd_audio(a):
+    """Download the audio track only — the input the whisper fallback needs.
+
+    Same player-client rotation as subs; the web client bot-walls datacenter IPs.
+    """
+    exe = ytdlp()
+    if not exe:
+        return 2
+    tmp = tempfile.mkdtemp(prefix="sov-audio-")
+    out = a.out or os.path.join(tmp, f"{a.video}.m4a")
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    clients = [a.client] if a.client else CLIENTS
+    base = [exe, "--no-warnings", "-f", "bestaudio[ext=m4a]/bestaudio",
+            "-o", out] + cookie_args()
+    p = run(base + [f"https://www.youtube.com/watch?v={a.video}"], timeout=600)
+    if not os.path.exists(out):
+        for client in clients:
+            p = run(base + ["--extractor-args", f"youtube:player_client={client}",
+                            f"https://www.youtube.com/watch?v={a.video}"],
+                    timeout=600)
+            if os.path.exists(out):
+                break
+    if not os.path.exists(out):
+        tail = (p.stderr or "").strip().splitlines()
+        print(f"audio: nothing downloaded for {a.video}"
+              + (f" — {tail[-1][:160]}" if tail else ""), file=sys.stderr)
+        return 1
+    print(f"audio: {out} ({os.path.getsize(out)} bytes)")
+    return 0
+
+
 def cmd_thumb(a):
     exe = ytdlp()
     if not exe:
@@ -213,8 +255,14 @@ def main(argv=None):
     t.add_argument("--video", required=True)
     t.add_argument("--out", default=None)
 
+    au = sub.add_parser("audio")
+    au.add_argument("--video", required=True)
+    au.add_argument("--client", default=None, help="force one player client")
+    au.add_argument("--out", default=None, help="output audio path (.m4a)")
+
     a = ap.parse_args(argv)
-    return {"meta": cmd_meta, "subs": cmd_subs, "thumb": cmd_thumb}[a.cmd](a)
+    return {"meta": cmd_meta, "subs": cmd_subs, "thumb": cmd_thumb,
+            "audio": cmd_audio}[a.cmd](a)
 
 
 if __name__ == "__main__":
