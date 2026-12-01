@@ -91,6 +91,13 @@ jobs:
           git clone --depth 1 https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI /tmp/rvc && \
           cd /tmp/rvc && git rev-parse --short HEAD
 
+      # UPSTREAM has no __init__.py anywhere (PEP 420 namespace packages).
+      # With direct script execution the script dir lands first on sys.path and
+      # shadows the `train` package with train/train.py -> circular import.
+      # Turn the throwaway clone into regular packages so `python -m` works cleanly.
+      - name: Make throwaway clone regular packages
+        run: find /tmp/rvc -path /tmp/rvc/.git -prune -o -type d -print0 | xargs -r -0 -I{} touch {}/__init__.py
+
       - name: Stage RVC assets from HF (private runner temp)
         run: |
           HF=https://huggingface.co/lj1995/VoiceConversionWebUI/resolve/main
@@ -115,7 +122,7 @@ jobs:
           set -o pipefail
           mkdir -p /tmp/rvc/logs/${{ env.EXP }}
           cd /tmp/rvc
-          if ! PYTHONPATH=/tmp/rvc python train/preprocess.py "/tmp/work/voice-dataset" 40000 4 logs/${{ env.EXP }} True 3.7 2>&1 | tee /tmp/stage-preprocess.log; then
+          if ! python -m train.preprocess "/tmp/work/voice-dataset" 40000 4 logs/${{ env.EXP }} True 3.7 2>&1 | tee /tmp/stage-preprocess.log; then
             echo "::error::Preprocess failed rc=$?"
             python3 "$GITHUB_WORKSPACE/tools/ci/annotate_tail.py" /tmp/stage-preprocess.log 60
             ls -la logs/${{ env.EXP }} 2>&1 | sed 's/^/::error::dir /'
@@ -126,7 +133,7 @@ jobs:
         run: |
           set -o pipefail
           cd /tmp/rvc
-          if ! PYTHONPATH=/tmp/rvc python train/dataset/extract_f0.py cpu logs/${{ env.EXP }} 4 rmvpe 2>&1 | tee /tmp/stage-f0.log; then
+          if ! python -m train.dataset.extract_f0 cpu logs/${{ env.EXP }} 4 rmvpe 2>&1 | tee /tmp/stage-f0.log; then
             echo "::error::Extract f0 failed"
             python3 "$GITHUB_WORKSPACE/tools/ci/annotate_tail.py" /tmp/stage-f0.log 60
             exit 1
@@ -136,7 +143,7 @@ jobs:
         run: |
           set -o pipefail
           cd /tmp/rvc
-          if ! PYTHONPATH=/tmp/rvc python train/dataset/extract_hubert_feature.py cpu 1 0 0 logs/${{ env.EXP }} v2 True 2>&1 | tee /tmp/stage-hubert.log; then
+          if ! python -m train.dataset.extract_hubert_feature cpu 1 0 0 logs/${{ env.EXP }} v2 True 2>&1 | tee /tmp/stage-hubert.log; then
             echo "::error::Extract HuBERT failed"
             python3 "$GITHUB_WORKSPACE/tools/ci/annotate_tail.py" /tmp/stage-hubert.log 60
             exit 1
@@ -177,7 +184,7 @@ jobs:
         run: |
           set -o pipefail
           cd /tmp/rvc
-          if ! PYTHONPATH=/tmp/rvc python train/train.py -e ${{ env.EXP }} -sr 40k -f0 1 \
+          if ! python -m train.train -e ${{ env.EXP }} -sr 40k -f0 1 \
             -bs ${{ inputs.batch_size }} -g 0 \
             -te ${{ inputs.total_epochs }} -se ${{ inputs.save_every }} \
             -pg assets/pretrained_v2/f0G40k.pth -pd assets/pretrained_v2/f0D40k.pth \
@@ -191,7 +198,7 @@ jobs:
         run: |
           set -o pipefail
           cd /tmp/rvc
-          if ! PYTHONPATH=/tmp/rvc python -u train/train_index.py ${{ env.EXP }} v2 assets/indices 4 auto 2>&1 | tee /tmp/stage-index.log; then
+          if ! python -u -m train.train_index ${{ env.EXP }} v2 assets/indices 4 auto 2>&1 | tee /tmp/stage-index.log; then
             echo "::error::Build index failed"
             python3 "$GITHUB_WORKSPACE/tools/ci/annotate_tail.py" /tmp/stage-index.log 60
             exit 1
