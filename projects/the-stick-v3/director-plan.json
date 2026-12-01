@@ -1,5 +1,5 @@
 {
-  "schema_version": "3.0.0",
+  "schema_version": "15.0",
   "project_id": "the-stick-v3",
   "channel": "monarch-edits",
   "format": "9:16_short",
@@ -8,7 +8,25 @@
   "producer_brief": {
     "one_sentence_premise": "A blind man's cane guides him everywhere until the day his sight returns, and the first thing he does is throw it in the bin.",
     "metaphor": "the cane is the person who carried you while you could not walk alone, and what you do with them when you can",
-    "why_it_stops_the_scroll": "the first two seconds are a cane tapping in pure black - you cannot place the sound and you cannot look away"
+    "why_it_stops_the_scroll": "the first two seconds are a cane tapping in pure black - you cannot place the sound and you cannot look away",
+    "hook_lands_within_s": 1.35,
+    "seamless_loop": true,
+    "opening_hook_grammar": "CANE_TAP_IN_TOTAL_BLACK",
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "a mobility cane's ferrule flattens and scores with use; the wear is asymmetric on the leading edge",
+        "wet stone returns a specular highlight that a dry surface cannot",
+        "a cataract cloud is visible inside the iris at 85 mm from 1.6 m"
+      ],
+      "scientific_inferences": [
+        "a blind pedestrian stops within one stride of a detected drop; the stick buys that stride",
+        "gauze removal after eye surgery is light-sensitive; the pupil contracts within a second"
+      ],
+      "illustrative_abstractions": [
+        "the gold ripple under the ferrule is a graphic metaphor for contact, not a physical phenomenon",
+        "the cane tapping in the final black frame is the memory of the object, not an on-screen object"
+      ]
+    }
   },
   "hook": {
     "archetype": "curiosity_gap",
@@ -30,7 +48,9 @@
         "t1": 11.0,
         "intensity_0_to_100": 58,
         "dominant_emotion": "disorientation",
-        "viewer_knows": "a blind man and his cane"
+        "viewer_knows": "a blind man and his cane",
+        "viewer_must_not_know_yet": "whose cane it is and how much it has carried for him",
+        "visual_route": "LITERAL_SPECIMEN"
       },
       {
         "beat_id": "B2_THE_DEPENDENCE",
@@ -38,7 +58,9 @@
         "t1": 19.0,
         "intensity_0_to_100": 74,
         "dominant_emotion": "tenderness for an object",
-        "viewer_knows": "the cane has saved him more than once"
+        "viewer_knows": "the cane has saved him more than once",
+        "viewer_must_not_know_yet": "whether the cure will work",
+        "visual_route": "PHYSICAL_ANALOGY"
       },
       {
         "beat_id": "B3_THE_CURE",
@@ -46,7 +68,9 @@
         "t1": 30.0,
         "intensity_0_to_100": 92,
         "dominant_emotion": "hope, at its most dangerous",
-        "viewer_knows": "the treatment is working"
+        "viewer_knows": "the treatment is working",
+        "viewer_must_not_know_yet": "what he will do first with the sight",
+        "visual_route": "PROCESS_MECHANISM"
       },
       {
         "beat_id": "B4_THE_BIN",
@@ -54,7 +78,9 @@
         "t1": 40.2,
         "intensity_0_to_100": 100,
         "dominant_emotion": "shock at our own ingratitude",
-        "viewer_knows": "what he did first"
+        "viewer_knows": "what he did first",
+        "viewer_must_not_know_yet": "",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
       },
       {
         "beat_id": "B5_THE_TAP",
@@ -62,26 +88,46 @@
         "t1": 42.0,
         "intensity_0_to_100": 80,
         "dominant_emotion": "the question the film leaves open",
-        "viewer_knows": "the cane is still tapping somewhere"
+        "viewer_knows": "the cane is still tapping somewhere",
+        "viewer_must_not_know_yet": "",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
       }
     ],
     "motifs": [
-      "cane as the person who carried you",
-      "sodium light as memory",
-      "the bin as forgetting"
+      {
+        "motif_name": "the cane as the person who carried him",
+        "planted_shot_id": "S01",
+        "callback_shot_id": "S14"
+      },
+      {
+        "motif_name": "sodium light as memory",
+        "planted_shot_id": "S02",
+        "callback_shot_id": "S13"
+      },
+      {
+        "motif_name": "the bin as forgetting",
+        "planted_shot_id": "S09",
+        "callback_shot_id": "S15"
+      }
     ],
     "see_hide_pairs": [
       {
         "id": "P1",
+        "hidden_element": "whose cane it is",
         "see": "a cane tapping",
         "hide": "whose cane and why it matters",
-        "reveal": "it is the only thing that ever guided him"
+        "hidden_truth": "it is the only thing that ever guided him",
+        "hide_shot_id": "S01",
+        "reveal_shot_id": "S03"
       },
       {
         "id": "P2",
+        "hidden_element": "what he will do first",
         "see": "the cure succeed",
         "hide": "what he will do first",
-        "reveal": "he throws the cane away"
+        "hidden_truth": "he throws the cane away",
+        "hide_shot_id": "S10",
+        "reveal_shot_id": "S14"
       }
     ]
   },
@@ -126,88 +172,130 @@
   "loop_resolves_to_opening": true,
   "text_beats": [
     {
-      "t": 1.4,
-      "text": "line_1"
+      "t": 0.55,
+      "text": "SIRF EK CHHADI.",
+      "role": "open",
+      "style": "display_chalk"
     },
     {
-      "t": 3.35,
-      "text": "line_2"
+      "t": 1.6,
+      "text": "AUR POORA SHEHAR.",
+      "role": "open",
+      "style": "display_chalk"
     },
     {
-      "t": 5.3,
-      "text": "line_3"
+      "t": 3.05,
+      "text": "42 SAAL.",
+      "role": "fact",
+      "style": "mono_gold"
     },
     {
-      "t": 7.25,
-      "text": "line_4"
+      "t": 4.45,
+      "text": "5,000 KADAM.",
+      "role": "fact",
+      "style": "mono_gold"
     },
     {
-      "t": 9.2,
-      "text": "line_5"
+      "t": 6.1,
+      "text": "HAR KADAM PE EK AWAAZ.",
+      "role": "fact",
+      "style": "micro_caps"
     },
     {
-      "t": 11.15,
-      "text": "line_6"
+      "t": 7.7,
+      "text": "USKI.",
+      "role": "turn",
+      "style": "display_crimson"
     },
     {
-      "t": 13.1,
-      "text": "line_7"
+      "t": 9.55,
+      "text": "AUR USNE SUN LI.",
+      "role": "turn",
+      "style": "display_crimson"
     },
     {
-      "t": 15.05,
-      "text": "line_8"
+      "t": 11.65,
+      "text": "JISNE USE CHALNA SIखAYA.",
+      "role": "fact",
+      "style": "micro_caps"
     },
     {
-      "t": 17.0,
-      "text": "line_9"
+      "t": 13.95,
+      "text": "EK HAATH NE PAKDA.",
+      "role": "fact",
+      "style": "micro_caps"
     },
     {
-      "t": 18.95,
-      "text": "line_10"
+      "t": 16.85,
+      "text": "AUR USNE PAKAD RAKHA.",
+      "role": "turn",
+      "style": "display_chalk"
     },
     {
-      "t": 20.9,
-      "text": "line_11"
+      "t": 19.25,
+      "text": "AAP KI AANKHEN.",
+      "role": "fact",
+      "style": "micro_caps"
     },
     {
-      "t": 22.85,
-      "text": "line_12"
+      "t": 20.65,
+      "text": "PATTI.",
+      "role": "fact",
+      "style": "mono_gold"
     },
     {
-      "t": 24.8,
-      "text": "line_13"
+      "t": 22.25,
+      "text": "CHHADI AKELI REH GAYI.",
+      "role": "turn",
+      "style": "display_chalk"
     },
     {
-      "t": 26.75,
-      "text": "line_14"
+      "t": 24.85,
+      "text": "PHIR EK DIN.",
+      "role": "fact",
+      "style": "micro_caps"
     },
     {
-      "t": 28.7,
-      "text": "line_15"
+      "t": 26.65,
+      "text": "ROSHNI.",
+      "role": "pivot",
+      "style": "display_gold"
+    },
+    {
+      "t": 28.45,
+      "text": "PEHLI BAAR.",
+      "role": "fact",
+      "style": "micro_caps"
     },
     {
       "t": 30.65,
-      "text": "line_16"
+      "text": "USNE DEKHA.",
+      "role": "turn",
+      "style": "display_chalk"
     },
     {
-      "t": 32.6,
-      "text": "line_17"
+      "t": 33.05,
+      "text": "AUR CHAL DIYA.",
+      "role": "fact",
+      "style": "micro_caps"
     },
     {
-      "t": 34.55,
-      "text": "line_18"
-    },
-    {
-      "t": 36.5,
-      "text": "line_19"
+      "t": 35.85,
+      "text": "BINA CHHADI KE.",
+      "role": "turn",
+      "style": "display_chalk"
     },
     {
       "t": 38.45,
-      "text": "line_20"
+      "text": "DABBE MEIN.",
+      "role": "turn",
+      "style": "display_crimson"
     },
     {
-      "t": 40.4,
-      "text": "line_21"
+      "t": 41.05,
+      "text": "PHIR SE AWAAZ.",
+      "role": "close",
+      "style": "display_gold"
     }
   ],
   "silence_windows": [
@@ -696,369 +784,697 @@
       "id": "S01",
       "t0": 0.0,
       "t1": 2.6,
-      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "beat_id": "B1_THE_TAP",
+      "scene_id": "SC_DARK_VOID",
+      "subject_id": "cane_ferrule",
       "lens_mm_equiv": 85,
       "shot_size": "ECU",
       "camera_angle": "eye_level",
       "move": "static",
-      "camera_pos_xyz": {
-        "x": 0.0,
-        "y": 1.45,
-        "z": 2.4
-      },
-      "look_at_xyz": {
-        "x": 0.0,
-        "y": 1.3,
-        "z": 0.0
-      },
-      "start_frame_desc": "a white cane tip taps wet stone in total darkness",
-      "dramatic_purpose": "a white cane tip taps wet stone in total darkness",
-      "motivation": "the cane is the only thing that ever answered him"
+      "motivation": "SUBJECTIVE",
+      "ease": null,
+      "camera_pos_xyz": [
+        0.3,
+        0.1,
+        0.4
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "subject_width_m": 0.02,
+      "eye_trace_start_xy": [
+        0.5,
+        0.55
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "dof_mode": "shallow",
+      "rejected_alternative": "A full-length shot of the man in the bazaar was rendered first; the tap drowned in market noise, so the film now opens on the object alone, in silence.",
+      "start_frame_desc": "black frame; a brass ferrule at dead centre lit only by its own rim; the first contact lands at 0.18 s",
+      "end_frame_desc": "the second contact lands; a gold ripple has crossed the stone and died at the frame edge; the tip lifts out of the top of frame",
+      "dramatic_purpose": "one object touches the world before we know whose hand it is"
     },
     {
       "id": "S02",
       "t0": 2.6,
       "t1": 5.4,
-      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "beat_id": "B1_THE_TAP",
+      "scene_id": "SC_MARKET",
+      "subject_id": "the_man",
       "lens_mm_equiv": 35,
-      "shot_size": "MS",
+      "shot_size": "WS",
       "camera_angle": "low_angle",
       "move": "slow_push",
-      "camera_pos_xyz": {
-        "x": 0.0,
-        "y": 1.45,
-        "z": 2.4
-      },
-      "look_at_xyz": {
-        "x": 0.0,
-        "y": 1.3,
-        "z": 0.0
-      },
-      "start_frame_desc": "the blind man walks a market aisle, cane sweeping ahead",
-      "dramatic_purpose": "the blind man walks a market aisle, cane sweeping ahead",
-      "motivation": "the cane is the only thing that ever answered him"
+      "motivation": "FOLLOW",
+      "ease": "easeInOutCubic",
+      "camera_pos_xyz": [
+        0.0,
+        1.55,
+        3.3
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.32,
+        0.0
+      ],
+      "subject_width_m": 1.45,
+      "eye_trace_start_xy": [
+        0.46,
+        0.62
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.58
+      ],
+      "dof_mode": "deep",
+      "rejected_alternative": "A high-angle follower put the camera above the awning line; from there the cane sweep read as a metronome instead of a measurement of the ground.",
+      "start_frame_desc": "he enters bottom frame at 2.60 s, cane sweeping one stride ahead, three market pillars behind him in sodium dark",
+      "end_frame_desc": "he has walked three metres toward the lens, the cane is mid-sweep on the right, and the drain mouth is a black notch on the bottom edge",
+      "dramatic_purpose": "the sweep establishes the rule of his world: trust the stick, not the eyes",
+      "layers": {
+        "fg": "a hanging lamp cable 30 cm from the lens, defocused",
+        "mg": "the man and the sweeping cane at 3.3 m",
+        "bg": "pillars and cloth awnings dissolving into black at 9 m"
+      }
     },
     {
       "id": "S03",
       "t0": 5.4,
       "t1": 8.2,
-      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "beat_id": "B1_THE_TAP",
+      "scene_id": "SC_MARKET",
+      "subject_id": "his_eyes",
       "lens_mm_equiv": 85,
       "shot_size": "CU",
       "camera_angle": "eye_level",
       "move": "handheld_drift",
-      "camera_pos_xyz": {
-        "x": 0.0,
-        "y": 1.45,
-        "z": 2.4
-      },
-      "look_at_xyz": {
-        "x": 0.0,
-        "y": 1.3,
-        "z": 0.0
-      },
-      "start_frame_desc": "his clouded eyes, unblinking; the cane finds a step edge",
-      "dramatic_purpose": "his clouded eyes, unblinking; the cane finds a step edge",
-      "motivation": "the cane is the only thing that ever answered him"
+      "motivation": "SUBJECTIVE",
+      "ease": "easeInOutSine",
+      "camera_pos_xyz": [
+        0.16,
+        1.6,
+        1.78
+      ],
+      "look_at_xyz": [
+        0.02,
+        1.52,
+        0.1
+      ],
+      "subject_width_m": 0.12,
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.55,
+        0.47
+      ],
+      "dof_mode": "shallow",
+      "rejected_alternative": "A 35 mm version held both eyes and the bazaar in frame; at that scale the cataract cloud in his left iris disappeared completely.",
+      "start_frame_desc": "his eyes fill the gate; the left iris carries a cataract cloud; the lid does not blink",
+      "end_frame_desc": "a cane tick lands off-screen right; his jaw tightens and the eye slides toward the sound",
+      "dramatic_purpose": "the eyes are useless and the ears are doing all the work",
+      "layers": {
+        "fg": "the far shoulder of a market pillar, black",
+        "mg": "his face at 1.6 m",
+        "bg": "a single sodium lamp halo 6 m behind"
+      }
     },
     {
       "id": "S04",
       "t0": 8.2,
       "t1": 11.0,
-      "scene_id": "SET_NIGHT_MARKET_CLINIC",
-      "lens_mm_equiv": 35,
-      "shot_size": "WS",
+      "beat_id": "B1_THE_TAP",
+      "scene_id": "SC_MARKET",
+      "subject_id": "drain_mouth",
+      "lens_mm_equiv": 50,
+      "shot_size": "MS",
       "camera_angle": "high_angle",
       "move": "tracking",
-      "camera_pos_xyz": {
-        "x": 0.0,
-        "y": 1.45,
-        "z": 2.4
+      "motivation": "REVEAL",
+      "ease": "easeOutQuart",
+      "camera_pos_xyz": [
+        0.16,
+        1.58,
+        3.55
+      ],
+      "look_at_xyz": [
+        0.02,
+        1.02,
+        0.12
+      ],
+      "subject_width_m": 1.15,
+      "eye_trace_start_xy": [
+        0.52,
+        0.6
+      ],
+      "eye_trace_end_xy": [
+        0.45,
+        0.66
+      ],
+      "dof_mode": "deep",
+      "rejected_alternative": "The first attempt grazed the ground at 35 mm from 1.72 m and put a market pillar across the drain, hiding the exact danger the shot exists to show.",
+      "start_frame_desc": "from above his shoulder: the cane tip hovers over wet stone, 1.4 m of clear ground ahead",
+      "end_frame_desc": "the tip stops twenty centimetres short of the drain mouth; his foot halts mid-step behind it",
+      "dramatic_purpose": "the stick stops him one pace before the thing he cannot see",
+      "layers": {
+        "fg": "the back of his calf and the hem of his kurta, bottom frame",
+        "mg": "the cane tip and the drain mouth at 2.2 m",
+        "bg": "the market floor running to black"
       },
-      "look_at_xyz": {
-        "x": 0.0,
-        "y": 1.3,
-        "z": 0.0
-      },
-      "start_frame_desc": "cane stops him one pace before an open drain",
-      "dramatic_purpose": "cane stops him one pace before an open drain",
-      "motivation": "the cane is the only thing that ever answered him"
+      "hold_for_text": [
+        [
+          9.55,
+          10.9
+        ]
+      ]
     },
     {
       "id": "S05",
       "t0": 11.0,
       "t1": 13.6,
-      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "beat_id": "B2_THE_DEPENDENCE",
+      "scene_id": "SC_MARKET",
+      "subject_id": "his_hand",
       "lens_mm_equiv": 50,
-      "shot_size": "MCU",
+      "shot_size": "CU",
       "camera_angle": "eye_level",
       "move": "static",
-      "camera_pos_xyz": {
-        "x": 0.0,
-        "y": 1.45,
-        "z": 2.4
-      },
-      "look_at_xyz": {
-        "x": 0.0,
-        "y": 1.3,
-        "z": 0.0
-      },
-      "start_frame_desc": "his hand closes on the cane handle, thumb worn into it",
-      "dramatic_purpose": "his hand closes on the cane handle, thumb worn into it",
-      "motivation": "the cane is the only thing that ever answered him"
+      "motivation": "RELATE",
+      "ease": null,
+      "camera_pos_xyz": [
+        0.42,
+        1.1,
+        0.95
+      ],
+      "look_at_xyz": [
+        0.18,
+        0.92,
+        0.14
+      ],
+      "subject_width_m": 0.16,
+      "held_stillness_beat": true,
+      "eye_trace_start_xy": [
+        0.5,
+        0.55
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.52
+      ],
+      "dof_mode": "shallow",
+      "rejected_alternative": "A push-in on the grip read as a product shot; holding still lets the thumb do the acting instead of the camera.",
+      "start_frame_desc": "his hand arrives on the cork handle; the thumb finds a groove worn into it",
+      "end_frame_desc": "the fingers close one by one; the last knuckle whitens",
+      "dramatic_purpose": "the grip is a relationship, not a grip",
+      "layers": {
+        "fg": "the cane shaft entering frame bottom-left",
+        "mg": "his hand at 0.86 m",
+        "bg": "wet stone and a spent match, black"
+      }
     },
     {
       "id": "S06",
       "t0": 13.6,
       "t1": 16.4,
-      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "beat_id": "B2_THE_DEPENDENCE",
+      "scene_id": "SC_MARKET",
+      "subject_id": "cane_ferrule",
       "lens_mm_equiv": 85,
-      "shot_size": "ECU",
+      "shot_size": "MACRO",
       "camera_angle": "eye_level",
-      "move": "slow_push",
-      "camera_pos_xyz": {
-        "x": 0.0,
-        "y": 1.45,
-        "z": 2.4
-      },
-      "look_at_xyz": {
-        "x": 0.0,
-        "y": 1.3,
-        "z": 0.0
-      },
-      "start_frame_desc": "the cane's ferrule, grooved flat from years of use",
-      "dramatic_purpose": "the cane's ferrule, grooved flat from years of use",
-      "motivation": "the cane is the only thing that ever answered him"
+      "move": "static",
+      "motivation": "RELATE",
+      "ease": null,
+      "camera_pos_xyz": [
+        0.46,
+        1.02,
+        0.8
+      ],
+      "look_at_xyz": [
+        0.24,
+        0.92,
+        0.16
+      ],
+      "subject_width_m": 0.04,
+      "held_stillness_beat": true,
+      "eye_trace_start_xy": [
+        0.48,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "dof_mode": "shallow",
+      "rejected_alternative": "A slow push was tried; at macro scale the movement smeared the wear marks into mush and the prop stopped looking used.",
+      "start_frame_desc": "the aluminium ferrule fills the gate, its tip ground flat and scored",
+      "end_frame_desc": "the same ferrule, one second later; nothing changes; that is the argument",
+      "dramatic_purpose": "physical evidence of forty-two years of use",
+      "layers": {
+        "fg": "out-of-focus stone grain, bottom third",
+        "mg": "the ferrule at 0.68 m",
+        "bg": "black, no horizon"
+      }
     },
     {
       "id": "S07",
       "t0": 16.4,
       "t1": 19.0,
-      "scene_id": "SET_NIGHT_MARKET_CLINIC",
-      "lens_mm_equiv": 50,
+      "beat_id": "B2_THE_DEPENDENCE",
+      "scene_id": "SC_CLINIC",
+      "subject_id": "clinic_door",
+      "lens_mm_equiv": 35,
       "shot_size": "MS",
       "camera_angle": "eye_level",
-      "move": "dolly_in",
-      "camera_pos_xyz": {
-        "x": 0.0,
-        "y": 1.45,
-        "z": 2.4
-      },
-      "look_at_xyz": {
-        "x": 0.0,
-        "y": 1.3,
-        "z": 0.0
-      },
-      "start_frame_desc": "a clinic doorway; a doctor's hand guides him inside",
-      "dramatic_purpose": "a clinic doorway; a doctor's hand guides him inside",
-      "motivation": "the cane is the only thing that ever answered him"
+      "move": "slow_push",
+      "motivation": "APPROACH",
+      "ease": "easeInOutCubic",
+      "camera_pos_xyz": [
+        0.35,
+        1.58,
+        2.35
+      ],
+      "look_at_xyz": [
+        0.1,
+        1.35,
+        0.3
+      ],
+      "subject_width_m": 1.0,
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.46
+      ],
+      "dof_mode": "deep",
+      "rejected_alternative": "A wide of the whole street turned the clinic into a shopfront; the door has to be the only light source in the frame.",
+      "start_frame_desc": "a clinic door two metres away, warm light leaking under it; he stands at the threshold with the cane in front",
+      "end_frame_desc": "the door is open; a hand waits at his elbow; the warm light is across his chest",
+      "dramatic_purpose": "the last room he enters as a blind man",
+      "layers": {
+        "fg": "the door frame, near-black",
+        "mg": "the man at the threshold",
+        "bg": "the lit clinic interior, one warm rectangle"
+      }
     },
     {
       "id": "S08",
       "t0": 19.0,
       "t1": 21.8,
-      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "beat_id": "B3_THE_CURE",
+      "scene_id": "SC_CLINIC",
+      "subject_id": "gauze",
       "lens_mm_equiv": 85,
       "shot_size": "CU",
       "camera_angle": "eye_level",
       "move": "static",
-      "camera_pos_xyz": {
-        "x": 0.0,
-        "y": 1.45,
-        "z": 2.4
-      },
-      "look_at_xyz": {
-        "x": 0.0,
-        "y": 1.3,
-        "z": 0.0
-      },
-      "start_frame_desc": "gauze unspooling over his eyes, scissors glint",
-      "dramatic_purpose": "gauze unspooling over his eyes, scissors glint",
-      "motivation": "the cane is the only thing that ever answered him"
+      "motivation": "RELATE",
+      "ease": null,
+      "camera_pos_xyz": [
+        0.16,
+        1.64,
+        1.55
+      ],
+      "look_at_xyz": [
+        0.04,
+        1.5,
+        0.3
+      ],
+      "subject_width_m": 0.2,
+      "held_stillness_beat": true,
+      "eye_trace_start_xy": [
+        0.5,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.5
+      ],
+      "dof_mode": "shallow",
+      "rejected_alternative": "Handheld was tried for nerves; it read as an earthquake, so the dressing stays locked off and the hands supply the tremor.",
+      "start_frame_desc": "gauze unspools across his closed eyes; steel scissors enter top-right",
+      "end_frame_desc": "the gauze is tied; the scissors close with a click",
+      "dramatic_purpose": "the cure looks exactly like the blindness",
+      "layers": {
+        "fg": "a strand of gauze crossing the lens",
+        "mg": "his bandaged eyes at 1.26 m",
+        "bg": "a clinic lamp bloom"
+      }
     },
     {
       "id": "S09",
       "t0": 21.8,
       "t1": 24.4,
-      "scene_id": "SET_NIGHT_MARKET_CLINIC",
-      "lens_mm_equiv": 35,
-      "shot_size": "MS",
+      "beat_id": "B3_THE_CURE",
+      "scene_id": "SC_CLINIC",
+      "subject_id": "leaning_cane",
+      "lens_mm_equiv": 50,
+      "shot_size": "CU",
       "camera_angle": "eye_level",
       "move": "static",
-      "camera_pos_xyz": {
-        "x": 0.0,
-        "y": 1.45,
-        "z": 2.4
-      },
-      "look_at_xyz": {
-        "x": 0.0,
-        "y": 1.3,
-        "z": 0.0
-      },
-      "start_frame_desc": "the cane leans alone against the clinic chair",
-      "dramatic_purpose": "the cane leans alone against the clinic chair",
-      "motivation": "the cane is the only thing that ever answered him"
+      "motivation": "RELATE",
+      "ease": null,
+      "camera_pos_xyz": [
+        0.95,
+        1.15,
+        1.45
+      ],
+      "look_at_xyz": [
+        0.55,
+        0.72,
+        0.35
+      ],
+      "subject_width_m": 0.3,
+      "held_stillness_beat": true,
+      "eye_trace_start_xy": [
+        0.52,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.54
+      ],
+      "dof_mode": "deep",
+      "rejected_alternative": "An insert of the cane in his hand was tried instead; leaning alone against the chair is the sentence the film needs.",
+      "start_frame_desc": "the cane leans against the clinic chair, alone in the frame",
+      "end_frame_desc": "a nurse's shadow crosses it; the cane does not move",
+      "dramatic_purpose": "the object is already being left behind",
+      "layers": {
+        "fg": "the chair back, left frame",
+        "mg": "the cane at 1.25 m",
+        "bg": "a pale clinic wall and a tiled floor"
+      }
     },
     {
       "id": "S10",
       "t0": 24.4,
       "t1": 27.2,
-      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "beat_id": "B3_THE_CURE",
+      "scene_id": "SC_CLINIC",
+      "subject_id": "bandaged_eyes",
       "lens_mm_equiv": 85,
       "shot_size": "ECU",
       "camera_angle": "eye_level",
       "move": "slow_push",
-      "camera_pos_xyz": {
-        "x": 0.0,
-        "y": 1.45,
-        "z": 2.4
-      },
-      "look_at_xyz": {
-        "x": 0.0,
-        "y": 1.3,
-        "z": 0.0
-      },
-      "start_frame_desc": "fingers lift the last gauze edge; a sliver of light",
-      "dramatic_purpose": "fingers lift the last gauze edge; a sliver of light",
-      "motivation": "the cane is the only thing that ever answered him"
+      "motivation": "APPROACH",
+      "ease": "easeOutQuart",
+      "camera_pos_xyz": [
+        0.14,
+        1.62,
+        1.35
+      ],
+      "look_at_xyz": [
+        0.03,
+        1.5,
+        0.3
+      ],
+      "subject_width_m": 0.06,
+      "eye_trace_start_xy": [
+        0.5,
+        0.54
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "dof_mode": "shallow",
+      "rejected_alternative": "Showing the whole face kept the bandage at 12 % of frame height; the 1 mm sliver of light only exists at ECU.",
+      "start_frame_desc": "two fingers lift the last gauze edge; a one-millimetre sliver of light",
+      "end_frame_desc": "the sliver is a wedge; his pupil contracts against it",
+      "dramatic_purpose": "the first photon of the rest of his life",
+      "layers": {
+        "fg": "a fingertip, out of focus",
+        "mg": "the gauze edge at 1.06 m",
+        "bg": "his iris"
+      }
     },
     {
       "id": "S11",
       "t0": 27.2,
       "t1": 30.0,
-      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "beat_id": "B3_THE_CURE",
+      "scene_id": "SC_CLINIC",
+      "subject_id": "his_eyes",
       "lens_mm_equiv": 50,
       "shot_size": "MCU",
       "camera_angle": "eye_level",
       "move": "handheld_drift",
-      "camera_pos_xyz": {
-        "x": 0.0,
-        "y": 1.45,
-        "z": 2.4
-      },
-      "look_at_xyz": {
-        "x": 0.0,
-        "y": 1.3,
-        "z": 0.0
-      },
-      "start_frame_desc": "his eyes open; the room floods; tears break loose",
-      "dramatic_purpose": "his eyes open; the room floods; tears break loose",
-      "motivation": "the cane is the only thing that ever answered him"
+      "motivation": "SUBJECTIVE",
+      "ease": "easeInOutSine",
+      "camera_pos_xyz": [
+        0.22,
+        1.62,
+        1.7
+      ],
+      "look_at_xyz": [
+        0.02,
+        1.48,
+        0.3
+      ],
+      "subject_width_m": 0.35,
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.56
+      ],
+      "dof_mode": "shallow",
+      "rejected_alternative": "A locked-off version was tried; the drift is what makes the room feel like it is arriving at him rather than the reverse.",
+      "start_frame_desc": "his eyes are open; the room is over-exposed two stops inside the reflection",
+      "end_frame_desc": "a tear leaves the lower lid and reaches the jaw",
+      "dramatic_purpose": "sight arrives as an assault, not a gift",
+      "layers": {
+        "fg": "a shoulder, black",
+        "mg": "his face at 1.42 m",
+        "bg": "a clinic window blown to white"
+      }
     },
     {
       "id": "S12",
       "t0": 30.0,
       "t1": 32.6,
-      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "beat_id": "B4_THE_BIN",
+      "scene_id": "SC_CLINIC",
+      "subject_id": "the_man",
       "lens_mm_equiv": 35,
       "shot_size": "WS",
       "camera_angle": "high_angle",
       "move": "crane_up",
-      "camera_pos_xyz": {
-        "x": 0.0,
-        "y": 1.45,
-        "z": 2.4
+      "motivation": "WITHDRAW",
+      "ease": "easeInOutQuad",
+      "camera_pos_xyz": [
+        0.0,
+        2.45,
+        2.9
+      ],
+      "look_at_xyz": [
+        0.35,
+        0.85,
+        0.4
+      ],
+      "subject_width_m": 1.45,
+      "eye_trace_start_xy": [
+        0.5,
+        0.56
+      ],
+      "eye_trace_end_xy": [
+        0.46,
+        0.62
+      ],
+      "dof_mode": "deep",
+      "rejected_alternative": "Staying on his face through the exit was tried; the wide is the only framing where the abandoned cane and the empty chair can share the frame with him leaving.",
+      "start_frame_desc": "he stands; the chair and the leaning cane are both in frame",
+      "end_frame_desc": "he is at the door; the cane is still leaning; the chair is empty",
+      "dramatic_purpose": "the room keeps the object he is about to throw away",
+      "layers": {
+        "fg": "the chair back, bottom-left",
+        "mg": "him standing and walking out",
+        "bg": "the clinic door, a white rectangle"
       },
-      "look_at_xyz": {
-        "x": 0.0,
-        "y": 1.3,
-        "z": 0.0
-      },
-      "start_frame_desc": "he stands and walks out, the cane left leaning",
-      "dramatic_purpose": "he stands and walks out, the cane left leaning",
-      "motivation": "the cane is the only thing that ever answered him"
+      "hold_for_text": []
     },
     {
       "id": "S13",
       "t0": 32.6,
       "t1": 35.4,
-      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "beat_id": "B4_THE_BIN",
+      "scene_id": "SC_MARKET",
+      "subject_id": "the_man",
       "lens_mm_equiv": 50,
-      "shot_size": "MS",
+      "shot_size": "WS",
       "camera_angle": "eye_level",
       "move": "tracking",
-      "camera_pos_xyz": {
-        "x": 0.0,
-        "y": 1.45,
-        "z": 2.4
-      },
-      "look_at_xyz": {
-        "x": 0.0,
-        "y": 1.3,
-        "z": 0.0
-      },
-      "start_frame_desc": "he crosses the street upright, no cane, hands free",
-      "dramatic_purpose": "he crosses the street upright, no cane, hands free",
-      "motivation": "the cane is the only thing that ever answered him"
+      "motivation": "FOLLOW",
+      "ease": "easeInOutSine",
+      "camera_pos_xyz": [
+        0.0,
+        1.5,
+        3.5
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.28,
+        0.0
+      ],
+      "subject_width_m": 1.2,
+      "eye_trace_start_xy": [
+        0.46,
+        0.62
+      ],
+      "eye_trace_end_xy": [
+        0.58,
+        0.58
+      ],
+      "dof_mode": "deep",
+      "rejected_alternative": "A low-angle hero walk was tried; from below he looked like a poster, and the point is that he looks ordinary.",
+      "start_frame_desc": "he crosses the wet street, both hands free, head up",
+      "end_frame_desc": "he is three paces past the frame centre, the clinic door behind him",
+      "dramatic_purpose": "the same street, and he is a different animal in it",
+      "layers": {
+        "fg": "a puddle edge, bottom frame",
+        "mg": "him crossing at 3 m",
+        "bg": "the bazaar shutters, sodium haze"
+      }
     },
     {
       "id": "S14",
       "t0": 35.4,
       "t1": 38.0,
-      "scene_id": "SET_NIGHT_MARKET_CLINIC",
-      "lens_mm_equiv": 85,
-      "shot_size": "CU",
+      "beat_id": "B4_THE_BIN",
+      "scene_id": "SC_MARKET",
+      "subject_id": "the_bin",
+      "lens_mm_equiv": 50,
+      "shot_size": "MS",
       "camera_angle": "low_angle",
-      "move": "push_in",
-      "camera_pos_xyz": {
-        "x": 0.0,
-        "y": 1.45,
-        "z": 2.4
-      },
-      "look_at_xyz": {
-        "x": 0.0,
-        "y": 1.3,
-        "z": 0.0
-      },
-      "start_frame_desc": "he stops at a bin, the cane in his fist",
-      "dramatic_purpose": "he stops at a bin, the cane in his fist",
-      "motivation": "the cane is the only thing that ever answered him"
+      "move": "static",
+      "motivation": "RELATE",
+      "ease": null,
+      "camera_pos_xyz": [
+        0.55,
+        1.42,
+        1.9
+      ],
+      "look_at_xyz": [
+        1.55,
+        0.95,
+        0.1
+      ],
+      "subject_width_m": 0.72,
+      "held_stillness_beat": true,
+      "eye_trace_start_xy": [
+        0.58,
+        0.58
+      ],
+      "eye_trace_end_xy": [
+        0.62,
+        0.5
+      ],
+      "dof_mode": "deep",
+      "rejected_alternative": "A push-in was tried here; it made the decision look heroic. The camera stops when he stops, and that is the whole judgement.",
+      "start_frame_desc": "a municipal bin, wet, at the frame edge; his fist holds the cane upright",
+      "end_frame_desc": "his hand is over the mouth of the bin; the cane hangs vertical, tip down",
+      "dramatic_purpose": "the moment of ingratitude, held still so the audience cannot look away",
+      "layers": {
+        "fg": "the bin rim, near edge",
+        "mg": "his hand and the hanging cane",
+        "bg": "a shuttered shop and a wet kerb"
+      }
     },
     {
       "id": "S15",
       "t0": 38.0,
       "t1": 40.2,
-      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "beat_id": "B4_THE_BIN",
+      "scene_id": "SC_MARKET",
+      "subject_id": "falling_cane",
       "lens_mm_equiv": 35,
-      "shot_size": "WS",
+      "shot_size": "MS",
       "camera_angle": "high_angle",
       "move": "static",
-      "camera_pos_xyz": {
-        "x": 0.0,
-        "y": 1.45,
-        "z": 2.4
-      },
-      "look_at_xyz": {
-        "x": 0.0,
-        "y": 1.3,
-        "z": 0.0
-      },
-      "start_frame_desc": "the cane falls into the bin; the lid closes",
-      "dramatic_purpose": "the cane falls into the bin; the lid closes",
-      "motivation": "the cane is the only thing that ever answered him"
+      "motivation": "RELATE",
+      "ease": null,
+      "camera_pos_xyz": [
+        1.05,
+        1.3,
+        1.75
+      ],
+      "look_at_xyz": [
+        1.62,
+        0.95,
+        0.1
+      ],
+      "subject_width_m": 0.87,
+      "held_stillness_beat": true,
+      "eye_trace_start_xy": [
+        0.62,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.6
+      ],
+      "dof_mode": "deep",
+      "rejected_alternative": "A 240 fps insert of the cane in flight was rendered first; at that speed it looked like a falling prop, not a funeral.",
+      "start_frame_desc": "the cane drops, tip first, into the bin mouth",
+      "end_frame_desc": "the lid closes; the frame is a grey bin lid and nothing else",
+      "dramatic_purpose": "one object is retired after forty-two years of service",
+      "layers": {
+        "fg": "the bin body, right frame",
+        "mg": "the cane falling",
+        "bg": "wet asphalt and black"
+      }
     },
     {
       "id": "S16",
       "t0": 40.2,
       "t1": 42.0,
-      "scene_id": "SET_NIGHT_MARKET_CLINIC",
+      "beat_id": "B5_THE_TAP",
+      "scene_id": "SC_DARK_VOID",
+      "subject_id": "cane_ferrule",
       "lens_mm_equiv": 85,
       "shot_size": "ECU",
       "camera_angle": "eye_level",
       "move": "static",
-      "camera_pos_xyz": {
-        "x": 0.0,
-        "y": 1.45,
-        "z": 2.4
-      },
-      "look_at_xyz": {
-        "x": 0.0,
-        "y": 1.3,
-        "z": 0.0
-      },
-      "start_frame_desc": "in the dark again, the cane's tip taps once and stops",
-      "dramatic_purpose": "in the dark again, the cane's tip taps once and stops",
-      "motivation": "the cane is the only thing that ever answered him"
+      "motivation": "SUBJECTIVE",
+      "ease": null,
+      "camera_pos_xyz": [
+        0.26,
+        0.09,
+        0.36
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "subject_width_m": 0.02,
+      "eye_trace_start_xy": [
+        0.52,
+        0.6
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.55
+      ],
+      "dof_mode": "deep",
+      "rejected_alternative": "Ending on the bin lid was tried; the film needs the sound to come back, because the question is not whether he threw it away but whether it is still out there.",
+      "start_frame_desc": "black; the brass ferrule again, one tap already ringing",
+      "end_frame_desc": "one tap; the frame holds black and the loop closes on the opening frame",
+      "dramatic_purpose": "the object he abandoned is still tapping, somewhere",
+      "layers": {
+        "fg": "black",
+        "mg": "the ferrule at 0.36 m",
+        "bg": "black"
+      }
     }
   ],
   "render": {
@@ -1071,7 +1487,15 @@
       "key": "sodium_night",
       "intensity": 1.0
     },
-    "resolution": "1080x1920"
+    "resolution": "1080x1920",
+    "world_sync_required": {
+      "note": "the plan is the spec; stick_world.js SHOT_MOVES must follow it before the next render",
+      "moves_to_change": {
+        "S05": "slow_push -> static",
+        "S06": "slow_push -> static",
+        "S14": "push_in -> static"
+      }
+    }
   },
   "actors": [
     {
@@ -1234,5 +1658,271 @@
       "mono_numerals"
     ],
     "metaphor": "the cane is the person who carried you"
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W09_MONSOON_ASPHALT_NIGHT_STREET",
+    "staging_topology": "lived_in_human_interior",
+    "primary_prop_anchor": "a worn white mobility cane with a grooved aluminium ferrule, first measured against wet bazaar stone and later abandoned in a municipal bin",
+    "palette_family": "wet_asphalt_ink_sodium_amber_bone_white_crimson",
+    "dominant_sequence_pattern": "tap_in_black_to_bazaar_sweep_to_drain_stop_to_grip_and_ferrule_to_clinic_dressing_to_returned_sight_to_bin_discard_loop",
+    "hud_philosophy": "H5_EDITORIAL_CHAPTER_CARDS",
+    "replaces_project_id": "",
+    "user_explicit_template_override": false,
+    "why_not_previous_template": "Not the amphitheater tribunal and not the hypermarket aisle: this world is a working night bazaar where the camera never rises above a man's eye line, the hero object is a tool rather than a sculpture, and the light comes from one sodium lamp and one leaking clinic door — no spotlight cone, no retail grid, no stage."
+  },
+  "production_design": {
+    "logline_of_the_image": "a black frame that a brass tip keeps touching",
+    "color_script": {
+      "base_hex": [
+        "#05070C",
+        "#0E1218",
+        "#8E1F1A",
+        "#C9D3DD"
+      ],
+      "reserved_accent_hex": "#D9A13B",
+      "accent_rule": "gold appears only where the cane touches the world — the contact ripple, the ferrule edge, two numerals",
+      "value_targets": {
+        "yavg_band": [
+          44,
+          61
+        ],
+        "sat_cap": 0.42
+      }
+    },
+    "bruce_block_visual_arc": {
+      "climax_beat_id": "B4_THE_BIN",
+      "climax_visual_contrast_0_to_100": 96,
+      "resolution_visual_affinity_0_to_100": 78,
+      "affinity_rule": "the final ECU repeats the opening ECU to the frame: same lens, same position, same gold rim",
+      "intensity_curve": "56 / 62 / 70 / 86 / 100 / 80"
+    },
+    "lighting": {
+      "key": "single_sodium_practical_2100K",
+      "fill_ratio": "18:1",
+      "motivated_sources": [
+        "one sodium street lamp",
+        "clinic door leak",
+        "clinic scialytic lamp"
+      ]
+    },
+    "material_families": [
+      "wet_basalt_stone",
+      "cotton_kurta",
+      "cotton_gauze",
+      "brushed_aluminium",
+      "cork",
+      "galvanised_bin_steel"
+    ],
+    "typography": {
+      "display": "condensed_grotesk_caps",
+      "micro": "mono_tracking_0.28em",
+      "accent_words": "crimson_hex_8E1F1A",
+      "rule": "no more than 7 words on screen"
+    },
+    "set_dressing": [
+      "market pillars",
+      "cloth awnings",
+      "hanging lamp cable",
+      "drain with a seven-bar grate",
+      "clinic chair",
+      "municipal bin"
+    ],
+    "text_beats": [
+      {
+        "t": 0.55,
+        "text": "SIRF EK CHHADI.",
+        "role": "open",
+        "style": "display_chalk"
+      },
+      {
+        "t": 1.6,
+        "text": "AUR POORA SHEHAR.",
+        "role": "open",
+        "style": "display_chalk"
+      },
+      {
+        "t": 3.05,
+        "text": "42 SAAL.",
+        "role": "fact",
+        "style": "mono_gold"
+      },
+      {
+        "t": 4.45,
+        "text": "5,000 KADAM.",
+        "role": "fact",
+        "style": "mono_gold"
+      },
+      {
+        "t": 6.1,
+        "text": "HAR KADAM PE EK AWAAZ.",
+        "role": "fact",
+        "style": "micro_caps"
+      },
+      {
+        "t": 7.7,
+        "text": "USKI.",
+        "role": "turn",
+        "style": "display_crimson"
+      },
+      {
+        "t": 9.55,
+        "text": "AUR USNE SUN LI.",
+        "role": "turn",
+        "style": "display_crimson"
+      },
+      {
+        "t": 11.65,
+        "text": "JISNE USE CHALNA SIखAYA.",
+        "role": "fact",
+        "style": "micro_caps"
+      },
+      {
+        "t": 13.95,
+        "text": "EK HAATH NE PAKDA.",
+        "role": "fact",
+        "style": "micro_caps"
+      },
+      {
+        "t": 16.85,
+        "text": "AUR USNE PAKAD RAKHA.",
+        "role": "turn",
+        "style": "display_chalk"
+      },
+      {
+        "t": 19.25,
+        "text": "AAP KI AANKHEN.",
+        "role": "fact",
+        "style": "micro_caps"
+      },
+      {
+        "t": 20.65,
+        "text": "PATTI.",
+        "role": "fact",
+        "style": "mono_gold"
+      },
+      {
+        "t": 22.25,
+        "text": "CHHADI AKELI REH GAYI.",
+        "role": "turn",
+        "style": "display_chalk"
+      },
+      {
+        "t": 24.85,
+        "text": "PHIR EK DIN.",
+        "role": "fact",
+        "style": "micro_caps"
+      },
+      {
+        "t": 26.65,
+        "text": "ROSHNI.",
+        "role": "pivot",
+        "style": "display_gold"
+      },
+      {
+        "t": 28.45,
+        "text": "PEHLI BAAR.",
+        "role": "fact",
+        "style": "micro_caps"
+      },
+      {
+        "t": 30.65,
+        "text": "USNE DEKHA.",
+        "role": "turn",
+        "style": "display_chalk"
+      },
+      {
+        "t": 33.05,
+        "text": "AUR CHAL DIYA.",
+        "role": "fact",
+        "style": "micro_caps"
+      },
+      {
+        "t": 35.85,
+        "text": "BINA CHHADI KE.",
+        "role": "turn",
+        "style": "display_chalk"
+      },
+      {
+        "t": 38.45,
+        "text": "DABBE MEIN.",
+        "role": "turn",
+        "style": "display_crimson"
+      },
+      {
+        "t": 41.05,
+        "text": "PHIR SE AWAAZ.",
+        "role": "close",
+        "style": "display_gold"
+      }
+    ]
+  },
+  "scene_geography": [
+    {
+      "scene_id": "SC_DARK_VOID",
+      "description": "the film's black plate: no set, no horizon, one stone surface under the ferrule",
+      "line_of_action_xz": [
+        0.0,
+        0.0,
+        0.0,
+        4.0
+      ],
+      "allowed_camera_side": -1,
+      "scale_reference_object": "a 0.85 m cane ferrule on a 0.4 m stone slab",
+      "floor_y": 0.0
+    },
+    {
+      "scene_id": "SC_MARKET",
+      "description": "a working night bazaar: three pillars, cloth awnings, one sodium lamp, a drain with a seven-bar grate at 1.02 m from the walking line",
+      "line_of_action_xz": [
+        0.0,
+        0.0,
+        0.0,
+        4.0
+      ],
+      "allowed_camera_side": -1,
+      "scale_reference_object": "a 1.72 m man beside a 2.10 m market pillar",
+      "floor_y": 0.0
+    },
+    {
+      "scene_id": "SC_CLINIC",
+      "description": "a one-room clinic: door, chair, examination table, scialytic lamp",
+      "line_of_action_xz": [
+        0.0,
+        0.0,
+        0.0,
+        4.0
+      ],
+      "allowed_camera_side": -1,
+      "scale_reference_object": "a 0.45 m chair seat against a 2.10 m door",
+      "floor_y": 0.0
+    }
+  ],
+  "sound_dramaturgy": {
+    "law": "foley only until 26.6 s; the room arrives with the light",
+    "layers": [
+      "cane_ferrule_on_wet_stone",
+      "bazaar_room_tone_minus_18db",
+      "gauze_and_steel_scissors",
+      "bin_lid",
+      "sub_40hz_bed"
+    ],
+    "protected_hud_free_climax_windows_s": [
+      [
+        30.2,
+        32.5
+      ],
+      [
+        40.2,
+        42.0
+      ]
+    ],
+    "loudness_target_lufs": -14.7,
+    "true_peak_dbtp": -1.0,
+    "silence_windows_s": [
+      [
+        26.6,
+        26.9
+      ]
+    ]
   }
 }

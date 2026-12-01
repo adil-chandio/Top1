@@ -1,0 +1,84 @@
+{
+  "project_id": "the-stick-v3",
+  "generated_at": "2026-12-01T21:06:12+00:00",
+  "plan": "projects/the-stick-v3/director-plan.json",
+  "verdict": "PASS",
+  "gate_0_5_director_linter": {
+    "errors": [],
+    "warnings": [],
+    "summary": {
+      "project_id": "the-stick-v3",
+      "format": "9:16_short",
+      "duration_s": 42.0,
+      "shots_count": 16,
+      "beats_count": 5,
+      "visual_routes_used": [
+        "CONSEQUENCE_AFTERMATH",
+        "HUMAN_OR_CREATURE_WITNESS",
+        "LITERAL_SPECIMEN",
+        "PHYSICAL_ANALOGY",
+        "PROCESS_MECHANISM"
+      ],
+      "moving_shot_ratio": 0.5,
+      "shallow_dof_ratio": 0.438,
+      "stillness_beats": 14,
+      "protected_climax_total_s": 4.1,
+      "anti_clone": {
+        "divergence_vs_latest_pct": 97.49,
+        "latest_project_id": "hour-market-v17",
+        "min_divergence_across_recent3_pct": 80.74,
+        "compared_against": 10
+      }
+    },
+    "ok": true
+  },
+  "gate_1_tabahi": {
+    "reports": [
+      {
+        "gate": "psychology_v3.retention",
+        "passed": 14,
+        "total": 14,
+        "ok": true,
+        "failures": []
+      },
+      {
+        "gate": "cinema_density",
+        "passed": 7,
+        "total": 7,
+        "ok": true,
+        "failures": []
+      },
+      {
+        "gate": "physical_v3.render_contract",
+        "passed": 7,
+        "total": 7,
+        "ok": true,
+        "failures": []
+      },
+      {
+        "gate": "physical_v3.assets",
+        "passed": 19,
+        "total": 19,
+        "ok": true,
+        "failures": []
+      },
+      {
+        "gate": "physical_v3.layout",
+        "passed": 3,
+        "total": 3,
+        "ok": true,
+        "failures": []
+      },
+      {
+        "gate": "creative_dna",
+        "passed": 4,
+        "total": 4,
+        "ok": true,
+        "failures": []
+      }
+    ],
+    "passed": 54,
+    "total": 54,
+    "ok": true
+  }
+}
