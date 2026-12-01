@@ -315,7 +315,7 @@ def remembered_proxy():
         return None
 
 
-CAPTRACKS = re.compile(r'"captionTracks":(\[.*?\])', re.S)
+CAPTRACKS_KEY = '"captionTracks":'
 
 
 def _proxy_watch(vid, hostport, timeout=8):
@@ -327,14 +327,17 @@ def _proxy_watch(vid, hostport, timeout=8):
     op = urllib.request.build_opener(
         urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
     watch = urllib.request.Request(
-        f"https://www.youtube.com/watch?v={vid}",
-        headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
+        f"https://www.youtube.com/watch?v={vid}&hl=en&bpctr=9999999999",
+        headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9",
+                 "Cookie": "CONSENT=YES+cb.20210328-17-p0.en+FX+000; SOCS=CAI"})
     with op.open(watch, timeout=timeout) as r:
         html = r.read().decode("utf-8", "replace")
-    m = CAPTRACKS.search(html)
-    if not m:
+    idx = html.find(CAPTRACKS_KEY)
+    if idx < 0:
         raise ValueError("no captionTracks")
-    tracks = json.loads(m.group(1).replace("\\u0026", "&"))
+    # a balanced decode, because a non-greedy regex stops at the first ']'
+    # inside nested arrays and silently finds nothing
+    tracks, _end = json.JSONDecoder().raw_decode(html[idx + len(CAPTRACKS_KEY):])
     if not tracks:
         raise ValueError("empty captionTracks")
     track = next((t for t in tracks if str(t.get("languageCode", "")).startswith("en")), tracks[0])
