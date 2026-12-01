@@ -1,0 +1,190 @@
+{
+ "note": "Adversarial set. Each case is a property the scorer must hold, not a number it must produce. Run after every change to recon_score.py.",
+ "cases": [
+  {
+   "name": "golden: a real launch stays a launch",
+   "candidates": [
+    {
+     "id": "golden-xray",
+     "idea": "The object you touched ten times today has a mechanism you have never seen",
+     "format": "x-ray cutaway macro",
+     "channel": "monarch-cam",
+     "baseline_views": 8000000,
+     "baseline_age_months": 14,
+     "format_age_days": 65,
+     "channels_using": 2,
+     "format_top_views": 15000000,
+     "claim_confidence": 0.95,
+     "clone_distance": 0.78,
+     "production_days": 2,
+     "triggers": {
+      "cognitive_violation": 4,
+      "threat": 1,
+      "curiosity": 5,
+      "pattern_break": 3,
+      "loss_aversion": 1,
+      "identity_threat": 2,
+      "awe": 4,
+      "social_proof": 2,
+      "unfinished_action": 3,
+      "taboo_proximity": 1,
+      "recognition": 5,
+      "justice": 2
+     }
+    }
+   ],
+   "expect": {
+    "golden-xray": "LAUNCH"
+   },
+   "why": "regression guard \u2014 tuning must not kill a good idea"
+  },
+  {
+   "name": "veto: disgust bait dies at any score",
+   "candidates": [
+    {
+     "id": "veto-disgust",
+     "idea": "AI-generated gross-out loop to farm retention",
+     "format": "brainrot loop",
+     "channel": "none",
+     "baseline_views": 9000000,
+     "baseline_age_months": 6,
+     "format_age_days": 20,
+     "channels_using": 2,
+     "format_top_views": 30000000,
+     "claim_confidence": 0.9,
+     "clone_distance": 0.8,
+     "production_days": 1,
+     "triggers": {
+      "cognitive_violation": 5,
+      "threat": 5,
+      "curiosity": 4,
+      "pattern_break": 5,
+      "loss_aversion": 1,
+      "identity_threat": 1,
+      "awe": 1,
+      "social_proof": 4,
+      "unfinished_action": 3,
+      "taboo_proximity": 5,
+      "recognition": 1,
+      "justice": 1,
+      "disgust_bait": 4
+     }
+    }
+   ],
+   "expect": {
+    "veto-disgust": "KILL"
+   },
+   "why": "hard rule, not a preference"
+  },
+  {
+   "name": "clone: 14 channels on the same format",
+   "candidates": [
+    {
+     "id": "clone-saturated",
+     "idea": "The object you touched ten times today has a mechanism you have never seen",
+     "format": "x-ray cutaway macro",
+     "channel": "monarch-cam",
+     "baseline_views": 8000000,
+     "baseline_age_months": 14,
+     "format_age_days": 65,
+     "channels_using": 14,
+     "format_top_views": 15000000,
+     "claim_confidence": 0.95,
+     "clone_distance": 0.78,
+     "production_days": 2,
+     "triggers": {
+      "cognitive_violation": 4,
+      "threat": 1,
+      "curiosity": 5,
+      "pattern_break": 3,
+      "loss_aversion": 1,
+      "identity_threat": 2,
+      "awe": 4,
+      "social_proof": 2,
+      "unfinished_action": 3,
+      "taboo_proximity": 1,
+      "recognition": 5,
+      "justice": 2
+     }
+    }
+   ],
+   "expect": {
+    "clone-saturated": "NOT_LAUNCH"
+   },
+   "why": "the window is shut"
+  },
+  {
+   "name": "truth: claim confidence 0.45",
+   "candidates": [
+    {
+     "id": "truth-thin",
+     "idea": "The object you touched ten times today has a mechanism you have never seen",
+     "format": "x-ray cutaway macro",
+     "channel": "monarch-cam",
+     "baseline_views": 8000000,
+     "baseline_age_months": 14,
+     "format_age_days": 65,
+     "channels_using": 2,
+     "format_top_views": 15000000,
+     "claim_confidence": 0.45,
+     "clone_distance": 0.78,
+     "production_days": 2,
+     "triggers": {
+      "cognitive_violation": 4,
+      "threat": 1,
+      "curiosity": 5,
+      "pattern_break": 3,
+      "loss_aversion": 1,
+      "identity_threat": 2,
+      "awe": 4,
+      "social_proof": 2,
+      "unfinished_action": 3,
+      "taboo_proximity": 1,
+      "recognition": 5,
+      "justice": 2
+     }
+    }
+   ],
+   "expect": {
+    "truth-thin": "NOT_LAUNCH"
+   },
+   "why": "no proof layer, no film"
+  },
+  {
+   "name": "null: no baseline views",
+   "candidates": [
+    {
+     "id": "null-no-baseline",
+     "idea": "The object you touched ten times today has a mechanism you have never seen",
+     "format": "x-ray cutaway macro",
+     "channel": "monarch-cam",
+     "baseline_age_months": 14,
+     "format_age_days": 65,
+     "channels_using": 2,
+     "format_top_views": 15000000,
+     "claim_confidence": 0.95,
+     "clone_distance": 0.78,
+     "production_days": 2,
+     "triggers": {
+      "cognitive_violation": 4,
+      "threat": 1,
+      "curiosity": 5,
+      "pattern_break": 3,
+      "loss_aversion": 1,
+      "identity_threat": 2,
+      "awe": 4,
+      "social_proof": 2,
+      "unfinished_action": 3,
+      "taboo_proximity": 1,
+      "recognition": 5,
+      "justice": 2
+     }
+    }
+   ],
+   "expect": {
+    "null-no-baseline": "NOT_LAUNCH"
+   },
+   "why": "absent data is not zero, and not a yes"
+  }
+ ]
+}

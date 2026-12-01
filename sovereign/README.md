@@ -31,6 +31,7 @@ sovereign/
   activate.py                  THE ONLY ENTRY POINT — owner-triggered, stops after the brief
   ingest.py                    live YouTube Data API pull, every number dated and sourced
   proof.py                     claim -> DOI -> retraction status (OpenAlex/Crossref)
+  judge.py                     adversarial tests; a constant that fails it does not ship
   teardown.py                  forensic reverse-engineering of any transcript
   curiosity.py                 the curiosity optimum (information-density band)
   recon_score.py               arbitrage scorer — stdlib only
