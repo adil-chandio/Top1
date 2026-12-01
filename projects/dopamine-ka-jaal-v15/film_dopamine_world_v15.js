@@ -344,13 +344,16 @@ export async function createDopamineWorldV15(renderer, width = 1080, height = 19
   // ---- V15: S04 portal tunnel rings (camera flies through; the motion is free) ----
   const tunnelRings = [];
   {
-    const ringMat = new THREE.MeshStandardMaterial({ color: 0x3a2c1c, emissive: 0xff9a3c, emissiveIntensity: 1.6, roughness: 0.35, metalness: 0.8 });
-    for (let i = 0; i < 8; i++) {
-      const t = i / 7;
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.55 - t * 0.18, 0.035, 10, 40), ringMat);
+    for (let i = 0; i < 10; i++) {
+      const t = i / 9;
+      const ringMat = new THREE.MeshStandardMaterial({ color: 0x3a2c1c, emissive: 0xff9a3c, emissiveIntensity: 2.0, roughness: 0.35, metalness: 0.8, transparent: true, opacity: 1.0 });
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.30 - t * 0.08, 0.030, 10, 48), ringMat);
+      // helix offset: rings stream past the frame EDGES (never through the lens)
+      const side = (i % 2 === 0) ? 1.0 : -1.0;
+      const lane = 0.55 + (i % 3) * 0.14;
       ring.position.set(
-        THREE.MathUtils.lerp(-0.86, 0.88, t),
-        3.52,
+        THREE.MathUtils.lerp(-0.86, 0.88, t) + side * lane * 0.55,
+        3.52 + side * lane * 0.80,
         THREE.MathUtils.lerp(-1.05, -2.65, t)
       );
       ring.visible = false;
@@ -446,8 +449,17 @@ export async function createDopamineWorldV15(renderer, width = 1080, height = 19
         tm.material.emissiveIntensity = glow;
         tm.visible = showSweep && glow > 0.05; // V15: un-ignited traces stay invisible (no black bars)
       }
-      const showTunnels = shotId === 'S04_SOCKET_PORTAL_DIVE';
-      for (const r of tunnelRings) r.visible = showTunnels;
+      const showTunnels = false; // V15: tunnel rings retired - the speed-ramp + FOV dive carries S04 alone
+      for (const r of tunnelRings) {
+        r.visible = showTunnels;
+        if (showTunnels) {
+          r.lookAt(camPos); // billboard: rings read as rushing circles, never edge streaks
+          const d = camPos.distanceTo(r.position);
+          const k = THREE.MathUtils.smoothstep(d, 0.22, 0.60); // helix lanes never crowd the lens
+          r.material.opacity = k;
+          r.visible = k > 0.02;
+        }
+      }
     }
 
     // ---- Youth casting + IK ----
@@ -569,10 +581,10 @@ export async function createDopamineWorldV15(renderer, width = 1080, height = 19
         snapRing.position.z += 0.15;
         snapRing.lookAt(camPos);
         snapRing.scale.setScalar(0.4 + (df / 8) * 4.2);
-        snapRing.material.opacity = 0.9 * (1.0 - df / 9);
+        snapRing.material.opacity = 0.65 * (1.0 - df / 9); // V15: impact flash, not a light leak
         lm.position.x += 0.05 * Math.exp(-df * 0.8);
         lm.position.y += 0.03 * Math.exp(-df * 0.8);
-        linkLight.intensity = Math.max(linkLight.intensity, 12.0 * Math.exp(-df * 0.5));
+        linkLight.intensity = Math.max(linkLight.intensity, 9.0 * Math.exp(-df * 0.5));
         linkLight.position.copy(lm.position);
         snapFired = true;
       }
@@ -616,7 +628,7 @@ export async function createDopamineWorldV15(renderer, width = 1080, height = 19
       kickMag.intensity = 1.1 + rupFlash * 1.5;
       topFill.intensity = 8.0;
       hemi.intensity = 0.85; // V15 readability law
-      for (const lm of linkMeshes) { if (lm.material) lm.material.envMapIntensity = 1.0; }
+      for (const lm of linkMeshes) { if (lm.material) lm.material.envMapIntensity = 0.7; } // V15: chrome tamed outside vacuum
       dawnSun.intensity = 0.0;
       scene.fog.color.copy(fogVoid);
       scene.background.copy(bgVoid);
