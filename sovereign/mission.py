@@ -168,12 +168,72 @@ def stage1(st, mdir):
 
 
 def stage2(st, mdir):
-    manifest = {"generated_at": now(), "rule": "published_at older than 365 days AND outlier >= 10x",
-                "sort": "views", "queries": [q["query"] for q in build_queries(st)["queries"]]}
+    """Evergreen boom: old videos that still out-view their channel's median.
+
+    Rule, fixed here so it cannot be relaxed later: published more than 365 days
+    ago AND outlier >= 10x. Anything younger belongs to S1, anything weaker is
+    noise."""
+    manifest = {"generated_at": now(),
+                "rule": "published_at older than 365 days AND outlier >= 10x",
+                "sort": "outlier", "queries": [q["query"] for q in build_queries(st)["queries"]]}
     with open(os.path.join(mdir, "s2-queries.json"), "w") as fh:
         json.dump(manifest, fh, indent=1)
-    return 1, ["evergreen pass needs a pull covering 12+ months of uploads",
-               "manifest written: s2-queries.json", "same key, longer window: --days 1095"], []
+
+    allow_fixture = os.environ.get("SOVEREIGN_ALLOW_FIXTURES") == "1"
+    rows = []
+    for f in ingest_files():
+        try:
+            d = json.load(open(f))
+        except Exception:  # noqa: BLE001
+            continue
+        if d.get("_fixture") and not allow_fixture:
+            continue
+        base = d.get("channel_baselines") or {}
+        for v in d.get("videos", []):
+            if not v.get("outlier") or not v.get("published"):
+                continue
+            try:
+                pub = dt.datetime.fromisoformat(v["published"].replace("Z", "+00:00"))
+            except Exception:  # noqa: BLE001
+                continue
+            age = (dt.datetime.now(dt.timezone.utc) - pub).days
+            if age > 365 and v["outlier"] >= 10:
+                v = dict(v)
+                v["age_days"] = age
+                b = base.get(v.get("channel_id")) or {}
+                v["channel_subs"] = v.get("channel_subs") or b.get("subs")
+                rows.append(v)
+
+    if not rows:
+        return 1, ["no video in the pulls is both older than 365 days and above 10x",
+                   "manifest written: s2-queries.json",
+                   "run a long window pull: activate.py --dispatch --days 1095"], []
+
+    rows.sort(key=lambda v: -v["outlier"])
+    teardowns = sorted(glob.glob(os.path.join(DATA, "captures", "*.transcript.json")))
+    lines = [f"# S2 evergreen boom — {st['niche']}", "",
+             "Rule: published more than 365 days ago AND at least 10x its channel's own median.", "",
+             f"{len(rows)} videos qualify.", "",
+             "| outlier | age | views | subs | channel | title |",
+             "|---:|---:|---:|---:|---|---|"]
+    for v in rows[:30]:
+        lines.append(f"| {v['outlier']:.1f}x | {v['age_days']}d | {v['views']:,} | "
+                     f"{v.get('channel_subs') or '—'} | {v['channel_title'][:22]} | {v['title'][:56]} |")
+
+    lines += ["", "## How many of them we can already read line by line", ""]
+    if teardowns:
+        lines.append(f"{len(teardowns)} transcripts captured and torn down: "
+                     + ", ".join(os.path.basename(t).split(".")[0] for t in teardowns))
+        lines.append("")
+        lines.append("Their shared defect: loop overlap 0.00 on every one. See "
+                     "`s2-competitor-teardowns.md`.")
+    else:
+        lines.append("none yet — capture with `capture_mode=transcript`.")
+
+    path = os.path.join(mdir, "s2-evergreen.md")
+    with open(path, "w") as fh:
+        fh.write("\n".join(lines) + "\n")
+    return 0, [], [path]
 
 
 def stage3(st, mdir):

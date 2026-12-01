@@ -1,0 +1,27 @@
+{
+ "generated_at": "2026-12-01T12:35:45Z",
+ "rule": "published_at older than 365 days AND outlier >= 10x",
+ "sort": "outlier",
+ "queries": [
+  "frozen animal found",
+  "ice age animal",
+  "mummified animal",
+  "permafrost discovery",
+  "frozen animal found",
+  "ice age animal",
+  "mummified animal",
+  "permafrost discovery",
+  "frozen animal found",
+  "ice age animal",
+  "mummified animal",
+  "permafrost discovery",
+  "deep sea creatures",
+  "cave discoveries",
+  "ancient dna",
+  "deep sea creatures",
+  "cave discoveries",
+  "ancient dna",
+  "most viewed this month",
+  "biggest science channels"
+ ]
+}
