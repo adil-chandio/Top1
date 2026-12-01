@@ -84,7 +84,7 @@ jobs:
             python -m pip install --disable-pip-version-check -q torch
           python -m pip install --disable-pip-version-check -q \
             'numpy<2' scipy soundfile librosa praat-parselmouth scikit-learn faiss-cpu \
-            ffmpeg-python 'transformers>=4.49,<5' tensorboard PyYAML tqdm
+            ffmpeg-python av 'transformers>=4.49,<5' tensorboard PyYAML tqdm
 
       - name: Clone RVC source
         run: |
@@ -112,21 +112,40 @@ jobs:
 
       - name: Preprocess
         run: |
+          set -o pipefail
           mkdir -p /tmp/rvc/logs/${{ env.EXP }}
-          cd /tmp/rvc && PYTHONPATH=/tmp/rvc python train/preprocess.py "/tmp/work/voice-dataset" 40000 4 logs/${{ env.EXP }} True 3.7
-          echo "::error::preprocess.log tail:" && tail -n 20 /tmp/rvc/logs/${{ env.EXP }}/preprocess.log
+          cd /tmp/rvc
+          if ! PYTHONPATH=/tmp/rvc python train/preprocess.py "/tmp/work/voice-dataset" 40000 4 logs/${{ env.EXP }} True 3.7 2>&1 | tee /tmp/stage-preprocess.log; then
+            echo "::error::Preprocess failed rc=$?"
+            python3 "$GITHUB_WORKSPACE/tools/ci/annotate_tail.py" /tmp/stage-preprocess.log 60
+            ls -la logs/${{ env.EXP }} 2>&1 | sed 's/^/::error::dir /'
+            exit 1
+          fi
 
       - name: Extract f0 (CPU)
         run: |
-          cd /tmp/rvc && PYTHONPATH=/tmp/rvc python train/dataset/extract_f0.py cpu logs/${{ env.EXP }} 4 rmvpe
+          set -o pipefail
+          cd /tmp/rvc
+          if ! PYTHONPATH=/tmp/rvc python train/dataset/extract_f0.py cpu logs/${{ env.EXP }} 4 rmvpe 2>&1 | tee /tmp/stage-f0.log; then
+            echo "::error::Extract f0 failed"
+            python3 "$GITHUB_WORKSPACE/tools/ci/annotate_tail.py" /tmp/stage-f0.log 60
+            exit 1
+          fi
 
       - name: Extract HuBERT features (CPU)
         run: |
-          cd /tmp/rvc && PYTHONPATH=/tmp/rvc python train/dataset/extract_hubert_feature.py cpu 1 0 0 logs/${{ env.EXP }} v2 True
+          set -o pipefail
+          cd /tmp/rvc
+          if ! PYTHONPATH=/tmp/rvc python train/dataset/extract_hubert_feature.py cpu 1 0 0 logs/${{ env.EXP }} v2 True 2>&1 | tee /tmp/stage-hubert.log; then
+            echo "::error::Extract HuBERT failed"
+            python3 "$GITHUB_WORKSPACE/tools/ci/annotate_tail.py" /tmp/stage-hubert.log 60
+            exit 1
+          fi
 
       - name: Build filelist.txt + config.json (upstream training bootstrap)
         run: |
-          python3 - <<'PY'
+          set -o pipefail
+          python3 -u - <<'PY' 2>&1 | tee /tmp/stage-filelist.log
           import os, json, random
           EXP = "${{ env.EXP }}"
           now_dir = '/tmp/rvc'
@@ -151,18 +170,32 @@ jobs:
               json.dump(cfg, f, indent=4, sort_keys=True)
           print('clips:', len(names))
           PY
+          RC=${PIPESTATUS[0]}
+          if [ "$RC" -ne 0 ]; then echo "::error::filelist/config failed rc=$RC"; python3 "$GITHUB_WORKSPACE/tools/ci/annotate_tail.py" /tmp/stage-filelist.log 60; exit 1; fi
 
       - name: Train (CPU)
         run: |
-          cd /tmp/rvc && PYTHONPATH=/tmp/rvc python train/train.py -e ${{ env.EXP }} -sr 40k -f0 1 \
+          set -o pipefail
+          cd /tmp/rvc
+          if ! PYTHONPATH=/tmp/rvc python train/train.py -e ${{ env.EXP }} -sr 40k -f0 1 \
             -bs ${{ inputs.batch_size }} -g 0 \
             -te ${{ inputs.total_epochs }} -se ${{ inputs.save_every }} \
             -pg assets/pretrained_v2/f0G40k.pth -pd assets/pretrained_v2/f0D40k.pth \
-            -l 1 -c 0 -sw 1 -v v2
+            -l 1 -c 0 -sw 1 -v v2 2>&1 | tee /tmp/stage-train.log; then
+            echo "::error::Train failed"
+            python3 "$GITHUB_WORKSPACE/tools/ci/annotate_tail.py" /tmp/stage-train.log 60
+            exit 1
+          fi
 
       - name: Build retrieval index
         run: |
-          cd /tmp/rvc && PYTHONPATH=/tmp/rvc python train/train_index.py ${{ env.EXP }} v2 assets/indices 4 auto
+          set -o pipefail
+          cd /tmp/rvc
+          if ! PYTHONPATH=/tmp/rvc python -u train/train_index.py ${{ env.EXP }} v2 assets/indices 4 auto 2>&1 | tee /tmp/stage-index.log; then
+            echo "::error::Build index failed"
+            python3 "$GITHUB_WORKSPACE/tools/ci/annotate_tail.py" /tmp/stage-index.log 60
+            exit 1
+          fi
 
       - name: Package outputs
         if: always()
