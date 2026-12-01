@@ -8,7 +8,7 @@
   "producer_brief": {
     "topic_summary": "A blind man's only support was his walking stick, which guided, steadied and carried him through a world he could not see. The day his sight was surgically restored, the first thing he did with his new eyes was throw that stick into the rubbish. The stick had done nothing wrong.",
     "core_dramatic_question": "When the cure finally arrives, who remembers the crutch that kept you alive until it did?",
-    "target_emotion_arc": "Warm dependent trust on a blue-hour rooftop -> clinical hope in the ward -> the small sound of a stick landing in scrap -> hollow quiet, and the audience's own guilt for ever having replaced something that loved them.",
+    "target_emotion_arc": "Impossible pre-dawn hook on a cane that is already falling -> warm dependent trust -> clinical hope -> the small sound of bamboo landing in scrap -> hollow quiet, and the audience's own guilt for ever having replaced something that loved them.",
     "audience_takeaway": "The stick is not the subject of the betrayal. The audience is: everyone has thrown away a stick, and this film makes them hear it land.",
     "opening_hook_grammar": "IMPOSSIBLE_SCALE_JUXTAPOSITION",
     "hook_lands_within_s": 1.4,
@@ -33,107 +33,155 @@
     "staging_topology": "lived_in_human_interior",
     "primary_prop_anchor": "chalk_worn_bamboo_cane_leaning_on_a_terracotta_parapet_with_a_sodium_bulb_and_a_drying_chilli_string",
     "palette_family": "indigo_blue_hour_terracotta_sodium_tungsten_linen_white",
-    "dominant_sequence_pattern": "dependent_ritual_to_clinical_reveal_to_betrayal_drop_to_silent_aftermath",
+    "dominant_sequence_pattern": "impossible_falling_cane_hook_to_blueprint_reconstruction_to_dependency_ritual_to_clinical_reveal_to_vacuum_betrayal_drop_to_silent_aftermath",
     "hud_philosophy": "H0_PURE_CINEMA",
-    "why_not_previous_template": "The last four productions sat on dark pedestals and scorched excavation trenches with obsidian/teal/amber palettes and forensic blueprint HUDs. This story is about a human being abandoned by his own gratitude, so it must live in a warm, lived-in, blue-hour South Asian rooftop and hospital interior with no HUD at all, because a HUD would narrate a feeling the audience must supply themselves.",
+    "why_not_previous_template": "The last four productions sat on dark pedestals and scorched excavation trenches with obsidian/teal/amber palettes and forensic blueprint HUDs. This story is about a human being abandoned by his own gratitude, so it lives in a warm, lived-in, blue-hour South Asian rooftop and hospital interior with no HUD at all, because a HUD would narrate a feeling the audience must supply themselves. It also avoids log-kya-kahenge-godv2's rooftop-charpai-chai staging entirely: no charpai, no chai cup, no shattering mirror, no courtyard veranda.",
     "user_explicit_template_override": false
   },
   "dramaturgy": {
     "dominant_mode": "MYSTERY",
+    "stateful_progression_totem": {
+      "name": "The cane's amber filament",
+      "mechanism": "The bamboo cane carries one continuous amber varnish filament along its length. It is the film's only progress bar, and it mutates on a 2.5-4.0s cadence in a strict arc: whole and warm -> scraped -> bruised -> cracked at the ferrule -> dull -> wet -> extinguished. The viewer's brain tracks it subconsciously the whole runtime.",
+      "states": [
+        {
+          "state_id": "P1_WHOLE",
+          "t0": 0.0,
+          "t1": 7.0,
+          "visual_state": "Filament continuous, warm, lit by the bare bulb"
+        },
+        {
+          "state_id": "P2_SCRAPED",
+          "t0": 7.0,
+          "t1": 15.5,
+          "visual_state": "Fresh chalk scrape along the lower shaft, varnish lifted"
+        },
+        {
+          "state_id": "P3_BRUISED",
+          "t0": 15.5,
+          "t1": 24.5,
+          "visual_state": "Bruised and dull against the ward's cream tile, no longer catching light"
+        },
+        {
+          "state_id": "P4_CRACKED",
+          "t0": 24.5,
+          "t1": 31.6,
+          "visual_state": "Ferrule joint cracked from the grip being tightened, amber gathering in the fracture"
+        },
+        {
+          "state_id": "P5_EXTINGUISHED",
+          "t0": 31.6,
+          "t1": 38.6,
+          "visual_state": "Filament wet and cooled in the scrap, still warm-coloured but no longer lit"
+        },
+        {
+          "state_id": "P6_ABSENT",
+          "t0": 38.6,
+          "t1": 52.0,
+          "visual_state": "Gone. Only the dust shape on the parapet remembers its line"
+        }
+      ]
+    },
     "beats": [
       {
-        "beat_id": "B1_CASTE_THE_INVISIBLE_ROOM",
+        "beat_id": "B1_IMPOSSIBLE_FALLING_CANE",
         "t0": 0.0,
         "t1": 7.0,
-        "narrative_claim": "A blind man crosses a rooftop he cannot see, and the only thing between him and the edge is a stick.",
-        "audience_emotion": "Vertigo and tenderness at once: we see the drop he cannot.",
-        "intensity_0_to_100": 62,
-        "visual_route": "HUMAN_OR_CREATURE_WITNESS",
-        "audience_knows_vs_hidden": "We see the parapet edge and the open stairwell; he does not. The stick knows."
+        "narrative_claim": "Frame zero is a cane already falling through sodium light toward scrap metal, in bullet-time, and the audience does not yet know why or whose.",
+        "audience_emotion": "Scroll paralysis: an object is being killed in front of us and we have no context, so we cannot leave.",
+        "intensity_0_to_100": 78,
+        "visual_route": "CONSEQUENCE_AFTERMATH",
+        "audience_knows_vs_hidden": "We see the end. We do not know the betrayal that caused it, or that we will be asked to judge it."
       },
       {
-        "beat_id": "B2_THE_STICK_THAT_KNOWS",
+        "beat_id": "B2_BLUEPRINT_RECONSTRUCTION",
         "t0": 7.0,
         "t1": 15.5,
-        "narrative_claim": "The cane is not a tool. Watch what it actually does: it reads the ground two steps ahead and hands him the answer through his wrist.",
-        "audience_emotion": "Revelation and respect. The prop becomes a character.",
-        "intensity_0_to_100": 70,
+        "narrative_claim": "The scrap bin rewinds into glowing architectural blueprint and rebuilds itself into the blue-hour rooftop where the cane still stands whole, next to a man who cannot see.",
+        "audience_emotion": "Awe and orientation at once: the film hands us the world it just took apart.",
+        "intensity_0_to_100": 72,
         "visual_route": "PROCESS_MECHANISM",
-        "audience_knows_vs_hidden": "We now understand the cane's role; he still experiences it as furniture."
+        "audience_knows_vs_hidden": "We now know the geography and the dependency; the cane's role is still being shown, not stated."
       },
       {
-        "beat_id": "B3_THE_CLINICAL_HOPE",
+        "beat_id": "B3_THE_STICK_THAT_KNOWS",
         "t0": 15.5,
         "t1": 24.5,
-        "narrative_claim": "A ward, a lamp, a bandage coming away. The cure works.",
-        "audience_emotion": "Relief that curdles, because we already suspect what he will do with it.",
-        "intensity_0_to_100": 74,
-        "visual_route": "LITERAL_SPECIMEN",
-        "audience_knows_vs_hidden": "We see the stick waiting against the ward wall while he looks past it."
+        "narrative_claim": "The cane is not furniture. It reads the ground two steps ahead and hands the answer through his wrist, across a rooftop that has a two-metre drop one pace from his right foot.",
+        "audience_emotion": "Tenderness and dread in the same breath.",
+        "intensity_0_to_100": 80,
+        "visual_route": "PHYSICAL_ANALOGY",
+        "audience_knows_vs_hidden": "We see the drop he cannot. The stick is the only thing that knows."
       },
       {
-        "beat_id": "B4_FIRST_SIGHT_FIRST_BETRAYAL",
+        "beat_id": "B4_CLINICAL_HOPE",
         "t0": 24.5,
         "t1": 33.0,
-        "narrative_claim": "He sees the world. The first thing he does with that sight is find the stick and throw it away.",
-        "audience_emotion": "The stomach drop. Not shock, but recognition.",
-        "intensity_0_to_100": 96,
-        "visual_route": "CONSEQUENCE_AFTERMATH",
-        "audience_knows_vs_hidden": "Nothing is hidden now, which is the horror: it is a choice, made in full light."
+        "narrative_claim": "A ward, a scialytic lamp, a bandage coming away, and a pupil drawing down onto the first image it has ever chosen.",
+        "audience_emotion": "Relief that curdles, because the cane is leaning forgotten against the wall and we already suspect what he will do.",
+        "intensity_0_to_100": 84,
+        "visual_route": "LITERAL_SPECIMEN",
+        "audience_knows_vs_hidden": "We see the cane waiting while he looks past it. He has not looked at it once."
       },
       {
-        "beat_id": "B5_THE_STICK_IS_NOT_ANGRY",
+        "beat_id": "B5_VACUUM_AND_BETRAYAL",
         "t0": 33.0,
-        "t1": 43.0,
-        "narrative_claim": "The stick falls, turns once in the scrap, and lies still. It does not resent him. That is the whole point.",
-        "audience_emotion": "Grief on behalf of an object, which is the most disarming grief there is.",
-        "intensity_0_to_100": 88,
-        "visual_route": "PHYSICAL_ANALOGY",
-        "audience_knows_vs_hidden": "The audience supplies the accusation the film refuses to make out loud."
+        "t1": 41.0,
+        "narrative_claim": "He reaches for the cane. The film goes to absolute digital silence. Then it does not come back, because what he does with it is not dramatic, it is administrative.",
+        "audience_emotion": "The stomach drop. Not shock, but recognition.",
+        "intensity_0_to_100": 97,
+        "visual_route": "CONSEQUENCE_AFTERMATH",
+        "audience_knows_vs_hidden": "Nothing is hidden now, which is the horror: it is a choice, made in full light, without hesitation."
       },
       {
-        "beat_id": "B6_WHO_CARRIED_WHOM",
-        "t0": 43.0,
+        "beat_id": "B6_THE_STICK_IS_NOT_ANGRY",
+        "t0": 41.0,
         "t1": 52.0,
-        "narrative_claim": "He walks away down a lit street, upright and unaided. The empty shape in the dust where the cane used to lean is the last thing on screen.",
-        "audience_emotion": "Quiet, unresolved accusation pointed at the viewer.",
-        "intensity_0_to_100": 80,
-        "visual_route": "CONSEQUENCE_AFTERMATH",
-        "audience_knows_vs_hidden": "We know who really needed the stick. He does not."
+        "narrative_claim": "The cane turns once in the scrap and lies still. It does not resent him. We return to the rooftop where it used to lean, and the dust still holds its shape.",
+        "audience_emotion": "Grief on behalf of an object, which is the most disarming grief there is, followed by a quiet accusation aimed at the viewer.",
+        "intensity_0_to_100": 88,
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS",
+        "audience_knows_vs_hidden": "We know who really needed the stick. He never will."
       }
     ],
     "see_hide_pairs": [
       {
-        "hidden_element": "The rooftop edge two paces from his right foot",
+        "hidden_element": "Whose cane is falling in the opening shot, and from where",
         "hide_shot_id": "S01",
         "reveal_shot_id": "S04",
-        "meaning_change": "What looked like a calm walk becomes a walk along a cliff."
+        "meaning_change": "An anonymous object being destroyed becomes a specific man's entire independence."
       },
       {
-        "hidden_element": "The cane's tip reading a stairwell lip",
-        "hide_shot_id": "S05",
-        "reveal_shot_id": "S08",
-        "meaning_change": "The tapping we heard as noise is revealed as a sentence the ground is speaking."
+        "hidden_element": "The two-metre parapet drop one pace from his right foot",
+        "hide_shot_id": "S06",
+        "reveal_shot_id": "S09",
+        "meaning_change": "What looked like a calm evening walk becomes a walk along a cliff edge."
+      },
+      {
+        "hidden_element": "The cane leaning forgotten against the ward wall",
+        "hide_shot_id": "S13",
+        "reveal_shot_id": "S17",
+        "meaning_change": "Background furniture becomes the thing he is about to execute."
       }
     ],
     "motifs": [
       {
-        "motif_name": "Amber filament running the cane's length",
+        "motif_name": "Amber filament along the cane",
         "planted_shot_id": "S02",
-        "callback_shot_id": "S17",
-        "meaning_change": "Starts as the cane's warm texture; ends as the only warm thing in a cold scrap pile."
+        "callback_shot_id": "S21",
+        "meaning_change": "Starts as the cane's warm varnish; ends as the only warm thing in a cold scrap pile."
       },
       {
-        "motif_name": "The empty dust shape where the cane leaned",
-        "planted_shot_id": "S03",
-        "callback_shot_id": "S21",
-        "meaning_change": "Starts as a shadow; ends as an absence the film holds on."
+        "motif_name": "The dust shape where the cane leaned",
+        "planted_shot_id": "S05",
+        "callback_shot_id": "S23",
+        "meaning_change": "Starts as a shadow on a parapet; ends as a portrait of an absence."
       }
     ]
   },
   "production_design": {
-    "world_description": "A fourth-floor South Asian rooftop courtyard at blue hour: lopsided terracotta parapet, rusted iron stairhead, a bare 40W tungsten bulb on a flex, drying red chilli strings, an enamel water pot, and a chalk-worn bamboo cane with a brass ferrule. Second set: a small charitable eye ward with cream-tiled walls, a scialytic lamp, and a linen screen. Third set: a wet blue-hour street corner where a municipal scrap bin sits under a sodium lamp.",
-    "lighting_paradigm": "2800K bare tungsten filament bulb as the practical key from camera-left at 20 deg, against a 6800K cobalt-indigo twilight sky acting as a 5:1 cold fill; inside the ward a 5600K shadowless clinical key flattens the face to 1.6:1; at the scrap bin a 2200K sodium pole light throws a long amber pool the cane falls into.",
+    "world_description": "Three bespoke sets. (1) A fourth-floor South Asian rooftop courtyard at blue hour: lopsided terracotta parapet, rusted iron stairhead, one bare 40W tungsten bulb on a flex, drying red chilli strings, an enamel water pot, and the chalk-worn bamboo cane with its brass ferrule. (2) A small charitable eye ward: cream tile walls, a scialytic lamp, a linen screen, an IV stand. (3) A wet blue-hour street corner: a municipal scrap bin under a 2200K sodium pole light, kerb, puddled asphalt.",
+    "lighting_paradigm": "2800K bare tungsten filament bulb as the practical key from camera-left at 20 deg elevation against a 6800K cobalt-indigo twilight sky at 5:1; inside the ward a 5600K shadowless scialytic key flattens the face to 1.6:1; at the scrap bin a 2200K sodium pole throws a long amber pool that the cane falls into at 12:1.",
     "color_script": {
       "base_hex": [
         "#1A2238",
@@ -142,20 +190,41 @@
         "#E9E4DA"
       ],
       "reserved_accent_hex": "#FFB703",
-      "accent_meaning": "The amber that belongs to the cane, and only to the cane, in every single frame",
+      "accent_meaning": "The amber that belongs to the cane, and only to the cane, in every frame",
       "act1_palette_mood": "Deep cobalt-indigo rooftop dusk threaded with one warm amber filament and sodium spill",
       "act2_palette_mood": "Bleached clinical cream and steel where the amber accent nearly disappears, because sight has no room for it",
-      "act3_palette_mood": "Cold indigo street with a single sodium amber pool holding the discarded cane, warmest thing in the frame"
+      "act3_palette_mood": "Cold indigo street with a single sodium amber pool holding the discarded cane, the warmest thing in the frame"
     },
     "bruce_block_visual_arc": {
-      "climax_beat_id": "B4_FIRST_SIGHT_FIRST_BETRAYAL",
-      "climax_visual_contrast_0_to_100": 94,
-      "resolution_visual_affinity_0_to_100": 58,
-      "space_progression": "Deep cluttered rooftop with FG chilli strings, MG man and cane, BG indigo sky -> flat clinical ward plane -> vertical Z-axis fall of the cane into a scrap bin -> wide flat street with him small and receding.",
-      "tone_progression": "5:1 cobalt/amber dusk -> 1.6:1 clinical bleach -> 12:1 hard sodium pool against indigo -> 3:1 quiet grey-blue resolution."
+      "climax_beat_id": "B5_VACUUM_AND_BETRAYAL",
+      "climax_visual_contrast_0_to_100": 96,
+      "resolution_visual_affinity_0_to_100": 62,
+      "space_progression": "Macro bullet-time vertical drop inside a scrap bin -> exploded blueprint reconstruction into deep cluttered rooftop with FG chilli strings, MG man and cane, BG indigo sky -> flat clinical ward plane -> 12:1 hard sodium pool -> wide flat street with him small and receding -> tight absence on a parapet.",
+      "tone_progression": "12:1 sodium-on-scrap hook -> 5:1 cobalt/amber dependency -> 1.6:1 clinical bleach -> absolute silence at 12:1 -> 3:1 quiet grey-blue resolution."
     }
   },
   "scene_geography": [
+    {
+      "scene_id": "SCRAP_BIN_STREET_CORNER",
+      "bounds_xyz_m": [
+        5.0,
+        3.0,
+        5.0
+      ],
+      "key_light_direction_xyz": [
+        0.35,
+        0.9,
+        -0.24
+      ],
+      "line_of_action_xz": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "Municipal bin 1.05m, sodium pole 4.2m, kerb 0.14m, and the wet kerbstone joint lines at 0.5m intervals"
+    },
     {
       "scene_id": "ROOFTOP_COURTYARD_DUSK",
       "bounds_xyz_m": [
@@ -175,7 +244,7 @@
         0.0
       ],
       "allowed_camera_side": 1,
-      "scale_reference_object": "Enamel water pot 0.32m tall, iron stairhead 0.95m, parapet 0.78m, and the woman's 1.55m height at the far wall"
+      "scale_reference_object": "Enamel water pot 0.32m, iron stairhead 0.95m, parapet 0.78m, and the man's 1.68m standing height"
     },
     {
       "scene_id": "CHARITY_EYE_WARD",
@@ -196,95 +265,506 @@
         0.0
       ],
       "allowed_camera_side": 1,
-      "scale_reference_object": "Clinical bed 0.62m high, IV stand 1.7m, linen screen 1.8m"
-    },
-    {
-      "scene_id": "SCRAP_BIN_STREET_CORNER",
-      "bounds_xyz_m": [
-        5.0,
-        3.0,
-        5.0
-      ],
-      "key_light_direction_xyz": [
-        0.35,
-        0.9,
-        -0.24
-      ],
-      "line_of_action_xz": [
-        0.0,
-        0.0,
-        1.0,
-        0.0
-      ],
-      "allowed_camera_side": 1,
-      "scale_reference_object": "Municipal bin 1.05m, sodium pole 4.2m, kerb 0.14m"
+      "scale_reference_object": "Clinical bed 0.62m, IV stand 1.7m, linen screen 1.8m"
     }
   ],
+  "v14_singularity_contract": {
+    "wtf_moment_1": {
+      "window_s": [
+        0.0,
+        3.2
+      ],
+      "description": "Frame zero is the cane already mid-fall in bullet-time through sodium light, tumbling, with the amber filament the brightest object in frame. The audience has no context and cannot scroll.",
+      "systems": [
+        "evalSpeedRampDive",
+        "createCylindricalGodRayBeam",
+        "evalAnalyticSpring"
+      ]
+    },
+    "wtf_moment_2": {
+      "window_s": [
+        37.4,
+        42.6
+      ],
+      "climax_ratio": 0.78,
+      "description": "After the vacuum, the scrap bin's own metal reconstructs into a blueprint diagram that then reassembles the cane mid-air for one frame before dropping it again. Reality is rewound once, deliberately, and then the film refuses to undo what the man did.",
+      "systems": [
+        "enableBlueprintScanWaveOnMaterial",
+        "evaluateContinuousPortalJourney",
+        "evalSpeedRampDive"
+      ]
+    },
+    "vacuum_drop": {
+      "t0": 36.2,
+      "t1": 36.6,
+      "target_dbfs": -180,
+      "purpose": "Absolute digital silence immediately before the cane is released, so the strike on scrap metal is the first loud event in the film."
+    },
+    "cross_section_moment": {
+      "t0": 11.8,
+      "t1": 14.6,
+      "description": "The cane is sliced open along its length to reveal the chalk dust packed inside the hollow bamboo joints from ten thousand taps, and the split brass ferrule's wear pattern. The tool has a biography written inside it.",
+      "system": "enableSurgicalCrossSectionOnMaterial"
+    },
+    "blueprint_reconstruction": {
+      "t0": 7.0,
+      "t1": 10.4,
+      "description": "The scrap bin explodes into a glowing architectural wireframe and rebuilds the rooftop around the standing cane.",
+      "system": "enableBlueprintScanWaveOnMaterial"
+    },
+    "trajectory_ribbon": {
+      "t0": 17.0,
+      "t1": 24.5,
+      "description": "A glowing amber path traces the exact route his cane took across this rooftop in the last hour, showing every edge it saved him from.",
+      "system": "createInvestigativeTrajectoryRibbon"
+    },
+    "god_ray_beams": [
+      {
+        "scene_id": "SCRAP_BIN_STREET_CORNER",
+        "t0": 0.0,
+        "t1": 3.2,
+        "note": "Sodium pole shaft cutting the bullet-time fall"
+      },
+      {
+        "scene_id": "ROOFTOP_COURTYARD_DUSK",
+        "t0": 15.5,
+        "t1": 24.5,
+        "note": "Bare 40W bulb producing a hard dust shaft across the rooftop"
+      },
+      {
+        "scene_id": "SCRAP_BIN_STREET_CORNER",
+        "t0": 41.0,
+        "t1": 52.0,
+        "note": "Sodium pool isolating the discarded cane"
+      }
+    ],
+    "evidence_cards_3d": [
+      {
+        "t0": 20.4,
+        "t1": 22.6,
+        "content": "0.09 m — the width of the ledge his cane found",
+        "note": "Tilted 3D dossier card in Z-depth with a live highlighter sweep"
+      },
+      {
+        "t0": 26.8,
+        "t1": 28.4,
+        "content": "1 stick. 9 years. 0 thanks.",
+        "note": "Same diegetic card language returning as accusation"
+      }
+    ],
+    "portal_journeys": [
+      {
+        "t0": 33.0,
+        "t1": 35.4,
+        "from": "ward doorway",
+        "to": "scrap-bin street corner",
+        "note": "Mode 7 Z-Portal Match-Through on the doorway threshold"
+      },
+      {
+        "t0": 38.6,
+        "t1": 40.6,
+        "from": "bin interior looking up",
+        "to": "empty street wide",
+        "note": "Mode 8 35mm Film-Burn Whip"
+      }
+    ],
+    "speed_ramp_dives": [
+      {
+        "t0": 0.0,
+        "t1": 3.2,
+        "note": "0.38s bullet-time ramp on the falling cane"
+      },
+      {
+        "t0": 7.0,
+        "t1": 10.4,
+        "note": "0.34s dive from scrap macro into rooftop wide"
+      },
+      {
+        "t0": 29.6,
+        "t1": 31.6,
+        "note": "0.28s dive following the cane into the bin"
+      }
+    ],
+    "spring_kinematics": {
+      "zeta": 0.66,
+      "targets": [
+        "cane shaft recoil on each tap",
+        "his hand grip settling",
+        "the bin lid rocking after the drop",
+        "the chilli string sway"
+      ]
+    },
+    "human_ik": {
+      "actor": "loadV15PrestigeDesiActor — man, mid-50s, 1.68m",
+      "garments": "attachSkinnedCulturalGarments: cotton kurta, loose shalwar, Peshawari chappal, and a plain white cotton bandage wrap for the ward",
+      "poses": [
+        "poseCharacterStandingIK for rooftop and street",
+        "poseCharacterSeatedIK for the ward bed and the bin-side crouch"
+      ],
+      "life_layers": [
+        "applyProceduralHumanLife breathing at 0.24 Hz calm / 0.38 Hz distressed",
+        "solveHeadGazeWorld toward the cane in every dependency beat",
+        "overlapping action phase lag Hips -> Spine -> Neck -> Head"
+      ],
+      "audit_gate": "auditActorBiomechanicsWorld must return 0 violations on every human shot before master render"
+    },
+    "seam_transitions": [
+      {
+        "t0": 3.2,
+        "mode": 7,
+        "note": "Z-Portal: bullet-time cane fall -> rooftop past"
+      },
+      {
+        "t0": 10.4,
+        "mode": 8,
+        "note": "35mm film-burn whip out of the blueprint reconstruction"
+      },
+      {
+        "t0": 15.5,
+        "mode": 5,
+        "note": "Voronoi prism shatter entering the dependency beats"
+      },
+      {
+        "t0": 24.5,
+        "mode": 6,
+        "note": "Rain-droplet bokeh dissolve into the ward"
+      },
+      {
+        "t0": 33.0,
+        "mode": 7,
+        "note": "Z-Portal through the ward doorway into the street"
+      },
+      {
+        "t0": 41.0,
+        "mode": 8,
+        "note": "Film-burn whip back to the empty rooftop"
+      }
+    ],
+    "typography": {
+      "system": "drawGodV2KineticTypography",
+      "rules": "Syllable-locked, depth-occluded, zero rectangular UI boxes, zero word duplication with 3D set dressing, uScopeCrop = 0.0",
+      "moments": [
+        {
+          "t0": 12.2,
+          "t1": 14.2,
+          "words": "IT NEVER ASKED"
+        },
+        {
+          "t0": 26.9,
+          "t1": 28.2,
+          "words": "NINE YEARS"
+        },
+        {
+          "t0": 44.0,
+          "t1": 46.4,
+          "words": "AND IT IS NOT ANGRY"
+        }
+      ]
+    },
+    "composer": "createGodV2CinemaComposer — RGBA16F Half-Float HDR + GTAO + SSS/Sheen, uScopeCrop = 0.0"
+  },
   "shots": [
     {
       "id": "S01",
-      "beat_id": "B1_CASTE_THE_INVISIBLE_ROOM",
-      "scene_id": "ROOFTOP_COURTYARD_DUSK",
+      "beat_id": "B1_IMPOSSIBLE_FALLING_CANE",
+      "scene_id": "SCRAP_BIN_STREET_CORNER",
       "t0": 0.0,
-      "t1": 3.0,
-      "subject_id": "rooftop_parapet_edge",
-      "subject_width_m": 2.6,
-      "shot_size": "WS",
-      "camera_angle": "high_angle",
+      "t1": 3.2,
+      "subject_id": "cane_mid_fall_bullet_time",
+      "subject_width_m": 0.85,
+      "shot_size": "CU",
+      "camera_angle": "low_angle",
       "camera_pos_xyz": [
-        -2.054,
-        2.386,
-        3.045
+        0.28,
+        0.52,
+        0.74
       ],
       "look_at_xyz": [
-        0.3,
-        0.35,
-        -0.2
+        0.0,
+        0.7,
+        -0.1
       ],
       "lens_mm_equiv": 28,
+      "dof_mode": "shallow",
+      "move": "pedestal_vertical",
+      "ease": "easeInQuart",
+      "motivation": "REVEAL",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Frame zero: the cane already tumbling in bullet-time through the sodium beam, amber filament brightest object in frame, no context given at all.",
+      "reason": "Opening mid-event with the object as the only lit thing creates an unanswerable cognitive question in the first 200ms, which is the only reliable scroll-stop there is.",
+      "layers_fg_mg_bg": {
+        "fg": "Twisted scrap rod silhouette crossing the lower left",
+        "mg": "The cane tumbling, amber filament catching the beam",
+        "bg": "Sodium pole shaft and wet asphalt bokeh"
+      },
+      "start_frame_desc": "Bullet-time macro-low of the cane mid-tumble, shaft diagonal, ferrule leading, sodium beam cutting the frame.",
+      "end_frame_desc": "Camera has tracked down with the fall and the cane is nearly in contact with a bent sheet, motion smear on the trailing tip.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.38
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.6
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": "Rejected opening on the man, or on a rooftop establishing shot, because context kills the question and the question is the hook.",
+      "deliberate_eye_trace_shock": true
+    },
+    {
+      "id": "S02",
+      "beat_id": "B1_IMPOSSIBLE_FALLING_CANE",
+      "scene_id": "SCRAP_BIN_STREET_CORNER",
+      "t0": 3.2,
+      "t1": 5.8,
+      "subject_id": "impact_moment_and_dust",
+      "subject_width_m": 0.7,
+      "shot_size": "MACRO",
+      "camera_angle": "low_angle",
+      "camera_pos_xyz": [
+        0.14,
+        0.6,
+        0.46
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "shallow",
+      "move": "probe_macro_glide",
+      "ease": "easeInOutCubic",
+      "motivation": "REVEAL",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "The impact lands and the film cuts to a 0.9s hole of true digital silence, then the dust lifts off the cane's own chalk and hangs in the beam.",
+      "reason": "A macro glide through the settling dust keeps the frame alive during the silence without giving the audience a sound to hide behind.",
+      "layers_fg_mg_bg": {
+        "fg": "Dust grains thick and out of focus at the lens",
+        "mg": "Cane lying across bent sheet metal, chalk dust lifting from its shaft",
+        "bg": "Dark bin interior with one sodium glint"
+      },
+      "start_frame_desc": "Macro on the shaft at the instant of contact, chalk dust just beginning to shear off.",
+      "end_frame_desc": "Glided 10cm along the shaft as the dust cloud opens and the amber filament reads through it.",
+      "eye_trace_start_xy": [
+        0.48,
+        0.62
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "RHYTHM_10",
+      "rejected_alternative": "Rejected a wide of the bin at impact, because scale would turn a death into an event."
+    },
+    {
+      "id": "S03",
+      "beat_id": "B1_IMPOSSIBLE_FALLING_CANE",
+      "scene_id": "SCRAP_BIN_STREET_CORNER",
+      "t0": 5.8,
+      "t1": 7.0,
+      "subject_id": "cane_at_rest_first_read",
+      "subject_width_m": 0.6,
+      "shot_size": "ECU",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        0.1,
+        0.64,
+        0.34
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.64,
+        0.0
+      ],
+      "lens_mm_equiv": 85,
       "dof_mode": "moderate",
       "move": "static",
       "motivation": "ORIENT",
       "held_stillness_beat": true,
-      "dramatic_purpose": "Open on the drop he cannot see: parapet edge and open stairwell framed with him still out of shot, so the audience is afraid before he arrives.",
-      "reason": "A still 28mm high angle lets the viewer measure the fall distance first; the fear is installed before any character can distract from it.",
+      "dramatic_purpose": "First clear read of the object that opened the film: worn bamboo, brass ferrule, one continuous amber line, lying in rubbish.",
+      "reason": "A held ECU after the silence lets the audience actually look at what they were shown before the film explains anything.",
       "layers_fg_mg_bg": {
-        "fg": "Drying chilli string crossing the lower third",
-        "mg": "Terracotta parapet lip and open iron stairhead",
-        "bg": "Cobalt indigo sky over the far block's water tanks"
+        "fg": "Rust flake on the near sheet edge",
+        "mg": "Brass ferrule and the amber filament in full detail",
+        "bg": "Total darkness"
       },
-      "start_frame_desc": "Wide high angle over an empty rooftop with the parapet edge hard against the right margin and the stairwell void bottom-left.",
-      "end_frame_desc": "Identical wide frame, still empty, holding long enough that the viewer starts looking for the danger.",
+      "start_frame_desc": "ECU on the brass ferrule, the amber filament running out of frame toward the upper left.",
+      "end_frame_desc": "Identical framing held still, one dust grain sliding off the ferrule's rim.",
       "eye_trace_start_xy": [
-        0.52,
-        0.46
+        0.5,
+        0.5
       ],
       "eye_trace_end_xy": [
-        0.52,
-        0.46
+        0.5,
+        0.5
       ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "EMOTION_51",
-      "rejected_alternative": "Rejected opening on his face, because a face tells the audience what to feel; an empty ledge makes them feel it themselves."
+      "rejected_alternative": "Rejected a music swell here, because the object earns its introduction by being shown in silence, not by being scored."
     },
     {
-      "id": "S02",
-      "beat_id": "B1_CASTE_THE_INVISIBLE_ROOM",
+      "id": "S04",
+      "beat_id": "B2_BLUEPRINT_RECONSTRUCTION",
+      "scene_id": "SCRAP_BIN_STREET_CORNER",
+      "t0": 7.0,
+      "t1": 10.4,
+      "subject_id": "scrap_bin_blueprint_explosion",
+      "subject_width_m": 3.4,
+      "shot_size": "WS",
+      "camera_angle": "high_angle",
+      "camera_pos_xyz": [
+        -3.041,
+        3.327,
+        3.826
+      ],
+      "look_at_xyz": [
+        0.1,
+        0.3,
+        -0.2
+      ],
+      "lens_mm_equiv": 28,
+      "dof_mode": "deep",
+      "move": "pull_out",
+      "ease": "easeOutQuart",
+      "motivation": "WITHDRAW",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "WTF#1 payoff: the bin's own metal explodes into a glowing architectural blueprint and reassembles itself as the rooftop where the cane still stands.",
+      "reason": "Blueprint-to-reality materialisation is the only transition that lets the film travel in space and in time in one continuous move, so the audience is relocated rather than cut away from.",
+      "layers_fg_mg_bg": {
+        "fg": "Kerb and puddle holding the sodium reflection, sharp",
+        "mg": "Scrap bin detonating into wireframe panels and reassembling as a rooftop",
+        "bg": "Deep indigo sky and the far block's water tanks"
+      },
+      "start_frame_desc": "Wide high angle on the bin, the first blueprint panels already peeling outward with sharp glowing edges.",
+      "end_frame_desc": "Pulled back and up as the wireframe has resolved into a full rooftop courtyard with the cane standing whole in the centre.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.44
+      ],
+      "cut_in_type": "GPU_SEAM_MODE_8",
+      "murch_cut_driver": "STORY_23",
+      "rejected_alternative": "Rejected a plain dissolve between the two locations, because a dissolve admits the two places are unrelated and they are the same story.",
+      "deliberate_eye_trace_shock": true
+    },
+    {
+      "id": "S05",
+      "beat_id": "B2_BLUEPRINT_RECONSTRUCTION",
       "scene_id": "ROOFTOP_COURTYARD_DUSK",
-      "t0": 3.0,
-      "t1": 5.2,
-      "subject_id": "cane_tip_and_brass_ferrule",
-      "subject_width_m": 0.34,
+      "t0": 10.4,
+      "t1": 12.6,
+      "subject_id": "cane_standing_whole_parapet",
+      "subject_width_m": 1.15,
+      "shot_size": "MS",
+      "camera_angle": "low_angle",
+      "camera_pos_xyz": [
+        -1.496,
+        0.598,
+        2.248
+      ],
+      "look_at_xyz": [
+        0.06,
+        0.92,
+        -0.14
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "moderate",
+      "move": "push_in",
+      "ease": "easeInOutCubic",
+      "motivation": "APPROACH",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "The cane stands whole against the parapet, chalk shape beneath it, and the audience realises this is where it lived before the film began.",
+      "reason": "Approaching the resting object rather than the man makes the audience arrive at a home rather than a scene.",
+      "layers_fg_mg_bg": {
+        "fg": "Chilli string crossing the lower third",
+        "mg": "The cane leaning on the parapet, amber filament whole and warm",
+        "bg": "Indigo sky and the far block's water tanks"
+      },
+      "start_frame_desc": "Low medium with the cane full length against the parapet, its own dust shadow already beneath it.",
+      "end_frame_desc": "Pushed in so the cane fills the vertical frame, the bare bulb now blooming behind its top third.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.44
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.4
+      ],
+      "cut_in_type": "GPU_SEAM_MODE_8",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": "Rejected introducing the man here, because the object must own the frame it was rebuilt inside."
+    },
+    {
+      "id": "S06",
+      "beat_id": "B2_BLUEPRINT_RECONSTRUCTION",
+      "scene_id": "ROOFTOP_COURTYARD_DUSK",
+      "t0": 12.6,
+      "t1": 15.5,
+      "subject_id": "man_enters_cane_in_hand",
+      "subject_width_m": 1.0,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        -1.24,
+        0.88,
+        2.06
+      ],
+      "look_at_xyz": [
+        0.04,
+        1.02,
+        -0.18
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "moderate",
+      "move": "tracking_follow",
+      "ease": "linear",
+      "motivation": "FOLLOW",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "He walks into frame, takes the cane without looking at it, and the way his hand finds it without his eyes is the whole dependency stated in one gesture.",
+      "reason": "Following him laterally as he collects the cane lets the hand's blind accuracy be the evidence, with no dialogue needed.",
+      "layers_fg_mg_bg": {
+        "fg": "Iron stairhead rail dark in the near left",
+        "mg": "Man collecting the cane in one unbroken motion",
+        "bg": "Bare bulb, indigo sky, chilli strings"
+      },
+      "start_frame_desc": "Medium eye-level as he enters from the left, hand already rising toward the cane's balance point.",
+      "end_frame_desc": "Tracked right as his hand has closed on the grip and the cane is already angled forward for the first tap.",
+      "eye_trace_start_xy": [
+        0.42,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.54,
+        0.44
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "STORY_23",
+      "rejected_alternative": "Rejected a close-up of his face on entry, because his face is not the information here, his hand is."
+    },
+    {
+      "id": "S07",
+      "beat_id": "B3_THE_STICK_THAT_KNOWS",
+      "scene_id": "ROOFTOP_COURTYARD_DUSK",
+      "t0": 15.5,
+      "t1": 17.8,
+      "subject_id": "cane_tip_tapping_sequence",
+      "subject_width_m": 0.6,
       "shot_size": "MACRO",
       "camera_angle": "low_angle",
       "camera_pos_xyz": [
-        -0.3,
-        0.16,
-        0.72
+        -0.34,
+        0.2,
+        0.86
       ],
       "look_at_xyz": [
         0.02,
-        0.05,
+        0.06,
         0.1
       ],
       "lens_mm_equiv": 85,
@@ -293,202 +773,154 @@
       "ease": "easeInOutCubic",
       "motivation": "REVEAL",
       "held_stillness_beat": false,
-      "dramatic_purpose": "Ground-level macro on the brass ferrule striking dust: establish the amber filament motif and make the tap the loudest thing in the film.",
-      "reason": "At 0.16m height an 85mm macro turns a stick tip into a creature with a face, which is exactly the empathy the ending needs to weaponise.",
+      "dramatic_purpose": "Four taps in sequence at ground level, each one answered by a different surface: cement, grate, wet patch, stair lip.",
+      "reason": "A macro glide across four surfaces in 2.3s is a micro-dopamine pulse that also teaches the audience how the tool thinks.",
       "layers_fg_mg_bg": {
-        "fg": "Out-of-focus dust grains lifting off the cement",
-        "mg": "Brass ferrule and the amber-lit lower 30cm of the cane",
-        "bg": "Bare bulb flex and a blurred pot foot"
+        "fg": "Dust lifting at each strike point",
+        "mg": "Brass ferrule hitting cement, grate, wet patch, stair lip",
+        "bg": "Blurred pot foot and bulb flex"
       },
-      "start_frame_desc": "Extreme macro of the ferrule touching down, dust just beginning to lift, amber filament glowing along the cane's grain.",
-      "end_frame_desc": "Macro has glided 12cm forward as the ferrule lifts away, revealing the chalk scratch it left on the cement.",
+      "start_frame_desc": "Macro at the ferrule's first contact with cement, dust just starting to lift.",
+      "end_frame_desc": "Glided 20cm right to the fourth tap on the stair lip, the ferrule stopping dead and rotating five degrees.",
       "eye_trace_start_xy": [
-        0.5,
-        0.52
+        0.44,
+        0.54
       ],
       "eye_trace_end_xy": [
-        0.48,
-        0.5
+        0.56,
+        0.54
       ],
-      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "cut_in_type": "GPU_SEAM_MODE_5",
       "murch_cut_driver": "RHYTHM_10",
-      "rejected_alternative": "Rejected a full-body introduction shot, because the audience must meet the cane before they meet the man."
+      "rejected_alternative": "Rejected a single long tracking shot of the tapping, because four distinct surfaces in four distinct beats is what makes the tool legible."
     },
     {
-      "id": "S03",
-      "beat_id": "B1_CASTE_THE_INVISIBLE_ROOM",
+      "id": "S08",
+      "beat_id": "B3_THE_STICK_THAT_KNOWS",
       "scene_id": "ROOFTOP_COURTYARD_DUSK",
-      "t0": 5.2,
-      "t1": 7.0,
-      "subject_id": "man_and_cane_silhouette",
-      "subject_width_m": 0.9,
-      "shot_size": "MS",
-      "camera_angle": "low_angle",
-      "camera_pos_xyz": [
-        -1.137,
-        0.569,
-        1.759
-      ],
-      "look_at_xyz": [
-        0.05,
-        0.85,
-        -0.1
-      ],
-      "lens_mm_equiv": 40,
-      "dof_mode": "moderate",
-      "move": "static",
-      "motivation": "ORIENT",
-      "held_stillness_beat": true,
-      "dramatic_purpose": "First full read of the man: he crosses the frame unsupported-looking, cane held loosely, and we understand he is not afraid because he does not know.",
-      "reason": "A low 40mm holds him against the indigo sky so his blindness reads in silhouette, not performance.",
-      "layers_fg_mg_bg": {
-        "fg": "Parapet lip dark along the bottom edge",
-        "mg": "Man with the cane and the amber filament",
-        "bg": "Deep indigo sky and the flat rooftop of the next building"
-      },
-      "start_frame_desc": "Medium low angle of him mid-step, cane angled forward, head slightly turned as if listening to the sky.",
-      "end_frame_desc": "Same frame, unmoved, his weight settled onto the front foot, cane planted, the ledge still one pace away.",
-      "eye_trace_start_xy": [
-        0.5,
-        0.44
-      ],
-      "eye_trace_end_xy": [
-        0.5,
-        0.44
-      ],
-      "cut_in_type": "HARD_CUT_ON_ACTION",
-      "murch_cut_driver": "STORY_23",
-      "rejected_alternative": "Rejected a close-up of his eyes here, because the story only works if the audience watches his whole body trust an object."
-    },
-    {
-      "id": "S04",
-      "beat_id": "B1_CASTE_THE_INVISIBLE_ROOM",
-      "scene_id": "ROOFTOP_COURTYARD_DUSK",
-      "t0": 7.0,
-      "t1": 9.4,
-      "subject_id": "parapet_drop_and_his_foot",
-      "subject_width_m": 2.2,
+      "t0": 17.8,
+      "t1": 20.4,
+      "subject_id": "trajectory_ribbon_across_rooftop",
+      "subject_width_m": 2.8,
       "shot_size": "WS",
       "camera_angle": "high_angle",
       "camera_pos_xyz": [
-        -1.749,
-        3.096,
-        1.498
-      ],
-      "look_at_xyz": [
-        0.25,
-        0.2,
-        0.05
-      ],
-      "lens_mm_equiv": 28,
-      "dof_mode": "deep",
-      "move": "pedestal_vertical",
-      "ease": "easeOutQuart",
-      "motivation": "REVEAL",
-      "held_stillness_beat": false,
-      "dramatic_purpose": "Deliver the see-hide payoff: crane down from above to find his right foot landing four inches from the parapet drop.",
-      "reason": "A vertical pedestal starting above him denies the viewer the ground, so the reveal of how close he stands lands as a physical shock.",
-      "layers_fg_mg_bg": {
-        "fg": "Chalk dust texture on the near parapet cap",
-        "mg": "His shoe sole and the cane ferrule bracketing the edge",
-        "bg": "Alley four floors down with one lit window"
-      },
-      "start_frame_desc": "High angle looking almost straight down, his shoulders only, the drop not yet in frame.",
-      "end_frame_desc": "Camera has dropped to reveal the parapet line and his foot landing four inches inside it, cane holding the edge.",
-      "eye_trace_start_xy": [
-        0.5,
-        0.34
-      ],
-      "eye_trace_end_xy": [
-        0.44,
-        0.62
-      ],
-      "cut_in_type": "HARD_CUT_ON_ACTION",
-      "murch_cut_driver": "EMOTION_51",
-      "rejected_alternative": "Rejected a slow push-in on the ledge, because vertical descent mirrors the fall he is avoiding.",
-      "deliberate_eye_trace_shock": true
-    },
-    {
-      "id": "S05",
-      "beat_id": "B2_THE_STICK_THAT_KNOWS",
-      "scene_id": "ROOFTOP_COURTYARD_DUSK",
-      "t0": 9.4,
-      "t1": 11.8,
-      "subject_id": "cane_shaft_full_length",
-      "subject_width_m": 1.15,
-      "shot_size": "CU",
-      "camera_angle": "low_angle",
-      "camera_pos_xyz": [
-        -0.6,
-        0.24,
-        0.86
+        -2.817,
+        2.649,
+        3.011
       ],
       "look_at_xyz": [
         0.1,
-        0.42,
-        -0.12
+        0.34,
+        -0.16
       ],
-      "lens_mm_equiv": 85,
-      "dof_mode": "shallow",
-      "move": "tracking_follow",
-      "ease": "linear",
-      "motivation": "FOLLOW",
+      "lens_mm_equiv": 28,
+      "dof_mode": "deep",
+      "move": "crane_arc",
+      "ease": "easeInOutCubic",
+      "motivation": "REVEAL",
       "held_stillness_beat": false,
-      "dramatic_purpose": "The cane scrapes a stairwell lip and stops dead; his hand takes the information and his body pivots before his face reacts.",
-      "reason": "Tracking the cane rather than the man makes the object the protagonist of the sentence.",
+      "dramatic_purpose": "A glowing amber ribbon traces the exact route his cane has taken across this rooftop, showing three places where the ledge would have taken him.",
+      "reason": "The ribbon converts an abstract fact into a drawn line, and a drawn line is the fastest way to make an audience understand a space.",
       "layers_fg_mg_bg": {
-        "fg": "Foreground stair rail blurred by shallow depth",
-        "mg": "Cane shaft and the hand gripping at its balance point",
-        "bg": "Bare bulb bloom against indigo"
+        "fg": "Parapet cap with the ribbon passing under it",
+        "mg": "Amber trajectory ribbon knotting around three near-edges with the man walking its line",
+        "bg": "Indigo sky and the water tanks"
       },
-      "start_frame_desc": "Close low angle with the amber cane shaft filling the frame diagonally, ferrule finding the stair lip.",
-      "end_frame_desc": "The cane has stopped and rotated ten degrees as his body turns with it, the shaft now vertical against the sky.",
+      "start_frame_desc": "High wide with the ribbon just igniting at his first footprint, the whole route still invisible.",
+      "end_frame_desc": "Crane arced 25 degrees as the ribbon has drawn its full route and now pulses past three separate ledge points.",
       "eye_trace_start_xy": [
-        0.46,
-        0.56
+        0.44,
+        0.52
       ],
       "eye_trace_end_xy": [
         0.52,
-        0.44
+        0.48
       ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
-      "murch_cut_driver": "RHYTHM_10",
-      "rejected_alternative": "Rejected a reverse over his shoulder, because the information must arrive through the object, not through his reaction."
+      "murch_cut_driver": "STORY_23",
+      "rejected_alternative": "Rejected a top-down diagram, because the ribbon must exist inside the same air he is breathing."
     },
     {
-      "id": "S06",
-      "beat_id": "B2_THE_STICK_THAT_KNOWS",
+      "id": "S09",
+      "beat_id": "B3_THE_STICK_THAT_KNOWS",
       "scene_id": "ROOFTOP_COURTYARD_DUSK",
-      "t0": 11.8,
-      "t1": 13.6,
-      "subject_id": "cane_hand_grip",
-      "subject_width_m": 0.22,
+      "t0": 20.4,
+      "t1": 22.6,
+      "subject_id": "ledge_micro_and_evidence_card",
+      "subject_width_m": 0.3,
       "shot_size": "ECU",
-      "camera_angle": "eye_level",
+      "camera_angle": "high_angle",
       "camera_pos_xyz": [
-        0.34,
-        1.02,
-        0.62
+        -0.1,
+        1.06,
+        0.52
       ],
       "look_at_xyz": [
         0.06,
-        0.94,
-        0.02
+        0.78,
+        -0.04
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "ORIENT",
+      "held_stillness_beat": true,
+      "dramatic_purpose": "See-hide payoff: his right foot lands four inches inside the parapet while a tilted 3D evidence card reads the exact measurement.",
+      "reason": "Putting the number in the world instead of on the world keeps the film diegetic while still delivering the shock of the measurement.",
+      "layers_fg_mg_bg": {
+        "fg": "Chalk dust texture on the parapet cap",
+        "mg": "His shoe sole bracketed by the parapet edge and the cane ferrule",
+        "bg": "Alley four floors down with one lit window"
+      },
+      "start_frame_desc": "ECU on the parapet cap with his toe just entering frame, the evidence card not yet tilted into view.",
+      "end_frame_desc": "Identical framing held as the card has settled at 18 degrees in Z-depth reading 0.09 M and its highlighter sweep has crossed it.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.56
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.44
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": "Rejected a subtitle or a floating HUD, because a 3D card in the same air as his foot cannot be dismissed as graphics."
+    },
+    {
+      "id": "S10",
+      "beat_id": "B3_THE_STICK_THAT_KNOWS",
+      "scene_id": "ROOFTOP_COURTYARD_DUSK",
+      "t0": 22.6,
+      "t1": 24.5,
+      "subject_id": "cane_cross_section_interior",
+      "subject_width_m": 0.7,
+      "shot_size": "MACRO",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        0.1,
+        0.88,
+        0.34
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.88,
+        0.0
       ],
       "lens_mm_equiv": 85,
       "dof_mode": "shallow",
       "move": "static",
       "motivation": "REVEAL",
       "held_stillness_beat": true,
-      "dramatic_purpose": "Extreme close on the fist and the worn grip: skin has polished the bamboo to a shine over years, and that shine is the evidence of dependency.",
-      "reason": "Only an ECU can show wear as biography; the polished grip is the film's proof that this object earned its place.",
+      "dramatic_purpose": "The cane is sliced open along its length: chalk dust packed inside the hollow bamboo joints from ten thousand taps, and a worn brass ferrule core polished to a mirror by the road.",
+      "reason": "A cross-section is the only frame that shows the tool has been writing a diary the whole time, and the diary is made of the ground.",
       "layers_fg_mg_bg": {
-        "fg": "Thumb pad pressed into the worn groove",
-        "mg": "Polished bamboo grip and the amber filament",
-        "bg": "Defocused linen sleeve and indigo air"
+        "fg": "Cut bamboo wall, fibrous and pale",
+        "mg": "Chalk dust packed in the joint cavity and the polished ferrule core",
+        "bg": "Indigo air with one sodium glint"
       },
-      "start_frame_desc": "Extreme close, hand closed around the grip, the shine along the worn groove catching the bulb.",
-      "end_frame_desc": "Identical framing held still, only a single tendon in his wrist relaxing as the decision to step is made.",
+      "start_frame_desc": "Macro on the closed cane shaft, a single glowing section plane crossing it.",
+      "end_frame_desc": "Identical framing with the section opened, interior chalk dust visible and the ferrule core shining.",
       "eye_trace_start_xy": [
         0.5,
         0.5
@@ -497,28 +929,28 @@
         0.5,
         0.5
       ],
-      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "cut_in_type": "GPU_SEAM_MODE_5",
       "murch_cut_driver": "STORY_23",
-      "rejected_alternative": "Rejected a voiceover describing the wear, because the audience can read a polished groove faster than any sentence."
+      "rejected_alternative": "Rejected an X-ray silhouette, because translucent X-ray would make it a scan; a physical section makes it an autopsy."
     },
     {
-      "id": "S07",
-      "beat_id": "B2_THE_STICK_THAT_KNOWS",
+      "id": "S11",
+      "beat_id": "B3_THE_STICK_THAT_KNOWS",
       "scene_id": "ROOFTOP_COURTYARD_DUSK",
-      "t0": 13.6,
-      "t1": 15.5,
-      "subject_id": "his_face_and_the_bulb",
+      "t0": 24.5,
+      "t1": 26.4,
+      "subject_id": "his_face_bulb_trust",
       "subject_width_m": 0.3,
       "shot_size": "CU",
       "camera_angle": "low_angle",
       "camera_pos_xyz": [
-        0.52,
-        1.28,
-        0.74
+        0.62,
+        1.3,
+        0.9
       ],
       "look_at_xyz": [
         0.0,
-        1.46,
+        1.48,
         0.0
       ],
       "lens_mm_equiv": 75,
@@ -527,15 +959,15 @@
       "ease": "easeInOutCubic",
       "motivation": "APPROACH",
       "held_stillness_beat": false,
-      "dramatic_purpose": "First real look at his face lit by the bare bulb, unfocused eyes turned slightly past the lens, and a small unguarded smile of trust.",
-      "reason": "Approaching him from below the eye line with the practical bulb behind his shoulder keeps his blindness in the highlights rather than the performance.",
+      "dramatic_purpose": "His face above the cane, unfocused eyes turned a few degrees past the lens, and a small entirely unguarded smile of trust.",
+      "reason": "Approaching from below his eye line with the bulb behind his shoulder keeps his blindness in the highlights rather than in a performance.",
       "layers_fg_mg_bg": {
-        "fg": "Edge of the iron stairhead, dark",
+        "fg": "Cane top crossing the frame's lower edge",
         "mg": "His face and unfocused eyes in warm bulb light",
         "bg": "Indigo sky and the bulb's filament bloom"
       },
-      "start_frame_desc": "Close low angle, his face half in warm bulb light, eyes directed a few degrees past camera.",
-      "end_frame_desc": "Pushed 15cm closer, the smile settled, the bulb flare now grazing the frame's upper corner.",
+      "start_frame_desc": "Low close with his face half warm half indigo, eyes aimed slightly past camera.",
+      "end_frame_desc": "Pushed 12cm closer, the smile settled, bulb flare now grazing the upper corner.",
       "eye_trace_start_xy": [
         0.5,
         0.42
@@ -546,14 +978,14 @@
       ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "EMOTION_51",
-      "rejected_alternative": "Rejected a two-shot with the woman, because her presence here would explain the stakes instead of letting the smile do it."
+      "rejected_alternative": "Rejected a two-shot with another person, because explaining his dependency removes the need for the audience to feel it."
     },
     {
-      "id": "S08",
-      "beat_id": "B3_THE_CLINICAL_HOPE",
+      "id": "S12",
+      "beat_id": "B4_CLINICAL_HOPE",
       "scene_id": "CHARITY_EYE_WARD",
-      "t0": 15.5,
-      "t1": 18.2,
+      "t0": 26.4,
+      "t1": 28.8,
       "subject_id": "bandage_coming_away",
       "subject_width_m": 0.42,
       "shot_size": "CU",
@@ -573,15 +1005,15 @@
       "move": "static",
       "motivation": "ORIENT",
       "held_stillness_beat": true,
-      "dramatic_purpose": "Hard cut to clinical white: gauze unwinding from his eyes, the amber accent almost absent from the frame for the first time.",
-      "reason": "Removing the amber from the ward is the palette telling the audience the cane has already lost its job.",
+      "dramatic_purpose": "Hard cut to clinical white: gauze unwinding from his eyes, the amber accent almost absent from frame for the first time in the film.",
+      "reason": "Removing the amber from the ward is the palette stating that the cane has already lost its job, before he has admitted it.",
       "layers_fg_mg_bg": {
-        "fg": "Nurse's gloved fingers at the frame's lower edge",
+        "fg": "Gloved fingers at the frame's lower edge",
         "mg": "Gauze spiral coming free of his temple",
-        "bg": "Cream tile wall and the scialytic lamp's soft falloff"
+        "bg": "Cream tile and the scialytic lamp's soft falloff"
       },
-      "start_frame_desc": "Close high angle on the gauze spiral, two turns still to go, clinical white dominating.",
-      "end_frame_desc": "Same frame with the gauze clear of both eyes, his lids still closed, lashes catching the lamp.",
+      "start_frame_desc": "Close high angle on the gauze spiral, two turns remaining, clinical white dominating.",
+      "end_frame_desc": "Same frame with the gauze clear of both eyes, lids still closed, lashes catching the lamp.",
       "eye_trace_start_xy": [
         0.5,
         0.4
@@ -590,24 +1022,24 @@
         0.5,
         0.46
       ],
-      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "cut_in_type": "GPU_SEAM_MODE_6",
       "murch_cut_driver": "STORY_23",
-      "rejected_alternative": "Rejected showing the surgeon's face, because a named authority would steal ownership of the moment."
+      "rejected_alternative": "Rejected showing a surgeon's face, because a named authority would take ownership of a moment that belongs to the man."
     },
     {
-      "id": "S09",
-      "beat_id": "B3_THE_CLINICAL_HOPE",
+      "id": "S13",
+      "beat_id": "B4_CLINICAL_HOPE",
       "scene_id": "CHARITY_EYE_WARD",
-      "t0": 18.2,
-      "t1": 20.4,
-      "subject_id": "cane_against_ward_wall",
+      "t0": 28.8,
+      "t1": 31.0,
+      "subject_id": "cane_forgotten_against_wall",
       "subject_width_m": 1.1,
       "shot_size": "MS",
       "camera_angle": "eye_level",
       "camera_pos_xyz": [
-        0.962,
-        1.363,
-        2.304
+        1.093,
+        1.276,
+        2.3
       ],
       "look_at_xyz": [
         0.1,
@@ -619,15 +1051,15 @@
       "move": "static",
       "motivation": "ORIENT",
       "held_stillness_beat": true,
-      "dramatic_purpose": "The cane leans forgotten against the ward wall, out of frame behind the bed, the amber filament catching nothing.",
-      "reason": "Holding a static frame on the object nobody is looking at is the see-hide move: the audience notices it and he never will.",
+      "dramatic_purpose": "The cane leans forgotten against the ward wall, its amber filament catching nothing, and nobody in the film looks at it.",
+      "reason": "Holding a static frame on the object nobody is looking at is the see-hide move that sets up the betrayal without foreshadowing it loudly.",
       "layers_fg_mg_bg": {
         "fg": "IV stand pole crossing the left edge",
-        "mg": "Cane leaning against cream tile, brass ferrule lifting off the floor",
+        "mg": "Cane leaning on cream tile, ferrule lifted off the floor",
         "bg": "Linen screen and the bed's blurred head rail"
       },
-      "start_frame_desc": "Medium eye-level frame with the cane leaning alone, the amber filament dull against cream tile.",
-      "end_frame_desc": "Identical still frame, the cane unmoved, only the linen screen breathing slightly behind it.",
+      "start_frame_desc": "Medium eye-level with the cane leaning alone, amber dull against cream tile.",
+      "end_frame_desc": "Identical still frame, cane unmoved, linen screen breathing slightly behind it.",
       "eye_trace_start_xy": [
         0.44,
         0.48
@@ -638,15 +1070,15 @@
       ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "EMOTION_51",
-      "rejected_alternative": "Rejected a close-up on the cane's tip here, because medium distance is what being forgotten actually looks like."
+      "rejected_alternative": "Rejected a close-up on the cane's tip, because medium distance is what being forgotten actually looks like."
     },
     {
-      "id": "S10",
-      "beat_id": "B3_THE_CLINICAL_HOPE",
+      "id": "S14",
+      "beat_id": "B4_CLINICAL_HOPE",
       "scene_id": "CHARITY_EYE_WARD",
-      "t0": 20.4,
-      "t1": 22.2,
-      "subject_id": "eyes_opening",
+      "t0": 31.0,
+      "t1": 33.0,
+      "subject_id": "pupil_focusing",
       "subject_width_m": 0.16,
       "shot_size": "MACRO",
       "camera_angle": "eye_level",
@@ -666,15 +1098,15 @@
       "ease": "easeOutQuart",
       "motivation": "APPROACH",
       "held_stillness_beat": false,
-      "dramatic_purpose": "His eyes open and focus, pupil constricting to the lamp, the first genuine sight in the film.",
-      "reason": "A macro push into the pupil is the only frame where the audience can watch focus being assembled rather than performed.",
+      "dramatic_purpose": "His eyes open and the pupil draws down onto the scialytic lamp, assembling focus for the first time in nine years.",
+      "reason": "A macro push into the pupil is the only frame where the audience can watch focus being built rather than performed.",
       "layers_fg_mg_bg": {
-        "fg": "Eyelash line hard along the frame's top edge",
-        "mg": "Iris with the scialytic lamp's reflection resolving in it",
+        "fg": "Eyelash line hard along the top edge",
+        "mg": "Iris with the lamp's reflection resolving inside it",
         "bg": "Soft cream falloff with no detail"
       },
-      "start_frame_desc": "Macro with lids barely parted, iris dark and dilated.",
-      "end_frame_desc": "Pushed in as the iris draws down to a crisp ring around the lamp's reflected square.",
+      "start_frame_desc": "Macro with lids barely parted, iris dark and fully dilated.",
+      "end_frame_desc": "Pushed in as the iris has drawn to a crisp ring around the lamp's reflected square.",
       "eye_trace_start_xy": [
         0.5,
         0.5
@@ -688,66 +1120,19 @@
       "rejected_alternative": "Rejected an operating-theatre wide, because scale would make the miracle abstract."
     },
     {
-      "id": "S11",
-      "beat_id": "B3_THE_CLINICAL_HOPE",
+      "id": "S15",
+      "beat_id": "B5_VACUUM_AND_BETRAYAL",
       "scene_id": "CHARITY_EYE_WARD",
-      "t0": 22.2,
-      "t1": 24.5,
-      "subject_id": "his_face_first_sight",
-      "subject_width_m": 0.3,
-      "shot_size": "CU",
-      "camera_angle": "eye_level",
-      "camera_pos_xyz": [
-        0.18,
-        1.24,
-        0.76
-      ],
-      "look_at_xyz": [
-        0.0,
-        1.26,
-        0.0
-      ],
-      "lens_mm_equiv": 75,
-      "dof_mode": "shallow",
-      "move": "push_in",
-      "ease": "easeInOutCubic",
-      "motivation": "APPROACH",
-      "held_stillness_beat": false,
-      "dramatic_purpose": "His face reorganises around the fact of seeing: the eyes move before the mouth does, tracking the room for the first time.",
-      "reason": "Pushing in while his eyes search creates the sensation of a lens being pointed at the world by someone who has never used one.",
-      "layers_fg_mg_bg": {
-        "fg": "The nurse's shoulder soft at frame left",
-        "mg": "His face, both eyes now clearly aimed and moving",
-        "bg": "Cream tile wall and the loom of the lamp above his brow"
-      },
-      "start_frame_desc": "Close eye-level, his eyes locked straight down the lens with fresh, slightly overwhelmed dilation.",
-      "end_frame_desc": "Pushed in as his eye line has shifted to the lower right, following the lamp's reflection across the room.",
-      "eye_trace_start_xy": [
-        0.5,
-        0.46
-      ],
-      "eye_trace_end_xy": [
-        0.56,
-        0.5
-      ],
-      "cut_in_type": "HARD_CUT_ON_ACTION",
-      "murch_cut_driver": "EMOTION_51",
-      "rejected_alternative": "Rejected a smile here, because unearned joy would make what follows read as villainy instead of reflex."
-    },
-    {
-      "id": "S12",
-      "beat_id": "B4_FIRST_SIGHT_FIRST_BETRAYAL",
-      "scene_id": "CHARITY_EYE_WARD",
-      "t0": 24.5,
-      "t1": 27.0,
+      "t0": 33.0,
+      "t1": 35.4,
       "subject_id": "hand_reaching_for_cane",
       "subject_width_m": 0.9,
       "shot_size": "MS",
       "camera_angle": "high_angle",
       "camera_pos_xyz": [
-        0.581,
-        2.122,
-        1.575
+        0.782,
+        1.888,
+        1.68
       ],
       "look_at_xyz": [
         0.06,
@@ -760,15 +1145,15 @@
       "ease": "easeInOutCubic",
       "motivation": "REVEAL",
       "held_stillness_beat": false,
-      "dramatic_purpose": "The turn. He reaches for the cane and for a moment the audience believes he is reaching out of gratitude, then his hand closes to carry it to the bin.",
-      "reason": "Racking focus from his hand to the cane and back lets the audience misread the gesture for a full second before the truth lands.",
+      "dramatic_purpose": "He reaches for the cane and for one full second the audience believes it is gratitude, then his hand closes to carry it out of the ward.",
+      "reason": "Racking focus from his hand to the cane and back lets the audience misread the gesture for a beat, which is what makes the correction hurt.",
       "layers_fg_mg_bg": {
         "fg": "Footboard rail crossing frame bottom",
         "mg": "His hand closing on the bamboo grip",
         "bg": "Ward door and the corridor's flat light"
       },
-      "start_frame_desc": "High angle medium, his hand approaching the leaning cane, focus on his knuckles.",
-      "end_frame_desc": "Focus has racked to the cane itself, his hand fully closed around the grip and lifting it clear of the wall.",
+      "start_frame_desc": "High medium with his hand approaching the leaning cane, focus on his knuckles.",
+      "end_frame_desc": "Focus racked to the cane as his hand closes and lifts it clear of the wall.",
       "eye_trace_start_xy": [
         0.46,
         0.52
@@ -779,22 +1164,22 @@
       ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "EMOTION_51",
-      "rejected_alternative": "Rejected an insert of his foot stepping on the cane, because that would read as hatred and he does not hate it."
+      "rejected_alternative": "Rejected an insert of his foot on the cane, because that reads as hatred and he does not hate it."
     },
     {
-      "id": "S13",
-      "beat_id": "B4_FIRST_SIGHT_FIRST_BETRAYAL",
+      "id": "S16",
+      "beat_id": "B5_VACUUM_AND_BETRAYAL",
       "scene_id": "SCRAP_BIN_STREET_CORNER",
-      "t0": 27.0,
-      "t1": 29.6,
-      "subject_id": "cane_over_the_bin",
+      "t0": 35.4,
+      "t1": 37.2,
+      "subject_id": "cane_held_over_bin",
       "subject_width_m": 1.15,
       "shot_size": "CU",
       "camera_angle": "high_angle",
       "camera_pos_xyz": [
-        0.3,
-        1.62,
-        0.86
+        0.44,
+        1.7,
+        1.1
       ],
       "look_at_xyz": [
         0.0,
@@ -806,15 +1191,15 @@
       "move": "static",
       "motivation": "ORIENT",
       "held_stillness_beat": true,
-      "dramatic_purpose": "The cane hangs over the open scrap bin for a beat too long: the hesitation is his body disagreeing with his decision.",
-      "reason": "A static high angle on a held object makes the pause visible; motion would let the audience off the hook.",
+      "dramatic_purpose": "The cane hangs over the open bin for a beat too long, and this is the vacuum: no music, no room tone, no voice, nothing.",
+      "reason": "Absolute silence under a held object removes every cue the audience could use to decide how to feel, so they have to supply it.",
       "layers_fg_mg_bg": {
         "fg": "Bin's dented rim hard and reflective",
-        "mg": "Cane held horizontally over the opening, amber filament lit by sodium",
+        "mg": "Cane held level over the opening, amber lit by sodium",
         "bg": "Wet asphalt with sodium reflection streaks"
       },
-      "start_frame_desc": "High angle close on the cane held level over the bin mouth, his fingers still wrapped at the balance point.",
-      "end_frame_desc": "Same frame held, cane unmoved, only sodium shimmer shifting on the wet rim below it.",
+      "start_frame_desc": "High close on the cane held over the bin mouth, fingers still wrapped at the balance point.",
+      "end_frame_desc": "Same frame held, cane unmoved, only sodium shimmer shifting on the wet rim beneath it.",
       "eye_trace_start_xy": [
         0.5,
         0.48
@@ -823,28 +1208,28 @@
         0.5,
         0.48
       ],
-      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "cut_in_type": "GPU_SEAM_MODE_7",
       "murch_cut_driver": "EMOTION_51",
-      "rejected_alternative": "Rejected a cut on the release itself, because the delay is the conscience."
+      "rejected_alternative": "Rejected cutting on the release, because the delay is the conscience and the conscience is the scene."
     },
     {
-      "id": "S14",
-      "beat_id": "B4_FIRST_SIGHT_FIRST_BETRAYAL",
+      "id": "S17",
+      "beat_id": "B5_VACUUM_AND_BETRAYAL",
       "scene_id": "SCRAP_BIN_STREET_CORNER",
-      "t0": 29.6,
-      "t1": 31.6,
-      "subject_id": "cane_falling_into_scrap",
-      "subject_width_m": 0.8,
+      "t0": 37.2,
+      "t1": 39.2,
+      "subject_id": "cane_dropped_reality_rewind",
+      "subject_width_m": 0.85,
       "shot_size": "CU",
       "camera_angle": "low_angle",
       "camera_pos_xyz": [
-        0.1,
-        0.46,
-        0.62
+        0.16,
+        0.5,
+        0.72
       ],
       "look_at_xyz": [
         0.0,
-        0.62,
+        0.66,
         -0.1
       ],
       "lens_mm_equiv": 28,
@@ -853,15 +1238,15 @@
       "ease": "easeInQuart",
       "motivation": "FOLLOW",
       "held_stillness_beat": false,
-      "dramatic_purpose": "The fall, seen from inside the bin: the cane drops through sodium light and strikes scrap metal, turning once like a body settling.",
-      "reason": "Shooting up from inside the bin turns the audience into the thing receiving him, which is the emotional inversion the film needs.",
+      "dramatic_purpose": "WTF#2: the cane falls, and the bin's metal rewinds into blueprint and reassembles the cane mid-air for exactly one frame before letting it drop again. The film offers him the undo and then withholds it.",
+      "reason": "Showing a possible reversal and refusing it converts an action into a verdict, which is the exact emotional function of the 72-82% climax window.",
       "layers_fg_mg_bg": {
-        "fg": "Twisted scrap rod silhouette in the near dark",
-        "mg": "The cane descending, amber filament the brightest object in the bin",
-        "bg": "Rectangle of sodium-lit sky at the bin's mouth"
+        "fg": "Blueprint wireframe edges igniting on the scrap rods",
+        "mg": "The cane suspended and reconstructing, amber filament drawing itself back along the shaft",
+        "bg": "Bin mouth rectangle of sodium sky"
       },
-      "start_frame_desc": "Low upward angle from inside the bin, the cane silhouetted against the bright bin mouth, beginning to drop.",
-      "end_frame_desc": "Camera has followed down as the cane strikes the scrap and comes to rest diagonally across a bent sheet, dust rising.",
+      "start_frame_desc": "Low angle from beside the bin as the cane begins to drop and the first wireframe edge ignites on the near rod.",
+      "end_frame_desc": "Camera followed down as the reconstruction has dissolved and the cane strikes the scrap for the second and final time.",
       "eye_trace_start_xy": [
         0.5,
         0.36
@@ -872,22 +1257,23 @@
       ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "RHYTHM_10",
-      "rejected_alternative": "Rejected a clean slow-motion drop on an empty backdrop, because going inside the scrap makes it a burial rather than a toss."
+      "rejected_alternative": "Rejected simply letting it fall once, because a single fall is a plot event and a refused reversal is a moral one.",
+      "deliberate_eye_trace_shock": true
     },
     {
-      "id": "S15",
-      "beat_id": "B4_FIRST_SIGHT_FIRST_BETRAYAL",
+      "id": "S18",
+      "beat_id": "B5_VACUUM_AND_BETRAYAL",
       "scene_id": "SCRAP_BIN_STREET_CORNER",
-      "t0": 31.6,
-      "t1": 33.0,
+      "t0": 39.2,
+      "t1": 41.0,
       "subject_id": "his_back_walking_away",
-      "subject_width_m": 0.9,
+      "subject_width_m": 1.0,
       "shot_size": "MS",
       "camera_angle": "eye_level",
       "camera_pos_xyz": [
-        -1.047,
-        1.229,
-        1.632
+        -1.2,
+        1.24,
+        1.74
       ],
       "look_at_xyz": [
         0.04,
@@ -900,13 +1286,13 @@
       "motivation": "ORIENT",
       "held_stillness_beat": true,
       "dramatic_purpose": "He walks away upright and unbothered, hands empty and relaxed, absolutely no regret in his gait.",
-      "reason": "Static frame on an unhurried exit is the most damning choice available: it refuses to punish him.",
+      "reason": "A static frame on an unhurried exit is the most damning choice available, because it refuses to punish him.",
       "layers_fg_mg_bg": {
-        "fg": "Bin rim bottom-left, catching sodium",
+        "fg": "Bin rim bottom-left catching sodium",
         "mg": "His back receding, shoulders level",
         "bg": "Wet street vanishing into indigo with one far sodium pool"
       },
-      "start_frame_desc": "Medium eye-level from behind, his back mid-stride and the bin edge in the near corner.",
+      "start_frame_desc": "Medium eye-level from behind, his back mid-stride with the bin edge in the near corner.",
       "end_frame_desc": "Same frame held as he reaches the far sodium pool, still not looking back.",
       "eye_trace_start_xy": [
         0.48,
@@ -921,19 +1307,19 @@
       "rejected_alternative": "Rejected a shot of him glancing back, because a glance would give the audience the remorse the story withholds."
     },
     {
-      "id": "S16",
-      "beat_id": "B5_THE_STICK_IS_NOT_ANGRY",
+      "id": "S19",
+      "beat_id": "B6_THE_STICK_IS_NOT_ANGRY",
       "scene_id": "SCRAP_BIN_STREET_CORNER",
-      "t0": 33.0,
-      "t1": 36.0,
+      "t0": 41.0,
+      "t1": 43.6,
       "subject_id": "cane_at_rest_in_scrap",
-      "subject_width_m": 0.55,
+      "subject_width_m": 0.6,
       "shot_size": "MCU",
       "camera_angle": "low_angle",
       "camera_pos_xyz": [
-        0.24,
-        0.72,
-        0.58
+        0.34,
+        0.74,
+        0.72
       ],
       "look_at_xyz": [
         0.02,
@@ -945,15 +1331,15 @@
       "move": "static",
       "motivation": "ORIENT",
       "held_stillness_beat": true,
-      "dramatic_purpose": "The cane lies where it fell, amber filament still warm in the sodium light, the only lit thing among dead metal.",
+      "dramatic_purpose": "The cane lies where it fell, amber filament wet and no longer lit, still the warmest thing among dead metal.",
       "reason": "A held macro-medium lets the audience finish the sentence the cane never says.",
       "layers_fg_mg_bg": {
         "fg": "Rusted sheet edge out of focus",
-        "mg": "Cane resting diagonally, brass ferrule still catching light",
+        "mg": "Cane resting diagonally, brass ferrule still catching a little light",
         "bg": "Black interior of the bin"
       },
-      "start_frame_desc": "Low angle medium close on the cane at rest, filament glowing along the grain.",
-      "end_frame_desc": "Untouched frame held, one grain of dust sliding off the shaft.",
+      "start_frame_desc": "Low medium close on the cane at rest, filament wet and dull along the grain.",
+      "end_frame_desc": "Untouched frame held as one grain of dust slides off the shaft.",
       "eye_trace_start_xy": [
         0.5,
         0.52
@@ -964,22 +1350,22 @@
       ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "EMOTION_51",
-      "rejected_alternative": "Rejected faint sad music swell with a lens flare, because sentiment here would insult the restraint."
+      "rejected_alternative": "Rejected sad music with a lens flare, because sentiment here would insult the restraint."
     },
     {
-      "id": "S17",
-      "beat_id": "B5_THE_STICK_IS_NOT_ANGRY",
+      "id": "S20",
+      "beat_id": "B6_THE_STICK_IS_NOT_ANGRY",
       "scene_id": "SCRAP_BIN_STREET_CORNER",
-      "t0": 36.0,
-      "t1": 38.6,
-      "subject_id": "amber_filament_macro",
-      "subject_width_m": 0.16,
+      "t0": 43.6,
+      "t1": 46.2,
+      "subject_id": "amber_filament_macro_wet",
+      "subject_width_m": 0.17,
       "shot_size": "MACRO",
       "camera_angle": "eye_level",
       "camera_pos_xyz": [
         0.06,
         0.7,
-        0.3
+        0.32
       ],
       "look_at_xyz": [
         0.0,
@@ -992,15 +1378,15 @@
       "ease": "easeInOutCubic",
       "motivation": "RELATE",
       "held_stillness_beat": false,
-      "dramatic_purpose": "Motif callback: the amber filament at true macro, its wear, its chips, its years, the same warm line that opened the film.",
-      "reason": "Returning to the identical texture at a different scale is how the audience feels the passage of the whole story in one surface.",
+      "dramatic_purpose": "Motif callback at true macro: the amber filament wet, chipped, cracked at the ferrule joint from being gripped too hard, the same warm line that opened the film.",
+      "reason": "Returning to the identical texture at a different scale is how the audience feels the whole story in one surface.",
       "layers_fg_mg_bg": {
         "fg": "Single dust fibre lying across the shaft",
-        "mg": "Amber filament and the chipped varnish along the bamboo",
+        "mg": "Wet amber filament and the cracked ferrule joint",
         "bg": "Total darkness with one sodium glint"
       },
-      "start_frame_desc": "Macro on a chip in the varnish, the amber filament running out of frame.",
-      "end_frame_desc": "Glided along the shaft to where the wear is deepest, filament brightest at the transition.",
+      "start_frame_desc": "Macro on the crack at the ferrule joint, water beaded in it.",
+      "end_frame_desc": "Glided along the shaft to where the wear is deepest and the filament still faintly warm in colour.",
       "eye_trace_start_xy": [
         0.44,
         0.5
@@ -1014,19 +1400,19 @@
       "rejected_alternative": "Rejected a flashback cut here, because re-seeing the object is stronger than re-seeing the memory."
     },
     {
-      "id": "S18",
-      "beat_id": "B5_THE_STICK_IS_NOT_ANGRY",
+      "id": "S21",
+      "beat_id": "B6_THE_STICK_IS_NOT_ANGRY",
       "scene_id": "SCRAP_BIN_STREET_CORNER",
-      "t0": 38.6,
-      "t1": 41.0,
+      "t0": 46.2,
+      "t1": 48.4,
       "subject_id": "empty_street_after",
-      "subject_width_m": 3.0,
+      "subject_width_m": 3.2,
       "shot_size": "WS",
       "camera_angle": "high_angle",
       "camera_pos_xyz": [
-        -2.832,
-        2.938,
-        3.171
+        -3.178,
+        2.875,
+        3.52
       ],
       "look_at_xyz": [
         0.1,
@@ -1040,14 +1426,14 @@
       "motivation": "WITHDRAW",
       "held_stillness_beat": false,
       "dramatic_purpose": "Pull back to an empty street: the bin, the sodium pool, wet asphalt, a city that has already moved on.",
-      "reason": "Withdrawal is the correct emotional grammar after a burial; the camera leaving is the film declining to comfort.",
+      "reason": "Withdrawal is the correct grammar after a burial, because the camera leaving is the film declining to comfort.",
       "layers_fg_mg_bg": {
         "fg": "Kerb edge and a puddle holding the sodium reflection",
         "mg": "The scrap bin, closed, under the pole light",
         "bg": "Indigo street receding past shuttered shopfronts"
       },
-      "start_frame_desc": "Wide high angle close over the puddle with the bin filling the centre.",
-      "end_frame_desc": "Pulled back and up so the bin becomes one small object in a long empty street.",
+      "start_frame_desc": "Wide high angle close over the puddle with the bin filling the centre of frame.",
+      "end_frame_desc": "Pulled back and up so the bin is one small object in a long empty street.",
       "eye_trace_start_xy": [
         0.5,
         0.54
@@ -1056,24 +1442,24 @@
         0.5,
         0.5
       ],
-      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "cut_in_type": "GPU_SEAM_MODE_8",
       "murch_cut_driver": "EMOTION_51",
       "rejected_alternative": "Rejected ending on the closed bin lid, because closure is a lie about what just happened."
     },
     {
-      "id": "S19",
-      "beat_id": "B6_WHO_CARRIED_WHOM",
+      "id": "S22",
+      "beat_id": "B6_THE_STICK_IS_NOT_ANGRY",
       "scene_id": "ROOFTOP_COURTYARD_DUSK",
-      "t0": 41.0,
-      "t1": 44.0,
+      "t0": 48.4,
+      "t1": 50.2,
       "subject_id": "empty_dust_shape_on_parapet",
       "subject_width_m": 0.8,
       "shot_size": "MCU",
       "camera_angle": "eye_level",
       "camera_pos_xyz": [
-        -0.44,
-        0.94,
-        0.8
+        -0.62,
+        0.96,
+        1.06
       ],
       "look_at_xyz": [
         0.02,
@@ -1086,14 +1472,14 @@
       "motivation": "ORIENT",
       "held_stillness_beat": true,
       "dramatic_purpose": "Return to the rooftop: the cane is gone, and the dust shape where it leaned against the parapet is still there.",
-      "reason": "Coming back to the exact wall where the object used to live turns an absence into a portrait.",
+      "reason": "Coming back to the exact wall where the object lived turns an absence into a portrait.",
       "layers_fg_mg_bg": {
         "fg": "Chilli string hanging motionless",
-        "mg": "Parapet surface with a clean diagonal shadow-shape where the cane leaned",
+        "mg": "Parapet surface with a clean diagonal shape where the cane leaned",
         "bg": "Indigo sky and the far block's water tanks"
       },
       "start_frame_desc": "Medium close on the empty leaning spot, the dust shape clear and undisturbed.",
-      "end_frame_desc": "Identical frame held, the shape now unmistakably a negative of the cane.",
+      "end_frame_desc": "Identical frame held as the shape reads unmistakably as a negative of the cane.",
       "eye_trace_start_xy": [
         0.5,
         0.48
@@ -1102,71 +1488,24 @@
         0.5,
         0.48
       ],
-      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "cut_in_type": "GPU_SEAM_MODE_8",
       "murch_cut_driver": "EMOTION_51",
       "rejected_alternative": "Rejected a returned hero close-up, because his face would make this about him instead of about what is missing."
     },
     {
-      "id": "S20",
-      "beat_id": "B6_WHO_CARRIED_WHOM",
+      "id": "S23",
+      "beat_id": "B6_THE_STICK_IS_NOT_ANGRY",
       "scene_id": "ROOFTOP_COURTYARD_DUSK",
-      "t0": 44.0,
-      "t1": 47.0,
-      "subject_id": "he_walks_confident_rooftop",
-      "subject_width_m": 0.95,
-      "shot_size": "MS",
-      "camera_angle": "low_angle",
-      "camera_pos_xyz": [
-        -1.002,
-        0.5,
-        1.89
-      ],
-      "look_at_xyz": [
-        0.06,
-        0.92,
-        -0.16
-      ],
-      "lens_mm_equiv": 40,
-      "dof_mode": "moderate",
-      "move": "tracking_follow",
-      "ease": "linear",
-      "motivation": "FOLLOW",
-      "held_stillness_beat": false,
-      "dramatic_purpose": "He crosses the rooftop with his head up, seeing everything, hands empty, and does not look at the wall where the cane used to be.",
-      "reason": "Following him past the empty spot without stopping is the accusation: the audience notices, he does not.",
-      "layers_fg_mg_bg": {
-        "fg": "Parapet cap dark along the bottom",
-        "mg": "Him walking, upright, head lifted to the sky",
-        "bg": "Indigo sky with the first star"
-      },
-      "start_frame_desc": "Medium low angle as he steps into frame with his head raised, hands hanging empty.",
-      "end_frame_desc": "Tracked laterally as he clears the parapet spot entirely, eyes on the sky above.",
-      "eye_trace_start_xy": [
-        0.46,
-        0.44
-      ],
-      "eye_trace_end_xy": [
-        0.56,
-        0.42
-      ],
-      "cut_in_type": "HARD_CUT_ON_ACTION",
-      "murch_cut_driver": "STORY_23",
-      "rejected_alternative": "Rejected staging this as a triumphant stride, because triumph is the wrong verdict on this man."
-    },
-    {
-      "id": "S21",
-      "beat_id": "B6_WHO_CARRIED_WHOM",
-      "scene_id": "ROOFTOP_COURTYARD_DUSK",
-      "t0": 47.0,
+      "t0": 50.2,
       "t1": 52.0,
-      "subject_id": "empty_dust_shape_closing",
+      "subject_id": "absence_closing_push",
       "subject_width_m": 0.8,
       "shot_size": "CU",
       "camera_angle": "eye_level",
       "camera_pos_xyz": [
-        -0.3,
+        -0.44,
         0.86,
-        0.44
+        0.72
       ],
       "look_at_xyz": [
         0.02,
@@ -1179,15 +1518,15 @@
       "ease": "easeInOutCubic",
       "motivation": "APPROACH",
       "held_stillness_beat": false,
-      "dramatic_purpose": "Close on the empty dust shape and slowly into it until the frame is only the parapet, the absence, and the indigo sky.",
-      "reason": "Ending inside the absence gives the last held image no character to look at, so the viewer has to look at themselves.",
+      "dramatic_purpose": "Close on the empty dust shape and slowly into it until the frame is only parapet, absence, and indigo sky.",
+      "reason": "Ending inside the absence leaves the last image with no character to look at, so the viewer has to look at themselves.",
       "layers_fg_mg_bg": {
         "fg": "Blurred parapet texture entering from the right edge",
         "mg": "The dust shape, now almost the whole frame",
         "bg": "Indigo sky and one amber window far off"
       },
       "start_frame_desc": "Close eye-level on the dust shape, the empty leaning spot centred.",
-      "end_frame_desc": "Pushed in tight so the shape fills the frame, the amber window the only warm pixel left.",
+      "end_frame_desc": "Pushed in tight so the shape fills the frame and the amber window is the only warm pixel left.",
       "eye_trace_start_xy": [
         0.5,
         0.48
@@ -1198,25 +1537,25 @@
       ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "EMOTION_51",
-      "rejected_alternative": "Rejected a title card here, because a sentence would answer the question the ending is supposed to leave open."
+      "rejected_alternative": "Rejected a title card, because a sentence would answer the question the ending is supposed to leave open."
     }
   ],
   "sound_dramaturgy": {
     "acoustic_world_bed": "Blue-hour rooftop: distant traffic wash, a neighbour's television two floors down, chilli string ticking in a light breeze, and the bamboo cane's brass ferrule on cement as the only foreground sound.",
     "silence_before_climax_window_s": [
-      26.2,
-      27.0
+      36.2,
+      36.6
     ],
     "protected_hud_free_climax_windows_s": [
       [
-        27.0,
-        32.2
+        35.4,
+        39.2
       ],
       [
-        33.0,
-        36.0
+        41.0,
+        43.6
       ]
     ],
-    "audio_lead_notes": "Pull every layer to true digital silence at 26.2s for 800ms before the cane is released, so the strike on scrap metal at 29.6s is the first loud event in the film. After the drop, no music enters at all: only bin resonance decaying into street wash, which forces the viewer to sit in the decision."
+    "audio_lead_notes": "Vacuum to true -180 dBFS for 400ms at 36.2s so the release and the strike on scrap metal at 37.2s is the first loud event in the film. After the drop no music enters at all: only bin resonance decaying into street wash, which forces the viewer to sit inside the decision. Sub-braams stay below 245 Hz so they never mask the voice. Foley is frame-locked: hyper_speed_ramp_whoosh on each speed ramp, metallic_blade_shing on the cross-section slice, crisp_mechanical_ratchet_click on each cane tap, visceral_wet_squelch on the ward gauze, tactile_paper_dossier_snap on each evidence card, cinematic_sub_braam_horn on the two blueprint reconstructions, neural_heartbeat_thump at 54 Hz rising to the vacuum."
   }
 }
