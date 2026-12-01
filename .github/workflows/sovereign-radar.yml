@@ -26,6 +26,18 @@ on:
         description: 'Free signals to collect after the pull: none | skips | rss | suggest'
         required: false
         default: 'none'
+      capture_mode:
+        description: 'Capture competitor material with yt-dlp: none | subs | meta | thumb | all'
+        required: false
+        default: 'none'
+      capture_videos:
+        description: 'space separated video ids for capture_mode'
+        required: false
+        default: ''
+      llm_probe:
+        description: 'Probe the free reasoning layer (GitHub Models)'
+        required: false
+        default: 'false'
       signals_args:
         description: 'space separated video ids (skips) or channel ids (rss) or a seed phrase (suggest)'
         required: false
@@ -78,6 +90,39 @@ jobs:
             --days "${{ github.event.inputs.days }}" \
             --per-keyword "${{ github.event.inputs.per_keyword }}"
 
+      - name: Reasoning layer probe (GitHub Models, no paid key)
+        if: github.event.inputs.llm_probe == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 sovereign/llm.py probe
+
+      - name: Capture transcripts and thumbnails (yt-dlp)
+        if: github.event.inputs.capture_mode != 'none'
+        run: |
+          pip install --quiet yt-dlp
+          MODE="${{ github.event.inputs.capture_mode }}"
+          mkdir -p sovereign/data/captures
+          for VID in ${{ github.event.inputs.capture_videos }}; do
+            if [ "$MODE" = "subs" ] || [ "$MODE" = "all" ]; then
+              python3 sovereign/fetch.py subs --video "$VID" \
+                --out "sovereign/data/captures/$VID.transcript.json" || true
+            fi
+            if [ "$MODE" = "meta" ] || [ "$MODE" = "all" ]; then
+              python3 sovereign/fetch.py meta --video "$VID" \
+                > "sovereign/data/captures/$VID.meta.json" || true
+            fi
+          done
+          ls -la sovereign/data/captures | tail -12
+
+      - name: Tear down whatever we captured
+        if: github.event.inputs.capture_mode == 'subs' || github.event.inputs.capture_mode == 'all'
+        run: |
+          for f in sovereign/data/captures/*.transcript.json; do
+            [ -e "$f" ] || continue
+            echo "=== $f"
+            python3 sovereign/teardown.py "$f" | head -30 || true
+          done
+
       - name: Free signals (no key, no quota)
         if: github.event.inputs.signals_mode != 'none'
         run: |
@@ -110,7 +155,8 @@ jobs:
         run: |
           git config user.name  "sovereign-bot"
           git config user.email "sovereign@users.noreply.github.com"
-          git add sovereign/data/ingest-*.json sovereign/data/signals-*.json sovereign/missions/*.json
+          git add sovereign/data/ingest-*.json sovereign/data/signals-*.json \
+                  sovereign/data/captures/* sovereign/missions/*.json
           git diff --cached --quiet && echo "nothing new" && exit 0
           git commit -m "sovereign: live pull ${{ github.event.inputs.niche }} $(date -u +%F)"
           git push origin HEAD:${{ github.ref_name }}
