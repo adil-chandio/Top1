@@ -11,6 +11,8 @@
 <body>
 <script type="module">
 import * as THREE from 'three';
+/* V15 Prestige Cinema SDK — God V2 HDR/GTAO cinema composer (linear scene, no renderer tonemap) */
+import { createGodV2CinemaComposer } from '/tools/monarch-v6-imax-sdk/core/god_v2_postfx_sdk.js';
 import { createStickParadoxWorld } from '/projects/the-stick-paradox/world_stick_paradox.js';
 
 const params = new URLSearchParams(window.location.search);
@@ -28,11 +30,16 @@ renderer.setSize(RENDER_W, RENDER_H, false);
 renderer.setPixelRatio(1);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
+// God V2 composer owns tone/exposure/DOF/bloom — renderer must stay linear, untone-mapped
+renderer.toneMapping = location.search.includes('plain=1') ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+renderer.outputColorSpace = location.search.includes('plain=1') ? THREE.SRGBColorSpace : THREE.LinearSRGBColorSpace;
+if (location.search.includes('plain=1')) renderer.toneMappingExposure = 1.04;
+renderer.autoClear = false;
 
-const world = createStickParadoxWorld();
+const world = await createStickParadoxWorld();
 const { scene, camera } = world;
+
+const composer = createGodV2CinemaComposer(renderer, RENDER_W, RENDER_H, { linearHdrScene: true });
 
 // PMREM environment for PBR metals/leather
 const pmrem = new THREE.PMREMGenerator(renderer);
@@ -91,10 +98,12 @@ function bindRig(name) {
   active.push(r.hemi, r.key, ...r.extras);
   for (const l of active) scene.add(l);
   if (r.key.target) scene.add(r.key.target);
-  renderer.toneMappingExposure = r.exposure;
+  composerExposure = r.exposure;
   scene.fog = new THREE.Fog(r.fog, r.fogNear, r.fogFar);
   scene.background = new THREE.Color(r.bg);
 }
+
+let composerExposure = 1.0;
 
 // ---------- shot staging ----------
 const SENSOR_H_MM = 36.0; // 9:16 vertical portrait cinema gate
@@ -121,10 +130,23 @@ window.renderShotPNG = (shotId) => {
   if (shotId === 'S09') { chaiWarm.intensity = 1.5; } else { chaiWarm.intensity = 3.4; }
   scene.remove(dawnBlade);
   if (shotId === 'S16') scene.add(dawnBlade);
-  renderer.render(scene, camera);
+  // cinematic grade: GTAO + bloom + vignette + grain + focus, exposure from the set rig
+  const tgt = new THREE.Vector3(...shot.look_at_xyz);
+  const focusDist = camera.position.distanceTo(tgt);
+  const aperture = shot.dof_mode === 'shallow' ? 0.0072 : shot.dof_mode === 'moderate' ? 0.0034 : 0.0016;
+  if (location.search.includes('plain=1')) { renderer.render(scene, camera); window.__lastAudit = world.getShotAudit(); return canvas.toDataURL('image/png'); }
+  composer.renderSingle(scene, camera, {
+    exposure: composerExposure, gtaoStrength: 0.42, bloomStrength: 0.34,
+    vignette: 0.24, grain: 0.010, chromatic: 0.0, focusDist, aperture, scopeCrop: 0.0,
+    time: shot.t0,
+    warmMemoryMix: (shot.beat_id === 'B6_YEH_BAAT_DANDE_KE_LIYE_NAHI_THI' && shotId === 'S13') ? 0.55 : 0.0,
+    rainAmount: shotId === 'S05' ? 0.35 : 0.0,
+  });
+  window.__lastAudit = world.getShotAudit();
   return canvas.toDataURL('image/png');
 };
 window.__shots = plan.shots.map((s) => s.id);
+window.__biomechAudit = (shotId) => { world.placeShot(shotId); return world.getShotAudit(); };
 window.__ready = true;
 console.log('[StickParadox] world ready —', window.__shots.length, 'shots staged');
 </script>

@@ -25,12 +25,14 @@ const CHROMIUM_ENV = {
 };
 
 function parseArgs(argv) {
-  const opts = { shots: null, width: 1080, height: 1920 };
+  const opts = { shots: null, width: 1080, height: 1920, plain: false, suffix: '' };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--shot') opts.shots = argv[++i].split(',').map((s) => s.trim());
     else if (a === '--width') opts.width = Number(argv[++i]);
     else if (a === '--height') opts.height = Number(argv[++i]);
+    else if (a === '--plain') opts.plain = true;
+    else if (a === '--suffix') opts.suffix = argv[++i];
   }
   return opts;
 }
@@ -62,7 +64,7 @@ async function main() {
     const page = await browser.newPage({ viewport: { width: opts.width, height: opts.height } });
     page.on('console', (m) => console.log('[page]', m.text()));
     page.on('pageerror', (e) => console.error('[pageerror]', e.message));
-    await page.goto(`http://127.0.0.1:${port}${PAGE}?w=${opts.width}&h=${opts.height}`, { waitUntil: 'load', timeout: 90000 });
+    await page.goto(`http://127.0.0.1:${port}${PAGE}?w=${opts.width}&h=${opts.height}${opts.plain ? '&plain=1' : ''}`, { waitUntil: 'load', timeout: 90000 });
     await page.waitForFunction('window.__ready === true', null, { timeout: 60000 });
 
     const shots = opts.shots ?? (await page.evaluate('window.__shots'));
@@ -71,8 +73,12 @@ async function main() {
     for (const shotId of shots) {
       const t0 = Date.now();
       const dataUrl = await page.evaluate((id) => window.renderShotPNG(id), shotId);
+  const audit = await page.evaluate(() => window.__lastAudit);
+  if (audit && audit.violations && audit.violations.length) {
+    throw new Error(`[biomechanics] ${shotId} — ${audit.violations.length} IK violation(s):\n  ` + audit.violations.join('\n  '));
+  }
       const base64 = dataUrl.replace(/^data:image\/png;base64,/, '');
-      const out = path.join(OUT_DIR, `${shotId}.png`);
+      const out = path.join(OUT_DIR, `${shotId}${opts.suffix}.png`);
       fs.writeFileSync(out, Buffer.from(base64, 'base64'));
       console.log(`[render] ${shotId} -> ${out}  (${((Date.now() - t0) / 1000).toFixed(1)}s, ${(Buffer.from(base64, 'base64').length / 1024).toFixed(0)} KiB)`);
     }

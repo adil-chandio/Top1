@@ -5,6 +5,14 @@
  * Zero-Box law: every surface carries procedural PBR canvas texture + material response.
  */
 import * as THREE from 'three';
+/* V15 PRESTIGE CINEMA SDK — the mandated actor/biomechanics layer (no primitive humans) */
+import {
+  loadV15PrestigeDesiActor,
+  attachSkinnedCulturalGarments,
+  poseCharacterStandingIK,
+  poseCharacterSeatedIK,
+  auditActorBiomechanicsWorld,
+} from '/tools/monarch-v6-imax-sdk/index.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 /* ------------------------------------------------------------------ */
@@ -314,162 +322,13 @@ function buildWheelchair(THREE, metal, leatherDark) {
   return g;
 }
 
-function buildElder(THREE, mats) {
-  const P = {}; // pivots
-  const root = new THREE.Group(); root.name = 'elder';
-  const hips = new THREE.Group(); hips.position.y = 0.92; root.add(hips); P.hips = hips;
 
-  // torso — kurta as a lathe of revolution (draped, not a box)
-  const torsoPts = [];
-  const prof = [[-0.26, 0.335], [-0.16, 0.325], [-0.06, 0.305], [0.08, 0.31], [0.22, 0.325], [0.36, 0.29], [0.50, 0.24], [0.59, 0.175], [0.65, 0.155]];
-  for (const [t, r] of prof) torsoPts.push(new THREE.Vector2(r, t));
-  const torso = new THREE.Mesh(new THREE.LatheGeometry(torsoPts, 26), mats.kurta);
-  torso.position.y = 0.02; torso.scale.set(0.78, 1, 0.66); hips.add(torso);
-  // shoulder yoke
-  const yoke = new THREE.Mesh(new THREE.SphereGeometry(0.182, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.46), mats.kurta);
-  yoke.position.y = 0.578; yoke.scale.set(0.94, 0.52, 0.56); hips.add(yoke);
-  // shawl draped over left shoulder → diagonal sash across torso
-  // shawl = a soft cape collar flaring from the neck — reads from every angle
-  const capePts = [];
-  for (const [r, y] of [[0.134, 0.0], [0.152, 0.020], [0.176, 0.040], [0.196, 0.060], [0.210, 0.076], [0.216, 0.086]]) {
-    capePts.push(new THREE.Vector2(r, y));
-  }
-  const cape = new THREE.Mesh(new THREE.LatheGeometry(capePts, 26, 0, Math.PI * 2), mats.shawl);
-  cape.position.set(0, 0.452, 0.006); cape.scale.set(1.06, 0.94, 0.92); hips.add(cape);
 
-  // head pivot
-  const head = new THREE.Group(); head.position.y = 0.755; hips.add(head); P.head = head;
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.115, 26, 20), mats.skin);
-  skull.scale.set(0.94, 1.08, 0.99); skull.position.y = 0.055; head.add(skull);
-  const nose = new THREE.Mesh(new THREE.ConeGeometry(0.020, 0.052, 10), mats.skin);
-  nose.position.set(0, 0.035, 0.108); nose.rotation.x = Math.PI * 0.52; head.add(nose);
-  for (const sx of [-1, 1]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.0155, 12, 10), mats.eyeDark);
-    eye.scale.set(1.25, 0.72, 0.6); eye.position.set(sx * 0.043, 0.062, 0.100); head.add(eye);
-    const catchLight = new THREE.Mesh(new THREE.SphereGeometry(0.0024, 6, 6), mats.catchlight);
-    catchLight.position.set(sx * 0.039 + 0.004, 0.066, 0.1095); catchLight.userData.noShadow = true; head.add(catchLight);
-    const brow = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.0046, 6, 14, Math.PI * 0.70), mats.browHair);
-    brow.position.set(sx * 0.041, 0.079, 0.0995); brow.rotation.set(0.18, 0, Math.PI + (sx > 0 ? -0.16 : 0.16) + Math.PI * 0.15); head.add(brow);
-  }
-  // beard — smooth jaw bowl + chin taper + moustache (stylized, no facets)
-  const beardMat = mats.beardHair.clone(); beardMat.color.set('#bdb8ac');
-  const jawBeard = new THREE.Mesh(new THREE.SphereGeometry(0.121, 32, 22, 0, Math.PI * 2, Math.PI * 0.565, Math.PI * 0.435), beardMat);
-  jawBeard.scale.set(0.88, 1.06, 0.96); jawBeard.position.set(0, 0.006, 0.004); head.add(jawBeard);
-  const chinBeard = new THREE.Mesh(new THREE.SphereGeometry(0.072, 24, 18), beardMat);
-  chinBeard.scale.set(0.86, 1.46, 0.90); chinBeard.position.set(0, -0.092, 0.020); head.add(chinBeard);
-  const moustache = new THREE.Mesh(new THREE.SphereGeometry(0.036, 18, 14), beardMat);
-  moustache.scale.set(1.60, 0.42, 0.66); moustache.position.set(0, 0.012, 0.094); head.add(moustache);
-  // white hair — receding: two low side tufts + a crown fringe behind the bald pate
-  for (const sx of [-1, 1]) {
-    const tuft = new THREE.Mesh(new THREE.SphereGeometry(0.072, 14, 12), mats.beardHair);
-    tuft.scale.set(0.44, 0.74, 0.60); tuft.position.set(sx * 0.090, 0.040, -0.040); head.add(tuft);
-  }
-  const fringe = new THREE.Mesh(new THREE.SphereGeometry(0.106, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.50), mats.beardHair);
-  fringe.scale.set(0.93, 0.60, 0.66); fringe.position.set(0, 0.078, -0.044); head.add(fringe);
-
-  // arms with shoulder pivots
-  const mkArm = (side) => {
-    const s = new THREE.Group(); s.position.set(side * 0.185, 0.545, 0); hips.add(s);
-    const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.20, 6, 12), mats.kurta);
-    upper.position.y = -0.135; s.add(upper);
-    const elbow = new THREE.Group(); elbow.position.y = -0.27; s.add(elbow);
-    const fore = new THREE.Mesh(new THREE.CapsuleGeometry(0.046, 0.19, 6, 12), mats.kurta);
-    fore.position.y = -0.125; elbow.add(fore);
-    const hand = new THREE.Group(); hand.position.y = -0.27; elbow.add(hand);
-    const palm = new THREE.Mesh(new THREE.SphereGeometry(0.052, 12, 10), mats.skin);
-    palm.scale.set(0.86, 1.12, 0.66); hand.add(palm);
-    for (let f = 0; f < 4; f++) {
-      const finger = new THREE.Mesh(new THREE.CapsuleGeometry(0.0085, 0.038, 4, 8), mats.skin);
-      finger.position.set((f - 1.5) * 0.021, -0.062, 0.012); finger.rotation.x = 0.25; hand.add(finger);
-    }
-    return { shoulder: s, elbow, hand };
-  };
-  P.armL = mkArm(-1); P.armR = mkArm(1);
-
-  // legs
-  const mkLeg = (side) => {
-    const s = new THREE.Group(); s.position.set(side * 0.105, 0.02, 0); hips.add(s);
-    const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.067, 0.30, 6, 12), mats.shalwar);
-    thigh.position.y = -0.215; s.add(thigh);
-    const knee = new THREE.Group(); knee.position.y = -0.43; s.add(knee);
-    const shin = new THREE.Mesh(new THREE.CapsuleGeometry(0.054, 0.32, 6, 12), mats.shalwar);
-    shin.position.y = -0.20; knee.add(shin);
-    const foot = new THREE.Group(); foot.position.y = -0.42; knee.add(foot);
-    const footM = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.045, 0.21), mats.sandal);
-    footM.position.set(0, -0.025, 0.045); foot.add(footM);
-    return { hip: s, knee, foot };
-  };
-  P.legL = mkLeg(-1); P.legR = mkLeg(1);
-
-  // root pivot at ground: hips sit at 0.92 → ankle clearance ok for standing
-  root.position.y = 0;
-  return { root, P };
-}
-
-function poseStanding(P) { // arms softly down, cane-holding right arm bent
-  P.head.rotation.set(0.05, 0, 0);
-  P.armL.shoulder.rotation.set(0.10, 0, 0.16); P.armL.elbow.rotation.x = -0.22;
-  P.armR.shoulder.rotation.set(0.42, 0.10, -0.14); P.armR.elbow.rotation.x = -0.78;
-  P.legL.hip.rotation.set(-0.06, 0, 0.05); P.legL.knee.rotation.x = 0.10;
-  P.legR.hip.rotation.set(0.07, 0, -0.04); P.legR.knee.rotation.x = 0.07;
-}
-function poseWalk(P) { // mid-stride, left foot forward
-  P.head.rotation.set(0.04, 0.08, 0);
-  P.armL.shoulder.rotation.set(-0.34, 0, 0.17); P.armL.elbow.rotation.x = -0.35;
-  P.armR.shoulder.rotation.set(0.35, 0.06, -0.13); P.armR.elbow.rotation.x = -0.82;
-  P.legL.hip.rotation.set(-0.44, 0, 0.05); P.legL.knee.rotation.x = 0.24;
-  P.legR.hip.rotation.set(0.38, 0, -0.06); P.legR.knee.rotation.x = 0.34;
-}
-function poseSeated(P) {
-  P.hips.position.y = 0.475;
-  P.head.rotation.set(0.10, 0, 0);
-  P.legL.hip.rotation.x = -Math.PI * 0.46; P.legL.knee.rotation.x = Math.PI * 0.485; P.legL.foot.rotation.x = Math.PI * 0.05;
-  P.legR.hip.rotation.x = -Math.PI * 0.42; P.legR.knee.rotation.x = Math.PI * 0.47;  P.legR.foot.rotation.x = Math.PI * 0.02;
-  P.armL.shoulder.rotation.set(0.30, 0, 0.35); P.armL.elbow.rotation.x = -1.05;
-  P.armR.shoulder.rotation.set(0.30, 0, -0.30); P.armR.elbow.rotation.x = -1.15;
-}
-function poseThrowRelease(P) { // cane mid-arc, arm high back-swing
-  P.head.rotation.set(-0.16, 0, 0);
-  P.torso && 0;
-  P.armR.shoulder.rotation.set(-2.35, 0.15, -0.55); P.armR.elbow.rotation.x = -0.28;
-  P.armL.shoulder.rotation.set(0.55, 0, 0.42); P.armL.elbow.rotation.x = -0.55;
-  P.legL.hip.rotation.set(-0.12, 0, 0.09); P.legL.knee.rotation.x = 0.16;
-  P.legR.hip.rotation.set(0.20, 0, -0.09); P.legR.knee.rotation.x = 0.10;
-}
-function posePreop(P) { // on the trolley: hands folded over the abdomen, chin lifted
-  P.head.rotation.set(-0.26, 0.06, 0);
-  P.armL.shoulder.rotation.set(0.30, 0, 0.42); P.armL.elbow.rotation.x = -1.05;
-  P.armR.shoulder.rotation.set(0.30, 0, -0.42); P.armR.elbow.rotation.x = -1.05;
-  P.legL.hip.rotation.set(0.06, 0, 0); P.legL.knee.rotation.x = 0.05;
-  P.legR.hip.rotation.set(0.06, 0, 0); P.legR.knee.rotation.x = 0.05;
-}
-
-function poseReachEmpty(P) { // phantom reach — palm open in the void where leather used to live
-  P.head.rotation.set(0.20, 0.26, 0.02);
-  P.armR.shoulder.rotation.set(-1.34, 0, -0.42); P.armR.elbow.rotation.x = -0.10;
-  P.armL.shoulder.rotation.set(-0.18, 0, 0.20); P.armL.elbow.rotation.x = -0.45;
-  P.armL.shoulder.rotation.set(0.12, 0, 0.17); P.armL.elbow.rotation.x = -0.24;
-  P.legL.hip.rotation.set(-0.03, 0, 0.05); P.legL.knee.rotation.x = 0.06;
-  P.legR.hip.rotation.set(0.05, 0, -0.05); P.legR.knee.rotation.x = 0.05;
-}
-function poseChinUp(P) { // stacked spine, eyes closed, inhale
-  P.head.rotation.set(-0.20, 0, 0);
-  P.armL.shoulder.rotation.set(0.06, 0, 0.14); P.armL.elbow.rotation.x = -0.16;
-  P.armR.shoulder.rotation.set(0.06, 0, -0.14); P.armR.elbow.rotation.x = -0.16;
-  P.legL.hip.rotation.set(-0.02, 0, 0.04); P.legL.knee.rotation.x = 0.03;
-  P.legR.hip.rotation.set(0.02, 0, -0.04); P.legR.knee.rotation.x = 0.03;
-}
-function poseBandage(P) { // lying back, both hands raised to temples
-  poseSeated(P);
-  P.head.rotation.set(-0.30, 0, 0.06);
-  P.armL.shoulder.rotation.set(-1.65, 0.25, 0.42); P.armL.elbow.rotation.x = -1.95;
-  P.armR.shoulder.rotation.set(-1.72, -0.2, -0.40); P.armR.elbow.rotation.x = -2.05;
-}
 
 /* ------------------------------------------------------------------ */
 /* World assembly                                                     */
 /* ------------------------------------------------------------------ */
-export function createStickParadoxWorld() {
+export async function createStickParadoxWorld() {
   const tex = {
     cobble: cobblestoneTex(), plaster: plasterTex(), plasterClinic: plasterTex('#e8e4da', '#cfc9ba'),
     terrazzo: terrazzoTex(), galvanized: galvanizedTex(), woodDark: woodTex(true), wood: woodTex(false),
@@ -801,7 +660,7 @@ export function createStickParadoxWorld() {
     crutchGrip.rotation.z = Math.PI / 2; crutchGrip.position.set(0, 0.88, 0); crutchGroup.add(crutchGrip);
     const crutchPad = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.05, 0.32), new THREE.MeshStandardMaterial({ color: '#2b2019', roughness: 0.9 }));
     crutchPad.position.set(0, 1.24, 0); crutchGroup.add(crutchPad);
-    crutchGroup.position.set(-0.13, 0, -1.02); crutchGroup.rotation.z = -0.21; workshop.add(crutchGroup);
+    crutchGroup.position.set(-0.02, 0, -0.34); crutchGroup.rotation.z = -0.21; workshop.add(crutchGroup);
 
     // 2) bicycle with training wheels (frame tubes + torus wheels)
     const bike = new THREE.Group();
@@ -832,7 +691,7 @@ export function createStickParadoxWorld() {
       const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.18, 6), frameMat);
       arm.rotation.x = Math.PI / 2; arm.position.set(-0.46, 0.12, sz * 0.10); bike.add(arm);
     }
-    bike.position.set(0.74, 0, -1.32); bike.rotation.y = -0.74; bike.scale.setScalar(0.85); workshop.add(bike);
+    bike.position.set(0.62, 0, -0.60); bike.rotation.y = -0.74; bike.scale.setScalar(0.85); workshop.add(bike);
 
     // 3) violin case under a charpoy (woven daybed)
     const charpoy = new THREE.Group();
@@ -857,8 +716,8 @@ export function createStickParadoxWorld() {
     pillow.rotation.z = Math.PI / 2; pillow.position.set(0, 0.72, -0.28); pillow.scale.set(1, 1, 0.6); charpoy.add(pillow);
     // violin case sliding out from under
     const vcase = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.62, 6, 14), new THREE.MeshStandardMaterial({ color: '#241d18', roughness: 0.35, metalness: 0.15 }));
-    vcase.rotation.z = Math.PI / 2 - 0.06; vcase.position.set(-0.12, 0.115, 0.98); charpoy.add(vcase);
-    charpoy.position.set(-0.78, 0, -1.38); charpoy.rotation.y = 0.30; workshop.add(charpoy);
+    vcase.rotation.z = Math.PI / 2 - 0.06; vcase.position.set(-0.10, 0.475, 0.34); charpoy.add(vcase);
+    charpoy.position.set(-0.52, 0, -0.72); charpoy.rotation.y = 0.30; workshop.add(charpoy);
 
     // 4) old phone glowing unanswered on the bedside stool
     const stool = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.46, 14), new THREE.MeshStandardMaterial({ map: tex.wood, color: '#46301f', roughness: 0.6 }));
@@ -867,71 +726,86 @@ export function createStickParadoxWorld() {
     const phoneBody = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.012, 0.155), new THREE.MeshStandardMaterial({ color: '#101418', roughness: 0.3, metalness: 0.3 }));
     const phoneGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.062, 0.14), new THREE.MeshBasicMaterial({ color: '#ffb04a', fog: false }));
     phoneGlow.rotation.x = -Math.PI / 2; phoneGlow.position.y = 0.0072; phone.add(phoneBody, phoneGlow);
-    phone.position.set(0.62, 0.472, -1.02); phone.rotation.set(-0.42, 0.45, 0); workshop.add(phone);
+    phone.position.set(0.50, 0.472, -0.30); phone.rotation.set(-0.42, 0.45, 0); workshop.add(phone);
     const phoneLight = new THREE.PointLight('#ffb04a', 2.4, 1.2, 2); phoneLight.position.set(0.62, 0.58, -1.02); workshop.add(phoneLight);
   }
 
   // ========== shared actors & props ==========
-  const elder = buildElder(THREE, mats);
-  scene.add(elder.root);
+  /* =============== V15 PRESTIGE CAST (65-joint skinned humans, SDK IK) ===============
+     The bespoke primitive rig that lived here is DELETED: Zero-Box + prestige-fidelity law
+     forbids sphere/cylinder humans. Cast is loaded from the SDK actor system and re-skinned
+     to THIS film's palette (qasba-dawn bone khadi + charcoal pashmina) — no prior film's
+     colors, garments or props are reused.                                            */
+  const CAST_URL = '/projects/the-stick-paradox/assets_glb/stick_paradox_cast_v15.glb';
 
-  // doctor (clinic shots) — seated figure, white coat, dark hair
-  const doctor = (() => {
-    const g = new THREE.Group(); g.name = 'doctor';
-    const hips = new THREE.Group(); hips.position.y = 0.475; g.add(hips);
-    const coatPts = [[0, 0.185], [0.16, 0.20], [0.30, 0.235], [0.44, 0.205], [0.52, 0.155], [0.58, 0.14]];
-    const coat = new THREE.Mesh(new THREE.LatheGeometry(coatPts.map(p => new THREE.Vector2(p[0], p[1])), 20), mats.whiteCoat);
-    coat.position.y = 0.02; hips.add(coat);
-    const dHead = new THREE.Group(); dHead.position.y = 0.665; hips.add(dHead);
-    const dSkull = new THREE.Mesh(new THREE.SphereGeometry(0.104, 20, 16), mats.doctorSkin);
-    dSkull.scale.set(0.92, 1.06, 0.97); dSkull.position.y = 0.05; dHead.add(dSkull);
-    const hair = new THREE.Mesh(new THREE.SphereGeometry(0.1095, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.40), new THREE.MeshStandardMaterial({ color: '#191412', roughness: 0.82 }));
-    hair.scale.set(0.925, 1.065, 0.975); hair.position.y = 0.05; dHead.add(hair);
-    const dNose = new THREE.Mesh(new THREE.ConeGeometry(0.017, 0.045, 8), mats.doctorSkin);
-    dNose.position.set(0, 0.032, 0.097); dNose.rotation.x = Math.PI * 0.52; dHead.add(dNose);
-    const steth = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.008, 6, 16, Math.PI), new THREE.MeshStandardMaterial({ color: '#222', roughness: 0.4, metalness: 0.6 }));
-    steth.position.set(0, 0.315, 0.155); steth.rotation.x = 0.28; hips.add(steth);
-    const mkDArm = (side) => {
-      const s = new THREE.Group(); s.position.set(side * 0.165, 0.475, 0); hips.add(s);
-      const up = new THREE.Mesh(new THREE.CapsuleGeometry(0.048, 0.17, 4, 10), mats.whiteCoat);
-      up.position.y = -0.12; s.add(up);
-      const el = new THREE.Group(); el.position.y = -0.235; s.add(el);
-      const fo = new THREE.Mesh(new THREE.CapsuleGeometry(0.042, 0.165, 4, 10), mats.whiteCoat);
-      fo.position.y = -0.11; el.add(fo);
-      const hand = new THREE.Mesh(new THREE.SphereGeometry(0.047, 12, 10), mats.doctorSkin);
-      hand.position.y = -0.225; hand.scale.set(0.85, 1.05, 0.65); el.add(hand);
-      return { shoulder: s, elbow: el };
-    };
-    const aL = mkDArm(-1), aR = mkDArm(1);
-    aL.shoulder.rotation.set(0.82, 0, 0.30); aL.elbow.rotation.x = -1.32; // forearm rests on desk toward tablet
-    aR.shoulder.rotation.set(0.28, 0, -0.34); aR.elbow.rotation.x = -0.95;
-    const mkDLeg = (side) => {
-      const s = new THREE.Group(); s.position.set(side * 0.095, 0.02, 0); hips.add(s);
-      const th = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.26, 4, 10), new THREE.MeshStandardMaterial({ color: '#2c3138', roughness: 0.7 }));
-      th.position.y = -0.20; s.add(th);
-      const kn = new THREE.Group(); kn.position.y = -0.40; s.add(kn);
-      const sh = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.28, 4, 10), new THREE.MeshStandardMaterial({ color: '#23272e', roughness: 0.7 }));
-      sh.position.y = -0.19; kn.add(sh);
-      s.rotation.x = -Math.PI * 0.46; kn.rotation.x = Math.PI * 0.49;
-    };
-    mkDLeg(-1); mkDLeg(1);
-    g.rotation.y = Math.PI + 0.1;
-    return g;
-  })();
-  clinic.add(doctor);
-  doctor.position.set(0.25, 0, -0.82);
+  const PAL_ELDER = { kurta: '#ded8c8', shalwar: '#c8c3b2', shawl: '#39424f', sadri: '#31333c', buttons: '#a4823c', skin: '#9c7150' };
+  const PAL_DOCTOR = { kurta: '#eef0ee', shalwar: '#3b4048', shawl: null, skin: '#7d5a41' };
 
-  // gauze bandage strip — visible only during the S09 bandage-lift beat
-  const bandage = new THREE.Mesh(new THREE.PlaneGeometry(0.235, 0.052, 10, 1),
+  const paint = (mesh, hex, rough, metal = 0.0) => {
+    if (!mesh) return;
+    const list = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    for (const mm of list) {
+      if (!mm || !mm.color) continue;
+      mm.color.set(hex); mm.roughness = rough; mm.metalness = metal;
+      if ('envMapIntensity' in mm) mm.envMapIntensity = metal > 0.4 ? 1.15 : 0.35;
+      mm.needsUpdate = true;
+    }
+  };
+
+  /* ---- ELDER: SDK prestige cast dressed as a Sindhi mohalla elder ----
+     withShawl drives the tailored pashmina chadar over the whole upper body (the
+     GLB's own skinned garment stack) — the body meshes stay visible: hiding them is
+     how the earlier build lost its legs. Palette is this film's: nightshade-indigo
+     chadar over bone khaddar, deliberately not any prior film's warm cream/walnut. */
+  const elder = await loadV15PrestigeDesiActor(CAST_URL, 'elder', { heightM: 1.66, withShawl: false });
+  {
+    const m = elder.actor.meshes;
+    // NOTE: Actor_SherwaniCoat is the cast's SKINNED BODY shell, not a jacket — hiding it
+    // disembowels the character (torso + forearms vanish). It is therefore re-painted, never culled.
+    paint(m.Actor_SherwaniCoat, PAL_ELDER.kurta, 0.93);               // bone khadi kurta (body shell)
+    paint(m.Actor_Waistcoat, PAL_ELDER.sadri, 0.86);                  // the Sadri waistcoat reads him as a mohalla elder
+    paint(m.Actor_Buttons, PAL_ELDER.buttons, 0.34, 0.85);           // brass studs catch the dawn
+    paint(m.Actor_Shirt, PAL_ELDER.kurta, 0.93);
+    paint(m.Actor_Trousers, PAL_ELDER.shalwar, 0.95);                // shalwar
+    paint(m.Actor_Head, PAL_ELDER.skin, 0.55);
+    paint(m.Actor_Shoes, '#2e2118', 0.80);
+
+    // The GLB cast already arrives skinned-dressed (kurta shell, Sadri, Karakuli topi, beard).
+    // NOTE: attachSkinnedCulturalGarments finds no bodyMesh in this cast (it needs a >3k-vert
+    // SkinnedMesh) and would return {} — calling it also clobbers cast.garments, so we use the
+    // loader's own garment set and only re-colour it. (Follow-up: a bone-parented pashmina drape.)
+    if (elder.garments.headCapMesh) elder.garments.headCapMesh.visible = true; // Karakuli topi
+
+    elder.rig.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
+  }
+  scene.add(elder.rig);
+
+  /* ---- DOCTOR: clinical white coat over charcoal shalwar, clean-shaven ---- */
+  const doctor = await loadV15PrestigeDesiActor(CAST_URL, 'elder', { heightM: 1.74, withShawl: false });
+  {
+    const m = doctor.actor.meshes;
+    paint(m.Actor_SherwaniCoat, PAL_DOCTOR.kurta, 0.62, 0.04);   // crisp coat, slight sheen
+    paint(m.Actor_Shirt, '#dfe3e6', 0.70);
+    paint(m.Actor_Trousers, PAL_DOCTOR.shalwar, 0.80);
+    if (m.Actor_Waistcoat) m.Actor_Waistcoat.visible = false;
+    if (m.Actor_Buttons) m.Actor_Buttons.visible = false;
+    if (doctor.garments.beardMesh) doctor.garments.beardMesh.visible = false;
+    paint(m.Actor_Head, PAL_DOCTOR.skin, 0.55);
+    doctor.rig.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
+  }
+  doctor.rig.visible = false;
+  clinic.add(doctor.rig);
+
+  // gauze bandage strip — shown only on the S09 bandage-lift beat (world-space, head-followed)
+  const bandage = new THREE.Mesh(new THREE.PlaneGeometry(0.245, 0.062, 14, 1),
     new THREE.MeshStandardMaterial({ map: clothTex('#e9e6dd', '#c9c5b8'), color: '#f2efe6', roughness: 0.95, side: THREE.DoubleSide }));
   {
     const bp = bandage.geometry.attributes.position;
-    for (let v = 0; v < bp.count; v++) bp.setZ(v, Math.sin((bp.getX(v) / 0.235 + 0.5) * Math.PI) * 0.018);
+    for (let v = 0; v < bp.count; v++) bp.setZ(v, -Math.abs(bp.getX(v)) * 0.30); // wrap around the skull
     bp.needsUpdate = true; bandage.geometry.computeVertexNormals();
   }
-  bandage.name = 'bandage_strip';
-  bandage.position.set(0, 0.078, 0.104); bandage.rotation.x = -0.06; bandage.visible = false;
-  elder.P.head.add(bandage);
+  bandage.name = 'bandage_strip'; bandage.visible = false;
+  scene.add(bandage);
 
   const cane = buildCane(THREE, { leather: tex.leather, wood: tex.woodDark });
   scene.add(cane);
@@ -970,73 +844,231 @@ export function createStickParadoxWorld() {
 
   const puddleRef = typeof puddleMesh !== 'undefined' ? puddleMesh : null;
   const sets = { street, clinic, workshop };
-  function placeShot(shotId) {
-    // reset all
-    for (const s of Object.values(sets)) s.visible = false;
-    elder.root.visible = true; doctor.visible = false;
-    cane.visible = true; dustbin.visible = false;
-    const tr0 = clinic.getObjectByName('preopTrolley'); if (tr0) tr0.visible = false;
-    elder.root.visible = true; elder.root.rotation.set(0, 0, 0); elder.root.position.set(0, 0, 0);
-    const bd = elder.P.head.getObjectByName('bandage_strip'); if (bd) bd.visible = false;
-    elder.root.position.set(0, 0, 0); elder.root.rotation.set(0, 0, 0);
-    elder.P.hips.position.y = 0.92;
-    doctor.visible = false;
+  /* ---- grade: saturation authored on the material, cached once, lerped per shot ---- */
+  const _satCache = new Map();
+  function applyGrade(k, tint) {
+    scene.traverse((o) => {
+      if (!o.isMesh && !o.isPoints) return;
+      const list = Array.isArray(o.material) ? o.material : [o.material];
+      for (const m of list) {
+        if (!m || !m.color) continue;
+        if (!_satCache.has(m)) _satCache.set(m, m.color.clone());
+        const base = _satCache.get(m);
+        const l = 0.2126 * base.r + 0.7152 * base.g + 0.0722 * base.b;
+        m.color.setRGB(
+          (l + (base.r - l) * k) * tint[0],
+          (l + (base.g - l) * k) * tint[1],
+          (l + (base.b - l) * k) * tint[2]);
+      }
+    });
+    if (scene.fog) {
+      if (!_satCache.has(scene.fog)) _satCache.set(scene.fog, scene.fog.color.clone());
+      const fb = _satCache.get(scene.fog);
+      const fl = 0.2126 * fb.r + 0.7152 * fb.g + 0.0722 * fb.b;
+      scene.fog.color.setRGB((fl + (fb.r - fl) * k) * tint[0], (fl + (fb.g - fl) * k) * tint[1], (fl + (fb.b - fl) * k) * tint[2]);
+    }
+  }
 
-    const put = (set) => { sets[set].visible = true; };
-    const placeAO = (x, z, caneX, caneZ, binX, binZ) => {
-      elderAO.position.set(x, 0.010, z); caneAO.position.set(caneX, 0.011, caneZ); binAO.position.set(binX, 0.011, binZ);
-      elderAO.visible = true; caneAO.visible = cane.visible; binAO.visible = dustbin.visible;
+  /* ------------------------------------------------------------------
+     Per-shot staging — V15 SDK inverse kinematics (NO hand-keyed primitives)
+     Every pose goes through poseCharacterStandingIK / poseCharacterSeatedIK and
+     is then audited with auditActorBiomechanicsWorld; the render harness fails
+     the shot on any biomechanics violation.
+     ------------------------------------------------------------------ */
+  const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  const shotAudit = {};
+
+  const setCane = (pos, rot) => { cane.position.set(pos.x, pos.y, pos.z); cane.rotation.set(rot.x, rot.y, rot.z, 'XYZ'); cane.updateMatrixWorld(true); };
+  const caneGripWorld = () => cane.localToWorld(V3(0, 0.80, 0)); // crook height in cane-local space
+  // plant the cane where a hand can actually reach it: forward+right of the hips
+  const plant = (p, yaw, lat = 0.26, fw = 0.32) => V3(
+    p.x + Math.sin(yaw) * fw + Math.cos(yaw) * lat, 0, p.z + Math.cos(yaw) * fw - Math.sin(yaw) * lat);
+  const boneWorld = (cast, bone) => cast.actor.bones[bone].getWorldPosition(new THREE.Vector3());
+
+  function poseCast(cast, mode, o) {
+    const common = {
+      floorY: 0, timeSec: o.t ?? 0, spineLean: o.lean ?? 0.10, breathAmp: o.breath ?? 0.018,
+      fingerCurl: o.curl ?? 0.45, leftHandWorld: o.lh || null, rightHandWorld: o.rh || null,
+      gazeTargetWorld: o.gaze || null, allowCrossedArms: false,
     };
+    if (mode === 'seated') {
+      poseCharacterSeatedIK(cast, Object.assign({}, common, {
+        seatPosWorld: o.pos, facingYaw: o.yaw, seatHeightY: o.seatY ?? 0.45, seatFrontOffset: o.front ?? 0.40,
+      }));
+    } else {
+      poseCharacterStandingIK(cast, Object.assign({}, common, {
+        standPosWorld: o.pos, facingYaw: o.yaw, walkPhase: o.walk ?? null, strideLength: o.stride ?? 0.22,
+        claspedHands: !!o.clasp,
+      }));
+    }
+    cast.rig.updateMatrixWorld(true);
+    cast.rig.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
+    return auditActorBiomechanicsWorld(cast, mode, 0);
+  }
+
+  function placeShot(shotId) {
+    const A = {};
+    for (const s of Object.values(sets)) s.visible = false;
+    cane.visible = true; dustbin.visible = false; bandage.visible = false;
+    elder.rig.visible = true; doctor.rig.visible = false;
+    const tr0 = clinic.getObjectByName('preopTrolley'); if (tr0) tr0.visible = false;
+    wheelchair.position.set(-1.18, 0, -0.78); wheelchair.rotation.y = 0.62;
+    const put = (set) => { sets[set].visible = true; };
+    // blind gaze: unfocused, fixed far point — NEVER converging on near objects (B1-B2)
+    const VOID = V3(-6.0, 2.6, -10.0);
+
     switch (shotId) {
-      case 'S01': put('street'); cane.position.set(0.42, 0, 0.18); cane.rotation.set(0.10, 0.4, 0.10); poseStanding(elder.P); elder.root.position.set(-0.38, 0, 0.15); elder.root.rotation.y = 0.72; elder.P.head.rotation.set(-0.24, 0.22, 0.05); break;
-      case 'S02': put('street'); poseStanding(elder.P); elder.root.position.set(0.55, 0, 0.4); cane.position.set(0.02, 0, 0.02); cane.rotation.set(0.05, 0, 0.05); dustbin.visible = false; break;
-      case 'S03': put('street');
-        elder.root.position.set(0, 0, -0.18); elder.root.rotation.y = 0.42;
-        poseStanding(elder.P);
-        elder.P.armR.shoulder.rotation.set(0.56, 0.30, -0.60); elder.P.armR.elbow.rotation.x = -1.02;
-        cane.position.set(0.10, 0.05, 0.10); cane.rotation.set(0.05, 0.15, 0.05); break;
-      case 'S04': put('street'); poseWalk(elder.P); elder.root.position.set(0.15, 0, 0.6); cane.position.set(0.43, 0.47, 0.42); cane.rotation.set(0.10, 0, 0.62); dustbin.visible = false; break;
-      case 'S05': put('street'); poseWalk(elder.P); elder.root.position.set(-0.10, 0, -0.42); elder.root.rotation.y = 0.30; cane.position.set(0.34, 0.34, 0.30); cane.rotation.set(0.30, 0, 0.26); break;
-      case 'S06': put('clinic'); doctor.visible = true;
-        doctor.position.set(0.62, 0, 0.62); doctor.rotation.y = Math.PI + 0.30;
-        poseSeated(elder.P); elder.root.position.set(-0.55, 0, -1.48); elder.root.rotation.y = 0.18;
-        cane.position.set(0.55, 0.02, -1.28); cane.rotation.set(-Math.PI / 2 + 0.12, 0.4, 0); break;
-      case 'S07': put('clinic'); poseSeated(elder.P); elder.root.position.set(0.0, 0, -0.30); elder.root.rotation.y = 0.10; cane.position.set(0.55, 0.02, -0.05); cane.rotation.set(-Math.PI / 2 + 0.12, 0.4, 0); break;
-      case 'S08': put('clinic'); {
+      case 'S01': { // Frame-0 tableau: the mohalla, the cane, a man who has never seen it
+        put('street');
+        const p = V3(-0.25, 0, 0.10), yaw = 0.72;
+        setCane(plant(p, yaw), V3(0.06, yaw * 0.2, -0.05));
+        A.elder = poseCast(elder, 'standing', { pos: p, yaw, rh: caneGripWorld(), lean: 0.20, gaze: VOID });
+        break;
+      }
+      case 'S02': { // ECU: brass ferrule kissing stone — the film's first sound made visible
+        put('street');
+        const p = V3(0.0, 0, -0.35), yaw = 0.35;
+        setCane(V3(-0.02, 0, -0.02), V3(0.03, 0.2, -0.02));
+        A.elder = poseCast(elder, 'standing', { pos: p, yaw, rh: caneGripWorld(), lean: 0.22, gaze: VOID });
+        break;
+      }
+      case 'S03': { // CU: both hands on the crook — forty years of grip worn into the leather
+        put('street');
+        const p = V3(0, 0, -0.30), yaw = 0.30;
+        setCane(V3(0.05, 0.02, 0.0), V3(0.04, 0.15, 0.03));
+        const g = caneGripWorld();
+        A.elder = poseCast(elder, 'standing', {
+          pos: p, yaw, rh: g.clone().add(V3(0.05, -0.02, 0.02)), lh: g.clone().add(V3(-0.13, -0.05, -0.02)),
+          lean: 0.26, curl: 0.86, gaze: VOID,
+        });
+        break;
+      }
+      case 'S04': { // MS tracking: the habit loop — cane, step, cane, step
+        put('street');
+        const p = V3(0.15, 0, 0.35), yaw = 0.55;
+        setCane(plant(p, yaw, 0.24, 0.44), V3(0.10, 0.2, -0.10));
+        A.elder = poseCast(elder, 'standing', { pos: p, yaw, walk: 1.15, stride: 0.26, rh: caneGripWorld(), lean: 0.16, gaze: VOID });
+        break;
+      }
+      case 'S05': { // MCU: rain-slick puddle reads the cane before he does
+        put('street');
+        const p = V3(-0.10, 0, -0.35), yaw = 0.30;
+        setCane(plant(p, yaw, 0.28, 0.40), V3(0.14, 0.15, -0.12));
+        A.elder = poseCast(elder, 'standing', { pos: p, yaw, walk: 2.45, stride: 0.24, rh: caneGripWorld(), lean: 0.18, gaze: VOID });
+        break;
+      }
+      case 'S06': { // clinic MS: the diagnosis, over the doctor's shoulder
+        put('clinic'); doctor.rig.visible = true;
+        A.elder = poseCast(elder, 'seated', { pos: V3(0.05, 0, -1.95), yaw: 0.10, seatY: 0.45, lean: 0.12, gaze: VOID });
+        A.doctor = poseCast(doctor, 'seated', {
+          pos: V3(0.62, 0, -0.70), yaw: Math.PI + 0.30, seatY: 0.45, lean: 0.16,
+          lh: V3(-0.02, 0.80, -1.28), gaze: V3(0.05, 1.10, -1.95),
+        });
+        setCane(V3(0.58, 0.02, -1.30), V3(-Math.PI / 2 + 0.14, 0.4, 0));
+        break;
+      }
+      case 'S07': { // CU: "you will see" — a face that has never been shown a face
+        put('clinic');
+        A.elder = poseCast(elder, 'seated', { pos: V3(0.0, 0, -0.05), yaw: 0.10, seatY: 0.45, lean: 0.10, gaze: V3(0.30, 1.30, 1.60) });
+        setCane(V3(0.58, 0.02, -0.06), V3(-Math.PI / 2 + 0.14, 0.4, 0));
+        break;
+      }
+      case 'S08': { // MS high angle: pre-op bay, gurney waiting, cane left standing
+        put('clinic');
         const tr = clinic.getObjectByName('preopTrolley'); if (tr) { tr.visible = true; tr.position.set(1.05, 0, -1.05); tr.rotation.y = Math.PI / 2 + 0.1; }
-        poseSeated(elder.P); elder.root.position.set(-0.22, 0, -1.62); elder.root.rotation.y = 0.42;
-        cane.position.set(0.55, 0.02, -1.28); cane.rotation.set(-0.10, 0.2, -0.06);
-      } break;
-      case 'S09': put('clinic'); doctor.visible = false; poseBandage(elder.P); elder.root.position.set(0.02, 0, -0.32); elder.root.rotation.y = -0.06; cane.position.set(0.55, 0.02, -0.08); cane.rotation.set(-Math.PI / 2 + 0.12, 0.4, 0);
-        elder.P.head.getObjectByName('bandage_strip').visible = true; break;
-      case 'S10': put('street'); poseStanding(elder.P); elder.root.position.set(0, 0, -0.35); elder.root.rotation.y = 0.06; elder.P.armR.shoulder.rotation.set(0.30, 0, -0.18); // hand hovering near crook
-        cane.position.set(0.30, 0.02, -0.28); cane.rotation.set(0.05, 0.2, 0.05);
-        dustbin.position.set(0.82, 0, -0.62); dustbin.visible = true; break;
-      case 'S11': put('street'); poseThrowRelease(elder.P); elder.root.position.set(-0.32, 0, 0.35); elder.root.rotation.y = 0.30;
-        // cane detached, arcing down toward the bin at frame right
-        cane.position.set(0.82, 1.78, 0.9); cane.rotation.set(0.72, 0.25, 0.98); dustbin.position.set(1.08, 0, 0.02); dustbin.visible = true; break;
-      case 'S12': put('street'); poseReachEmpty(elder.P); cane.visible = false; dustbin.visible = false;
-        elder.root.position.set(0, 0, -0.30); elder.root.rotation.y = 0.50;
-        elder.root.updateMatrixWorld(true); // 85mm CU: solve x/y only — the arm enters diagonally, never down the lens
-        { const hv = new THREE.Vector3(); elder.P.armR.hand.getWorldPosition(hv);
-          elder.root.position.set(0.02 - hv.x, 1.03 - hv.y, -0.30); } break;
-      case 'S13': put('workshop'); elder.root.visible = false; cane.visible = false; dustbin.visible = false; break;
-      case 'S14': put('street'); poseChinUp(elder.P); elder.root.position.set(0.1, 0, 0.3); cane.visible = false; dustbin.visible = false; break;
-      case 'S15': put('street'); poseWalk(elder.P); elder.root.position.set(0, 0, 0.2); elder.root.rotation.y = 0.12; cane.visible = false; dustbin.visible = false; break;
-      case 'S16': put('street'); elder.root.visible = false; dustbin.visible = true; dustbin.position.set(0.15, 0, -0.15);
-        // cane resting at ~33° inside the bin — leather grip catching the dawn
-        cane.position.set(0.15, 0.70, -0.16); cane.rotation.set(0.10, 0.5, 0.58); break;
+        A.elder = poseCast(elder, 'seated', { pos: V3(0.05, 0, -1.95), yaw: 0.42, seatY: 0.45, lean: 0.08, gaze: VOID, clasp: true });
+        setCane(V3(0.74, 0.02, -1.34), V3(-0.10, 0.2, -0.06));
+        break;
+      }
+      case 'S09': { // THE DETONATION: bandage lifted off the eyes at the centre of the frame
+        put('clinic');
+        poseCast(elder, 'seated', { pos: V3(0.02, 0, -0.10), yaw: -0.06, seatY: 0.45, lean: 0.06 }); // pass 1: locate the head
+        const h = boneWorld(elder, 'Head');
+        A.elder = poseCast(elder, 'seated', {
+          pos: V3(0.02, 0, -0.10), yaw: -0.06, seatY: 0.45, lean: 0.06, curl: 0.25,
+          rh: h.clone().add(V3(0.115, 0.015, 0.095)), lh: h.clone().add(V3(-0.115, 0.015, 0.095)),
+          gaze: V3(0.2, 1.25, 1.8),
+        });
+        const h2 = boneWorld(elder, 'Head');
+        bandage.visible = true; bandage.position.copy(h2).add(V3(0.012, 0.112, 0.086)); bandage.rotation.set(-0.10, 0.12, 0.30);
+        setCane(V3(0.58, 0.02, -0.08), V3(-Math.PI / 2 + 0.14, 0.4, 0));
+        break;
+      }
+      case 'S10': { // the bin enters frame exactly where new eyes land
+        put('street');
+        const p = V3(0, 0, -0.30), yaw = 0.10;
+        setCane(plant(p, yaw), V3(0.05, 0.2, -0.04));
+        A.elder = poseCast(elder, 'standing', { pos: p, yaw, rh: caneGripWorld().add(V3(0.0, 0.07, 0.0)), lean: 0.10, curl: 0.15, gaze: V3(0.82, 0.55, -0.62) });
+        dustbin.position.set(0.82, 0, -0.62); dustbin.visible = true;
+        break;
+      }
+      case 'S11': { // THE THROW: a lifetime of trust released in one arcing clang
+        put('street');
+        const p = V3(-0.32, 0, 0.35), yaw = 0.30;
+        A.elder = poseCast(elder, 'standing', { pos: p, yaw, rh: V3(0.42, 1.98, 0.86), lean: -0.12, curl: 0.05, gaze: V3(1.08, 0.5, 0.02) });
+        setCane(V3(0.82, 1.78, 0.9), V3(0.72, 0.25, 0.98)); // detached, mid-arc
+        dustbin.position.set(1.08, 0, 0.02); dustbin.visible = true;
+        break;
+      }
+      case 'S12': { // the body betrays the memory: the hand searches for a grip that is gone
+        put('street');
+        const p = V3(0, 0, -0.30), yaw = 0.45;
+        A.elder = poseCast(elder, 'standing', { pos: p, yaw, rh: V3(0.16, 1.28, 0.10), lean: 0.14, curl: 0.04, gaze: V3(0.45, 1.20, 1.4) });
+        cane.visible = false; dustbin.visible = false;
+        break;
+      }
+      case 'S13': { // flash tetrad: charpoy, bicycle, crutch, phone — four lifelines, now artifacts
+        put('workshop'); elder.rig.visible = false; cane.visible = false; dustbin.visible = false;
+        break;
+      }
+      case 'S14': { // upright, unassisted, chin to the light
+        put('street');
+        A.elder = poseCast(elder, 'standing', { pos: V3(0.1, 0, 0.30), yaw: 0.0, lean: 0.0, gazed: true, gaze: V3(0.2, 3.4, -4.0), clasp: true });
+        cane.visible = false; dustbin.visible = false;
+        break;
+      }
+      case 'S15': { // walking out of the mohalla with nothing in his hand
+        put('street');
+        A.elder = poseCast(elder, 'standing', { pos: V3(0, 0, 0.2), yaw: 0.12, walk: 0.80, stride: 0.28, lean: 0.04, gaze: V3(0.0, 1.6, -6.0) });
+        cane.visible = false; dustbin.visible = false;
+        break;
+      }
+      case 'S16': { // end card: the cane enthroned in the bin, one blade of dawn on worn leather
+        put('street'); elder.rig.visible = false;
+        dustbin.visible = true; dustbin.position.set(0.15, 0, -0.15);
+        setCane(V3(0.15, 0.70, -0.16), V3(0.10, 0.5, 0.58));
+        break;
+      }
       default: put('street');
     }
-    // keep contact AO glued to wherever the actors landed
-    elderAO.position.set(elder.root.position.x, 0.010, elder.root.position.z);
+    // contact AO follows the posed cast, never a guess
+    elderAO.position.set(elder.rig.position.x, 0.010, elder.rig.position.z);
+    elderAO.visible = elder.rig.visible;
     caneAO.position.set(cane.position.x, 0.011, cane.position.z);
     binAO.position.set(dustbin.position.x, 0.011, dustbin.position.z);
-    elderAO.visible = elder.root.visible;
     caneAO.visible = cane.visible;
     binAO.visible = dustbin.visible;
     if (puddleRef) puddleRef.visible = (shotId === 'S05');
+
+    // ---- B1-B3: the world he has never seen is graded near-monochrome and cold.
+    // Colour arrives WITH his sight (S09 lift -> S10 onward warm), which is the script's
+    // whole point: the first thing he does with colour is throw the cane away. ----
+    const COOL = [0.93, 0.97, 1.08], WARM = [1.06, 1.0, 0.92];
+    const GRADE = {
+      S01: [0.30, COOL], S02: [0.30, COOL], S03: [0.32, COOL], S04: [0.32, COOL], S05: [0.34, COOL],
+      S06: [0.28, COOL], S07: [0.34, COOL], S08: [0.28, COOL],
+      S09: [0.66, WARM], S10: [1.0, WARM], S11: [1.0, WARM], S12: [1.0, WARM],
+      S13: [0.82, WARM], S14: [1.0, WARM], S15: [1.0, WARM], S16: [1.0, WARM],
+    };
+    const [gk, gt] = GRADE[shotId] ?? [1.0, WARM];
+    applyGrade(gk, gt);
+
+    const violations = [];
+    for (const [who, rep] of Object.entries(A)) if (rep && !rep.ok) for (const v of rep.violations) violations.push(`${shotId} ${who}: ${v}`);
+    shotAudit.current = { shotId, perActor: A, violations };
+    shotAudit[shotId] = shotAudit.current;
+    return shotAudit.current;
   }
 
-  return { scene, camera, sets, elder, doctor, cane, dustbin, motes, placeShot };
+  return { scene, camera, sets, elder, doctor, cane, dustbin, bandage, motes, placeShot, getShotAudit: () => shotAudit.current };
 }
