@@ -1,6 +1,6 @@
 {
  "kind": "clickmodel-v0.5-ridge",
- "trained_at": "2026-12-01T15:46:29Z",
+ "trained_at": "2026-12-01T16:08:49Z",
  "label": "log2(outlier = views / channel_median)",
  "warning": "cohort models \u2014 descriptive rankings of OUR options, not general CTR predictors. Every score must still clear curiosity.py + safety vetoes.",
  "thumb_model": {
@@ -80,33 +80,33 @@
   ],
   "label": "log2(outlier = views / channel_median)",
   "weights": [
-   6.82059,
-   -0.66414,
-   0.95407,
-   0.0,
-   -1.63485,
-   -0.40243
+   6.15856,
+   -0.97614,
+   0.9236,
+   -1.32337,
+   -1.1638,
+   -0.50648
   ],
   "mean": [
-   10.08333,
-   58.5,
-   0.0,
-   0.41667,
-   0.17292
+   10.0,
+   59.47619,
+   0.04762,
+   0.42857,
+   0.18871
   ],
   "std": [
-   3.68462,
-   17.59498,
-   1.0,
-   0.49301,
-   0.09311
+   3.65148,
+   18.00428,
+   0.21296,
+   0.49487,
+   0.09056
   ],
-  "n_train": 12,
-  "n_dropped": 80,
+  "n_train": 21,
+  "n_dropped": 147,
   "loocv": {
-   "r_loocv": 0.479,
-   "rmse_loocv": 2.323,
-   "r2_loocv": 0.151
+   "r_loocv": 0.047,
+   "rmse_loocv": 3.391,
+   "r2_loocv": -0.145
   }
  }
 }
