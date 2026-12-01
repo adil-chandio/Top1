@@ -157,7 +157,8 @@ def analyse(d):
     fixes = []
     if not NUM.search(hook5):
         fixes.append("hook (0-5s) carries no number: the fastest concrete anchor is missing")
-    if not YOU.search(hook15):
+    hook15_cumulative = " ".join(x for x in (hook5, hook15) if x)
+    if not YOU.search(hook15_cumulative):
         fixes.append("no second-person address in the first 15s: the viewer is not implicated")
     if len(GAP.findall(hook30)) < 2:
         fixes.append("fewer than two gap words in the first 30s: the open question is weak")
@@ -191,8 +192,8 @@ def analyse(d):
             "5_15s": hook15,
             "15_30s": hook30,
             "number_in_first_5s": bool(NUM.search(hook5)),
-            "second_person_by_15s": bool(YOU.search(hook15)),
-            "gap_words_in_30s": len(GAP.findall(hook30)),
+            "second_person_by_15s": bool(YOU.search(hook15_cumulative)),
+            "gap_words_in_30s": len(GAP.findall(" ".join(x for x in (hook5, hook15, hook30) if x))),
             "time_to_first_number_s": ts_first(NUM, d),
             "time_to_first_you_s": ts_first(YOU, d),
         },
