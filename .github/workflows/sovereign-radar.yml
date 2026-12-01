@@ -24,7 +24,7 @@ on:
         default: '10'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   radar:
@@ -70,14 +70,15 @@ jobs:
             --days "${{ github.event.inputs.days }}" \
             --per-keyword "${{ github.event.inputs.per_keyword }}"
 
-      - name: Keep the pull (never pushes to main)
-        uses: actions/upload-artifact@v4
-        with:
-          name: sovereign-pull
-          path: |
-            sovereign/data/ingest-*.json
-            sovereign/missions/*.json
-          retention-days: 30
+      - name: Keep the pull on the branch that asked for it (never main)
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name  "sovereign-bot"
+          git config user.email "sovereign@users.noreply.github.com"
+          git add sovereign/data/ingest-*.json sovereign/missions/*.json
+          git diff --cached --quiet && echo "nothing new" && exit 0
+          git commit -m "sovereign: live pull ${{ github.event.inputs.niche }} $(date -u +%F)"
+          git push origin HEAD:${{ github.ref_name }}
 
       - name: Summary
         run: |
