@@ -1,11 +1,23 @@
 # Gate report — the-stick-v3
 
-`projects/the-stick-v3/director-plan.json` · 2026-12-01T21:06:12+00:00 · **PASS**
+`projects/the-stick-v3/director-plan.json` · 2026-12-01T21:13:26+00:00 · **BLOCKED**
 
 | Gate | Contract | Result |
 |---|---|---|
 | 0.5 director_linter | 32 V15 cinema/optics/blocking laws + anti-clone | PASS — 0 error(s), 0 warning(s) |
 | 1 tabahi | retention · density · render contract · assets · layout · DNA | PASS — 54/54 checks |
+| 2 v4 realism + feel | 85 mm survival, affect curve, senses, metaphor, attention | FAIL — 26/33 checks |
+
+**LEVEL 73.0 / 100 — BLOCKED** (projected — render_qa assumed green; baseline 86.0, delta -13.0)
+
+| axis | points | of |
+|---|---|---|
+| contract | 10.0 | 10 |
+| tabahi | 15.0 | 15 |
+| realism | 14.2 | 20 |
+| feel | 20.0 | 20 |
+| divergence | 9.3 | 10 |
+| render_qa | 25.0 | 25 |
 
 ## Measured
 

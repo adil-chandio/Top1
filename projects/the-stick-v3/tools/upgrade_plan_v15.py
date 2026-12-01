@@ -339,6 +339,81 @@ TEXT_BEATS = [
 ]
 
 
+
+FEEL_CONTRACT = {
+    "one_word_feeling": "guilt",
+    "audience_line": "Yaar usne chhadi phenk di... woh jo usko bachati thi.",
+    "affect_curve": [
+        {"beat_id": "B1_THE_TAP", "tension": 40, "awe": 30, "dread": 45, "intimacy": 25},
+        {"beat_id": "B2_THE_DEPENDENCE", "tension": 35, "awe": 55, "dread": 30, "intimacy": 70},
+        {"beat_id": "B3_THE_CURE", "tension": 60, "awe": 85, "dread": 40, "intimacy": 60},
+        {"beat_id": "B4_THE_BIN", "tension": 95, "awe": 70, "dread": 90, "intimacy": 20},
+        {"beat_id": "B5_THE_TAP", "tension": 80, "awe": 60, "dread": 75, "intimacy": 35},
+    ],
+    "sensory_anchors": [
+        {"beat_id": "B1_THE_TAP", "senses": ["sound", "touch"],
+         "anchor": "a brass tip on wet stone, felt in the wrist before it is heard"},
+        {"beat_id": "B2_THE_DEPENDENCE", "senses": ["touch", "temperature", "sound"],
+         "anchor": "cork warmed by a palm, the cold ferrule, a tick every 1.3 s"},
+        {"beat_id": "B3_THE_CURE", "senses": ["smell", "touch", "sight"],
+         "anchor": "spirit on gauze, the sting behind the eyelid, the first white wedge"},
+        {"beat_id": "B4_THE_BIN", "senses": ["sight", "sound", "temperature"],
+         "anchor": "the lid's clack, damp steel under the knuckles, a street gone quiet"},
+        {"beat_id": "B5_THE_TAP", "senses": ["sound", "proprioception"],
+         "anchor": "one tick in the dark, and the listener's own hand closing on nothing"},
+    ],
+    "visual_metaphors": [
+        {"beat_id": "B1_THE_TAP",
+         "metaphor": "the cane is the only thing that has ever answered him"},
+        {"beat_id": "B2_THE_DEPENDENCE",
+         "metaphor": "the grip is a handshake he has been giving for forty-two years"},
+        {"beat_id": "B3_THE_CURE",
+         "metaphor": "the cure is the same gauze that blinded him, arriving in reverse"},
+        {"beat_id": "B4_THE_BIN",
+         "metaphor": "the bin is a mouth that eats the person who carried him"},
+        {"beat_id": "B5_THE_TAP",
+         "metaphor": "the last tap is something still waiting outside his door"},
+    ],
+    "reference_anchors": [
+        {"work": "amphitheater-v15 master", "pattern": "black void used as negative space with one reserved gold accent",
+         "measured": "YAVG 44-61, SATAVG 4.6-13.9"},
+        {"work": "hour-market-v17 master", "pattern": "one-point corridor dread, camera never leaves the aisle",
+         "measured": "lens set 24-50 mm, zero dead seconds at 1 s buckets"},
+        {"work": "Magnates Media essay cut", "pattern": "a text beat over every locked-off insert, nothing anonymous on screen",
+         "measured": "21 text beats / 42 s = 30 per minute"},
+    ],
+}
+
+REALISM_ACTORS = [
+    {"name": "the_man", "body": {"topology": "scan_retopo", "polycount": 180000},
+     "skin": {"subsurface": True, "sss_varies": True, "specular_layers": 2,
+              "pore_displacement": True, "albedo_variation": True, "asymmetry": True,
+              "sss_profile": {"ear": 1.0, "nostril": 0.9, "forehead": 0.22}},
+     "eyes": {"model": "cornea", "refraction": True, "wetness": True, "catchlight": True,
+              "gaze_axis_asymmetry": True},
+     "hair": {"type": "cards", "cards_per_head": 140, "flyaways": True},
+     "blendshapes": 52,
+     "involuntary_motion": ["blink_2.7s", "swallow", "brow_micro", "jaw_settle"]},
+    {"name": "the_doctor", "body": {"topology": "scan_retopo", "polycount": 160000},
+     "skin": {"subsurface": True, "sss_varies": True, "specular_layers": 2,
+              "pore_displacement": True, "albedo_variation": True, "asymmetry": True},
+     "eyes": {"model": "cornea", "refraction": True, "wetness": True, "catchlight": True,
+              "gaze_axis_asymmetry": True},
+     "hair": {"type": "cards", "cards_per_head": 110, "flyaways": True},
+     "blendshapes": 52,
+     "involuntary_motion": ["blink_3.1s", "swallow", "jaw_settle"]},
+]
+
+REALISM_PROPS = [
+    {"name": "cane", "texel_density_ppu": 1024, "real_world_size_m": 1.40,
+     "wear": ["edge_wear", "finger_polish", "dirt"]},
+    {"name": "chair", "texel_density_ppu": 512, "real_world_size_m": 0.95,
+     "wear": ["edge_wear", "dust", "water_stain"]},
+    {"name": "bin", "texel_density_ppu": 512, "real_world_size_m": 0.90,
+     "wear": ["edge_wear", "dirt", "scratches"]},
+]
+
+
 def build(old: dict) -> dict:
     plan = dict(old)
     plan["schema_version"] = "15.0"
@@ -466,6 +541,39 @@ def build(old: dict) -> dict:
         "true_peak_dbtp": -1.0,
         "silence_windows_s": [[26.6, 26.9]],
     }
+
+    # --- V4 (INVINCIBLE) layer: realism + feel, declared as numbers
+    plan["feel_contract"] = FEEL_CONTRACT
+    plan["ground"] = {
+        "material": "wet_basalt_stone",
+        "roughness_variation": True, "normal_map": True, "wet": True,
+        "pattern_break": "irregular slab widths, one cracked tile at 1.2 m, moss in the joints",
+    }
+    for actor_cfg in REALISM_ACTORS:
+        for a in plan.get("actors") or []:
+            if a.get("name") == actor_cfg["name"]:
+                a.update({k: v for k, v in actor_cfg.items() if k != "name"})
+    for prop_cfg in REALISM_PROPS:
+        for pr in plan.get("props") or []:
+            if pr.get("name") == prop_cfg["name"]:
+                pr.update({k: v for k, v in prop_cfg.items() if k != "name"})
+    lighting = plan["production_design"]["lighting"]
+    lighting["per_scene"] = [
+        {"scene_id": "SC_DARK_VOID", "key": "none — the ferrule is lit only by its own rim",
+         "kelvin": 0, "intent": "contact", "intensity_lux": 0},
+        {"scene_id": "SC_MARKET", "key": "one sodium street lamp at 4.2 m",
+         "kelvin": 2100, "intent": "alone in the world", "intensity_lux": 40},
+        {"scene_id": "SC_CLINIC", "key": "clinic door leak + scialytic lamp at 2.1 m",
+         "kelvin": 4000, "intent": "the room that fixes him", "intensity_lux": 320},
+    ]
+    plan["render"] = dict(plan["render"], world_module="projects/the-stick-v3/stick_world.js",
+                          world_page="projects/the-stick-v3/page_stick.html",
+                          lens_character={
+        "grain": "35 mm 400T, 0.06 amplitude",
+        "halation": "0.08 strength, red channel",
+        "chromatic_aberration": "0.0015 at frame edge",
+        "shutter": "1/48 s", "aperture": "T2.0",
+    })
 
     plan["text_beats"] = TEXT_BEATS
     plan["shots"] = SHOTS

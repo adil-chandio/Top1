@@ -24,6 +24,9 @@ sys.path.insert(0, str(ROOT / "tools" / "director-producer-os" / "validators"))
 
 from director_linter import lint_director_plan  # noqa: E402
 from tabahi_linter import run as run_tabahi  # noqa: E402
+from v4 import audit_realism, audit_feel, level_score  # noqa: E402
+from v4.world_impl_v4 import audit_world_impl, load_sources  # noqa: E402
+from v4.score_v4 import WEIGHTS  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -52,7 +55,38 @@ def main(argv: list[str] | None = None) -> int:
         })
 
     tabahi_ok = all(r.ok for r in reports)
-    ok = not d_err and tabahi_ok
+
+    # V4 (INVINCIBLE) layer: realism and feel are gated the same way as everything else
+    v4_reports = [audit_realism(plan), audit_feel(plan),
+                  audit_world_impl(plan, load_sources(plan, ROOT))]
+    v4_ok = all(r.ok for r in v4_reports)
+    for rep in v4_reports:
+        passed = sum(1 for c in rep.checks if c.passed)
+        rows.append({
+            "gate": rep.name, "passed": passed, "total": len(rep.checks), "ok": rep.ok,
+            "failures": [{"id": c.id, "severity": c.severity, "detail": c.detail}
+                         for c in rep.checks if not c.passed],
+        })
+
+    by_name = {r.name: r for r in v4_reports}
+    tabahi_rows = [r for r in rows if r["gate"].startswith(("psychology", "cinema", "physical", "creative"))]
+    realism_row = next(r for r in rows if r["gate"] == "realism_v4")
+    impl_row = next(r for r in rows if r["gate"] == "world_impl_v4")
+    realism_passed = realism_row["passed"] + impl_row["passed"]
+    realism_total = realism_row["total"] + impl_row["total"]
+    feel_row = next(r for r in rows if r["gate"] == "feel_v4")
+    score = level_score(
+        plan,
+        director_errors=d_err, director_warnings=d_warn,
+        tabahi_passed=sum(r["passed"] for r in tabahi_rows),
+        tabahi_total=sum(r["total"] for r in tabahi_rows),
+        realism_passed=realism_passed, realism_total=realism_total,
+        feel_passed=feel_row["passed"], feel_total=feel_row["total"],
+        divergence_pct=(d_sum.get("anti_clone") or {}).get("divergence_vs_latest_pct"),
+        blocked=bool(d_err) or not tabahi_ok or not v4_ok,
+    )
+
+    ok = not d_err and tabahi_ok and v4_ok
 
     report = {
         "project_id": plan.get("project_id"),
@@ -64,11 +98,18 @@ def main(argv: list[str] | None = None) -> int:
             "ok": not d_err,
         },
         "gate_1_tabahi": {
-            "reports": rows,
-            "passed": sum(r["passed"] for r in rows),
-            "total": sum(r["total"] for r in rows),
+            "reports": [r for r in rows if r["gate"] not in ("realism_v4", "feel_v4", "world_impl_v4")],
+            "passed": sum(r["passed"] for r in rows if r["gate"] not in ("realism_v4", "feel_v4", "world_impl_v4")),
+            "total": sum(r["total"] for r in rows if r["gate"] not in ("realism_v4", "feel_v4", "world_impl_v4")),
             "ok": tabahi_ok,
         },
+        "gate_2_v4": {
+            "reports": [r for r in rows if r["gate"] in ("realism_v4", "feel_v4", "world_impl_v4")],
+            "passed": sum(r["passed"] for r in rows if r["gate"] in ("realism_v4", "feel_v4", "world_impl_v4")),
+            "total": sum(r["total"] for r in rows if r["gate"] in ("realism_v4", "feel_v4", "world_impl_v4")),
+            "ok": v4_ok,
+        },
+        "level_score": score,
     }
 
     (path.parent / "GATE-REPORT.json").write_text(json.dumps(report, indent=2) + "\n")
@@ -85,6 +126,19 @@ def main(argv: list[str] | None = None) -> int:
         f"| 1 tabahi | retention · density · render contract · assets · layout · DNA | "
         f"{'PASS' if tabahi_ok else 'FAIL'} — {report['gate_1_tabahi']['passed']}/"
         f"{report['gate_1_tabahi']['total']} checks |",
+        f"| 2 v4 realism + feel | 85 mm survival, affect curve, senses, metaphor, attention | "
+        f"{'PASS' if v4_ok else 'FAIL'} — {report['gate_2_v4']['passed']}/"
+        f"{report['gate_2_v4']['total']} checks |",
+        "",
+        f"**LEVEL {score['score']} / 100 — {score['band']}** "
+        f"({score['note']}; baseline {score['baseline']}, delta {score['delta_vs_baseline']:+.1f})",
+        "",
+        "| axis | points | of |",
+        "|---|---|---|",
+    ]
+    for axis, pts in score["points"].items():
+        md.append(f"| {axis} | {pts} | {WEIGHTS[axis]:.0f} |")
+    md += [
         "",
         "## Measured",
         "",
@@ -108,12 +162,16 @@ def main(argv: list[str] | None = None) -> int:
         md += ["## Failures", ""]
         md += [f"- `director_linter` — {e}" for e in d_err]
         for r in rows:
-            md += [f"- `{r['gate']}` — {f['id']}: {f['detail']}" for f in r["failures"]]
+            md += [f"- `{r['gate']}` — {f['id']}: {f['detail']}"
+               for r in rows for f in r["failures"]]
         md.append("")
     (path.parent / "GATE-REPORT.md").write_text("\n".join(md))
 
     print(f"{report['verdict']}: director_linter {len(d_err)}E/{len(d_warn)}W · "
-          f"tabahi {report['gate_1_tabahi']['passed']}/{report['gate_1_tabahi']['total']}")
+          f"tabahi {report['gate_1_tabahi']['passed']}/{report['gate_1_tabahi']['total']} · "
+          f"v4 {report['gate_2_v4']['passed']}/{report['gate_2_v4']['total']}")
+    print(f"LEVEL {score['score']}/100 — {score['band']} "
+          f"({score['note']}, delta vs baseline {score['delta_vs_baseline']:+.1f})")
     print(f"wrote {path.parent / 'GATE-REPORT.md'}")
     return 0 if ok else 1
 

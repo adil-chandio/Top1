@@ -91,3 +91,23 @@ Whenever the user gives **any** script or topic in a new chat, translate every s
 - `references/09-v13-invincible-biomechanics-ik-garments-camera-physics-and-color-science.md`
 - `references/10-v13-neuro-cinematic-retention-psychology-and-metaphor-dna.md` *(Mandatory First-Principles Script Deconstruction, `0%` Template Reuse Law, Bespoke Stateful Metaphor DNA, `<= 1.8s` Scroll-Paralysis Cold Open, Every-`2.5s` Visual Escalation Cadence, `1:1` Clause-to-3D-Action Sync & 8-Point Zero-Flaw Adversarial Checklist)*
 - `references/11-v14-singularity-5-titan-fusion-and-wtf-moment-engineering.md` *(V14.0 5-Titan Forensic Synthesis: Zack D. Cross-Sections & Speed-Ramp Dives × Fern `fwidth()` Blueprint Scan Waves & 3D Trajectory Ribbons × MagnatesMedia Volumetric God-Rays & 3D Evidence Dossiers × Iman Gadzhi 2nd-Order Spring Physics & GPU Modes `7/8` × Ali Abdaal Stateful Progression Totems + `1.0s` Micro-Dopamine Clock & Visceral ASMR Sound Synchresis)*
+
+- `references/12-v4-invincible-realism-feel-and-level-score.md` *(V4.0: realism_v4 13 laws
+  85 mm survival · feel_v4 9 laws affect curve/senses/metaphor/attention floor ·
+  world_impl_v4 11 laws — the machine must actually build what the plan promised ·
+  level_score 0–100 with measured baselines V15 = 86, v17 = 84, `INVINCIBLE >= 92`,
+  any failing hard gate caps the score at 73 and the band at `BLOCKED`)*
+
+---
+
+## Gate runner (do this before any render spend)
+
+```bash
+python3 tools/director-producer-os/validators/gate_all.py projects/<slug>/director-plan.json
+python3 projects/<slug>/tools/check_world_sync.py        # plan vs the world, shot by shot
+python3 -m unittest discover -s tools/director-producer-os/tests -p "test_*.py"
+```
+
+`gate_all.py` writes `GATE-REPORT.md` + `GATE-REPORT.json` next to the plan: every gate,
+every measured number, the level score, and — when something fails — the exact build list.
+A plan is not "ready" because the chat says so; it is ready when this file says `PASS`.
