@@ -77,15 +77,17 @@ def main():
     run("python -m pip install --no-cache-dir "
         "'numpy<2' scipy soundfile librosa praat-parselmouth scikit-learn faiss-cpu "
         "ffmpeg-python 'transformers>=4.49,<5' tensorboard PyYAML tqdm")
+    os.environ["HF_HUB_DISABLE_XET"] = "1"  # xet stalls on Kaggle; use plain HTTPS
     assets = REPO / "assets"
     # Use the python API: the `hf` CLI mis-parses a second --include pattern as
     # a positional filename (v14 kernel died on 'pretrained_v2/%2A' 404).
+    # v1 'pretrained/*' is NOT downloaded — fine-tune only needs pretrained_v2.
     run(f"""python - <<'PY'
 from huggingface_hub import snapshot_download
 common = dict(revision="main", repo_type="model")
 snapshot_download('lj1995/VoiceConversionWebUI', allow_patterns=['hubert_base/*'], local_dir='{assets}', **common)
 snapshot_download('lj1995/VoiceConversionWebUI', allow_patterns=['rmvpe.pt'], local_dir='{assets}/rmvpe', **common)
-snapshot_download('lj1995/VoiceConversionWebUI', allow_patterns=['pretrained/*', 'pretrained_v2/*'], local_dir='{assets}', **common)
+snapshot_download('lj1995/VoiceConversionWebUI', allow_patterns=['pretrained_v2/*'], local_dir='{assets}', **common)
 snapshot_download('lj1995/VoiceConversionWebUI', allow_patterns=['mute.zip'], local_dir='{REPO}/.model-downloads', **common)
 print('assets downloaded', flush=True)
 PY""")
