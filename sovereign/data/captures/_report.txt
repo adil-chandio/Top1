@@ -1,6 +1,6 @@
-== bJaLCK2msK0  mode=transcript  2026-12-01T12:08:53Z
+== bJaLCK2msK0  mode=transcript  2026-12-01T12:16:22Z
 -- transcript routes
-  fail proxy                  proxy — 24/24 answered, none with captions
+  fail proxy                  proxy — 20/20 tried, none returned captions
   fail tactiq                 tactiq — HTTP 401
   fail notegpt                notegpt — no captions in reply
   fail youtubetotranscript    youtubetotranscript.com — HTTP 403
@@ -17,7 +17,7 @@ Could not retrieve a transcript for the video https://www.youtube.com/wat
   {
    "route": "proxy",
    "ok": false,
-   "detail": "proxy \u2014 24/24 answered, none with captions",
+   "detail": "proxy \u2014 20/20 tried, none returned captions",
    "lines": 0
   },
   {
@@ -69,86 +69,17 @@ Could not retrieve a transcript for the video https://www.youtube.com/wat
    "lines": 0
   }
  ],
- "checked_at": "2026-12-01T12:10:19Z"
+ "checked_at": "2026-12-01T12:17:37Z"
 }
 transcript exit=1
-== _br6V5BCreI  mode=transcript  2026-12-01T12:10:19Z
+== _br6V5BCreI  mode=transcript  2026-12-01T12:17:37Z
 -- transcript routes
-  fail proxy                  proxy — 24/24 answered, none with captions
-  fail tactiq                 tactiq — HTTP 401
-  fail notegpt                notegpt — no captions in reply
-  fail youtubetotranscript    youtubetotranscript.com — HTTP 403
-  fail kome                   kome.ai — HTTPError
-  fail youtube-transcript-api RequestBlocked: 
-Could not retrieve a transcript for the video https://www.youtube.com/wat
-  fail invidious              invidious — https://invidious.nerdvpn.de: RemoteDisconnected; https://yt.chocolatemoo53.co
-  fail piped                  piped — https://pipedapi.kavin.rocks: HTTPError; https://pipedapi.adminforge.de: HTTPError
-  fail youtubetranscript      youtubetranscript.com — empty
-{
- "video": "_br6V5BCreI",
- "ok": false,
- "attempts": [
-  {
-   "route": "proxy",
-   "ok": false,
-   "detail": "proxy \u2014 24/24 answered, none with captions",
-   "lines": 0
-  },
-  {
-   "route": "tactiq",
-   "ok": false,
-   "detail": "tactiq \u2014 HTTP 401",
-   "lines": 0
-  },
-  {
-   "route": "notegpt",
-   "ok": false,
-   "detail": "notegpt \u2014 no captions in reply",
-   "lines": 0
-  },
-  {
-   "route": "youtubetotranscript",
-   "ok": false,
-   "detail": "youtubetotranscript.com \u2014 HTTP 403",
-   "lines": 0
-  },
-  {
-   "route": "kome",
-   "ok": false,
-   "detail": "kome.ai \u2014 HTTPError",
-   "lines": 0
-  },
-  {
-   "route": "youtube-transcript-api",
-   "ok": false,
-   "detail": "RequestBlocked: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=_br6V5BCreI! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!",
-   "lines": 0
-  },
-  {
-   "route": "invidious",
-   "ok": false,
-   "detail": "invidious \u2014 https://invidious.nerdvpn.de: RemoteDisconnected; https://yt.chocolatemoo53.com: KeyError; https://inv.nadeko.net: KeyError; https://invidious.tiekoetter.com: HTTPError",
-   "lines": 0
-  },
-  {
-   "route": "piped",
-   "ok": false,
-   "detail": "piped \u2014 https://pipedapi.kavin.rocks: HTTPError; https://pipedapi.adminforge.de: HTTPError; https://api.piped.yt: URLError; https://pipedapi.reallyaweso.me: JSONDecodeError",
-   "lines": 0
-  },
-  {
-   "route": "youtubetranscript",
-   "ok": false,
-   "detail": "youtubetranscript.com \u2014 empty",
-   "lines": 0
-  }
- ],
- "checked_at": "2026-12-01T12:11:34Z"
-}
-transcript exit=1
-== c_nBGCTXHsw  mode=transcript  2026-12-01T12:11:34Z
+  OK   proxy                  proxy:181.119.224.25:8080
+wrote sovereign/data/captures/_br6V5BCreI.transcript.json · 20 lines · via proxy:181.119.224.25:8080
+transcript exit=0
+== c_nBGCTXHsw  mode=transcript  2026-12-01T12:17:52Z
 -- transcript routes
-  fail proxy                  proxy — 24/24 answered, none with captions
+  fail proxy                  proxy — 20/20 tried, none returned captions
   fail tactiq                 tactiq — HTTP 401
   fail notegpt                notegpt — no captions in reply
   fail youtubetotranscript    youtubetotranscript.com — HTTP 403
@@ -165,7 +96,7 @@ Could not retrieve a transcript for the video https://www.youtube.com/wat
   {
    "route": "proxy",
    "ok": false,
-   "detail": "proxy \u2014 24/24 answered, none with captions",
+   "detail": "proxy \u2014 20/20 tried, none returned captions",
    "lines": 0
   },
   {
@@ -217,12 +148,12 @@ Could not retrieve a transcript for the video https://www.youtube.com/wat
    "lines": 0
   }
  ],
- "checked_at": "2026-12-01T12:12:54Z"
+ "checked_at": "2026-12-01T12:18:56Z"
 }
 transcript exit=1
-== j-XwFQWZZQo  mode=transcript  2026-12-01T12:12:54Z
+== j-XwFQWZZQo  mode=transcript  2026-12-01T12:18:56Z
 -- transcript routes
-  fail proxy                  proxy — 24/24 answered, none with captions
+  fail proxy                  proxy — 20/20 tried, none returned captions
   fail tactiq                 tactiq — HTTP 401
   fail notegpt                notegpt — no captions in reply
   fail youtubetotranscript    youtubetotranscript.com — HTTP 403
@@ -239,7 +170,7 @@ Could not retrieve a transcript for the video https://www.youtube.com/wat
   {
    "route": "proxy",
    "ok": false,
-   "detail": "proxy \u2014 24/24 answered, none with captions",
+   "detail": "proxy \u2014 20/20 tried, none returned captions",
    "lines": 0
   },
   {
@@ -291,80 +222,11 @@ Could not retrieve a transcript for the video https://www.youtube.com/wat
    "lines": 0
   }
  ],
- "checked_at": "2026-12-01T12:14:14Z"
+ "checked_at": "2026-12-01T12:20:02Z"
 }
 transcript exit=1
-== 6j49ir8Ey00  mode=transcript  2026-12-01T12:14:14Z
+== 6j49ir8Ey00  mode=transcript  2026-12-01T12:20:02Z
 -- transcript routes
-  fail proxy                  proxy — 24/24 answered, none with captions
-  fail tactiq                 tactiq — HTTP 401
-  fail notegpt                notegpt — no captions in reply
-  fail youtubetotranscript    youtubetotranscript.com — HTTP 403
-  fail kome                   kome.ai — HTTPError
-  fail youtube-transcript-api RequestBlocked: 
-Could not retrieve a transcript for the video https://www.youtube.com/wat
-  fail invidious              invidious — https://invidious.nerdvpn.de: RemoteDisconnected; https://yt.chocolatemoo53.co
-  fail piped                  piped — https://pipedapi.kavin.rocks: HTTPError; https://pipedapi.adminforge.de: HTTPError
-  fail youtubetranscript      youtubetranscript.com — empty
-{
- "video": "6j49ir8Ey00",
- "ok": false,
- "attempts": [
-  {
-   "route": "proxy",
-   "ok": false,
-   "detail": "proxy \u2014 24/24 answered, none with captions",
-   "lines": 0
-  },
-  {
-   "route": "tactiq",
-   "ok": false,
-   "detail": "tactiq \u2014 HTTP 401",
-   "lines": 0
-  },
-  {
-   "route": "notegpt",
-   "ok": false,
-   "detail": "notegpt \u2014 no captions in reply",
-   "lines": 0
-  },
-  {
-   "route": "youtubetotranscript",
-   "ok": false,
-   "detail": "youtubetotranscript.com \u2014 HTTP 403",
-   "lines": 0
-  },
-  {
-   "route": "kome",
-   "ok": false,
-   "detail": "kome.ai \u2014 HTTPError",
-   "lines": 0
-  },
-  {
-   "route": "youtube-transcript-api",
-   "ok": false,
-   "detail": "RequestBlocked: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=6j49ir8Ey00! This is most likely caused by:\n\nYouTube is blocking requests from your IP. This usually is due to one of the following reasons:\n- You have done too many requests and your IP has been blocked by YouTube\n- You are doing requests from an IP belonging to a cloud provider (like AWS, Google Cloud Platform, Azure, etc.). Unfortunately, most IPs from cloud providers are blocked by YouTube.\n\nThere are two things you can do to work around this:\n1. Use proxies to hide your IP address, as explained in the \"Working around IP bans\" section of the README (https://github.com/jdepoix/youtube-transcript-api?tab=readme-ov-file#working-around-ip-bans-requestblocked-or-ipblocked-exception).\n2. (NOT RECOMMENDED) If you authenticate your requests using cookies, you will be able to continue doing requests for a while. However, YouTube will eventually permanently ban the account that you have used to authenticate with! So only do this if you don't mind your account being banned!\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!",
-   "lines": 0
-  },
-  {
-   "route": "invidious",
-   "ok": false,
-   "detail": "invidious \u2014 https://invidious.nerdvpn.de: RemoteDisconnected; https://yt.chocolatemoo53.com: KeyError; https://inv.nadeko.net: KeyError; https://invidious.tiekoetter.com: HTTPError",
-   "lines": 0
-  },
-  {
-   "route": "piped",
-   "ok": false,
-   "detail": "piped \u2014 https://pipedapi.kavin.rocks: HTTPError; https://pipedapi.adminforge.de: HTTPError; https://api.piped.yt: URLError; https://pipedapi.reallyaweso.me: JSONDecodeError",
-   "lines": 0
-  },
-  {
-   "route": "youtubetranscript",
-   "ok": false,
-   "detail": "youtubetranscript.com \u2014 empty",
-   "lines": 0
-  }
- ],
- "checked_at": "2026-12-01T12:15:26Z"
-}
-transcript exit=1
+  OK   proxy                  proxy:181.119.224.25:8080
+wrote sovereign/data/captures/6j49ir8Ey00.transcript.json · 341 lines · via proxy:181.119.224.25:8080
+transcript exit=0
