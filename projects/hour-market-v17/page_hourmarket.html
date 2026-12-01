@@ -104,6 +104,119 @@ window.inspectSilhouettePreflight = (frames = [18, 70, 120, 160, 205, 265, 350, 
   });
 };
 
+// ------------------------------------------------------------------------------
+// PERF INSTRUMENTATION (opt-in: ?perf=1) — per-pass cost with a real GPU sync.
+// A 1-pixel default-framebuffer readback forces full context completion, so each
+// renderer.render() call is charged its true raster time (gl.finish() is a no-op
+// inside Chromium and silently reports fake sub-100 ms frames).
+// ------------------------------------------------------------------------------
+if (params.get('perf') === '1') {
+  const px1 = new Uint8Array(4);
+  let PACC = null;
+  let inHud = false;
+  let rtNow = null;
+  const origRender = renderer.render.bind(renderer);
+  const origSetRT = renderer.setRenderTarget.bind(renderer);
+  renderer.setRenderTarget = (rt) => { rtNow = rt; return origSetRT(rt); };
+  renderer.render = (scene, cam) => {
+    const t0 = performance.now();
+    origRender(scene, cam);
+    const keep = rtNow;
+    origSetRT(null);
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px1);
+    origSetRT(keep);
+    const dt = performance.now() - t0;
+    if (PACC && !inHud) {
+      const key = (scene === world.scene ? 'scene' : 'pass') + '@' + (keep ? keep.width + 'x' + keep.height : 'screen');
+      PACC[key] = Math.round((PACC[key] || 0) + dt);
+    }
+  };
+
+  const syncPx = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px1);
+
+  window.__PASSES__ = (frames) => frames.map((f) => {
+    PACC = { f };
+    const t0 = performance.now();
+    const st = director.render3DFrame(f, {});
+    const t1 = performance.now();
+    inHud = true;
+    director.drawHudOverlays(hud.ctx, st, { showCaptions: true });
+    hud.composite();
+    inHud = false;
+    syncPx();
+    PACC.hud = Math.round(performance.now() - t1);
+    PACC.total = Math.round(performance.now() - t0);
+    const row = PACC;
+    PACC = null;
+    return row;
+  });
+
+  // Diagnostic toggles — used to attribute cost, never used for delivery renders.
+  const pointLights = [];
+  world.scene.traverse((o) => { if (o.isPointLight || o.isSpotLight) pointLights.push(o); });
+  const dirLight = world.scene.children.find((c) => c.isDirectionalLight);
+  const blitScene = new THREE.Scene();
+  const blitCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const blitMat = new THREE.ShaderMaterial({
+    uniforms: { tSrc: { value: composer.rtA.texture } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: 'uniform sampler2D tSrc; varying vec2 vUv; void main(){ gl_FragColor = vec4(texture2D(tSrc, vUv).rgb, 1.0); }',
+    depthTest: false,
+    depthWrite: false,
+  });
+  blitScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), blitMat));
+  const origCompose = composer.composePreRendered.bind(composer);
+  const perfCfg = { post: true, shadows: true, lights: pointLights.length };
+
+  composer.composePreRendered = (camA, camB, transOpts, opts) => {
+    if (perfCfg.post) return origCompose(camA, camB, transOpts, opts);
+    renderer.setRenderTarget(null);
+    renderer.clear(true, true, true);
+    renderer.render(blitScene, blitCam);
+    return undefined;
+  };
+
+  window.__SETPERF__ = (opts = {}) => {
+    if (opts.post !== undefined) perfCfg.post = !!opts.post;
+    if (opts.shadows !== undefined) { perfCfg.shadows = !!opts.shadows; if (dirLight) dirLight.castShadow = perfCfg.shadows; }
+    if (opts.lights !== undefined) { perfCfg.lights = opts.lights; pointLights.forEach((l, i) => { l.visible = i < opts.lights; }); }
+    renderCompleteFrame(500, { showCaptions: false });
+    syncPx();
+    return { ...perfCfg, pointLights: pointLights.length };
+  };
+
+  // Coarse fingerprint of a rendered frame: lets a harness prove an optimisation
+  // left the picture untouched (mean abs delta against a reference grid).
+  window.__FRAME_PRINT__ = (frame) => {
+    renderCompleteFrame(frame, { showCaptions: true });
+    const buf = new Uint8Array(RENDER_W * RENDER_H * 4);
+    gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+    const GX = 32;
+    const GY = 56;
+    const grid = [];
+    let sum = 0;
+    let sumSq = 0;
+    for (let gy = 0; gy < GY; gy++) {
+      for (let gx = 0; gx < GX; gx++) {
+        const x = Math.min(RENDER_W - 1, Math.floor((gx + 0.5) * RENDER_W / GX));
+        const y = Math.min(RENDER_H - 1, Math.floor((gy + 0.5) * RENDER_H / GY));
+        const i = (y * RENDER_W + x) * 4;
+        const lum = 0.299 * buf[i] + 0.587 * buf[i + 1] + 0.114 * buf[i + 2];
+        grid.push(Math.round(lum * 100) / 100);
+        sum += lum;
+        sumSq += lum * lum;
+      }
+    }
+    let checksum = 0;
+    for (let i = 0; i < buf.length; i += 997) checksum = (checksum * 31 + buf[i]) >>> 0;
+    const n = grid.length;
+    const mean = sum / n;
+    return { frame, checksum, meanLuma: Math.round(mean * 100) / 100, stdLuma: Math.round(Math.sqrt(Math.max(0, sumSq / n - mean * mean)) * 100) / 100, grid };
+  };
+
+  window.__PERF_READY__ = true;
+}
+
 window.runAllShotsBiomechanicsAudit = () => director.runAllShotsBiomechanicsAudit();
 
 window.measureLoopSeamMAE = () => {
