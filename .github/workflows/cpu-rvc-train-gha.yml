@@ -1,0 +1,168 @@
+name: Voice clone — CPU train on GitHub runner (private, auto)
+
+# Trains the RVC v2 voice clone on the free GitHub-hosted CPU runner —
+# no Kaggle GPU/CPU session, no quota, no manual steps.
+# Flow: consented Drive voice -> private Kaggle assets dataset -> clone ->
+# preprocess -> f0 -> HuBERT -> train -> index -> weights packaged into a
+# PRIVATE Kaggle dataset (monarch-voice-clone). Nothing is committed here.
+
+on:
+  workflow_dispatch:
+    inputs:
+      total_epochs:
+        description: "Training epochs (60 default)"
+        required: true
+        default: "60"
+        type: string
+      save_every:
+        description: "Checkpoint save frequency (epochs)"
+        required: true
+        default: "15"
+        type: string
+      batch_size:
+        description: "Batch size (8 default)"
+        required: true
+        default: "8"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gha-voice-train
+  cancel-in-progress: false
+
+env:
+  VOICE_DRIVE_ID: "1tN3-hhlkGEgaEt3Zb0HvRkdgfrOLNLse"   # temp CI transport copy; delete after verified delivery
+  DATASET_SLUG: "monarch-voice-clone"
+  EXP: "monarch-voice"
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install tooling
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg zip >/dev/null
+          python -m pip install --disable-pip-version-check -q -U kaggle gdown six requests
+
+      - name: Resolve Kaggle credential (COMPALI)
+        env:
+          COMPALI: ${{ secrets.COMPALI }}
+        run: python tools/kaggle-rvc/resolve_creds.py
+
+      - name: Fetch consented voice
+        run: |
+          set -uo pipefail
+          LOG=/tmp/voice-fetch.log; : > "$LOG"
+          ok=0
+          if python -m gdown --no-cookies --id "${VOICE_DRIVE_ID}" -O /tmp/voice.bin >>"$LOG" 2>&1; then
+            ok=1
+          else
+            for url in \
+              "https://drive.usercontent.google.com/download?id=${VOICE_DRIVE_ID}&export=download&confirm=t" \
+              "https://drive.google.com/uc?export=download&id=${VOICE_DRIVE_ID}" \
+              "https://drive.google.com/uc?id=${VOICE_DRIVE_ID}&export=download"; do
+              code=$(curl -L --retry 3 -s -o /tmp/voice.bin -w "%{http_code}" "$url")
+              sz=$(stat -c%s /tmp/voice.bin 2>/dev/null || echo 0)
+              if [ "$code" = "200" ] && [ "$sz" -gt 500000 ] && ffprobe -v error /tmp/voice.bin; then ok=1; break; fi
+            done
+          fi
+          if [ "$ok" != "1" ]; then echo "::error::voice fetch failed"; exit 1; fi
+          mkdir -p /tmp/work && cp /tmp/voice.bin /tmp/work/monarch-voice.mp3 && ls -lh /tmp/work
+
+      - name: Install torch (CPU) + Python deps
+        run: |
+          python -m pip install --disable-pip-version-check -q torch --index-url https://download.pytorch.org/whl/cpu || \
+            python -m pip install --disable-pip-version-check -q torch
+          python -m pip install --disable-pip-version-check -q \
+            'numpy<2' scipy soundfile librosa praat-parselmouth scikit-learn faiss-cpu \
+            ffmpeg-python 'transformers>=4.49,<5' tensorboard PyYAML tqdm
+
+      - name: Clone RVC source
+        run: |
+          git clone --depth 1 https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI /tmp/rvc && \
+          cd /tmp/rvc && git rev-parse --short HEAD
+
+      - name: Stage RVC assets from HF (private runner temp)
+        run: |
+          HF=https://huggingface.co/lj1995/VoiceConversionWebUI/resolve/main
+          R=/tmp/rvc/assets
+          mkdir -p $R/hubert_base $R/rmvpe $R/pretrained_v2
+          for f in hubert_base/config.json hubert_base/preprocessor_config.json hubert_base/pytorch_model.bin rmvpe/rmvpe.pt pretrained_v2/f0G40k.pth pretrained_v2/f0D40k.pth; do
+            src="$f"; [ "$f" = "rmvpe/rmvpe.pt" ] && src="rmvpe.pt"
+            curl -fL --retry 5 --retry-delay 5 -o "$R/$f" "$HF/$src" || exit 1
+          done
+          curl -fL --retry 5 --retry-delay 5 -o /tmp/mute.zip "$HF/mute.zip" || exit 1
+          mkdir -p /tmp/rvc/logs && python -m zipfile -e /tmp/mute.zip /tmp/rvc/logs
+          ls -lh $R $R/hubert_base $R/rmvpe $R/pretrained_v2
+
+      - name: Clean voice
+        run: |
+          ffmpeg -y -loglevel error -i /tmp/work/monarch-voice.mp3 -ar 44100 -ac 2 /tmp/voice-raw.wav
+          python tools/kaggle-rvc/clean_voice.py /tmp/voice-raw.wav /tmp/work/voice-dataset/monarch-voice-clean.wav
+
+      - name: Preprocess
+        working-directory: /tmp/rvc
+        run: PYTHONPATH=/tmp/rvc python train/preprocess.py "/tmp/work/voice-dataset" 40000 4 logs/${{ env.EXP }} True 3.7
+
+      - name: Extract f0 (CPU)
+        working-directory: /tmp/rvc
+        run: PYTHONPATH=/tmp/rvc python train/dataset/extract_f0.py cpu logs/${{ env.EXP }} 4 rmvpe
+
+      - name: Extract HuBERT features (CPU)
+        working-directory: /tmp/rvc
+        run: PYTHONPATH=/tmp/rvc python train/dataset/extract_hubert_feature.py cpu 1 0 0 logs/${{ env.EXP }} v2 True
+
+      - name: Train (CPU)
+        working-directory: /tmp/rvc
+        run: |
+          PYTHONPATH=/tmp/rvc python train/train.py -e ${{ env.EXP }} -sr 40k -f0 1 \
+            -bs ${{ inputs.batch_size }} -g 0 \
+            -te ${{ inputs.total_epochs }} -se ${{ inputs.save_every }} \
+            -pg assets/pretrained_v2/f0G40k.pth -pd assets/pretrained_v2/f0D40k.pth \
+            -l 1 -c 0 -sw 0 -v v2
+
+      - name: Build retrieval index
+        working-directory: /tmp/rvc
+        run: PYTHONPATH=/tmp/rvc python train/train_index.py ${{ env.EXP }} v2 assets/indices 4 auto
+
+      - name: Package outputs
+        run: |
+          rm -rf /tmp/clone && mkdir -p /tmp/clone/weights /tmp/clone/indices
+          cp -L /tmp/rvc/assets/weights/*.pth /tmp/clone/weights/ 2>/dev/null || cp -L /tmp/rvc/logs/${{ env.EXP }}/G_*.pth /tmp/clone/weights/
+          cp -L /tmp/rvc/assets/indices/*.index /tmp/clone/indices/ 2>/dev/null || find /tmp/rvc/logs -name "*.index" -exec cp -L {} /tmp/clone/indices/ \;
+          cp /tmp/rvc/logs/${{ env.EXP }}/config.json /tmp/clone/config.json 2>/dev/null || true
+          python3 - <<'PY'
+          import json, glob, os
+          files = sorted([p for p in glob.glob('/tmp/clone/**/*', recursive=True) if os.path.isfile(p)])
+          rep = {"status": "complete", "accelerator": "github-actions-cpu", "total_epochs": "${{ inputs.total_epochs }}", "save_every": "${{ inputs.save_every }}", "batch_size": "${{ inputs.batch_size }}", "sample_rate": 40000, "outputs": [os.path.relpath(p, '/tmp/clone') for p in files]}
+          open('/tmp/clone/report.json', 'w').write(json.dumps(rep, indent=1))
+          print(json.dumps(rep, indent=1))
+          PY
+          du -sh /tmp/clone && find /tmp/clone -type f | sort
+
+      - name: Publish outputs to PRIVATE Kaggle dataset
+        run: |
+          printf '{"id": "%s/%s", "title": "Monarch Voice Clone", "licenses": [{"name": "CC0-1.0"}]}\n' "$KAGGLE_USERNAME" "${{ env.DATASET_SLUG }}" > /tmp/clone/dataset-metadata.json
+          if kaggle datasets files compali/${{ env.DATASET_SLUG }} >/dev/null 2>&1; then
+            kaggle datasets version -p /tmp/clone -m "cpu train ${{ github.run_number }}" 2>&1 | tail -n 5
+          else
+            kaggle datasets create -p /tmp/clone 2>&1 | tail -n 5
+          fi
+
+      - name: Report
+        if: always()
+        run: |
+          {
+            echo "## Voice clone (CPU train on GitHub Actions)"
+            echo "Private dataset: https://www.kaggle.com/datasets/${KAGGLE_USERNAME:-unknown}/${{ env.DATASET_SLUG }}"
+            echo "Outputs: weights/*.pth, indices/*.index, config.json, report.json (nothing voice-derived is committed to this public repo)."
+          } >> "$GITHUB_STEP_SUMMARY"
