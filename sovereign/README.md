@@ -28,7 +28,8 @@ python3 sovereign/tests/test_isolation.py      # exit 0 = isolated
 
 ```
 sovereign/
-  activate.py                  THE ONLY ENTRY POINT — owner-triggered, stops after the brief
+  mission.py                   the five-stage protocol — one command, then it stops
+  activate.py                  single-pass pull, stop after the brief
   ingest.py                    live YouTube Data API pull, every number dated and sourced
   proof.py                     claim -> DOI -> retraction status (OpenAlex/Crossref)
   judge.py                     adversarial tests; a constant that fails it does not ship
@@ -91,6 +92,30 @@ nothing happens
 The rule behind it: an agent that works on a timer produces work nobody asked for, and a research agent that runs unattended starts optimising for its own activity instead of the owner's decision.
 
 `activate.py` exits **1** if it has no live data — it says so rather than guessing, because a slate built on invented numbers is worse than no slate.
+
+---
+
+## 2.6 The five-stage protocol — one command, four stops
+
+```
+$ python3 sovereign/mission.py start --niche extinct-life --channel monarch-cam \
+      --keywords "frozen animal found,ice age animal,mummified animal" \
+      --adjacent "deep sea creatures,cave discoveries,ancient dna" \
+      --overall  "most viewed this month,biggest science channels"
+
+S1 market scan      60% our niche · 30% adjacent · 10% overall   [runs]  STOP
+S2 evergreen boom   old videos that beat the algorithm                   STOP
+S3 thumbnail+idea   packaging only, every tier, every age                STOP
+S4 script           first 30 s + twist mechanics                         STOP
+S5 compose          one plan: idea, title, thumbnail, script             done
+```
+
+After every stage it prints `permission: mission.py approve` and exits. `approve`
+on a blocked stage is refused, because the next stage would be building on
+nothing. Nothing advances without a human word.
+
+The 60/30/10 split is enforced in the manifest: exactly 12 + 6 + 2 = 20 queries
+per stage, not a vague intention.
 
 ---
 
