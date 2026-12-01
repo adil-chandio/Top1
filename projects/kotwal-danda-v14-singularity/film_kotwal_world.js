@@ -856,14 +856,14 @@ export async function createKotwalWorldV14(renderer, width, height, voiceLock = 
     metalness: 0.58,
   });
   const stoolSeat = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.05, 22), stoolMat);
-  stoolSeat.position.set(-0.34, 0.52, 0.30);
+  stoolSeat.position.set(-0.34, 0.445, 0.30);
   stoolSeat.castShadow = true;
   stoolSeat.receiveShadow = true;
   setB.add(stoolSeat);
   for (let i = 0; i < 5; i++) {
     const a = (i / 5) * Math.PI * 2;
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.52, 8), stoolMat);
-    leg.position.set(-0.34 + Math.cos(a) * 0.16, 0.26, 0.30 + Math.sin(a) * 0.16);
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.47, 8), stoolMat);
+    leg.position.set(-0.34 + Math.cos(a) * 0.16, 0.235, 0.30 + Math.sin(a) * 0.16);
     setB.add(leg);
   }
 
@@ -1025,6 +1025,12 @@ export async function createKotwalWorldV14(renderer, width, height, voiceLock = 
 
   // A second sodium lamp far down the lane — the same colour as the cane,
   // so the last shot can rhyme with the first without repeating it.
+  // A small warm practical INSIDE the skip. Motivated by the tube above,
+  // bounced off the scrap. Without it the bin interior renders as a void.
+  const binInner = new THREE.PointLight(new THREE.Color('#ffcf8f'), 2.2, 1.5, 2.0);
+  binInner.position.set(0.30, 1.05, -1.24);
+  setC.add(binInner);
+
   const farSodium = new THREE.PointLight(new THREE.Color(1.7, 1.0, 0.42), 26.0, 11.0, 1.9);
   farSodium.position.set(-0.9, 3.3, -8.0);
   setC.add(farSodium);
@@ -1503,12 +1509,14 @@ export async function createKotwalWorldV14(renderer, width, height, voiceLock = 
 
     // Sitting: hips down, thighs forward, shins vertical, feet flat.
     if (transform.seated) {
-      actor.body.position.y = -0.43;
+      // Seat height 0.545 (stool top 0.52 + 0.025). Hip joint sits at 0.92
+      // standing, so drop the body 0.375 and lay the thighs forward.
+      actor.body.position.y = -0.375;
       for (const sd of ['l', 'r']) {
         const L = actor.legs[sd];
         if (!L) continue;
-        L.hip.rotation.x = -1.44;
-        L.knee.rotation.x = 1.44;
+        L.hip.rotation.x = -Math.PI * 0.5;
+        L.knee.rotation.x = Math.PI * 0.5;
       }
     } else {
       actor.body.position.y = 0;

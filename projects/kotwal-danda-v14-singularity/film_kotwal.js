@@ -328,11 +328,11 @@ const SHOTS = [
 
 // Seam transitions. Dual-FBO Modes from `god_v2_postfx_sdk.js`.
 const SEAMS = [
-  { cutFrame: 200, halfSpan: 6, mode: 7, outIdx: 3, inIdx: 4, flashTint: AMBER },   // z-portal
+  { cutFrame: 200, halfSpan: 0, mode: 0, outIdx: 3, inIdx: 4 },   // z-portal
   { cutFrame: 458, halfSpan: 7, mode: 8, outIdx: 8, inIdx: 9, flashTint: 0xffd9a0 }, // film burn
   { cutFrame: 600, halfSpan: 6, mode: 5, outIdx: 11, inIdx: 12 },                     // voronoi
   { cutFrame: 736, halfSpan: 6, mode: 8, outIdx: 14, inIdx: 15, flashTint: 0xffc078 },// film burn
-  { cutFrame: 826, halfSpan: 5, mode: 7, outIdx: 16, inIdx: 17 },                     // z-portal
+  { cutFrame: 826, halfSpan: 5, mode: 8, outIdx: 16, inIdx: 17, flashTint: 0xffcf9a },                     // z-portal
   { cutFrame: 963, halfSpan: 6, mode: 6, outIdx: 19, inIdx: 20, flashTint: 0xff9e00 },// bokeh
   { cutFrame: 1060, halfSpan: 9, mode: 8, outIdx: 21, inIdx: 22, flashTint: 0x8a6512 },// burn out
 ];
@@ -354,10 +354,10 @@ const CANE_PLACEMENT = {
   dropped_look: { pos: [0.16, 0.10, -1.52], rot: [0.10, 0.34, 1.545] },
   thrown:       { pos: [0.22, 0.92, -0.50], rot: [0.55, 0.20, 1.10] },
   rewind:       { pos: [0.26, 1.05, -0.88], rot: [0.10, 0.30, 1.40] },
-  in_bin:       { pos: [0.30, 0.86, -1.42], rot: [0.32, 0.44, 1.58] },
-  in_bin_close: { pos: [0.30, 0.855, -1.44], rot: [0.32, 0.44, 1.58] },
-  dying:        { pos: [0.30, 0.855, -1.44], rot: [0.32, 0.44, 1.58] },
-  absent:       { pos: [0.30, 0.855, -1.44], rot: [0.32, 0.44, 1.58] },
+  in_bin:       { pos: [0.30, 1.00, -1.26], rot: [0.10, 0.30, 1.55] },
+  in_bin_close: { pos: [0.26, 1.00, -1.24], rot: [0.08, 0.26, 1.53] },
+  dying:        { pos: [0.26, 1.00, -1.24], rot: [0.08, 0.26, 1.53] },
+  absent:       { pos: [0.26, 1.00, -1.24], rot: [0.08, 0.26, 1.53] },
   none:         { pos: [4.0, -2.0, 4.0], rot: [0, 0, 0] },
 };
 
@@ -393,11 +393,11 @@ const ACTOR_PLACEMENT = {
   S09: { set: 'SET_A', pos: [0.06, 0.0, -0.10], rot: [0, 0.02, 0], visible: true,
          bones: { spine_01: [0.05, 0, 0], head: [0.08, 0.04, 0] } },
   // SET_B: he is sitting on the stool at (-0.34, 0.52, 0.30)
-  S10: { set: 'SET_B', pos: [-0.34, -0.26, 0.30], rot: [0, 1.25, 0], visible: true, seated: true, seated: true,
+  S10: { set: 'SET_B', pos: [-0.34, -0.075, 0.30], rot: [0, 1.25, 0], visible: true, seated: true,
          bones: { thigh_l: [1.42, 0, 0], thigh_r: [1.42, 0, 0], shin_l: [-1.50, 0, 0], shin_r: [-1.50, 0, 0] } },
-  S11: { set: 'SET_B', pos: [-0.34, -0.26, 0.30], rot: [0, 1.52, 0], visible: true, seated: true, seated: true,
+  S11: { set: 'SET_B', pos: [-0.34, -0.075, 0.30], rot: [0, 1.52, 0], visible: true, seated: true,
          bones: { thigh_l: [1.42, 0, 0], thigh_r: [1.42, 0, 0], shin_l: [-1.50, 0, 0], shin_r: [-1.50, 0, 0], head: [-0.14, 0, 0.06] } },
-  S12: { set: 'SET_B', pos: [-0.34, -0.26, 0.30], rot: [0, 1.34, 0], visible: true, seated: true, seated: true,
+  S12: { set: 'SET_B', pos: [-0.34, -0.075, 0.30], rot: [0, 1.34, 0], visible: true, seated: true,
          bones: { thigh_l: [1.42, 0, 0], thigh_r: [1.42, 0, 0], shin_l: [-1.50, 0, 0], shin_r: [-1.50, 0, 0], head: [-0.20, 0, 0] } },
   S13: { set: 'SET_B', pos: [-0.34, 0.0, 0.30], rot: [0, 1.30, 0], visible: true,
          bones: { spine_01: [0.02, 0, 0], head: [-0.02, 0, 0] } },
@@ -494,8 +494,8 @@ export function createKotwalDirectorV14(renderer, world, composer, camera, voice
     S18: { cam: [2.50, 2.15, 3.72], look: [0.10, 0.88, 0.14], lens: 48 },
     S19: { cam: [1.48, 2.34, 4.02], look: [0.10, 0.95, 0.14], lens: 52 },
     S20: { cam: [-2.81, 1.46, 4.68], look: [0.10, 0.70, 0.14], lens: 34 },
-    S21: { cam: [0.94, 3.86, -2.22], look: [0.30, 0.82, -1.44], lens: 26, world: true },
-    S22: { cam: [0.78, 3.63, -2.38], look: [0.30, 0.855, -1.44], lens: 36, world: true },
+    S21: { cam: [0.06, 0.94, -1.72], look: [0.32, 1.04, -1.08], lens: 32, world: true },
+    S22: { cam: [0.14, 1.02, -1.58], look: [0.26, 1.00, -1.24], lens: 44, world: true },
     S23: { cam: [-1.44, 1.75, 8.05], look: [0.10, 0.85, 0.14], lens: 24 },
   };
 
