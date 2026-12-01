@@ -36,6 +36,15 @@ jobs:
           REF="${{ inputs.kernel_ref }}"
           S=$(kaggle kernels status "$REF" 2>&1 || true)
           echo "::error::status: $(echo "$S" | tr '\n' ' ' | head -c 110)"
+          F=$(kaggle datasets files compali/monarch-rvc-assets 2>&1)
+          echo "::error::raw-files-rc=$?"
+          echo "$F" | head -c 1200 > /tmp/flist.txt
+          python3 - <<'PY'
+          import pathlib
+          blob = pathlib.Path('/tmp/flist.txt').read_text().replace('\n', ' | ')
+          for i in range(0, min(len(blob), 900), 140):
+              print('::error::FL%d: %s' % (i // 140, blob[i:i+140]))
+          PY
           rm -rf /tmp/kout && mkdir -p /tmp/kout
           kaggle kernels output "$REF" -p /tmp/kout >/tmp/kout.log 2>&1 || true
           python3 - <<'PY'
