@@ -243,3 +243,49 @@ Characters
 - **No video, no contact sheet, no picture change was produced in this pass** — per instruction.
 - Audit artefacts (this session): `/tmp/hm_audio_spec.png` (spectrogram), `/tmp/ss.txt` (per-frame signalstats), `/tmp/arjun.glb` + `/tmp/marcus.glb` (parsed GLB headers).
 - Waiting on **G0/G1/G2** before any build begins.
+
+---
+
+## 7. Sound design v18 — the missing module, built and measured
+
+V17.1 shipped a **flat voice WAV muxed under picture**. There was no sound-design module
+in the project at all: no cue sheet, no bed, no room tone, no ducking, no level ride.
+That is now built: `projects/hour-market-v17/build_audio_hourmarket.py` (pure Python
+stdlib — there is no numpy on this box — with ffmpeg doing only the loudness master).
+Runtime: **~14 s** for the full 36 s film.
+
+### Layer stack
+| Layer | What it does |
+|---|---|
+| VOICE | high-pass 95 Hz · **−5.4 dB @ 245 Hz** (the boxy "radio" peak) · −2.6 dB @ 520 Hz · **+5.4 dB @ 3.1 kHz** · +1.6 @ 6.2k · −2.4 @ 8.8k · `afftdn` denoise · 3:1 comp (6 ms / 150 ms) |
+| ROOM | constant room tone through the whole film — the mix never drops to true nothing |
+| BED | hypnotic 3-voice drone (root/fifth/octave), roots fall A→F as the film darkens, **sidechain-ducked up to −11 dB under the voice**, then swells 0.16 → 0.46 after the voice leaves at 28.4 s |
+| CUE | whoosh (swept band-pass, peak on the cut) **15 ms before all 13 cuts** · riser ending frame-exact on f466 (shatter) and f771 (dawn) · impact = transient + body + sub on both hits · soft ticks on 2 more cuts · terminal slam at 34.04 s (inside the picture's sacred vacuum window) · sub drop under "free" · 8 sparkle chimes on the story words · market-clock tick through the outro |
+
+### Measured before → after (ffmpeg ebur128 / astats, same source material)
+
+| Metric | V17.1 | V18 | Target |
+|---|---|---|---|
+| Integrated loudness | −15.1 LUFS | **−14.1 LUFS** | −14 ± 0.5 |
+| True peak | −1.1 dBTP | **−2.6 dBTP** | ≤ −1.5 |
+| Loudness range (LRA) | 5.3 LU | **3.2 LU** | ≤ 4 |
+| 4 s-window level spread | **6.2 dB** (dipped to −19.6 in the outro) | **2.4 dB** | ≤ 3 dB |
+| Voice presence (2–5 k) vs low band | **−7.8 dB** (dark/boxy = the buzz) | **−2.6 dB** | ≥ −3.0 |
+| Silence events > 0.3 s | **10 gaps + 7.70 s of true silence** | **0** | 0 |
+| Sub-band energy | −30.8 dB (nothing there) | **−23.8 dB** | impacts must land |
+
+The two complaints that mattered most are now numbers, not opinions:
+**"kabhi awaz kam ho jati hai"** → level spread 6.2 dB → 2.4 dB (LRA 5.3 → 3.2).
+**"peechay radio buzzing"** → the 245 Hz low-mid peak is cut 5.4 dB and presence lifted 5.4 dB,
+closing the voice balance gap from 7.8 dB to 2.6 dB, with `afftdn` removing the band noise.
+
+### Reproduce
+```bash
+python3 projects/hour-market-v17/build_audio_hourmarket.py \
+  --voice /tmp/hourmarket_audio_master.wav \
+  --out /tmp/hourmarket_v18_master.wav
+```
+It writes the master, a repaired voice stem, and `sound_design_report.json` with every
+number above. The script is a compiler, not a one-off: the cue sheet reads the cuts,
+shatter frame, dawn frame and word timings straight from `voice-lock-hourmarket-v17.json`,
+so it re-locks itself to any future re-cut.

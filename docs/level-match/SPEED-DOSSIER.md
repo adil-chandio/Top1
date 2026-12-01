@@ -15,8 +15,8 @@
 | Do more workers help? | **No.** Two concurrent pages each drop to 10.3 s/frame from 5.3 s. SwiftShader already saturates both cores. |
 | Is the box the limit? | **Yes.** 2 vCPU Xeon @ 2.60 GHz, 3 GB RAM, **no GPU** (`/dev/dri`, `/dev/nvidia*` absent) — SwiftShader CPU raster is the renderer. |
 | Floor at 1080×1920 right now | **5.2–5.5 s/frame → ~98 min per 1080-frame master** (1 worker) |
-| Floor after the moves below | **~3.3 s/frame → ~60 min** (same 1080×1920, same PBR look) |
-| Fastest honest preview tier | 360×640 → **1.0 s/frame → 18 min** full film; 12-still contact sheet in **~20 s** |
+| Floor after the moves below | **~3.3–4.2 s/frame → 60–76 min** (same 1080×1920, same PBR look) |
+| Lowering resolution to go faster | **Rejected by the owner.** Quality is the floor: the delivered frame stays 1080×1920 full PBR. Speed may only come from work that leaves the pixels alone. |
 | On any real GPU | this exact frame is **10–40 ms → 1–2 min master.** The pipeline is GPU-native; the sandbox is not. |
 
 ---
@@ -129,26 +129,22 @@ Combined A+C+D+E ≈ **4.2 s/frame → 76 min**. Adding B ≈ **3.3 s/frame → 
 
 ---
 
-## 5. Tier system (the actual "flash" answer)
+## 5. The quality floor (owner's ruling)
 
-Speed is not one number — it is a ladder. Only the top rung must be 1080p.
+A resolution ladder (render at 540p/360p and upscale for iteration) was proposed and
+**rejected**: it lowers the picture below our bar. That ruling is now the rule —
 
-| Tier | Size | ms/frame | Full 1080-frame film | Use it for |
-|---|---|---:|---|---|
-| **P0 animatic** | 360×640 | 1 009 | **18 min** | camera/beat/timing review of the whole film |
-| **P1 look-dev** | 540×960 | 1 692 | **30 min** | lighting/composition passes, 12-still contact sheet ≈ 20 s |
-| **P2 draft master** | 720×1280 | 2 588 | **47 min** | near-final approval copy |
-| **T3 chaos master** | 1080×1920 | 5 437 | **98 min** | the delivered master (after A–E: ~60 min) |
+> **The delivered frame is 1080×1920, full PBR, every light, every frame.**
+> Speed comes only from work that does not change a single pixel of the output.
 
-Today the contact-sheet loop is the thing that blocks iteration — a 24-still sheet at P1 costs
-**~40 s** instead of ~2 min, and a whole-film animatic costs **18 min** instead of 1.6 h. That is the
-"flash" that changes how many attempts we can afford, which is what actually raises the quality.
+So the only admissible moves are A–E in §4, each gated by a frame-fingerprint test
+(`--print`) that must show the picture did not move. Their combined effect is
+**5.2 s → ~3.3–4.2 s/frame (98 min → 60–76 min per master)** at the *same* full quality.
 
-**There is no way around the 5 s at 1080p on this box** without giving up PBR or resolution —
-SwiftShader is a CPU rasteriser and the frame is genuinely 2 million pixels of PBR. On any machine
-with a GPU, this same page renders the same frame in 10–40 ms.
-
----
+Where the remaining time is irreducible on this box: 2.07 M pixels × full PBR with 16
+lights is genuinely ~3 s of CPU rasterisation on 2 vCPU. The lever that removes it is
+hardware, not a cheaper picture — on any GPU the same page renders the same frame in
+10–40 ms.
 
 ## 6. What this does *not* fix
 
