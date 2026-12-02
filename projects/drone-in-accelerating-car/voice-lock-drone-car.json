@@ -1,0 +1,41 @@
+{
+  "project": "drone-in-accelerating-car",
+  "edition": "Monarch Cam V13 — Drone Car Ke Andar",
+  "physics_engine": "analytical",
+  "archetype_id": "physics_mystery_short",
+  "specimen": "quadcopter + neutrally-buoyant balloon in accelerating cabin",
+  "voice_id": "desi-narrator",
+  "fps": 30,
+  "duration_s": 78,
+  "total_frames": 2340,
+  "audio_qa": {"status": "pending-vo-build", "target_lufs": -14},
+  "lines": [
+    {"id": "L01_HOOK", "t0": 0.0, "t1": 5.0, "f0": 0, "f1": 150},
+    {"id": "L02_GUESS", "t0": 5.0, "t1": 13.0, "f0": 150, "f1": 390},
+    {"id": "L03_EXPERIMENT", "t0": 13.0, "t1": 26.0, "f0": 390, "f1": 780},
+    {"id": "L04_MECHANISM", "t0": 26.0, "t1": 40.0, "f0": 780, "f1": 1200},
+    {"id": "L05_TWIST", "t0": 40.0, "t1": 52.0, "f0": 1200, "f1": 1560},
+    {"id": "L06_FORMULA", "t0": 52.0, "t1": 63.0, "f0": 1560, "f1": 1890},
+    {"id": "L07_PAYOFF", "t0": 63.0, "t1": 73.0, "f0": 1890, "f1": 2190},
+    {"id": "L08_CTA", "t0": 73.0, "t1": 78.0, "f0": 2190, "f1": 2340}
+  ],
+  "shots": [
+    {"id": "S01", "f0": 0, "f1": 150, "set": "CABIN", "lens_mm": 35, "move": "push_in"},
+    {"id": "S02", "f0": 150, "f1": 390, "set": "CABIN", "lens_mm": 40, "move": "driver_pov"},
+    {"id": "S03", "f0": 390, "f1": 780, "set": "CABIN", "lens_mm": 35, "move": "side_track"},
+    {"id": "S04", "f0": 780, "f1": 1200, "set": "CABIN", "lens_mm": 50, "move": "gradient_dolly"},
+    {"id": "S05", "f0": 1200, "f1": 1560, "set": "CABIN", "lens_mm": 35, "move": "compare_wide"},
+    {"id": "S06", "f0": 1560, "f1": 1890, "set": "TUNNEL", "lens_mm": 45, "move": "lineup_slide"},
+    {"id": "S07", "f0": 1890, "f1": 2190, "set": "CABIN", "lens_mm": 35, "move": "brake_push"},
+    {"id": "S08", "f0": 2190, "f1": 2340, "set": "CABIN", "lens_mm": 40, "move": "pull_out"}
+  ],
+  "captions": [
+    {"id": "C01", "t0": 0.2, "t1": 4.8, "l1": "DRONE + CAR", "l2": "= ?", "hi": "KAHAN JAYEGA?", "accent": "#FFD400"},
+    {"id": "C02", "t0": 13.2, "t1": 25.6, "l1": "REAL TEST", "l2": "2024", "hi": "HAWA NE ROK LIYA", "accent": "#44FF88"},
+    {"id": "C03", "t0": 26.2, "t1": 39.6, "l1": "HAWA KI DEEWAR", "l2": "PRESSURE WALL", "hi": "PUSH FORWARD", "accent": "#FF6644"},
+    {"id": "C04", "t0": 40.2, "t1": 51.6, "l1": "ZERO", "l2": "MOVEMENT?!", "hi": "BALLOON HILTA HI NAHI", "accent": "#66CCFF"},
+    {"id": "C05", "t0": 52.2, "t1": 62.6, "l1": "(rho_air/rho_obj - 1) x a", "l2": "DENSITY = SAB KUCHH", "hi": "SIRF DENSITY", "accent": "#FFD400"},
+    {"id": "C06", "t0": 63.2, "t1": 72.6, "l1": "BRAKE LAGAO", "l2": "BALLOON AAGE / AAP PEECHE", "hi": "SUBSCRIBE", "accent": "#FF44AA"}
+  ],
+  "protected_climax_windows_s": [[40.0, 44.0]]
+}
