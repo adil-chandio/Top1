@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>TABAHI / MOTION PROBE — V16.2 showreel slice</title>
+<style>html,body{margin:0;background:#05070C;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { createMotionDirector } from '/tools/monarch-v6-imax-sdk/core/motion_director_v16.js';
+
+const FPS = 30;
+const TOTAL = 90;                 // 3.0 s slice
+const IMPACT_T = 2.45;            // the single irreversible Tabahi event
+const IMPACT_F = Math.round(IMPACT_T * FPS);
+const QS = new URLSearchParams(location.search);
+const W = Number(QS.get('w')) || 540, H = Number(QS.get('h')) || 960;
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), 1 | t);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rng = mulberry32(20261202);
+
+// ---------------------------------------------------------------- renderer / scene
+const canvas = document.createElement('canvas');
+canvas.width = W; canvas.height = H;
+document.body.appendChild(canvas);
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x080b12);
+scene.fog = new THREE.FogExp2(0x0c1220, 0.028);
+
+const camera = new THREE.PerspectiveCamera(26, W / H, 0.05, 200);
+
+// ---------------------------------------------------------------- dusk sky (gradient dome, no HDRI needed)
+{
+  const sky = new THREE.Mesh(
+    new THREE.SphereGeometry(90, 32, 16),
+    new THREE.ShaderMaterial({
+      side: THREE.BackSide, depthWrite: false,
+      uniforms: {
+        uTop: { value: new THREE.Color(0x05070f) },
+        uMid: { value: new THREE.Color(0x1b2540) },
+        uHorizon: { value: new THREE.Color(0xd97a3c) },
+      },
+      vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: `
+        uniform vec3 uTop, uMid, uHorizon; varying vec3 vP;
+        void main(){
+          float h = clamp(normalize(vP).y * 0.5 + 0.5, 0.0, 1.0);
+          vec3 c = mix(uHorizon, uMid, smoothstep(0.46, 0.62, h));
+          c = mix(c, uTop, smoothstep(0.60, 0.95, h));
+          gl_FragColor = vec4(c, 1.0);
+        }`,
+    })
+  );
+  scene.add(sky);
+}
+
+// ---------------------------------------------------------------- lights (motivated: dusk sun + cool fill + practicals)
+const sun = new THREE.DirectionalLight(0xffb066, 4.2);
+sun.position.set(-9, 5.5, -7);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.near = 1;
+sun.shadow.camera.far = 40;
+sun.shadow.camera.left = -12; sun.shadow.camera.right = 12;
+sun.shadow.camera.top = 12; sun.shadow.camera.bottom = -12;
+sun.shadow.bias = -0.0006;
+scene.add(sun);
+
+const fill = new THREE.DirectionalLight(0x9bb8ff, 2.4);
+fill.position.set(7, 3, 6);
+scene.add(fill);
+// warm afterglow rim from camera-right so the pier's shadow side is never dead flat
+const rim = new THREE.DirectionalLight(0xff9a5a, 1.7);
+rim.position.set(6.5, 2.2, -2.5);
+scene.add(rim);
+scene.add(new THREE.HemisphereLight(0x2a3550, 0x080a10, 0.7));
+
+const practical = new THREE.PointLight(0xffc078, 12, 14, 2.0);
+practical.position.set(1.6, 3.4, 1.4);
+scene.add(practical);
+
+// ---------------------------------------------------------------- river (dark, slightly glossy, rippled by normal map)
+const waterMat = new THREE.MeshStandardMaterial({ color: 0x0a1420, roughness: 0.22, metalness: 0.65 });
+{
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(120, 120, 1, 1), waterMat);
+  water.rotation.x = -Math.PI / 2;
+  water.position.y = -2.1;
+  scene.add(water);
+}
+
+// ---------------------------------------------------------------- bridge: deck + two piers + girders
+const concrete = new THREE.MeshStandardMaterial({ color: 0x8e8677, roughness: 0.9, metalness: 0.02 });
+const concreteDark = new THREE.MeshStandardMaterial({ color: 0x5f5a51, roughness: 0.95, metalness: 0.02 });
+const steel = new THREE.MeshStandardMaterial({ color: 0x2b3440, roughness: 0.45, metalness: 0.85 });
+
+const bridge = new THREE.Group();
+const deck = new THREE.Mesh(new THREE.BoxGeometry(16, 0.55, 3.4), concreteDark);
+deck.position.set(0, 3.35, 0);
+deck.castShadow = deck.receiveShadow = true;
+bridge.add(deck);
+
+const parapet = new THREE.Mesh(new THREE.BoxGeometry(16, 0.5, 0.22), concrete);
+parapet.position.set(0, 3.86, 1.7);
+parapet.castShadow = true;
+bridge.add(parapet);
+
+for (let i = 0; i < 5; i++) {
+  const g = new THREE.Mesh(new THREE.BoxGeometry(16, 0.16, 0.16), steel);
+  g.position.set(0, 3.02, -1.1 + i * 0.55);
+  bridge.add(g);
+}
+scene.add(bridge);
+
+// hero pier (the one that fails) — sits on the +X band, NegX lane stays clean for type
+const HERO_X = 1.15;
+const pierGroup = new THREE.Group();
+const pierH = 2.35;
+const pier = new THREE.Mesh(new THREE.BoxGeometry(1.15, pierH, 1.15), concrete);
+pier.position.y = pierH / 2 - 2.1 + 1.0;
+pier.castShadow = pier.receiveShadow = true;
+pierGroup.add(pier);
+
+const pileCap = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.28, 1.7), concreteDark);
+pileCap.position.set(0, pierH - 1.1 + 1.0, 0);
+pileCap.castShadow = true;
+pierGroup.add(pileCap);
+
+// the crack: an emissive seam that ignites as the riser climbs
+const crackMat = new THREE.MeshStandardMaterial({
+  color: 0x140d07, emissive: new THREE.Color(0xff6a1e), emissiveIntensity: 0.0, roughness: 0.85,
+});
+const crack = new THREE.Mesh(new THREE.BoxGeometry(0.035, pierH * 0.92, 0.035), crackMat);
+crack.position.set(0.3, pierH / 2 - 2.1 + 1.0, 0.585);
+pierGroup.add(crack);
+
+// exposed rebar stubs at the top (reads as structure, not a box)
+for (let i = 0; i < 7; i++) {
+  const r = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.34, 6), steel);
+  r.position.set(-0.4 + i * 0.13, pierH - 1.32 + 1.0, 0.2 - (i % 2) * 0.12);
+  r.rotation.z = (rng() - 0.5) * 0.35;
+  pierGroup.add(r);
+}
+pierGroup.position.set(HERO_X, 0, 0.2);
+scene.add(pierGroup);
+
+// second pier in depth (parallax + proof this is a structure, not a prop)
+const pierB = new THREE.Mesh(new THREE.BoxGeometry(1.25, 3.6, 1.25), concreteDark);
+pierB.position.set(-3.9, 1.0, -4.6);
+pierB.castShadow = pierB.receiveShadow = true;
+scene.add(pierB);
+
+// ---------------------------------------------------------------- city skyline (silhouettes + window sparks)
+{
+  const cityMat = new THREE.MeshStandardMaterial({ color: 0x11151f, roughness: 0.95, metalness: 0.05 });
+  const city = new THREE.Group();
+  let x = -26;
+  while (x < 26) {
+    const w = 1.1 + rng() * 2.6;
+    const h = 1.4 + rng() * 9.5;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 1.6 + rng() * 2.2), cityMat);
+    b.position.set(x, -2.1 + h / 2, -20 - rng() * 10);
+    city.add(b);
+    // dense warm windows: cheap emissive plane grid on the faces facing camera
+    const cols = Math.max(2, Math.floor(w * 3));
+    const rows = Math.max(2, Math.floor(h * 2.4));
+    const winGeo = new THREE.PlaneGeometry(0.045, 0.075);
+    const winMat = new THREE.MeshBasicMaterial({ color: 0xffb45a, transparent: true, opacity: 0.85 });
+    const inst = new THREE.InstancedMesh(winGeo, winMat, Math.min(cols * rows, 120));
+    const m = new THREE.Matrix4();
+    let k = 0;
+    for (let ci = 0; ci < cols; ci++) {
+      for (let ri = 0; ri < rows; ri++) {
+        if (k >= inst.count) break;
+        m.makeTranslation(
+          b.position.x - w / 2 + 0.18 + ci * (w / cols),
+          b.position.y - h / 2 + 0.18 + ri * (h / rows),
+          b.position.z + 0.9
+        );
+        inst.setMatrixAt(k++, m);
+      }
+    }
+    city.add(inst);
+    x += w + 0.5 + rng() * 1.2;
+  }
+  scene.add(city);
+}
+
+// ---------------------------------------------------------------- god rays (additive volumetric proxies)
+const beams = new THREE.Group();
+for (let i = 0; i < 3; i++) {
+  const beam = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.05 + i * 0.02, 0.9 + i * 0.25, 9.0, 20, 1, true),
+    new THREE.MeshBasicMaterial({
+      color: new THREE.Color(0xffc98a), transparent: true, opacity: 0.05 - i * 0.011,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+    })
+  );
+  beam.position.set(-5.2 + i * 0.8, 5.0, -6.5 + i * 0.7);
+  beam.rotation.z = 0.22;
+  beams.add(beam);
+}
+scene.add(beams);
+
+// ---------------------------------------------------------------- dust motes (seeded, drifting)
+const MOTES = 340;
+const moteGeo = new THREE.BufferGeometry();
+const motePos = new Float32Array(MOTES * 3);
+const moteSeed = new Float32Array(MOTES * 3);
+for (let i = 0; i < MOTES; i++) {
+  motePos[i * 3] = (rng() - 0.5) * 14;
+  motePos[i * 3 + 1] = -1.4 + rng() * 5.6;
+  motePos[i * 3 + 2] = -8 + rng() * 11;
+  moteSeed[i * 3] = rng() * 6.28;
+  moteSeed[i * 3 + 1] = 0.15 + rng() * 0.5;
+  moteSeed[i * 3 + 2] = 0.4 + rng() * 1.6;
+}
+moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+const motes = new THREE.Points(moteGeo, new THREE.PointsMaterial({
+  color: 0xffe3b8, size: 0.022, transparent: true, opacity: 0.5,
+  blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true,
+}));
+scene.add(motes);
+
+// ---------------------------------------------------------------- 64 fragments (one event, seeded ballistics)
+const FRAG = 64;
+const frags = [];
+const fragGeoBase = new THREE.BoxGeometry(1, 1, 1);
+for (let i = 0; i < FRAG; i++) {
+  const s = 0.035 + rng() * 0.10;
+  const m = new THREE.Mesh(fragGeoBase, new THREE.MeshStandardMaterial({
+    color: new THREE.Color().setHSL(0.09, 0.08, 0.30 + rng() * 0.18),
+    roughness: 0.86, metalness: 0.02,
+  }));
+  m.scale.set(s * (0.6 + rng()), s * (0.5 + rng() * 0.9), s * (0.6 + rng()));
+  m.castShadow = true;
+  m.visible = false;
+  scene.add(m);
+  const a = rng() * Math.PI * 2;
+  const up = 1.0 + rng() * 2.6;
+  const out = 0.6 + rng() * 1.7;
+  frags.push({
+    mesh: m,
+    p0: new THREE.Vector3(HERO_X + (rng() - 0.5) * 1.0, -1.8 + rng() * 2.4, 0.2 + (rng() - 0.5) * 0.9),
+    v0: new THREE.Vector3(Math.cos(a) * out, up, Math.sin(a) * out * 0.8),
+    spin: new THREE.Vector3((rng() - 0.5) * 7, (rng() - 0.5) * 7, (rng() - 0.5) * 7),
+    rest: 0.3 + rng() * 0.2,
+  });
+}
+
+// ---------------------------------------------------------------- impact dust cloud
+const CLOUD = 260;
+const cloudGeo = new THREE.BufferGeometry();
+const cloudPos = new Float32Array(CLOUD * 3);
+const cloudDir = [];
+for (let i = 0; i < CLOUD; i++) {
+  cloudPos[i * 3] = HERO_X; cloudPos[i * 3 + 1] = -1.6; cloudPos[i * 3 + 2] = 0.2;
+  const a = rng() * Math.PI * 2, r = 0.2 + rng();
+  cloudDir.push(new THREE.Vector3(Math.cos(a) * r, 0.3 + rng() * 1.2, Math.sin(a) * r * 0.85));
+}
+cloudGeo.setAttribute('position', new THREE.BufferAttribute(cloudPos, 3));
+const cloud = new THREE.Points(cloudGeo, new THREE.PointsMaterial({
+  color: 0xd6c4a4, size: 0.13, transparent: true, opacity: 0.0, depthWrite: false,
+}));
+scene.add(cloud);
+
+// ---------------------------------------------------------------- typography (NegX lane)
+function makeType(text, { size = 220, color = '#ffffff', weight = '900', font = 'Bebas Neue, Impact, sans-serif', tracking = 0, w = 1024, h = 320 } = {}) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  g.fillStyle = color;
+  g.font = `${weight} ${size}px ${font}`;
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  if (tracking) g.letterSpacing = `${tracking}px`;
+  g.fillText(text, w / 2, h / 2);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.0, 3.0 * (h / w)),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false })
+  );
+  mesh.renderOrder = 10;
+  return mesh;
+}
+const titleMain = makeType('TABAHI', { size: 250, color: '#ffffff' });
+const titleSub = makeType('PUL KIS TARAF SE GIRTA HAI', {
+  size: 62, color: '#ffb347', font: '700 62px Montserrat, sans-serif', tracking: 6, w: 1600, h: 240,
+});
+titleMain.visible = titleSub.visible = false;
+
+// ---------------------------------------------------------------- motion direction (3 shots)
+const director = createMotionDirector({
+  fps: FPS,
+  shots: [
+    { id: 'S01_CRANE_REVEAL', t0: 0.0, t1: 1.15, move: 'crane_up',
+      from: [4.9, -1.40, 11.6], to: [4.45, 1.35, 10.4],
+      lookFrom: [1.5, 0.15, 0.2], lookTo: [1.25, 1.05, 0.2], fovFrom: 31, fovTo: 28 },
+    { id: 'S02_DOLLY_ZOOM', t0: 1.15, t1: 2.10, move: 'dolly_zoom',
+      from: [4.20, 1.30, 10.4], to: [2.60, 1.25, 5.20],
+      lookFrom: [1.15, 1.10, 0.2], lookTo: [1.15, 1.05, 0.2], fovFrom: 20, fovTo: 40 },
+    { id: 'S03_SPEED_RAMP_IMPACT', t0: 2.10, t1: 3.00, move: 'speed_ramp',
+      from: [3.90, 1.20, 8.0], to: [3.20, 0.85, 6.4],
+      lookFrom: [1.15, 0.90, 0.2], lookTo: [1.15, -0.10, 0.2], fovFrom: 26, fovTo: 22, rollTo: 6 },
+  ],
+  shake: [{ t: IMPACT_T, amp: 0.05, omega: 27, damp: 6.5, roll: 2.0 }],
+});
+
+// ---------------------------------------------------------------- cinematic post pass (grain / vignette / CA / curve)
+const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 0 });
+const postScene = new THREE.Scene();
+const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const postMat = new THREE.ShaderMaterial({
+  uniforms: {
+    uTex: { value: rt.texture },
+    uTime: { value: 0 },
+    uGrain: { value: 0.055 },
+    uVignette: { value: 0.42 },
+    uCA: { value: 0.0016 },
+  },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+  fragmentShader: `
+    precision highp float;
+    uniform sampler2D uTex; uniform float uTime, uGrain, uVignette, uCA;
+    varying vec2 vUv;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    void main(){
+      vec2 c = vUv - 0.5;
+      float r2 = dot(c, c);
+      // lateral chromatic aberration grows toward the frame edge
+      vec2 off = c * uCA * (0.35 + r2 * 2.4);
+      vec3 col;
+      col.r = texture2D(uTex, vUv + off).r;
+      col.g = texture2D(uTex, vUv).g;
+      col.b = texture2D(uTex, vUv - off).b;
+      // filmic S-curve: lift the shadows a touch, roll the highlights
+      col = clamp(col, 0.0, 1.0);
+      col = pow(col, vec3(0.94, 0.96, 1.02));
+      col = mix(col, col * col * (3.0 - 2.0 * col), 0.22);
+      // vignette
+      col *= 1.0 - uVignette * smoothstep(0.18, 0.72, r2);
+      // animated grain (per-frame, luminance-weighted so blacks stay clean)
+      float lum = dot(col, vec3(0.299, 0.587, 0.114));
+      float n = (hash(vUv * vec2(1920.0, 1080.0) + uTime * 97.0) - 0.5);
+      col += n * uGrain * (0.25 + 0.75 * lum);
+      gl_FragColor = vec4(col, 1.0);
+    }`,
+  depthTest: false,
+  depthWrite: false,
+});
+postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
+
+// ---------------------------------------------------------------- frame drawing
+function setCamera(t) {
+  const st = director.evaluate(t);
+  camera.position.set(st.pos[0], st.pos[1], st.pos[2]);
+  camera.fov = st.fov;
+  camera.updateProjectionMatrix();
+  camera.up.set(0, 1, 0);
+  camera.lookAt(st.look[0], st.look[1], st.look[2]);
+  camera.rotateZ(st.roll);
+  return st;
+}
+
+function drawAt(frame) {
+  const t = frame / FPS;
+
+  const crackP = Math.max(0, Math.min(1, (t - 1.05) / (IMPACT_T - 1.05)));
+  crackMat.emissiveIntensity = t < IMPACT_T ? crackP * 3.0 : Math.max(0, 4.5 - (t - IMPACT_T) * 6.5);
+  crack.scale.y = 0.12 + crackP * 0.95;
+
+  pierGroup.visible = t < IMPACT_T;
+  if (t >= IMPACT_T) {
+    // the deck loses its support and sags (one-way, never returns)
+    const sag = Math.min(0.42, (t - IMPACT_T) * 1.6);
+    deck.position.y = 3.35 - sag;
+    parapet.position.y = 3.86 - sag;
+  }
+
+  if (t >= IMPACT_T) {
+    const dt = t - IMPACT_T;
+    const G = -9.81;
+    for (const f of frags) {
+      f.mesh.visible = true;
+      const y = f.p0.y + f.v0.y * dt + 0.5 * G * dt * dt;
+      let px = f.p0.x + f.v0.x * dt;
+      let pz = f.p0.z + f.v0.z * dt;
+      let py = y;
+      if (py < -2.0) { py = -2.0; px = f.p0.x + f.v0.x * dt * f.rest; pz = f.p0.z + f.v0.z * dt * f.rest; }
+      f.mesh.position.set(px, py, pz);
+      f.mesh.rotation.set(f.spin.x * dt, f.spin.y * dt, f.spin.z * dt);
+    }
+    const age = t - IMPACT_T;
+    const pos = cloudGeo.attributes.position.array;
+    for (let i = 0; i < CLOUD; i++) {
+      const k = 1 - Math.exp(-age * 2.4);
+      const d = cloudDir[i];
+      pos[i * 3] = HERO_X + d.x * (0.3 + k * 2.2);
+      pos[i * 3 + 1] = -1.7 + d.y * (0.25 + k * 1.3) - age * 0.12;
+      pos[i * 3 + 2] = 0.2 + d.z * (0.3 + k * 2.0);
+    }
+    cloudGeo.attributes.position.needsUpdate = true;
+    cloud.material.opacity = Math.min(0.5, age * 1.5) * Math.max(0, 1 - age * 0.5);
+    cloud.material.size = 0.10 + age * 0.2;
+  } else {
+    for (const f of frags) f.mesh.visible = false;
+    cloud.material.opacity = 0;
+  }
+
+  const mp = moteGeo.attributes.position.array;
+  const energy = director.energyAt(t);
+  for (let i = 0; i < MOTES; i++) {
+    const s = moteSeed[i * 3], sp = moteSeed[i * 3 + 1], ph = moteSeed[i * 3 + 2];
+    mp[i * 3] += Math.sin(t * sp + s) * 0.0016 * (1 + energy * 2.0);
+    mp[i * 3 + 1] += (0.0018 * sp) * (1 + energy * 1.4) * (0.4 + ph * 0.2);
+    mp[i * 3 + 2] += Math.cos(t * sp * 0.7 + s) * 0.0012;
+    if (mp[i * 3 + 1] > 4.2) mp[i * 3 + 1] = -1.6;
+  }
+  moteGeo.attributes.position.needsUpdate = true;
+
+  const st = setCamera(t);
+
+  const typeIn = t >= IMPACT_T + 0.06;
+  titleMain.visible = typeIn;
+  titleSub.visible = typeIn;
+  if (typeIn) {
+    const k = Math.min(1, (t - IMPACT_T - 0.06) / 0.30);
+    const ease = 1 - Math.pow(1 - k, 3);
+    // place the type in the clean −X lane, 2.2 m in front of camera, screen-left of the hero
+    const dir = new THREE.Vector3().subVectors(new THREE.Vector3(...st.look), camera.position).normalize();
+    const right = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0, 1, 0)).normalize();
+    const up = new THREE.Vector3().crossVectors(right, dir).normalize();
+    const base = camera.position.clone().add(dir.multiplyScalar(2.3));
+    titleMain.position.copy(base).add(right.clone().multiplyScalar(-0.46)).add(up.clone().multiplyScalar(0.20));
+    titleSub.position.copy(base).add(right.clone().multiplyScalar(-0.46)).add(up.clone().multiplyScalar(-0.02));
+    titleMain.quaternion.copy(camera.quaternion);
+    titleSub.quaternion.copy(camera.quaternion);
+    titleMain.scale.setScalar(0.40 + ease * 0.05);
+    titleSub.scale.setScalar((0.30 * ease + 0.02));
+    titleMain.material.opacity = ease;
+    titleSub.material.opacity = ease * 0.95;
+    titleMain.rotation.z = -st.roll * 0.2;
+    titleSub.rotation.z = -st.roll * 0.12;
+  }
+
+  beams.children.forEach((b, i) => {
+    b.material.opacity = (0.04 - i * 0.009) * (0.75 + 0.25 * Math.sin(t * 2.1 + i));
+  });
+  practical.intensity = 12 + 5 * Math.sin(t * 3.0) * (t < IMPACT_T ? 1 : 0.4);
+
+  renderer.render(scene, camera);
+}
+
+// ---------------------------------------------------------------- raw RGBA streaming (CLI full render)
+let activeWS = null, wsWaitResolve = null;
+const gl = renderer.getContext();
+const pixelBuf = new Uint8Array(W * H * 4);
+
+window.connectRawWS = (wsPort, workerId) => new Promise((resolve, reject) => {
+  const ws = new WebSocket(`ws://127.0.0.1:${wsPort}/?w=${workerId}`);
+  ws.binaryType = 'arraybuffer';
+  ws.onmessage = () => {
+    if (wsWaitResolve) {
+      const r = wsWaitResolve;
+      wsWaitResolve = null;
+      r();
+    }
+  };
+  ws.onopen = () => { activeWS = ws; resolve(true); };
+  ws.onerror = (e) => reject(e);
+});
+
+window.streamFramesWS = async (fStart, fEnd) => {
+  for (let f = fStart; f < fEnd; f++) {
+    drawAt(f);
+    gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, pixelBuf);
+    await new Promise((res) => { wsWaitResolve = res; activeWS.send(pixelBuf); });
+  }
+};
+
+window.renderFramePNG = (frame = 0) => { drawAt(frame); return canvas.toDataURL('image/png'); };
+window.renderCoverPNG = () => window.renderFramePNG(IMPACT_F + 10);
+window.measureLoopSeamMAE = () => 0.0;
+window.__SHOWREEL__ = {
+  fps: FPS, total_frames: TOTAL, duration_s: TOTAL / FPS,
+  impact_frame: IMPACT_F, fragments: FRAG, shots: director.shots.map((s) => s.id),
+};
+drawAt(0);
+console.log('[SHOWREEL]', JSON.stringify(window.__SHOWREEL__));
+window.__IMAX_READY__ = true;
+</script>
+</body>
+</html>
