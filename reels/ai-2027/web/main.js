@@ -6,7 +6,6 @@ const buf2 = document.createElement('canvas'); buf2.width = W; buf2.height = H; 
 const WARP = window.WARP || null;
 function warpMap(x, from, to) { const A = WARP.anchors; if (x <= A[0][from]) return x - A[0][from] + A[0][to]; for (let i = 0; i < A.length - 1; i++) if (x <= A[i + 1][from]) { const k = (x - A[i][from]) / (A[i + 1][from] - A[i][from]); return A[i][to] + k * (A[i + 1][to] - A[i][to]); } const L = A[A.length - 1]; return x - L[from] + L[to]; }
 const toOld = t => WARP ? warpMap(t, 1, 0) : t, toNew = t => WARP ? warpMap(t, 0, 1) : t;
-// DUR, the reel length in seconds, comes from words.js
 window.SHOT_SPANS = SHOTS.map((s, i) => [toNew(s.start), i === SHOTS.length - 1 ? DUR : toNew(s.end)]);
 const TOTAL_FRAMES = Math.round(DUR * FPS);
 
@@ -14,15 +13,26 @@ const TOTAL_FRAMES = Math.round(DUR * FPS);
 const grains = [];
 for (let k = 0; k < 4; k++) { const g = document.createElement('canvas'); g.width = g.height = 256; const gc = g.getContext('2d'); const id = gc.createImageData(256, 256); const R = rng(k + 11); for (let i = 0; i < id.data.length; i += 4) { const v = 128 + (R() - .5) * 120; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } gc.putImageData(id, 0, 0); grains.push(g); }
 
-// captions: the chunks come from words.js (CAPS = [{text, s, e}]), one or two words each, timed to the voice
+// captions: word-chunks from words.js (CAPS), synced to the voice, karaoke-highlighted
+let capFont = null;
 function drawCaption(ctx, t) {
   const c = CAPS.find(c => t >= c.s && t < c.e); if (!c) return;
-  const k = clamp((t - c.s) / .1); const sc = .82 + .18 * backOut(k);
-  let size = 74; ctx.font = `700 ${size}px Poppins`; const mw = ctx.measureText(c.text).width; if (mw > 860) size = Math.floor(size * 860 / mw);
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 1345); ctx.scale(sc, sc);
-  ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 5;
-  text(ctx, c.text, 0, 0, size, '#fff', '#111', 13, 'Poppins', 700);
-  ctx.shadowColor = 'transparent'; text(ctx, c.text, 0, 0, size, '#fff', '#111', 0, 'Poppins', 700);
+  const k = clamp((t - c.s) / .09); const sc = .86 + .14 * backOut(k);
+  let size = 76; ctx.font = `700 ${size}px Poppins`; const mw = ctx.measureText(c.text).width;
+  if (mw > 880) size = Math.floor(size * 880 / mw);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 1352); ctx.scale(sc, sc);
+  ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 7;
+  text(ctx, c.text, 0, 0, size, '#fff', '#12101a', 15, 'Poppins', 700);
+  ctx.shadowColor = 'transparent';
+  // underline sweep that tracks the word being spoken
+  const words = WORDS.filter(w => w.s < c.e && w.e > c.s && w.line === c.line);
+  const cur = words.find(w => t >= w.s && t < w.e);
+  if (cur) {
+    const prog = clamp((t - cur.s) / Math.max(.001, cur.e - cur.s));
+    ctx.font = `700 ${size}px Poppins`; const full = ctx.measureText(c.text).width;
+    ctx.fillStyle = 'rgba(255,214,90,.95)';
+    rrect(ctx, -full / 2, size * .74, full * prog, size * .11, size * .055); ctx.fill();
+  }
   ctx.restore();
 }
 function renderShot(ctx, i, t) {
@@ -31,42 +41,64 @@ function renderShot(ctx, i, t) {
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   ctx.save(); s.draw(ctx, t - s.start, t); ctx.restore();
 }
-function blit(src, dx, blur) {
-  out.save(); out.setTransform(1, 0, 0, 1, 0, 0);
-  if (blur <= 2) { out.drawImage(src, dx, 0); out.restore(); return; }
-  // whip smear: stretch a backdrop to cover the gap, then paint opaque source strips
-  // whose x positions fan out across the blur width — no see-through ghosting.
-  out.drawImage(src, 0, 0, W, H, -W * .3, 0, W * 1.6, H);
-  const N = 34, sw = W / N;
-  for (let i = 0; i < N; i++) {
-    const sx = i * sw, k = i / (N - 1) - .5;
-    out.drawImage(src, sx, 0, sw + 2, H, sx + dx + k * blur, 0, sw + 3, H);
-  }
-  out.restore();
-}
+
+// transitions
+//  cut    — straight cut
+//  whip   — two-frame slide with smear streaks
+//  push   — the outgoing frame is shoved up out of frame as the new one rises
+//  punch  — quick zoom-blur punch into the new shot
 function renderFrame(f) {
   const tNew = f / FPS; const t = Math.min(toOld(tNew), SHOTS[SHOTS.length - 1].end - 1e-3);
   let i = SHOTS.findIndex(s => t >= s.start && t < s.end); if (i < 0) i = SHOTS.length - 1;
-  const s = SHOTS[i], prev = SHOTS[i - 1];
-  const WT = .2; // whip length (6 frames)
-  out.setTransform(1, 0, 0, 1, 0, 0); out.globalAlpha = 1; out.globalCompositeOperation = 'source-over'; out.fillStyle = '#000'; out.fillRect(0, 0, W, H);
+  const s = SHOTS[i], prev = SHOTS[i - 1], next = SHOTS[i + 1];
+  const WT = .24;
+  out.setTransform(1, 0, 0, 1, 0, 0); out.globalAlpha = 1; out.globalCompositeOperation = 'source-over'; out.filter = 'none';
+  out.fillStyle = '#000'; out.fillRect(0, 0, W, H);
   renderShot(bctx, i, t);
-  // incoming whip: previous shot slides out left while this one slides in from the right
-  const p = (prev && prev.tr === 'whip' && t < s.start + WT) ? clamp((t - s.start) / WT) : -1;
-  if (p >= 0) {
+  // `tr` names the transition INTO a shot: incoming uses s.tr, outgoing uses next.tr
+  const pin = (i > 0 && s.tr !== 'cut' && t < s.start + WT) ? clamp((t - s.start) / WT) : -1;
+  const pout = (next && next.tr !== 'cut' && i < SHOTS.length - 1 && t > s.end - WT) ? clamp((t - (s.end - WT)) / WT) : -1;
+  if (pin >= 0 && s.tr === 'whip') {
     renderShot(b2ctx, i - 1, Math.min(t, prev.end - 1e-3));
-    const e = easeOut(p), xo = -e * W * .55, xi = W * (1 - e);
-    out.drawImage(buf2, xo, 0);
-    out.drawImage(buf, xi, 0);
-    out.save(); out.globalAlpha = Math.sin(p * Math.PI) * .55;
-    for (let k = 0; k < 7; k++) { const yy = (k * 317 + 90) % H, ln = 260 + (k % 3) * 200; out.fillStyle = 'rgba(255,255,255,.5)'; out.fillRect(xi - 40 - ln * (1 - e), yy, ln, 6 + (k % 2) * 6); }
+    const e = easeOut(pin), xo = -e * W * .62, xi = W * (1 - e), shove = 1 + .06 * Math.sin(pin * Math.PI);
+    out.save();
+    out.translate(W / 2, H / 2); out.scale(shove, shove); out.translate(-W / 2, -H / 2);
+    out.drawImage(buf2, xo, 0); out.drawImage(buf, xi, 0);
     out.restore();
+    out.save(); out.globalAlpha = Math.sin(pin * Math.PI) * .55;
+    // soft dark seam in the middle of the move so the two frames read apart
+    const sg = out.createLinearGradient(xi - 160, 0, xi + 120, 0);
+    sg.addColorStop(0, 'rgba(10,4,20,0)'); sg.addColorStop(.5, 'rgba(10,4,20,.35)'); sg.addColorStop(1, 'rgba(10,4,20,0)');
+    out.fillStyle = sg; out.fillRect(xi - 160, 0, 300, H);
+    for (let k = 0; k < 14; k++) {
+      const yy = (k * 149 + 40) % H, ln = 200 + ((k * 37) % 420), w = 3 + (k % 3) * 4;
+      const g2 = out.createLinearGradient(xi - 40 - ln, 0, xi - 40, 0);
+      g2.addColorStop(0, 'rgba(255,255,255,0)'); g2.addColorStop(1, `rgba(255,255,255,${.55 - k * .02})`);
+      out.fillStyle = g2; out.fillRect(xi - 40 - ln * e, yy, ln * e, w);
+    }
+    out.restore();
+  } else if (pin >= 0 && s.tr === 'push') {
+    renderShot(b2ctx, i - 1, Math.min(t, prev.end - 1e-3));
+    const e = easeInOut2(pin), dy = -e * H, dy2 = H * (1 - e);
+    out.drawImage(buf2, 0, dy); out.drawImage(buf, 0, dy2);
+    out.save(); out.globalAlpha = Math.sin(pin * Math.PI) * .30; out.fillStyle = '#fff'; out.fillRect(0, 0, W, H); out.restore();
+  } else if (pin >= 0 && s.tr === 'punch') {
+    const e = easeOut(pin), sc = 1 + .3 * (1 - e);
+    out.drawImage(buf, W / 2 - W * sc / 2, H / 2 - H * sc / 2, W * sc, H * sc);
+    out.save(); out.globalAlpha = .45 * Math.pow(1 - e, 2); out.fillStyle = '#fff'; out.fillRect(0, 0, W, H); out.restore();
+  } else if (pout >= 0 && next.tr === 'push') {
+    const e = easeInOut2(pout), dy = -e * H * .92;
+    out.drawImage(buf, 0, dy);
+  } else if (pout >= 0 && next.tr === 'punch') {
+    const e = easeIn(pout), sc = 1 + .12 * e;
+    out.drawImage(buf, W / 2 - W * sc / 2, H / 2 - H * sc / 2, W * sc, H * sc);
   } else { out.drawImage(buf, 0, 0); }
-  // grade: vignette + grain
-  out.save(); out.setTransform(1, 0, 0, 1, 0, 0);
-  const g = out.createRadialGradient(540, 900, 500, 540, 960, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,5,20,.32)'); out.fillStyle = g; out.fillRect(0, 0, W, H);
-  out.globalCompositeOperation = 'overlay'; out.globalAlpha = .07; const gr = grains[f % 4]; const pat = out.createPattern(gr, 'repeat'); out.fillStyle = pat; out.translate((f * 37) % 256, (f * 91) % 256); out.fillRect(-256, -256, W + 512, H + 512);
-  out.restore();
+
+  // ---- post stack ----
+  flashAt(tNew, f);
+  bloom(canvas, .5);
+  aberrate(canvas, 1.1 + ((pout >= 0 || pin >= 0) ? 1.4 : 0));
+  grade(tNew, f, s);
   drawCaption(out, tNew);
 }
 window.renderFrame = renderFrame; window.TOTAL_FRAMES = TOTAL_FRAMES; window.DUR = DUR;

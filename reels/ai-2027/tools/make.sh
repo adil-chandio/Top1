@@ -39,7 +39,9 @@ if [ "${AUDIO_ONLY:-0}" != "1" ] || [ ! -f silent.mp4 ]; then
 fi
 
 echo "== final mux"
+# audio.py already masters to ~-14 LUFS with a real dynamic arc, so the mux
+# only needs a true-peak ceiling — no loudnorm, which would flatten the mix
 ffmpeg -v error -y -i silent.mp4 -i audio/mix.wav -map 0:v -map 1:a -c:v copy \
-  -af "alimiter=limit=0.8:attack=2:release=60,loudnorm=I=-14:TP=-1.5:LRA=9" \
+  -af "alimiter=limit=0.84:attack=2:release=80:level=0" \
   -c:a aac -b:a 192k -ar 48000 -t 30 -movflags +faststart "$OUT"
 echo "done: $OUT"
