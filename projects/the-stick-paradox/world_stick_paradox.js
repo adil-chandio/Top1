@@ -287,13 +287,20 @@ function buildDustbin(THREE, galvanized) {
   const rim = new THREE.Mesh(new THREE.TorusGeometry(0.175, 0.016, 10, 36),
     new THREE.MeshStandardMaterial({ color: '#c3ccd2', roughness: 0.3, metalness: 0.9 }));
   rim.rotation.x = Math.PI / 2; rim.position.y = H; g.add(rim);
-  const lid = new THREE.Group(); // lid resting against wall beside bin
+  const lid = new THREE.Group(); // lid dropped beside the bin after the throw
   const lidDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.185, 0.185, 0.022, 36),
     new THREE.MeshStandardMaterial({ map: galvanized, color: '#9aa4aa', roughness: 0.4, metalness: 0.85 }));
   const lidKnob = new THREE.Mesh(new THREE.SphereGeometry(0.028, 14, 10),
     new THREE.MeshStandardMaterial({ color: '#7d868c', roughness: 0.35, metalness: 0.9 }));
   lidKnob.position.y = 0.024; lid.add(lidDisc, lidKnob);
-  lid.position.set(0.30, 0.158, 0.07); lid.rotation.set(0.12, 0.45, -1.18); g.add(lid);
+  // stood on edge (rotation.z -1.18) the disc read as a grey hover-plate floating off the
+  // bin; a thrown lid lands flat on the stone with one rim edge still lifted
+  // propped on one rim edge at ~24° — flat on the stone it read as a shadow smear,
+  // and the beat needs the lid still ringing after the clang
+  lid.position.set(0.335, 0.052, 0.055); lid.rotation.set(0.10, 0.45, -0.42); g.add(lid);
+  const lidShadow = new THREE.Mesh(new THREE.CircleGeometry(0.20, 24),
+    new THREE.MeshBasicMaterial({ color: '#000000', transparent: true, opacity: 0.24, depthWrite: false }));
+  lidShadow.rotation.x = -Math.PI / 2; lidShadow.position.set(0.335, 0.004, 0.055); lidShadow.scale.set(1.0, 0.86, 1); g.add(lidShadow);
   return g;
 }
 
@@ -1024,7 +1031,10 @@ export async function createStickParadoxWorld() {
   // ---------- per-shot staging ----------
   const elderAO = aoDecal(tex.aoBlob, 0, 0, 1.12, 0.78, 0.009, 0.86); street.add(elderAO);
   const caneAO = aoDecal(tex.aoBlob, 0, 0, 0.42, 0.42, 0.011, 0.7); street.add(caneAO);
-  const binAO = aoDecal(tex.aoBlob, 0, 0, 0.7, 0.7, 0.011, 0.7); street.add(binAO);
+  // the bin is on the same ground plane with no feet and no cavity — without a contact
+  // shadow it floats. One decal under the body, one under the dropped lid.
+  const binAO = aoDecal(tex.aoBlob, 0.60, -1.32, 0.86, 0.78, 0.012, 0.8); street.add(binAO);
+  const lidAO = aoDecal(tex.aoBlob, 0.62, -1.29, 0.58, 0.54, 0.013, 0.62); street.add(lidAO);
 
   const puddleRef = typeof puddleMesh !== 'undefined' ? puddleMesh : null;
   const sets = { street, clinic, workshop };
