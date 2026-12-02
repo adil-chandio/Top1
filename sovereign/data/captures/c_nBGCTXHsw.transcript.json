@@ -1,0 +1,24 @@
+{
+  "id": "c_nBGCTXHsw",
+  "title": "ANIMAIS ENCONTRADOS CONGELADOS! #curiosidades #animals #bichos",
+  "duration_s": 48,
+  "lang": "pt",
+  "lines": [
+    {"t": null, "text": "Animais que foram encontrados congelados."},
+    {"t": null, "text": "Número um: cobra. Um caçador caminhava por uma floresta no inverno quando encontrou uma cobra parada."},
+    {"t": null, "text": "De longe parecia viva, mas de perto viu que estava totalmente congelada e o mais estranho, em posição de ataque, como se fosse atacar a presa, mas congelou antes."},
+    {"t": null, "text": "Número dois: porca. Olha só essa cena. Uma porca foi encontrada totalmente congelada enquanto amamentava seus filhotes."},
+    {"t": null, "text": "Provavelmente, ela estava tentando proteger seus filhotes quando a nevasca chegou."},
+    {"t": null, "text": "Número três: peixes. Nos Estados Unidos, dois irmãos encontraram um peixe congelado na beira de um lago."},
+    {"t": null, "text": "O mais curioso é que dentro dele havia outro peixe, ainda sendo engolido."},
+    {"t": null, "text": "Provavelmente, eles estavam brigando quando o frio chegou de repente e congelou os dois."}
+  ],
+  "source": "watch-page-renderer (fetch_page) — YouTube transcript panel; caption-block text, panel exposes no timestamps in rendered markdown",
+  "fetched_at": "2026-12-02T13:35:00Z",
+  "attempts": [
+    {"route": "apps-script-bridge captions lang=en", "result": "no caption tracks (player-response parse dead — innertube fix pending)"},
+    {"route": "apps-script-bridge captions lang=pt", "result": "no caption tracks"},
+    {"route": "youtube timedtext direct (datacenter)", "result": "HTTP 500 / empty"},
+    {"route": "watch-page transcript panel via fetch_page", "result": "COMPLETE — 8 caption blocks, Portuguese"}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "bJaLCK2msK0",
+  "title": "This 40,000-Year-Old Baby Mammoth Is Still Frozen",
+  "duration_s": 45,
+  "lang": "hi",
+  "lines": [
+    {"t": null, "text": "तुम्हारे हिसाब से 40,000 सालों से बर्फ में दबे यह बुली मैम इतना अंडररेटेड क्यों है?"},
+    {"t": null, "text": "यह मेमोथ रूस के यामला प्रायद्वीप में एक नदी के किनारे बर्फ में दबी हुई मिली।"},
+    {"t": null, "text": "लेकिन सबसे हैरानी की बात यह है कि इसकी बोनस, स्किन्स, मसल्स, फैट और ऑर्गन्स ऑलमोस्ट इंटैक्ट थे। फिर साइंटिस्ट को इसके स्टमक के अंदर इसका आखिरी मील भी मिला।"},
+    {"t": null, "text": "लेकिन अब आता है सबसे अंडररेटेड चीज। जब साइंटिस्ट ने उसके फुटफैट्स, थिक फैट लेयर और बाल एग्जामिन किए, तब उन्हें समझ में आया कि मैम्स -40 डिग्री सेल्सियस में भी कैसे सर्वाइव कर पाते थे।"},
+    {"t": null, "text": "बट सबसे इमोशनल बात पता है क्या है? यह कोई जॉइंट मैमथ नहीं था। यह मात्र 6 से आठ महीने का एक बच्चा था।"},
+    {"t": null, "text": "लेकिन ये डिस्कवरी मैम्स के मसल मेटाबॉलिज्म और कोल्ड एडप्टेशन का एक ऐसा राज खुला है ना जो सिर्फ बोनस कभी नहीं बता पाते।"},
+    {"t": null, "text": "और सबसे अनएक्सेक्टेड बात ये डिस्कवरी इंसानियत के लिए लाइफ एंड डेथ का मैटर कैसे है? इस वीडियो में हमने इन डेप्थ समझा रखा है तो ये वीडियो जरूर से देखना।"}
+  ],
+  "source": "watch-page-renderer (fetch_page) — YouTube transcript panel; caption-block text, panel exposes no timestamps in rendered markdown",
+  "fetched_at": "2026-12-02T13:35:00Z",
+  "attempts": [
+    {"route": "apps-script-bridge captions lang=en", "result": "no caption tracks (player-response parse dead — innertube fix pending)"},
+    {"route": "apps-script-bridge captions lang=hi", "result": "no caption tracks"},
+    {"route": "youtube timedtext direct (datacenter)", "result": "HTTP 500 / empty"},
+    {"route": "watch-page transcript panel via fetch_page", "result": "COMPLETE — 7 caption blocks, Hindi (Devanagari)"}
+  ]
+}
