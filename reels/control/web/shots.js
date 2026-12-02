@@ -24,7 +24,8 @@ SHOTS.push({ start: ST(0), end: ST(1), tr: 'cut', draw(ctx, lt, t) {
   ceilingLamps(ctx, t, { xs: [760, 1010], drop: 150, jitter: 30 });
   lightPool(ctx, 430, 1350, 430, 92, .34);
   // he stands left of centre and looks up at the words coming at him
-  drawStick(ctx, C(HERO, { x: 360, y: 1330, s: 750, lean: .03,
+  drawStick(ctx, C(HERO, { x: 360, y: 1330, s: 750, lean: .03, now: t,
+    life: { hit: e0('humble'), hitAmt: .8, breathHz: 1.4, phase: .3, wind: .07 },
     face: { eyes: 'normal', look: [.55, -.55], mouth: 'flat', blink: BLINK(t) },
     arms: { L: [.2, -.4], R: [.16, -.34] } }));
   // the bubbles stack down the right edge, clear of his face
@@ -54,7 +55,8 @@ SHOTS.push({ start: ST(1), end: ST(2), tr: 'push', draw(ctx, lt, t) {
   applyCam(ctx, cam, 1);
   lightPool(ctx, 430, 1375, 470, 100, .30, '255,190,120');
   const say = kf(lt, [[0, 0], [.2, 1]]);
-  drawStick(ctx, C(ADV, { x: 420, y: 1350, s: 880,
+  drawStick(ctx, C(ADV, { x: 420, y: 1350, s: 880, now: t,
+    life: { recoil: e0('dont') - .1, breathHz: 1.2, phase: 1.1, wind: .05 },
     face: { eyes: 'half', look: [.35, -.1], mouth: say > .5 ? 'flat' : 'smile', browUp: .25, blink: BLINK(t, .6) },
     arms: { L: [.5, -.55], R: { ik: [.34, -.72], bend: -1 } },
     headTilt: -.04 }));
@@ -80,7 +82,8 @@ SHOTS.push({ start: ST(2), end: ST(3), tr: 'whip', draw(ctx, lt, t) {
   stage(ctx, t, cam, { floorY: 1570, glowCol: 'rgba(120,190,255,.26)', gx: 540, gy: 520, gr: 780 });
   applyCam(ctx, cam, 1);
   // he stands behind the giant screen, half hidden by it
-  drawStick(ctx, C(HERO, { x: 205, y: 1900, s: 1240, sil: '#04060b', shadow: false,
+  drawStick(ctx, C(HERO, { x: 205, y: 1900, s: 1240, sil: '#04060b', shadow: false, now: t,
+    life: { land: e0('meal'), landAmt: .7, breathHz: 1.7, phase: 2.2, wind: .04 },
     face: {}, arms: { L: [.30, -.26], R: [.36, -.30] } }));
   // the phone, huge, filling the frame; screen is a real scrolling feed
   phoneShell(ctx, 540, 830, 700, 1520, { screen1: '#132a45', screen2: '#060d18' });
@@ -175,7 +178,8 @@ SHOTS.push({ start: ST(3), end: ST(4), tr: 'punch', draw(ctx, lt, t) {
     text(ctx, '$', 0, 1, 26, '#0b2a22', 'transparent', 0, 'Poppins', 700);
     ctx.restore();
   }
-  drawStick(ctx, C(ADV, { x: 430, y: 1370, s: 800, lean: .03,
+  drawStick(ctx, C(ADV, { x: 430, y: 1370, s: 800, lean: .03, now: t,
+    life: { hit: e0('money') + .1, hitAmt: .45, breathHz: 1.3, phase: .7, wind: .05 },
     face: { eyes: 'half', look: [.4, -.2], mouth: 'smile', browAng: -.1, blink: BLINK(t, 1.2) },
     arms: { L: [.4, -.5], R: { ik: [.5, -.62], bend: -1 } } }));
   // wallet in his hand, opening on "money"
@@ -217,7 +221,8 @@ SHOTS.push({ start: ST(4), end: ST(5), tr: 'cut', draw(ctx, lt, t) {
       legs: { L: [.28 * Math.sin(lt * 6 + i), -.1], R: [-.28 * Math.sin(lt * 6 + i), -.1] } }));
   }
   // him, lit, and the light is cold on purpose
-  drawStick(ctx, C(HERO, { x: 540, y: 1360, s: 730,
+  drawStick(ctx, C(HERO, { x: 540, y: 1360, s: 730, now: t,
+    life: { land: e0('broke') - .05, landAmt: 1.15, hit: e0('look'), hitAmt: .6, breathHz: 1.1, phase: 3.1, wind: .06 },
     face: { eyes: 'normal', look: [.2, -.1], mouth: 'flat', browUp: -.15, blink: BLINK(t, 2.1) },
     arms: { L: [.16, -.3], R: [.16, -.3] } }));
   // the wallet: empty, on the floor
@@ -258,12 +263,14 @@ SHOTS.push({ start: ST(5), end: ST(6), tr: 'push', draw(ctx, lt, t) {
   boxStack(ctx, 258, 1392, 1.5, 8, t);
 
   // the receiver: same scale as the giver, empty hands, eyes on the pile
-  drawStick(ctx, C(HERO, { x: 566, y: 1395, s: 630,
+  drawStick(ctx, C(HERO, { x: 566, y: 1395, s: 630, now: t,
+    life: { land: e0('have') - .05, landAmt: .5, breathHz: 1.4, phase: .2, wind: .05 },
     face: { eyes: 'wide', look: [-.55, .12], mouth: 'flat', blink: BLINK(t, .4) },
     arms: { L: [.20, -.22], R: [.26, -.26] } }));
 
   // the giver: warm-lit, smiling, one hand on the pile
-  drawStick(ctx, C(ADV, { x: 906, y: 1395, s: 630, flip: -1, lean: -.03,
+  drawStick(ctx, C(ADV, { x: 906, y: 1395, s: 630, flip: -1, lean: -.03, now: t,
+    life: { recoil: e0('happy_in'), breathHz: 1.15, phase: 1.8, wind: .04 },
     face: { eyes: 'happy', look: [-.7, .18], mouth: 'smile', blink: 0 },
     arms: { L: [.62, -.44], R: { ik: [-.50, -.52], bend: 1 } } }));
 
@@ -294,11 +301,13 @@ SHOTS.push({ start: ST(6), end: ST(7), tr: 'whip', draw(ctx, lt, t) {
   treadmill(ctx, 300, 1300, 420, t, 1.0);
   treadmill(ctx, 800, 1300, 420, t, 1.15);
   const runL = lt * 7.2, runR = lt * 7.2 + 1.6;
-  drawStick(ctx, C(ADV, { x: 300, y: 1355, s: 660, lean: .10,
+  drawStick(ctx, C(ADV, { x: 300, y: 1355, s: 660, lean: .10, now: t,
+    life: { land: ST(6) + .12 + Math.round((lt - .12) / .42) * .42, landAmt: .85, breathHz: 2.0, phase: .4, wind: .12 },
     face: { eyes: 'wide', look: [.6, -.1], mouth: 'o', browAng: .16, blink: 0 },
     arms: { L: [.9 + Math.sin(runL) * .7, -.6], R: [.5 - Math.sin(runL) * .8, -.7] },
     legs: { L: [.5 + Math.sin(runL) * .8, -.7], R: [.2 - Math.sin(runL) * .8, -.5] } }));
-  drawStick(ctx, C(ADV, { x: 800, y: 1355, s: 660, lean: .10, flip: -1,
+  drawStick(ctx, C(ADV, { x: 800, y: 1355, s: 660, lean: .10, flip: -1, now: t,
+    life: { land: ST(6) + .34 + Math.round((lt - .34) / .42) * .42, landAmt: .85, breathHz: 2.0, phase: 2.3, wind: .12 },
     face: { eyes: 'wide', look: [-.6, -.1], mouth: 'o', browAng: .16, blink: 0 },
     arms: { L: [.6 + Math.sin(runR) * .7, -.7], R: [.9 - Math.sin(runR) * .7, -.6] },
     legs: { L: [.5 + Math.sin(runR) * .8, -.7], R: [.2 - Math.sin(runR) * .8, -.5] } }));
@@ -337,7 +346,8 @@ SHOTS.push({ start: ST(7), end: ST(8), tr: 'punch', draw(ctx, lt, t) {
   stage(ctx, t, cam, { floorY: 1405, glow: false, top: '#03050a', mid: '#060a12', hor: '#0a111b', bot: '#04060a' });
   applyCam(ctx, cam, 1);
   lightPool(ctx, 540, 1405, 300, 66, .5, '190,215,255');
-  drawStick(ctx, C(HERO, { x: 540, y: 1365, s: 760,
+  drawStick(ctx, C(HERO, { x: 540, y: 1365, s: 760, now: t,
+    life: { hit: e0('advice') - .04, hitAmt: 1.1, breathHz: 1.0, phase: 1.4, wind: .08 },
     face: { eyes: 'squint', look: [0, -.1], mouth: 'flat', browAng: -.22, blink: 0 },
     arms: { L: [.12, -.2], R: [.12, -.2] } }));
   const k = kf(lt, [[e0('remember') - ST(7) - .05, 0], [e0('remember') - ST(7) + .14, 1, backOut]]);
@@ -388,8 +398,8 @@ SHOTS.push({ start: ST(8), end: ST(9), tr: 'cut', draw(ctx, lt, t) {
     ctx.strokeStyle = 'rgba(150,200,255,.4)'; ctx.lineWidth = 4; ctx.stroke();
     ctx.restore();
   }
-  drawStick(ctx, C(HERO, { x: 540, y: 1365, s: 760,
-    face: { eyes: 'wide', look: [0, -.6], mouth: 'o', browUp: .5, blink: 0 },
+  drawStick(ctx, C(HERO, { x: 540, y: 1365, s: 760, now: t,
+    life: { hit: hit, hitAmt: 1.6, breathHz: .9, phase: .9, wind: .10 },
     arms: { L: [{ ik: [.30, -.60] }[0], -.4], R: { ik: [.42, -.58], bend: 1 } } }));
   // the word
   const k = kf(lt, [[hit - .30, 0], [hit - .05, 1, backOut]]);
@@ -444,36 +454,38 @@ SHOTS.push({ start: ST(9), end: DUR, tr: 'push', draw(ctx, lt, t) {
   bubble(ctx, 262, 470, 380, 168, '...', {
     pop: 1, fs: 82, seed: 41, col: 'rgba(196,206,224,.72)',
     stroke: 'rgba(150,168,196,.45)', fill: 'rgba(16,21,32,.74)', tailW: 22, tailH: 30 });
-  drawStick(ctx, C(HERO, { x: 262, y: 1420, s: 520, sil: '#252d3d', shadow: false,
+  drawStick(ctx, C(HERO, { x: 268, y: 1420, s: 470, sil: '#252d3d', shadow: false, now: t,
+    life: { breathHz: .9, phase: .5, wind: .04 },
     face: {}, arms: { L: [.60, -.34], R: [.34, -.48] } }));
 
   // RIGHT: what they do. Warm, lit, holding a crate.
   const carry = kf(lt, [[e0('do') - ST(9) - .30, 0], [e0('do') - ST(9) + .18, 1, backOut]]);
-  drawStick(ctx, C(HERO, { x: 806, y: 1420, s: 580, flip: -1,
+  drawStick(ctx, C(HERO, { x: 800, y: 1420, s: 520, flip: -1, now: t,
+    life: { land: e0('do'), landAmt: .8, breathHz: 1.5, phase: 2.6, wind: .05 },
     face: { eyes: 'normal', look: [-.35, -.05], mouth: 'flat', blink: BLINK(t, 1.7) },
     arms: { L: [.70, -.80], R: [.62, -.86] } }));
   if (carry > .01) {
     ctx.save();
     ctx.globalAlpha = clamp(carry);
-    const cy = 1420 - .44 * 580 + (1 - carry) * 40;
+    const cy = 1420 - .44 * 520 + (1 - carry) * 40;
     ctx.translate(806, cy);
-    rrect(ctx, -96, -62, 192, 124, 8); ctx.fillStyle = '#ab8050'; ctx.fill();
+    rrect(ctx, -88, -56, 176, 112, 8); ctx.fillStyle = '#ab8050'; ctx.fill();
     ctx.strokeStyle = '#0b0d14'; ctx.lineWidth = 6; ctx.stroke();
     ctx.strokeStyle = 'rgba(255,228,178,.55)'; ctx.lineWidth = 6;
-    ctx.beginPath(); ctx.moveTo(-96, 0); ctx.lineTo(96, 0);
-    ctx.moveTo(0, -62); ctx.lineTo(0, 62); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-88, 0); ctx.lineTo(88, 0);
+    ctx.moveTo(0, -56); ctx.lineTo(0, 56); ctx.stroke();
     ctx.restore();
   }
 
   // the two labels, sitting on one soft band above the caption
   const kl = kf(lt, [[e0('do') - ST(9) - .22, 0], [e0('do') - ST(9) + .14, 1]]);
-  if (kl > .01) scrim(ctx, 1252, 86, .55 * clamp(kl));
-  bigWord(ctx, 'what they say', 262, 1252, 44, kl, { col: 'rgba(205,214,230,.82)' });
-  bigWord(ctx, 'what they do', 806, 1252, 44, kl, { col: COLD.amber });
+  if (kl > .01) scrim(ctx, 1296, 88, .58 * clamp(kl));
+  bigWord(ctx, 'what they say', 268, 1296, 44, kl, { col: 'rgba(205,214,230,.82)' });
+  bigWord(ctx, 'what they do', 800, 1296, 44, kl, { col: COLD.amber });
   const uk = kf(lt, [[e0('do') - ST(9) + .12, 0], [e0('do') - ST(9) + .46, 1, easeOut]]);
   if (uk > 0) {
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = .95;
-    rrect(ctx, 806 - 132 * uk, 1290, 264 * uk, 8, 4); ctx.fillStyle = COLD.amber; ctx.fill();
+    rrect(ctx, 800 - 132 * uk, 1336, 264 * uk, 8, 4); ctx.fillStyle = COLD.amber; ctx.fill();
     ctx.restore();
   }
   foreground(ctx, t, { seed: 61 });

@@ -7,6 +7,40 @@ const WARP = window.WARP || null;
 function warpMap(x, from, to) { const A = WARP.anchors; if (x <= A[0][from]) return x - A[0][from] + A[0][to]; for (let i = 0; i < A.length - 1; i++) if (x <= A[i + 1][from]) { const k = (x - A[i][from]) / (A[i + 1][from] - A[i][from]); return A[i][to] + k * (A[i + 1][to] - A[i][to]); } const L = A[A.length - 1]; return x - L[from] + L[to]; }
 const toOld = t => WARP ? warpMap(t, 1, 0) : t, toNew = t => WARP ? warpMap(t, 0, 1) : t;
 window.SHOT_SPANS = SHOTS.map((s, i) => [toNew(s.start), i === SHOTS.length - 1 ? DUR : toNew(s.end)]);
+
+// ---- trauma + hitstop ------------------------------------------------------
+// A hit is not a bigger shake; it is a small freeze plus a squared trauma that
+// decays. Every downbeat in the script gets one. (eachtouch / juicebox model)
+const HITSTOPS = [
+  { t: EVT.broke, d: .055, hold: 3 },        // "if you're broke"
+  { t: EVT.advice, d: .055, hold: 2 },       // the bubble cracks
+  { t: EVT.control_hit, d: .075, hold: 4 },  // CONTROL lands
+].map(h => ({ ...h, end: h.t + h.hold / FPS }));
+const TRAUMA = [
+  { t: EVT.feed_in, a: .35 },
+  { t: EVT.broke, a: .55 },
+  { t: EVT.control_hit, a: 1.0 },
+  { t: EVT.say, a: .3 },
+].map(x => ({ ...x }));
+
+// freeze the world clock inside a hitstop window (video-time, not audio-time)
+function worldTime(tNew) {
+  let t = tNew;
+  for (const h of HITSTOPS) {
+    if (tNew < h.t) break;
+    if (tNew < h.end) return h.t;             // hold the frame
+    t -= Math.min(h.end - h.t, tNew - h.t);   // then run the clock behind
+  }
+  return t;
+}
+function traumaAt(t) {
+  let a = 0;
+  for (const x of TRAUMA) {
+    const d = t - x.t;
+    if (d >= 0 && d < .9) a = Math.max(a, x.a * Math.pow(1 - d / .9, 2));
+  }
+  return a;
+}
 const TOTAL_FRAMES = Math.round(DUR * FPS);
 
 // grain tiles
@@ -98,7 +132,11 @@ function renderShot(ctx, i, t) {
 //  push   — the outgoing frame is shoved up out of frame as the new one rises
 //  punch  — quick zoom-blur punch into the new shot
 function renderFrame(f) {
-  const tNew = f / FPS; const t = Math.min(toOld(tNew), SHOTS[SHOTS.length - 1].end - 1e-3);
+  const tNew = f / FPS;
+  // the world clock stops for 2-4 frames on the three hard beats, but the audio
+  // never stops — that mismatch is what the ear reads as impact
+  const tWorld = worldTime(tNew);
+  const t = Math.min(toOld(tWorld), SHOTS[SHOTS.length - 1].end - 1e-3);
   let i = SHOTS.findIndex(s => t >= s.start && t < s.end); if (i < 0) i = SHOTS.length - 1;
   const s = SHOTS[i], prev = SHOTS[i - 1], next = SHOTS[i + 1];
   const WT = .24;
@@ -143,6 +181,16 @@ function renderFrame(f) {
     const e = easeIn(pout), sc = 1 + .12 * e;
     out.drawImage(buf, W / 2 - W * sc / 2, H / 2 - H * sc / 2, W * sc, H * sc);
   } else { out.drawImage(buf, 0, 0); }
+
+  // ---- trauma shake: squared decay, translation + a hint of roll ----
+  const tr = traumaAt(tNew);
+  if (tr > .001) {
+    const amp = tr * tr * 26, roll = tr * tr * .012;
+    out.save(); out.setTransform(1, 0, 0, 1, 0, 0);
+    out.translate(540, 960); out.rotate(Math.sin(f * 3.1) * roll); out.translate(-540, -960);
+    out.translate(Math.sin(f * 2.3) * amp, Math.cos(f * 3.7) * amp);
+    out.drawImage(canvas, 0, 0); out.restore();
+  }
 
   // ---- post stack ----
   flashAt(tNew, f);

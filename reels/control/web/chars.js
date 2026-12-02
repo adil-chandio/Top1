@@ -18,13 +18,16 @@ function drawStick(ctx, o) {
   ctx.save();
   ctx.translate(o.x, o.y);
   if (o.alpha != null) ctx.globalAlpha = o.alpha;
+  // secondary motion: breathing, hit recoil, landing squash, hair sway.
+  // rig.dy is in character units (~1 unit tall), so it moves with scale.
+  const rig = (o.life && typeof lifeRig === 'function') ? lifeRig(o, o.now || 0) : null;
   // contact shadow
   if (o.shadow !== false && !sil) {
     ctx.save(); ctx.scale(s, s); ellipse(ctx, 0, 0, .2 * (o.shadowScale || 1), .035 * (o.shadowScale || 1)); ctx.fillStyle = 'rgba(40,20,30,.22)'; ctx.fill(); ctx.restore();
   }
-  ctx.scale(s * flip, s * (o.squash || 1)); ctx.scale(1, 1);
-  ctx.rotate(o.lean || 0);
-  ctx.translate(0, bounce);
+  ctx.scale(s * flip * (rig ? rig.sx : 1), s * (o.squash || 1) * (rig ? rig.sy : 1));
+  ctx.rotate((o.lean || 0) + (rig ? rig.hair * .06 : 0));
+  ctx.translate(0, bounce + (rig ? rig.dy : 0));
   const legs = o.legs || { L: [.12, -.05], R: [.12, -.05] };
   const arms = o.arms || { L: [.35, -.15], R: [.35, -.15] };
   const hipY = -.3, shY = -.535;
@@ -61,6 +64,7 @@ function drawStick(ctx, o) {
     let a1, a2;
     if (arms[k].ik) [a1, a2] = ik(side, side * .1, shY, arms[k].ik[0], arms[k].ik[1], .14 * al, .13 * al, arms[k].bend || 1);
     else [a1, a2] = arms[k];
+    if (rig && rig.armLag) a1 -= rig.armLag * (k === 'L' ? .6 : .9);
     const p = limbPts(side * .1, shY, side, a1, a2, .14 * al, .13 * al); handP[k] = p;
     if (o.propBehind) o.propBehind(ctx, k, p[2], p[3], side);
     ctx.beginPath(); ctx.moveTo(...p[0]); ctx.lineTo(...p[1]); ctx.lineTo(...p[2]);
@@ -84,7 +88,7 @@ function drawStick(ctx, o) {
     if (hat === 'bandana') drawBandana(ctx, hx, hy, hr, o.hatCol || '#d8312b', o.dotCol || '#fff', lw);
     else if (hat === 'sailor') drawSailorHat(ctx, hx, hy, hr, lw);
     else if (hat === 'captain') drawCaptainHat(ctx, hx, hy, hr, lw);
-    else if (hat === 'hair') drawHair(ctx, hx, hy, hr, o.hairCol || '#3a2a22', lw);
+    else if (hat === 'hair') drawHair(ctx, hx, hy, hr, o.hairCol || '#3a2a22', lw, rig);
     else if (hat === 'cap') drawCap(ctx, hx, hy, hr, o.hatCol || '#2f63c9', lw);
     else if (hat === 'hardhat') drawHardHat(ctx, hx, hy, hr, o.hatCol || '#f2b52a', lw);
   }
@@ -125,12 +129,14 @@ function drawCaptainHat(ctx, hx, hy, hr, lw) {
   ctx.beginPath(); ctx.moveTo(hx - hr * 1.35, top + .02); ctx.quadraticCurveTo(hx - hr * .6, top - .2, hx, top - .07); ctx.quadraticCurveTo(hx + hr * .6, top - .2, hx + hr * 1.35, top + .02); ctx.quadraticCurveTo(hx, top + .06, hx - hr * 1.35, top + .02); fillStroke(ctx, '#2b2230', lw);
   ctx.beginPath(); ctx.moveTo(hx - hr * 1.2, top + .0); ctx.quadraticCurveTo(hx, top + .04, hx + hr * 1.2, top); ctx.lineWidth = .012; ctx.strokeStyle = '#e8c04a'; ctx.stroke();
 }
-function drawHair(ctx, hx, hy, hr, col, lw) {
+function drawHair(ctx, hx, hy, hr, col, lw, rig) {
+  const sw = rig ? clamp(rig.hair, -.5, .5) : 0;   // sway in character units
   ctx.beginPath(); ctx.arc(hx, hy, hr + .006, Math.PI * 1.05, Math.PI * 1.95);
   ctx.quadraticCurveTo(hx + hr * .5, hy - hr * .46, hx, hy - hr * .4);
   ctx.quadraticCurveTo(hx - hr * .5, hy - hr * .32, hx - hr * .988, hy - hr * .156); ctx.closePath(); fillStroke(ctx, col, lw);
-  ctx.beginPath(); ctx.moveTo(hx - hr * .12, hy - hr * .98); ctx.quadraticCurveTo(hx + hr * .02, hy - hr * 1.5, hx + hr * .5, hy - hr * 1.24);
-  ctx.quadraticCurveTo(hx + hr * .22, hy - hr * 1.14, hx + hr * .28, hy - hr * .95); ctx.closePath(); fillStroke(ctx, col, lw);
+  ctx.beginPath(); ctx.moveTo(hx - hr * .12, hy - hr * .98);
+  ctx.quadraticCurveTo(hx + hr * .02 + sw * .30, hy - hr * 1.5, hx + hr * .5 + sw * .55, hy - hr * 1.24 - Math.abs(sw) * .12);
+  ctx.quadraticCurveTo(hx + hr * .22 + sw * .22, hy - hr * 1.14, hx + hr * .28, hy - hr * .95); ctx.closePath(); fillStroke(ctx, col, lw);
 }
 function drawCap(ctx, hx, hy, hr, col, lw) {
   const top = hy - hr * .42;
