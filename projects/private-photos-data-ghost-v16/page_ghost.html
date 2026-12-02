@@ -59,8 +59,8 @@ plateScene.add(new THREE.Mesh(
   new THREE.MeshBasicMaterial({ map: plateTexture, transparent: false, depthTest: false, depthWrite: false })
 ));
 
-function renderFrame(frame) {
-  const t = drawFrame(actx, W, H, frame);
+function renderFrame(frame, opts = {}) {
+  const t = drawFrame(actx, W, H, frame, opts);
   plateTexture.needsUpdate = true;
 
   // gentle grade: keep the print density, add film halation and grain
@@ -85,7 +85,7 @@ window.renderFramePNG = (frame) => {
 };
 
 window.renderCoverPNG = () => {
-  renderFrame(372); // frame inside the "five copies" reveal
+  renderFrame(900, { captions: false }); // five-lane plate, poster treatment
   return gl_canvas.toDataURL('image/png');
 };
 

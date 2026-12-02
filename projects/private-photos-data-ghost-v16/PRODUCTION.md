@@ -34,13 +34,15 @@ designed silence, invisible loop) with original material — before scaling to
 ## Measured QA (not claimed — measured in this container)
 
 - Decoded frames: **1845 / 1845 exact**, 0 decode errors, 0 black frames, **0 A→B→A flicker spikes**.
-- Loop seam RGB MAE: **5.98 / 255** (threshold 9.5; invisible on a phone).
+- Loop seam RGB MAE: **5.98 / 255** (threshold 9.5; invisible on a phone). Preflight seam check: 4.89.
 - Integrated loudness: **−14.0 LUFS**; true peak **−1.0 dBTP** on the master WAV,
   **−2.8 dBTP** after the mux's AAC encode (reference clips at +0.1/+0.3 dBTP — we
   deliberately do not copy that defect).
 - Designed silence: **43.15–43.95 s is true digital zero** (measured −240 dBFS RMS in
   the decoded MP4), which neither reference attempts.
-- Repo test suite after this change: **106 / 106 pass**; director gate **0 errors**.
+- Repo test suite after this change: **106 / 106 pass**; project contract tests **5 / 5**;
+  director gate **0 errors / 1 pacing warning**.
+- Final MP4: 23.67 MB, H.264 High CRF 21.5, 3072 kb/s video, AAC 320k, faststart.
 - Caption safe area: every caption sits inside 60–1200 px of a 1920 px frame,
   above the platform chrome; longest line 44 characters.
 - Preflight contact sheet: `exports/private-photos-ghost/12Beat-QA-Sheet-V6-IMAX.jpg`.

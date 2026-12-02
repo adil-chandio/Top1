@@ -461,15 +461,15 @@ function drawCopyCards(ctx, W, H, t) {
     const tx = x + ph2 + 8;
     mono(ctx, `COPY ${lane.n}`, tx, y + 52, 27, C.coral, 1, 600);
     grotesk(ctx, lane.owner, tx, y + 116, 52, C.ink, 1, 700);
-    const detailLines = wrapLines(ctx, lane.detail, pw2 - ph2 - 70, 27, 500, 'IBM Plex Mono');
+    const detailLines = wrapLines(ctx, lane.detail, pw2 - ph2 - 90, 26, 500, 'IBM Plex Mono');
     detailLines.slice(0, 2).forEach((ln, k) => {
-      mono(ctx, ln, tx, y + 166 + k * 36, 27, '#28394D', 0.82);
+      mono(ctx, ln, tx, y + 158 + k * 34, 26, '#28394D', 0.90);
     });
 
-    // status pill
-    const pillW = 196;
-    panel(ctx, x + pw2 - pillW - 24, y + ph2 - 66, pillW, 44, 22, 'rgba(22,50,79,0.10)', 'rgba(22,50,79,0.30)', 2);
-    mono(ctx, i === 0 ? 'yours · undo' : 'outside you', x + pw2 - pillW + 12, y + ph2 - 36, 21, '#1F3652', 0.85, 600);
+    // status pill sits on the card's midline so it never hits the detail line
+    const pillW = 186;
+    panel(ctx, x + pw2 - pillW - 22, y + 66, pillW, 42, 21, 'rgba(22,50,79,0.10)', 'rgba(22,50,79,0.34)', 2);
+    mono(ctx, i === 0 ? 'yours · undo' : 'outside you', x + pw2 - pillW - 2, y + 95, 20, '#1F3652', 0.9, 600);
     ctx.restore();
 
     // coral edge motif
@@ -529,7 +529,7 @@ function drawOwnerAct(ctx, W, H, t) {
       photoArt(ctx, rowX + 20, y + 24, 116, 116, i * 0.1, 0);
       mono(ctx, `COPY ${c.n}`, rowX + 160, y + 56, 26, C.coral, 1, 600);
       grotesk(ctx, c.owner, rowX + 160, y + 114, 48, C.ink, 1, 700);
-      mono(ctx, c.note, rowX + 160, y + 150, 22, '#2B3E52', 0.8);
+      mono(ctx, c.note, rowX + 160, y + 150, 22, '#16293C', 0.95);
     } else {
       ctx.save();
       ctx.globalAlpha *= 0.9;
@@ -543,10 +543,10 @@ function drawOwnerAct(ctx, W, H, t) {
     // owner chip
     const chipW = 236;
     panel(ctx, rowX + rowW - chipW - 22, y + 108, chipW, 42, 21,
-      lit > 0.5 ? 'rgba(242,100,68,0.16)' : 'rgba(236,230,216,0.08)',
-      lit > 0.5 ? 'rgba(242,100,68,0.55)' : 'rgba(236,230,216,0.18)', 2);
+      lit > 0.5 ? 'rgba(242,100,68,0.14)' : 'rgba(236,230,216,0.08)',
+      lit > 0.5 ? 'rgba(242,100,68,0.85)' : 'rgba(236,230,216,0.18)', 2);
     mono(ctx, c.ok ? 'OWNER: YOU' : 'OWNER: NOT YOU', rowX + rowW - chipW - 2, y + 138, 19,
-      c.ok ? C.coral : C.slate, 0.95, 600);
+      lit > 0.5 ? '#16293C' : C.slate, 0.95, 600);
 
     ctx.restore();
   });
@@ -568,10 +568,10 @@ function drawOwnerAct(ctx, W, H, t) {
   // headline for the push act
   if (t >= 25.3) {
     revealText(ctx, 'WHO HOLDS IT?', 96, 236, 46, smooth(25.4, 26.2, t), C.slate, 600, 'IBM Plex Mono');
-    revealText(ctx, 'OWNER = WHO DELETES', 92, 360, 86, smooth(25.6, 26.6, t), C.vellum, 700);
+    revealText(ctx, 'OWNER = WHO DELETES', 92, 356, 76, smooth(25.6, 26.6, t), C.vellum, 700);
   } else {
     revealText(ctx, 'COPY 03 LIVES', 96, 236, 46, smooth(20.8, 21.6, t), C.slate, 600, 'IBM Plex Mono');
-    revealText(ctx, 'OUTSIDE THE PHONE', 92, 360, 94, smooth(21.0, 22.0, t), C.vellum, 700);
+    revealText(ctx, 'OUTSIDE THE PHONE', 92, 356, 84, smooth(21.0, 22.0, t), C.vellum, 700);
   }
 
   // dolly-zoom stamp for the owner reveal
@@ -884,7 +884,7 @@ function drawLoopReturn(ctx, W, H, t) {
 // ---------------------------------------------------------------------------
 const ACTS = [0.0, 11.0, 25.2, 35.8, 50.0, 61.5];
 
-function drawChrome(ctx, W, H, t) {
+function drawChrome(ctx, W, H, t, opts = {}) {
   // top rail
   mono(ctx, 'COPY CHAIN', 76, 86, 26, C.vellum, 0.72, 600);
   ctx.save();
@@ -900,8 +900,8 @@ function drawChrome(ctx, W, H, t) {
     ctx.fillRect(40, y, 5, i === act ? 40 : 20);
   }
 
-  // captions
-  const cap = CAPTIONS.find((c) => t >= c.t0 && t < c.t1);
+  // captions (suppressed for the poster cover)
+  const cap = opts.captions === false ? null : CAPTIONS.find((c) => t >= c.t0 && t < c.t1);
   if (cap) {
     const a = Math.min(1, (t - cap.t0) / 0.16, (cap.t1 - t) / 0.18);
     ctx.save();
@@ -947,7 +947,7 @@ function drawChrome(ctx, W, H, t) {
 // ---------------------------------------------------------------------------
 // master frame
 // ---------------------------------------------------------------------------
-export function drawFrame(ctx, W, H, frameIndex) {
+export function drawFrame(ctx, W, H, frameIndex, opts = {}) {
   const t = Math.min(DURATION - 1e-4, frameIndex / FPS);
   drawBackdrop(ctx, W, H, t);
 
@@ -988,7 +988,7 @@ export function drawFrame(ctx, W, H, frameIndex) {
   }
 
   ctx.restore();
-  drawChrome(ctx, W, H, t);
+  drawChrome(ctx, W, H, t, opts);
   return t;
 }
 
