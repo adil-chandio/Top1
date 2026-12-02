@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Prettier Cage V15</title>
+<style>html,body{margin:0;background:#050608;overflow:hidden}#c{display:block}</style>
+<script type="importmap">{"imports":{"three":"/tools/monarch-v6-imax-sdk/vendor/three/build/three.module.js","three/addons/":"/tools/monarch-v6-imax-sdk/vendor/three/examples/jsm/","three/":"/tools/monarch-v6-imax-sdk/vendor/three/"}}</script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+window.__THREE = THREE;
+import { createPrettierCageFilm, FPS, TOTAL_FRAMES } from './film_prettier_cage.js';
+const canvas = document.getElementById('c');
+const params = new URLSearchParams(location.search);
+const W = parseInt(params.get('w')||'1080'), H = parseInt(params.get('h')||'1920');
+canvas.width=W; canvas.height=H;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:false, alpha:false, preserveDrawingBuffer:true, powerPreference:'high-performance' });
+renderer.setSize(W,H,false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = false;
+window.__filmReady = false;
+window.__filmFrame = 0;
+window.__bootError = null;
+try {
+  const voiceLock = await fetch('/projects/prettier-cage-wifi-v15/voice-lock-v15.json').then(r=>r.json());
+  const film = await createPrettierCageFilm(renderer, { width:W, height:H, voiceLock });
+  window.__film = film;
+  window.__setCaptions = (on) => { window.__captionsOn = on; };
+  window.__world = film.W;
+  window.__renderer = renderer;
+  window.__fps = FPS; window.__totalFrames = TOTAL_FRAMES;
+  window.__renderFrame = async (f) => { window.__filmFrame = f; film.renderFrame(f, {captions:true}); return true; };
+  window.__renderStill = async (f, caption=true) => { film.renderFrame(f, {captions:caption}); return canvas.toDataURL('image/png'); };
+  film.renderFrame(0,{captions:true});
+  window.__filmReady = true;
+} catch(e) { window.__bootError = e.stack || String(e); console.error(e); }
+window.__health = () => ({ ready:window.__filmReady, error:window.__bootError, frame:window.__filmFrame });
+</script></body></html>

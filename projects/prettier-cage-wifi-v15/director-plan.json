@@ -1,0 +1,839 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "prettier-cage-wifi-v15",
+  "channel": "monarch-edits",
+  "format": "9:16_short",
+  "fps": 30,
+  "duration_s": 28.0,
+  "producer_brief": {
+    "one_sentence_premise": "A man who calls himself free is revealed inside a gilded modern cage built from bills, judgment, duties and alarms, until the final pullback shows his grandfather in the same cage with only one upgrade: Wi-Fi.",
+    "target_audience_persona": "South Asian English-Hindi-Urdu mobile viewers aged 18-38 who feel trapped by salary, family duty and social judgment while performing a successful modern life online.",
+    "core_viewer_feeling_at_end": "A sharp uncomfortable recognition that convenience is not freedom, followed by the urge to rewatch the cage reveal and share the Wi-Fi punchline.",
+    "central_curiosity_paradox": "If the modern man has money, comfort, a smartphone and Wi-Fi, why does every symbol of progress turn into another bar of the same cage his grandfather occupied?",
+    "opening_hook_grammar": "cold_open_consequence_first",
+    "hook_lands_within_s": 1.5,
+    "seamless_loop": true,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "The script is an original rhetorical monologue about perceived freedom, work, bills, judgment, responsibilities, sleep and Wi-Fi.",
+        "A cage is a real enclosure with bars; Wi-Fi is a real wireless networking technology, not a measure of personal freedom."
+      ],
+      "scientific_inferences": [
+        "Financial obligations and social evaluation can narrow a person's perceived choices even when material comfort rises."
+      ],
+      "illustrative_abstractions": [
+        "Bills become chains, judgment becomes watching masks, responsibilities become steps, and an alarm clock becomes a shackle as physical metaphors.",
+        "The split iron-and-gold cage and the glowing Wi-Fi halo are theatrical visual metaphors, not a literal claim that all modern workers are imprisoned."
+      ]
+    }
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W24_DUAL_STRAND_OPPENHEIMER_CONTRAST",
+    "staging_topology": "split_reality_dual_timeline",
+    "primary_prop_anchor": "split_gilded_cage_with_bill_chains_and_wifi_halo",
+    "palette_family": "silver_gelatin_iron_vs_champagne_gold_cyan",
+    "dominant_sequence_pattern": "dual_cage_escalation_to_wifi_loop",
+    "hud_philosophy": "H0_PURE_CINEMA",
+    "why_not_previous_template": "This is not a rooftop, laboratory, burrow or moral-object void: it is a dual-timeline architectural cage where the grandfather's iron bars and the grandson's champagne-gold glass bars converge into one Wi-Fi reveal."
+  },
+  "dramaturgy": {
+    "narrative_mode": "surprise_reversal",
+    "beats": [
+      {
+        "beat_id": "B1_PRETTY_CAGE_HOOK",
+        "t0": 0.0,
+        "t1": 3.0,
+        "anchor_line": "You think you're free?",
+        "dominant_emotion": "Immediate confrontation as a confident face is trapped behind gold bars that were invisible a moment earlier.",
+        "intensity_0_to_100": 78,
+        "viewer_knows": "A well-dressed modern man is standing inside a beautiful cage.",
+        "viewer_must_not_know_yet": "Who built the cage and why the grandfather appears in the opposite half.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B2_BILLS_AND_JUDGMENT",
+        "t0": 3.0,
+        "t1": 9.2,
+        "anchor_line": "If you can't leave your job because of bills. If you can't speak your mind because of judgment.",
+        "dominant_emotion": "Claustrophobic pressure as salary papers tighten into chains and silent watching faces seal the man's mouth.",
+        "intensity_0_to_100": 74,
+        "viewer_knows": "Income and social judgment are the first two restraints.",
+        "viewer_must_not_know_yet": "Whether the cage is only financial or also internal.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B3_DREAMS_AND_ALARM",
+        "t0": 9.2,
+        "t1": 15.4,
+        "anchor_line": "If you can't follow your dreams because of responsibilities. If you can't even choose when to wake up.",
+        "dominant_emotion": "Escalating helplessness as a staircase toward open sky is blocked by duty stones and an alarm-clock shackle.",
+        "intensity_0_to_100": 82,
+        "viewer_knows": "Duty and time control remove the last two choices.",
+        "viewer_must_not_know_yet": "How the modern cage relates to the old iron cage.",
+        "visual_route": "PHYSICAL_ANALOGY"
+      },
+      {
+        "beat_id": "B4_SAME_CAGE_CLIMAX",
+        "t0": 15.4,
+        "t1": 21.4,
+        "anchor_line": "So you're not free, man. You're just in a prettier cage than your grandfather.",
+        "dominant_emotion": "Stinging recognition as the gold cage and the grandfather's iron cage align bar for bar.",
+        "intensity_0_to_100": 98,
+        "viewer_knows": "The modern man and his grandfather occupy the same structure in different finishes.",
+        "viewer_must_not_know_yet": "The one upgrade that makes the modern cage feel acceptable.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      },
+      {
+        "beat_id": "B5_WIFI_LOOP",
+        "t0": 21.4,
+        "t1": 28.0,
+        "anchor_line": "With Wi-Fi.",
+        "dominant_emotion": "A dry punchline landing as a cyan wireless halo switches on above the unchanged cage, then the opening face returns.",
+        "intensity_0_to_100": 66,
+        "viewer_knows": "Connectivity is the decorative upgrade, not freedom.",
+        "viewer_must_not_know_yet": "Nothing further; the visual loop invites the argument again.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "Gold cage bars around the confident modern man",
+        "hide_shot_id": "S01",
+        "hide_method": "frame_edge_crop",
+        "reveal_shot_id": "S02",
+        "reveal_method": "camera_pull_out_scale_reveal"
+      },
+      {
+        "hidden_element": "Grandfather's matching iron cage behind the modern wall",
+        "hide_shot_id": "S09",
+        "hide_method": "foreground_occlusion",
+        "reveal_shot_id": "S10",
+        "reveal_method": "cut_to_reverse_or_wide"
+      },
+      {
+        "hidden_element": "Wi-Fi emitter above the cage",
+        "hide_shot_id": "S11",
+        "hide_method": "foreground_occlusion",
+        "reveal_shot_id": "S12",
+        "reveal_method": "camera_pull_out_scale_reveal"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "Champagne-gold cage bars",
+        "planted_shot_id": "S02",
+        "callback_shot_id": "S12",
+        "meaning_shift": "The beautiful bars first look like luxury, then read as the unchanged prison after the Wi-Fi joke."
+      },
+      {
+        "motif_name": "Cyan Wi-Fi halo",
+        "planted_shot_id": "S11",
+        "callback_shot_id": "S12",
+        "meaning_shift": "A tiny router glow becomes the full halo that sells the cage as progress."
+      }
+    ]
+  },
+  "production_design": {
+    "color_script": {
+      "base_hex": [
+        "#111318",
+        "#C8A96A",
+        "#D8D2C4"
+      ],
+      "reserved_accent_hex": "#36E0FF",
+      "accent_meaning": "Cyan is reserved for wireless signal and notification light, never for the cage itself.",
+      "motif_hex": "#E6C87A",
+      "act_progression": "Graphite and champagne-gold modern cage against silver-gelatin grandfather memory, tightening into near-black at the realization, then a cyan Wi-Fi halo on the unchanged gold bars."
+    },
+    "bruce_block_visual_arc": {
+      "space_progression": "Tight portrait inside compressed bars opens into a dual-timeline cage, climbs a blocked staircase, then pulls into a symmetrical wide prison and returns to the opening portrait.",
+      "line_motif_progression": "Vertical gold bars dominate the modern side, heavy horizontal iron bars answer from the grandfather side, and concentric Wi-Fi arcs break both directions at the punchline.",
+      "shape_silhouette_code": "A rounded human silhouette is trapped inside repeated rectangles, then two matching human silhouettes face each other across time.",
+      "tone_contrast_progression": "Warm gold-on-black confidence tightens to hard monochrome judgment, drops to near black at the realization, and resolves with a cyan accent on warm gold.",
+      "climax_beat_id": "B4_SAME_CAGE_CLIMAX",
+      "climax_visual_contrast_0_to_100": 96,
+      "resolution_visual_affinity_0_to_100": 82
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "CAGE_DUAL_TIMELINE",
+      "world_unit_scale": "1 unit equals 1 metre, both men are 1.75 m tall",
+      "line_of_action_xz": [
+        -3.0,
+        0.0,
+        3.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "The modern man moves screen left to right; the grandfather remains screen right to left so their cages mirror across time.",
+      "key_light_source_and_direction": "Warm champagne key from camera-right above, cold silver rim from the grandfather side, and a cyan Wi-Fi halo from above at the reveal.",
+      "scale_reference_object": "Two 1.75 m men, a 0.9 m alarm clock, a 1.2 m staircase tread and a 3.4 m cage span"
+    }
+  ],
+  "sound_dramaturgy": {
+    "acoustic_world_signature": "A polished office hum and phone vibration slowly turn into chain tension, a factory-era iron groan and a clean wireless chime.",
+    "pre_twist_silence_window_s": [
+      21.8,
+      22.8
+    ],
+    "protected_hud_free_climax_windows_s": [
+      [
+        15.4,
+        18.2
+      ],
+      [
+        22.8,
+        24.2
+      ]
+    ],
+    "ticking_clock_or_pulse": "A muted notification pulse becomes an alarm tick, stops dead before the Wi-Fi line, then returns as a soft router heartbeat under the loop.",
+    "j_l_cut_bridges": [
+      "Bill-paper rustle leads the cut from the dual-cage wide into the job-chain macro.",
+      "Grandfather iron groan trails into the modern realization shot.",
+      "The wireless chime rings over the final pullback into the opening portrait."
+    ],
+    "silence_drop_timestamp_s": 21.8,
+    "silence_drop_duration_ms": 1000,
+    "silence_drop_target_dbfs": -100,
+    "silence_dramatic_reason": "One second of near silence before With Wi-Fi makes the punchline feel like a small switch rather than an explosion.",
+    "foley_anchors": [
+      {
+        "t_s": 0.35,
+        "sound": "Gold bar resonance and phone vibration",
+        "motivates_visual": "The confident man turns and sees the gold bars in S01."
+      },
+      {
+        "t_s": 3.2,
+        "sound": "Paper rustle tightening into a metal chain",
+        "motivates_visual": "Bills wrap around the wrist in S03."
+      },
+      {
+        "t_s": 9.4,
+        "sound": "Stone step ratchet and alarm tick",
+        "motivates_visual": "The dream staircase locks in S07."
+      },
+      {
+        "t_s": 16.0,
+        "sound": "Iron cage groan answered by gold bar hum",
+        "motivates_visual": "The two timelines align in S10."
+      },
+      {
+        "t_s": 23.0,
+        "sound": "Clean Wi-Fi chime",
+        "motivates_visual": "The cyan halo ignites in S12."
+      }
+    ],
+    "musical_arc_summary": "A restrained minor pulse under the modern cage, a low iron drone for the grandfather, total withdrawal before the punchline, and a single warm chord for the loop."
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B1_PRETTY_CAGE_HOOK",
+      "scene_id": "CAGE_DUAL_TIMELINE",
+      "t0": 0.0,
+      "t1": 1.5,
+      "dramatic_purpose": "Open on a confident face behind two champagne-gold bars with the cage already touching his shoulders.",
+      "subject_id": "free_man_gilded_cage",
+      "subject_width_m": 0.45,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        1.55,
+        1.8
+      ],
+      "look_at_xyz": [
+        0,
+        1.45,
+        0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Open on a confident face behind two champagne-gold bars with the cage already touching his shoulders.",
+      "start_frame_desc": "A composed modern man in a dark tailored jacket stands behind gold bars with one bar crossing the foreground.",
+      "end_frame_desc": "He holds a faint smile while a phone glow pulses against his cheek.",
+      "layers_fg_mg_bg": {
+        "fg": "Gold bar crossing the near lens",
+        "mg": "Modern man face and tailored jacket",
+        "bg": "Black graphite cage interior"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected opening on an empty office because the human face must be trapped immediately.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S02",
+      "beat_id": "B1_PRETTY_CAGE_HOOK",
+      "scene_id": "CAGE_DUAL_TIMELINE",
+      "t0": 1.5,
+      "t1": 3.0,
+      "dramatic_purpose": "Pull wide to expose the modern gold cage and the grandfather iron cage as matching halves.",
+      "subject_id": "dual_cage_reveal",
+      "subject_width_m": 3.2,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        3.4,
+        2.2,
+        5.0
+      ],
+      "look_at_xyz": [
+        0,
+        1.4,
+        0
+      ],
+      "lens_mm_equiv": 28,
+      "dof_mode": "deep",
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "reason": "Pull wide to expose the modern gold cage and the grandfather iron cage as matching halves.",
+      "start_frame_desc": "The modern gold cage fills frame right while a silver-gelatin iron cage answers on frame left.",
+      "end_frame_desc": "Both men stand in matching poses inside two versions of the same rectangular prison.",
+      "layers_fg_mg_bg": {
+        "fg": "Gold bars sliding past the lens",
+        "mg": "Two men in mirrored cages",
+        "bg": "Split graphite and silver haze"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected a single-cage wide because the cross-generation rhyme must appear in the first three seconds.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeOutCubic"
+    },
+    {
+      "id": "S03",
+      "beat_id": "B2_BILLS_AND_JUDGMENT",
+      "scene_id": "CAGE_DUAL_TIMELINE",
+      "t0": 3.0,
+      "t1": 5.2,
+      "dramatic_purpose": "Push into salary slips tightening into a chain around the wrist that holds the office badge.",
+      "subject_id": "bill_chain_job",
+      "subject_width_m": 0.45,
+      "shot_size": "CU",
+      "camera_angle": "high_angle_vulnerable",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        1.1,
+        2.2,
+        1.5
+      ],
+      "look_at_xyz": [
+        0.7,
+        1.0,
+        0.0
+      ],
+      "lens_mm_equiv": 65,
+      "dof_mode": "shallow",
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "reason": "Push into salary slips tightening into a chain around the wrist that holds the office badge.",
+      "start_frame_desc": "A hand holds a leather office badge above a neat stack of printed bills.",
+      "end_frame_desc": "The bill edges fold into a bright chain that locks around the wrist and badge cord.",
+      "layers_fg_mg_bg": {
+        "fg": "Printed bill corners",
+        "mg": "Hand badge and tightening paper chain",
+        "bg": "Dark office desk falling into shadow"
+      },
+      "eye_trace_start_xy": [
+        0.52,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected a generic office wide because the money-to-chain transformation must be physically readable.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeOutCubic"
+    },
+    {
+      "id": "S04",
+      "beat_id": "B2_BILLS_AND_JUDGMENT",
+      "scene_id": "CAGE_DUAL_TIMELINE",
+      "t0": 5.2,
+      "t1": 7.2,
+      "dramatic_purpose": "Hold the office exit and the bill chain pulling the man back from the door.",
+      "subject_id": "office_door_bills",
+      "subject_width_m": 1.1,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -2.0,
+        1.5,
+        2.6
+      ],
+      "look_at_xyz": [
+        0,
+        1.2,
+        0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Hold the office exit and the bill chain pulling the man back from the door.",
+      "start_frame_desc": "A glass office exit glows ahead of the man in his tailored jacket.",
+      "end_frame_desc": "The camera clears the door frame to show the paper chain anchored to a desk behind him.",
+      "layers_fg_mg_bg": {
+        "fg": "Brushed door frame",
+        "mg": "Man reaching toward the exit",
+        "bg": "Desk and bill chain behind him"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a walking-out shot because the restraint only reads when the exit stays visible.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S05",
+      "beat_id": "B2_BILLS_AND_JUDGMENT",
+      "scene_id": "CAGE_DUAL_TIMELINE",
+      "t0": 7.2,
+      "t1": 9.2,
+      "dramatic_purpose": "Hold on the man mouth as a thin gold thread stitches his lips shut under the gaze of the gallery.",
+      "subject_id": "mouth_sealed_judgment",
+      "subject_width_m": 0.4,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.4,
+        1.6,
+        1.7
+      ],
+      "look_at_xyz": [
+        0,
+        1.55,
+        0
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Hold on the man mouth as a thin gold thread stitches his lips shut under the gaze of the gallery.",
+      "start_frame_desc": "The man lips part to speak against a black background.",
+      "end_frame_desc": "Fine gold threads pull his lips closed while small reflected faces watch from the shadows.",
+      "layers_fg_mg_bg": {
+        "fg": "Out-of-focus gold thread",
+        "mg": "Lips and tense jaw",
+        "bg": "Dim watching masks"
+      },
+      "eye_trace_start_xy": [
+        0.48,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a crowd shot because the silencing must happen on the mouth itself.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S06",
+      "beat_id": "B2_BILLS_AND_JUDGMENT",
+      "scene_id": "CAGE_DUAL_TIMELINE",
+      "t0": 9.2,
+      "t1": 11.0,
+      "dramatic_purpose": "Hold on a wall of porcelain masks whose eyes follow the man while he lowers his gaze.",
+      "subject_id": "watching_eyes_gallery",
+      "subject_width_m": 0.4,
+      "shot_size": "CU",
+      "camera_angle": "high_angle_vulnerable",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.9,
+        1.4,
+        1.5
+      ],
+      "look_at_xyz": [
+        0,
+        1.45,
+        0
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Hold on a wall of porcelain masks whose eyes follow the man while he lowers his gaze.",
+      "start_frame_desc": "Rows of pale masks emerge from the graphite wall with their eyes turned toward him.",
+      "end_frame_desc": "The masks tighten around his reflection and their eye lines converge on his bowed head.",
+      "layers_fg_mg_bg": {
+        "fg": "Porcelain mask edge",
+        "mg": "Watching eyes and reflected man",
+        "bg": "Black cage bars"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "rhythm_10",
+      "rejected_alternative": "Rejected floating emoji because physical masks make social judgment feel colder and more durable.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S07",
+      "beat_id": "B3_DREAMS_AND_ALARM",
+      "scene_id": "CAGE_DUAL_TIMELINE",
+      "t0": 11.0,
+      "t1": 13.4,
+      "dramatic_purpose": "Crane up the staircase toward a bright open rectangle while stone duty blocks rise through the steps.",
+      "subject_id": "dream_stairs_responsibilities",
+      "subject_width_m": 1.4,
+      "shot_size": "MWS",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        2.4,
+        1.8,
+        3.4
+      ],
+      "look_at_xyz": [
+        0,
+        1.7,
+        0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "crane_arc",
+      "motivation": "REVEAL",
+      "reason": "Crane up the staircase toward a bright open rectangle while stone duty blocks rise through the steps.",
+      "start_frame_desc": "A narrow staircase climbs toward a warm open sky above the cage.",
+      "end_frame_desc": "Stone blocks stamped with home family and duty rise through the treads and seal the opening.",
+      "layers_fg_mg_bg": {
+        "fg": "Stone block edge",
+        "mg": "Man climbing the staircase",
+        "bg": "Open sky rectangle and cage crown"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.52
+      ],
+      "cut_in_type": "match_cut_shape",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected a simple ladder because the responsibilities must physically replace the steps he needs.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S08",
+      "beat_id": "B3_DREAMS_AND_ALARM",
+      "scene_id": "CAGE_DUAL_TIMELINE",
+      "t0": 13.4,
+      "t1": 15.4,
+      "dramatic_purpose": "Tilt down from the alarm clock to the chain locking the man ankle to the bed frame.",
+      "subject_id": "alarm_clock_chain",
+      "subject_width_m": 0.55,
+      "shot_size": "CU",
+      "camera_angle": "ground_worm_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.7,
+        1.1,
+        1.5
+      ],
+      "look_at_xyz": [
+        0,
+        0.95,
+        0
+      ],
+      "lens_mm_equiv": 60,
+      "dof_mode": "medium",
+      "move": "tilt",
+      "motivation": "EXPRESSIVE",
+      "reason": "Tilt down from the alarm clock to the chain locking the man ankle to the bed frame.",
+      "start_frame_desc": "An analog alarm clock rattles on a small bedside table before dawn.",
+      "end_frame_desc": "The camera follows its vibrating chain down to an ankle shackle beside a polished shoe.",
+      "layers_fg_mg_bg": {
+        "fg": "Alarm bell and clock hand",
+        "mg": "Chain dropping to the ankle",
+        "bg": "Dark bed frame and curtain"
+      },
+      "eye_trace_start_xy": [
+        0.48,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "rhythm_10",
+      "rejected_alternative": "Rejected a phone alarm close-up because a physical clock and shackle show the loss of choice more clearly.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeInOutSine"
+    },
+    {
+      "id": "S09",
+      "beat_id": "B4_SAME_CAGE_CLIMAX",
+      "scene_id": "CAGE_DUAL_TIMELINE",
+      "t0": 15.4,
+      "t1": 18.2,
+      "dramatic_purpose": "Pull back from the man reflection until the mirror frame becomes the bars of his own cage.",
+      "subject_id": "mirror_cage_realization",
+      "subject_width_m": 2.4,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -2.6,
+        2.0,
+        4.0
+      ],
+      "look_at_xyz": [
+        0,
+        1.2,
+        0
+      ],
+      "lens_mm_equiv": 28,
+      "dof_mode": "deep",
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "reason": "Pull back from the man reflection until the mirror frame becomes the bars of his own cage.",
+      "start_frame_desc": "The modern man stares at his reflection in a tall mirror inside the gold cage.",
+      "end_frame_desc": "The mirror frame expands into bars and his reflection becomes the grandfather silhouette behind him.",
+      "layers_fg_mg_bg": {
+        "fg": "Mirror frame and gold bars",
+        "mg": "Modern man facing his reflection",
+        "bg": "Grandfather silhouette in silver haze"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.5
+      ],
+      "cut_in_type": "match_cut_shape",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a direct camera address because the reflection makes the realization self-inflicted.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeOutCubic"
+    },
+    {
+      "id": "S10",
+      "beat_id": "B4_SAME_CAGE_CLIMAX",
+      "scene_id": "CAGE_DUAL_TIMELINE",
+      "t0": 18.2,
+      "t1": 21.4,
+      "dramatic_purpose": "Orbit across the split timeline as gold and iron bars align into one shared cage around both men.",
+      "subject_id": "grandfather_vs_grandson",
+      "subject_width_m": 3.2,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        3.8,
+        2.3,
+        5.6
+      ],
+      "look_at_xyz": [
+        0,
+        1.4,
+        0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "deep",
+      "move": "orbit_arc",
+      "motivation": "RELATE",
+      "reason": "Orbit across the split timeline as gold and iron bars align into one shared cage around both men.",
+      "start_frame_desc": "The grandfather stands behind iron bars on the left and the modern man behind gold on the right.",
+      "end_frame_desc": "The camera arc aligns every bar until both men share one silhouette inside a single cage.",
+      "layers_fg_mg_bg": {
+        "fg": "Passing gold and iron bars",
+        "mg": "Grandfather and grandson in mirrored stance",
+        "bg": "Split silver and graphite world"
+      },
+      "eye_trace_start_xy": [
+        0.52,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a split-screen graphic because real camera parallax must prove both cages are the same structure.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S11",
+      "beat_id": "B5_WIFI_LOOP",
+      "scene_id": "CAGE_DUAL_TIMELINE",
+      "t0": 21.4,
+      "t1": 24.5,
+      "dramatic_purpose": "Push toward the small router on the cage floor as its cyan light wakes the gold bars from below.",
+      "subject_id": "wifi_router_reveal",
+      "subject_width_m": 1.1,
+      "shot_size": "MS",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        1.8,
+        1.5,
+        2.8
+      ],
+      "look_at_xyz": [
+        0,
+        1.35,
+        0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "medium",
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "reason": "Push toward the small router on the cage floor as its cyan light wakes the gold bars from below.",
+      "start_frame_desc": "A small white router sits on the cage floor with one cyan status light.",
+      "end_frame_desc": "Cyan light climbs the gold bars while the man phone lights up in his hand above it.",
+      "layers_fg_mg_bg": {
+        "fg": "Router antenna and cyan status light",
+        "mg": "Phone glow and gold bars",
+        "bg": "Dark unchanged cage"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.5
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected a giant antenna because the joke should begin with an ordinary household router.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeOutCubic"
+    },
+    {
+      "id": "S12",
+      "beat_id": "B5_WIFI_LOOP",
+      "scene_id": "CAGE_DUAL_TIMELINE",
+      "t0": 24.5,
+      "t1": 28.0,
+      "dramatic_purpose": "Pull out to the full cage under a cyan Wi-Fi halo then return to the opening face and bars.",
+      "subject_id": "prettier_cage_loop",
+      "subject_width_m": 3.2,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        2.6,
+        6.4
+      ],
+      "look_at_xyz": [
+        0,
+        1.5,
+        0
+      ],
+      "lens_mm_equiv": 28,
+      "dof_mode": "deep",
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "reason": "Pull out to the full cage under a cyan Wi-Fi halo then return to the opening face and bars.",
+      "start_frame_desc": "The full gold cage glows beneath concentric cyan wireless arcs.",
+      "end_frame_desc": "The camera settles on the same face-and-bars composition as the opening with a soft router pulse.",
+      "layers_fg_mg_bg": {
+        "fg": "Gold bars and falling dust",
+        "mg": "Man inside the complete cage",
+        "bg": "Cyan Wi-Fi halo and black void"
+      },
+      "eye_trace_start_xy": [
+        0.48,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "match_cut_shape",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected ending on the router because the human face must carry the loop back to the first question.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeOutCubic"
+    }
+  ]
+}
