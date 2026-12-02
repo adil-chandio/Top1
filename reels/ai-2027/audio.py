@@ -1,18 +1,25 @@
-"""Score + sound design for the AI-2027 reel, synthesised from scratch.
+"""Score + sound design for the AI-2027 reel.
 
-Design notes (v3, after the "echo / not cinematic" feedback):
-  * the voice is 100% dry, centre, with no reverb and no delay at all;
-  * space comes from a single short room on the music bed and short filtered
-    ping-pong throws on a handful of SFX - never a wash over everything;
-  * every hit is layered (sub sweep + body + crack + debris/tail) and panned
-    to where the thing is on screen, which is what makes an impact read as
-    "designed" instead of as a beep;
-  * the music ducks under the voice and pumps against the kick, so the low end
-    stays tight instead of turning into mud.
+This version is built on recorded material, not just oscillators:
 
-Reads audio/vo.wav + audio/cues.json, writes audio/mix.wav.
+  * impacts, risers, sub drops, booms, swells and whooshes come from a CC0
+    designed-effects library (see tools/fetch_sfx.py and sfx/lib/SOURCES.md)
+    plus Kenney's CC0 sci-fi set;
+  * the space is a real stereo impulse response (CASKaudio CIR vol.1) on a
+    dedicated reverb bus, with pre-delay and a high-pass so the tails stay
+    out of the way of the voice;
+  * the music is a true sidechain duck: the *dry* bed is what gets ducked,
+    the reverb return is not, so the tail stays alive while the words land;
+  * every hit is aligned to the picture frame-accurately using the measured
+    onset of the sample, then layered (boom body + metal crack + braam + air);
+  * nothing in the voice path is wet. ever.
+
+Reads audio/vo.wav + audio/cues.json + sfx/**, writes audio/mix.wav.
 """
 import json
+import os
+import subprocess
+import tempfile
 
 import numpy as np
 import pyloudnorm as pyln
@@ -20,27 +27,135 @@ import soundfile as sf
 from scipy import signal
 
 SR = 48000
-C = json.load(open('audio/cues.json'))
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SFXDIR = os.path.join(ROOT, 'sfx')
+FFMPEG = os.path.join(os.path.dirname(ROOT), 'bin', 'ffmpeg')
+if not os.path.exists(FFMPEG):
+    FFMPEG = 'ffmpeg'
+C = json.load(open(os.path.join(ROOT, 'audio/cues.json')))
 DUR = C['dur']
-N = int((DUR + .5) * SR)
-rng = np.random.default_rng(11)
+N = int((DUR + .6) * SR)
+rng = np.random.default_rng(23)
 
 SH = {s['name']: s['s'] for s in C['shots']}
-EV = C['events']
+class _Ev(dict):
+    def __missing__(self, k):
+        raise KeyError(f'cues.json has no event {k!r}')
+
+
+EV = _Ev(C['events'])
 VO_END = C['vo_end']
 BEAT = 60 / 104
 
-MUS = np.zeros(N)          # mono score
-SUB = np.zeros(N)          # mono sub-bus
-SFX = np.zeros((N, 2))     # stereo designed fx
+
+# ------------------------------------------------------------------ io
+def load(path, offset=None, dur=None):
+    """read any format ffmpeg can decode, as float32 stereo at SR"""
+    src = os.path.join(SFXDIR, path)
+    if not os.path.exists(src):
+        raise FileNotFoundError(path)
+    if src.endswith('.wav'):
+        x, sr = sf.read(src, always_2d=True, dtype='float32')
+    else:
+        with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as f:
+            tmp = f.name
+        subprocess.run([FFMPEG, '-v', 'error', '-y', '-i', src, '-ar', str(SR),
+                        '-ac', '2', '-c:a', 'pcm_f32le', tmp], check=True)
+        x, sr = sf.read(tmp, always_2d=True, dtype='float32')
+        os.unlink(tmp)
+    if sr != SR:
+        x = signal.resample_poly(x, SR, sr, axis=0).astype(np.float32)
+    if x.shape[1] == 1:
+        x = np.repeat(x, 2, 1)
+    if offset is not None:
+        x = x[int(offset * SR):]
+    if dur is not None:
+        x = x[:int(dur * SR)]
+    return np.ascontiguousarray(x)
 
 
-# ------------------------------------------------------------------ basics
-def T(n):
-    return np.arange(n) / SR
+def onset_of(x, thresh=.25):
+    m = np.abs(x).max(1)
+    hop = int(.005 * SR)
+    e = np.array([m[i:i + hop].max() for i in range(0, max(1, len(m) - hop), hop)])
+    if len(e) < 4:
+        return 0.0
+    k = int(np.argmax(e > e.max() * thresh))
+    return max(0.0, k * hop / SR - .004)
 
 
-def place(buf, x, at, g=1.0, pan=0.0):
+def trim_to_onset(x, pad=.002):
+    """crop the lead-in so the sample starts on its transient"""
+    o = onset_of(x)
+    i = max(0, int((o - pad) * SR))
+    return x[i:]
+
+
+def tail_trim(x, floor_db=-62):
+    m = np.abs(x).max(1)
+    hop = int(.01 * SR)
+    e = np.array([m[i:i + hop].max() for i in range(0, max(1, len(m) - hop), hop)]) + 1e-9
+    pk = e.max()
+    below = np.where(20 * np.log10(e / pk) > floor_db)[0]
+    end = (below[-1] * hop + hop) if len(below) else len(m)
+    return x[:min(len(x), end)]
+
+
+def norm(x, p=1.0):
+    return x / (np.max(np.abs(x)) + 1e-9) * p
+
+
+def fade(x, a=.002, d=.02):
+    n = len(x)
+    e = np.ones((n, 1), dtype=np.float32)
+    na, nd = max(1, int(a * SR)), max(1, int(d * SR))
+    e[:na, 0] = np.linspace(0, 1, na)
+    e[-nd:, 0] = np.linspace(1, 0, nd)
+    return x * e
+
+
+def bp(x, lo, hi, o=2):
+    return signal.sosfilt(signal.butter(o, [lo / (SR / 2), min(hi / (SR / 2), .99)],
+                                       'band', output='sos'), x, axis=0)
+
+
+def lp(x, f, o=2):
+    return signal.sosfilt(signal.butter(o, min(f / (SR / 2), .99), 'low', output='sos'),
+                          x, axis=0)
+
+
+def hp(x, f, o=2):
+    return signal.sosfilt(signal.butter(o, max(f / (SR / 2), .0001), 'high', output='sos'),
+                          x, axis=0)
+
+
+def env_follow(x, ms=8):
+    a = np.exp(-1.0 / (SR * ms / 1000))
+    m = np.abs(x)
+    if m.ndim > 1:
+        m = m.max(1)
+    return signal.lfilter([1 - a], [1, -a], m)
+
+
+def pan_gain(p):
+    th = (p + 1) * np.pi / 4
+    return np.cos(th), np.sin(th)
+
+
+# ------------------------------------------------------------------ buses
+MUS = np.zeros((N, 2), np.float32)      # score (stereo)
+SFXL = np.zeros(N, np.float32)          # designed fx, dry mono
+SFXR = np.zeros(N, np.float32)
+AUXL = np.zeros(N, np.float32)          # reverb send
+AUXR = np.zeros(N, np.float32)
+VO_DRY = None
+
+
+def put(buf, x, at, gain=1.0, pan=0.0, send=0.0):
+    """place a stereo (or mono) sample at absolute time `at`"""
+    if x.ndim == 1:
+        gl, gr = pan_gain(pan)
+        x = np.stack([x * gl, x * gr], 1)
     i = int(round(at * SR))
     if i < 0:
         x = x[-i:]
@@ -48,797 +163,640 @@ def place(buf, x, at, g=1.0, pan=0.0):
     if i >= len(buf) or len(x) == 0:
         return
     n = min(len(x), len(buf) - i)
-    th = (pan + 1) * np.pi / 4
-    buf[i:i + n, 0] += x[:n] * g * np.cos(th)
-    buf[i:i + n, 1] += x[:n] * g * np.sin(th)
+    buf[i:i + n] += x[:n] * gain
+    if send:
+        AUXL[i:i + n] += x[:n, 0] * gain * send
+        AUXR[i:i + n] += x[:n, 1] * gain * send
 
 
-def place_m(buf, x, at, g=1.0):
+def put_fx(x, at, gain=1.0, pan=0.0, send=.16):
+    gl, gr = pan_gain(pan)
     i = int(round(at * SR))
     if i < 0:
-        x, i = x[-i:], 0
-    if i >= len(buf):
+        x = x[-i:]
+        i = 0
+    if i >= len(SFXL) or len(x) == 0:
         return
-    n = min(len(x), len(buf) - i)
-    buf[i:i + n] += x[:n] * g
+    n = min(len(x), len(SFXL) - i)
+    if x.ndim == 2:
+        l, r = x[:n, 0], x[:n, 1]
+    else:
+        l = r = x[:n]
+    SFXL[i:i + n] += l * gain * gl
+    SFXR[i:i + n] += r * gain * gr
+    AUXL[i:i + n] += (l + r) * .5 * gain * send
+    AUXR[i:i + n] += (l + r) * .5 * gain * send
 
 
-def bp(x, lo, hi, o=2):
-    b, a = signal.butter(o, [lo / (SR / 2), min(hi / (SR / 2), .99)], 'band')
-    return signal.lfilter(b, a, x)
+# ------------------------------------------------------------------ material
+print('loading material...')
+CINE = trim_to_onset(load('lib/04_Climax_Impacts/cinematic_trailer_boom.mp3'))
+CINE_BODY = trim_to_onset(load('lib/04_Climax_Impacts/cinematic_trailer_boom.mp3', dur=2.6))
+BASSBOOM = trim_to_onset(load('lib/01_Hooks/bass_boom.mp3', dur=3.0))
+SUBDROP = trim_to_onset(load('lib/01_Hooks/sub_bass_rumble_drop.mp3', dur=3.2))
+BASS808 = trim_to_onset(load('lib/04_Climax_Impacts/808_bass_drop.mp3', dur=2.8))
+LOWBOOM1 = trim_to_onset(load('kenney/DSGNBoom_LowBoom01_Kenney_KenneySciFi.ogg'))
+LOWBOOM2 = trim_to_onset(load('kenney/DSGNBoom_LowBoom02_Kenney_KenneySciFi.ogg'))
+CRUNCH = trim_to_onset(load('kenney/EXPLDsgn_CrunchBlast01_Kenney_KenneySciFi.ogg'))
+METAL = [trim_to_onset(load(f'kenney/METLImpt_MetalHit0{i}_Kenney_KenneySciFi.ogg')) for i in (1, 2, 3)]
+FORCE = trim_to_onset(load('kenney/SCIEnrg_ForceField01_Kenney_KenneySciFi.ogg'))
+ENGINE = trim_to_onset(load('kenney/SCIMach_EngineCircular01_Kenney_KenneySciFi.ogg'))
+
+ORCH_SWELL = load('lib/03_Tension/orchestral_swell.mp3', dur=2.4)
+TENSION_RISER = load('lib/03_Tension/synth_tension_riser.mp3', offset=1.88, dur=4.2)
+STR_RISER = load('lib/03_Tension/strings_riser_impact.mp3', offset=2.88, dur=3.4)
+REV_CYM = load('lib/06_Outro/reverse_cymbal_swell.mp3', dur=2.85)
+REV_CRASH = load('lib/01_Hooks/reverse_rise_crash.mp3', offset=2.6, dur=1.5)
+GLITCH = load('lib/01_Hooks/glitch_hologram_whoosh.mp3', offset=.2, dur=1.6)
+WHOOSH = trim_to_onset(load('lib/niche_variations/fabric_swoosh.mp3', dur=1.3))
+PING = trim_to_onset(load('lib/05_Reactions/light_ping_chime.mp3', dur=1.9))
+VIBRA = load('lib/05_Reactions/success_vibraphone_triad.mp3')
+GLASS = trim_to_onset(load('lib/niche_variations/glass_ping.mp3'))
+THUMPS = load('lib/03_Tension/deep_thumps.mp3')
+DRONE_LOW = load('lib/03_Tension/low_frequency_bass_drone.mp3', dur=8.0)
+DRONE_PAD = load('lib/06_Outro/warm_ambient_pad_chord.mp3', dur=6.0)
+WIND = load('lib/niche_variations/howling_wind.mp3', offset=1.0, dur=4.0)
+RING = load('lib/03_Tension/tinnitus_ringing_drone.mp3', dur=3.0)
+
+IR_TAIL = load('ir/Ambient Tail.wav', dur=3.2)
+IR_SPACE = load('ir/Flying Through Time and Space.wav')
+IR_SYNTH = load('ir/Synthy Synth.wav')
+
+for nm, arr in [('CINE', CINE), ('BASSBOOM', BASSBOOM), ('SUBDROP', SUBDROP),
+                ('LOWBOOM1', LOWBOOM1), ('CRUNCH', CRUNCH), ('WHOOSH', WHOOSH)]:
+    print(f'  {nm:9s} {len(arr)/SR:5.2f}s')
 
 
-def lp(x, f, o=2):
-    b, a = signal.butter(o, min(f / (SR / 2), .99), 'low')
-    return signal.lfilter(b, a, x)
+# ------------------------------------------------------------------ design
+def hit(size=1.0, sub=1.0, crack=1.0, metal=0.0, air=.6, rev=.55):
+    """layered impact: trailer boom + sub + crunch + metal sparkle + air"""
+    n = int(4.2 * SR)
+    out = np.zeros((n, 2), np.float32)
+
+    def add(x, g, off=0.0, hp_at=None, lp_at=None):
+        i = int(off * SR)
+        if i >= n:
+            return
+        y = x[:n - i]
+        if hp_at:
+            y = hp(y, hp_at)
+        if lp_at:
+            y = lp(y, lp_at)
+        out[i:i + len(y)] += y * g
+
+    add(CINE, .85 * size)
+    add(SUBDROP, .55 * sub * size, off=.0, lp_at=110)
+    add(BASS808[:int(1.6 * SR)], .38 * sub * size if size > .8 else .22 * sub, lp_at=140)
+    if size > .7:
+        add(CRUNCH, .30 * crack * size)
+    if metal:
+        add(METAL[1], .22 * metal, lp_at=9000)
+        add(METAL[2], .13 * metal, off=.017, lp_at=11000)
+    add(WHOOSH, .10 * air, lp_at=6000)
+    out = fade(out, .001, .35)
+    return norm(out, 1.0) * .95
 
 
-def hp(x, f, o=2):
-    b, a = signal.butter(o, max(f / (SR / 2), .0001), 'high')
-    return signal.lfilter(b, a, x)
+def tick(metal=1, g=1.0):
+    x = METAL[metal % 3][:int(.5 * SR)]
+    return fade(norm(x, 1) * g, .0008, .05)
 
 
-def expdec(n, tau):
-    return np.exp(-T(n) / tau)
+def boom_s(mult=1.0):
+    x = LOWBOOM1.copy()
+    if mult != 1.0:
+        n = int(len(x) / mult)
+        x = signal.resample(x, n, axis=0)
+    return x
 
 
-def fade(x, a=.002, d=.01):
-    n = len(x)
-    e = np.ones(n)
-    na, nd = max(1, int(a * SR)), max(1, int(d * SR))
-    e[:na] = np.linspace(0, 1, na)
-    e[-nd:] = np.linspace(1, 0, nd)
-    return x * e
+def whoosh(dur=None, rev=False):
+    x = WHOOSH if dur is None else WHOOSH[:int(dur * SR)]
+    if rev:
+        x = x[::-1].copy()
+        x *= np.linspace(.15, 1, len(x))[:, None] ** 1.4
+    return x
+
+
+def swell(dur=1.6):
+    """reverse cymbal that lands exactly on the hit"""
+    x = REV_CYM.copy()
+    if len(x) > dur * SR:
+        x = x[-int(dur * SR):]
+    return x * .9
+
+
+def riser(dur=1.2, which='synth'):
+    src = TENSION_RISER if which == 'synth' else STR_RISER
+    x = src[:int(dur * SR)]
+    if len(x) < int(dur * SR):
+        x = np.pad(x, ((0, int(dur * SR) - len(x)), (0, 0)))
+    x = x * (np.linspace(.25, 1, len(x))[:, None] ** 1.6)
+    return fade(x, .01, .02)
+
+
+def glass(g=1.0):
+    return norm(GLASS, 1) * g
+
+
+def ping(g=1.0):
+    return norm(PING[:int(1.4 * SR)], 1) * g
+
+
+def chime(g=1.0):
+    return norm(VIBRA, 1) * g
+
+
+# ------------------------------------------------------------------ score
+CH = {'Dm': (62, (62, 65, 69, 74)), 'Bb': (58, (58, 62, 65, 70)), 'F': (65, (65, 69, 72, 77)),
+      'C': (60, (60, 64, 67, 72)), 'Gm': (55, (55, 58, 62, 67)), 'A': (57, (57, 61, 64, 69)),
+      'D': (62, (62, 66, 69, 74)), 'Am': (57, (57, 60, 64, 69))}
+MOTIF = [0, 2, 3, 2]
 
 
 def midi(m):
     return 440 * 2 ** ((m - 69) / 12)
 
 
-def norm(x, p=1.0):
-    return x / (np.max(np.abs(x)) + 1e-9) * p
-
-
-# ------------------------------------------------------------------ drums
-def kick(dur=.5, f0=128, f1=46, punch=1.0):
+def pad(ms, dur, a=.6, d=.8, cut=1300):
     n = int(dur * SR)
-    t = T(n)
-    f = f1 + (f0 - f1) * np.exp(-t * 30)
-    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 6.5)
-    click = bp(rng.standard_normal(n), 1800, 6500) * expdec(n, .0035) * .55
-    snap = lp(rng.standard_normal(n), 300) * expdec(n, .028) * .35
-    return fade(norm(body + click + snap, 1.0) * punch, .001, .02)
+    t = np.arange(n) / SR
+    x = np.zeros(n)
+    # seven detuned voices, spread L..R. Because each side sums a different set
+    # of oscillators (not the same signal twice), this is true stereo width that
+    # collapses perfectly to mono - no comb filter, no phasey haas delay.
+    pans = (-.95, -.6, -.25, 0.0, .28, .62, .95)
+    dets = (-.011, -.007, -.0035, 0.0, .004, .0075, .012)
+    acc = np.zeros((n, 2))
+    for m in ms:
+        for pn, dd in zip(pans, dets):
+            v = (2 * ((midi(m) * (1 + dd) * (1 + .0012 * np.sin(2 * np.pi * 2.7 * t + m)) * t) % 1) - 1)
+            gl, gr = pan_gain(pn)
+            acc[:, 0] += v * gl
+            acc[:, 1] += v * gr
+    norm_ = 1.0 / (len(ms) * len(pans)) * 2.2
+    x = lp(acc * norm_, cut)
+    # octave-up presence layer: the reels speakers on a phone have no sub, so
+    # the chords need a body in 300 Hz - 1.2 kHz or they read as a low rumble
+    body = bp(x, 260, 1300) * .9 + bp(x, 1300, 3200) * .35
+    x = x * .78 + body
+    e = np.clip(np.minimum(1, t / a) * np.minimum(1, (dur - t) / d), 0, 1)
+    return x * e[:, None]
 
 
-def snare(dur=.3):
+def sub_note(f, dur):
     n = int(dur * SR)
-    t = T(n)
-    tone = (np.sin(2 * np.pi * 186 * t) + .5 * np.sin(2 * np.pi * 292 * t)) * expdec(n, .05)
-    nz = bp(rng.standard_normal(n), 1300, 7800) * expdec(n, .075)
-    return fade(norm(tone * .55 + nz, 1.0) * .85, .001, .02)
-
-
-def clap():
-    n = int(.26 * SR)
-    out = np.zeros(n)
-    for k in range(4):
-        seg = bp(rng.standard_normal(int(.06 * SR)), 950, 5600) * expdec(int(.06 * SR), .012 + k * .004)
-        i = int(k * .0135 * SR)
-        out[i:i + len(seg)] += seg
-    out += bp(rng.standard_normal(n), 800, 5200) * expdec(n, .085) * .55
-    return fade(norm(out, 1.0) * .8, .001, .03)
-
-
-def hat(open_=False):
-    d = .30 if open_ else .085
-    n = int(d * SR)
-    x = hp(rng.standard_normal(n), 8200, 3) * expdec(n, .13 if open_ else .026)
-    return fade(norm(x, 1.0), .0008, .02)
-
-
-def tom(f=110, dur=.55):
-    n = int(dur * SR)
-    t = T(n)
-    f2 = f * (.72 + .3 * np.exp(-t * 12))
-    x = np.sin(2 * np.pi * np.cumsum(f2) / SR) * expdec(n, .16)
-    x += bp(rng.standard_normal(n), 400, 2600) * expdec(n, .018) * .4
-    return fade(norm(x, 1.0), .002, .05)
-
-
-# ------------------------------------------------------------------ tonal
-def bass(f, dur, bright=.35):
-    n = int(dur * SR)
-    t = T(n)
-    sub = np.sin(2 * np.pi * f * t)
-    saw = 2 * ((f * t) % 1) - 1
-    x = sub * .85 + lp(saw, 220 + 900 * bright) * .5
-    e = np.minimum(1, t / .008) * np.exp(-t * 2.2) * np.minimum(1, (dur - t) / .03)
+    t = np.arange(n) / SR
+    # gentle saturation gives the sub a 2nd harmonic, so it still reads on
+    # laptop and phone speakers instead of vanishing below 80 Hz
+    x = np.tanh(2.2 * np.sin(2 * np.pi * f * t)) * .62
+    x += np.sin(2 * np.pi * f * .5 * t) * .26
+    e = np.minimum(1, t / .01) * np.exp(-t * 1.6)
     return x * e
 
 
-def pluck(f, dur=.45, bright=.5):
+def marimba(f, dur=.9):
     n = int(dur * SR)
-    p = max(2, int(SR / f))
-    buf = rng.uniform(-1, 1, p)
-    out = np.empty(n)
-    damp = .9965 - .004 * (1 - bright)
-    for i in range(n):
-        out[i] = buf[i % p]
-        buf[i % p] = .5 * (buf[i % p] + buf[(i + 1) % p]) * damp
-    return fade(bp(out, 260 + 700 * bright, 2600 + 4200 * bright) * expdec(n, dur * .5), .001, .03)
+    t = np.arange(n) / SR
+    x = (np.sin(2 * np.pi * f * t) * np.exp(-t * 3.4)
+         + .45 * np.sin(2 * np.pi * f * 3.93 * t) * np.exp(-t * 15)
+         + .16 * np.sin(2 * np.pi * f * 9.2 * t) * np.exp(-t * 34))
+    x += bp(rng.standard_normal(n)[:, None], 2200, 7600)[:, 0] * np.exp(-t * 120) * .16
+    return x
 
 
-def marimba(f, dur=.9, g=1.0):
+def bells(ms, dur=1.8):
     n = int(dur * SR)
-    t = T(n)
-    x = (np.sin(2 * np.pi * f * t) * expdec(n, .32)
-         + .45 * np.sin(2 * np.pi * f * 3.93 * t) * expdec(n, .07)
-         + .18 * np.sin(2 * np.pi * f * 9.2 * t) * expdec(n, .025))
-    x += bp(rng.standard_normal(n), 2000, 7000) * expdec(n, .004) * .18
-    return fade(x, .0015, .04) * g
-
-
-def bell(f, dur=1.6, g=1.0):
-    n = int(dur * SR)
-    t = T(n)
-    x = (np.sin(2 * np.pi * f * t) * expdec(n, .9)
-         + .38 * np.sin(2 * np.pi * f * 2.01 * t) * expdec(n, .45)
-         + .2 * np.sin(2 * np.pi * f * 3.03 * t) * expdec(n, .22)
-         + .09 * np.sin(2 * np.pi * f * 4.71 * t) * expdec(n, .12))
-    return fade(x * g, .002, .08)
-
-
-def pad(ms, dur, a=.35, d=.5, cut=1400, detune=.007):
-    n = int(dur * SR)
-    t = T(n)
+    t = np.arange(n) / SR
     x = np.zeros(n)
     for m in ms:
-        for dd in (-detune, 0, detune):
-            f = midi(m) * (1 + dd) * (1 + .0018 * np.sin(2 * np.pi * 3.1 * t + m))
-            ph = (f * t) % 1
-            x += (2 * ph - 1)
-    x = lp(x / (len(ms) * 3), cut)
-    e = np.minimum(1, t / a) * np.minimum(1, (dur - t) / d)
-    swell = .85 + .15 * np.sin(2 * np.pi * .18 * t)
-    return x * e * swell
+        f = midi(m)
+        x += np.sin(2 * np.pi * f * t) * np.exp(-t * 1.5)
+        x += .36 * np.sin(2 * np.pi * f * 2.01 * t) * np.exp(-t * 3.4)
+        x += .18 * np.sin(2 * np.pi * f * 3.03 * t) * np.exp(-t * 6)
+    return x / len(ms)
 
 
-def stab(ms, dur=.5, cut=3600):
-    n = int(dur * SR)
-    t = T(n)
-    x = np.zeros(n)
-    for m in ms:
-        for dd in (-.004, .004):
-            x += np.sign(np.sin(2 * np.pi * midi(m) * (1 + dd) * t)) * .5
-            x += np.sin(2 * np.pi * midi(m) * (1 + dd) * t)
-    env = np.minimum(1, t / .006) * np.exp(-t * 7)
-    return lp(x / (len(ms) * 4), cut) * env
+def kick():
+    n = int(.45 * SR)
+    t = np.arange(n) / SR
+    f = 46 + (128 - 46) * np.exp(-t * 32)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 8)
+    click = bp(rng.standard_normal(n)[:, None], 2200, 7000)[:, 0] * np.exp(-t * 320) * .5
+    return norm(body + click, 1) * .95
 
 
-# ------------------------------------------------------------------ SFX
-def subdrop(f0=96, f1=36, dur=1.3, g=1.0):
-    n = int(dur * SR)
-    t = T(n)
-    f = f1 + (f0 - f1) * np.exp(-t * 9)
-    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * expdec(n, dur * .42)
-    x += np.sin(2 * np.pi * np.cumsum(f * .5) / SR) * expdec(n, dur * .6) * .35
-    return fade(x, .004, .12) * g
+def snare():
+    n = int(.26 * SR)
+    t = np.arange(n) / SR
+    return norm(bp(rng.standard_normal(n)[:, None], 1400, 8200)[:, 0] * np.exp(-t * 26)
+                + np.sin(2 * np.pi * 190 * t) * np.exp(-t * 40) * .4, 1) * .8
 
 
-def hit_big(g=1.0, size=1.0):
-    """sub sweep + body thump + crack + debris tail, tuned by `size`."""
-    n = int((1.5 * size + .3) * SR)
-    t = T(n)
-    sub = subdrop(100 * size, 34, .9 + .5 * size, 1.0)
-    body = np.sin(2 * np.pi * np.cumsum(150 * (1 + 1.3 * np.exp(-t * 26))) / SR) * expdec(n, .10)
-    crack = bp(rng.standard_normal(n), 1700, 8200) * expdec(n, .012)
-    debris = bp(rng.standard_normal(n), 300, 2600) * expdec(n, .22 * size) * .5
-    x = np.zeros(n)
-    for seg, gg in ((sub, 1.0), (body, .55), (crack, .5), (debris, .35)):
-        m = min(len(seg), n)
-        x[:m] += seg[:m] * gg
-    return fade(norm(x, 1.0) * g, .001, .1)
+def hat(op=False):
+    n = int((.26 if op else .07) * SR)
+    t = np.arange(n) / SR
+    return norm(hp(rng.standard_normal(n)[:, None], 8000)[:, 0] * np.exp(-t * (14 if op else 70)), 1)
 
 
-def hit_mid(g=1.0, pan=0.0):
-    n = int(.7 * SR)
-    t = T(n)
-    f = 70 + (150 - 70) * np.exp(-t * 30)
-    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * expdec(n, .11)
-    crack = bp(rng.standard_normal(n), 2200, 9000) * expdec(n, .008)
-    wood = bp(rng.standard_normal(n), 500, 1800) * expdec(n, .05) * .5
-    return fade(norm(body + crack * .55 + wood, 1.0) * g, .001, .05)
-
-
-def riser(dur=1.2, g=1.0, tone=True):
-    n = int(dur * SR)
-    t = T(n)
-    k = t / dur
-    nz = rng.standard_normal(n)
-    b1, b2, b3, b4 = bp(nz, 300, 900), bp(nz, 800, 2400), bp(nz, 2000, 6000), bp(nz, 5000, 12000)
-    w1 = np.clip(1 - k * 3, 0, 1)
-    w2 = np.clip(1 - np.abs(k - .35) * 3.4, 0, 1)
-    w3 = np.clip(1 - np.abs(k - .68) * 3.4, 0, 1)
-    w4 = np.clip((k - .6) / .4, 0, 1)
-    x = b1 * w1 + b2 * w2 + b3 * w3 + b4 * w4
-    if tone:
-        x += np.sin(2 * np.pi * np.cumsum(220 * (1 + 8 * k ** 2.2)) / SR) * .22 * k ** 1.5
-    return fade(x * (k ** 1.8), .01, .012) * g
-
-
-def whoosh(dur=.42, g=1.0, up=True, bright=1.0):
-    n = int(dur * SR)
-    t = T(n)
-    k = t / dur if up else 1 - t / dur
-    nz = rng.standard_normal(n)
-    a, b, c = bp(nz, 200, 900), bp(nz, 900, 3200), bp(nz, 3000, 11000)
-    x = a * np.clip(1 - k * 2, 0, 1) + b * np.clip(1 - np.abs(k - .5) * 2, 0, 1) + c * np.clip((k - .3) / .7, 0, 1) * bright
-    x *= np.sin(np.pi * np.clip(t / dur, 0, 1)) ** 1.25
-    # a little doppler: resample the tail up a touch
-    if up:
-        x = x * (0.9 + .1 * np.linspace(0, 1, n))
-    return x * 1.5 * g
-
-
-def powerdown(dur=.5, g=1.0):
-    n = int(dur * SR)
-    t = T(n)
-    f = 720 * (86 / 720) ** (t / dur)
-    ph = np.cumsum(f) / SR
-    x = np.sign(np.sin(2 * np.pi * ph)) * .5 + np.sin(2 * np.pi * ph) * .6
-    cut = 4200 * (240 / 4200) ** (t / dur) + 120
-    # time-varying low-pass by crossfading three static bands
-    y1, y2, y3 = lp(x, 200), lp(x, 900), lp(x, 4000)
-    w1 = np.clip((cut - 120) / 380, 0, 1)
-    w2 = np.clip((cut - 500) / 1200, 0, 1)
-    w3 = np.clip((cut - 1600) / 1800, 0, 1)
-    y = y1 * (1 - w1) + y2 * w1 * (1 - w2) + y3 * w2 * (1 - w3) + x * w3
-    y *= expdec(n, dur * .55) * np.minimum(1, t / .004)
-    # electric fizz + relay clunk on the way out
-    fizz = bp(rng.standard_normal(n), 2600, 9000) * expdec(n, .09) * .35 * (np.sin(t * 90) > 0)
-    clunk = np.zeros(n)
-    i = int(dur * .72 * SR)
-    c = lp(rng.standard_normal(n - i), 900) * expdec(n - i, .02) * .6
-    clunk[i:] = c
-    return fade(norm(y + fizz + clunk, 1.0) * g, .002, .05)
-
-
-def gavel(g=1.0):
-    n = int(1.0 * SR)
-    t = T(n)
-    x = np.zeros(n)
-    # two wood impulses 9 ms apart (head meeting block)
-    for off, gg in ((0.0, 1.0), (.009, .55)):
-        nn = n - int(off * SR)
-        tt = T(nn)
-        imp = bp(rng.standard_normal(nn), 900, 9000) * expdec(nn, .0035) * gg
-        for f, tau, a in ((420, .16, .8), (1180, .075, .5), (2620, .035, .32), (520, .28, .3)):
-            imp += np.sin(2 * np.pi * f * tt) * expdec(nn, tau) * a * gg
-        x[int(off * SR):int(off * SR) + nn] += imp
-    bod = lp(rng.standard_normal(n), 700) * expdec(n, .09) * .35
-    x = norm(x + bod, 1.0)
-    x[:int(.002 * SR)] *= np.linspace(0, 1, int(.002 * SR))
-    return x * g
-
-
-def paper(dur=.3, g=1.0):
-    n = int(dur * SR)
-    t = T(n)
-    gate = (np.sin(2 * np.pi * rng.uniform(16, 34) * t + rng.uniform(0, 6)) > -.15).astype(float)
-    gate = lp(gate, 240)
-    x = bp(rng.standard_normal(n), 2200, 11000) * gate * expdec(n, dur * .45)
-    return fade(x * 1.3 * g, .002, .03)
-
-
-def click(sharp=1.0, g=1.0):
-    n = int(.035 * SR)
-    x = hp(rng.standard_normal(n), 3500 * sharp) * expdec(n, .004)
-    x += np.sin(2 * np.pi * 2600 * T(n)) * expdec(n, .006) * .4
-    return fade(x, .0005, .01) * g
-
-
-def servo(dur=.5, f0=180, f1=300, g=1.0):
-    n = int(dur * SR)
-    t = T(n)
-    f = np.linspace(f0, f1, n)
-    x = 2 * ((np.cumsum(f) / SR) % 1) - 1
-    x = lp(x, 1800) * (.6 + .4 * np.sin(2 * np.pi * 26 * t))
-    x += bp(rng.standard_normal(n), 600, 3000) * .18
-    e = np.sin(np.pi * np.clip(t / dur, 0, 1)) ** .7
-    return fade(x * e, .01, .03) * g
-
-
-def rotor(dur=.9, g=1.0):
-    n = int(dur * SR)
-    t = T(n)
-    am = .55 + .45 * np.sin(2 * np.pi * 17 * t)
-    x = bp(rng.standard_normal(n), 180, 1400) * am
-    x += np.sin(2 * np.pi * 74 * t) * .35
-    x += np.sin(2 * np.pi * 1180 * t) * .10 * am
-    e = np.sin(np.pi * np.clip(t / dur, 0, 1)) ** .6
-    return fade(x * e * 1.2, .02, .05) * g
-
-
-def motor(dur=1.0, f=62, g=1.0):
-    n = int(dur * SR)
-    t = T(n)
-    x = np.sin(2 * np.pi * f * t) * .6 + lp(2 * ((f * 2 * t) % 1) - 1, 500) * .35
-    x += bp(rng.standard_normal(n), 120, 900) * .25
-    x *= .7 + .3 * np.sin(2 * np.pi * 8 * t)
-    e = np.sin(np.pi * np.clip(t / dur, 0, 1)) ** .5
-    return fade(x * e, .03, .06) * g
-
-
-def sparkle(g=1.0):
-    out = np.zeros(int(1.4 * SR))
-    base = [2410, 2860, 3240, 3710, 4180, 4790, 5320, 6100]
-    for i, f in enumerate(base):
-        nn = int(.9 * SR)
-        x = np.sin(2 * np.pi * f * T(nn)) * expdec(nn, .30 + .1 * rng.random())
-        x += np.sin(2 * np.pi * f * 1.005 * T(nn)) * expdec(nn, .22) * .5
-        i0 = int((i * .028 + rng.random() * .02) * SR)
-        out[i0:i0 + nn] += x * (.9 - i * .07)
-    out += hp(rng.standard_normal(len(out)), 7000) * expdec(len(out), .12) * .18
-    return norm(out, 1.0) * g
-
-
-def pop(f=620, g=1.0):
-    n = int(.14 * SR)
-    t = T(n)
-    f2 = f * (1 + .7 * np.exp(-t * 90))
-    x = np.sin(2 * np.pi * np.cumsum(f2) / SR) * expdec(n, .035)
-    x += np.sin(2 * np.pi * f * 2.02 * T(n)) * expdec(n, .02) * .35
-    x += bp(rng.standard_normal(n), 3000, 9000) * expdec(n, .003) * .3
-    return fade(x, .0008, .01) * g
-
-
-def confirm(root=74, g=1.0):
-    out = np.zeros(int(1.0 * SR))
-    for i, m in enumerate([root, root + 7, root + 12]):
-        b = bell(midi(m), .8, .55 - i * .08)
-        i0 = int(i * .045 * SR)
-        out[i0:i0 + len(b)] += b
-    return out * g
-
-
-def flick(g=1.0):
-    n = int(.16 * SR)
-    t = T(n)
-    x = np.zeros(n)
-    for k in range(5):
-        i = int(k * .022 * SR)
-        seg = hp(rng.standard_normal(int(.03 * SR)), 3000) * expdec(int(.03 * SR), .004)
-        x[i:i + len(seg)] += seg
-    x += np.sin(2 * np.pi * 120 * t) * expdec(n, .03) * .4
-    return x * g
-
-
-def stamp(g=1.0):
-    n = int(.5 * SR)
-    t = T(n)
-    x = lp(rng.standard_normal(n), 1100) * expdec(n, .045)
-    x += np.sin(2 * np.pi * np.cumsum(90 * (1 + np.exp(-t * 40))) / SR) * expdec(n, .09) * .8
-    x += hp(rng.standard_normal(n), 2600) * expdec(n, .006) * .5
-    return fade(norm(x, 1.0) * g, .001, .04)
-
-
-def wind(dur, g=1.0):
-    n = int(dur * SR)
-    t = T(n)
-    x = bp(rng.standard_normal(n), 180, 1500)
-    x *= .6 + .4 * np.sin(2 * np.pi * .7 * t + 1.2)
-    x *= .5 + .5 * np.sin(2 * np.pi * .23 * t)
-    e = np.minimum(1, t / .4) * np.minimum(1, (dur - t) / .6)
-    return x * e * g
-
-
-def downlifter(dur=.5, g=1.0):
-    n = int(dur * SR)
-    t = T(n)
-    k = t / dur
-    nz = rng.standard_normal(n)
-    hi, mid, lo = bp(nz, 4000, 11000), bp(nz, 1200, 5200), bp(nz, 250, 1600)
-    w = k[:, None]
-    x = hi * (1 - w[0]) * 0 if False else (hi * np.clip(1 - k * 3, 0, 1)
-                                          + mid * np.clip(1 - np.abs(k - .5) * 3, 0, 1)
-                                          + lo * np.clip((k - .35) / .65, 0, 1))
-    x *= (1 - k) ** 1.6
-    return fade(x * 1.5, .01, .05) * g
-
-
-def suck(dur=.34, g=1.0):
-    n = int(dur * SR)
-    t = T(n)
-    k = t / dur
-    nz = rng.standard_normal(n)
-    a, b, c = bp(nz, 3000, 12000), bp(nz, 1400, 6000), bp(nz, 400, 2200)
-    x = (a * np.clip(1 - k * 2.4, 0, 1) + b * np.clip(1 - np.abs(k - .45) * 2.6, 0, 1)
-         + c * np.clip((k - .3) / .7, 0, 1))
-    x += np.sin(2 * np.pi * np.cumsum(900 * (1 / (1 + 4 * k))) / SR) * .25 * (1 - k)
-    return fade(x * (k ** .6) * 1.5, .004, .02) * g
-
-
-def reverse_swell(src, dur=.55, g=1.0):
-    """play an impact backwards, swelling into the hit. the single most
-    'cinematic' trick there is - it tells the ear something is coming."""
-    n = int(dur * SR)
-    tail = src[:n][::-1].copy()
-    k = np.linspace(0, 1, len(tail)) ** 2.2
-    x = tail * k
-    x = fade(x, .01, .004)
-    return norm(x, 1.0) * g
-
-
-def braam(ms=(38, 45, 50), dur=1.5, g=1.0):
-    """detuned brass-ish cluster, slow swell then hard cut - trailer hit."""
-    n = int(dur * SR)
-    t = T(n)
-    x = np.zeros(n)
-    for m in ms:
-        for dd in (-.011, -.004, .003, .009):
-            f = midi(m) * (1 + dd)
-            ph = (f * t) % 1
-            x += (2 * ph - 1) * (.8 + .2 * np.sin(2 * np.pi * 5.5 * t + m))
-    x = lp(x / (len(ms) * 4), 900)
-    x += np.sin(2 * np.pi * 48 * t) * .5
-    att = np.minimum(1, t / .07) ** 1.5
-    sus = np.exp(-t * 1.1)
-    rel = np.minimum(1, (dur - t) / .28)
-    return fade(x * att * sus * rel * .9, .01, .02) * g
-
-
-def tick_clock(dur, rate=2.0, g=1.0):
-    """metallic clock tick for tension sections"""
-    n = int(dur * SR)
-    out = np.zeros(n)
-    step = BEAT / rate
-    tt = 0.0
-    k = 0
-    while tt < dur - .02:
-        i = int(tt * SR)
-        nn = int(.06 * SR)
-        x = (np.sin(2 * np.pi * 2100 * T(nn)) * expdec(nn, .012)
-             + np.sin(2 * np.pi * 3300 * T(nn)) * expdec(nn, .007) * .6
-             + hp(rng.standard_normal(nn), 5000) * expdec(nn, .002) * .4)
-        x *= .9 if k % 2 else 1.0
-        out[i:i + nn] += x[:max(0, min(nn, n - i))]
-        tt += step
-        k += 1
-    return out * g
-
-
-# ------------------------------------------------------------------ score
-CH = {
-    'Dm': (62, (62, 65, 69, 74)), 'Bb': (58, (58, 62, 65, 70)), 'F': (65, (65, 69, 72, 77)),
-    'C': (60, (60, 64, 67, 72)), 'Gm': (55, (55, 58, 62, 67)), 'A': (57, (57, 61, 64, 69)),
-    'D': (62, (62, 66, 69, 74)), 'Am': (57, (57, 60, 64, 69)),
-}
-
-MOTIF = [0, 2, 3, 2]          # scale-degree offsets inside the chord
-
-
-def harmony(t0, t1, prog, level=.30, padcut=1300, padlevel=.5):
+def kick_duck(t0, t1):
+    """returns a gain curve that dips on every kick in [t0,t1]"""
+    g = np.ones(N, np.float32)
     t = t0
-    i = 0
-    while t < t1 - .02:
-        name = prog[i % len(prog)]
-        dur = min(8 * BEAT, t1 - t)
-        root, notes = CH[name]
-        place_m(MUS, pad(notes, dur + .35, a=.5, d=.7, cut=padcut), t, level * padlevel)
+    while t < t1 - .1:
+        for b in (0, BEAT * 2, BEAT * 4, BEAT * 6):
+            i = int((t + b) * SR)
+            n = int(.22 * SR)
+            if i + n < N:
+                g[i:i + n] = np.minimum(g[i:i + n], np.linspace(.42, 1, n))
         t += 8 * BEAT
-        i += 1
+    return g
 
 
-def bassline(t0, t1, prog, level=.42, rate=.5, octave=-24):
-    t = t0
+def pulse_tick(f=1800, dur=.12):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    body = np.sin(2 * np.pi * 320 * t) * np.exp(-t * 55) * .5
+    click = bp(rng.standard_normal(n)[:, None], f * .6, min(f * 1.7, 15000))[:, 0] * np.exp(-t * 90)
+    return body + click * .9
+
+
+def build_pulse(t0, t1):
+    """a 16th-note pulse with a filter that opens across the whole reel.
+    This is the hypnotic spine: it never stops, it only breathes."""
+    out = np.zeros((int((t1 - t0) * SR) + SR, 2), np.float32)
+    step = BEAT / 4
     k = 0
-    while t < t1 - .05:
-        name = prog[int((t - t0) / (8 * BEAT)) % len(prog)]
-        root = CH[name][0]
-        note = root + octave + (12 if k % 8 == 7 else 0)
-        place_m(MUS, bass(midi(note), BEAT * rate * .92, .4), t, level)
-        place_m(SUB, bass(midi(note - 12), BEAT * rate * .9, .1), t, level * .55)
-        t += BEAT * rate
+    while t0 + k * step < t1:
+        t = t0 + k * step
+        u = (t - t0) / (t1 - t0)
+        f = 900 + 2600 * (u ** 1.4)
+        g = .30 + .70 * (u ** .8)
+        if k % 4 == 0:
+            g *= 1.45
+        x = pulse_tick(f) * g
+        i = int((t - t0) * SR)
+        # ping-pong across the stereo field, 16ths alternating, and drift the
+        # centre slowly so it never sits still
+        p = .55 * np.sin(2 * np.pi * (t - t0) / 7.3) + (.42 if k % 2 else -.42)
+        gl, gr = pan_gain(np.clip(p, -.95, .95))
+        out[i:i + len(x), 0] += x * gl
+        out[i:i + len(x), 1] += x * gr
         k += 1
+    return out
 
 
-def arp(t0, t1, prog, level=.16, rate=.25, octv=1, bright=.55):
-    t = t0
-    k = 0
-    while t < t1 - .03:
-        name = prog[int((t - t0) / (8 * BEAT)) % len(prog)]
-        notes = CH[name][1]
-        m = notes[MOTIF[k % len(MOTIF)] if k % 8 < 4 else (3 - k % 4)] + 12 * octv
-        place_m(MUS, pluck(midi(m), .34, bright), t, level)
-        t += BEAT * rate
-        k += 1
+# ------------------------------------------------------------------ arrangement
+L = lambda x: print(' ', x)
 
-
-def melody(t0, t1, prog, level=.20, rate=1.0, octv=1):
-    """the four-note motif on marimba - the thing that makes it feel scored"""
-    t = t0
-    k = 0
-    while t < t1 - .05:
-        name = prog[int((t - t0) / (8 * BEAT)) % len(prog)]
-        notes = CH[name][1]
-        m = notes[MOTIF[k % len(MOTIF)]] + 12 * octv
-        place_m(MUS, marimba(midi(m), .8), t, level)
-        t += BEAT * rate
-        k += 1
-
-
-def groove(t0, t1, level=1.0, four=True, hats16=True, openhat=True, snr=True, tom_fill=False):
-    t = t0
-    while t < t1 - .02:
-        kicks = [0, BEAT * 2, BEAT * 4, BEAT * 6] if four else [0, BEAT * 3, BEAT * 4]
-        for kt in kicks:
-            if t + kt < t1:
-                place_m(MUS, kick(), t + kt, .82 * level)
-        if snr:
-            for s in (BEAT * 2, BEAT * 6):
-                if t + s < t1:
-                    place(SFX, snare(), t + s, .30 * level, .06)
-                    place(SFX, clap(), t + s, .16 * level, -.10)
-        step = BEAT / 2 if hats16 else BEAT
-        k = 0
-        tt = t
-        while tt < t1:
-            # kick locks the transient, hats stay out of its way
-            if (tt - t) % (BEAT * 4) > .02:
-                place(SFX, hat(False), tt, (.065 if k % 2 else .095) * level, .22 if k % 2 else -.18)
-            tt += step
-            k += 1
-        if openhat and t + BEAT * 7 < t1:
-            place(SFX, hat(True), t + BEAT * 7, .075 * level, .12)
-        t += 8 * BEAT
-    if tom_fill:
-        for i, m in enumerate([57, 55, 52, 50]):
-            place(SFX, tom(midi(m), .5), t1 - .34 + i * .085, .34, .3 - i * .18)
-
-
-# ---- 1 hook: sparse, curious, mostly space and motif
-harmony(0, SH['sirf-jawab'] + .3, ['Dm', 'Bb'], .30, 1100, .55)
-melody(0, SH['sirf-jawab'], ['Dm', 'Bb'], .26, 1.0)
-place_m(MUS, bass(midi(38), 2.0, .15), 0, .30)
-place_m(SUB, subdrop(70, 40, .8, .5), .02, .45)
-place(SFX, riser(.42, .30), .01, 1, 0)
-place(SFX, hit_big(.95, .9), EV['sign_land'], 1, .08)
-place(SFX, hit_mid(.45), EV['sign_land'], .35, -.2)
-for i in range(3):                                    # the sign's arrows snapping in
-    place(SFX, wood_knock := click(1.4, .55), .10 + i * .09, 1, -.3 + i * .3)
-place(SFX, pop(680, .5), EV['ai_se'], 1, .38)
-place(SFX, sparkle(.22), EV['ai_se'] + .01, 1, .38)
-place(SFX, whoosh(.3, .5), EV['q_marks'] - .04, 1, -.4)
+L('1 hook')
+put(MUS, pad(CH['Dm'][1], 2.6, a=.9, cut=1000), 0, .22)
+put(MUS, pad(CH['Bb'][1], 2.4, a=.9, cut=1000), 1.9, .20)
+put(MUS, sub_note(midi(38), 2.2), 0, .18)
+for i, m in enumerate([74, 77, 81, 77]):
+    put(MUS, marimba(midi(m))[:, None] * np.array([[.6, 1.0]]), .18 + i * .5, .10)
+put_fx(riser(.5, 'synth'), .02, .30, .1, .2)
+put_fx(swell(.5), EV['sign_land'] - .5, .55, .0, .35)
+put_fx(hit(.95, 1.0, .8, .5), EV['sign_land'], .92, .06, .30)
 for i in range(3):
-    place(SFX, pop(520 + i * 90, .42), EV['q_marks'] + i * .12, 1, -.45 + i * .06)
+    put_fx(tick(0), .10 + i * .09, .5, -.35 + i * .35, .1)
+put_fx(ping(.5), EV['ai_se'], .5, .38, .35)
+put_fx(glass(.6), EV['ai_se'] + .02, .45, .38, .25)
+put_fx(whoosh(rev=False), EV['q_marks'] - .30, .35, -.45, .05)
+for i in range(3):
+    put_fx(glass(.5), EV['q_marks'] + i * .12, .35, -.5 + i * .07, .2)
 
-# ---- 2 answer: playful, ticking, close-mic'd
-harmony(SH['sirf-jawab'], SH['khud-kaam'] + .1, ['Bb', 'F', 'C'], .26, 1500, .5)
-bassline(SH['sirf-jawab'], SH['khud-kaam'], ['Bb', 'F'], .40, .5)
-arp(SH['sirf-jawab'], SH['khud-kaam'], ['Bb', 'F'], .15, .25, 1, .55)
-groove(SH['sirf-jawab'], SH['khud-kaam'], .45, four=False, hats16=False, openhat=False)
-place(SFX, downlifter(.42, .55), SH['sirf-jawab'] - .16, 1, .1)
-place(SFX, pop(760, .5), EV['ask'] - .02, 1, -.45)
-place(SFX, pop(880, .55), EV['answer'] - .02, 1, .30)
+# lifter pads through the two places where the voice stops and nothing else
+# happens - a dead room in the middle of a reel reads as a mistake
+put(MUS, pad(CH['F'][1], 1.5, a=.25, cut=1500), 4.85, .17)
+put(MUS, pad(CH['Gm'][1], 2.0, a=.3, cut=1200), 7.05, .16)
+
+L('2 answer')
+put(MUS, pad(CH['Bb'][1], 2.6, a=.35, cut=1500), SH['sirf-jawab'], .20)
+put(MUS, pad(CH['F'][1], 2.4, a=.35, cut=1500), 3.85, .20)
+put(MUS, pad(CH['C'][1], 1.4, a=.35, cut=1500), 4.7, .18)
+for k, m in enumerate([62, 65, 69, 72, 69, 65, 62, 65]):
+    put(MUS, marimba(midi(m + 12))[:, None] * np.array([[.45, 1.0]]), SH['sirf-jawab'] + .1 + k * BEAT * .5, .085)
+put_fx(whoosh(), SH['sirf-jawab'] - .3, .40, -.1, .05)
+put_fx(glass(.55), EV['ask'] - .01, .45, -.45, .25)
+put_fx(glass(.6), EV['answer'] - .01, .5, .32, .25)
 for x in EV['answer_lines']:
-    place(SFX, click(1.6, .55), x, 1, .28)
-    place(SFX, paper(.16, .3), x + .01, 1, .26)
-place(SFX, confirm(79, .55), EV['answer_ok'], 1, .28)
-place(SFX, sparkle(.20), EV['answer_ok'] + .02, 1, .30)
+    put_fx(tick(2), x, .30, .3, .08)
+put_fx(chime(.55), EV['answer_ok'], .55, .32, .30)
+put_fx(ping(.35), EV['answer_ok'] + .03, .30, .34, .3)
 
-# ---- 3 work itself: tight and productive
-harmony(SH['khud-kaam'], SH['gartner-board'], ['F'], .28, 1700, .45)
-bassline(SH['khud-kaam'], SH['gartner-board'], ['F'], .38, .5)
-arp(SH['khud-kaam'], SH['gartner-board'], ['F'], .17, .25, 1, .6)
-groove(SH['khud-kaam'], SH['gartner-board'], .55, four=False, hats16=True, openhat=False)
-place(SFX, whoosh(.3, .6), SH['khud-kaam'] - .2, 1, .05)
+L('3 work')
+put(MUS, pad(CH['F'][1], 1.3, a=.2, cut=1700), SH['khud-kaam'], .22)
+for k, m in enumerate([77, 81, 84, 81]):
+    put(MUS, marimba(midi(m)), SH['khud-kaam'] + .05 + k * BEAT * .5, .10)
+put_fx(whoosh(), SH['khud-kaam'] - .28, .38, .1, .05)
 for i, x in enumerate(EV['ticks']):
-    place(SFX, click(1.2, .7), x, 1, .1)
-    place(SFX, pop(760 + i * 80, .35), x + .02, 1, .14)
-    place(SFX, paper(.18, .32), x + .04, 1, -.15)
+    put_fx(tick(0), x, .34, .15, .06)
+    put_fx(glass(.4), x + .02, .26, .18, .2)
 
-# ---- 4 Gartner: the floor drops out, tension only
-harmony(SH['gartner-board'], SH['forty-percent'] + .2, ['Dm', 'Bb', 'Gm'], .34, 900, .85)
-melody(SH['gartner-board'], SH['forty-percent'], ['Dm', 'Bb'], .18, 2.0)
-place_m(SUB, np.sin(2 * np.pi * 43 * T(int(2.4 * SR))) * expdec(int(2.4 * SR), 1.6), SH['gartner-board'], .30)
-place(SFX, riser(.6, .32), SH['gartner-board'] - .55, 1, .0)
-place(SFX, hit_mid(.55), SH['gartner-board'], .55, .0)
-place(SFX, pop(600, .5), EV['gartner'], 1, .12)
-place(SFX, click(1.3, .5), EV['gartner'] + .02, 1, -.1)
-place(SFX, stamp(.5), EV['cal'] - .01, 1, .10)      # the calendar slamming onto the board
-place(SFX, paper(.22, .35), EV['cal'] + .03, 1, .12)
+L('4 gartner')
+put(MUS, pad(CH['Dm'][1], 2.6, a=.5, cut=900), SH['gartner-board'], .26)
+put(MUS, pad(CH['Bb'][1], 2.4, a=.5, cut=900), 8.0 - .2, .22)
+put(MUS, sub_note(midi(38), 2.6), SH['gartner-board'], .30)
+put(MUS, DRONE_LOW[:int(2.6 * SR)] * .5, SH['gartner-board'], .30)
+put(MUS, pad(CH['Dm'][1], 1.6, a=.2, cut=1400), 10.2, .20)
+put(MUS, pad(CH['Gm'][1], 1.6, a=.2, cut=1400), 11.4, .19)
+put_fx(riser(.7, 'strings'), SH['gartner-board'] - .72, .34, 0, .2)
+put_fx(boom_s(.8), SH['gartner-board'], .55, .0, .25)
+put_fx(glass(.5), EV['gartner'], .35, .1, .2)
+put_fx(fade(np.pad(BASS808[:int(.5 * SR)], ((0, int(.4 * SR)), (0, 0))), .001, .2), EV['cal'], .40, .1, .1)
+put_fx(tick(1), EV['cal'] + .01, .40, .12, .1)
 
-# ---- 5 forty percent: the biggest section
-harmony(SH['forty-percent'], SH['screen-se-bahar'] + .2, ['Gm', 'A', 'Dm', 'Bb'], .36, 1200, .9)
-bassline(SH['forty-percent'], SH['screen-se-bahar'], ['Gm', 'A'], .46, .5)
-arp(SH['forty-percent'], SH['screen-se-bahar'], ['Gm', 'A'], .18, .25, 1, .65)
-groove(SH['forty-percent'], SH['screen-se-bahar'], 1.0, four=True, hats16=True, openhat=True, tom_fill=True)
-place(SFX, riser(.5, .42), EV['count'] - .5, 1, 0)
-place(SFX, hit_big(1.0, 1.1), EV['count'], 1, .05)
-place(SFX, subdrop(110, 32, 1.6, .55), EV['count'], 1, 0)
-for i in range(9):                                     # the percentage counting up
-    place(SFX, click(1.9, .30), EV['count'] + i * .058, 1, -.1 + i * .03)
-for i, x in enumerate(EV['off']):                      # each cancelled agent dying
-    place(SFX, powerdown(.46, .58), x, 1, -.45 + i * .30)
-    place(SFX, flick(.30), x + .01, 1, -.45 + i * .30)
-    place(SFX, hit_mid(.24), x + .05, 1, -.45 + i * .30)
-place(SFX, bell(midi(88), 1.2, .42), EV['plus'], 1, .3)
-place(SFX, sparkle(.26), EV['plus'] + .02, 1, .3)
-place(SFX, flick(.4), EV['flick'], 1, -.2)
+L('5 forty percent')
+put(MUS, pad(CH['Gm'][1], 2.4, a=.2, cut=1200), SH['forty-percent'], .24)
+put(MUS, pad(CH['A'][1], 2.4, a=.2, cut=1200), SH['forty-percent'] + 8 * BEAT, .24)
+put(MUS, pad(CH['Dm'][1], 2.2, a=.2, cut=1200), SH['forty-percent'] + 16 * BEAT, .24)
+put(MUS, pad(CH['Bb'][1], 1.4, a=.2, cut=1200), SH['forty-percent'] + 24 * BEAT, .24)
+t = SH['forty-percent']
+k = 0
+while t < SH['screen-se-bahar']:
+    for b in (0, BEAT * 2, BEAT * 4, BEAT * 6):
+        put(MUS, kick()[:, None] * np.array([[.7, 1.0]]), t + b, .30)
+    for b in (BEAT * 2, BEAT * 6):
+        put(MUS, snare()[:, None] * np.array([[.8, 1.0]]), t + b, .13)
+    for b in range(16):
+        put(MUS, hat(False)[:, None] * np.array([[.6, 1.0]]), t + b * BEAT * .5,
+            .030 if b % 2 else .045)
+    put(MUS, hat(True)[:, None] * np.array([[.7, 1.0]]), t + BEAT * 7, .040)
+    t += 8 * BEAT
+for i in range(5):
+    put(MUS, sub_note(midi(43), BEAT * .9), SH['forty-percent'] + i * BEAT, .26)
+put_fx(riser(.6, 'strings'), EV['count'] - .62, .40, 0, .2)
+put_fx(swell(.6), EV['count'] - .6, .40, 0, .35)
+put_fx(hit(1.0, 1.0, 1.0, .8), EV['count'], .95, .05, .30)
+for i in range(10):
+    put_fx(tick(0), EV['count'] + i * .055, .16 + .02 * i, -.15 + i * .03, .03)
+for i, x in enumerate(EV['off']):
+    p = -.5 + i * .32
+    put_fx(FORCE, x, .30, p, .20)
+    put_fx(tick(1), x + .005, .26, p, .05)
+put_fx(chime(.5), EV['plus'], .45, .3, .3)
+put_fx(ping(.3), EV['plus'] + .03, .26, .3, .3)
 
-# ---- 6 out of the screen: suck, pop, land
-harmony(SH['screen-se-bahar'], SH['robots-drones-cars'] + .2, ['Bb', 'F', 'C'], .30, 1500, .6)
-bassline(SH['screen-se-bahar'], SH['robots-drones-cars'], ['Bb', 'F'], .42, .5)
-arp(SH['screen-se-bahar'], SH['robots-drones-cars'], ['Bb', 'F'], .17, .25, 1, .6)
-groove(SH['screen-se-bahar'] + .2, SH['robots-drones-cars'], .6, four=False, hats16=True, openhat=True)
-place(SFX, whoosh(.4, .7), SH['screen-se-bahar'] - .2, 1, .0)
-place(SFX, suck(.36, .85), EV['bot_out'] - .02, 1, .3)
-place(SFX, riser(.55, .30), EV['bot_out'] - .58, 1, .2)
-place(SFX, hit_big(.7, .8), EV['land'], 1, .35)
-place(SFX, whoosh(.45, .5, False), EV['land'] + .02, 1, .2)
+L('6 out of screen')
+put(MUS, pad(CH['Bb'][1], 2.2, a=.25, cut=1500), SH['screen-se-bahar'], .22)
+put(MUS, pad(CH['F'][1], 2.4, a=.25, cut=1500), SH['screen-se-bahar'] + 1.6, .22)
+for k, m in enumerate([65, 69, 72, 77, 72, 69, 65, 69]):
+    put(MUS, marimba(midi(m + 12))[:, None] * np.array([[.5, 1.0]]), SH['screen-se-bahar'] + .1 + k * BEAT * .5, .085)
+put_fx(whoosh(1.2), SH['screen-se-bahar'] - .4, .45, 0, .1)
+put_fx(riser(.6, 'synth'), EV['bot_out'] - .62, .34, .25, .2)
+put_fx(GLITCH, EV['bot_out'] - .1, .55, .30, .25)
+put_fx(hit(.65, .7, .6, .4, .5), EV['land'], .70, .35, .25)
+put_fx(ping(.35), EV['land'] + .06, .26, .35, .3)
 
-# ---- 7 street: mechanical, panned left to right across the frame
-harmony(SH['robots-drones-cars'], SH['abhi-door'] + .1, ['F', 'C'], .28, 1600, .5)
-bassline(SH['robots-drones-cars'], SH['abhi-door'], ['F', 'C'], .44, .25)
-arp(SH['robots-drones-cars'], SH['abhi-door'], ['F', 'C'], .15, .25, 1, .55)
-groove(SH['robots-drones-cars'], SH['abhi-door'], .85, four=True, hats16=True, openhat=True)
-place(SFX, whoosh(.3, .6), SH['robots-drones-cars'] - .18, 1, -.3)
-place(SFX, motor(1.0, 58, .55), EV['rover'], 1, -.6)      # rover crosses left -> centre
-place(SFX, servo(.45, 150, 280, .5), EV['rover'], 1, -.2)
-place(SFX, rotor(1.0, .55), EV['drone'] - .1, 1, .55)     # drone overhead, right
-place(SFX, whoosh(.5, .45), EV['drone'] + .1, 1, .5)
-place(SFX, motor(1.1, 74, .5), EV['car'] - .1, 1, .45)    # car sweeps in from the right
-place(SFX, whoosh(.55, .55, up=False), EV['car'] + .1, 1, .35)
-place(SFX, pop(330, .32), EV['car'] + .18, 1, .4)
-place(SFX, pop(415, .28), EV['car'] + .28, 1, .4)
+L('7 street')
+put(MUS, pad(CH['F'][1], 1.3, a=.2, cut=1600), SH['robots-drones-cars'], .22)
+put(MUS, pad(CH['C'][1], 1.3, a=.2, cut=1600), SH['robots-drones-cars'] + 1.2, .22)
+t = SH['robots-drones-cars']
+while t < SH['abhi-door']:
+    for b in (0, BEAT * 2, BEAT * 4, BEAT * 6):
+        put(MUS, kick()[:, None] * np.array([[.7, 1.0]]), t + b, .26)
+    for b in (BEAT * 2, BEAT * 6):
+        put(MUS, snare()[:, None] * np.array([[.8, 1.0]]), t + b, .12)
+    for b in range(16):
+        put(MUS, hat(False)[:, None] * np.array([[.6, 1.0]]), t + b * BEAT * .5, .028 if b % 2 else .04)
+    t += 8 * BEAT
+put_fx(whoosh(), SH['robots-drones-cars'] - .3, .40, -.2, .05)
+put(MUS, ENGINE[:int(.9 * SR)] * .5, EV['rover'], .26, -.55)
+put_fx(tick(1), EV['rover'] + .02, .24, -.5, .05)
+put_fx(GLITCH[:int(.9 * SR)], EV['drone'] - .05, .30, .55, .15)
+put_fx(whoosh(.6), EV['drone'] + .05, .30, .55, .05)
+put_fx(boom_s(1.3)[:int(.6 * SR)], EV['car'] + .05, .35, .45)
+put_fx(glass(.4), EV['car'] + .22, .26, .42, .2)
+put_fx(glass(.35), EV['car'] + .32, .22, .42, .2)
 
-# ---- 8 still far away: strip to almost nothing, wide and airy
-harmony(SH['abhi-door'], SH['qanoon'] + .1, ['Dm', 'Bb'], .24, 900, .7)
-for k in range(5):
-    place_m(MUS, bell(midi([86, 84, 81, 79, 77][k]), 1.5, .30), SH['abhi-door'] + k * BEAT * 2, 1)
-place(SFX, wind(2.2, .35), SH['abhi-door'], 1, 0)
-place(SFX, whoosh(.4, .45, up=False), SH['abhi-door'] - .18, 1, .2)
-place(SFX, riser(.7, .16), EV['zoom'] - .62, 1, .1)
-place(SFX, sparkle(.18), EV['zoom'], 1, .35)
+L('8 still far')
+put(MUS, pad(CH['Dm'][1], 2.4, a=.8, cut=900), SH['abhi-door'], .20)
+put(MUS, pad(CH['Bb'][1], 2.2, a=.8, cut=900), SH['abhi-door'] + 1.3, .18)
+put(MUS, WIND[:int(2.2 * SR)] * .5, SH['abhi-door'], .26)
+put(MUS, pad(CH['F'][1], 2.2, a=.5, cut=1100), SH['abhi-door'] + .1, .18)
+put(MUS, pad(CH['Dm'][1], 2.0, a=.5, cut=1100), SH['abhi-door'] + 1.5, .16)
+for k, m in enumerate([86, 84, 81, 79]):
+    put(MUS, bells([m], 1.6)[:, None] * np.array([[.6, 1.0]]), SH['abhi-door'] + .1 + k * BEAT, .10)
+put_fx(whoosh(1.4, rev=True), SH['abhi-door'] - .35, .30, .2, .15)
+put_fx(riser(.7, 'synth'), EV['zoom'] - .72, .18, .1, .25)
+put_fx(ping(.4), EV['zoom'], .30, .35, .35)
 
-# ---- 9 law: ceremonial, low toms, then the gavel
-harmony(SH['qanoon'], SH['qanoon'] + 2.9, ['Dm', 'Bb', 'Gm', 'A'], .32, 1000, .95)
-for k in range(6):
-    place(SFX, tom(midi([45, 45, 48, 43, 45, 45][k]), .7), SH['qanoon'] + k * BEAT * 2, .40, -.25 + .1 * k)
-place(SFX, whoosh(.4, .55), SH['qanoon'] - .25, 1, .0)
-place(SFX, riser(.85, .34), EV['gavel'] - .85, 1, .12)
-place(SFX, gavel(1.05), EV['gavel'], 1, .12)
-place(SFX, subdrop(90, 36, 1.1, .55), EV['gavel'] + .01, 1, .05)
-harmony(SH['qanoon'] + 3.1, SH['nigrani'] + .1, ['F', 'C'], .28, 1500, .55)
-arp(SH['qanoon'] + 3.1, SH['nigrani'], ['F', 'C'], .16, .25, 1, .6)
-place(SFX, stamp(.42), EV['cal2'] - .01, 1, .22)
-place(SFX, confirm(81, .40), EV['cal2'] + .03, 1, .22)
-place(SFX, sparkle(.34), EV['flag'], 1, .30)
-place(SFX, whoosh(.32, .4), EV['flag'] - .1, 1, .3)
-place(SFX, stamp(.5), EV['cert'], 1, .12)
-place(SFX, pop(900, .35), EV['cert'] + .04, 1, .12)
+L('9 law')
+put(MUS, pad(CH['Dm'][1], 2.2, a=.4, cut=950), SH['qanoon'], .26)
+put(MUS, pad(CH['Bb'][1], 2.2, a=.4, cut=950), SH['qanoon'] + 1.4, .24)
+put(MUS, pad(CH['Gm'][1], 2.2, a=.4, cut=950), SH['qanoon'] + 2.8, .24)
+for k in range(3):
+    put(MUS, sub_note(midi(50 - k * 2), .5), SH['qanoon'] + .2 + k * BEAT * 2, .24)
+put_fx(whoosh(), SH['qanoon'] - .3, .45, 0, .1)
+put_fx(riser(.95, 'strings'), EV['gavel'] - .98, .38, .15, .25)
+put_fx(swell(.7), EV['gavel'] - .7, .42, .12, .35)
+put_fx(hit_custom := hit(.9, .7, .9, 1.0, .7), EV['gavel'], 1.0, .12, .35)
+put_fx(METAL[0], EV['gavel'], .55, .12, .30)
+put_fx(BASSBOOM[:int(1.1 * SR)], EV['gavel'] + .01, .30, .05, .2)
+put(MUS, pad(CH['F'][1], 2.0, a=.3, cut=1500), SH['qanoon'] + 3.1, .22)
+put(MUS, pad(CH['C'][1], 2.2, a=.3, cut=1500), SH['qanoon'] + 4.6, .22)
+for k, m in enumerate([65, 69, 72, 77, 72, 69, 65, 69]):
+    put(MUS, marimba(midi(m + 12))[:, None] * np.array([[.5, 1.0]]), SH['qanoon'] + 3.2 + k * BEAT * .5, .08)
+put_fx(tick(2), EV['cal2'] - .02, .40, .22, .1)
+put_fx(chime(.45), EV['cal2'] + .02, .40, .22, .3)
+put_fx(ping(.4), EV['flag'], .34, .3, .35)
+put_fx(whoosh(.5), EV['flag'] - .3, .30, .3, .05)
+put_fx(tick(1), EV['cert'], .40, .12, .1)
 
-# ---- 10 oversight: resolve, biggest and warmest
-harmony(SH['nigrani'], VO_END + .2, ['Bb', 'F', 'C', 'D'], .34, 1400, .95)
-bassline(SH['nigrani'] + .1, VO_END, ['Bb', 'F', 'C'], .44, .5)
-arp(SH['nigrani'] + .2, VO_END, ['Bb', 'F', 'C'], .18, .25, 1, .65)
-melody(SH['nigrani'] + .5, VO_END, ['Bb', 'F', 'C'], .20, 1.0)
-groove(SH['nigrani'] + .1, VO_END, .85, four=True, hats16=True, openhat=True)
-place(SFX, whoosh(.4, .55), SH['nigrani'] - .22, 1, 0)
-place(SFX, servo(.5, 120, 210, .35), EV['ai_kaam'], 1, -.3)
-place(SFX, pop(560, .4), EV['ai_kaam'] + .05, 1, -.28)
-place(SFX, riser(.45, .3), EV['nigrani'] - .45, 1, .2)
-place(SFX, hit_mid(.5), EV['nigrani'], .6, .2)
-place(SFX, click(1.1, .85), EV['press'], 1, .35)       # the button: click, thunk, confirm
-place(SFX, hit_mid(.55), EV['press'] + .015, .8, .35)
-place(SFX, subdrop(120, 50, .55, .40), EV['press'] + .02, 1, .2)
-place(SFX, confirm(84, .62), EV['press'] + .06, 1, .3)
-place(SFX, riser(.9, .40), EV['end'] - .9, 1, 0)
-place(SFX, stab([62, 66, 69, 74], .9, 3800), VO_END - .03, .55)   # final chord stab
-place(SFX, hit_big(.95, 1.2), EV['end'], 1, .05)
-place(SFX, sparkle(.42), EV['end'] + .02, 1, .2)
-place(SFX, confirm(86, .45), EV['end'] + .05, 1, .15)
+L('10 oversight')
+put(MUS, pad(CH['Bb'][1], 3.2, a=.4, cut=1300), SH['nigrani'], .26)
+put(MUS, pad(CH['F'][1], 2.6, a=.4, cut=1300), SH['nigrani'] + 2.0, .25)
+put(MUS, pad(CH['C'][1], 2.2, a=.4, cut=1300), SH['nigrani'] + 3.6, .24)
+put(MUS, pad(CH['D'][1], 2.6, a=.4, cut=1300), SH['nigrani'] + 4.9, .24)
+t = SH['nigrani']
+while t < VO_END:
+    for b in (0, BEAT * 2, BEAT * 4, BEAT * 6):
+        put(MUS, kick()[:, None] * np.array([[.7, 1.0]]), t + b, .24)
+    for b in (BEAT * 2, BEAT * 6):
+        put(MUS, snare()[:, None] * np.array([[.8, 1.0]]), t + b, .11)
+    for b in range(16):
+        put(MUS, hat(False)[:, None] * np.array([[.6, 1.0]]), t + b * BEAT * .5, .026 if b % 2 else .038)
+    for b in (0, BEAT * 4):
+        put(MUS, sub_note(midi(34), BEAT * 1.6), t + b, .26)
+    t += 8 * BEAT
+for k, m in enumerate([74, 77, 81, 84, 81, 77]):
+    put(MUS, marimba(midi(m)), SH['nigrani'] + .3 + k * BEAT, .085)
+put_fx(whoosh(), SH['nigrani'] - .3, .45, 0, .1)
+put_fx(glass(.4), EV['ai_kaam'] + .04, .26, -.3, .2)
+put_fx(riser(.5, 'synth'), EV['nigrani'] - .5, .26, .2, .2)
+put_fx(tick(1), EV['press'], .55, .35, .1)
+put_fx(boom_s(1.4)[:int(.5 * SR)], EV['press'] + .01, .45, .3, .2)
+put_fx(chime(.5), EV['press'] + .05, .40, .3, .35)
+put_fx(riser(1.0, 'strings'), EV['end'] - 1.0, .40, 0, .25)
+put_fx(swell(.8), EV['end'] - .8, .45, 0, .4)
+put_fx(hit(1.0, .9, .9, .6, .8), EV['end'], .95, .05, .35)
+put_fx(chime(.45), EV['end'] + .08, .45, .15, .4)
+put_fx(ping(.4), EV['end'] + .1, .30, .2, .35)
 
-# ------------------------------------------------------------------ space
-# a SHORT room, built twice with independent noise so L/R are decorrelated
-# (decorrelation gives width; a delayed copy of the same channel gives a comb
-#  filter, which is what read as "echo" before). the voice never touches it.
-def make_ir(ms=210, decay=26, seed=0):
-    r = np.random.default_rng(seed)
-    n = int(ms / 1000 * SR)
-    t = T(n)
-    x = r.standard_normal(n) * np.exp(-t * decay)
-    # early reflections keep it a room rather than a plate
-    for d, a in ((.007, .6), (.013, .45), (.019, .35), (.027, .28), (.034, .2)):
-        i = int(d * SR)
-        if i < n:
-            x[i] += a * np.sign(r.standard_normal()) * np.max(np.abs(x[i:i + 24])) if i + 24 < n else 0
-    x = lp(x, 5600)
-    x = hp(x, 220)
-    return x / np.max(np.abs(x))
+# every designed hit gets the same accent in the score, an octave down and with
+# a pad bloom. this is what makes a boom feel composed into the reel.
+def accent(at, note, size=1.0, dur=1.5):
+    put(MUS, sub_note(midi(note), dur) * size, at, .55 * size)
+    put(MUS, pad(CH['Dm'][1] if note < 60 else CH['F'][1], dur, a=.05, d=.5, cut=1600),
+        at, .26 * size)
 
 
-irL, irR = make_ir(210, 27, 3), make_ir(210, 27, 4)
-roomL = signal.fftconvolve(MUS, irL)[:N]
-roomR = signal.fftconvolve(MUS, irR)[:N]
-roomGain = .085
+for _at, _n, _z in [(EV['sign_land'], 38, .8), (EV['gartner'], 36, .6), (EV['count'], 38, 1.0),
+                    (EV['gavel'], 36, .9), (EV['land'], 33, .5), (EV['press'], 38, .8),
+                    (EV['end'], 38, 1.0)]:
+    accent(_at, _n, _z)
 
-# a single short filtered slap for the biggest impacts only (60 ms, quiet) -
-# it reads as the room answering the hit, not as a repeat
-slap = np.zeros((N, 2))
-sd = int(.062 * SR)
-slap[sd:, 0] = bp(SFX[:-sd, 1], 600, 4200) * .13
-slap[sd:, 1] = bp(SFX[:-sd, 0], 600, 4200) * .13
+# pre-hit headroom: the score and the spine take a short step down before every
+# designed hit. this is the 'inhale before the punch' that makes trailers feel
+# inevitable. impacts themselves are left completely alone.
+_HITS = [EV[k] for k in ('sign_land', 'gartner', 'count', 'gavel', 'land', 'press', 'end')]
+_duck_hit = np.ones(N, np.float32)
+for _h in _HITS:
+    _i = int(_h * SR)
+    _n = int(.16 * SR)
+    _a = int(.10 * SR)
+    _duck_hit[max(0, _i - _n):_i] = np.minimum(
+        _duck_hit[max(0, _i - _n):_i],
+        np.concatenate([np.linspace(1, .42, _n - _a), np.linspace(.42, .62, _a)]))
+_m = np.ones(int(.18 * SR), np.float32)
+_duck_hit = np.convolve(_duck_hit, _m / _m.sum(), 'same')
+MUS *= _duck_hit[:, None]
 
-# ------------------------------------------------------------------ mix
-vo, vsr = sf.read('audio/vo.wav')
+# the spine: from just after the first hit to the final hit
+PULSE = build_pulse(SH['sirf-jawab'], EV['press'])
+MUS[:len(PULSE)] += PULSE * .34
+
+# ------------------------------------------------------------------ reverb
+print('reverb + mixdown...')
+IR = IR_TAIL
+IR = IR / (np.max(np.abs(IR)) + 1e-9)
+# pre-delay so transients stay punchy, and a high-pass so the tail is air not mud
+pre = int(.019 * SR)
+ir = np.zeros((len(IR) + pre, 2), np.float32)
+ir[pre:] = IR
+irL = hp(ir[:, :1], 320)
+irR = hp(ir[:, 1:], 320)
+irL = irL / (np.sqrt(np.sum(irL ** 2)) + 1e-9)
+irR = irR / (np.sqrt(np.sum(irR ** 2)) + 1e-9)
+
+revL = signal.fftconvolve(AUXL, irL[:, 0])[:N] * .55
+revR = signal.fftconvolve(AUXR, irR[:, 0])[:N] * .55
+revL = hp(revL[:, None], 280)[:, 0]
+revR = hp(revR[:, None], 280)[:, 0]
+
+# a second, longer space for the score bed only, at a low level
+ir2 = IR_SPACE / (np.sqrt(np.sum(IR_SPACE ** 2)) + 1e-9)
+bedReverbL = signal.fftconvolve(MUS[:, 0], ir2[:, 0])[:N] * .18
+bedReverbR = signal.fftconvolve(MUS[:, 1], ir2[:, 1])[:N] * .18
+
+# ------------------------------------------------------------------ voice
+vo, vsr = sf.read(os.path.join(ROOT, 'audio/vo.wav'))
 if vo.ndim > 1:
     vo = vo.mean(1)
 if vsr != SR:
     vo = signal.resample_poly(vo, SR, vsr)
-vo = hp(vo, 95, 2)
-# presence + air lift and a touch of mud scoop: the voice stays dry, forward
-vo = vo + .34 * bp(vo, 1900, 5600) + .18 * hp(vo, 7800) - .16 * lp(vo, 330)
-env = lp(np.abs(vo), 20)
-vo = vo * np.where(env > .18, (.18 / np.maximum(env, 1e-6)) ** .35, 1.0)
-VO = np.zeros(N)
-VO[:min(N, len(vo))] = vo[:N] / (np.max(np.abs(vo)) + 1e-9)
+vo = vo.astype(np.float32)
+vo = hp(vo[:, None], 95)[:, 0]
+vo = vo + .32 * bp(vo[:, None], 1900, 5600)[:, 0] + .16 * hp(vo[:, None], 7800)[:, 0] - .14 * lp(vo[:, None], 330)[:, 0]
+e = env_follow(vo, 20)
+vo = vo * np.where(e > .18, (.18 / np.maximum(e, 1e-6)) ** .35, 1.0)
+# level the voice by its RMS, not by its peak: the compressor above already
+# squashes the peak, so peak-normalising leaves the words 20 dB down.
+VO = np.zeros(N, np.float32)
+rms = np.sqrt(np.mean(vo ** 2)) + 1e-9
+VO[:min(N, len(vo))] = vo[:N] * (.0815 / rms)
 
-tt = np.arange(N) / SR
+# ------------------------------------------------------------------ automation
+print('automation...')
+# sidechain: the DRY bed ducks, the reverb return of the bed does not, so the
+# tail keeps breathing under the words (classic duck-pump, no pumping hole)
+voenv = env_follow(VO, 18)
+duck = 1 - .55 * np.clip((voenv - .008) / .035, 0, 1)
 
-# ---- score: carve the voice's band out of the bed, keep the bottom mono
-mus = MUS
-b, a = signal.butter(1, 300 / (SR / 2), 'high')
-mus = signal.lfilter(b, a, mus)
-mus = mus - .45 * bp(mus, 300, 1000)          # de-box
-mus = mus - .30 * bp(mus, 1800, 5200)         # get out of the way of consonants
-mus = hp(mus, 110)
-mus = mus / (np.max(np.abs(mus)) + 1e-9)
+arc = np.interp(np.arange(N) / SR,
+                [0, 1.5, SH['sirf-jawab'], 4.4, SH['khud-kaam'], SH['gartner-board'], 7.2,
+                 SH['forty-percent'], 10.5, SH['screen-se-bahar'], 13.2, SH['robots-drones-cars'],
+                 SH['abhi-door'], 18.7, SH['qanoon'], 21.1, 22.4, SH['nigrani'], 26.5,
+                 EV['press'], 29.3, DUR],
+                [.72, .80, .86, .80, .90, .74, .94, 1.0, .97, .93, 1.02, .99, .70, .74,
+                 .95, 1.02, .86, .97, 1.04, 1.10, .97, .42])
+arc = signal.sosfilt(signal.butter(2, 5 / (SR / 2), 'low', output='sos'), arc)
 
-roomL = lp(hp(roomL, 260), 6000)
-roomR = lp(hp(roomR, 260), 6000)
-roomL /= (np.max(np.abs(roomL)) + 1e-9)
-roomR /= (np.max(np.abs(roomR)) + 1e-9)
+kd = kick_duck(SH['forty-percent'], SH['screen-se-bahar'])
+kd2 = kick_duck(SH['nigrani'], VO_END)
 
-# sidechain: voice ducks the bed, the kick pumps it
-venv = lp(np.abs(VO), 14)
-vduck = 1 - .80 * np.clip((venv - .008) / .032, 0, 1)
-kenv = lp(np.abs(MUS * 8), 42)
-kduck = 1 - .28 * np.clip(kenv, 0, 1)
+# gain staging by loudness, not by peak: the score has to sit a fixed number
+# of dB under the voice, the hits only need to peak high.
+meter0 = pyln.Meter(SR)
 
-arc = np.interp(tt, [0, 1.6, SH['sirf-jawab'], 4.6, SH['khud-kaam'], SH['gartner-board'], 7.0,
-                     SH['forty-percent'], 10.4, SH['screen-se-bahar'], 13.0, SH['robots-drones-cars'],
-                     SH['abhi-door'], 18.6, SH['qanoon'], 21.0, 22.2, SH['nigrani'], 26.4,
-                     EV['press'], 29.2, DUR],
-              [.50, .64, .72, .66, .76, .54, .80, 1.0, .94, .88, .98, .95, .48, .54,
-               .90, .99, .80, .93, 1.0, 1.08, .92, .38])
-arc = lp(arc, 7)
 
-gain = .30 * arc * vduck * kduck
-musL = mus * gain + roomL * roomGain * 2.0 * vduck * (.55 + .45 * arc)
-musR = mus * gain + roomR * roomGain * 2.0 * vduck * (.55 + .45 * arc)
+def to_lufs(x, target):
+    cur = meter0.integrated_loudness(x)
+    return x * 10 ** ((target - cur) / 20)
 
-sub = SUB / (np.max(np.abs(SUB)) + 1e-9)
-sub = lp(sub, 88)
-sub *= vduck * (.32 + .68 * arc) * .62
 
-sfxL = SFX[:, 0] + slap[:, 0]
-sfxR = SFX[:, 1] + slap[:, 1]
-sfxL /= (np.max(np.abs(sfxL)) + 1e-9)
-sfxR /= (np.max(np.abs(sfxR)) + 1e-9)
-# tilt the effects up so they crack instead of thud
-sfxL = sfxL + .30 * hp(sfxL, 3200)
-sfxR = sfxR + .30 * hp(sfxR, 3200)
-sfxL = sfxL - .20 * bp(sfxL, 180, 400)
-sfxR = sfxR - .20 * bp(sfxR, 180, 400)
+mus = MUS * (duck * arc)[:, None]
+mus[:, 0] *= kd * kd2
+mus[:, 1] *= kd * kd2
+musL = mus[:, 0] + bedReverbL * (arc ** .5)
+musR = mus[:, 1] + bedReverbR * (arc ** .5)
+# the score's sub is what smears the low end: a 38 Hz sine that never stops eats
+# headroom and beats against the hit booms. keep the note, lose the wobble.
+musL = musL - .55 * bp(musL[:, None], 28, 58)[:, 0]
+musR = musR - .55 * bp(musR[:, None], 28, 58)[:, 0]
 
-mixL = VO + musL + sfxL * (0.95 + .25 * arc) + sub
-mixR = VO + musR + sfxR * (0.95 + .25 * arc) + sub
+# the pulse's filter opens up to 3.5 kHz by the end, which reads as hiss on a
+# phone speaker. keep its body, take the fizz off the bed only.
+musL = musL - .34 * hp(musL[:, None], 3400)[:, 0]
+musR = musR - .34 * hp(musR[:, None], 3400)[:, 0]
+MUS_TARGET = -20.4
+g = to_lufs(np.stack([musL, musR], 1), MUS_TARGET)
+musL, musR = g[:, 0], g[:, 1]
+
+# effects: full level, small arc, and NOT ducked (they are the story beats)
+sfxGain = (.72 + .28 * arc)
+sfxL = SFXL * sfxGain + revL
+sfxR = SFXR * sfxGain + revR
+# tilt the fx bus brighter so hits crack; carve the muddy octave
+sfxL = sfxL + .26 * hp(sfxL[:, None], 3400)[:, 0] - .18 * bp(sfxL[:, None], 180, 380)[:, 0]
+sfxR = sfxR + .26 * hp(sfxR[:, None], 3400)[:, 0] - .18 * bp(sfxR[:, None], 180, 380)[:, 0]
+FX_TARGET = -18.8
+g = to_lufs(np.stack([sfxL, sfxR], 1), FX_TARGET)
+sfxL, sfxR = g[:, 0], g[:, 1]
+sfxL = sfxL / (np.max(np.abs(sfxL)) + 1e-9) * .92
+sfxR = sfxR / (np.max(np.abs(sfxR)) + 1e-9) * .92
+
+if os.environ.get('STEMS'):
+    np.save('/tmp/stem_vo.npy', VO)
+    np.save('/tmp/stem_mus.npy', np.stack([musL, musR], 1))
+    np.save('/tmp/stem_sfx.npy', np.stack([sfxL, sfxR], 1))
+
+mixL = VO + musL + sfxL
+mixR = VO + musR + sfxR
 mix = np.stack([mixL, mixR], 1)
-mix = hp(mix, 28)
+mix = hp(mix, 26)
+# mono the bottom so the sub does not smear the image on phone speakers
+lowL, lowR = lp(mix[:, :1], 118)[:, 0], lp(mix[:, 1:], 118)[:, 0]
+lowM = (lowL + lowR) * .5
+mix[:, 0] += lowM - lowL
+mix[:, 1] += lowM - lowR
+# master tilt: the reel is heard on phone speakers, so trade sub for presence
+mix = mix - .34 * lp(mix, 55)
+# a saturated copy of the low band: adds 2nd harmonic so the weight survives a
+# phone speaker, without adding level down where nothing can reproduce it
+_low = lp(mix, 78)
+mix = mix + .42 * np.tanh(_low * 2.2) - .42 * _low
+mix = mix + .34 * hp(mix, 2600)
+mix = mix - .10 * bp(mix, 170, 330)
+# harmonic exciter in the presence band: adds intelligibility and 'air' with
+# no extra level, which is what the phone speaker is missing
+pres = hp(mix, 2800)
+pres = pres - lp(pres, 9000)
+mix = mix + .18 * np.tanh(pres * 2.4)
 
 
-def glue(x, thresh=.60, ratio=1.7):
+def glue(x, thresh=.40, ratio=2.1):
     a = np.abs(x)
     o = a > thresh
     y = x.copy()
@@ -847,19 +805,19 @@ def glue(x, thresh=.60, ratio=1.7):
 
 
 mix = glue(mix)
-mix = np.tanh(mix * .95) / .95
+mix = mix / (np.max(np.abs(mix)) + 1e-9) * .89
 
 meter = pyln.Meter(SR)
 lufs = meter.integrated_loudness(mix)
 mix *= 10 ** ((-14.0 - lufs) / 20)
 pk = np.max(np.abs(mix))
-if pk > .84:
-    mix *= .84 / pk
+if pk > .885:
+    mix *= .885 / pk
 lufs2 = meter.integrated_loudness(mix)
 
-fl = int(.55 * SR)
-mix[-fl:] *= np.linspace(1, 0, fl)[:, None] ** 1.6
-mix[:int(.015 * SR)] *= np.linspace(0, 1, int(.015 * SR))[:, None]
+fl = int(.6 * SR)
+mix[-fl:] *= np.linspace(1, 0, fl)[:, None] ** 1.7
+mix[:int(.012 * SR)] *= np.linspace(0, 1, int(.012 * SR))[:, None]
 
-sf.write('audio/mix.wav', mix, SR, subtype='PCM_24')
+sf.write(os.path.join(ROOT, 'audio/mix.wav'), mix.astype(np.float32), SR, subtype='PCM_24')
 print(f'mix {mix.shape} @ {SR}  {lufs:.1f} -> {lufs2:.1f} LUFS  peak {20*np.log10(np.max(np.abs(mix))):.2f} dBFS')
