@@ -78,7 +78,9 @@ function norm(v) {
  * 1. DETERMINISTIC CHAOS — seeded, repeatable, never flicker
  * ---------------------------------------------------------------------------------------------- */
 
-/** mulberry32: 32-bit deterministic PRNG (identical output in every JS engine / worker). */
+/** mulberry32: 32-bit deterministic PRNG (identical output in every JS engine / worker).
+ *  NOTE: `pbr_shadow_sdk.js` exports the same name, so `index.js` re-exports this module explicitly
+ *  (no `export *`) — two star-exports of one name made the whole barrel throw at load. */
 export function mulberry32(seed) {
   let a = (Number(seed) >>> 0) || 0;
   return function next() {

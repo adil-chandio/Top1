@@ -16,7 +16,14 @@ export * from './core/god_v2_vfx_fracture_sdk.js';
 export * from './core/biomechanics_ik_garment_sdk.js';
 export * from './core/cinematic_camera_env_sdk.js';
 export * from './core/singularity_v14_cinema_sdk.js';
-export * from './core/chaos_negx_v16_cinema_sdk.js';
+// Explicit re-export (not `export *`): `mulberry32` also lives in pbr_shadow_sdk.js and two star exports
+// of the same name make the whole barrel a SyntaxError -> every page fails to boot. That is the V16 regression.
+export {
+  V16_ENGINE_ID, V16_CHAOS_LAW, V16_NEGX_BAND, V16_MIN_REST_CHANNEL_PCT, V16_MIN_ENTROPY_PEAK,
+  V16_MAX_SILENCE_ENTROPY, V16_MIN_FRAGMENTS, V16_RESTITUTION_RANGE, V16_ANCHOR_TOLERANCE_M,
+  V16_INVINCIBLE_GATE_CLASSES, CINEMA_GATE_MM, seededUnit, evalChaosField, computeNegxScreenX,
+  computeNegxComposition, tabahaiImpulse, auditInvincibleGates, auditV16ChaosEngine,
+} from './core/chaos_negx_v16_cinema_sdk.js';
 export * from './plugins/thermal_glass_plugins.js';
 export * from './plugins/thermal_ultra_v6_plugins.js';
 export * from './plugins/karoo_burrow_plugins.js';
