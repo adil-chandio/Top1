@@ -1,0 +1,91 @@
+{
+  "frames": [
+    {
+      "file": "image-search/cinematic-film-still-moody-dusk-bridge-c-1.jpg",
+      "width": 384,
+      "height": 704,
+      "mean_luma": 0.32839399576187134,
+      "contrast_std": 0.23063455522060394,
+      "p05": 0.03388000279664993,
+      "p95": 0.7796800136566162,
+      "shadow_clip_pct": 0.0273733428030303,
+      "highlight_clip_pct": 0.04032019412878788,
+      "edge_density": 0.04104891690340909,
+      "saturation": 0.32633715867996216,
+      "colorfulness": 9.96399211883545,
+      "entropy": 5.585324168828535,
+      "hf_energy": 0.005849666893482208,
+      "lf_energy": 0.32839399576187134,
+      "detail_ratio": 56.13892239364487,
+      "cinema_proximity": 99.5,
+      "axes": {
+        "mean_luma": 100.0,
+        "contrast_std": 100.0,
+        "p05": 100.0,
+        "p95": 100.0,
+        "edge_density": 96.6,
+        "saturation": 100.0,
+        "colorfulness": 100.0,
+        "entropy": 99.3
+      }
+    },
+    {
+      "file": "image-search/cinematic-film-still-moody-dusk-bridge-c-2.jpg",
+      "width": 800,
+      "height": 450,
+      "mean_luma": 0.14524097740650177,
+      "contrast_std": 0.18074291944503784,
+      "p05": 0.0036541179288178682,
+      "p95": 0.5728447437286377,
+      "shadow_clip_pct": 15.930833333333332,
+      "highlight_clip_pct": 0.2913888888888889,
+      "edge_density": 0.05166388888888889,
+      "saturation": 0.33547383546829224,
+      "colorfulness": 11.007667541503906,
+      "entropy": 4.567783557345029,
+      "hf_energy": 0.007196974009275436,
+      "lf_energy": 0.14524097740650177,
+      "detail_ratio": 20.180839505508242,
+      "cinema_proximity": 91.0,
+      "axes": {
+        "mean_luma": 94.3,
+        "contrast_std": 100.0,
+        "p05": 100.0,
+        "p95": 85.7,
+        "edge_density": 100.0,
+        "saturation": 100.0,
+        "colorfulness": 100.0,
+        "entropy": 48.4
+      }
+    },
+    {
+      "file": "exports/dbg/v5_b.png",
+      "width": 540,
+      "height": 960,
+      "mean_luma": 0.21262617409229279,
+      "contrast_std": 0.15650591254234314,
+      "p05": 0.0151356877759099,
+      "p95": 0.4533858895301819,
+      "shadow_clip_pct": 11.084104938271604,
+      "highlight_clip_pct": 0.0,
+      "edge_density": 0.04318672839506173,
+      "saturation": 0.3216841518878937,
+      "colorfulness": 15.065118789672852,
+      "entropy": 4.548033990934909,
+      "hf_energy": 0.010663602501153946,
+      "lf_energy": 0.21262618899345398,
+      "detail_ratio": 19.939433129699363,
+      "cinema_proximity": 86.9,
+      "axes": {
+        "mean_luma": 100.0,
+        "contrast_std": 100.0,
+        "p05": 100.0,
+        "p95": 49.5,
+        "edge_density": 98.4,
+        "saturation": 100.0,
+        "colorfulness": 100.0,
+        "entropy": 47.4
+      }
+    }
+  ]
+}

@@ -165,3 +165,58 @@ whole film).
 **Ceiling check:** the same tool applied to a *film still* would be the reference. These proxies cannot
 judge composition, acting, or silhouette quality, so 90 proximity is "cinematically plausible exposure
 and contrast", not "Tabahi level".
+
+
+---
+
+## 7. V16.2c — the post pass was never running (found, fixed), DOF gate, reference gap
+
+### 7.1 A real bug worth remembering
+
+v2 shipped "grain + vignette + CA + DOF + filmic curve" in the docs, but the page still ended with
+`renderer.render(scene, camera)`: the post pass was **defined and never routed**. The v2 metrics that
+improved came only from exposure and material maps. When the pass was finally wired it came back
+**crushed** (mean luma 0.056) because a `WebGLRenderTarget` holds tone-mapped **linear** values —
+`renderer.outputColorSpace` only applies to the canvas. Fix: apply the display transform in the
+shader (`pow(col, 1/2.2)` after the filmic curve).
+
+Lesson for every future film: **a post-pass that is not the last call in the frame function does not
+exist.** Verify with a metric (mean luma), not with the code structure.
+
+### 7.2 Depth of field must surrender on the impact beat
+
+Blur is a quiet-scene tool. Gated by the same impulse that drives the camera shake:
+
+```js
+const sharpImpulse = t >= IMPACT_T ? Math.exp(-3.2 * (t - IMPACT_T)) : 0;
+uMaxBlur = 2.6 * (1 - 0.88 * min(1, sharpImpulse));
+```
+
+Result on the impact frame: 70.5 → **83.6** proximity (no more soft shards).
+
+### 7.3 Reference gap — "level" as a distance
+
+A cinematic reference still (misty bridge, dusk) measured with the same tool:
+
+| | ours (hero frame) | reference | gap |
+| --- | --- | --- | --- |
+| cinema-proximity | 86.1 | 99.5 | −13.4 |
+| mean luma | 0.212 | 0.328 | −0.116 |
+| contrast (σ) | 0.152 | 0.231 | **−0.079** |
+| edge density | 0.037 | 0.041 | −0.004 |
+| saturation | 0.322 | 0.326 | −0.004 |
+| entropy | 4.55 | 5.59 | **−1.04** |
+
+Read that honestly: our chroma and detail density already match the reference. What we lack is
+**tonal range** (contrast) and **scene complexity** (entropy) — i.e. the frame is flat and empty, not
+badly coloured. That is a lighting/set-dressing problem, not a colour-grading problem, and it is the
+most actionable number in this repository.
+
+### 7.4 Current probe ledger
+
+| Version | Change | Mean proximity |
+| --- | --- | --- |
+| v1 | motion + sound + typography | 75.1 |
+| v2 | PBR maps + exposure (post pass not running) | 80.5 |
+| v3 | post pass fixed + sRGB + DOF gate | **84.8** |
+| reference | cinematic still | 99.5 |

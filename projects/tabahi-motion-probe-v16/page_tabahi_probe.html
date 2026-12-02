@@ -387,10 +387,11 @@ const postMat = new THREE.ShaderMaterial({
         blur /= total;
       }
       vec3 col = mix(sharp, blur, clamp(coc * 1.35, 0.0, 1.0));
-      // filmic S-curve: lift the shadows a touch, roll the highlights
+      // the render target holds tone-mapped LINEAR values (renderer.outputColorSpace only affects the
+      // canvas), so the display transform has to happen here or the whole frame comes back crushed.
       col = clamp(col, 0.0, 1.0);
-      col = pow(col, vec3(0.94, 0.96, 1.02));
       col = mix(col, col * col * (3.0 - 2.0 * col), 0.10);
+      col = pow(col, vec3(1.0 / 2.2));
       // vignette
       col *= 1.0 - uVignette * smoothstep(0.18, 0.72, r2);
       // animated grain (per-frame, luminance-weighted so blacks stay clean)
@@ -502,7 +503,21 @@ function drawAt(frame) {
   });
   practical.intensity = 12 + 5 * Math.sin(t * 3.0) * (t < IMPACT_T ? 1 : 0.4);
 
+  // ---- cinematic post pass (this is the only place the frame reaches the canvas)
+  postMat.uniforms.uTime.value = frame;
+  postMat.uniforms.uFocus.value = Math.max(2.0, camera.position.distanceTo(new THREE.Vector3(1.15, 1.0, 0.2)));
+  postMat.uniforms.uFocalRange.value = 6.5;
+  // DOF surrenders on the destruction beat: depth separation is a quiet-scene tool, the impact needs
+  // every shard edge crisp. Blur is gated by the same impulse that drives the camera shake.
+  const impactAge = t - IMPACT_T;
+  const sharpImpulse = impactAge >= 0 ? Math.exp(-3.2 * impactAge) : 0;
+  const preImpact = t >= 2.05 && impactAge < 0 ? (t - 2.05) / 0.40 : 0;
+  postMat.uniforms.uMaxBlur.value = 2.6 * (1 - 0.88 * Math.min(1, sharpImpulse)) * (1 - 0.35 * Math.min(1, preImpact));
+
+  renderer.setRenderTarget(rt);
   renderer.render(scene, camera);
+  renderer.setRenderTarget(null);
+  renderer.render(postScene, postCam);
 }
 
 // ---------------------------------------------------------------- raw RGBA streaming (CLI full render)
