@@ -12,7 +12,8 @@ description: >
 
 # Top1 Film Production Director & Creative Producer OS (`V16.0 AUTONOMOUS ULTRA CHAOS · TABAHI · NEGX · INVINCIBLE`)
 
-> **Studio version: `V16.0` — ACTIVE.** Every new production must carry a `v16_chaos_engine` block and
+> **Studio version: `V16.2` — ACTIVE** (V16.1 = receipts; V16.2 = the script layer + the creative score).
+> **V16.0** Every new production must carry a `v16_chaos_engine` block and
 > clear `--require-v16`. V13–V15 plans remain readable but are legacy. Doctrine:
 > `references/12-v16-autonomous-ultra-chaos-tabahai-negx-invincible.md`.
 
@@ -56,6 +57,13 @@ Whenever the user gives **any** script or topic in a new chat, translate every s
    ```
    The block declares `engine`, `chaos_seed`, `chaos_law`, `negx`, `entropy_curve`, `tabahai_event`, `invincible_gates` (all 8 classes), `autonomy`, and `rewatch_gain` — see `references/12` and `examples/04-v16-tabahi-pier-collapse-plan.json`.
    **V16.1:** machine-computable gates (`optical_framing`, `negx_composition`, `chaos_seed`, `tabahai_physics`) must be `verification: "machine"` with a sha256 receipt that matches the metric recomputed from the plan — `python3 tools/director-producer-os/validators/gate_receipts.py <plan> --emit` (then `--check`). Re-emit after ANY plan edit or the receipt is stale.
+3.5. **V16.2 — AUTHOR THE SCRIPT BEFORE THE VOICEOVER (`validators/script_coverage.py`):** A plan is not a film until somebody speaks. Write `plan.script` (`language`, `voice_direction`, `lines[]` with `line_id`, real `t0/t1` against the shot list, `shot_id`, `claim_class` ∈ `observed|inference|illustration|opinion|fiction|myth_rupture`, and a `claim_note` ≥ 12 chars) and clear SCRIPT-00..07: every line owned and time-fitted by its shot (± 0.25 s), `≥ 70%` spoken coverage, natural `1.8–4.2` words/s, hook by `hook_lands_within_s`, and **zero speech** inside `protected_hud_free_climax_windows_s`.
+   ```bash
+   python3 tools/director-producer-os/validators/dpos_score.py projects/<slug>/director-plan.json   # 100-pt creative score
+   python3 tools/director-producer-os/validators/director_linter.py projects/<slug>/director-plan.json --require-v16 --min-score 78
+   ```
+   Legal is not good: `dpos_score.py` scores hook 15 / claims 15 / stakes 15 / visual proof 15 / novelty 10 / pacing 10 / sound 10 / rewatch 5 / packaging 5 → **MONARCH ≥ 88**, **PRODUCTION_CANDIDATE ≥ 78**, **DRAFT_PLUS ≥ 65**. Repair in `repair_order`, never by taste. Add `plan.packaging` (title 12–70 chars, thumbnail_prompt, first_frame_promise). Doctrine: `references/13`.
+
 4. **Generate Natural `1.000x` Voiceover + Forced Word Timestamps + 3D Binaural Master (`audio_spatial_v12.py` + `word_aligner_v10.py`):**
    - Level every clip via `level_and_polish_voice_clip` (`<= 1.0 dB` spread), eliminate dead inter-line gaps (`<= 0.25s`), place physical foley in 3D (`binaural_place_3d_clip` + `convolve_acoustic_space`), carve the Villeneuve silence vacuum (`<= -100 dBFS`), and master to `-14.2 LUFS` / `<= -1.0 dBTP`.
 5. **Sculpt Multi-Asset Binary `.glb` Props + Bake `240 Hz` `cannon-es` Sub-Frame Physics:**
@@ -83,5 +91,6 @@ Whenever the user gives **any** script or topic in a new chat, translate every s
 - `references/08-god-v2-hdr-gtao-sss-voronoi-binaural-and-arabic-calligraphy.md`
 - `references/09-v13-invincible-biomechanics-ik-garments-camera-physics-and-color-science.md`
 - `references/10-v13-neuro-cinematic-retention-psychology-and-metaphor-dna.md` *(Mandatory First-Principles Script Deconstruction, `0%` Template Reuse Law, Bespoke Stateful Metaphor DNA, `<= 1.8s` Scroll-Paralysis Cold Open, Every-`2.5s` Visual Escalation Cadence, `1:1` Clause-to-3D-Action Sync & 8-Point Zero-Flaw Adversarial Checklist)*
+- `references/13-v16-2-script-layer-and-creative-score.md` *(MANDATORY V16.2: the `script` block and SCRIPT-00..07 — ownership, ±0.25 s fit, ≥70% coverage, 1.8–4.2 wps, per-line claim classes, silent vacuum — plus the deterministic 100-point `dpos_score.py` judgement (MONARCH ≥ 88) and `packaging`)*
 - `references/12-v16-autonomous-ultra-chaos-tabahai-negx-invincible.md` *(MANDATORY V16.0 law: seeded motivated reversible Ultra Chaos + entropy curve peaking on the climax and freezing in the silence vacuum × exactly one irreversible physically plausible Tabahi destruction × NegX negative-space-first framing with a protected `−X` typography lane × eight evidence-backed Invincible gates × autonomous plan lock with rewatch gain)*
 - `references/11-v14-singularity-5-titan-fusion-and-wtf-moment-engineering.md` *(V14.0 5-Titan Forensic Synthesis: Zack D. Cross-Sections & Speed-Ramp Dives × Fern `fwidth()` Blueprint Scan Waves & 3D Trajectory Ribbons × MagnatesMedia Volumetric God-Rays & 3D Evidence Dossiers × Iman Gadzhi 2nd-Order Spring Physics & GPU Modes `7/8` × Ali Abdaal Stateful Progression Totems + `1.0s` Micro-Dopamine Clock & Visceral ASMR Sound Synchresis)*

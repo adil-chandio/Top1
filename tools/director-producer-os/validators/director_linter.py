@@ -25,8 +25,10 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 from anti_clone_validator import validate_anti_clone
+from dpos_score import score_plan
 from gate_receipts import compute_plan_metrics, verify_gate_receipts
 from plan_contract import normalize_plan, validate_plan_contract
+from script_coverage import validate_script
 from v16_chaos_engine import audit_v16_chaos_engine
 
 SHOT_SIZE_ORDER = ["EWS", "WS", "MWS", "MS", "MCU", "CU", "BCU", "ECU", "MACRO"]
@@ -99,6 +101,7 @@ def lint_director_plan(
     check_history: bool = True,
     history_override: list[dict[str, Any]] | None = None,
     require_v16: bool = False,
+    min_score: float | None = None,
 ) -> tuple[list[str], list[str], dict[str, Any]]:
     errors: list[str] = []
     warnings: list[str] = []
@@ -428,6 +431,22 @@ def lint_director_plan(
             "invincible_gates, autonomy, and rewatch_gain."
         )
 
+    # 12. Script layer (V16.2): every spoken line owned by a shot, time-fitted, claim-classified, and
+    #     silent inside the vacuum. Required for V16 plans; optional (reported) for legacy plans.
+    script_errors, script_warnings, script_report = validate_script(
+        plan, require=bool(v16_report.get("active"))
+    )
+    errors.extend(script_errors)
+    warnings.extend(script_warnings)
+
+    # 13. Creative score (V16.2): legality is not quality. Deterministic 100-point judgement.
+    creative = score_plan(plan, ac_report)
+    if min_score is not None and creative["total"] < float(min_score):
+        errors.append(
+            f"SCORE-01: creative score {creative['total']:.1f} is below the requested minimum {float(min_score):.1f} "
+            f"(verdict {creative['verdict']}; biggest losses: {creative['repair_order']})."
+        )
+
     summary = {
         "project_id": plan["project_id"],
         "format": fmt,
@@ -441,6 +460,8 @@ def lint_director_plan(
         "protected_climax_total_s": round(total_pw, 2),
         "anti_clone": ac_report,
         "v16_chaos_engine": v16_report,
+        "script": script_report,
+        "creative_score": creative,
         "normalized_aliases": alias_hits,
     }
     return errors, warnings, summary
@@ -455,13 +476,22 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Fail when the plan is missing the V16 'v16_chaos_engine' block (mandatory for new productions).",
     )
+    parser.add_argument(
+        "--min-score",
+        type=float,
+        default=None,
+        help="Fail when the deterministic creative score is below this value (78 = production candidate, 88 = monarch).",
+    )
     args = parser.parse_args(argv)
 
     with open(args.plan_json, "r", encoding="utf-8") as fh:
         plan = json.load(fh)
 
     errors, warnings, summary = lint_director_plan(
-        plan, check_history=not args.no_history, require_v16=args.require_v16
+        plan,
+        check_history=not args.no_history,
+        require_v16=args.require_v16,
+        min_score=args.min_score,
     )
     for w in warnings:
         print(f"[WARN]  {w}")

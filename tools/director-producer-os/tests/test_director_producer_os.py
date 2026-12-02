@@ -30,7 +30,9 @@ from gate_receipts import (
     probe_media,
     verify_gate_receipts,
 )
+from dpos_score import score_plan
 from plan_contract import normalize_plan, validate_plan_contract
+from script_coverage import validate_script
 from v16_chaos_engine import (
     V16_ENGINE_ID,
     audit_v16_chaos_engine,
@@ -532,6 +534,79 @@ class TestDirectorProducerOS(unittest.TestCase):
         self.assertIn(receipt["status"], ("unavailable", "measured"))
         if receipt["status"] == "unavailable":
             self.assertTrue(receipt["reason"])
+
+    # ------------------------------------------- V16.2 script layer + creative score
+
+    def test_v16_plan_must_carry_the_script_it_was_commissioned_with(self):
+        plan = _load_example("04-v16-tabahi-pier-collapse-plan.json")
+        errors, warnings, report = validate_script(plan, require=True)
+        self.assertEqual(errors, [])
+        self.assertEqual(warnings, [])
+        self.assertTrue(report["active"])
+        self.assertGreaterEqual(report["coverage_pct"], 70.0)
+        self.assertEqual(report["lines"], 10)
+        self.assertGreaterEqual(report["words_per_second_avg"], 1.8)
+        self.assertLessEqual(report["words_per_second_avg"], 4.2)
+
+        stripped = copy.deepcopy(plan)
+        del stripped["script"]
+        errs, _, _ = validate_script(stripped, require=True)
+        self.assertTrue(any(e.startswith("SCRIPT-00") for e in errs), errs)
+        # Legacy (non-V16) plans may omit the script without becoming illegal.
+        self.assertEqual(validate_script(stripped, require=False)[0], [])
+
+    def test_script_layer_catches_orphan_lines_bad_pace_and_vacuum_speech(self):
+        plan = _load_example("04-v16-tabahi-pier-collapse-plan.json")
+
+        orphan = copy.deepcopy(plan)
+        orphan["script"]["lines"][0]["shot_id"] = "S99"
+        self.assertTrue(any(e.startswith("SCRIPT-02") for e in validate_script(orphan, True)[0]))
+
+        outside = copy.deepcopy(plan)
+        outside["script"]["lines"][0]["t1"] = 6.0  # runs past shot S01 (ends 3.6s)
+        self.assertTrue(any("not covered by shot" in e for e in validate_script(outside, True)[0]))
+
+        rushed = copy.deepcopy(plan)
+        rushed["script"]["lines"][3]["t1"] = rushed["script"]["lines"][3]["t0"] + 0.9
+        self.assertTrue(any(e.startswith("SCRIPT-05") for e in validate_script(rushed, True)[0]))
+
+        vacuum = copy.deepcopy(plan)
+        vacuum["script"]["lines"][5]["t0"] = 19.6
+        vacuum["script"]["lines"][5]["t1"] = 20.9
+        vacuum["script"]["lines"][5]["shot_id"] = "S07"
+        self.assertTrue(any(e.startswith("SCRIPT-07") for e in validate_script(vacuum, True)[0]))
+
+        unclaimed = copy.deepcopy(plan)
+        del unclaimed["script"]["lines"][4]["claim_note"]
+        self.assertTrue(any(e.startswith("SCRIPT-04") for e in validate_script(unclaimed, True)[0]))
+
+        late = copy.deepcopy(plan)
+        late["producer_brief"]["hook_lands_within_s"] = 0.1  # first line speaks at 0.4s
+        self.assertTrue(any(e.startswith("SCRIPT-06") for e in validate_script(late, True)[0]))
+
+    def test_creative_score_ranks_monarch_above_a_stripped_plan(self):
+        plan = _load_example("04-v16-tabahi-pier-collapse-plan.json")
+        good = score_plan(plan, {"divergence_vs_latest_pct": 99.41})
+        self.assertGreaterEqual(good["total"], 88.0)
+        self.assertEqual(good["verdict"], "MONARCH")
+
+        stripped = copy.deepcopy(plan)
+        del stripped["script"]
+        del stripped["packaging"]
+        weak = score_plan(stripped, {"divergence_vs_latest_pct": 66.0})
+        self.assertLess(weak["total"], good["total"])
+        self.assertNotEqual(weak["verdict"], "MONARCH")
+        self.assertTrue(weak["notes"])
+        self.assertTrue(weak["repair_order"])
+
+        errors, _, summary = lint_director_plan(
+            plan, check_history=True, history_override=load_fingerprints()[:3], min_score=78
+        )
+        self.assertEqual(errors, [])
+        self.assertEqual(summary["creative_score"]["verdict"], "MONARCH")
+
+        too_strict = lint_director_plan(plan, check_history=False, min_score=99.5)
+        self.assertTrue(any(e.startswith("SCORE-01") for e in too_strict[0]))
 
     def test_register_fingerprint_idempotent_round_trip(self):
         with tempfile.TemporaryDirectory() as td:

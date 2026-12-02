@@ -262,6 +262,35 @@ def validate_plan_contract(plan: dict[str, Any]) -> list[str]:
             if not isinstance(w, list) or len(w) != 2:
                 errors.append("CONTRACT-08: every protected window must be a [start, end] pair.")
 
+    # Scene geography: the fields every plan really carries (schema drift repaired in V16.2).
+    geo = plan.get("scene_geography")
+    if not isinstance(geo, list) or not geo:
+        errors.append("CONTRACT-09: scene_geography must define at least one set.")
+    else:
+        for scene in geo:
+            sid = scene.get("scene_id", "<missing>")
+            for key in ("line_of_action_xz", "allowed_camera_side", "scale_reference_object"):
+                if key not in scene:
+                    errors.append(f"CONTRACT-09: scene '{sid}' is missing '{key}'.")
+            if "key_light_direction_xyz" not in scene and "key_light_source_and_direction" not in scene:
+                errors.append(
+                    f"CONTRACT-09: scene '{sid}' needs either key_light_direction_xyz (vector) or "
+                    "key_light_source_and_direction (prose) — an unmotivated key is a guess."
+                )
+            loa = scene.get("line_of_action_xz")
+            if isinstance(loa, list) and len(loa) != 4:
+                errors.append(f"CONTRACT-09: scene '{sid}'.line_of_action_xz must have 4 numbers.")
+
+    # Packaging (V16.2): if it exists, it must be publishable.
+    packaging = plan.get("packaging")
+    if isinstance(packaging, dict):
+        title = str(packaging.get("title", "")).strip()
+        if title and not (12 <= len(title) <= 70):
+            errors.append(f"CONTRACT-10: packaging.title is {len(title)} chars — keep it 12..70.")
+        prompt = packaging.get("thumbnail_prompt")
+        if prompt is not None and len(str(prompt).strip()) < 20:
+            errors.append("CONTRACT-10: packaging.thumbnail_prompt needs >= 20 chars of actual image direction.")
+
     # Verify the schema file itself still parses (drift guard).
     try:
         json.loads(open(SCHEMA_PATH, "r", encoding="utf-8").read())

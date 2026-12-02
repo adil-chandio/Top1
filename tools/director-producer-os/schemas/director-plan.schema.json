@@ -254,18 +254,11 @@
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": [
-          "scene_id",
-          "world_unit_scale",
-          "line_of_action_xz",
-          "allowed_camera_side",
-          "screen_direction_rule",
-          "key_light_source_and_direction",
-          "scale_reference_object"
-        ],
+        "required": ["scene_id", "line_of_action_xz", "allowed_camera_side", "scale_reference_object"],
         "properties": {
           "scene_id": { "type": "string" },
-          "world_unit_scale": { "type": "string", "minLength": 4 },
+          "world_unit_scale": { "description": "Optional scale note, e.g. '1 unit = 1 metre, 1:8 scaled specimen'.", "type": "string", "minLength": 4 },
+          "bounds_xyz_m": { "description": "Physical scene bounds in metres.", "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
           "line_of_action_xz": {
             "type": "array",
             "items": { "type": "number" },
@@ -273,8 +266,9 @@
             "maxItems": 4
           },
           "allowed_camera_side": { "enum": [-1, 1] },
-          "screen_direction_rule": { "type": "string", "minLength": 8 },
-          "key_light_source_and_direction": { "type": "string", "minLength": 10 },
+          "screen_direction_rule": { "description": "Optional: which way screen-left/right reads for this set.", "type": "string", "minLength": 8 },
+          "key_light_direction_xyz": { "description": "Unit-ish direction vector of the key light (as used by the renderer).", "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "key_light_source_and_direction": { "description": "Prose key-light motivation (alternative to the vector field).", "type": "string", "minLength": 10 },
           "scale_reference_object": { "type": "string", "minLength": 3 }
         }
       }
@@ -623,6 +617,46 @@
           }
         },
         "rewatch_gain": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 15 } }
+      }
+    },
+
+    "script": {
+      "description": "V16.2 script layer: the spoken film itself, line by line, owned by shots, time-fitted to natural 1.000x speech and claim-classified. Required for V16 plans (`SCRIPT-00`).",
+      "type": "object",
+      "required": ["language", "voice_direction", "lines"],
+      "properties": {
+        "language": { "type": "string", "minLength": 2 },
+        "voice_direction": { "type": "string", "minLength": 8 },
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["line_id", "t0", "t1", "text", "shot_id", "claim_class"],
+            "properties": {
+              "line_id": { "type": "string" },
+              "t0": { "type": "number", "minimum": 0 },
+              "t1": { "type": "number", "exclusiveMinimum": 0 },
+              "text": { "type": "string", "minLength": 1 },
+              "shot_id": { "type": "string" },
+              "claim_class": { "enum": ["observed", "inference", "illustration", "opinion", "fiction", "myth_rupture"] },
+              "claim_note": { "type": "string", "minLength": 12 }
+            }
+          }
+        }
+      }
+    },
+
+    "packaging": {
+      "description": "V16.2 publishing layer: title, thumbnail and caption plan, scored by dpos_score.py (5 pts).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 12, "maxLength": 70 },
+        "title_variants": { "type": "array", "items": { "type": "string", "minLength": 8 } },
+        "caption_language": { "type": "string", "minLength": 2 },
+        "first_frame_promise": { "type": "string", "minLength": 12 },
+        "thumbnail_prompt": { "type": "string", "minLength": 20 },
+        "publish_notes": { "type": "string" }
       }
     }
   }

@@ -983,5 +983,110 @@
         "digest": "sha256:8529e94dcc3205e40890b684e0a3e82eaac0175dce9533f44a1e977dec24ed41"
       }
     ]
+  },
+  "script": {
+    "language": "roman_urdu",
+    "voice_direction": "male, 40s, restrained documentary register, natural 1.000x pace, no trailer voice",
+    "lines": [
+      {
+        "line_id": "L01",
+        "t0": 0.4,
+        "t1": 3.4,
+        "shot_id": "S01",
+        "claim_class": "observed",
+        "text": "Crack us taraf tha jahan dhakka lagta hi nahi.",
+        "claim_note": "The hairline crack is visibly on the face away from the ram in shot S01/S02."
+      },
+      {
+        "line_id": "L02",
+        "t0": 3.6,
+        "t1": 6.8,
+        "shot_id": "S02",
+        "claim_class": "inference",
+        "text": "Ram yahan dabata hai, toot phir bhi wahan hoti hai.",
+        "claim_note": "Compression enters on the near face while tension cracking opens on the far face."
+      },
+      {
+        "line_id": "L03",
+        "t0": 7.2,
+        "t1": 10.2,
+        "shot_id": "S03",
+        "claim_class": "inference",
+        "text": "Har load ek raste par chalta hai, seedha neev tak.",
+        "claim_note": "Load-path continuity from ram to footing is a standard mechanics inference, drawn not measured."
+      },
+      {
+        "line_id": "L04",
+        "t0": 10.8,
+        "t1": 13.6,
+        "shot_id": "S04",
+        "claim_class": "observed",
+        "text": "Dial dheere dheere laal nishan ke qareeb aa raha hai.",
+        "claim_note": "The load-cell needle is a real instrument reading on the test rig, not a decoration."
+      },
+      {
+        "line_id": "L05",
+        "t0": 14.2,
+        "t1": 17.0,
+        "shot_id": "S05",
+        "claim_class": "illustration",
+        "text": "Andar steel cage hai, aur uske bahar patli concrete skin.",
+        "claim_note": "The rebar cage and thin cover layer are shown by a blueprint scan, not a real radiograph."
+      },
+      {
+        "line_id": "L06",
+        "t0": 17.6,
+        "t1": 19.35,
+        "shot_id": "S06",
+        "claim_class": "inference",
+        "text": "Skin pehle haarti hai, steel baad mein.",
+        "claim_note": "Concrete carries tension poorly, so the cover skin cracks before the steel yields."
+      },
+      {
+        "line_id": "L07",
+        "t0": 21.8,
+        "t1": 24.6,
+        "shot_id": "S08",
+        "claim_class": "observed",
+        "text": "Ek plane khulti hai, aur poora bhaar neeche chala jata hai.",
+        "claim_note": "One shear-plane collapse is visible on the scaled 1:8 specimen in this single shot."
+      },
+      {
+        "line_id": "L08",
+        "t0": 25.2,
+        "t1": 28.8,
+        "shot_id": "S09",
+        "claim_class": "inference",
+        "text": "Jo toota, wo dobara judta nahi, sirf dhool mein rehta hai.",
+        "claim_note": "Once a shear plane forms, the specimen cannot carry load again; debris is not structure."
+      },
+      {
+        "line_id": "L09",
+        "t0": 29.4,
+        "t1": 33.0,
+        "shot_id": "S10",
+        "claim_class": "opinion",
+        "text": "Mazbooti wahan nahi hoti jahan dhakka lagta hai."
+      },
+      {
+        "line_id": "L10",
+        "t0": 33.2,
+        "t1": 35.8,
+        "shot_id": "S10",
+        "claim_class": "opinion",
+        "text": "Wo wahan hoti hai jahan kisi ne dekha hi nahi."
+      }
+    ]
+  },
+  "packaging": {
+    "title": "Tabahi: Pul Kis Taraf Se Girta Hai?",
+    "title_variants": [
+      "Tabahi: Dhakka Ek Taraf, Toot Doosri Taraf",
+      "Pul Ki Sab Se Kamzor Jagah Kahan Hoti Hai?"
+    ],
+    "caption_language": "roman_urdu",
+    "first_frame_promise": "A hairline crack on the face nobody pushed, lit by one hard bay light.",
+    "thumbnail_prompt": "Extreme close-up of a hairline crack on ash-grey concrete, hydraulic ram out of focus behind it, molten orange rim light, the left third kept empty for the title.",
+    "publish_notes": "Do not claim the scaled test predicts any real bridge; the caption repeats the 1:8 scale."
   }
 }
