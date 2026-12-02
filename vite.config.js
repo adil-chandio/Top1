@@ -25,6 +25,7 @@ export default defineConfig({
         home: fileURLToPath(new URL('./index.html', import.meta.url)),
         kit: fileURLToPath(new URL('./kit.html', import.meta.url)),
         monarch: fileURLToPath(new URL('./monarch-studio/index.html', import.meta.url)),
+        proof: fileURLToPath(new URL('./monarch-studio/proof-copy-chain.html', import.meta.url)),
         reflector: fileURLToPath(new URL('./monarch-studio/reflector/index.html', import.meta.url)),
       },
     },

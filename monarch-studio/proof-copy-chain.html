@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>V16 Proof — Copy Chain / Data Ghost</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: #06080c; color: #ece6d8;
+    font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+    display: grid; grid-template-columns: minmax(320px, 460px) 1fr;
+    gap: 40px; padding: 40px; align-items: start;
+  }
+  @media (max-width: 900px) { body { grid-template-columns: 1fr; padding: 20px; gap: 24px; } }
+  .phone {
+    width: 100%; aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden;
+    background: #0b1018; border: 1px solid rgba(236,230,216,0.14);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  }
+  video { width: 100%; height: 100%; display: block; object-fit: cover; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .kicker { font: 600 12px/1.4 ui-monospace, monospace; letter-spacing: 0.16em; color: #f26444; text-transform: uppercase; margin-bottom: 14px; }
+  p { color: #a8b3c2; line-height: 1.65; margin: 0 0 18px; max-width: 62ch; }
+  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 24px 0; }
+  div.metric { border: 1px solid rgba(236,230,216,0.12); border-radius: 10px; padding: 14px 16px; background: rgba(255,255,255,0.02); }
+  dt { font: 600 11px/1.4 ui-monospace, monospace; letter-spacing: 0.12em; color: #7f8ea3; text-transform: uppercase; margin-bottom: 6px; }
+  dd { margin: 0; font-size: 20px; font-weight: 650; }
+  dd small { font-size: 12px; font-weight: 500; color: #8fa0b5; display: block; margin-top: 4px; }
+  .note { font-size: 13px; color: #8794a6; border-left: 2px solid rgba(242,100,68,0.65); padding-left: 12px; }
+  a { color: #f2a68f; }
+  .chip { display: inline-block; font: 600 11px/1 ui-monospace, monospace; letter-spacing: .1em; padding: 6px 9px; border-radius: 999px; border: 1px solid rgba(236,230,216,0.2); margin-right: 8px; color: #cdd6e2; }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <video controls playsinline preload="metadata" poster="/proof/copy-chain-poster.png">
+      <source src="/proof/copy-chain-proof.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <main>
+    <div class="kicker">Monarch Studio · V16 Proof</div>
+    <h1>Copy Chain / Data Ghost</h1>
+    <p>
+      Deleted photo wapas kyun aati hai? Yeh proof film dikhata hai ke delete sirf ek
+      reference hatata hai — paanch alag copies apni apni zindagi jeeti hain. Reference 1
+      ke level par banaya gaya: screen-native composition, Roman Urdu captions, physical
+      print art direction, filmic grade aur designed silence.
+    </p>
+    <div>
+      <span class="chip">9:16 · 1080×1920</span>
+      <span class="chip">30 fps</span>
+      <span class="chip">61.5 s</span>
+      <span class="chip">Roman Urdu</span>
+    </div>
+    <dl>
+      <div class="metric"><dt>Decoded frames</dt><dd>1845<small>exact, 0 decode errors</small></dd></div>
+      <div class="metric"><dt>Loop seam</dt><dd>5.98<small>RGB MAE / 255</small></dd></div>
+      <div class="metric"><dt>Loudness</dt><dd>−14.0<small>LUFS integrated</small></dd></div>
+      <div class="metric"><dt>True peak</dt><dd>−2.8<small>dBTP in the MP4</small></dd></div>
+      <div class="metric"><dt>Designed silence</dt><dd>−240<small>dBFS at 43.15–43.95 s</small></dd></div>
+      <div class="metric"><dt>Flicker spikes</dt><dd>0<small>A→B→A across the film</small></dd></div>
+    </dl>
+    <p class="note">
+      Status: <strong>internal review</strong>. Caption-led proof — voiceover lock is the next
+      gate. Numbers above are decoded from the master, not estimated.
+    </p>
+    <p><a href="/monarch-studio/">← Back to Monarch Studio</a></p>
+  </main>
+</body>
+</html>

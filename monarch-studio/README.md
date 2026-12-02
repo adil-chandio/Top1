@@ -26,4 +26,25 @@ Run `npm ci` and `npm run dev` at the repository root, then open `/monarch-studi
 - **Picture review:** decoded selects from all 18 setups and adjacent frames around the three bounces, the side move and the lamp-off comparison. In the same overhead setup, a beam-region luma measurement fell from 34.4 to 19.6 on an 8-bit scale when the lamp was turned off. That checks the rendered contrast only, not road illuminance.
 - **Site:** 30 tests and production build passed. Preview accepted an `.e2b.app` Host header, preserved query strings on both directory redirects, and served `206` byte ranges for the master. Chromium's Pixel 7 emulation played the film inline with unmuted audio, sought via the proof and full chapter list, reached 50.00 s, and saved the exact master bytes. Also checked no-JS/error fallbacks, 320–1440 px layouts, builder prefill, and Project 001 playback. This is not a physical Android device test or a production hosting check.
 
+## V16 Proof — Copy Chain / Data Ghost
+
+- **Screening:** [`/monarch-studio/proof-copy-chain.html`](./proof-copy-chain.html) (linked from the studio homepage banner). 61.5-second 9:16 Roman Urdu print-world explainer, 1080×1920 at 30 fps.
+- **Source project:** [`projects/private-photos-data-ghost-v16/`](../projects/private-photos-data-ghost-v16/). Director plan (Gate 0.5 pass), deterministic `drawFrame()` film, synthesised sound design, reproducible loudness master and decoded-QA scorecard all live there.
+- **Served files:** `public/proof/copy-chain-proof.mp4` (23.7 MB master) and `public/proof/copy-chain-poster.png`. The studio page loads them locally; there is no external video host.
+- **Measured, not claimed:** 1845/1845 decoded frames, 0 A→B→A flicker spikes, loop-seam RGB MAE 5.98/255, −14.0 LUFS integrated, −2.8 dBTP in the muxed MP4, and a true digital-zero silence at 43.15–43.95 s. See [`../docs/REFERENCE-SCORECARD-V16.md`](../docs/REFERENCE-SCORECARD-V16.md).
+- **Status:** internal review. The page says so; the remaining gate is a voiceover lock plus one human review pass.
+- **Tests:** `node --test test/copy-chain-proof.test.js` checks the build input, local-only media, real file signatures, the honesty label, and that earlier projects are still linked.
+
+### How to re-verify the V16 proof
+
+```bash
+node --test test/copy-chain-proof.test.js          # page + asset contract
+node --test projects/private-photos-data-ghost-v16/film_ghost.test.mjs
+PYTHONPATH=/tmp/py python3 projects/private-photos-data-ghost-v16/qa_scorecard.py
+```
+
+The last command decodes every frame of the shipped master and prints frame count,
+flicker spikes, loop-seam MAE, LUFS, true peak and the designed-silence level. A
+number that is not measured there should not be quoted anywhere else.
+
 Run `FFMPEG=/path/to/ffmpeg FFPROBE=/path/to/ffprobe node tools/verify-reflector.mjs` to repeat the master verification against the committed file.
