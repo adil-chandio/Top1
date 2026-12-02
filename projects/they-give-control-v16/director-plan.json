@@ -1,0 +1,804 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "they-give-control-v16",
+  "channel": "monarch-edits",
+  "format": "9:16_short",
+  "fps": 30,
+  "duration_s": 34.0,
+  "producer_brief": {
+    "one_sentence_premise": "Three hypocrisy pairs expose that people tell you to be humble, poor and happy while flaunting everything, until the reveal that advice is CONTROL, and you must watch what they DO not what they SAY.",
+    "target_audience_persona": "18-34 English-speaking mobile viewers who feel gaslit by hustle culture, social comparison and fake humility, seeking raw truth about manipulation.",
+    "core_viewer_feeling_at_end": "Cold clarity and empowered anger \u2014 the urge to cut advice from hypocrites and trust actions over words, with a rewatchable final line.",
+    "central_curiosity_paradox": "Why do the loudest teachers of humility, poverty and contentment live the exact opposite, and what do they really want when they tell you how to live?",
+    "opening_hook_grammar": "direct_confrontation_hypocrisy_callout",
+    "hook_lands_within_s": 1.2,
+    "seamless_loop": true,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "Social platforms are filled with curated displays of meals, outfits and lifestyles.",
+        "Financial judgment and visible wealth signaling affect how people are treated."
+      ],
+      "scientific_inferences": [
+        "Social comparison and performative humility can be used as social control mechanisms."
+      ],
+      "illustrative_abstractions": [
+        "Phone flashes become judgment eyes, cash becomes chains, competing becomes a rat race treadmill as physical metaphors.",
+        "The CONTROL reveal is a theatrical visual metaphor for social influence, not a claim of literal imprisonment."
+      ]
+    }
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W09_MONSOON_ASPHALT_NIGHT_STREET",
+    "staging_topology": "hypocrisy_split_screen_then_single_truth",
+    "primary_prop_anchor": "neon_phone_wall_vs_broke_door_and_control_iron_seal",
+    "palette_family": "hypocrite_neon_cyan_vs_broke_slate_and_control_rust_gold",
+    "dominant_sequence_pattern": "tell_vs_do_mirrored_triptych_to_control_slam_to_wisdom_chime",
+    "hud_philosophy": "H0_PURE_CINEMA",
+    "why_not_previous_template": "This is not a dual cage or terracotta rooftop ritual: it is a neon asphalt hypocrisy triptych where influencer neon walls mirror an empty broke street, converging on an iron CONTROL seal and a final wisdom chime."
+  },
+  "dramaturgy": {
+    "narrative_mode": "surprise_reversal",
+    "beats": [
+      {
+        "beat_id": "B1_HUMBLE_HYPOCRISY",
+        "t0": 0.0,
+        "t1": 3.6,
+        "anchor_line": "They'll tell you: Be humble. Don't show off.",
+        "dominant_emotion": "Smug hypocrisy \u2014 a preaching face bathed in neon while unseen phones already flash behind him.",
+        "intensity_0_to_100": 74,
+        "viewer_knows": "Someone is preaching humility.",
+        "viewer_must_not_know_yet": "That the preacher is the biggest show-off.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      },
+      {
+        "beat_id": "B2_POSTING_REALITY",
+        "t0": 3.6,
+        "t1": 9.0,
+        "anchor_line": "Meanwhile... they're posting every meal, every outfit, every moment.",
+        "dominant_emotion": "Frantic exposure \u2014 endless phone shutters orbit the viewer as every bite and outfit is broadcast.",
+        "intensity_0_to_100": 82,
+        "viewer_knows": "The humble preacher posts everything.",
+        "viewer_must_not_know_yet": "The same pattern repeats for money and happiness.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B3_MONEY_HYPOCRISY",
+        "t0": 9.0,
+        "t1": 12.2,
+        "anchor_line": "They'll tell you: Money isn't everything.",
+        "dominant_emotion": "Hollow virtue signaling \u2014 cash dismissed with a wave while eyes track wealth.",
+        "intensity_0_to_100": 70,
+        "viewer_knows": "Money is dismissed as unimportant.",
+        "viewer_must_not_know_yet": "That the speaker judges you by it.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B4_BROKE_TRUTH",
+        "t0": 12.2,
+        "t1": 15.6,
+        "anchor_line": "Meanwhile... they won't even look at you if you're broke.",
+        "dominant_emotion": "Cold isolation \u2014 a door slams, crowd vanishes, you are unseen.",
+        "intensity_0_to_100": 86,
+        "viewer_knows": "Wealth determines visibility.",
+        "viewer_must_not_know_yet": "That happiness advice is next.",
+        "visual_route": "PHYSICAL_ANALOGY"
+      },
+      {
+        "beat_id": "B5_HAPPY_HYPOCRISY",
+        "t0": 15.6,
+        "t1": 18.9,
+        "anchor_line": "They'll tell you: Just be happy with what you have.",
+        "dominant_emotion": "Patronizing calm \u2014 a fake gratitude halo that hides envy.",
+        "intensity_0_to_100": 68,
+        "viewer_knows": "Contentment is preached.",
+        "viewer_must_not_know_yet": "That the preacher is the most competitive.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B6_COMPETE_REALITY",
+        "t0": 18.9,
+        "t1": 22.8,
+        "anchor_line": "Meanwhile... they're competing for things they can't afford.",
+        "dominant_emotion": "Breathless rat race \u2014 carts race, bids slam, debt grows.",
+        "intensity_0_to_100": 84,
+        "viewer_knows": "The happy teacher is the hungriest competitor.",
+        "viewer_must_not_know_yet": "That all three are the same CONTROL mechanism.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B7_ADVICE_IS_CONTROL",
+        "t0": 22.8,
+        "t1": 28.3,
+        "anchor_line": "Remember man... people don't give advice. They give CONTROL.",
+        "dominant_emotion": "Thunderous reveal \u2014 advice words shatter into iron CONTROL seal with vacuum and braam.",
+        "intensity_0_to_100": 99,
+        "viewer_knows": "Advice was never help, it was control.",
+        "viewer_must_not_know_yet": "How to escape it.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      },
+      {
+        "beat_id": "B8_LISTEN_DO",
+        "t0": 28.3,
+        "t1": 34.0,
+        "anchor_line": "Listen to what they DO... not what they SAY.",
+        "dominant_emotion": "Quiet wisdom \u2014 a single chime lands, eyes look at actions not words, loop resets to humble face.",
+        "intensity_0_to_100": 72,
+        "viewer_knows": "The escape is to watch actions.",
+        "viewer_must_not_know_yet": "Nothing further; loop invites rewatch of hypocrisy.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "Orbiting phone wall behind humble preacher",
+        "hide_shot_id": "S01_HUMBLE_HOOK",
+        "hide_method": "frame_edge_crop",
+        "reveal_shot_id": "S02_POST_MEAL",
+        "reveal_method": "camera_pull_out_scale_reveal"
+      },
+      {
+        "hidden_element": "Broke door isolation behind money lie",
+        "hide_shot_id": "S04_MONEY_LIE",
+        "hide_method": "foreground_occlusion",
+        "reveal_shot_id": "S05_BROKE_TRUTH",
+        "reveal_method": "cut_to_reverse_or_wide"
+      },
+      {
+        "hidden_element": "Iron CONTROL seal under advice words",
+        "hide_shot_id": "S08_ADVICE_LIE",
+        "hide_method": "foreground_occlusion",
+        "reveal_shot_id": "S09_CONTROL_REVEAL",
+        "reveal_method": "camera_pull_out_scale_reveal"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "Neon phone flashes",
+        "planted_shot_id": "S01_HUMBLE_HOOK",
+        "callback_shot_id": "S07_COMPETE_TRUTH",
+        "meaning_shift": "First looks like humility, later reads as the machinery of control."
+      },
+      {
+        "motif_name": "Iron CONTROL seal",
+        "planted_shot_id": "S09_CONTROL_REVEAL",
+        "callback_shot_id": "S10_LISTEN_DO",
+        "meaning_shift": "A shattered word becomes the true thesis that survives the loop."
+      }
+    ]
+  },
+  "production_design": {
+    "color_script": {
+      "base_hex": [
+        "#0B0E14",
+        "#7ED8F0",
+        "#E8E2D6"
+      ],
+      "reserved_accent_hex": "#FF3B30",
+      "accent_meaning": "Red is reserved for CONTROL seal and hypocrisy warning, never for the humble neon.",
+      "motif_hex": "#C8A96A",
+      "act_progression": "Neon cyan influencer loft (Act1) \u2192 cold slate broke alley (Act2) \u2192 frenetic debt race (Act2.5) \u2192 iron rust CONTROL slam with vacuum \u2192 warm wisdom chime on unchanged street loop."
+    },
+    "bruce_block_visual_arc": {
+      "space_progression": "Tight hypocrite portrait inside flashing phones widens to empty broke wide, accelerates into racing treadmill, then slams into tight iron CONTROL and resolves on quiet observer wide.",
+      "line_motif_progression": "Vertical phone rectangles dominate early, horizontal broke door lines answer, diagonal race lines accelerate, concentric CONTROL seal breaks both at reveal.",
+      "shape_silhouette_code": "A rounded preacher silhouette trapped inside repeating phone rectangles, then a lone observer silhouette facing the same rectangles from outside.",
+      "tone_contrast_progression": "High neon glare vs deep slate shadow tightens to near-black vacuum before CONTROL, then opens to warm balanced wisdom.",
+      "climax_beat_id": "B7_ADVICE_IS_CONTROL",
+      "climax_visual_contrast_0_to_100": 98,
+      "resolution_visual_affinity_0_to_100": 78
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "NEON_HYPOCRISY_STREET",
+      "world_unit_scale": "1 unit equals 1 metre, man 1.78 m tall, phones 0.15 m",
+      "line_of_action_xz": [
+        -2.5,
+        0.0,
+        2.5,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Hypocrisy tellers move screen right to left, reality meanwhile moves left to right so tell vs do mirror.",
+      "key_light_source_and_direction": "Neon cyan key from phone wall camera-right, cold street sodium rim, rust warm rim on CONTROL from above, soft wisdom bounce at end.",
+      "scale_reference_object": "1.78 m man, 0.15 m phones, 1.0 m cash stack, 2.1 m broke door, 0.9 m control seal"
+    }
+  ],
+  "sound_dramaturgy": {
+    "acoustic_world_signature": "Neon loft hype with phone shutters and notification pings collapses into empty broke room slam, then frantic race whoosh, then vacuum into iron CONTROL slam and clean wisdom chime.",
+    "pre_twist_silence_window_s": [
+      25.57,
+      25.96
+    ],
+    "protected_hud_free_climax_windows_s": [
+      [
+        25.93,
+        28.3
+      ],
+      [
+        28.3,
+        31.5
+      ]
+    ],
+    "ticking_clock_or_pulse": "Notification tick accelerates into heartbeat 64\u2192108 BPM, stops dead before CONTROL, returns as wisdom heartbeat under final line.",
+    "j_l_cut_bridges": [
+      "Phone shutter burst leads the cut from humble hook into posting montage.",
+      "Broke door slam trails into happy lie.",
+      "CONTROL braam rings over the final wisdom pullback into loop."
+    ],
+    "silence_drop_timestamp_s": 25.57,
+    "silence_drop_duration_ms": 385,
+    "silence_drop_target_dbfs": -140,
+    "silence_dramatic_reason": "385ms of -140 dBFS vacuum before CONTROL makes the reveal feel like a guillotine, not a sentence.",
+    "foley_anchors": [
+      {
+        "t_s": 0.35,
+        "sound": "Neon hum and subtle phone vibration behind humility",
+        "motivates_visual": "Preacher says humble while phones already glow at frame edge S01."
+      },
+      {
+        "t_s": 3.8,
+        "sound": "5-phone shutter orbit + scroll whoosh",
+        "motivates_visual": "Every meal/outfit/moment posts in S02-S03."
+      },
+      {
+        "t_s": 9.2,
+        "sound": "Cash register ding muted",
+        "motivates_visual": "Money isn't everything lie in S04."
+      },
+      {
+        "t_s": 12.3,
+        "sound": "Door slam isolation",
+        "motivates_visual": "Broke truth in S05."
+      },
+      {
+        "t_s": 19.0,
+        "sound": "Race whoosh and ratchet clicks",
+        "motivates_visual": "Competing treadmill in S07."
+      },
+      {
+        "t_s": 26.0,
+        "sound": "Iron CONTROL slam + sub 34Hz + shatter",
+        "motivates_visual": "CONTROL seal in S09."
+      },
+      {
+        "t_s": 28.8,
+        "sound": "Clean 440+880Hz wisdom chime",
+        "motivates_visual": "Listen to DO/SAY in S10."
+      }
+    ],
+    "musical_arc_summary": "D2 cello under hypocrisy, C2 cello + heartbeat under broke/race, total vacuum, D2+octave resolution pad with marimba and chime for wisdom loop."
+  },
+  "shots": [
+    {
+      "id": "S01_HUMBLE_HOOK",
+      "beat_id": "B1_HUMBLE_HYPOCRISY",
+      "scene_id": "NEON_HYPOCRISY_STREET",
+      "t0": 0.0,
+      "t1": 3.56,
+      "dramatic_purpose": "Humble preacher with neon phones at edge \u2014 hypocrisy hidden",
+      "subject_id": "hypocrite_preacher",
+      "subject_width_m": 0.45,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        1.55,
+        1.8
+      ],
+      "look_at_xyz": [
+        0,
+        1.45,
+        0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "REVEAL",
+      "reason": "Humble preacher with neon phones at edge \u2014 hypocrisy hidden",
+      "start_frame_desc": "Humble preacher with neon phones at edge \u2014 hypocrisy hidden \u2014 start",
+      "end_frame_desc": "Humble preacher with neon phones at edge \u2014 hypocrisy hidden \u2014 end",
+      "layers_fg_mg_bg": {
+        "fg": "Neon phone haze / door frame",
+        "mg": "hypocrite_preacher",
+        "bg": "Asphalt night street / iron wall"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected opening on an empty office because the human face must be trapped immediately.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "f0": 0,
+      "f1": 107,
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S02_POST_MEAL",
+      "beat_id": "B2_POSTING_REALITY",
+      "scene_id": "NEON_HYPOCRISY_STREET",
+      "t0": 3.56,
+      "t1": 6.2,
+      "dramatic_purpose": "Phone wall orbits \u2014 every meal posted",
+      "subject_id": "hypocrite_preacher",
+      "subject_width_m": 0.45,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        1.55,
+        1.8
+      ],
+      "look_at_xyz": [
+        0,
+        1.45,
+        0
+      ],
+      "lens_mm_equiv": 28,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Phone wall orbits \u2014 every meal posted",
+      "start_frame_desc": "Phone wall orbits \u2014 every meal posted \u2014 start",
+      "end_frame_desc": "Phone wall orbits \u2014 every meal posted \u2014 end",
+      "layers_fg_mg_bg": {
+        "fg": "Neon phone haze / door frame",
+        "mg": "hypocrite_preacher",
+        "bg": "Asphalt night street / iron wall"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected opening on an empty office because the human face must be trapped immediately.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "f0": 107,
+      "f1": 186,
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S03_POST_OUTFIT",
+      "beat_id": "B2_POSTING_REALITY",
+      "scene_id": "NEON_HYPOCRISY_STREET",
+      "t0": 6.2,
+      "t1": 9.0,
+      "dramatic_purpose": "Outfit scrolling treadmill \u2014 every moment posted",
+      "subject_id": "hypocrite_preacher",
+      "subject_width_m": 0.45,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        1.55,
+        1.8
+      ],
+      "look_at_xyz": [
+        0,
+        1.45,
+        0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "shallow",
+      "move": "truck_lateral",
+      "motivation": "FOLLOW",
+      "reason": "Outfit scrolling treadmill \u2014 every moment posted",
+      "start_frame_desc": "Outfit scrolling treadmill \u2014 every moment posted \u2014 start",
+      "end_frame_desc": "Outfit scrolling treadmill \u2014 every moment posted \u2014 end",
+      "layers_fg_mg_bg": {
+        "fg": "Neon phone haze / door frame",
+        "mg": "hypocrite_preacher",
+        "bg": "Asphalt night street / iron wall"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected opening on an empty office because the human face must be trapped immediately.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "f0": 186,
+      "f1": 270,
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S04_MONEY_LIE",
+      "beat_id": "B3_MONEY_HYPOCRISY",
+      "scene_id": "NEON_HYPOCRISY_STREET",
+      "t0": 9.0,
+      "t1": 12.06,
+      "dramatic_purpose": "Money dismissed \u2014 hand wave, cash muted",
+      "subject_id": "money_preacher",
+      "subject_width_m": 0.45,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        1.55,
+        1.8
+      ],
+      "look_at_xyz": [
+        0,
+        1.45,
+        0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "shallow",
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "reason": "Money dismissed \u2014 hand wave, cash muted",
+      "start_frame_desc": "Money dismissed \u2014 hand wave, cash muted \u2014 start",
+      "end_frame_desc": "Money dismissed \u2014 hand wave, cash muted \u2014 end",
+      "layers_fg_mg_bg": {
+        "fg": "Neon phone haze / door frame",
+        "mg": "money_preacher",
+        "bg": "Asphalt night street / iron wall"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected opening on an empty office because the human face must be trapped immediately.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "f0": 270,
+      "f1": 362,
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S05_BROKE_TRUTH",
+      "beat_id": "B4_BROKE_TRUTH",
+      "scene_id": "NEON_HYPOCRISY_STREET",
+      "t0": 12.06,
+      "t1": 15.5,
+      "dramatic_purpose": "Door slam \u2014 crowd vanishes, broke invisible",
+      "subject_id": "broke_man",
+      "subject_width_m": 0.45,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        1.55,
+        1.8
+      ],
+      "look_at_xyz": [
+        0,
+        1.45,
+        0
+      ],
+      "lens_mm_equiv": 28,
+      "dof_mode": "deep",
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "reason": "Door slam \u2014 crowd vanishes, broke invisible",
+      "start_frame_desc": "Door slam \u2014 crowd vanishes, broke invisible \u2014 start",
+      "end_frame_desc": "Door slam \u2014 crowd vanishes, broke invisible \u2014 end",
+      "layers_fg_mg_bg": {
+        "fg": "Neon phone haze / door frame",
+        "mg": "broke_man",
+        "bg": "Asphalt night street / iron wall"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected opening on an empty office because the human face must be trapped immediately.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "f0": 362,
+      "f1": 465,
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S06_HAPPY_LIE",
+      "beat_id": "B5_HAPPY_HYPOCRISY",
+      "scene_id": "NEON_HYPOCRISY_STREET",
+      "t0": 15.5,
+      "t1": 18.76,
+      "dramatic_purpose": "Fake gratitude halo \u2014 contentment lie",
+      "subject_id": "happy_preacher",
+      "subject_width_m": 0.45,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        1.55,
+        1.8
+      ],
+      "look_at_xyz": [
+        0,
+        1.45,
+        0
+      ],
+      "lens_mm_equiv": 65,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "REVEAL",
+      "reason": "Fake gratitude halo \u2014 contentment lie",
+      "start_frame_desc": "Fake gratitude halo \u2014 contentment lie \u2014 start",
+      "end_frame_desc": "Fake gratitude halo \u2014 contentment lie \u2014 end",
+      "layers_fg_mg_bg": {
+        "fg": "Neon phone haze / door frame",
+        "mg": "happy_preacher",
+        "bg": "Asphalt night street / iron wall"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected opening on an empty office because the human face must be trapped immediately.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "f0": 465,
+      "f1": 563,
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S07_COMPETE_TRUTH",
+      "beat_id": "B6_COMPETE_REALITY",
+      "scene_id": "NEON_HYPOCRISY_STREET",
+      "t0": 18.76,
+      "t1": 22.76,
+      "dramatic_purpose": "Rat race treadmill \u2014 competing for debt",
+      "subject_id": "competing_crowd",
+      "subject_width_m": 0.55,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        1.6,
+        2.8
+      ],
+      "look_at_xyz": [
+        0,
+        1.4,
+        0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "deep",
+      "move": "tracking_follow",
+      "motivation": "FOLLOW",
+      "reason": "Rat race treadmill \u2014 competing for debt",
+      "start_frame_desc": "Rat race treadmill \u2014 competing for debt \u2014 start",
+      "end_frame_desc": "Rat race treadmill \u2014 competing for debt \u2014 end",
+      "layers_fg_mg_bg": {
+        "fg": "Neon phone haze / door frame",
+        "mg": "competing_crowd",
+        "bg": "Asphalt night street / iron wall"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected opening on an empty office because the human face must be trapped immediately.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "f0": 563,
+      "f1": 683,
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S08_ADVICE_LIE",
+      "beat_id": "B7_ADVICE_IS_CONTROL",
+      "scene_id": "NEON_HYPOCRISY_STREET",
+      "t0": 22.76,
+      "t1": 25.93,
+      "dramatic_purpose": "Advice words on screen \u2014 tension before vacuum",
+      "subject_id": "wise_man",
+      "subject_width_m": 0.45,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        1.55,
+        1.8
+      ],
+      "look_at_xyz": [
+        0,
+        1.45,
+        0
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "shallow",
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "reason": "Advice words on screen \u2014 tension before vacuum",
+      "start_frame_desc": "Advice words on screen \u2014 tension before vacuum \u2014 start",
+      "end_frame_desc": "Advice words on screen \u2014 tension before vacuum \u2014 end",
+      "layers_fg_mg_bg": {
+        "fg": "Neon phone haze / door frame",
+        "mg": "wise_man",
+        "bg": "Asphalt night street / iron wall"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected opening on an empty office because the human face must be trapped immediately.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "f0": 683,
+      "f1": 778,
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S09_CONTROL_REVEAL",
+      "beat_id": "B7_ADVICE_IS_CONTROL",
+      "scene_id": "NEON_HYPOCRISY_STREET",
+      "t0": 25.93,
+      "t1": 28.2,
+      "dramatic_purpose": "CONTROL iron seal slams \u2014 vacuum braam shatter",
+      "subject_id": "wise_man",
+      "subject_width_m": 0.45,
+      "shot_size": "WS",
+      "camera_angle": "high_angle",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        1.55,
+        1.8
+      ],
+      "look_at_xyz": [
+        0,
+        1.45,
+        0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "deep",
+      "move": "crane_arc",
+      "motivation": "REVEAL",
+      "reason": "CONTROL iron seal slams \u2014 vacuum braam shatter",
+      "start_frame_desc": "CONTROL iron seal slams \u2014 vacuum braam shatter \u2014 start",
+      "end_frame_desc": "CONTROL iron seal slams \u2014 vacuum braam shatter \u2014 end",
+      "layers_fg_mg_bg": {
+        "fg": "Neon phone haze / door frame",
+        "mg": "wise_man",
+        "bg": "Asphalt night street / iron wall"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected opening on an empty office because the human face must be trapped immediately.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "f0": 778,
+      "f1": 846,
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S10_LISTEN_DO",
+      "beat_id": "B8_LISTEN_DO",
+      "scene_id": "NEON_HYPOCRISY_STREET",
+      "t0": 28.2,
+      "t1": 34.0,
+      "dramatic_purpose": "Wisdom chime \u2014 listen to DO not SAY, loop to humble",
+      "subject_id": "wise_man",
+      "subject_width_m": 0.45,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0,
+        1.55,
+        1.8
+      ],
+      "look_at_xyz": [
+        0,
+        1.45,
+        0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "deep",
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "reason": "Wisdom chime \u2014 listen to DO not SAY, loop to humble",
+      "start_frame_desc": "Wisdom chime \u2014 listen to DO not SAY, loop to humble \u2014 start",
+      "end_frame_desc": "Wisdom chime \u2014 listen to DO not SAY, loop to humble \u2014 end",
+      "layers_fg_mg_bg": {
+        "fg": "Neon phone haze / door frame",
+        "mg": "wise_man",
+        "bg": "Asphalt night street / iron wall"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected opening on an empty office because the human face must be trapped immediately.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "f0": 846,
+      "f1": 1020,
+      "ease": "easeInOutCubic"
+    }
+  ]
+}
