@@ -14,6 +14,7 @@
 import * as THREE from 'three';
 import { buildStickWorld, SHOT_CAM, W, H, cameraAt, animateWorld } from './stick_world.js';
 import { applyEngineLaws, LAWS } from './engine_laws.js';
+import { CinemaPost } from './render_post.js';
 
 window.__THREE__ = THREE;
 
@@ -21,6 +22,7 @@ const q = new URLSearchParams(location.search);
 const raw = q.get('laws');
 const laws = raw === 'none' ? [] : (raw ? raw.split(',') : LAWS).map(s => s.trim()).filter(Boolean);
 const useLens = q.get('lens') !== '0';
+const usePost = q.get('post') !== '0';   // real DoF / motion blur / halation / grain
 
 const canvas = document.createElement('canvas');
 canvas.width = W; canvas.height = H;
@@ -61,6 +63,9 @@ for (const sc of Object.values(world.scenes)) sc.environment = env;
 const fovFromMM = (mm) => 2 * Math.atan(12 / mm) * 180 / Math.PI;
 
 const lawReport = applyEngineLaws(world, renderer, { THREE, laws, width: W, height: H });
+const post = usePost ? new CinemaPost(THREE, renderer, W, H, {
+  maxCoC: Number(q.get('coc') || 22), grain: 0.05, halation: 0.05, ca: 0.0016,
+}) : null;
 
 function placeAt(t) {
   animateWorld(world, t);
@@ -80,8 +85,17 @@ window.renderLawFrameAt = (t, frameIndex = 0, withLens = useLens) => {
   const scene = placeAt(t);
   if (lawReport.faceDriver) lawReport.faceDriver(t);
   const t0 = performance.now();
-  renderer.setRenderTarget(null);
-  renderer.render(scene, camera);
+  if (post) {
+    // focus follows the declared DoF mode of the shot: the subject plane, not the lens stop
+    const c = cameraAt(t);
+    const dist = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
+    post.setFocus(dist);
+    post.setAperture(c.mm >= 85 ? 1.0 : c.mm >= 50 ? 0.62 : 0.34);   // long lens = thin plane
+    post.render(scene, camera, frameIndex);
+  } else {
+    renderer.setRenderTarget(null);
+    renderer.render(scene, camera);
+  }
   const glMs = performance.now() - t0;
   let out = canvas, lensMs = 0;
   if (withLens && lawReport.lens) {
