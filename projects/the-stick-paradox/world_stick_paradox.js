@@ -738,16 +738,19 @@ export async function createStickParadoxWorld() {
   {
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 7), new THREE.MeshStandardMaterial({ map: tex.woodDark, color: '#33241a', roughness: 0.8 }));
     floor.rotation.x = -Math.PI / 2; workshop.add(floor);
-    const wallMat = new THREE.MeshStandardMaterial({ map: tex.plaster, color: '#b9a98c', roughness: 0.95 });
+    // lime-plaster forge at room scale: the shared tex.plaster plate is a 4 m crop, so
+    // its trowel marks arrive at wallpaper size on a 6 x 3.1 m wall
+    const wallMat = forge.plaster(3.2, 3.2, [196, 176, 146]);
+    wallMat.roughness = 0.96; wallMat.envMapIntensity = 0.3;
     const back = new THREE.Mesh(new THREE.PlaneGeometry(6, 3.1), wallMat); back.position.set(0, 1.55, -2.4); workshop.add(back);
     const left = new THREE.Mesh(new THREE.PlaneGeometry(7, 3.1), wallMat); left.rotation.y = Math.PI / 2; left.position.set(-3, 1.55, 0); workshop.add(left);
     // shaft of dusty light from high window (right)
-    const shaft = new THREE.Mesh(new THREE.ConeGeometry(1.15, 3.4, 18, 1, true),
-      new THREE.MeshBasicMaterial({ color: '#ffd88e', transparent: true, opacity: 0.15, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
-    shaft.position.set(1.4, 1.7, -0.9); shaft.rotation.z = 0.5; shaft.userData.noShadow = true; workshop.add(shaft);
+    const shaft = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 3.6),
+      new THREE.MeshBasicMaterial({ map: tex.softDot, color: '#ffd88e', transparent: true, opacity: 0.075, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    shaft.position.set(1.5, 1.6, -1.0); shaft.rotation.set(0.10, -0.55, 0.42); shaft.userData.noShadow = true; workshop.add(shaft);
     // leaf-dapple gobo on the back wall
-    const wGobo = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.5), new THREE.MeshBasicMaterial({ map: goboTex, transparent: true, depthWrite: false, opacity: 0.32 }));
-    wGobo.position.set(0.3, 1.62, -2.38); wGobo.userData.noShadow = true; workshop.add(wGobo);
+    const wGobo = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.6), new THREE.MeshBasicMaterial({ map: goboTex, transparent: true, depthWrite: false, opacity: 0.14 }));
+    wGobo.position.set(1.05, 1.85, -2.38); wGobo.userData.noShadow = true; workshop.add(wGobo);
 
     // 1) crutch leaning in the doorway
     const crutchMat = new THREE.MeshStandardMaterial({ color: '#7a5a36', roughness: 0.45 });
@@ -762,7 +765,10 @@ export async function createStickParadoxWorld() {
     crutchGrip.rotation.z = Math.PI / 2; crutchGrip.position.set(0, 0.88, 0); crutchGroup.add(crutchGrip);
     const crutchPad = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.05, 0.32), new THREE.MeshStandardMaterial({ color: '#2b2019', roughness: 0.9 }));
     crutchPad.position.set(0, 1.24, 0); crutchGroup.add(crutchPad);
-    crutchGroup.position.set(-0.02, 0, -0.34); crutchGroup.rotation.z = -0.21; workshop.add(crutchGroup);
+    // leans in the doorway on the left, off the sight-line of the charpai — dead centre
+    // it read as a ladder laid across the frame
+    crutchGroup.position.set(-2.62, 0, -1.05); crutchGroup.rotation.set(0.10, 1.15, -0.26);
+    crutchGroup.scale.setScalar(0.92); workshop.add(crutchGroup);
 
     // 2) bicycle with training wheels (frame tubes + torus wheels)
     const bike = new THREE.Group();
@@ -797,28 +803,40 @@ export async function createStickParadoxWorld() {
 
     // 3) violin case under a charpoy (woven daybed)
     const charpoy = new THREE.Group();
-    const woodMat = new THREE.MeshStandardMaterial({ map: tex.wood, color: '#503a28', roughness: 0.6 });
+    const woodMat = new THREE.MeshStandardMaterial({ map: tex.wood, color: '#7e6042', roughness: 0.62 });
     for (const [dx, dz] of [[-0.75, -0.42], [0.75, -0.42], [-0.75, 0.42], [0.75, 0.42]]) {
       const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.62, 8), woodMat);
       leg.position.set(dx, 0.31, dz); charpoy.add(leg);
     }
     const frameTop = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.05, 1.0), woodMat); frameTop.position.y = 0.64; charpoy.add(frameTop);
     const weaveTex = makeCanvas(256, 256, (ctx, w, h) => {
-      ctx.fillStyle = '#54432e'; ctx.fillRect(0, 0, w, h);
-      for (let x = 0; x < w; x += 13) { ctx.fillStyle = 'rgba(28,20,12,0.5)'; ctx.fillRect(x, 0, 4, h); }
-      for (let y = 0; y < h; y += 13) { ctx.fillStyle = 'rgba(120,98,66,0.55)'; ctx.fillRect(0, y, w, 4); }
+      ctx.fillStyle = '#7a6242'; ctx.fillRect(0, 0, w, h);
+      for (let x = 0; x < w; x += 13) { ctx.fillStyle = 'rgba(46,34,20,0.42)'; ctx.fillRect(x, 0, 4, h); }
+      for (let y = 0; y < h; y += 13) { ctx.fillStyle = 'rgba(196,166,120,0.5)'; ctx.fillRect(0, y, w, 4); }
+      for (let y = 6; y < h; y += 13) { ctx.fillStyle = 'rgba(255,236,196,0.16)'; ctx.fillRect(0, y, w, 1.6); }
       speckle(ctx, 220, ['rgba(0,0,0,0.3)', 'rgba(210,190,150,0.25)'], 0.4, 1.4, { w, h });
     });
     weaveTex.colorSpace = THREE.SRGBColorSpace;
     const weave = new THREE.Mesh(new THREE.PlaneGeometry(1.56, 0.9),
-      new THREE.MeshStandardMaterial({ map: weaveTex, color: '#6b563b', roughness: 0.97, side: THREE.DoubleSide }));
+      new THREE.MeshStandardMaterial({ map: weaveTex, color: '#a98c62', roughness: 0.95, side: THREE.DoubleSide }));
     weave.rotation.x = -Math.PI / 2; weave.position.y = 0.668; charpoy.add(weave);
+    {   // the rope bed sags between the rails - a flat plane was what made the cot read
+        // as a black slab with a pillow hovering over it
+      const wp = weave.geometry.attributes.position;
+      for (let i = 0; i < wp.count; i++) {
+        const px = wp.getX(i), py = wp.getY(i);
+        wp.setZ(i, -0.028 * Math.cos(px / 0.78 * Math.PI / 2) * Math.cos(py / 0.45 * Math.PI / 2) * Math.sign(1));
+      }
+      wp.needsUpdate = true; weave.geometry.computeVertexNormals();
+    }
     // pillow
     const pillow = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.42, 4, 10), new THREE.MeshStandardMaterial({ map: tex.clothWhite, color: '#d8d2c0', roughness: 0.9 }));
-    pillow.rotation.z = Math.PI / 2; pillow.position.set(0, 0.72, -0.28); pillow.scale.set(1, 1, 0.6); charpoy.add(pillow);
+    pillow.rotation.z = Math.PI / 2; pillow.position.set(0.02, 0.695, -0.28); pillow.scale.set(1, 1, 0.6); charpoy.add(pillow);
     // violin case sliding out from under
     const vcase = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.62, 6, 14), new THREE.MeshStandardMaterial({ color: '#241d18', roughness: 0.35, metalness: 0.15 }));
-    vcase.rotation.z = Math.PI / 2 - 0.06; vcase.position.set(-0.10, 0.475, 0.34); charpoy.add(vcase);
+    // on the floor, tipped against the near leg - held at rail height it read as
+    // a slab of meat floating under a table
+    vcase.rotation.set(0, 0.24, Math.PI / 2 - 0.20); vcase.position.set(-0.30, 0.115, 0.46); charpoy.add(vcase);
     charpoy.position.set(-0.52, 0, -0.72); charpoy.rotation.y = 0.30; workshop.add(charpoy);
 
     // 4) old phone glowing unanswered on the bedside stool
