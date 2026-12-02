@@ -258,16 +258,24 @@ function catenary(a, b, sag, segments) {
 function buildCane(THREE, { leather, brass, wood }) {
   const g = new THREE.Group();
   const shaftMat = new THREE.MeshStandardMaterial({ map: wood, color: '#6b4a30', roughness: 0.42, metalness: 0.06 });
-  const leatherMat = new THREE.MeshStandardMaterial({ map: leather, color: '#5a3a26', roughness: 0.72, metalness: 0.02 });
-  const brassMat = new THREE.MeshStandardMaterial({ color: '#c9a24b', roughness: 0.28, metalness: 0.95, envMapIntensity: 1.4 });
+  // worn leather, not a black blob: the crook is the one object he touches all day, so
+  // it has to catch the dawn as a soft sheen where the hand is NOT
+  const leatherMat = new THREE.MeshPhysicalMaterial({ map: leather, color: '#77502f', roughness: 0.52, metalness: 0.0,
+    sheen: 0.5, clearcoat: 0.18, clearcoatRoughness: 0.55, envMapIntensity: 0.8 });
+  leatherMat.sheenColor = new THREE.Color('#d9b98a');
+  const brassMat = new THREE.MeshPhysicalMaterial({ color: '#a9863d', roughness: 0.22, metalness: 1.0, envMapIntensity: 1.55 });
   const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.0165, 0.0215, 0.78, 18), shaftMat);
   shaft.position.y = 0.41; g.add(shaft);
   const hook = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.018, 12, 26, Math.PI * 1.02), leatherMat);
   hook.position.y = 0.805; hook.rotation.z = Math.PI * 0.02; g.add(hook); // crook opening toward -x
   const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.0212, 0.0212, 0.028, 18), brassMat);
   collar.position.y = 0.745; g.add(collar);
-  const ferrule = new THREE.Mesh(new THREE.CylinderGeometry(0.0235, 0.0245, 0.07, 18), brassMat);
-  ferrule.position.y = 0.036; g.add(ferrule);
+  // a real ferrule is a SHORT tapered socket with a rim, ~4.5 cm up the shaft. At 7 cm of
+  // flat orange cylinder it read as a plastic cap in the S02 ECU
+  const ferrule = new THREE.Mesh(new THREE.CylinderGeometry(0.0226, 0.0252, 0.046, 18), brassMat);
+  ferrule.position.y = 0.024; g.add(ferrule);
+  const ferruleRim = new THREE.Mesh(new THREE.TorusGeometry(0.0248, 0.0028, 8, 22), brassMat);
+  ferruleRim.rotation.x = Math.PI / 2; ferruleRim.position.y = 0.0045; g.add(ferruleRim);
   return g;
 }
 
@@ -1052,7 +1060,9 @@ export async function createStickParadoxWorld() {
   ray1.userData.noShadow = true; street.add(ray1);
 
   // ---- sun disc
-  const sun = new THREE.Mesh(new THREE.CircleGeometry(0.58, 40), new THREE.MeshBasicMaterial({ color: '#ffffff', fog: false }));
+  // pure white clipped to a hard pancake under ACES at exposure 0.955; a warm disc keeps
+  // the highlight rolloff instead
+  const sun = new THREE.Mesh(new THREE.CircleGeometry(0.58, 40), new THREE.MeshBasicMaterial({ color: '#ffe9c0', fog: false }));
   sun.position.set(-0.55, 1.18, -13.62); street.add(sun);
 
   shadowify(scene);
