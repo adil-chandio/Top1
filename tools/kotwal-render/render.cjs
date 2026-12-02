@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const W = +(process.env.W || 1080), H = +(process.env.H || 1920);
 const OUT = process.env.OUT || '/tmp/kotwal_v14/frames';
+const PAGE = process.env.PAGE || 'kotwal-danda-v14-singularity';
 const F0 = +(process.env.F0 || 0), F1 = +(process.env.F1 || 1200);
 const PROG = process.env.PROG || '/tmp/kotwal_v14/progress.txt';
 fs.mkdirSync(OUT, { recursive: true });
@@ -17,7 +18,7 @@ fs.mkdirSync(OUT, { recursive: true });
   });
   const p = await b.newPage();
   p.on('pageerror', e => console.log('[PAGEERR]', e.message.slice(0, 300)));
-  await p.goto(`http://127.0.0.1:8099/projects/kotwal-danda-v14-singularity/page_kotwal.html?w=${W}&h=${H}`,
+  await p.goto(`http://127.0.0.1:8099/projects/${PAGE}/page_kotwal.html?w=${W}&h=${H}`,
     { waitUntil: 'networkidle2', timeout: 180000 });
   await p.waitForFunction('window.__ready === true', { timeout: 180000 });
 

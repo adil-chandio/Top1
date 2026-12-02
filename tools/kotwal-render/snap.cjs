@@ -14,7 +14,7 @@ fs.mkdirSync(OUT, { recursive: true });
   p.on('pageerror', e => console.log('[ERR]', e.message.slice(0,300)));
   p.on('console', m => { const t=m.text(); if(t.includes('ERR')||t.includes('fail')) console.log('[page]', t.slice(0,200)); });
   await p.setViewport({ width: W, height: H });
-  await p.goto(`http://127.0.0.1:8099/projects/kotwal-danda-v14-singularity/page_kotwal.html?w=${W}&h=${H}`,
+  await p.goto(`http://127.0.0.1:8099/projects/kotwal-danda-v15-texture/page_kotwal.html?w=${W}&h=${H}`,
     { waitUntil: 'networkidle2', timeout: 120000 });
   await p.waitForFunction('window.__ready === true', { timeout: 90000 });
   for (const f of FRAMES) {

@@ -7,12 +7,14 @@ from PIL import Image
 from audio_imax_dsp import find_ffmpeg
 
 FF = find_ffmpeg()
-FR = "/tmp/kotwal_v14/frames"
-OV = "/tmp/kotwal_v14/overlays"
-BK = "/tmp/kotwal_v14/baked"
-EXP = "/home/user/Top1/exports/kotwal-danda-v14-singularity"
-AUD = os.path.join(EXP, "Kotwal-Danda-V14-master.wav")
-OUT = os.path.join(EXP, "Kotwal-Danda-V14.mp4")
+TAG = os.environ.get("TAG", "kotwal_v14")
+VER = os.environ.get("VER", "V14")
+FR = f"/tmp/{TAG}/frames"
+OV = f"/tmp/{TAG}/overlays"
+BK = f"/tmp/{TAG}/baked"
+EXP = os.environ.get("EXP", "/home/user/Top1/exports/kotwal-danda-v14-singularity")
+AUD = os.path.join(EXP, f"Kotwal-Danda-{VER}-master.wav")
+OUT = os.path.join(EXP, f"Kotwal-Danda-{VER}.mp4")
 FPS, N = 30, 1200
 os.makedirs(BK, exist_ok=True)
 
@@ -33,7 +35,7 @@ for n, o in sorted(ovs.items()):
 # ---- 2. assemble the input list: baked where it exists, raw elsewhere -----
 have = sorted(int(os.path.basename(p)[1:6]) for p in glob.glob(os.path.join(BK, "b*.png")))
 print(f"[bake] baked {len(have)} of {N}")
-lst = "/tmp/kotwal_v14/frames_seq.txt"
+lst = f"/tmp/{TAG}/frames_seq.txt"
 missing = []
 with open(lst, "w") as f:
     for i in range(N):
@@ -87,5 +89,5 @@ for idx, f in enumerate(range(0, N, max(1, N // 24))[:24]):
     if not os.path.exists(src):
         continue
     sheet.paste(Image.open(src).resize((w, h)), ((idx % cols) * w, (idx // cols) * h))
-sheet.save(os.path.join(EXP, "Kotwal-Danda-V14-contact-sheet.png"))
+sheet.save(os.path.join(EXP, f"Kotwal-Danda-{VER}-contact-sheet.png"))
 print("[sheet] done")

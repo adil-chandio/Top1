@@ -2,7 +2,8 @@ const puppeteer = require('/home/user/Top1/node_modules/puppeteer');
 const fs = require('fs');
 const path = require('path');
 const W=+(process.env.W||1080), H=+(process.env.H||1920);
-const OUT='/tmp/kotwal_v14/overlays';
+const OUT=process.env.OVOUT||'/tmp/kotwal_v14/overlays';
+const PAGE=process.env.PAGE||'kotwal-danda-v14-singularity';
 const FPS=30, TOTAL=1200;
 fs.mkdirSync(OUT,{recursive:true});
 (async()=>{
@@ -12,7 +13,7 @@ fs.mkdirSync(OUT,{recursive:true});
       '--enable-unsafe-swiftshader','--disable-dev-shm-usage','--no-zygote']});
   const p=await b.newPage();
   p.on('pageerror',e=>console.log('[ERR]',e.message.slice(0,200)));
-  await p.goto(`http://127.0.0.1:8099/projects/kotwal-danda-v14-singularity/page_kotwal_type.html?w=${W}&h=${H}`,
+  await p.goto(`http://127.0.0.1:8099/projects/${PAGE}/page_kotwal_type.html?w=${W}&h=${H}`,
     {waitUntil:'networkidle2',timeout:120000});
   await p.waitForFunction('window.TYPE_READY===true',{timeout:60000});
   let drawn=0;

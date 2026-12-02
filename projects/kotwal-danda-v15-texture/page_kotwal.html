@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8"/>
+<title>Kotwal / Danda — V14.0 Singularity 9:16 Master</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #05070d; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/node_modules/three/build/three.module.js",
+    "three/addons/": "/node_modules/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { createKotwalWorldV14, FPS, TOTAL_FRAMES } from '/projects/kotwal-danda-v15-texture/film_kotwal_world.js';
+import { createKotwalDirectorV14 } from '/projects/kotwal-danda-v15-texture/film_kotwal.js';
+import {
+  createGodV2CinemaComposer,
+  inspectFrameSilhouetteGate,
+} from '/tools/monarch-v6-imax-sdk/core/god_v2_postfx_sdk.js';
+import {
+  enableSurgicalCrossSectionOnMaterial,
+  updateSurgicalCrossSection,
+  enableBlueprintScanWaveOnMaterial,
+  updateBlueprintScanWave,
+  createInvestigativeTrajectoryRibbon,
+  createCylindricalGodRayBeam,
+  createDiegeticEvidenceCard3D,
+} from '/tools/monarch-v6-imax-sdk/core/singularity_v14_cinema_sdk.js';
+
+const params = new URLSearchParams(location.search);
+const W = parseInt(params.get('w') || '1080', 10);
+const H = parseInt(params.get('h') || '1920', 10);
+
+const canvas = document.createElement('canvas');
+canvas.width = W;
+canvas.height = H;
+document.body.appendChild(canvas);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas, antialias: false, alpha: false,
+  powerPreference: 'high-performance',
+  preserveDrawingBuffer: true,
+});
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.sortObjects = true;
+renderer.autoClear = false;
+
+const camera = new THREE.PerspectiveCamera(38, W / H, 0.035, 60.0);
+
+const voiceLock = await fetch('/projects/kotwal-danda-v15-texture/voice-lock-kotwal-v15.json')
+  .then((r) => r.json());
+
+const world = await createKotwalWorldV14(renderer, W, H, voiceLock);
+const composer = createGodV2CinemaComposer(renderer, W, H, { linearHdrScene: true });
+const director = createKotwalDirectorV14(renderer, world, composer, camera, voiceLock, W, H);
+
+const gl = renderer.getContext();
+
+// ---------------------------------------------------------------------------
+// V14 aux systems: built once, parented to the sets.
+// ---------------------------------------------------------------------------
+// 1. God rays, one per set, motivated by a practical in that set.
+for (const g of [
+  { set: 'SET_A', f0: 0, f1: 458, origin: [2.25, 3.42, 0.55], target: [0.0, 0.0, 0.10],
+    topWidth: 0.11, bottomWidth: 1.05, color: '#ffb703', intensity: 0.020 },
+  { set: 'SET_C', f0: 736, f1: 1200, origin: [0.10, 2.86, -2.10], target: [0.26, 0.86, -1.40],
+    topWidth: 0.07, bottomWidth: 0.42, color: '#8fc4ff', intensity: 0.026 },
+]) {
+  const beamRes = createCylindricalGodRayBeam({
+    origin: new THREE.Vector3(...g.origin),
+    target: new THREE.Vector3(...g.target),
+    topWidth: g.topWidth, bottomWidth: g.bottomWidth,
+    color: g.color, intensity: g.intensity,
+  });
+  const beam = beamRes.mesh || beamRes;
+  beam.userData = { ...g, mat: beamRes.mat || beam.material };
+  world.sets[g.set].add(beam);
+  director.aux.godrays.push(beam);
+}
+
+// 2. The trajectory ribbon: the path the cane walked him.
+{
+  const pts = [[-0.82, 0.02, 3.2], [-0.80, 0.02, 1.9], [-0.84, 0.02, 0.9],
+    [-0.50, 0.02, 0.30], [-0.10, 0.02, -0.20], [0.20, 0.02, -0.90],
+    [0.24, 0.02, -2.10], [0.18, 0.02, -3.40]];
+  const ribbonRes = createInvestigativeTrajectoryRibbon(pts, {
+    radius: 0.014, color: '#2f7fb8', headColor: '#ffb703', dashRepeat: 2.4,
+  });
+  const ribbon = ribbonRes.mesh || ribbonRes;
+  ribbon.userData = { f0: 200, f1: 409, mat: ribbonRes.mat || ribbon.material };
+  world.sets.SET_A.add(ribbon);
+  director.aux.ribbons.push(ribbon);
+}
+
+// 3. Physics evidence cards — diegetic, mounted on the wall of each set.
+{
+  const cards = [
+    { set: 'SET_A', f0: 253, f1: 409, pos: [-1.05, 1.34, 0.30], rot: [0, 0.52, 0.04],
+      kicker: 'KOTWAL // EXHIBIT 01', headline: 'NINE YEARS',
+      highlightPhrase: '31,100 TAPS' },
+    { set: 'SET_C', f0: 962, f1: 1200, pos: [1.30, 1.30, -1.10], rot: [0, -0.62, -0.03],
+      kicker: 'KOTWAL // EXHIBIT 02', headline: 'ZERO FAULTS',
+      highlightPhrase: 'IT NEVER ASKED' },
+  ];
+  for (const c of cards) {
+    const cardRes = createDiegeticEvidenceCard3D({
+      widthM: 0.48, heightM: 0.64,
+      kicker: c.kicker, headline: c.headline, highlightPhrase: c.highlightPhrase,
+      paperHex: '#dfd7c5', inkHex: '#18181b', highlightHex: '#b4771a',
+    });
+    const card = cardRes.mesh || cardRes;
+    card.position.set(...c.pos);
+    card.rotation.set(...c.rot);
+    card.userData = c;
+    card.visible = false;
+    world.sets[c.set].add(card);
+    director.aux.cards.push(card);
+  }
+}
+
+// 4. V14 cross-section on the cane during S12, and the blueprint scan wave
+//    on the bin during S19 — the two systems that carry the film's argument.
+const caneMats = [];
+world.caneGroup.traverse((o) => {
+  if (o.isMesh && o.material && o.material.isMeshPhysicalMaterial) caneMats.push(o.material);
+});
+const caneX = caneMats[0];
+if (caneX) {
+  enableSurgicalCrossSectionOnMaterial(caneX, {
+    normal: new THREE.Vector3(0, 1, 0), constant: 999.0,
+    capColor: '#5a3a1e', glowColor: '#ffb703', edgeWidth: 0.010, enabled: 0.0,
+  });
+}
+const binSteel = (() => {
+  let found = null;
+  world.sets.SET_C.traverse((o) => {
+    if (!found && o.isMesh && o.material?.isMeshPhysicalMaterial && o.material.metalness > 0.8) {
+      found = o.material;
+    }
+  });
+  return found;
+})();
+if (binSteel) {
+  enableBlueprintScanWaveOnMaterial(binSteel, {
+    scanAxis: new THREE.Vector3(0, 1, 0), scanCoord: 999.0, bandWidth: 0.30,
+    gridScale: 7.0, blueprintBgColor: '#081426', blueprintLineColor: '#38bdf8',
+    scanFrontColor: '#ffb703', enabled: 0.0,
+  });
+}
+console.log('[kotwal] aux ready: godrays', director.aux.godrays.length,
+  'ribbons', director.aux.ribbons.length, 'cards', director.aux.cards.length,
+  'crossSection', !!caneX, 'blueprint', !!binSteel);
+
+// ---------------------------------------------------------------------------
+// Frame render
+// ---------------------------------------------------------------------------
+let lastFrame = -999;
+const prevPos = new THREE.Vector3();
+const camAux = camera.clone();
+
+function findSeam(f) {
+  for (const s of director.SEAMS) {
+    if (f >= s.cutFrame - s.halfSpan && f <= s.cutFrame + s.halfSpan) return s;
+  }
+  return null;
+}
+
+function driveAux(f, tSec) {
+  // God rays: fade with the shot window they belong to.
+  for (const beam of director.aux.godrays) {
+    const g = beam.userData;
+    // S16 [736-780] looks down the lane's own beam axis; it renders as a
+    // full-frame smear. The beam belongs to the bin shots, not the approach.
+    const blocked = g.set === 'SET_C' && f >= 736 && f < 782;
+    const on = !blocked && f >= g.f0 && f < g.f1;
+    beam.visible = on;
+    if (!on) continue;
+    const a = Math.min(1, (f - g.f0) / 12) * Math.min(1, (g.f1 - f) / 12);
+    const u = (beam.userData.mat || beam.material)?.uniforms;
+    if (u?.uIntensity) u.uIntensity.value = g.intensity * a;
+    else if (u?.uOpacity) u.uOpacity.value = g.intensity * a;
+  }
+  // Ribbon: dashes crawl once during VO_03, then it is gone for good.
+  for (const r of director.aux.ribbons) {
+    const d = r.userData;
+    const on = f >= d.f0 && f < d.f1;
+    r.visible = on;
+    if (!on) continue;
+    const u = (r.userData.mat || r.material)?.uniforms;
+    if (u?.uTime) u.uTime.value = tSec;
+    if (u?.uProgress) u.uProgress.value = Math.min(1, (f - d.f0) / 40);
+  }
+  // Evidence cards: in for their window, and out on the cut.
+  for (const c of director.aux.cards) {
+    const d = c.userData;
+    const on = f >= d.f0 && f < d.f1;
+    c.visible = on;
+    if (on) c.rotation.z = d.rot[2] + Math.sin(tSec * 0.9) * 0.006;
+  }
+
+  // S12 cross-section: the slice plane sweeps down the cane over 48 frames.
+  if (caneX) {
+    const inWin = f >= 552 && f < 600;
+    updateSurgicalCrossSection(caneX, {
+      normal: new THREE.Vector3(0, 1, 0),
+      constant: inWin ? THREE.MathUtils.lerp(1.30, 0.30, (f - 552) / 47) : 999.0,
+      enabled: inWin ? 1.0 : 0.0,
+    });
+  }
+  // S19 blueprint rewind: the scan sweeps UP the bin, against gravity.
+  if (binSteel) {
+    const inWin = f >= 874 && f < 916;
+    updateBlueprintScanWave(binSteel, {
+      scanAxis: new THREE.Vector3(0, 1, 0),
+      scanCoord: inWin ? THREE.MathUtils.lerp(0.05, 1.45, (f - 874) / 41) : 999.0,
+      enabled: inWin ? 1.0 : 0.0,
+    });
+  }
+}
+
+function render3DFrame(frameIndex) {
+  const f = THREE.MathUtils.clamp(Math.round(frameIndex), 0, TOTAL_FRAMES - 1);
+  const tSec = f / FPS;
+  const env = voiceLock.frame_audio_env?.[f] || [0, 0];
+  const audioTrans = env[0] || 0;
+  const audioSub = env[1] || 0;
+
+  world.tick(1 / FPS, tSec);
+  driveAux(f, tSec);
+
+  const seam = findSeam(f);
+  let cfg;
+  let motionVec = [0, 0];
+
+  if (seam) {
+    const p = THREE.MathUtils.clamp(
+      (f - (seam.cutFrame - seam.halfSpan)) / (seam.halfSpan * 2), 0, 1);
+
+    const shotOut = director.SHOTS[seam.outIdx];
+    const shotIn = director.SHOTS[seam.inIdx];
+
+    const cfgA = director.applyShot(f, shotOut, camera);
+    renderer.setRenderTarget(composer.rtA);
+    renderer.clear(true, true, true);
+    renderer.render(world.scene, camera);
+
+    const cfgB = director.applyShot(f, shotIn, camAuxLocal());
+    renderer.setRenderTarget(composer.rtB);
+    renderer.clear(true, true, true);
+    renderer.render(world.scene, camAux);
+
+    cfg = p < 0.5 ? cfgA : cfgB;
+
+    if (lastFrame === f - 1) {
+      motionVec[0] = THREE.MathUtils.clamp((cfg.pos.x - prevPos.x) * 0.14, -0.022, 0.022);
+      motionVec[1] = THREE.MathUtils.clamp((cfg.pos.y - prevPos.y) * 0.10, -0.018, 0.018);
+    }
+    prevPos.copy(cfg.pos);
+    lastFrame = f;
+
+    composer.composePreRendered(camera, camAux, {
+      mode: seam.mode, progress: p,
+      whipDir: [1.0, 0.0], zoomSign: 1.0, flashTint: seam.flashTint,
+    }, {
+      gtaoStrength: 0.50, focusDist: cfg.focus, aperture: cfg.aperture,
+      bloomStrength: 0.19, exposure: 0.90, time: tSec,
+      vignette: 0.30, grain: 0.012, chromatic: 0.0022,
+      motionVec, audioSub, audioTrans,
+      rainAmount: 0.0,
+      warmMemoryMix: seam.outIdx <= 8 && seam.inIdx >= 9 ? 0.18 : 0.0,
+      scopeCrop: 0.0,
+    });
+  } else {
+    const { shot } = director.activeShot(f);
+    cfg = director.applyShot(f, shot, camera);
+
+    renderer.setRenderTarget(composer.rtA);
+    renderer.clear(true, true, true);
+    renderer.render(world.scene, camera);
+    renderer.setRenderTarget(null);
+
+    if (lastFrame === f - 1) {
+      motionVec[0] = THREE.MathUtils.clamp((cfg.pos.x - prevPos.x) * 0.14, -0.022, 0.022);
+      motionVec[1] = THREE.MathUtils.clamp((cfg.pos.y - prevPos.y) * 0.10, -0.018, 0.018);
+    }
+    prevPos.copy(cfg.pos);
+    lastFrame = f;
+
+    composer.composePreRendered(camera, null, null, {
+      gtaoStrength: 0.48, focusDist: cfg.focus, aperture: cfg.aperture,
+      bloomStrength: 0.19, exposure: 0.90, time: tSec,
+      vignette: 0.28, grain: 0.012, chromatic: 0.0020,
+      motionVec, audioSub, audioTrans,
+      rainAmount: 0.0, warmMemoryMix: 0.0, scopeCrop: 0.0,
+    });
+  }
+  return { frame: f, shot: director.activeShot(f).shot.id, seam: seam?.mode ?? 0 };
+}
+
+function camAuxLocal() {
+  return camAux;
+}
+
+// ---------------------------------------------------------------------------
+// Public API for the node render driver
+// ---------------------------------------------------------------------------
+window.renderFramePNG = (frame) => {
+  const st = render3DFrame(frame);
+  return { png: canvas.toDataURL('image/png'), state: st };
+};
+
+window.renderFrameRaw = (frame) => {
+  const st = render3DFrame(frame);
+  return st;
+};
+
+window.preflight = (frames = [0, 45, 92, 146, 200, 253, 306, 362, 409, 458,
+  510, 552, 600, 645, 700, 736, 780, 826, 874, 916, 963, 1012, 1060, 1150]) => {
+  return frames.map((f) => {
+    render3DFrame(f);
+    const gate = inspectFrameSilhouetteGate(gl, W, H);
+    return { f, ...gate };
+  });
+};
+
+window.FILM = { W, H, FPS, TOTAL_FRAMES, voiceLock };
+window.__world = world;
+window.__dir = director;
+window.__renderer = renderer;
+window.__canvas = canvas;
+window.__THREE = THREE;
+window.actorBBox = () => {
+  if (!world.actor) return null;
+  world.actor.root.updateMatrixWorld(true);
+  const b = new THREE.Box3().setFromObject(world.actor.root);
+  return { min: b.min.toArray(), max: b.max.toArray(), size: b.getSize(new THREE.Vector3()).toArray() };
+};
+window.__ready = true;
+console.log('[kotwal] ready', W, 'x', H, TOTAL_FRAMES, 'frames');
+</script>
+</body>
+</html>
