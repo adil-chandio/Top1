@@ -110,11 +110,14 @@ clinicKey.shadow.camera.top = 6; clinicKey.shadow.camera.bottom = -3;
 clinicKey.shadow.camera.near = 1; clinicKey.shadow.camera.far = 30;
 clinicKey.shadow.bias = -0.0005; clinicKey.shadow.radius = 4;
 clinicKey.shadow.camera.updateProjectionMatrix();
+const workshopBounce = new THREE.PointLight('#ffb877', 2.1, 4.2, 2); workshopBounce.position.set(0.9, 0.30, 0.55);
 const chaiWarm = new THREE.PointLight('#ffb066', 3.4, 3.6, 2); chaiWarm.position.set(-1.7, 0.95, -1.5);
 const doorSpill = new THREE.SpotLight('#ffedcd', 8.5, 9, 0.62, 0.65, 1.4);
 doorSpill.position.set(-2.2, 1.9, -3.4); doorSpill.target.position.set(0.1, 0.6, -1.2);
 
-const workshopHemi = new THREE.HemisphereLight('#d8c9a2', '#0e0b08', 0.42);
+// the room's only fill was landing on a near-black floor, so the bottom half of every
+// workshop frame went to mud; a lime floor bounces, and the key needs a little to bend
+const workshopHemi = new THREE.HemisphereLight('#e8d6ae', '#4a3520', 0.62);
 const workshopShaft = new THREE.SpotLight('#ffd88e', 32, 13, 0.42, 0.55, 1.6);
 const dawnBlade = new THREE.PointLight('#ffc96e', 5.2, 2.4, 2); dawnBlade.position.set(-0.42, 1.32, -0.72); // S16 only
 workshopShaft.position.set(3.1, 3.25, -0.35); workshopShaft.target.position.set(-0.6, 0.35, -1.6);
@@ -125,7 +128,7 @@ workshopShaft.shadow.bias = -0.0004;
 const rig = {
   street: { hemi: streetHemi, key: streetSun, extras: [streetFill, streetBounce], exposure: 0.955, sky: true, bgI: 0.60, fog: '#e9cfae', fogNear: 34, fogFar: 104, bg: '#f5d9a8' },
   clinic: { hemi: clinicHemi, key: clinicKey, extras: [chaiWarm, doorSpill], exposure: 1.00, fog: '#d9d6cc', fogNear: 14, fogFar: 34, bg: '#1a1815' },
-  workshop: { hemi: workshopHemi, key: workshopShaft, extras: [], exposure: 0.98, fog: '#141010', fogNear: 9, fogFar: 24, bg: '#0e0c0a' },
+  workshop: { hemi: workshopHemi, key: workshopShaft, extras: [workshopBounce], exposure: 1.00, fog: '#141010', fogNear: 9, fogFar: 24, bg: '#0e0c0a' },
 };
 let active = [];
 let composerExposure = 1.0;

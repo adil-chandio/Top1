@@ -743,11 +743,16 @@ export async function createStickParadoxWorld() {
   // ========== WORKSHOP / TETRAD SET (S13) ==========
   const workshop = new THREE.Group(); workshop.name = 'set_workshop';
   {
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 7), new THREE.MeshStandardMaterial({ map: tex.woodDark, color: '#33241a', roughness: 0.8 }));
-    floor.rotation.x = -Math.PI / 2; workshop.add(floor);
+    // worn plank floor: forged grain at plank scale and a low-sheen finish, so the shaft
+    // from the window POOLS on it instead of dying on a matte black plate
+    const floorMat = forge.wood(2.4, 7.0); floorMat.color.set('#7a5636'); floorMat.roughness = 0.62; floorMat.envMapIntensity = 0.5;
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 7), floorMat);
+    floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; workshop.add(floor);
     // lime-plaster forge at room scale: the shared tex.plaster plate is a 4 m crop, so
     // its trowel marks arrive at wallpaper size on a 6 x 3.1 m wall
-    const wallMat = forge.plaster(3.2, 3.2, [196, 176, 146]);
+    // one tile across the 3.1 m height, so the forged damp band sits AT the floor and the
+    // soot band under the ceiling; tiled vertically it repeated as two shelf-like stripes
+    const wallMat = forge.plaster(2.0, 1.0, [196, 176, 146]);
     wallMat.roughness = 0.96; wallMat.envMapIntensity = 0.3;
     const back = new THREE.Mesh(new THREE.PlaneGeometry(6, 3.1), wallMat); back.position.set(0, 1.55, -2.4); workshop.add(back);
     const left = new THREE.Mesh(new THREE.PlaneGeometry(7, 3.1), wallMat); left.rotation.y = Math.PI / 2; left.position.set(-3, 1.55, 0); workshop.add(left);
