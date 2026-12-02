@@ -1,0 +1,850 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "andha-danda",
+  "channel": "monarch-edits",
+  "format": "9:16_short",
+  "fps": 24,
+  "duration_s": 40.0,
+  "producer_brief": {
+    "one_sentence_premise": "A blind man whose wooden cane was his only guide throws that cane into the trash the moment his sight returns, and the film reveals the cane was never only wood.",
+    "target_audience_persona": "South Asian Hindi-Urdu mobile Shorts viewers who value family, gratitude and emotional moral stories about people who stood by them in hard times.",
+    "core_viewer_feeling_at_end": "Quiet guilt turning into gratitude and a resolve not to discard the people who carried you through darkness.",
+    "central_curiosity_paradox": "If the cane guided him, protected him and never left him, why is throwing it away the first thing he does after he can finally see?",
+    "opening_hook_grammar": "cold_open_consequence_first",
+    "hook_lands_within_s": 1.8,
+    "seamless_loop": false,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "The story is presented as a fictional moral parable, not a documented case of a named person.",
+        "A white cane is a real mobility aid used by blind people for guidance and obstacle detection."
+      ],
+      "scientific_inferences": [
+        "Losing a long-used support object can feel like relief and loss at the same time, which is why the throw reads as betrayal rather than simple disposal."
+      ],
+      "illustrative_abstractions": [
+        "Black-and-white grading for blindness and saturated colour for first sight are illustrative, not a record of how blind or newly sighted people perceive the world.",
+        "The cane standing in for parents, friends and teachers who supported the man is a deliberate metaphor, stated in the final lines."
+      ]
+    }
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W24_DUAL_STRAND_OPPENHEIMER_CONTRAST",
+    "staging_topology": "split_reality_dual_timeline",
+    "primary_prop_anchor": "hand_worn_wooden_white_cane_with_brass_tip_and_frayed_grip",
+    "palette_family": "silver_gelatin_bw_vs_saturated_ochre",
+    "dominant_sequence_pattern": "trash_consequence_to_bw_flashback_to_color_first_sight_to_silence_throw_to_moral_reveal",
+    "hud_philosophy": "H0_PURE_CINEMA",
+    "why_not_previous_template": "This replaces the W22 terracotta rooftop dusk wedding and janazah world with a split black-and-white versus colour street, hospital and dustbin world built around one wooden cane, a silent throw and a moral reveal instead of a mirror shatter."
+  },
+  "dramaturgy": {
+    "narrative_mode": "surprise_reversal",
+    "beats": [
+      {
+        "beat_id": "B1_COLD_OPEN_AND_FLASHBACK",
+        "t0": 0.0,
+        "t1": 8.0,
+        "anchor_line": "Usne sab se pehle apna sahara hi phenk diya.",
+        "dominant_emotion": "Shock and curiosity as a cane lies in the trash before we learn whose it was.",
+        "intensity_0_to_100": 72,
+        "viewer_knows": "A wooden cane has been thrown away by a man who can now see.",
+        "viewer_must_not_know_yet": "Why the cane mattered so much, and what it truly stands for.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B2_BLIND_LIFE_CANE_AS_EYES",
+        "t0": 8.0,
+        "t1": 18.0,
+        "anchor_line": "Wahi danda jo use har jagah guide karta tha.",
+        "dominant_emotion": "Tender respect for a daily routine where tapping wood replaces sight.",
+        "intensity_0_to_100": 68,
+        "viewer_knows": "In black and white the cane guides him through street, doorway and night.",
+        "viewer_must_not_know_yet": "Whether sight will change how he values that guidance.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B3_TREATMENT_FIRST_SIGHT",
+        "t0": 18.0,
+        "t1": 26.0,
+        "anchor_line": "Pehli baar usne duniya ko apni aankhon se dekha.",
+        "dominant_emotion": "Wonder as monochrome gives way to warm colour and light.",
+        "intensity_0_to_100": 84,
+        "viewer_knows": "Treatment succeeded and colour enters the frame with his first sight.",
+        "viewer_must_not_know_yet": "What he will do first with his new sight.",
+        "visual_route": "PHYSICAL_ANALOGY"
+      },
+      {
+        "beat_id": "B4_THROW_SILENCE_CLIMAX",
+        "t0": 26.0,
+        "t1": 33.0,
+        "anchor_line": "Usne apne usi dande ko uthaya aur kachre me phenk diya.",
+        "dominant_emotion": "Sting and silence as the hand that was guided lets go of its guide.",
+        "intensity_0_to_100": 98,
+        "viewer_knows": "He lifts the cane, holds it, then drops it into the bin in near silence.",
+        "viewer_must_not_know_yet": "That the cane was never only about wood.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B5_MORAL_REVEAL_RESOLUTION",
+        "t0": 33.0,
+        "t1": 40.0,
+        "anchor_line": "Ye baat dande ke liye nahi thi.",
+        "dominant_emotion": "Quiet remorse resolving into gratitude for the people who stayed in the dark.",
+        "intensity_0_to_100": 62,
+        "viewer_knows": "The cane stands for the people who supported him when he could not see.",
+        "viewer_must_not_know_yet": "Nothing further; the moral is stated plainly and the frame rests.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "The dustbin that will receive the cane",
+        "hide_shot_id": "S02",
+        "hide_method": "frame_edge_crop",
+        "reveal_shot_id": "S09",
+        "reveal_method": "camera_pull_out_scale_reveal"
+      },
+      {
+        "hidden_element": "The mans newly sighted eyes under the bandage",
+        "hide_shot_id": "S07",
+        "hide_method": "shallow_dof_blur",
+        "reveal_shot_id": "S08",
+        "reveal_method": "rack_focus_shift"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "Hand-worn wooden cane with brass tip",
+        "planted_shot_id": "S01",
+        "callback_shot_id": "S12",
+        "meaning_shift": "Planted as discarded trash in colour, it returns in the final wide frame as the remembered guide whose absence is now felt."
+      },
+      {
+        "motif_name": "Cane tap pulse on street and floor",
+        "planted_shot_id": "S03",
+        "callback_shot_id": "S10",
+        "meaning_shift": "Planted as a steady guidance rhythm, it returns as a single falling thud followed by silence."
+      }
+    ]
+  },
+  "production_design": {
+    "color_script": {
+      "base_hex": [
+        "#121212",
+        "#8C8C8C",
+        "#F0F0F0"
+      ],
+      "reserved_accent_hex": "#D97724",
+      "accent_meaning": "Warm ochre first light reserved only for the moment sight returns.",
+      "motif_hex": "#C93B2B",
+      "act_progression": "Silver gelatin black and white for blind life, then saturated ochre colour at first sight, muted grey at the throw, and warm light again at the moral reveal."
+    },
+    "lighting_motivation": "Single low morning sun and one hospital window motivate every key; blind acts use flat grey skylight, sight acts use warm directional sun.",
+    "bruce_block_visual_arc": {
+      "space_progression": "Tight trash close-up opens to a narrow black-and-white street, then a bright hospital window, then back to the same narrow street for the throw.",
+      "line_motif_progression": "Vertical cane lines dominate blind acts, horizontal window light lines take over at first sight, then the diagonal falling cane cuts across the frame.",
+      "shape_silhouette_code": "Thin vertical cane against soft round human silhouette, then hard rectangular bin silhouette at the climax.",
+      "tone_contrast_progression": "Low flat grey contrast in blind acts rises to high warm contrast at first sight, drops to near silence grey at the throw, and settles to balanced warmth at the end.",
+      "climax_beat_id": "B4_THROW_SILENCE_CLIMAX",
+      "climax_visual_contrast_0_to_100": 92,
+      "resolution_visual_affinity_0_to_100": 78
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "SET_STREET_TRASH",
+      "world_unit_scale": "1 unit equals 1 metre, man is 1.74 m tall",
+      "line_of_action_xz": [
+        -4.0,
+        0.0,
+        4.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Man always walks screen left to right in street shots, cane taps lead his movement.",
+      "key_light_source_and_direction": "Low morning sun from the east at camera right, cool skylight fill from above.",
+      "scale_reference_object": "1.74 m man beside a 0.90 m metal dustbin"
+    },
+    {
+      "scene_id": "SET_HOME_STREET_BW",
+      "world_unit_scale": "1 unit equals 1 metre, man is 1.74 m tall",
+      "line_of_action_xz": [
+        -4.0,
+        0.0,
+        4.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Man always walks screen left to right, cane stays on his right side.",
+      "key_light_source_and_direction": "Flat grey overcast skylight from above with a single warm doorway practical at camera right.",
+      "scale_reference_object": "1.74 m man holding a 1.15 m wooden cane"
+    },
+    {
+      "scene_id": "SET_HOSPITAL_FIRST_LIGHT",
+      "world_unit_scale": "1 unit equals 1 metre, man is 1.74 m tall",
+      "line_of_action_xz": [
+        -4.0,
+        0.0,
+        4.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Man faces the window screen right, light moves left to right across his face.",
+      "key_light_source_and_direction": "Bright hospital window at camera right, soft white bounce from the left wall.",
+      "scale_reference_object": "1.74 m man seated beside a 1.80 m hospital window"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B1_COLD_OPEN_AND_FLASHBACK",
+      "scene_id": "SET_STREET_TRASH",
+      "t0": 0.0,
+      "t1": 1.8,
+      "dramatic_purpose": "Open on the consequence first: a worn wooden cane lies in a metal bin so the viewer must ask whose support was discarded.",
+      "subject_id": "wooden_cane_in_trash",
+      "subject_width_m": 1.15,
+      "shot_size": "CU",
+      "camera_angle": "ground_worm_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.6,
+        0.35,
+        2.2
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Stillness forces the eye to the cane tip and the bin edge before any face appears.",
+      "start_frame_desc": "Close ground framing of a worn wooden cane resting diagonally inside a metal bin, warm colour.",
+      "end_frame_desc": "Same cane and bin held still, brass tip catching a small warm highlight.",
+      "layers_fg_mg_bg": {
+        "fg": "Rust flakes on the bin rim in the near foreground",
+        "mg": "Worn wooden cane with brass tip inside the metal bin",
+        "bg": "Pale morning street wall behind the bin"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a smiling face opening in favour of the discarded object that carries the question.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S02",
+      "beat_id": "B1_COLD_OPEN_AND_FLASHBACK",
+      "scene_id": "SET_HOME_STREET_BW",
+      "t0": 1.8,
+      "t1": 5.0,
+      "dramatic_purpose": "Flash back in black and white to the blind man with his cane, establishing the bond the opening just broke.",
+      "subject_id": "blind_man_with_cane",
+      "subject_width_m": 0.9,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -1.8,
+        1.4,
+        3.4
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "reason": "Slow approach narrows the distance between viewer and man as the past is entered.",
+      "start_frame_desc": "Medium black-and-white framing of a blind man in a plain kurta holding his cane at a street doorway.",
+      "end_frame_desc": "Closer medium framing isolating his hand on the cane grip and his listening posture.",
+      "layers_fg_mg_bg": {
+        "fg": "Door frame edge in the near foreground",
+        "mg": "Blind man in plain kurta holding his wooden cane",
+        "bg": "Grey street wall and doorway behind him"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected a colour flashback because black and white must mark the blind years.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeOutCubic"
+    },
+    {
+      "id": "S03",
+      "beat_id": "B1_COLD_OPEN_AND_FLASHBACK",
+      "scene_id": "SET_HOME_STREET_BW",
+      "t0": 5.0,
+      "t1": 8.0,
+      "dramatic_purpose": "Show the cane tip tapping as the mans working sense, so the prop earns its later meaning.",
+      "subject_id": "cane_tip_tapping",
+      "subject_width_m": 0.35,
+      "shot_size": "MACRO",
+      "camera_angle": "ground_worm_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.9,
+        0.25,
+        1.6
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A held macro lets the tap rhythm and worn wood texture register without camera distraction.",
+      "start_frame_desc": "Extreme macro of a brass cane tip tapping cracked pavement, black and white.",
+      "end_frame_desc": "Same tip held after the tap, dust settling on the pavement.",
+      "layers_fg_mg_bg": {
+        "fg": "Pavement cracks in the near foreground",
+        "mg": "Brass cane tip touching cracked pavement",
+        "bg": "Out-of-focus shoes and street edge behind"
+      },
+      "eye_trace_start_xy": [
+        0.52,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "rhythm_10",
+      "rejected_alternative": "Rejected a wide walking shot here because the tap itself is the sense being shown.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S04",
+      "beat_id": "B2_BLIND_LIFE_CANE_AS_EYES",
+      "scene_id": "SET_HOME_STREET_BW",
+      "t0": 8.0,
+      "t1": 12.0,
+      "dramatic_purpose": "Follow the man walking a full street length with the cane leading, proving the cane guides every step.",
+      "subject_id": "blind_man_walking_street",
+      "subject_width_m": 1.2,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        2.6,
+        1.5,
+        4.2
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lens_mm_equiv": 28,
+      "dof_mode": "deep",
+      "move": "tracking_follow",
+      "motivation": "FOLLOW",
+      "reason": "Tracking keeps the man centred while the street passes, matching his steady forward walk.",
+      "start_frame_desc": "Wide black-and-white street framing with the man at frame left and the cane extended ahead.",
+      "end_frame_desc": "Wide framing with the man further right, cane still leading, street continuing past him.",
+      "layers_fg_mg_bg": {
+        "fg": "Wet pavement edge in the near foreground",
+        "mg": "Blind man walking with cane extended ahead",
+        "bg": "Grey shop fronts and a doorway behind him"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected a static wide shot because the walk must be felt as continuous guidance.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S05",
+      "beat_id": "B2_BLIND_LIFE_CANE_AS_EYES",
+      "scene_id": "SET_HOME_STREET_BW",
+      "t0": 12.0,
+      "t1": 15.5,
+      "dramatic_purpose": "Isolate the hand on the frayed grip to show years of use in one close image.",
+      "subject_id": "man_hand_on_cane_grip",
+      "subject_width_m": 0.45,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -1.2,
+        1.3,
+        2.4
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.05,
+        0.0
+      ],
+      "lens_mm_equiv": 65,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Stillness lets the worn grip and the fingers wrapping it carry the history.",
+      "start_frame_desc": "Close black-and-white framing of a hand wrapped around a frayed wooden cane grip.",
+      "end_frame_desc": "Same hand and grip held, fingers tightening slightly before the next step.",
+      "layers_fg_mg_bg": {
+        "fg": "Sleeve edge in the near foreground",
+        "mg": "Hand wrapped around the frayed cane grip",
+        "bg": "Out-of-focus street wall behind"
+      },
+      "eye_trace_start_xy": [
+        0.48,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a face close-up here because the hand and grip tell the years of use.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S06",
+      "beat_id": "B2_BLIND_LIFE_CANE_AS_EYES",
+      "scene_id": "SET_HOME_STREET_BW",
+      "t0": 15.5,
+      "t1": 18.0,
+      "dramatic_purpose": "Hold the man alone at a night doorway with only the cane beside him, closing the blind life.",
+      "subject_id": "blind_man_night_doorway",
+      "subject_width_m": 1.1,
+      "shot_size": "MCU",
+      "camera_angle": "high_angle_vulnerable",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        1.4,
+        2.2,
+        3.0
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A high still frame makes the night doorway feel small and the man feel alone with his cane.",
+      "start_frame_desc": "Medium close-up from above of the man standing in a dark doorway, cane upright beside him.",
+      "end_frame_desc": "Same doorway held, his head lowered slightly as night settles.",
+      "layers_fg_mg_bg": {
+        "fg": "Door frame shadow in the near foreground",
+        "mg": "Man standing in a dark doorway with cane upright",
+        "bg": "Dark interior wall behind him"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a bright interior shot because night must close the blind acts in darkness.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S07",
+      "beat_id": "B3_TREATMENT_FIRST_SIGHT",
+      "scene_id": "SET_HOSPITAL_FIRST_LIGHT",
+      "t0": 18.0,
+      "t1": 22.0,
+      "dramatic_purpose": "Enter the hospital in colour as the bandage is about to come off, marking the change of world.",
+      "subject_id": "man_bandaged_eyes_hospital",
+      "subject_width_m": 1.0,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -2.0,
+        1.45,
+        3.6
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.05,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "reason": "Approach builds anticipation toward the bandaged eyes before the reveal.",
+      "start_frame_desc": "Medium colour framing of the man seated by a hospital window, eyes covered by a white bandage.",
+      "end_frame_desc": "Closer medium framing with the bandage edge and window light on his cheek.",
+      "layers_fg_mg_bg": {
+        "fg": "Bed rail edge in the near foreground",
+        "mg": "Man seated by a hospital window with bandaged eyes",
+        "bg": "Bright window and white wall behind him"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected starting in the operating room because the window light must mark the return.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeOutQuart"
+    },
+    {
+      "id": "S08",
+      "beat_id": "B3_TREATMENT_FIRST_SIGHT",
+      "scene_id": "SET_HOSPITAL_FIRST_LIGHT",
+      "t0": 22.0,
+      "t1": 26.0,
+      "dramatic_purpose": "Reveal first sight with a focus shift from blur to clear eyes as colour floods the frame.",
+      "subject_id": "man_first_sight_window_light",
+      "subject_width_m": 1.2,
+      "shot_size": "MCU",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        1.6,
+        1.2,
+        2.8
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "shallow",
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "reason": "Pulling back gives the first sight room to breathe as colour and light expand.",
+      "start_frame_desc": "Medium close-up of the man as the bandage lifts, eyes still soft in shallow focus.",
+      "end_frame_desc": "Wider medium close-up with his eyes clear, warm ochre light across his face.",
+      "layers_fg_mg_bg": {
+        "fg": "Window frame edge in the near foreground",
+        "mg": "Man with newly uncovered eyes facing warm window light",
+        "bg": "Hospital wall and curtain behind him"
+      },
+      "eye_trace_start_xy": [
+        0.52,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "cut_in_type": "rack_focus_locked",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a fast cut to the street because the focus shift must carry the first sight.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S09",
+      "beat_id": "B4_THROW_SILENCE_CLIMAX",
+      "scene_id": "SET_STREET_TRASH",
+      "t0": 26.0,
+      "t1": 29.5,
+      "dramatic_purpose": "Return to the same street in colour and hold the man with the cane over the bin, so the throw is a choice.",
+      "subject_id": "man_holding_cane_over_bin",
+      "subject_width_m": 1.2,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -1.7,
+        1.4,
+        3.3
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Stillness before the throw makes the decision visible instead of rushed.",
+      "start_frame_desc": "Medium colour framing of the man standing over the metal bin, cane held horizontally in both hands.",
+      "end_frame_desc": "Same man and bin held, his grip loosening as the decision settles.",
+      "layers_fg_mg_bg": {
+        "fg": "Bin rim in the near foreground",
+        "mg": "Man holding the cane horizontally over the metal bin",
+        "bg": "Colour street wall behind him"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a walking throw because a held frame makes the choice deliberate.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S10",
+      "beat_id": "B4_THROW_SILENCE_CLIMAX",
+      "scene_id": "SET_STREET_TRASH",
+      "t0": 29.5,
+      "t1": 33.0,
+      "dramatic_purpose": "Drop the cane in near silence, letting the fall and the thud carry the climax without music.",
+      "subject_id": "cane_falling_into_bin",
+      "subject_width_m": 1.15,
+      "shot_size": "CU",
+      "camera_angle": "high_angle_vulnerable",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.8,
+        2.0,
+        2.6
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "lens_mm_equiv": 60,
+      "dof_mode": "medium",
+      "move": "tilt",
+      "motivation": "EXPRESSIVE",
+      "reason": "A slow tilt follows the cane down into the bin, matching the fall with the camera.",
+      "start_frame_desc": "Close framing of the cane tipping over the bin rim, hand releasing it.",
+      "end_frame_desc": "Close framing looking down into the bin as the cane settles against the metal side.",
+      "layers_fg_mg_bg": {
+        "fg": "Bin rim crossing the lower foreground",
+        "mg": "Cane falling into the metal bin",
+        "bg": "Street pavement below the bin"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.52
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a music swell here because silence must make the throw sting.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeInOutSine"
+    },
+    {
+      "id": "S11",
+      "beat_id": "B5_MORAL_REVEAL_RESOLUTION",
+      "scene_id": "SET_STREET_TRASH",
+      "t0": 33.0,
+      "t1": 36.5,
+      "dramatic_purpose": "Hold the empty hand after the throw, so the moral lands on absence rather than on a face.",
+      "subject_id": "empty_hand_and_bin",
+      "subject_width_m": 0.9,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -1.1,
+        1.35,
+        2.9
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.9,
+        0.0
+      ],
+      "lens_mm_equiv": 45,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Stillness on the empty hand lets the viewer feel what was just let go.",
+      "start_frame_desc": "Medium close-up of the mans empty open hand above the bin, cane now out of frame.",
+      "end_frame_desc": "Same empty hand held, fingers slowly closing as the final lines begin.",
+      "layers_fg_mg_bg": {
+        "fg": "Bin edge in the near foreground",
+        "mg": "Empty open hand above the metal bin",
+        "bg": "Colour street wall behind him"
+      },
+      "eye_trace_start_xy": [
+        0.48,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected a smiling face here because the empty hand states the loss more plainly.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S12",
+      "beat_id": "B5_MORAL_REVEAL_RESOLUTION",
+      "scene_id": "SET_STREET_TRASH",
+      "t0": 36.5,
+      "t1": 40.0,
+      "dramatic_purpose": "Pull back to a wide street frame with the bin and warm light, resolving the film on the remembered cane.",
+      "subject_id": "cane_in_bin_with_light",
+      "subject_width_m": 1.15,
+      "shot_size": "WS",
+      "camera_angle": "ground_worm_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        2.8,
+        0.6,
+        4.4
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "lens_mm_equiv": 28,
+      "dof_mode": "deep",
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "reason": "Withdrawing to a wide frame returns the story to the street where the cane guided him.",
+      "start_frame_desc": "Wide low colour framing of the street with the metal bin at centre and warm light on the wall.",
+      "end_frame_desc": "Wider street framing with the bin small in frame and the road leading away in warm light.",
+      "layers_fg_mg_bg": {
+        "fg": "Pavement stones in the near foreground",
+        "mg": "Metal bin with the cane inside it on a colour street",
+        "bg": "Warm street wall and road behind the bin"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "match_cut_shape",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected ending on a face close-up because the street must hold the memory of the walk.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeOutCubic"
+    }
+  ],
+  "sound_dramaturgy": {
+    "acoustic_world_signature": "Tap-tap of a wooden cane on pavement, distant street ambience, then near-total silence before the throw.",
+    "pre_twist_silence_window_s": [
+      27.8,
+      28.8
+    ],
+    "protected_hud_free_climax_windows_s": [
+      [
+        26.0,
+        33.0
+      ]
+    ],
+    "ticking_clock_or_pulse": "Cane tap pulse at about 1.2 beats per second in the black-and-white acts, stopping at first sight and returning as a single heartbeat thud at the throw.",
+    "j_l_cut_bridges": [
+      "Cane tap audio leads the cut from S01 trash to S02 black-and-white flashback.",
+      "Window room tone trails from S08 first sight into S09 street return.",
+      "Silence from S10 throw trails into S11 empty hand."
+    ],
+    "silence_drop_timestamp_s": 28.8,
+    "silence_drop_duration_ms": 1000,
+    "silence_drop_target_dbfs": -100,
+    "silence_dramatic_reason": "One second of near silence at 28.8s after the cane leaves the hand, so the thud and the moral that follows land without music.",
+    "foley_anchors": [
+      {
+        "t_s": 0.5,
+        "sound": "Soft metal bin resonance under the resting cane",
+        "motivates_visual": "Cane lying in the bin in S01"
+      },
+      {
+        "t_s": 5.5,
+        "sound": "Wooden cane tip tapping cracked pavement in 3D space",
+        "motivates_visual": "Macro cane tap in S03"
+      },
+      {
+        "t_s": 23.0,
+        "sound": "Warm window room tone rising as the bandage lifts",
+        "motivates_visual": "First sight focus shift in S08"
+      },
+      {
+        "t_s": 30.5,
+        "sound": "Single wooden thud inside the metal bin followed by silence",
+        "motivates_visual": "Cane falling into the bin in S10"
+      }
+    ],
+    "musical_arc_summary": "Sparse minor-key strings under black-and-white acts, warm major lift at first sight, complete withdrawal at the throw, and a single soft string return for the moral reveal."
+  }
+}
