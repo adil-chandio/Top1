@@ -59,13 +59,20 @@ canvas output on S08 **exactly** (YAVG 112.3, dead 3 %, sat 37, detail 10.04, ed
 | mean of the 14 non-void shots | v1 | L0 | V15 benchmark | target |
 |---|---|---|---|---|
 | YAVG | 49.8 | **57.1** | 71.6 | plan band 44–61 |
-| shots inside the band | 4 / 14 | **14 / 14** | — | 14 / 14 |
+| shots inside the band | 3 / 14 | **14 / 14** | — | 14 / 14 |
 | dead black (≤6) | 34.6 % | **0.0 %** | 0.23 % | ≤ 8 % |
 | near black (≤14) | 44.3 % | **19.6 %** | 15.8 % | ≤ 20 % |
 | clipped white | 2.7 % | **0.0 %** | 0.03 % | < 0.5 % |
 | saturation | 26.7 | 27.7 | 27.4 | — |
 | detail (gradient energy) | 7.2 | **6.8** | 15.4 | — |
 | edge density | 17.9 % | 19.6 % | 35.6 % | — |
+
+Read the dead-black row carefully: 0.0 % is mostly the **black-floor lift** (blacks now sit
+at code ~9, where V15's sit: p1 = 7, p5 = 10) — a threshold can be stepped over. That is why
+the ≤14 row is printed next to it: it is the number that cannot be gamed, and it says
+44.3 % → 19.6 % (V15 15.8 %).
+
+(S16 in the table was metered on its own, 0.672; void shots now share S01's 0.659.)
 
 Meter vs decoded frame (does the law's own number match the ruler?): S02 48.0 vs 49.4,
 S08 59.0 vs 59.3, S13 54.5 vs 55.6 — within 1.5 code values.
