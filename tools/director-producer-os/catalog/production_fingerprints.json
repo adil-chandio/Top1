@@ -99,6 +99,32 @@
       "hud_philosophy": "H0_PURE_CINEMA",
       "format": "9:16_short",
       "completed_date": "2026-11-29"
+    },
+    {
+      "project_id": "log-kya-kahenge-amphitheater",
+      "channel": "monarch-edits",
+      "archetype_id": "W20_STARK_CHIAROSCURO_VOID_SPOTLIGHT",
+      "staging_topology": "minimalist_sculptural_stage",
+      "primary_prop_anchor": "three_tier_dark_marble_amphitheater_caravaggio_spotlight_dais_brass_life_hourglass_clockwork_ribcage_and_shattering_porcelain_masks",
+      "palette_family": "pure_black_warm_ivory_crimson",
+      "opening_hook_grammar": "THEATRICAL_SURVEILLANCE_TRIBUNAL_DIVE",
+      "dominant_sequence_pattern": "amphitheater_surveillance_dive_to_shackled_altar_to_clockwork_ribcage_cutaway_to_empty_stadium_floodlight_twist_to_oculus_janazah_loop",
+      "hud_philosophy": "H0_PURE_CINEMA",
+      "format": "9:16_short",
+      "completed_date": "2026-11-28"
+    },
+    {
+      "project_id": "hour-market-v17",
+      "channel": "monarch-edits",
+      "archetype_id": "W25_HOUR_MARKET_ONE_POINT_RETAIL_DREAD",
+      "staging_topology": "single_plane_one_point_retail_corridor",
+      "primary_prop_anchor": "glass_hour_jars_shelved_in_a_3am_hypermarket_at_one_dollar_versus_a_4_2m_phone_monolith_sucking_them_into_black_glass",
+      "palette_family": "fluorescent_ice_white_sickly_lime_and_single_amber_jar_glow",
+      "opening_hook_grammar": "RETAIL_SHELF_PARADOX_OFFER",
+      "dominant_sequence_pattern": "aisle_offer_to_laugh_to_price_tag_zero_to_jar_shatter_to_inverted_ceiling_clock_to_receipt_corridor_to_empty_dawn_loop",
+      "hud_philosophy": "H0_PURE_CINEMA",
+      "format": "9:16_short",
+      "completed_date": "2026-11-28"
     }
   ]
 }

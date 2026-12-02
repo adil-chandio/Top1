@@ -1,0 +1,1189 @@
+{
+  "schema_version": "3.0.0",
+  "project_id": "weight-of-a-promise-v3",
+  "channel": "monarch-edits",
+  "format": "9:16_short",
+  "fps": 30,
+  "duration_s": 36.0,
+  "producer_brief": {
+    "one_sentence_premise": "A man walks through a city carrying a stone for every promise he ever broke, until one true sentence turns the mountain to ash.",
+    "metaphor": "every promise has the weight of a stone, and the body pays the bill",
+    "why_it_stops_the_scroll": "the rule is visible in the first two seconds and impossible to unsee: stones fall out of empty air"
+  },
+  "hook": {
+    "archetype": "curiosity_gap",
+    "t_end": 2.6,
+    "opens_on_title_card": false,
+    "first_frame_action": "a single grey stone falls out of empty air and cracks a wooden table in a silent room",
+    "promise_made_to_viewer": "you will find out whose stones these are"
+  },
+  "signature_frame": {
+    "description": "the man upright for the first time, ash falling through a shaft of sodium light where the mountain used to be",
+    "t": 30.0
+  },
+  "dramaturgy": {
+    "narrative_mode": "REVEAL_PIVOT",
+    "beats": [
+      {
+        "beat_id": "B1_THE_STONE",
+        "t0": 0.0,
+        "t1": 8.2,
+        "intensity_0_to_100": 62,
+        "dominant_emotion": "unease at a rule you already believe",
+        "viewer_knows": "stones are falling"
+      },
+      {
+        "beat_id": "B2_THE_MASS",
+        "t0": 8.2,
+        "t1": 19.0,
+        "intensity_0_to_100": 78,
+        "dominant_emotion": "dread as the pile grows and cannot be put down",
+        "viewer_knows": "the stones are his promises"
+      },
+      {
+        "beat_id": "B3_THE_CHILD",
+        "t0": 19.0,
+        "t1": 24.4,
+        "intensity_0_to_100": 88,
+        "dominant_emotion": "guilt, personal and specific",
+        "viewer_knows": "one small stone can break him"
+      },
+      {
+        "beat_id": "B4_THE_TRUTH",
+        "t0": 24.4,
+        "t1": 32.2,
+        "intensity_0_to_100": 100,
+        "dominant_emotion": "release that costs something",
+        "viewer_knows": "the truth is the only solvent"
+      },
+      {
+        "beat_id": "B5_THE_LOOP",
+        "t0": 32.2,
+        "t1": 36.0,
+        "intensity_0_to_100": 70,
+        "dominant_emotion": "the rule is still running",
+        "viewer_knows": "someone else is already carrying theirs"
+      }
+    ],
+    "motifs": [
+      "stone as unpaid word",
+      "sodium light as honesty",
+      "ash as release"
+    ],
+    "see_hide_pairs": [
+      {
+        "id": "P1",
+        "see": "the stone falls",
+        "hide": "whose promise it is",
+        "reveal": "it is the narrator's"
+      },
+      {
+        "id": "P2",
+        "see": "the pile grows",
+        "hide": "why he cannot put it down",
+        "reveal": "a promise does not come off by will"
+      }
+    ]
+  },
+  "micro_hooks": [
+    {
+      "t": 5.0,
+      "what": "the pile is a person"
+    },
+    {
+      "t": 11.0,
+      "what": "he tries to put one down"
+    },
+    {
+      "t": 17.0,
+      "what": "nobody else can see them"
+    },
+    {
+      "t": 23.0,
+      "what": "a child adds one"
+    },
+    {
+      "t": 29.0,
+      "what": "they turn to ash"
+    }
+  ],
+  "open_loops": [
+    {
+      "opened_t": 0.0,
+      "closed_t": 28.2,
+      "question": "whose stone is it"
+    },
+    {
+      "opened_t": 8.2,
+      "closed_t": 30.0,
+      "question": "can they ever come off"
+    }
+  ],
+  "payoff": {
+    "t": 28.2,
+    "what": "the mountain becomes ash the moment he says the true sentence"
+  },
+  "loop_resolves_to_opening": true,
+  "text_beats": [
+    {
+      "t": 1.2,
+      "text": "line_1"
+    },
+    {
+      "t": 2.95,
+      "text": "line_2"
+    },
+    {
+      "t": 4.7,
+      "text": "line_3"
+    },
+    {
+      "t": 6.45,
+      "text": "line_4"
+    },
+    {
+      "t": 8.2,
+      "text": "line_5"
+    },
+    {
+      "t": 9.95,
+      "text": "line_6"
+    },
+    {
+      "t": 11.7,
+      "text": "line_7"
+    },
+    {
+      "t": 13.45,
+      "text": "line_8"
+    },
+    {
+      "t": 15.2,
+      "text": "line_9"
+    },
+    {
+      "t": 16.95,
+      "text": "line_10"
+    },
+    {
+      "t": 18.7,
+      "text": "line_11"
+    },
+    {
+      "t": 20.45,
+      "text": "line_12"
+    },
+    {
+      "t": 22.2,
+      "text": "line_13"
+    },
+    {
+      "t": 23.95,
+      "text": "line_14"
+    },
+    {
+      "t": 25.7,
+      "text": "line_15"
+    },
+    {
+      "t": 27.45,
+      "text": "line_16"
+    },
+    {
+      "t": 29.2,
+      "text": "line_17"
+    },
+    {
+      "t": 30.95,
+      "text": "line_18"
+    },
+    {
+      "t": 32.7,
+      "text": "line_19"
+    },
+    {
+      "t": 34.45,
+      "text": "line_20"
+    }
+  ],
+  "silence_windows": [
+    {
+      "t0": 26.4,
+      "t1": 26.9,
+      "designed": true,
+      "why": "vacuum before the truth"
+    }
+  ],
+  "hero_prop": {
+    "name": "stone",
+    "states": [
+      "airborne",
+      "cracked_table",
+      "on_his_back",
+      "lowered",
+      "floating_back",
+      "ash"
+    ]
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "t0": 0.0,
+      "t1": 2.6,
+      "scene_id": "SET_ASH_ROOM",
+      "lens_mm_equiv": 50,
+      "shot_size": "MCU",
+      "camera_angle": "high_angle",
+      "move": "static",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.72,
+        "z": 2.55
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.35,
+        "z": 0.0
+      },
+      "start_frame_desc": "a grey stone falls out of empty air and cracks a wooden table",
+      "dramatic_purpose": "a grey stone falls out of empty air and cracks a wooden table",
+      "motivation": "the stone is the sentence he never said out loud"
+    },
+    {
+      "id": "S02",
+      "t0": 2.6,
+      "t1": 5.4,
+      "scene_id": "SET_ASH_ROOM",
+      "lens_mm_equiv": 35,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "move": "slow_push",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.55,
+        "z": 3.3
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.35,
+        "z": 0.0
+      },
+      "start_frame_desc": "reveal: a man bent under a mountain of stones, walking",
+      "dramatic_purpose": "reveal: a man bent under a mountain of stones, walking",
+      "motivation": "the stone is the sentence he never said out loud"
+    },
+    {
+      "id": "S03",
+      "t0": 5.4,
+      "t1": 8.2,
+      "scene_id": "SET_ASH_ROOM",
+      "lens_mm_equiv": 85,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "move": "handheld_drift",
+      "camera_pos_xyz": {
+        "x": 0.15,
+        "y": 1.62,
+        "z": 1.35
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.35,
+        "z": 0.0
+      },
+      "start_frame_desc": "his face, eyes down, breath fogging the cold air",
+      "dramatic_purpose": "his face, eyes down, breath fogging the cold air",
+      "motivation": "the stone is the sentence he never said out loud"
+    },
+    {
+      "id": "S04",
+      "t0": 8.2,
+      "t1": 11.0,
+      "scene_id": "SET_ASH_ROOM",
+      "lens_mm_equiv": 35,
+      "shot_size": "MWS",
+      "camera_angle": "low_angle",
+      "move": "whip_dive",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.7,
+        "z": 2.8
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.35,
+        "z": 0.0
+      },
+      "start_frame_desc": "whip dive: stones stack onto his back as he speaks",
+      "dramatic_purpose": "whip dive: stones stack onto his back as he speaks",
+      "motivation": "the stone is the sentence he never said out loud"
+    },
+    {
+      "id": "S05",
+      "t0": 11.0,
+      "t1": 13.6,
+      "scene_id": "SET_ASH_ROOM",
+      "lens_mm_equiv": 50,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "move": "slow_push",
+      "camera_pos_xyz": {
+        "x": 0.05,
+        "y": 1.5,
+        "z": 1.55
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.35,
+        "z": 0.0
+      },
+      "start_frame_desc": "he lowers one stone toward the floor",
+      "dramatic_purpose": "he lowers one stone toward the floor",
+      "motivation": "the stone is the sentence he never said out loud"
+    },
+    {
+      "id": "S06",
+      "t0": 13.6,
+      "t1": 16.4,
+      "scene_id": "SET_ASH_ROOM",
+      "lens_mm_equiv": 50,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "move": "orbit_left",
+      "camera_pos_xyz": {
+        "x": -0.1,
+        "y": 1.48,
+        "z": 1.6
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.35,
+        "z": 0.0
+      },
+      "start_frame_desc": "the stone floats back up and locks into the pile",
+      "dramatic_purpose": "the stone floats back up and locks into the pile",
+      "motivation": "the stone is the sentence he never said out loud"
+    },
+    {
+      "id": "S07",
+      "t0": 16.4,
+      "t1": 19.0,
+      "scene_id": "SET_ASH_ROOM",
+      "lens_mm_equiv": 35,
+      "shot_size": "WS",
+      "camera_angle": "wide_level",
+      "move": "tracking",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.66,
+        "z": 3.6
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.35,
+        "z": 0.0
+      },
+      "start_frame_desc": "a crowd walks past and sees nothing",
+      "dramatic_purpose": "a crowd walks past and sees nothing",
+      "motivation": "the stone is the sentence he never said out loud"
+    },
+    {
+      "id": "S08",
+      "t0": 19.0,
+      "t1": 21.8,
+      "scene_id": "SET_ASH_ROOM",
+      "lens_mm_equiv": 85,
+      "shot_size": "ECU",
+      "camera_angle": "high_angle",
+      "move": "push_in",
+      "camera_pos_xyz": {
+        "x": 0.3,
+        "y": 1.52,
+        "z": 1.25
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.35,
+        "z": 0.0
+      },
+      "start_frame_desc": "a child presses one small pebble into his hand",
+      "dramatic_purpose": "a child presses one small pebble into his hand",
+      "motivation": "the stone is the sentence he never said out loud"
+    },
+    {
+      "id": "S09",
+      "t0": 21.8,
+      "t1": 24.4,
+      "scene_id": "SET_ASH_ROOM",
+      "lens_mm_equiv": 50,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "move": "slow_tilt_up",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.45,
+        "z": 1.9
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.35,
+        "z": 0.0
+      },
+      "start_frame_desc": "his spine bows; a stone cracks",
+      "dramatic_purpose": "his spine bows; a stone cracks",
+      "motivation": "the stone is the sentence he never said out loud"
+    },
+    {
+      "id": "S10",
+      "t0": 24.4,
+      "t1": 27.0,
+      "scene_id": "SET_ASH_ROOM",
+      "lens_mm_equiv": 85,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "move": "handheld_drift",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.6,
+        "z": 1.1
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.35,
+        "z": 0.0
+      },
+      "start_frame_desc": "he looks up and says the first true sentence",
+      "dramatic_purpose": "he looks up and says the first true sentence",
+      "motivation": "the stone is the sentence he never said out loud"
+    },
+    {
+      "id": "S11",
+      "t0": 27.0,
+      "t1": 29.6,
+      "scene_id": "SET_ASH_ROOM",
+      "lens_mm_equiv": 35,
+      "shot_size": "MWS",
+      "camera_angle": "low_angle",
+      "move": "crane_up",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.68,
+        "z": 3.1
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.35,
+        "z": 0.0
+      },
+      "start_frame_desc": "the mountain turns to ash and falls through him",
+      "dramatic_purpose": "the mountain turns to ash and falls through him",
+      "motivation": "the stone is the sentence he never said out loud"
+    },
+    {
+      "id": "S12",
+      "t0": 29.6,
+      "t1": 32.2,
+      "scene_id": "SET_ASH_ROOM",
+      "lens_mm_equiv": 50,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "move": "slow_pull",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.58,
+        "z": 2.4
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.35,
+        "z": 0.0
+      },
+      "start_frame_desc": "he stands straight for the first time",
+      "dramatic_purpose": "he stands straight for the first time",
+      "motivation": "the stone is the sentence he never said out loud"
+    },
+    {
+      "id": "S13",
+      "t0": 32.2,
+      "t1": 34.4,
+      "scene_id": "SET_ASH_ROOM",
+      "lens_mm_equiv": 35,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "move": "static",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.74,
+        "z": 2.2
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.35,
+        "z": 0.0
+      },
+      "start_frame_desc": "the empty table, ash drifting in a shaft of light",
+      "dramatic_purpose": "the empty table, ash drifting in a shaft of light",
+      "motivation": "the stone is the sentence he never said out loud"
+    },
+    {
+      "id": "S14",
+      "t0": 34.4,
+      "t1": 36.0,
+      "scene_id": "SET_ASH_ROOM",
+      "lens_mm_equiv": 50,
+      "shot_size": "MCU",
+      "camera_angle": "high_angle",
+      "move": "static",
+      "camera_pos_xyz": {
+        "x": 0.0,
+        "y": 1.72,
+        "z": 2.55
+      },
+      "look_at_xyz": {
+        "x": 0.0,
+        "y": 1.35,
+        "z": 0.0
+      },
+      "start_frame_desc": "the stone falls again onto the same table",
+      "dramatic_purpose": "the stone falls again onto the same table",
+      "motivation": "the stone is the sentence he never said out loud"
+    }
+  ],
+  "event_ledger": [
+    {
+      "t": 0.0,
+      "kind": "physical",
+      "what": "stone leaves empty air and strikes the table"
+    },
+    {
+      "t": 0.55,
+      "kind": "sonic",
+      "what": "wood splinter crack + 48 Hz sub thump"
+    },
+    {
+      "t": 1.1,
+      "kind": "visual",
+      "what": "dust jumps off the table surface in the key light"
+    },
+    {
+      "t": 1.7,
+      "kind": "camera",
+      "what": "slow push tightens on the stone"
+    },
+    {
+      "t": 2.2,
+      "kind": "sonic",
+      "what": "room tone drops to a floor hum"
+    },
+    {
+      "t": 2.6,
+      "kind": "visual",
+      "what": "cut to the mountain: a man under a black pile of stones"
+    },
+    {
+      "t": 3.1,
+      "kind": "physical",
+      "what": "stone shifts on the pile, settles"
+    },
+    {
+      "t": 3.7,
+      "kind": "sonic",
+      "what": "rope creak under load"
+    },
+    {
+      "t": 4.3,
+      "kind": "camera",
+      "what": "slow push toward the bowed back"
+    },
+    {
+      "t": 4.9,
+      "kind": "emotional",
+      "what": "his shoulders drop a centimetre"
+    },
+    {
+      "t": 5.4,
+      "kind": "visual",
+      "what": "cut to face, eyes down"
+    },
+    {
+      "t": 5.9,
+      "kind": "physical",
+      "what": "breath fog leaves his mouth"
+    },
+    {
+      "t": 6.4,
+      "kind": "sonic",
+      "what": "single dry stone knock under the voice"
+    },
+    {
+      "t": 7.0,
+      "kind": "text",
+      "what": "word ONE snaps on, held"
+    },
+    {
+      "t": 7.6,
+      "kind": "visual",
+      "what": "light shifts off his cheek, half the face in shade"
+    },
+    {
+      "t": 8.2,
+      "kind": "camera",
+      "what": "whip dive from face to spine"
+    },
+    {
+      "t": 8.6,
+      "kind": "physical",
+      "what": "stone stacks onto the pile as he speaks"
+    },
+    {
+      "t": 9.1,
+      "kind": "sonic",
+      "what": "stone-on-stone tick, panned right"
+    },
+    {
+      "t": 9.7,
+      "kind": "physical",
+      "what": "another stone lands, pile grows"
+    },
+    {
+      "t": 10.3,
+      "kind": "visual",
+      "what": "the pile occludes the backlight"
+    },
+    {
+      "t": 11.0,
+      "kind": "physical",
+      "what": "he lowers one stone toward the floor"
+    },
+    {
+      "t": 11.6,
+      "kind": "sonic",
+      "what": "stone scrapes lino"
+    },
+    {
+      "t": 12.2,
+      "kind": "emotional",
+      "what": "his hand shakes once"
+    },
+    {
+      "t": 12.8,
+      "kind": "camera",
+      "what": "slow push to the lowering hand"
+    },
+    {
+      "t": 13.6,
+      "kind": "physical",
+      "what": "stone floats back up and locks into the pile"
+    },
+    {
+      "t": 14.2,
+      "kind": "sonic",
+      "what": "suction pop, low whoosh"
+    },
+    {
+      "t": 14.8,
+      "kind": "visual",
+      "what": "his fingers close on nothing"
+    },
+    {
+      "t": 15.4,
+      "kind": "physical",
+      "what": "stone clicks into place on his back"
+    },
+    {
+      "t": 16.0,
+      "kind": "sonic",
+      "what": "crowd footsteps enter on the left"
+    },
+    {
+      "t": 16.4,
+      "kind": "visual",
+      "what": "crowd passes, faces out of focus"
+    },
+    {
+      "t": 17.0,
+      "kind": "camera",
+      "what": "tracking left with the crowd"
+    },
+    {
+      "t": 17.6,
+      "kind": "visual",
+      "what": "nobody looks at him or at the stones on his back"
+    },
+    {
+      "t": 18.2,
+      "kind": "sonic",
+      "what": "footsteps fade right"
+    },
+    {
+      "t": 18.6,
+      "kind": "physical",
+      "what": "stone settles as he shifts his weight"
+    },
+    {
+      "t": 19.0,
+      "kind": "physical",
+      "what": "a child presses one small stone into his hand"
+    },
+    {
+      "t": 19.6,
+      "kind": "sonic",
+      "what": "tiny stone tap, close mic"
+    },
+    {
+      "t": 20.2,
+      "kind": "emotional",
+      "what": "he looks at the child, not the stone"
+    },
+    {
+      "t": 20.8,
+      "kind": "physical",
+      "what": "the small stone joins the pile and the pile groans"
+    },
+    {
+      "t": 21.4,
+      "kind": "visual",
+      "what": "the pile sags toward the floor"
+    },
+    {
+      "t": 21.8,
+      "kind": "physical",
+      "what": "his spine bows under the new stone"
+    },
+    {
+      "t": 22.4,
+      "kind": "sonic",
+      "what": "vertebra crack + sub drop 42 Hz"
+    },
+    {
+      "t": 23.0,
+      "kind": "visual",
+      "what": "the camera drops with him"
+    },
+    {
+      "t": 23.6,
+      "kind": "emotional",
+      "what": "he stops walking"
+    },
+    {
+      "t": 24.4,
+      "kind": "visual",
+      "what": "he lifts his head into the light"
+    },
+    {
+      "t": 25.0,
+      "kind": "sonic",
+      "what": "room tone thins to a hiss"
+    },
+    {
+      "t": 25.6,
+      "kind": "camera",
+      "what": "handheld drift settles, almost still"
+    },
+    {
+      "t": 26.2,
+      "kind": "text",
+      "what": "the sentence appears one word at a time"
+    },
+    {
+      "t": 26.6,
+      "kind": "sonic",
+      "what": "designed vacuum: everything stops for 300 ms"
+    },
+    {
+      "t": 27.0,
+      "kind": "physical",
+      "what": "the first stone cracks"
+    },
+    {
+      "t": 27.6,
+      "kind": "sonic",
+      "what": "hollow crack, glass-like splinter"
+    },
+    {
+      "t": 28.2,
+      "kind": "physical",
+      "what": "the mountain turns to ash and falls through him"
+    },
+    {
+      "t": 28.8,
+      "kind": "visual",
+      "what": "ash drifts in the shaft of sodium light"
+    },
+    {
+      "t": 29.4,
+      "kind": "sonic",
+      "what": "ash hiss, no music"
+    },
+    {
+      "t": 30.0,
+      "kind": "physical",
+      "what": "he stands straight; stone dust leaves his shoulders"
+    },
+    {
+      "t": 30.6,
+      "kind": "camera",
+      "what": "slow pull back to reveal the empty room"
+    },
+    {
+      "t": 31.2,
+      "kind": "emotional",
+      "what": "his breath is even for the first time"
+    },
+    {
+      "t": 31.9,
+      "kind": "visual",
+      "what": "the light warms half a stop"
+    },
+    {
+      "t": 32.4,
+      "kind": "visual",
+      "what": "the table, empty, dust settling"
+    },
+    {
+      "t": 33.0,
+      "kind": "sonic",
+      "what": "one last stone tick in the reverb tail"
+    },
+    {
+      "t": 33.6,
+      "kind": "visual",
+      "what": "the room darkens toward the loop point"
+    },
+    {
+      "t": 34.0,
+      "kind": "camera",
+      "what": "frame eases back to the opening angle"
+    },
+    {
+      "t": 34.6,
+      "kind": "physical",
+      "what": "stone leaves empty air and strikes the table"
+    },
+    {
+      "t": 35.2,
+      "kind": "sonic",
+      "what": "the same crack, same pitch - the loop closes"
+    },
+    {
+      "t": 1.35,
+      "kind": "visual",
+      "what": "the crack line spreads toward the frame edge"
+    },
+    {
+      "t": 3.4,
+      "kind": "sonic",
+      "what": "distant city hum under the room tone"
+    },
+    {
+      "t": 6.9,
+      "kind": "visual",
+      "what": "a stone edge catches the sodium key"
+    },
+    {
+      "t": 7.3,
+      "kind": "sonic",
+      "what": "his swallow, close mic"
+    },
+    {
+      "t": 9.4,
+      "kind": "visual",
+      "what": "shadow of the pile climbs the wall"
+    },
+    {
+      "t": 10.6,
+      "kind": "physical",
+      "what": "stone tilts, geometry shifts"
+    },
+    {
+      "t": 12.5,
+      "kind": "visual",
+      "what": "his knuckles whiten around the stone"
+    },
+    {
+      "t": 14.5,
+      "kind": "visual",
+      "what": "the floating stone passes in front of the lens"
+    },
+    {
+      "t": 15.7,
+      "kind": "sonic",
+      "what": "the pile creaks as the stone locks"
+    },
+    {
+      "t": 17.2,
+      "kind": "visual",
+      "what": "a passer-by's coat crosses the foreground"
+    },
+    {
+      "t": 18.4,
+      "kind": "sonic",
+      "what": "a phone buzzes in the crowd, unanswered"
+    },
+    {
+      "t": 19.9,
+      "kind": "visual",
+      "what": "the child's hand withdraws"
+    },
+    {
+      "t": 20.5,
+      "kind": "sonic",
+      "what": "the child's footsteps leave frame right"
+    },
+    {
+      "t": 22.1,
+      "kind": "visual",
+      "what": "his knees bend under the load"
+    },
+    {
+      "t": 23.3,
+      "kind": "sonic",
+      "what": "breath shortens, two beats"
+    },
+    {
+      "t": 24.8,
+      "kind": "visual",
+      "what": "ash-grey dust already on his collar"
+    },
+    {
+      "t": 25.3,
+      "kind": "sonic",
+      "what": "a single drip in the room reverb"
+    },
+    {
+      "t": 26.0,
+      "kind": "visual",
+      "what": "his mouth opens before any sound"
+    },
+    {
+      "t": 27.3,
+      "kind": "visual",
+      "what": "a hairline crack runs down the stone face"
+    },
+    {
+      "t": 28.5,
+      "kind": "physical",
+      "what": "stone dust lifts off his shoulders"
+    },
+    {
+      "t": 29.7,
+      "kind": "visual",
+      "what": "the pile is gone; only the ash column remains"
+    },
+    {
+      "t": 30.3,
+      "kind": "sonic",
+      "what": "first clean breath, no rattle"
+    },
+    {
+      "t": 31.5,
+      "kind": "visual",
+      "what": "his shadow straightens on the floor"
+    },
+    {
+      "t": 32.0,
+      "kind": "sonic",
+      "what": "the sodium lamp hums a semitone lower"
+    },
+    {
+      "t": 33.4,
+      "kind": "visual",
+      "what": "a single ash flake lands on the table"
+    },
+    {
+      "t": 34.2,
+      "kind": "sonic",
+      "what": "reverb tail collapses into the loop point"
+    },
+    {
+      "t": 35.6,
+      "kind": "visual",
+      "what": "the stone sits in the same place it started"
+    }
+  ],
+  "render": {
+    "antialiasing": "fxaa",
+    "shadow_map": "pcfsoft",
+    "contact_shadows": true,
+    "tone_curve": "agx",
+    "encode": "srgb_piecewise",
+    "environment": {
+      "key": "sodium_studio",
+      "intensity": 1.0
+    },
+    "resolution": "1080x1920"
+  },
+  "actors": [
+    {
+      "name": "the_man",
+      "rigged": true,
+      "textures": [
+        "albedo",
+        "normal",
+        "roughness"
+      ],
+      "skin": {
+        "subsurface": true,
+        "maps": [
+          "pores",
+          "micro_normal"
+        ]
+      },
+      "eyes": {
+        "model": "cornea",
+        "refraction": true,
+        "wetness": true
+      },
+      "hair": {
+        "type": "cards",
+        "strands": true
+      },
+      "blendshapes": 52
+    },
+    {
+      "name": "the_child",
+      "rigged": true,
+      "textures": [
+        "albedo",
+        "normal",
+        "roughness"
+      ],
+      "skin": {
+        "subsurface": true
+      },
+      "eyes": {
+        "model": "cornea",
+        "refraction": true
+      },
+      "hair": {
+        "type": "cards"
+      },
+      "blendshapes": 52
+    }
+  ],
+  "props": [
+    {
+      "name": "stone",
+      "maps": [
+        "normal",
+        "roughness",
+        "ao"
+      ],
+      "variants": 7,
+      "rests_on": "table",
+      "contact_with": [
+        "table"
+      ],
+      "aabb": {
+        "min": [
+          -0.08,
+          0.78,
+          -0.08
+        ],
+        "max": [
+          0.08,
+          0.94,
+          0.08
+        ]
+      }
+    },
+    {
+      "name": "table",
+      "maps": [
+        "normal",
+        "roughness"
+      ],
+      "variants": 3,
+      "rests_on": "floor",
+      "contact_with": [
+        "floor"
+      ],
+      "aabb": {
+        "min": [
+          -1.2,
+          0.7,
+          -0.8
+        ],
+        "max": [
+          1.2,
+          0.78,
+          0.8
+        ]
+      }
+    },
+    {
+      "name": "pebble",
+      "maps": [
+        "normal",
+        "roughness"
+      ],
+      "variants": 5,
+      "rests_on": "table",
+      "contact_with": [
+        "table"
+      ],
+      "aabb": {
+        "min": [
+          0.4,
+          0.78,
+          0.2
+        ],
+        "max": [
+          0.46,
+          0.83,
+          0.26
+        ]
+      }
+    },
+    {
+      "name": "ash",
+      "maps": [
+        "normal",
+        "roughness"
+      ],
+      "variants": 6
+    }
+  ],
+  "creative_dna": {
+    "palette": [
+      "#0a0b0d",
+      "#3a3d42",
+      "#d9d2c4",
+      "#e8611c"
+    ],
+    "light": {
+      "key": "warm_sodium_area",
+      "ratio": "9:1",
+      "kelvin": 2600,
+      "source_story": "one sodium work-lamp, nothing else"
+    },
+    "texture": [
+      "cold_stone",
+      "wet_lino",
+      "ash",
+      "wool"
+    ],
+    "motion": [
+      "slow_push",
+      "whip_dive",
+      "orbit_left",
+      "crane_up",
+      "handheld_drift"
+    ],
+    "sound": {
+      "foley": [
+        "stone",
+        "rope",
+        "breath",
+        "ash"
+      ],
+      "silence": "designed_vacuum",
+      "music": "none"
+    },
+    "type": [
+      "condensed_slab",
+      "mono_numerals"
+    ],
+    "metaphor": "every promise has the weight of a stone"
+  }
+}

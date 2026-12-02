@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>The Hour Market — One Hour For $1 (V17.0 God-Level 9:16 Master)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0b1012; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import {
+  loadVerifiedCinemaFonts,
+  createGpuHudCompositor,
+} from '/tools/monarch-v6-imax-sdk/index.js';
+import {
+  createGodV2CinemaComposer,
+  inspectFrameSilhouetteGate,
+} from '/tools/monarch-v6-imax-sdk/core/god_v2_postfx_sdk.js';
+import {
+  loadGodV2LuxuryAndArabicFonts,
+} from '/tools/monarch-v6-imax-sdk/core/god_v2_vfx_fracture_sdk.js';
+import {
+  FPS,
+  TOTAL_FRAMES,
+  createHourMarketWorldV17,
+} from '/projects/hour-market-v17/film_hourmarket_world.js';
+import {
+  createHourMarketDirectorV17,
+} from '/projects/hour-market-v17/film_hourmarket.js';
+
+const params = new URLSearchParams(window.location.search);
+const RENDER_W = parseInt(params.get('w') || '1080', 10);
+const RENDER_H = parseInt(params.get('h') || '1920', 10);
+
+await loadVerifiedCinemaFonts();
+await loadGodV2LuxuryAndArabicFonts();
+
+const fontProbe = document.createElement('canvas').getContext('2d');
+fontProbe.font = '800 68px "Montserrat", sans-serif';
+const englishGlyphWidth = fontProbe.measureText('THE HOUR MARKET').width;
+if (englishGlyphWidth < 180) {
+  throw new Error(`[V17-FONT] Unexpectedly narrow English glyph probe: ${englishGlyphWidth}`);
+}
+console.log(`[V17 Hour Market Fonts Verified] English cinematic width=${englishGlyphWidth.toFixed(1)}px`);
+
+const webglCanvas = document.createElement('canvas');
+webglCanvas.width = RENDER_W;
+webglCanvas.height = RENDER_H;
+document.body.appendChild(webglCanvas);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: webglCanvas,
+  antialias: false,
+  alpha: false,
+  powerPreference: 'high-performance',
+  preserveDrawingBuffer: true,
+});
+renderer.setSize(RENDER_W, RENDER_H, false);
+renderer.setPixelRatio(1);
+// V3 look (?v3=1): AgX view transform, true sRGB output, soft shadows and an
+// anti-aliasing stage. Off by default so the shipped master path is untouched.
+const V3_LOOK = params.get('v3') === '1';
+// The composer owns the view transform (ACES by default, AgX when V3_LOOK), so the
+// renderer must stay linear and untone-mapped or the image is transformed twice.
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = V3_LOOK ? THREE.PCFSoftShadowMap : THREE.BasicShadowMap;
+renderer.sortObjects = true;
+renderer.autoClear = false;
+
+const camera = new THREE.PerspectiveCamera(37.5, RENDER_W / RENDER_H, 0.06, 60.0);
+
+const voiceLock = await fetch('/projects/hour-market-v17/voice-lock-hourmarket-v17.json').then((r) => r.json());
+const world = await createHourMarketWorldV17(renderer, RENDER_W, RENDER_H, voiceLock);
+
+const composer = createGodV2CinemaComposer(renderer, RENDER_W, RENDER_H, {
+  linearHdrScene: true,
+  v3: V3_LOOK,
+});
+if (V3_LOOK && world.scene) world.scene.environmentIntensity = 1.0;
+const director = createHourMarketDirectorV17(renderer, world, composer, camera, voiceLock, RENDER_W, RENDER_H);
+const hud = createGpuHudCompositor(renderer, RENDER_W, RENDER_H);
+const gl = renderer.getContext();
+
+function renderCompleteFrame(frame, hudOpts = { showCaptions: true }) {
+  const state = director.render3DFrame(frame, { hideTitle3D: !!hudOpts.coverMode });
+  if (hudOpts.showCaptions || hudOpts.coverMode) {
+    director.drawHudOverlays(hud.ctx, state, hudOpts);
+    hud.composite();
+  }
+  return state;
+}
+
+window.renderFramePNG = (frame, hudOpts = { showCaptions: true }) => {
+  renderCompleteFrame(frame, hudOpts);
+  return webglCanvas.toDataURL('image/png');
+};
+
+window.renderCoverPNG = (coverFrame = 891) => {
+  // hero frame: 5:40 AM — shutter light beam + the last jar alone on the lino (`f = 891`)
+  renderCompleteFrame(coverFrame, { showCaptions: false, coverMode: true });
+  return webglCanvas.toDataURL('image/png');
+};
+
+window.inspectSilhouettePreflight = (frames = [18, 70, 120, 160, 205, 265, 350, 430, 500, 555, 640, 730, 810, 930]) => {
+  return frames.map((f) => {
+    renderCompleteFrame(f, { showCaptions: true });
+    return { frame: f, ...inspectFrameSilhouetteGate(gl, RENDER_W, RENDER_H) };
+  });
+};
+
+// ------------------------------------------------------------------------------
+// PERF INSTRUMENTATION (opt-in: ?perf=1) — per-pass cost with a real GPU sync.
+// A 1-pixel default-framebuffer readback forces full context completion, so each
+// renderer.render() call is charged its true raster time (gl.finish() is a no-op
+// inside Chromium and silently reports fake sub-100 ms frames).
+// ------------------------------------------------------------------------------
+if (params.get('perf') === '1') {
+  const px1 = new Uint8Array(4);
+  let PACC = null;
+  let inHud = false;
+  let rtNow = null;
+  const origRender = renderer.render.bind(renderer);
+  const origSetRT = renderer.setRenderTarget.bind(renderer);
+  renderer.setRenderTarget = (rt) => { rtNow = rt; return origSetRT(rt); };
+  renderer.render = (scene, cam) => {
+    const t0 = performance.now();
+    origRender(scene, cam);
+    const keep = rtNow;
+    origSetRT(null);
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px1);
+    origSetRT(keep);
+    const dt = performance.now() - t0;
+    if (PACC && !inHud) {
+      const key = (scene === world.scene ? 'scene' : 'pass') + '@' + (keep ? keep.width + 'x' + keep.height : 'screen');
+      PACC[key] = Math.round((PACC[key] || 0) + dt);
+    }
+  };
+
+  const syncPx = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px1);
+
+  window.__PASSES__ = (frames) => frames.map((f) => {
+    PACC = { f };
+    const t0 = performance.now();
+    const st = director.render3DFrame(f, {});
+    const t1 = performance.now();
+    inHud = true;
+    director.drawHudOverlays(hud.ctx, st, { showCaptions: true });
+    hud.composite();
+    inHud = false;
+    syncPx();
+    PACC.hud = Math.round(performance.now() - t1);
+    PACC.total = Math.round(performance.now() - t0);
+    const row = PACC;
+    PACC = null;
+    return row;
+  });
+
+  // Diagnostic toggles — used to attribute cost, never used for delivery renders.
+  const pointLights = [];
+  world.scene.traverse((o) => { if (o.isPointLight || o.isSpotLight) pointLights.push(o); });
+  const dirLight = world.scene.children.find((c) => c.isDirectionalLight);
+  const blitScene = new THREE.Scene();
+  const blitCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const blitMat = new THREE.ShaderMaterial({
+    uniforms: { tSrc: { value: composer.rtA.texture } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: 'uniform sampler2D tSrc; varying vec2 vUv; void main(){ gl_FragColor = vec4(texture2D(tSrc, vUv).rgb, 1.0); }',
+    depthTest: false,
+    depthWrite: false,
+  });
+  blitScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), blitMat));
+  const origCompose = composer.composePreRendered.bind(composer);
+  const perfCfg = { post: true, shadows: true, lights: pointLights.length };
+
+  composer.composePreRendered = (camA, camB, transOpts, opts) => {
+    if (perfCfg.post) return origCompose(camA, camB, transOpts, opts);
+    renderer.setRenderTarget(null);
+    renderer.clear(true, true, true);
+    renderer.render(blitScene, blitCam);
+    return undefined;
+  };
+
+  window.__SETPERF__ = (opts = {}) => {
+    if (opts.post !== undefined) perfCfg.post = !!opts.post;
+    if (opts.shadows !== undefined) { perfCfg.shadows = !!opts.shadows; if (dirLight) dirLight.castShadow = perfCfg.shadows; }
+    if (opts.lights !== undefined) { perfCfg.lights = opts.lights; pointLights.forEach((l, i) => { l.visible = i < opts.lights; }); }
+    renderCompleteFrame(500, { showCaptions: false });
+    syncPx();
+    return { ...perfCfg, pointLights: pointLights.length };
+  };
+
+  // Coarse fingerprint of a rendered frame: lets a harness prove an optimisation
+  // left the picture untouched (mean abs delta against a reference grid).
+  window.__FRAME_PRINT__ = (frame) => {
+    renderCompleteFrame(frame, { showCaptions: true });
+    const buf = new Uint8Array(RENDER_W * RENDER_H * 4);
+    gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+    const GX = 32;
+    const GY = 56;
+    const grid = [];
+    let sum = 0;
+    let sumSq = 0;
+    for (let gy = 0; gy < GY; gy++) {
+      for (let gx = 0; gx < GX; gx++) {
+        const x = Math.min(RENDER_W - 1, Math.floor((gx + 0.5) * RENDER_W / GX));
+        const y = Math.min(RENDER_H - 1, Math.floor((gy + 0.5) * RENDER_H / GY));
+        const i = (y * RENDER_W + x) * 4;
+        const lum = 0.299 * buf[i] + 0.587 * buf[i + 1] + 0.114 * buf[i + 2];
+        grid.push(Math.round(lum * 100) / 100);
+        sum += lum;
+        sumSq += lum * lum;
+      }
+    }
+    let checksum = 0;
+    for (let i = 0; i < buf.length; i += 997) checksum = (checksum * 31 + buf[i]) >>> 0;
+    const n = grid.length;
+    const mean = sum / n;
+    return { frame, checksum, meanLuma: Math.round(mean * 100) / 100, stdLuma: Math.round(Math.sqrt(Math.max(0, sumSq / n - mean * mean)) * 100) / 100, grid };
+  };
+
+  window.__PERF_READY__ = true;
+}
+
+window.runAllShotsBiomechanicsAudit = () => director.runAllShotsBiomechanicsAudit();
+
+window.measureLoopSeamMAE = () => {
+  const b0 = new Uint8Array(RENDER_W * RENDER_H * 4);
+  const bN = new Uint8Array(RENDER_W * RENDER_H * 4);
+  renderCompleteFrame(0, { showCaptions: false });
+  gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, b0);
+  renderCompleteFrame(TOTAL_FRAMES - 2, { showCaptions: false });
+  renderCompleteFrame(TOTAL_FRAMES - 1, { showCaptions: false });
+  gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, bN);
+  let diff = 0;
+  const pxCount = RENDER_W * RENDER_H * 3;
+  for (let i = 0; i < b0.length; i += 4) {
+    diff += Math.abs(b0[i] - bN[i]) + Math.abs(b0[i + 1] - bN[i + 1]) + Math.abs(b0[i + 2] - bN[i + 2]);
+  }
+  return diff / pxCount;
+};
+
+const pixelBuf = new Uint8Array(RENDER_W * RENDER_H * 4);
+let activeWS = null;
+let wsWaitResolve = null;
+
+window.connectRawWS = (wsPort, workerId) => new Promise((resolve, reject) => {
+  const ws = new WebSocket(`ws://127.0.0.1:${wsPort}/?w=${workerId}`);
+  ws.binaryType = 'arraybuffer';
+  ws.onmessage = () => {
+    if (wsWaitResolve) {
+      const r = wsWaitResolve;
+      wsWaitResolve = null;
+      r();
+    }
+  };
+  ws.onopen = () => { activeWS = ws; resolve(true); };
+  ws.onerror = (e) => reject(e);
+});
+
+window.streamFramesWS = async (fStart, fEnd) => {
+  if (fStart > 0) {
+    director.render3DFrame(fStart - 1);
+  }
+  for (let f = fStart; f < fEnd; f++) {
+    renderCompleteFrame(f, { showCaptions: true });
+    gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, pixelBuf);
+    await new Promise((res) => {
+      wsWaitResolve = res;
+      activeWS.send(pixelBuf);
+    });
+  }
+  return fEnd - fStart;
+};
+
+window.__duration = TOTAL_FRAMES / FPS;
+window.__totalFrames = TOTAL_FRAMES;
+window.__IMAX_READY__ = true;
+window.__SHORT_V6_READY__ = true;
+</script>
+</body>
+</html>

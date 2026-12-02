@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>the stick — type lab</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #05060A; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #plate { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  #type { position: absolute; inset: 0; }
+  #hud { position: absolute; left: 8px; bottom: 8px; font: 12px monospace; color: #7a8494; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="plate" alt="" />
+  <canvas id="type" width="1080" height="1920"></canvas>
+  <div id="hud"></div>
+</div>
+
+<script type="module">
+import { TypeCompositor, TYPE_STYLES } from './type_compositor.js';
+
+const q = new URLSearchParams(location.search);
+const W = 1080, H = 1920;
+const canvas = document.getElementById('type');
+const ctx = canvas.getContext('2d');
+const plateEl = document.getElementById('plate');
+
+const plan = await (await fetch('./director-plan.json')).json();
+const beats = plan.text_beats || [];
+
+// A plate is optional: with one, you judge the type against a real frame; without one you
+// judge it as the chapter card it will sometimes be. No plate is ever invented here.
+const platePath = q.get('plate');
+if (platePath) {
+  plateEl.src = platePath;
+  await new Promise((res) => { plateEl.onload = res; plateEl.onerror = res; });
+  plateEl.style.opacity = q.get('plateAlpha') || '1';
+} else {
+  plateEl.style.display = 'none';
+}
+
+const tc = new TypeCompositor({ width: W, height: H, beats });
+await tc.loadFonts();
+if (plateEl.src) tc.setPlate(plateEl);
+tc.setShots(plan.shots || []);
+
+window.__TC__ = tc;
+window.__TYPE_INFO__ = { report: tc.report(), styles: Object.keys(TYPE_STYLES) };
+
+function clear() { ctx.clearRect(0, 0, W, H); }
+window.clearType = clear;
+
+window.drawTypeAt = (t) => {
+  clear();
+  const r = tc.draw(ctx, t);
+  document.getElementById('hud').textContent = `t=${t.toFixed(2)} ${r.beat || ''}`;
+  return r;
+};
+
+window.renderTypeFrameAt = (t, { withPlate = true } = {}) => {
+  const out = document.createElement('canvas');
+  out.width = W; out.height = H;
+  const oc = out.getContext('2d');
+  oc.fillStyle = '#05060A';
+  oc.fillRect(0, 0, W, H);
+  if (withPlate && plateEl.src) oc.drawImage(plateEl, 0, 0, W, H);
+  clear();
+  const info = tc.draw(ctx, t);
+  oc.drawImage(canvas, 0, 0);
+  return { b64: out.toDataURL('image/jpeg', 0.94).split(',')[1], info, beat: tc.beatAt(t)?.text || null };
+};
+
+// filmstrip data for a review pass: every beat, its word timings, and its fitted size
+window.__TYPE_BEATS__ = tc.beats.map((b) => ({
+  t: b.tStart, text: b.text, role: b.role, style: b.style,
+  words: b.text.split(/\s+/).length, fit: tc.layout(TYPE_STYLES[b.style], b.text.split(/\s+/), W * (1 - 0.17), 3),
+}));
+
+window.__TYPE_READY__ = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+{
+  "project_id": "the-stick-v3",
+  "generated_at": "2026-12-02T08:55:24+00:00",
+  "plan": "projects/the-stick-v3/director-plan.json",
+  "verdict": "BLOCKED",
+  "gate_0_5_director_linter": {
+    "errors": [],
+    "warnings": [],
+    "summary": {
+      "project_id": "the-stick-v3",
+      "format": "9:16_short",
+      "duration_s": 42.0,
+      "shots_count": 16,
+      "beats_count": 5,
+      "visual_routes_used": [
+        "CONSEQUENCE_AFTERMATH",
+        "HUMAN_OR_CREATURE_WITNESS",
+        "LITERAL_SPECIMEN",
+        "PHYSICAL_ANALOGY",
+        "PROCESS_MECHANISM"
+      ],
+      "moving_shot_ratio": 0.5,
+      "shallow_dof_ratio": 0.438,
+      "stillness_beats": 14,
+      "protected_climax_total_s": 4.1,
+      "anti_clone": {
+        "divergence_vs_latest_pct": 97.49,
+        "latest_project_id": "hour-market-v17",
+        "min_divergence_across_recent3_pct": 80.74,
+        "compared_against": 10
+      }
+    },
+    "ok": true
+  },
+  "gate_1_tabahi": {
+    "reports": [
+      {
+        "gate": "psychology_v3.retention",
+        "passed": 14,
+        "total": 14,
+        "ok": true,
+        "failures": []
+      },
+      {
+        "gate": "cinema_density",
+        "passed": 7,
+        "total": 7,
+        "ok": true,
+        "failures": []
+      },
+      {
+        "gate": "physical_v3.render_contract",
+        "passed": 7,
+        "total": 7,
+        "ok": true,
+        "failures": []
+      },
+      {
+        "gate": "physical_v3.assets",
+        "passed": 19,
+        "total": 19,
+        "ok": true,
+        "failures": []
+      },
+      {
+        "gate": "physical_v3.layout",
+        "passed": 3,
+        "total": 3,
+        "ok": true,
+        "failures": []
+      },
+      {
+        "gate": "creative_dna",
+        "passed": 4,
+        "total": 4,
+        "ok": true,
+        "failures": []
+      }
+    ],
+    "passed": 54,
+    "total": 54,
+    "ok": true
+  },
+  "gate_3_v5": {
+    "reports": [
+      {
+        "gate": "kinematics_v5",
+        "passed": 7,
+        "total": 7,
+        "ok": true,
+        "failures": []
+      },
+      {
+        "gate": "spatial_v5",
+        "passed": 4,
+        "total": 4,
+        "ok": true,
+        "failures": []
+      },
+      {
+        "gate": "craft_v5",
+        "passed": 5,
+        "total": 5,
+        "ok": true,
+        "failures": []
+      }
+    ],
+    "passed": 16,
+    "total": 16,
+    "ok": true
+  },
+  "gate_2_v4": {
+    "reports": [
+      {
+        "gate": "realism_v4",
+        "passed": 13,
+        "total": 13,
+        "ok": true,
+        "failures": []
+      },
+      {
+        "gate": "feel_v4",
+        "passed": 9,
+        "total": 9,
+        "ok": true,
+        "failures": []
+      },
+      {
+        "gate": "world_impl_v4",
+        "passed": 10,
+        "total": 11,
+        "ok": false,
+        "failures": [
+          {
+            "id": "impl.hair.density",
+            "severity": "error",
+            "detail": "not implemented in the world: hair groomed at >= 80 cards per head with flyaways, hairline broken up"
+          }
+        ]
+      }
+    ],
+    "passed": 32,
+    "total": 33,
+    "ok": false
+  },
+  "level_score": {
+    "project_id": "the-stick-v3",
+    "score": 73.0,
+    "band": "BLOCKED",
+    "qa_included": false,
+    "floor": 78.0,
+    "target": 92.0,
+    "parts": {
+      "contract": 1.0,
+      "tabahi": 1.0,
+      "realism": 0.975,
+      "feel": 1.0,
+      "divergence": 0.928,
+      "render_qa": 1.0
+    },
+    "points": {
+      "contract": 10.0,
+      "tabahi": 15.0,
+      "realism": 19.5,
+      "feel": 20.0,
+      "divergence": 9.3,
+      "render_qa": 25.0
+    },
+    "baseline": 86.0,
+    "delta_vs_baseline": -13.0,
+    "blocked": true,
+    "note": "projected \u2014 render_qa assumed green"
+  }
+}
