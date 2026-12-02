@@ -132,6 +132,42 @@ least three directing decisions taken without asking the user. V16 is a producer
 one topic or script in, a locked plan out. If the topic is scientifically ambiguous, the film *states*
 the ambiguity in the epistemic ledger — it does not stop to interview the client.
 
+### 4b. V16.1 — receipts, not prose (hardening, 2026-12-02)
+
+Free-text `evidence` was the last place a lie could hide: `"trust me, physics is fine"` cleared V16-06
+because the check was `len(evidence) >= 12`. V16.1 makes every machine-computable gate carry a **receipt**:
+
+```json
+{"receipt_id": "rcpt-negx-composition", "metric": "negx_worst_rest_pct", "value": 29.59,
+ "unit": "percent", "comparator": "gte", "threshold": 26.0,
+ "source": "plan:compute_plan_metrics", "engine": "V16.0_...", "digest": "sha256:…"}
+```
+
+Rules (`validators/gate_receipts.py`):
+
+1. **Digest-bound.** `digest = sha256(canonical JSON of the receipt without digest)`. Editing `value` after
+   measurement → `digest mismatch`.
+2. **Recomputed, not trusted.** `value` must equal the metric recomputed from the plan → a stale receipt
+   (plan edited afterwards) fails with *"is stale: it recorded X but the plan now computes Y"*.
+3. **No attested lies.** `optical_framing`, `negx_composition`, `chaos_seed`, `tabahi_physics` are
+   machine-computable, so `verification: "attested"` is rejected; `machine` + `receipt_id` is the only path.
+   At least **4 machine-verified gates** are required.
+4. **Honest media.** `probe_media(mp4)` measures with `ffprobe`/`ffmpeg` when present and returns
+   `{"status": "unavailable", "reason": …}` when they are not — never a fake pass.
+
+```bash
+python3 tools/director-producer-os/validators/gate_receipts.py <plan.json> --emit receipts.json
+python3 tools/director-producer-os/validators/gate_receipts.py <plan.json> --check
+```
+
+### 4c. V16.1 — canonical vocabulary (`CONTRACT-01..08`)
+
+The documented schema and real plans had drifted apart in every file (`HARD_CUT_ON_ACTION`, `high_angle`,
+`overhead_90`, `dof_mode: "moderate"`, `MATCH_CUT_GEOMETRY`, `LOOP_SEAM_MATCH`, 25 shots with no `pov_mode`).
+`validators/plan_contract.py` now normalizes known spellings (reported as `normalized_aliases` in the summary)
+and hard-fails anything the renderer cannot consume: unknown enum token, lens outside `12–300 mm`, eye trace
+outside `0..1`, non-3-vector camera positions, `t1 <= t0`, missing required shot field.
+
 **Rewatch gain (V16-08).** At least two planted second-view details (a needle already off-zero, a
 grit grain that later shears, a scale ruler that ends up measuring debris). Retention is not only the
 first 3 seconds; it is the reason a second play still pays.
@@ -198,6 +234,8 @@ const debris = tabahaiImpulse({ ...plan.v16_chaos_engine.tabahai_event, seed: pl
 | `V16-07` | `user_input_required != false`, or fewer than 3 documented autonomous decisions |
 | `V16-08` | fewer than 2 rewatch-gain details |
 | `V16-09` | the Tabahi shot starts at or after the end of the film |
+| `CONTRACT-01..08` | invalid/unknown vocabulary, wrong vector shapes, out-of-range optics, missing required shot fields |
+| `V16-06 (receipts)` | tampered digest, stale value, missing receipt, `< 4` machine gates, or a machine-computable gate claiming `attested` |
 
 ---
 

@@ -24,6 +24,13 @@ from anti_clone_validator import (
     validate_anti_clone,
 )
 from director_linter import compute_visible_dimensions_m, lint_director_plan
+from gate_receipts import (
+    build_plan_receipts,
+    compute_plan_metrics,
+    probe_media,
+    verify_gate_receipts,
+)
+from plan_contract import normalize_plan, validate_plan_contract
 from v16_chaos_engine import (
     V16_ENGINE_ID,
     audit_v16_chaos_engine,
@@ -431,6 +438,100 @@ class TestDirectorProducerOS(unittest.TestCase):
             capture_output=True, text=True, check=True,
         )
         self.assertEqual(json.loads(proc2.stdout.strip())["stream"], out["stream"])
+
+    # ------------------------------------------------- V16.1 contract + machine receipts
+
+    def test_plan_contract_rejects_invented_vocabulary_and_shapes(self):
+        plan = _load_example("04-v16-tabahi-pier-collapse-plan.json")
+
+        bad_size = copy.deepcopy(plan)
+        bad_size["shots"][0]["shot_size"] = "ULTRA_WIDE_MEGA"
+        errs = validate_plan_contract(normalize_plan(bad_size)[0])
+        self.assertTrue(any("CONTRACT-03" in e and "shot_size" in e for e in errs), errs)
+
+        bad_lens = copy.deepcopy(plan)
+        bad_lens["shots"][1]["lens_mm_equiv"] = 900
+        errs = validate_plan_contract(normalize_plan(bad_lens)[0])
+        self.assertTrue(any("lens_mm_equiv" in e for e in errs))
+
+        bad_eye = copy.deepcopy(plan)
+        bad_eye["shots"][1]["eye_trace_start_xy"] = [1.6, 0.4]
+        errs = validate_plan_contract(normalize_plan(bad_eye)[0])
+        self.assertTrue(any("screen space" in e for e in errs))
+
+        missing = copy.deepcopy(plan)
+        del missing["shots"][2]["pov_mode"]
+        errs = validate_plan_contract(normalize_plan(missing)[0])
+        self.assertTrue(any("pov_mode" in e for e in errs))
+
+        both = lint_director_plan(bad_size, check_history=False)
+        self.assertTrue(any(e.startswith("CONTRACT-03") for e in both[0]))
+
+    def test_legacy_spellings_are_normalized_not_silently_accepted(self):
+        plan = _load_example("01-sunlit-kitchen-pressure-cooker-plan.json")
+        normalized, hits = normalize_plan(plan)
+        self.assertGreater(hits, 0, "the flagship legacy plan is expected to need normalization")
+        self.assertEqual(validate_plan_contract(normalized), [])
+        errors, warnings, summary = lint_director_plan(
+            plan, check_history=True, history_override=load_fingerprints()[:3]
+        )
+        self.assertEqual(errors, [])
+        self.assertEqual(warnings, [])
+        self.assertGreater(summary["normalized_aliases"], 0)
+
+    def test_v16_receipts_verify_cleanly_and_bind_to_recomputed_metrics(self):
+        plan = _load_example("04-v16-tabahi-pier-collapse-plan.json")
+        metrics = compute_plan_metrics(plan)
+        self.assertGreaterEqual(metrics["negx_worst_rest_pct"], 26.0)
+        self.assertGreaterEqual(metrics["optical_min_margin_ratio"], 1.0)
+        self.assertGreaterEqual(metrics["entropy_peak"], 0.8)
+        self.assertLessEqual(metrics["vacuum_max_entropy"], 0.2)
+        self.assertGreaterEqual(metrics["tabahi_fragments"], 24)
+
+        errors, report = verify_gate_receipts(plan, metrics)
+        self.assertEqual(errors, [])
+        self.assertGreaterEqual(report["machine_gates"], 4)
+        self.assertEqual(report["receipts"], len(build_plan_receipts(plan, metrics)))
+
+    def test_receipts_catch_tampering_stale_numbers_and_attested_lies(self):
+        plan = _load_example("04-v16-tabahi-pier-collapse-plan.json")
+        metrics = compute_plan_metrics(plan)
+
+        tampered = copy.deepcopy(plan)
+        tampered["v16_chaos_engine"]["receipts"][0]["value"] = 99.0
+        errs, _ = verify_gate_receipts(tampered, metrics)
+        self.assertTrue(any("digest mismatch" in e for e in errs), errs)
+
+        stale = copy.deepcopy(plan)
+        stale["shots"][2]["subject_anchor_xyz"] = stale["shots"][2]["look_at_xyz"]
+        errs, _ = verify_gate_receipts(stale)
+        self.assertTrue(any("stale" in e or "fails its own gate" in e for e in errs), errs)
+
+        lie = copy.deepcopy(plan)
+        for gate in lie["v16_chaos_engine"]["invincible_gates"]:
+            if gate["gate_class"] == "negx_composition":
+                gate["verification"] = "attested"
+        errs, _ = verify_gate_receipts(lie, metrics)
+        self.assertTrue(any("'attested' is not allowed" in e for e in errs), errs)
+
+        silent = copy.deepcopy(plan)
+        for gate in silent["v16_chaos_engine"]["invincible_gates"]:
+            gate.pop("verification", None)
+        errs, _ = verify_gate_receipts(silent, metrics)
+        self.assertTrue(any("must declare verification" in e for e in errs), errs)
+
+        invented = copy.deepcopy(plan)
+        for gate in invented["v16_chaos_engine"]["invincible_gates"]:
+            if gate["gate_class"] == "negx_composition":
+                gate["receipt_id"] = "rcpt-does-not-exist"
+        errs, _ = verify_gate_receipts(invented, metrics)
+        self.assertTrue(any("missing receipt" in e for e in errs), errs)
+
+    def test_media_probe_is_honest_when_tools_are_missing(self):
+        receipt = probe_media("does-not-exist.mp4")
+        self.assertIn(receipt["status"], ("unavailable", "measured"))
+        if receipt["status"] == "unavailable":
+            self.assertTrue(receipt["reason"])
 
     def test_register_fingerprint_idempotent_round_trip(self):
         with tempfile.TemporaryDirectory() as td:

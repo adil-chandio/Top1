@@ -54,7 +54,7 @@ Each pilot renders through the same compositor and harness — select it with th
 - **NegX** — hero on the `+X` band (`0.58–0.74`), protected `−X` rest channel (`>= 26%`) for typography.
 - **Invincible** — eight gate classes, each `pass` only with concrete evidence.
 
-Doctrine: [`references/12-v16-autonomous-ultra-chaos-tabahai-negx-invincible.md`](tools/director-producer-os/references/12-v16-autonomous-ultra-chaos-tabahai-negx-invincible.md). Runtime twin: [`chaos_negx_v16_cinema_sdk.js`](tools/monarch-v6-imax-sdk/core/chaos_negx_v16_cinema_sdk.js). Worked exemplar: [`examples/04-v16-tabahi-pier-collapse-plan.json`](tools/director-producer-os/examples/04-v16-tabahi-pier-collapse-plan.json).
+Doctrine: [`references/12-v16-autonomous-ultra-chaos-tabahai-negx-invincible.md`](tools/director-producer-os/references/12-v16-autonomous-ultra-chaos-tabahai-negx-invincible.md). Runtime twin: [`chaos_negx_v16_cinema_sdk.js`](tools/monarch-v6-imax-sdk/core/chaos_negx_v16_cinema_sdk.js). Worked exemplar: [`examples/04-v16-tabahi-pier-collapse-plan.json`](tools/director-producer-os/examples/04-v16-tabahi-pier-collapse-plan.json). Evidence is a **sha256 machine receipt**, not a sentence: `python3 tools/director-producer-os/validators/gate_receipts.py <plan> --check`. Honest level assessment and the roadmap to "Tabahi grade": [`V16-FORENSIC-AUDIT-AND-ASCENSION.md`](V16-FORENSIC-AUDIT-AND-ASCENSION.md).
 
 ## Extinct Studio OS — production foundation
 

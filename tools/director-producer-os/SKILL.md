@@ -55,6 +55,7 @@ Whenever the user gives **any** script or topic in a new chat, translate every s
    python3 tools/director-producer-os/validators/director_linter.py projects/<slug>/director-plan.json --require-v16
    ```
    The block declares `engine`, `chaos_seed`, `chaos_law`, `negx`, `entropy_curve`, `tabahai_event`, `invincible_gates` (all 8 classes), `autonomy`, and `rewatch_gain` — see `references/12` and `examples/04-v16-tabahi-pier-collapse-plan.json`.
+   **V16.1:** machine-computable gates (`optical_framing`, `negx_composition`, `chaos_seed`, `tabahai_physics`) must be `verification: "machine"` with a sha256 receipt that matches the metric recomputed from the plan — `python3 tools/director-producer-os/validators/gate_receipts.py <plan> --emit` (then `--check`). Re-emit after ANY plan edit or the receipt is stale.
 4. **Generate Natural `1.000x` Voiceover + Forced Word Timestamps + 3D Binaural Master (`audio_spatial_v12.py` + `word_aligner_v10.py`):**
    - Level every clip via `level_and_polish_voice_clip` (`<= 1.0 dB` spread), eliminate dead inter-line gaps (`<= 0.25s`), place physical foley in 3D (`binaural_place_3d_clip` + `convolve_acoustic_space`), carve the Villeneuve silence vacuum (`<= -100 dBFS`), and master to `-14.2 LUFS` / `<= -1.0 dBTP`.
 5. **Sculpt Multi-Asset Binary `.glb` Props + Bake `240 Hz` `cannon-es` Sub-Frame Physics:**

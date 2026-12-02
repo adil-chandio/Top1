@@ -25,6 +25,8 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 from anti_clone_validator import validate_anti_clone
+from gate_receipts import compute_plan_metrics, verify_gate_receipts
+from plan_contract import normalize_plan, validate_plan_contract
 from v16_chaos_engine import audit_v16_chaos_engine
 
 SHOT_SIZE_ORDER = ["EWS", "WS", "MWS", "MS", "MCU", "CU", "BCU", "ECU", "MACRO"]
@@ -111,6 +113,11 @@ def lint_director_plan(
             errors.append(f"Missing required top-level section '{k}'.")
     if errors:
         return errors, warnings, {}
+
+    # 0. Canonical vocabulary + contract (V16.1): normalize legacy spellings, then reject anything
+    #    the renderer cannot consume. Before this, `shot_size: "ULTRA_WIDE_MEGA"` cleared the linter.
+    plan, alias_hits = normalize_plan(plan)
+    errors.extend(validate_plan_contract(plan))
 
     fmt = plan["format"]
     fps = int(plan["fps"])
@@ -410,6 +417,10 @@ def lint_director_plan(
     v16_errors, v16_warnings, v16_report = audit_v16_chaos_engine(plan)
     errors.extend(v16_errors)
     warnings.extend(v16_warnings)
+    if v16_report.get("active"):
+        receipt_errors, receipt_report = verify_gate_receipts(plan, compute_plan_metrics(plan))
+        errors.extend(receipt_errors)
+        v16_report["receipts"] = receipt_report
     if require_v16 and not v16_report.get("active"):
         errors.append(
             "V16-00: --require-v16 was set but this plan has no 'v16_chaos_engine' block. "
@@ -430,6 +441,7 @@ def lint_director_plan(
         "protected_climax_total_s": round(total_pw, 2),
         "anti_clone": ac_report,
         "v16_chaos_engine": v16_report,
+        "normalized_aliases": alias_hits,
     }
     return errors, warnings, summary
 

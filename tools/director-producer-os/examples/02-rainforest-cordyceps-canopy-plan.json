@@ -111,7 +111,12 @@
     "world_description": "Humid tropical lowland rainforest understory: sunlit translucent dicot leaf veins overhead, damp mossy buttress root and fallen leaf litter 25 cm below, drifting mist motes and dew droplets.",
     "lighting_paradigm": "5800K solar-noon sunlight transmitted through green chlorophyll leaf canopy (subsurface backlight) + soft 6400K humid sky fill (3.5:1 organic contrast).",
     "color_script": {
-      "base_hex": ["#0E1F14", "#264B2A", "#6B9B59", "#3B2B1E"],
+      "base_hex": [
+        "#0E1F14",
+        "#264B2A",
+        "#6B9B59",
+        "#3B2B1E"
+      ],
       "reserved_accent_hex": "#D94B38",
       "accent_meaning": "Mature Ophiocordyceps perithecial spore head erupting from dorsal neck",
       "act1_palette_mood": "Luminous backlit emerald leaf veins against glistening wet obsidian-brown chitin",
@@ -129,9 +134,22 @@
   "scene_geography": [
     {
       "scene_id": "UNDERSTORY_LEAF_COLUMN",
-      "bounds_xyz_m": [0.8, 0.6, 0.8],
-      "key_light_direction_xyz": [0.18, 0.94, 0.28],
-      "line_of_action_xz": [-0.5, 0.0, 0.5, 0.0],
+      "bounds_xyz_m": [
+        0.8,
+        0.6,
+        0.8
+      ],
+      "key_light_direction_xyz": [
+        0.18,
+        0.94,
+        0.28
+      ],
+      "line_of_action_xz": [
+        -0.5,
+        0.0,
+        0.5,
+        0.0
+      ],
       "allowed_camera_side": 1,
       "scale_reference_object": "3mm dew droplet hanging from leaf serration and 12mm foraging worker ants on moss 25cm below"
     }
@@ -147,8 +165,16 @@
       "subject_width_m": 0.012,
       "shot_size": "MACRO",
       "camera_angle": "low_angle",
-      "camera_pos_xyz": [0.0, 0.24, 0.14],
-      "look_at_xyz": [0.0, 0.25, 0.0],
+      "camera_pos_xyz": [
+        0.0,
+        0.24,
+        0.14
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.25,
+        0.0
+      ],
       "lens_mm_equiv": 100,
       "dof_mode": "shallow",
       "move": "static",
@@ -163,11 +189,18 @@
       },
       "start_frame_desc": "Extreme macro of serrated ant jaws sunk into backlit green leaf vein, tiny sap bead crystallized at bite.",
       "end_frame_desc": "Leaf trembles slightly in humid air; ant body hangs upside-down without twitching.",
-      "eye_trace_start_xy": [0.50, 0.44],
-      "eye_trace_end_xy": [0.50, 0.46],
+      "eye_trace_start_xy": [
+        0.5,
+        0.44
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "EMOTION_51",
-      "rejected_alternative": "Rejected opening on a generic wide jungle pan because starting directly on the upside-down death grip hooks curiosity within 0.5s."
+      "rejected_alternative": "Rejected opening on a generic wide jungle pan because starting directly on the upside-down death grip hooks curiosity within 0.5s.",
+      "pov_mode": "objective"
     },
     {
       "id": "S02",
@@ -179,8 +212,16 @@
       "subject_width_m": 0.025,
       "shot_size": "CU",
       "camera_angle": "eye_level",
-      "camera_pos_xyz": [0.12, 0.25, 0.18],
-      "look_at_xyz": [0.0, 0.24, 0.0],
+      "camera_pos_xyz": [
+        0.12,
+        0.25,
+        0.18
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.24,
+        0.0
+      ],
       "lens_mm_equiv": 85,
       "dof_mode": "moderate",
       "move": "pull_out",
@@ -196,10 +237,17 @@
       },
       "start_frame_desc": "Tight frame on head and thorax beneath the leaf underside.",
       "end_frame_desc": "Full ant silhouette revealing all six tarsi detached and hanging limp in humid air.",
-      "eye_trace_start_xy": [0.48, 0.44],
-      "eye_trace_end_xy": [0.50, 0.54],
+      "eye_trace_start_xy": [
+        0.48,
+        0.44
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.54
+      ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
-      "murch_cut_driver": "STORY_23"
+      "murch_cut_driver": "STORY_23",
+      "pov_mode": "objective"
     },
     {
       "id": "S03",
@@ -211,8 +259,16 @@
       "subject_width_m": 0.22,
       "shot_size": "WS",
       "camera_angle": "eye_level",
-      "camera_pos_xyz": [-0.18, 0.14, 0.56],
-      "look_at_xyz": [0.0, 0.13, 0.0],
+      "camera_pos_xyz": [
+        -0.18,
+        0.14,
+        0.56
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.13,
+        0.0
+      ],
       "lens_mm_equiv": 35,
       "dof_mode": "deep",
       "move": "pedestal_vertical",
@@ -228,11 +284,18 @@
       },
       "start_frame_desc": "Ground-level view of living carpenter ants crossing wet moss litter.",
       "end_frame_desc": "Vertical rise arriving at the underside of the leaf 25 cm directly above their trail.",
-      "eye_trace_start_xy": [0.50, 0.62],
-      "eye_trace_end_xy": [0.50, 0.38],
+      "eye_trace_start_xy": [
+        0.5,
+        0.62
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.38
+      ],
       "cut_in_type": "J_CUT_AUDIO_LEAD",
       "murch_cut_driver": "SPACE_3D_4",
-      "rejected_alternative": "Rejected overlaid holographic ruler graphics; physical vertical pedestal from live ant trail up to leaf proves the 25cm ambush geometry naturally."
+      "rejected_alternative": "Rejected overlaid holographic ruler graphics; physical vertical pedestal from live ant trail up to leaf proves the 25cm ambush geometry naturally.",
+      "pov_mode": "objective"
     },
     {
       "id": "S04",
@@ -244,8 +307,16 @@
       "subject_width_m": 0.008,
       "shot_size": "MACRO",
       "camera_angle": "eye_level",
-      "camera_pos_xyz": [0.05, 0.25, 0.11],
-      "look_at_xyz": [0.0, 0.25, 0.0],
+      "camera_pos_xyz": [
+        0.05,
+        0.25,
+        0.11
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.25,
+        0.0
+      ],
       "lens_mm_equiv": 100,
       "dof_mode": "shallow",
       "move": "probe_macro_glide",
@@ -261,10 +332,17 @@
       },
       "start_frame_desc": "Outer chitin shell turning translucent under strong solar-noon leaf backlight.",
       "end_frame_desc": "Clear anatomical contrast: intact central brain vs fungal-wrapped mandibular muscle fibers.",
-      "eye_trace_start_xy": [0.50, 0.42],
-      "eye_trace_end_xy": [0.52, 0.48],
+      "eye_trace_start_xy": [
+        0.5,
+        0.42
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.48
+      ],
       "cut_in_type": "OCCLUSION_WIPE_NATURAL",
-      "murch_cut_driver": "STORY_23"
+      "murch_cut_driver": "STORY_23",
+      "pov_mode": "objective"
     },
     {
       "id": "S05",
@@ -276,8 +354,16 @@
       "subject_width_m": 0.004,
       "shot_size": "ECU",
       "camera_angle": "high_angle",
-      "camera_pos_xyz": [-0.06, 0.29, 0.09],
-      "look_at_xyz": [0.0, 0.25, 0.0],
+      "camera_pos_xyz": [
+        -0.06,
+        0.29,
+        0.09
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.25,
+        0.0
+      ],
       "lens_mm_equiv": 135,
       "dof_mode": "shallow",
       "move": "static",
@@ -292,10 +378,17 @@
       },
       "start_frame_desc": "Static 135mm microscopic view of hyphal bridges constricting muscle fibers.",
       "end_frame_desc": "Fibers locked rigid as dorsal neck suture begins to bulge outward.",
-      "eye_trace_start_xy": [0.52, 0.48],
-      "eye_trace_end_xy": [0.50, 0.44],
+      "eye_trace_start_xy": [
+        0.52,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.44
+      ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
-      "murch_cut_driver": "RHYTHM_10"
+      "murch_cut_driver": "RHYTHM_10",
+      "pov_mode": "objective"
     },
     {
       "id": "S06",
@@ -307,8 +400,16 @@
       "subject_width_m": 0.03,
       "shot_size": "CU",
       "camera_angle": "low_angle",
-      "camera_pos_xyz": [0.09, 0.21, 0.19],
-      "look_at_xyz": [0.0, 0.23, 0.0],
+      "camera_pos_xyz": [
+        0.09,
+        0.21,
+        0.19
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.23,
+        0.0
+      ],
       "lens_mm_equiv": 85,
       "dof_mode": "moderate",
       "move": "crane_arc",
@@ -324,11 +425,18 @@
       },
       "start_frame_desc": "Dorsal neck plate splitting as pale stalk emerges downward beneath the leaf.",
       "end_frame_desc": "Mature #D94B38 crimson perithecial globe catching a razor-sharp shaft of noon sunlight.",
-      "eye_trace_start_xy": [0.50, 0.44],
-      "eye_trace_end_xy": [0.50, 0.52],
+      "eye_trace_start_xy": [
+        0.5,
+        0.44
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "EMOTION_51",
-      "rejected_alternative": "Rejected speeding through stroma emergence with neon glowing veins; real botanical crimson against sunlit emerald moss is far more haunting."
+      "rejected_alternative": "Rejected speeding through stroma emergence with neon glowing veins; real botanical crimson against sunlit emerald moss is far more haunting.",
+      "pov_mode": "objective"
     },
     {
       "id": "S07",
@@ -340,8 +448,16 @@
       "subject_width_m": 0.16,
       "shot_size": "MWS",
       "camera_angle": "eye_level",
-      "camera_pos_xyz": [-0.16, 0.16, 0.56],
-      "look_at_xyz": [0.0, 0.15, 0.0],
+      "camera_pos_xyz": [
+        -0.16,
+        0.16,
+        0.56
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.15,
+        0.0
+      ],
       "lens_mm_equiv": 50,
       "dof_mode": "deep",
       "move": "static",
@@ -356,10 +472,17 @@
       },
       "start_frame_desc": "Fine golden-lit spores releasing from the #D94B38 globe into still humid air.",
       "end_frame_desc": "Spores settling gently across the mossy foraging path below.",
-      "eye_trace_start_xy": [0.50, 0.48],
-      "eye_trace_end_xy": [0.50, 0.46],
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
       "cut_in_type": "L_CUT_AUDIO_TRAIL",
-      "murch_cut_driver": "STORY_23"
+      "murch_cut_driver": "STORY_23",
+      "pov_mode": "objective"
     },
     {
       "id": "S08",
@@ -371,8 +494,16 @@
       "subject_width_m": 0.012,
       "shot_size": "MACRO",
       "camera_angle": "low_angle",
-      "camera_pos_xyz": [0.0, 0.24, 0.14],
-      "look_at_xyz": [0.0, 0.25, 0.0],
+      "camera_pos_xyz": [
+        0.0,
+        0.24,
+        0.14
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.25,
+        0.0
+      ],
       "lens_mm_equiv": 100,
       "dof_mode": "moderate",
       "move": "static",
@@ -387,16 +518,31 @@
       },
       "start_frame_desc": "Macro profile of locked jaws anchored in the sunlit green vein.",
       "end_frame_desc": "Exact Frame-0 composition ready for an invisible replay seam.",
-      "eye_trace_start_xy": [0.49, 0.45],
-      "eye_trace_end_xy": [0.50, 0.44],
+      "eye_trace_start_xy": [
+        0.49,
+        0.45
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.44
+      ],
       "cut_in_type": "LOOP_SEAM_MATCH",
-      "murch_cut_driver": "EYE_TRACE_7"
+      "murch_cut_driver": "EYE_TRACE_7",
+      "pov_mode": "objective"
     }
   ],
   "sound_dramaturgy": {
     "acoustic_world_bed": "Authentic lowland rainforest noon: distant cicada shimmer, slow leaf-drip water plinks, tactile microscopic chitin creak.",
-    "silence_before_climax_window_s": [23.7, 24.5],
-    "protected_hud_free_climax_windows_s": [[0.0, 36.0]],
+    "silence_before_climax_window_s": [
+      23.7,
+      24.5
+    ],
+    "protected_hud_free_climax_windows_s": [
+      [
+        0.0,
+        36.0
+      ]
+    ],
     "audio_lead_notes": "Entire 36s film runs H0_PURE_CINEMA (100% zero HUD); cicada chorus drops to -58 dBFS vacuum at 23.7s right before dorsal chitin splits at 24.5s."
   }
 }

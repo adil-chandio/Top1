@@ -587,7 +587,29 @@
                 ]
               },
               "status": { "enum": ["pass", "fail", "unverified", "skipped"] },
+              "verification": { "enum": ["machine", "attested"] },
+              "receipt_id": { "type": "string", "minLength": 3 },
+              "supporting_receipt_ids": { "type": "array", "items": { "type": "string" } },
               "evidence": { "type": "string", "minLength": 12 }
+            }
+          }
+        },
+        "receipts": {
+          "description": "V16.1 machine receipts. Each one is sha256-bound to its own body and must match a metric recomputed from this plan (gate_receipts.py).",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["receipt_id", "metric", "value", "unit", "comparator", "threshold", "source", "digest"],
+            "properties": {
+              "receipt_id": { "type": "string", "minLength": 3 },
+              "metric": { "type": "string", "minLength": 3 },
+              "value": { "type": "number" },
+              "unit": { "type": "string" },
+              "comparator": { "enum": ["gte", "lte"] },
+              "threshold": { "type": "number" },
+              "source": { "type": "string" },
+              "engine": { "type": "string" },
+              "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
             }
           }
         },

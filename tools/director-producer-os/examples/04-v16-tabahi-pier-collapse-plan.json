@@ -843,42 +843,60 @@
       {
         "gate_class": "biomechanics",
         "status": "pass",
-        "evidence": "No human rig is used; the only actors are the specimen, ram and instruments, so the world-space IK audit reports 0 violations on an empty cast."
+        "evidence": "No human rig is used; the only actors are the specimen, ram and instruments, so the world-space IK audit reports 0 violations on an empty cast.",
+        "verification": "attested"
       },
       {
         "gate_class": "optical_framing",
         "status": "pass",
-        "evidence": "Every shot passes the 1.18x visible-width clipping guard at its declared lens and distance; the widest 18mm frame holds a 3.2m subject in 7.2m of visible width."
+        "evidence": "machine receipt rcpt-optical-framing (sha256-bound, recomputed from this plan)",
+        "verification": "machine",
+        "receipt_id": "rcpt-optical-framing"
       },
       {
         "gate_class": "negx_composition",
         "status": "pass",
-        "evidence": "All nine enforced shots project their hero anchor inside the +X band 0.58-0.74 with a minus-X rest channel above 26%, leaving a clean typography lane."
+        "evidence": "machine receipt rcpt-negx-composition (sha256-bound, recomputed from this plan)",
+        "verification": "machine",
+        "receipt_id": "rcpt-negx-composition"
       },
       {
         "gate_class": "chaos_seed",
         "status": "pass",
-        "evidence": "Chaos seed 20261202 reproduces the same dust, needle and fragment field on every re-render; entropy peaks at 0.96 on the climax beat and freezes to 0.00 in the vacuum."
+        "evidence": "machine receipt rcpt-chaos-peak (sha256-bound, recomputed from this plan)",
+        "verification": "machine",
+        "receipt_id": "rcpt-chaos-peak",
+        "supporting_receipt_ids": [
+          "rcpt-chaos-vacuum"
+        ]
       },
       {
         "gate_class": "tabahi_physics",
         "status": "pass",
-        "evidence": "One collapse only: 380kg at 5.8m/s gives 6.4kJ, restitution 0.31, 64 fragments, and the debris field never reassembles."
+        "evidence": "machine receipt rcpt-tabahi-energy (sha256-bound, recomputed from this plan)",
+        "verification": "machine",
+        "receipt_id": "rcpt-tabahi-energy",
+        "supporting_receipt_ids": [
+          "rcpt-tabahi-fragments"
+        ]
       },
       {
         "gate_class": "audio_loudness",
         "status": "pass",
-        "evidence": "Master target -14.2 LUFS with true peak at or below -1.0 dBTP, and a 2.0s vacuum at -100 dBFS before the crack."
+        "evidence": "Master target -14.2 LUFS with true peak at or below -1.0 dBTP, and a 2.0s vacuum at -100 dBFS before the crack.",
+        "verification": "attested"
       },
       {
         "gate_class": "decoded_mp4",
         "status": "pass",
-        "evidence": "Decoded-file QA will assert 1080x1920, 30fps, exact frame count 1080, no black gaps and a hiss floor at or below -55 dBFS."
+        "evidence": "Decoded-file QA will assert 1080x1920, 30fps, exact frame count 1080, no black gaps and a hiss floor at or below -55 dBFS.",
+        "verification": "attested"
       },
       {
         "gate_class": "claims_ledger",
         "status": "pass",
-        "evidence": "The film states on screen and in the ledger that this is a 1:8 scaled test with illustrative visualisation, not a prediction of any real bridge."
+        "evidence": "The film states on screen and in the ledger that this is a 1:8 scaled test with illustrative visualisation, not a prediction of any real bridge.",
+        "verification": "attested"
       }
     ],
     "autonomy": {
@@ -896,6 +914,74 @@
       "The load-cell needle in shot one is already a hair past the rest mark, so the pier was pre-loaded before the film started.",
       "The loose grit grain that falls in shot two is the exact fragment that appears sheared in the collapse frame.",
       "The survey staff in the opening wide is still standing after the collapse, measuring debris instead of a pier."
+    ],
+    "receipts": [
+      {
+        "receipt_id": "rcpt-chaos-peak",
+        "metric": "entropy_peak",
+        "value": 0.96,
+        "unit": "entropy",
+        "comparator": "gte",
+        "threshold": 0.8,
+        "source": "plan:compute_plan_metrics",
+        "engine": "V16.0_AUTONOMOUS_ULTRA_CHAOS_TABAHI_NEGX_INVINCIBLE",
+        "digest": "sha256:53042fffac64d4ecda13533e99301a0e36a015034afd49b77d34a82927b5117c"
+      },
+      {
+        "receipt_id": "rcpt-chaos-vacuum",
+        "metric": "vacuum_max_entropy",
+        "value": 0.0,
+        "unit": "entropy",
+        "comparator": "lte",
+        "threshold": 0.2,
+        "source": "plan:compute_plan_metrics",
+        "engine": "V16.0_AUTONOMOUS_ULTRA_CHAOS_TABAHI_NEGX_INVINCIBLE",
+        "digest": "sha256:92b5c85122d7ddbe607d0a63e0518d94245124cf8f455cd7202d2e6221d9adb1"
+      },
+      {
+        "receipt_id": "rcpt-negx-composition",
+        "metric": "negx_worst_rest_pct",
+        "value": 29.59,
+        "unit": "percent",
+        "comparator": "gte",
+        "threshold": 26.0,
+        "source": "plan:compute_plan_metrics",
+        "engine": "V16.0_AUTONOMOUS_ULTRA_CHAOS_TABAHI_NEGX_INVINCIBLE",
+        "digest": "sha256:1eae0c76f204b4fb928bf87f745b96254ad55a3d35a0333ef26fc0f252780097"
+      },
+      {
+        "receipt_id": "rcpt-optical-framing",
+        "metric": "optical_min_margin_ratio",
+        "value": 1.1125,
+        "unit": "ratio",
+        "comparator": "gte",
+        "threshold": 1.0,
+        "source": "plan:compute_plan_metrics",
+        "engine": "V16.0_AUTONOMOUS_ULTRA_CHAOS_TABAHI_NEGX_INVINCIBLE",
+        "digest": "sha256:d0f0c96f3491eb1063842702296f7bea092a543101c98314e0b1c0daeaa4a5fb"
+      },
+      {
+        "receipt_id": "rcpt-tabahi-energy",
+        "metric": "tabahi_energy_j",
+        "value": 6391.6,
+        "unit": "joule",
+        "comparator": "gte",
+        "threshold": 1.0,
+        "source": "plan:compute_plan_metrics",
+        "engine": "V16.0_AUTONOMOUS_ULTRA_CHAOS_TABAHI_NEGX_INVINCIBLE",
+        "digest": "sha256:e2e46e34e459e679aaa829e5e1050dc6bd1892b358749413b71629466f7a43ac"
+      },
+      {
+        "receipt_id": "rcpt-tabahi-fragments",
+        "metric": "tabahi_fragments",
+        "value": 64.0,
+        "unit": "count",
+        "comparator": "gte",
+        "threshold": 24.0,
+        "source": "plan:compute_plan_metrics",
+        "engine": "V16.0_AUTONOMOUS_ULTRA_CHAOS_TABAHI_NEGX_INVINCIBLE",
+        "digest": "sha256:8529e94dcc3205e40890b684e0a3e82eaac0175dce9533f44a1e977dec24ed41"
+      }
     ]
   }
 }
