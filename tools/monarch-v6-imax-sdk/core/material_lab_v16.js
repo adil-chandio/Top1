@@ -159,16 +159,16 @@ export function makeConcreteMaterial(opts = {}) {
 }
 
 /** Wet asphalt / river-bank mud: darker, glossier, with pooled-water variation. */
-export function makeWetAsphaltMaterial({ seed = 19, repeat = [6, 6] } = {}) {
+export function makeWetAsphaltMaterial({ seed = 19, repeat = [6, 6], size = 512 } = {}) {
   return makeConcreteMaterial({
-    seed, repeat, tone: 0.26, stain: 0.85, wet: 0.95,
+    seed, repeat, size, tone: 0.26, stain: 0.85, wet: 0.95,
     metalness: 0.18, tint: 0x9aa3ad, normalScale: 0.8,
   });
 }
 
 /** Painted steel (girders, rebar): fine grain, high metalness, tight roughness band. */
-export function makeSteelMaterial({ seed = 41, repeat = [2, 2], tint = 0x2b3440 } = {}) {
-  const maps = createConcreteMaps({ seed, repeat, tone: 0.4, stain: 0.9, wet: 0.2 });
+export function makeSteelMaterial({ seed = 41, repeat = [2, 2], tint = 0x2b3440, size = 512 } = {}) {
+  const maps = createConcreteMaps({ seed, repeat, size, tone: 0.4, stain: 0.9, wet: 0.2 });
   return new THREE.MeshStandardMaterial({
     map: maps.albedo,
     roughnessMap: maps.roughness,

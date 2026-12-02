@@ -1,0 +1,144 @@
+{
+  "schema": "v16.2-film-manifest/1",
+  "project_id": "tabahi-pier-v16",
+  "plan": {
+    "path": "tools/director-producer-os/examples/04-v16-tabahi-pier-collapse-plan.json",
+    "sha256": "65f6a1cea932f6a0509e6831f48e0982ba0f787e1970f8443a06f5cf623eb64f"
+  },
+  "page": {
+    "path": "projects/tabahi-pier-collapse-film/page_tabahi-pier-v16.html",
+    "sha256": "dbc484e6a37fa2dac6c1a171c13fa876cdccdc6c5812f9954ac84f58d430f692",
+    "url": "/projects/tabahi-pier-collapse-film/page_tabahi-pier-v16.html"
+  },
+  "sound_cues": {
+    "path": "projects/tabahi-pier-collapse-film/sound-cues.json",
+    "count": 12
+  },
+  "duration_s": 36.0,
+  "fps": 30,
+  "total_frames": 1080,
+  "shots": [
+    {
+      "id": "S01",
+      "t0": 0.0,
+      "t1": 3.6,
+      "shot_size": "EWS",
+      "subject_width_m": 3.2,
+      "frame_height_m": 14.545,
+      "lens_fov_deg": 30.0,
+      "distance_m": 20.0,
+      "move": "crane_up"
+    },
+    {
+      "id": "S02",
+      "t0": 3.6,
+      "t1": 7.0,
+      "shot_size": "CU",
+      "subject_width_m": 0.18,
+      "frame_height_m": 3.2,
+      "lens_fov_deg": 12.0,
+      "distance_m": 15.223,
+      "move": "dolly_zoom"
+    },
+    {
+      "id": "S03",
+      "t0": 7.0,
+      "t1": 10.6,
+      "shot_size": "MS",
+      "subject_width_m": 1.1,
+      "frame_height_m": 3.2,
+      "lens_fov_deg": 20.0,
+      "distance_m": 9.074,
+      "move": "push_in"
+    },
+    {
+      "id": "S04",
+      "t0": 10.6,
+      "t1": 14.0,
+      "shot_size": "MCU",
+      "subject_width_m": 0.34,
+      "frame_height_m": 3.2,
+      "lens_fov_deg": 14.0,
+      "distance_m": 13.031,
+      "move": "push_in"
+    },
+    {
+      "id": "S05",
+      "t0": 14.0,
+      "t1": 17.4,
+      "shot_size": "CU",
+      "subject_width_m": 0.62,
+      "frame_height_m": 3.2,
+      "lens_fov_deg": 12.0,
+      "distance_m": 15.223,
+      "move": "dolly_zoom"
+    },
+    {
+      "id": "S06",
+      "t0": 17.4,
+      "t1": 19.4,
+      "shot_size": "WS",
+      "subject_width_m": 2.4,
+      "frame_height_m": 8.0,
+      "lens_fov_deg": 26.0,
+      "distance_m": 17.326,
+      "move": "pull_out"
+    },
+    {
+      "id": "S07",
+      "t0": 19.4,
+      "t1": 21.6,
+      "shot_size": "MS",
+      "subject_width_m": 1.5,
+      "frame_height_m": 3.2,
+      "lens_fov_deg": 20.0,
+      "distance_m": 9.074,
+      "move": "push_in"
+    },
+    {
+      "id": "S08",
+      "t0": 21.6,
+      "t1": 25.0,
+      "shot_size": "MS",
+      "subject_width_m": 2.0,
+      "frame_height_m": 3.571,
+      "lens_fov_deg": 20.0,
+      "distance_m": 10.127,
+      "move": "push_in"
+    },
+    {
+      "id": "S09",
+      "t0": 25.0,
+      "t1": 29.2,
+      "shot_size": "WS",
+      "subject_width_m": 3.0,
+      "frame_height_m": 10.0,
+      "lens_fov_deg": 26.0,
+      "distance_m": 20.0,
+      "move": "pull_out"
+    },
+    {
+      "id": "S10",
+      "t0": 29.2,
+      "t1": 36.0,
+      "shot_size": "MWS",
+      "subject_width_m": 3.4,
+      "frame_height_m": 7.727,
+      "lens_fov_deg": 22.0,
+      "distance_m": 19.877,
+      "move": "parallax_track"
+    }
+  ],
+  "tabahai": {
+    "impact_t": 21.6,
+    "fragment_count": 64
+  },
+  "vacuum_windows": [
+    [
+      19.4,
+      21.6
+    ]
+  ],
+  "script_lines": 10,
+  "voice_direction": "male, 40s, restrained documentary register, natural 1.000x pace, no trailer voice"
+}

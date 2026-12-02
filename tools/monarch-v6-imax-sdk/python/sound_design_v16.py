@@ -386,6 +386,22 @@ def master_to(path_in: str, path_out: str, target_lufs: float = TARGET_LUFS, tp:
     subprocess.run([ff, "-y", "-hide_banner", "-loglevel", "error", "-i", path_in, "-af", af,
                     "-ar", str(SR), "-c:a", "pcm_s16le", path_out], check=True, capture_output=True)
     post = measure_loudness(path_out)
+
+    # Long-form mixes with a protected vacuum have a big LRA, so a *linear* loudnorm pass gets clamped by
+    # the true-peak ceiling and lands short of target (measured: -19.2 LUFS on a 36 s film). Correct with a
+    # gain pass followed by a brick-wall limiter, then re-measure — never just claim it passed.
+    for _ in range(3):
+        if post["integrated_lufs"] is None:
+            break
+        delta = target_lufs - post["integrated_lufs"]
+        if abs(delta) <= 0.4:
+            break
+        tmp = path_out + ".tmp.wav"
+        subprocess.run([ff, "-y", "-hide_banner", "-loglevel", "error", "-i", path_out,
+                        "-af", f"volume={delta:.2f}dB,alimiter=limit={10 ** ((tp - 0.35) / 20.0):.4f}:level=false",
+                        "-ar", str(SR), "-c:a", "pcm_s16le", tmp], check=True, capture_output=True)
+        os.replace(tmp, path_out)
+        post = measure_loudness(path_out)
     ok = (
         post["integrated_lufs"] is not None
         and abs(post["integrated_lufs"] - target_lufs) <= 0.6
