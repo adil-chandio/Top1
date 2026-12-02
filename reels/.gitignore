@@ -1,0 +1,18 @@
+# runtime dependencies and local toolchains
+node_modules/
+.venv/
+bin/ffmpeg
+
+# build intermediates and renders (masters stay in the workspace, not in git)
+ai-2027/seg/
+ai-2027/stills/
+ai-2027/check/
+ai-2027/*.mp4
+ai-2027/build.log
+ai-2027/seg.log
+
+# audio takes and mixes (regenerate with tools/build_vo.py + audio.py)
+ai-2027/audio/*.wav
+ai-2027/audio/*.mp3
+ai-2027/audio/lines_voice-*/
+ai-2027/audio/test/
