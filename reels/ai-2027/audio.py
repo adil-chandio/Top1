@@ -169,7 +169,7 @@ def put(buf, x, at, gain=1.0, pan=0.0, send=0.0):
         AUXR[i:i + n] += x[:n, 1] * gain * send
 
 
-def put_fx(x, at, gain=1.0, pan=0.0, send=.16):
+def put_fx(x, at, gain=1.0, pan=0.0, send=.09):
     gl, gr = pan_gain(pan)
     i = int(round(at * SR))
     if i < 0:
@@ -417,8 +417,9 @@ def pulse_tick(f=1800, dur=.12):
     n = int(dur * SR)
     t = np.arange(n) / SR
     body = np.sin(2 * np.pi * 320 * t) * np.exp(-t * 55) * .5
-    click = bp(rng.standard_normal(n)[:, None], f * .6, min(f * 1.7, 15000))[:, 0] * np.exp(-t * 90)
-    return body + click * .9
+    click = bp(rng.standard_normal(n)[:, None], f * .55, min(f * 1.25, 5200))[:, 0] * np.exp(-t * 90)
+    click = lp(click[:, None], 5200)[:, 0]
+    return body + click * .75
 
 
 def build_pulse(t0, t1):
@@ -438,7 +439,7 @@ def build_pulse(t0, t1):
         i = int((t - t0) * SR)
         # ping-pong across the stereo field, 16ths alternating, and drift the
         # centre slowly so it never sits still
-        p = .55 * np.sin(2 * np.pi * (t - t0) / 7.3) + (.42 if k % 2 else -.42)
+        p = .30 * np.sin(2 * np.pi * (t - t0) / 9.1)
         gl, gr = pan_gain(np.clip(p, -.95, .95))
         out[i:i + len(x), 0] += x * gl
         out[i:i + len(x), 1] += x * gr
@@ -680,15 +681,19 @@ irR = hp(ir[:, 1:], 320)
 irL = irL / (np.sqrt(np.sum(irL ** 2)) + 1e-9)
 irR = irR / (np.sqrt(np.sum(irR ** 2)) + 1e-9)
 
-revL = signal.fftconvolve(AUXL, irL[:, 0])[:N] * .55
-revR = signal.fftconvolve(AUXR, irR[:, 0])[:N] * .55
-revL = hp(revL[:, None], 280)[:, 0]
-revR = hp(revR[:, None], 280)[:, 0]
+revL = signal.fftconvolve(AUXL, irL[:, 0])[:N] * .34
+revR = signal.fftconvolve(AUXR, irR[:, 0])[:N] * .34
+revL = hp(revL[:, None], 300)[:, 0]
+revR = hp(revR[:, None], 300)[:, 0]
+revL = lp(revL[:, None], 3200)[:, 0]
+revR = lp(revR[:, None], 3200)[:, 0]
 
 # a second, longer space for the score bed only, at a low level
 ir2 = IR_SPACE / (np.sqrt(np.sum(IR_SPACE ** 2)) + 1e-9)
-bedReverbL = signal.fftconvolve(MUS[:, 0], ir2[:, 0])[:N] * .18
-bedReverbR = signal.fftconvolve(MUS[:, 1], ir2[:, 1])[:N] * .18
+bedReverbL = signal.fftconvolve(MUS[:, 0], ir2[:, 0])[:N] * .10
+bedReverbR = signal.fftconvolve(MUS[:, 1], ir2[:, 1])[:N] * .10
+bedReverbL = lp(bedReverbL[:, None], 3600)[:, 0]
+bedReverbR = lp(bedReverbR[:, None], 3600)[:, 0]
 
 # ------------------------------------------------------------------ voice
 vo, vsr = sf.read(os.path.join(ROOT, 'audio/vo.wav'))
@@ -701,18 +706,26 @@ vo = hp(vo[:, None], 95)[:, 0]
 vo = vo + .32 * bp(vo[:, None], 1900, 5600)[:, 0] + .16 * hp(vo[:, None], 7800)[:, 0] - .14 * lp(vo[:, None], 330)[:, 0]
 e = env_follow(vo, 20)
 vo = vo * np.where(e > .18, (.18 / np.maximum(e, 1e-6)) ** .35, 1.0)
+
+# de-ess: sibilance is what a phone speaker turns into 'shhh' smear
+_sib = hp(vo[:, None], 5000)[:, 0]
+_senv = env_follow(_sib, 4)
+_thr = np.percentile(_senv, 88)
+_g = np.where(_senv > _thr, (_thr / np.maximum(_senv, 1e-6)) ** .55, 1.0)
+_g = np.convolve(_g, np.ones(96) / 96, 'same')
+vo = vo - _sib * (1 - _g) * .85
 # level the voice by its RMS, not by its peak: the compressor above already
 # squashes the peak, so peak-normalising leaves the words 20 dB down.
 VO = np.zeros(N, np.float32)
 rms = np.sqrt(np.mean(vo ** 2)) + 1e-9
-VO[:min(N, len(vo))] = vo[:N] * (.0815 / rms)
+VO[:min(N, len(vo))] = vo[:N] * (.126 / rms)
 
 # ------------------------------------------------------------------ automation
 print('automation...')
 # sidechain: the DRY bed ducks, the reverb return of the bed does not, so the
 # tail keeps breathing under the words (classic duck-pump, no pumping hole)
 voenv = env_follow(VO, 18)
-duck = 1 - .55 * np.clip((voenv - .008) / .035, 0, 1)
+duck = 1 - .45 * np.clip((voenv - .004) / .022, 0, 1)
 
 arc = np.interp(np.arange(N) / SR,
                 [0, 1.5, SH['sirf-jawab'], 4.4, SH['khud-kaam'], SH['gartner-board'], 7.2,
@@ -750,7 +763,7 @@ musR = musR - .55 * bp(musR[:, None], 28, 58)[:, 0]
 # phone speaker. keep its body, take the fizz off the bed only.
 musL = musL - .34 * hp(musL[:, None], 3400)[:, 0]
 musR = musR - .34 * hp(musR[:, None], 3400)[:, 0]
-MUS_TARGET = -20.4
+MUS_TARGET = -25.4
 g = to_lufs(np.stack([musL, musR], 1), MUS_TARGET)
 musL, musR = g[:, 0], g[:, 1]
 
@@ -759,21 +772,64 @@ sfxGain = (.72 + .28 * arc)
 sfxL = SFXL * sfxGain + revL
 sfxR = SFXR * sfxGain + revR
 # tilt the fx bus brighter so hits crack; carve the muddy octave
-sfxL = sfxL + .26 * hp(sfxL[:, None], 3400)[:, 0] - .18 * bp(sfxL[:, None], 180, 380)[:, 0]
-sfxR = sfxR + .26 * hp(sfxR[:, None], 3400)[:, 0] - .18 * bp(sfxR[:, None], 180, 380)[:, 0]
-FX_TARGET = -18.8
+sfxL = sfxL + .20 * bp(sfxL[:, None], 1800, 3800)[:, 0] - .18 * bp(sfxL[:, None], 180, 380)[:, 0]
+sfxR = sfxR + .20 * bp(sfxR[:, None], 1800, 3800)[:, 0] - .18 * bp(sfxR[:, None], 180, 380)[:, 0]
+# the source mp3s are loudness-compressed, so their top octave is mostly hiss.
+# dynamic cut: wherever the 6-12 kHz band is hot, pull it back. This is a
+# de-hisser for the whole FX bus, not a static EQ.
+for _ch in (0, 1):
+    pass
+_hissL = bp(sfxL[:, None], 6000, 12000)[:, 0]
+_hissR = bp(sfxR[:, None], 6000, 12000)[:, 0]
+_henv = np.maximum(env_follow(_hissL, 6), 0)
+_ht = np.percentile(_henv, 75)
+_hg = np.where(_henv > _ht, (_ht / np.maximum(_henv, 1e-9)) ** .8, 1.0)
+_hg = np.convolve(_hg, np.ones(240) / 240, 'same')
+sfxL = sfxL - _hissL * (1 - _hg) * .9
+sfxR = sfxR - _hissR * (1 - _hg) * .9
+sfxL = sfxL - .35 * bp(sfxL[:, None], 6000, 14000)[:, 0]
+sfxR = sfxR - .35 * bp(sfxR[:, None], 6000, 14000)[:, 0]
+FX_TARGET = -22.2
 g = to_lufs(np.stack([sfxL, sfxR], 1), FX_TARGET)
 sfxL, sfxR = g[:, 0], g[:, 1]
 sfxL = sfxL / (np.max(np.abs(sfxL)) + 1e-9) * .92
 sfxR = sfxR / (np.max(np.abs(sfxR)) + 1e-9) * .92
+
+# ---- FX vs voice: the missing duck -------------------------------------
+# the voice envelope has been computed above; use it here so the designed FX
+# (and their tails) drop away whenever a word is happening. The duck is
+# asymmetric: it lets go slowly, so a hit that lands ON a word still punches,
+# while the wash AFTER it falls out of the way.
+venv2 = env_follow(VO, 12)
+_fx_duck = 1 - .58 * np.clip((venv2 - .003) / .020, 0, 1)
+_rel = np.ones(int(.22 * SR), np.float32)
+_fx_duck = np.convolve(_fx_duck, _rel / _rel.sum(), 'same')
+# never duck the first 30 ms of a designed hit: that is the transient itself
+for _h in [EV[k] for k in ('sign_land', 'gartner', 'count', 'gavel', 'land', 'press', 'end')]:
+    _i = int(_h * SR)
+    _fx_duck[_i:_i + int(.03 * SR)] = 1.0
+fxL = sfxL * _fx_duck
+fxR = sfxR * _fx_duck
+
+# sidechain EQ on the FX presence band
+_scL = bp(fxL[:, None], 1700, 3900)[:, 0]
+_scR = bp(fxR[:, None], 1700, 3900)[:, 0]
+_sg2 = 1 - .75 * np.clip((venv2 - .004) / .022, 0, 1)
+_sg2 = np.convolve(_sg2, np.ones(int(.03 * SR)) / int(.03 * SR), 'same')
+fxL = fxL - _scL * (1 - _sg2)
+fxR = fxR - _scR * (1 - _sg2)
+
+if os.environ.get('DBGDUCK'):
+    print('DBG venv2 max %.4f mean %.4f  duck min %.3f mean %.3f' % (
+        venv2.max(), venv2.mean(), _fx_duck.min(), _fx_duck.mean()))
 
 if os.environ.get('STEMS'):
     np.save('/tmp/stem_vo.npy', VO)
     np.save('/tmp/stem_mus.npy', np.stack([musL, musR], 1))
     np.save('/tmp/stem_sfx.npy', np.stack([sfxL, sfxR], 1))
 
-mixL = VO + musL + sfxL
-mixR = VO + musR + sfxR
+mixL = VO + musL + fxL
+mixR = VO + musR + fxR
 mix = np.stack([mixL, mixR], 1)
 mix = hp(mix, 26)
 # mono the bottom so the sub does not smear the image on phone speakers
