@@ -1,9 +1,9 @@
 {
   "schema": "v16.2-media-receipts/1",
-  "generated_at": "2026-12-02T16:35:17Z",
-  "mp4": "exports/tabahi-probe/tabahi-probe-v4.mp4",
-  "sha256": "8c9c74ccc5ba8bbf0c187d65d935682aee94f0fbaa29854ba5cf98bdf58a571f",
-  "bytes": 1255145,
+  "generated_at": "2026-12-02T16:40:02Z",
+  "mp4": "exports/tabahi-probe/tabahi-probe-v5.mp4",
+  "sha256": "d3a18e0cffbd16d55eda588f117c357848e16d6b34a71b6b4b62e1edc7b39db9",
+  "bytes": 1275414,
   "expected_frames": 90,
   "shot_cuts": [
     34,
@@ -15,7 +15,7 @@
   ],
   "measured": {
     "decoded_frames": 90,
-    "min_luma": 43.5153923034668,
+    "min_luma": 46.129512786865234,
     "aba_spikes": 0,
     "loop_mae": null,
     "lufs": -14.2,

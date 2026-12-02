@@ -39,7 +39,7 @@ renderer.setPixelRatio(1);
 renderer.setSize(W, H, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.32;
+renderer.toneMappingExposure = 1.42;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -56,9 +56,9 @@ const camera = new THREE.PerspectiveCamera(26, W / H, 0.05, 200);
     new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite: false,
       uniforms: {
-        uTop: { value: new THREE.Color(0x05070f) },
-        uMid: { value: new THREE.Color(0x2c3f63) },
-        uHorizon: { value: new THREE.Color(0xffb066) },
+        uTop: { value: new THREE.Color(0x070b18) },
+        uMid: { value: new THREE.Color(0x5b6f95) },
+        uHorizon: { value: new THREE.Color(0xffd2a0) },
       },
       vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
       fragmentShader: `
@@ -206,6 +206,97 @@ scene.add(pierB);
     x += w + 0.5 + rng() * 1.2;
   }
   scene.add(city);
+}
+
+// ---------------------------------------------------------------- cloud bands (sky entropy)
+{
+  const cloudMat = new THREE.MeshBasicMaterial({
+    map: mistTexture(), transparent: true, opacity: 0.16, depthWrite: false,
+    blending: THREE.AdditiveBlending, color: 0xffcfa6,
+  });
+  for (let i = 0; i < 6; i++) {
+    const cl = new THREE.Mesh(new THREE.PlaneGeometry(26 + i * 7, 2.2 + (i % 3) * 0.9), cloudMat.clone());
+    cl.material.opacity = 0.09 + (i % 3) * 0.035;
+    cl.position.set((i - 2.5) * 3.2, 2.4 + i * 0.85, -34 - i * 2.5);
+    cl.userData = { x0: cl.position.x, sp: 0.05 + i * 0.012 };
+    scene.add(cl);
+    (window.__clouds || (window.__clouds = [])).push(cl);
+  }
+}
+
+// ---------------------------------------------------------------- far layer (z -24..-34): real depth, not a backdrop
+{
+  const farSil = new THREE.MeshStandardMaterial({ color: 0x1a2331, roughness: 0.95, metalness: 0.05 });
+  const far = new THREE.Group();
+
+  // power pylons marching along the far bank
+  for (let i = 0; i < 5; i++) {
+    const p = new THREE.Group();
+    const mast = new THREE.Mesh(new THREE.BoxGeometry(0.10, 2.6, 0.10), farSil);
+    mast.position.y = 1.3;
+    p.add(mast);
+    for (let k = 0; k < 3; k++) {
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(1.05 - k * 0.22, 0.05, 0.05), farSil);
+      arm.position.y = 1.15 + k * 0.55;
+      p.add(arm);
+    }
+    p.position.set(-13 + i * 6.4, -2.1, -26 - (i % 3) * 2.2);
+    p.scale.setScalar(0.9 + (i % 3) * 0.18);
+    far.add(p);
+  }
+
+  // a tower crane silhouette (reads as industry, adds an unmistakable landmark)
+  const crane = new THREE.Group();
+  const mastC = new THREE.Mesh(new THREE.BoxGeometry(0.16, 7.2, 0.16), farSil);
+  mastC.position.y = 3.6;
+  crane.add(mastC);
+  const jib = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.13, 0.13), farSil);
+  jib.position.set(2.0, 7.0, 0);
+  crane.add(jib);
+  const counter = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.13, 0.13), farSil);
+  counter.position.set(-1.6, 7.0, 0);
+  crane.add(counter);
+  const cableV = new THREE.Mesh(new THREE.BoxGeometry(0.03, 2.4, 0.03), farSil);
+  cableV.position.set(4.2, 5.9, 0);
+  crane.add(cableV);
+  crane.position.set(9.5, -2.1, -24);
+  far.add(crane);
+
+  // tree line along the bank (varied, small, dark)
+  for (let i = 0; i < 18; i++) {
+    const h = 0.7 + rng() * 1.9;
+    const tree = new THREE.Mesh(new THREE.ConeGeometry(0.28 + rng() * 0.35, h, 6), farSil);
+    tree.position.set(-17 + i * 2.0 + rng() * 0.7, -2.1 + h / 2, -30 - rng() * 5);
+    far.add(tree);
+  }
+  scene.add(far);
+}
+
+// ---------------------------------------------------------------- a few birds over the far bank (life + scale)
+const birds = [];
+{
+  const birdMat = new THREE.MeshBasicMaterial({ color: 0x10151d, side: THREE.DoubleSide });
+  for (let i = 0; i < 10; i++) {
+    const b = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.05), birdMat);
+    b.position.set(-6 + rng() * 14, 1.2 + rng() * 3.4, -18 - rng() * 8);
+    b.userData = { x0: b.position.x, y0: b.position.y, z0: b.position.z, ph: rng() * 6.28, sp: 0.25 + rng() * 0.35 };
+    birds.push(b);
+    scene.add(b);
+  }
+}
+
+// ---------------------------------------------------------------- near-mid rubble (z ~3.6): another depth plane
+{
+  const nearMat = concreteDark.clone();
+  nearMat.color = new THREE.Color(0x3a3d42);
+  for (let i = 0; i < 9; i++) {
+    const s2 = 0.10 + rng() * 0.22;
+    const c2 = new THREE.Mesh(new THREE.DodecahedronGeometry(s2, 0), nearMat);
+    c2.position.set(-2.4 + rng() * 5.2, -2.05 + s2 * 0.5, 2.2 + rng() * 2.6);
+    c2.rotation.set(rng() * 3, rng() * 3, rng() * 3);
+    c2.castShadow = c2.receiveShadow = true;
+    scene.add(c2);
+  }
 }
 
 // ---------------------------------------------------------------- FG silhouette layer (depth + contrast)
@@ -597,6 +688,17 @@ function drawAt(frame) {
     titleMain.rotation.z = -st.roll * 0.2;
     titleSub.rotation.z = -st.roll * 0.12;
   }
+
+  (window.__clouds || []).forEach((cl) => {
+    cl.position.x = cl.userData.x0 + Math.sin(t * cl.userData.sp) * 2.4;
+  });
+
+  birds.forEach((b, i) => {
+    const u = b.userData;
+    b.position.x = u.x0 + Math.sin(t * u.sp + u.ph) * 1.4;
+    b.position.y = u.y0 + Math.sin(t * u.sp * 1.7 + u.ph) * 0.12;
+    b.rotation.z = Math.sin(t * 6.0 + u.ph) * 0.35;
+  });
 
   mists.forEach((m, i) => {
     m.position.x = (i - 1.5) * 1.6 + Math.sin(t * 0.22 + i) * 0.55;

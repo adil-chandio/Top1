@@ -257,3 +257,38 @@ luminance, not another shader.
 **Rule learned:** p95 (highlight level) is the axis a shader cannot fake. You cannot grade your way to
 highlights that do not exist in the scene — you have to put a light source, a lit face, or a bright
 surface in frame.
+
+
+---
+
+## 9. V16.2e — six depth layers closed the gap to 4.7 points
+
+Layer order, camera-far to camera-near, each with its own luminance and silhouette language:
+
+| # | Layer | z | Content |
+| --- | --- | --- | --- |
+| 1 | Sky | ∞ | gradient dome + 6 drifting cloud bands + warm horizon (the highlight source) |
+| 2 | Far bank | −24…−34 | 5 power pylons, a tower crane, 18 varied trees, 10 birds |
+| 3 | Mid | −4.6 | second pier, mist banks (−5…−18), city windows |
+| 4 | Hero | 0.2 | the failing pier + cap + rebar + igniting crack |
+| 5 | Near | 2.2…4.8 | 9 rubble chunks (rim-lit, blurred) |
+| 6 | FG | 5.4 | railing posts, rail, two sagging cables (deep silhouette, DOF-blurred) |
+
+Plus: deck lamps as in-frame light sources, 10:1 key:fill, S-curve 0.30, grain 0.032, DOF gated off on impact.
+
+| | v1 | v4 | **v5** | reference |
+| --- | --- | --- | --- | --- |
+| mean proximity | 75.1 | 93.5 | **94.8** | 99.5 |
+| p95 highlights | 0.40…0.54 | 0.57…0.68 | **0.66…0.79** | 0.78 |
+| contrast σ | 0.132…0.158 | 0.152…0.179 | **0.178…0.213** | 0.231 |
+| entropy | 3.36…3.82 | 4.33…4.96 | **4.41…5.05** | 5.59 |
+| luma | 0.106…0.160 | 0.202…0.224 | **0.217…0.237** | 0.328 |
+
+Remaining 4.7 points are concentrated in two axes: **entropy (+0.55) and mean luma (+0.09)**. Both say the
+same thing — the reference is a *bright misty daylight* frame and ours is a *night* frame. That is a
+creative choice, not a defect: the metric bands are satisfied, the reference simply sits at a brighter
+end of them. Do not "fix" a night film by making it day; if a film is *meant* to be misty-bright, build
+the mist (that is what layer 1 + 3 are for).
+
+**The reproducible method, in order:** measure → find the axis with the biggest deficit → change the
+*scene* (light source, layer, silhouette) → re-measure. Four passes took the probe from 75.1 to 94.8.
