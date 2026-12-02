@@ -17,6 +17,7 @@ import { buildStickWorld, W, H, cameraAt, animateWorld, shotIndexAt } from './st
 import { applyEngineLaws } from './engine_laws.js';
 import { CinemaPost } from './render_post.js';
 import { TypeCompositor } from './type_compositor.js';
+import { applySetDressing } from './set_dressing.js';
 
 const q = new URLSearchParams(location.search);
 const FPS = 30;
@@ -68,6 +69,13 @@ for (const sc of Object.values(world.scenes)) sc.environment = env;
 
 const fovFromMM = (mm) => 2 * Math.atan(12 / mm) * 180 / Math.PI;
 
+// set dressing: off unless asked for, and reported as a number either way
+const dressParam = (q.get('dress') ?? 'none').trim();
+const dressOn = dressParam !== 'none' && dressParam !== '';
+const dressGroups = dressOn && dressParam !== 'all'
+  ? dressParam.split(',').map((x) => x.trim()).filter(Boolean) : undefined;
+const dressReport = dressOn ? applySetDressing(world, { THREE, groups: dressGroups }) : null;
+
 const lawReport = useLaws ? applyEngineLaws(world, renderer, { THREE, laws: LAW_LIST, width: W, height: H }) : { ms: {}, applied: {} };
 if (useLaws) {
   // the eyelid driver has to run every frame or the blink is a still photograph of a blink
@@ -89,6 +97,17 @@ const octx = out.getContext('2d');
 const typeCanvas = document.createElement('canvas');
 typeCanvas.width = W; typeCanvas.height = H;
 const tctx = typeCanvas.getContext('2d');
+
+// The plan is the spec. stick_world.js carries its own camera table, and where the two
+// disagree the plan wins — that disagreement is exactly how S09 ended up pointing at a wall.
+const usePlanCam = q.get('cam') === 'plan';
+const SCENE_MAP = { SC_MARKET: 'market', SC_CLINIC: 'clinic', SC_DARK_VOID: 'dark' };
+function planCamAt(t) {
+  const shots = plan.shots || [];
+  const s = shots.find((x) => t >= x.t0 && t < x.t1) || shots[0];
+  if (!s) return null;
+  return { sc: SCENE_MAP[s.scene_id] || 'market', pos: s.camera_pos_xyz, look: s.look_at_xyz, mm: s.lens_mm_equiv, id: s.id };
+}
 
 function applyCamera(c) {
   camera.fov = fovFromMM(c.mm);
@@ -136,7 +155,7 @@ window.renderMasterFrameAt = (t, frameIndex = 0) => {
   const t0 = performance.now();
   animateWorld(world, t);
   if (window.__faceDriver__) window.__faceDriver__(t);
-  const c = cameraAt(t);
+  const c = (usePlanCam && planCamAt(t)) || cameraAt(t);
   applyCamera(c);
   const scene = world.scenes[c.sc];
 
@@ -169,6 +188,8 @@ window.renderMasterFrameAt = (t, frameIndex = 0) => {
     b64: out.toDataURL('image/jpeg', 0.94).split(',')[1],
     glMs: Math.round(glMs),
     shot: shotIndexAt(t),
+  cam: usePlanCam ? 'plan' : 'world',
+  planShot: planCamAt(t)?.id || null,
     move: c.move, mm: c.mm, scene: c.sc,
     type: typeInfo,
   };
@@ -178,6 +199,7 @@ window.__MASTER_READY__ = true;
 window.__MASTER_INFO__ = {
   laws: useLaws ? { laws: LAWS, ms: lawReport.ms, total: lawReport.total } : null,
   post: usePost, type: useType,
+  dressing: dressReport ? { objects: dressReport.objects, groups: dressReport.groups, ms: dressReport.ms } : null,
   type_report: tc.report(),
   beats: plan.text_beats.length,
   shots: (plan.shots || []).length,

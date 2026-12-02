@@ -11,6 +11,8 @@ for (let i = 0; i < argv.length; i++) {
   if (a === '--nolaws') { flags.laws = 'none'; continue; }
   if (a === '--nopost') { flags.post = '0'; continue; }
   if (a === '--notype') { flags.type = '0'; continue; }
+  if (a === '--dress') { flags.dress = 'all'; continue; }
+  if (a === '--plancam') { flags.cam = 'plan'; continue; }
   times.push(Number(a));
 }
 const qs = new URLSearchParams(flags).toString();
@@ -21,6 +23,6 @@ const tag = Object.entries(flags).map(([k, v]) => `${k}${v}`).join('_') || 'full
 for (const t of times.length ? times : [6.2]) {
   const r = await page.evaluate((tt) => window.renderMasterFrameAt(tt, 1), t);
   const p = saveJpeg(r.b64, `/home/user/Top1/projects/the-stick-v3/probe_out/master_${tag}_${String(t).replace('.', '_')}.jpg`);
-  console.log(`[master] t=${String(t).padEnd(5)} S${r.shot} ${r.mm}mm  gl ${String(r.glMs).padStart(5)}ms move=${String(r.move || '-').padEnd(14)} type=${r.type?.beat || '-'} px=${r.type?.px || '-'} -> ${p}`);
+  console.log(`[master] t=${String(t).padEnd(5)} S${r.shot}${r.planShot ? '/' + r.planShot : ''} ${r.mm}mm  gl ${String(r.glMs).padStart(5)}ms move=${String(r.move || '-').padEnd(14)} type=${r.type?.beat || '-'} px=${r.type?.px || '-'} -> ${p}`);
 }
 await close();
