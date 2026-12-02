@@ -28,26 +28,63 @@ function captionPlate(ctx, t) {
   ctx.restore();
 }
 
-function drawCaption(ctx, t) {
-  const c = CAPS.find(c => t >= c.s && t < c.e); if (!c) return;
-  const k = clamp((t - c.s) / .09); const sc = .86 + .14 * backOut(k);
-  let size = 76; ctx.font = `700 ${size}px Poppins`; const mw = ctx.measureText(c.text).width;
-  if (mw > 880) size = Math.floor(size * 880 / mw);
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 1490); ctx.scale(sc, sc);
-  ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 7;
-  text(ctx, c.text, 0, 0, size, '#fff', '#12101a', 15, 'Poppins', 700);
-  ctx.shadowColor = 'transparent';
-  // underline sweep that tracks the word being spoken
-  const words = WORDS.filter(w => w.s < c.e && w.e > c.s && w.line === c.line);
-  const cur = words.find(w => t >= w.s && t < w.e);
-  if (cur) {
-    const prog = clamp((t - cur.s) / Math.max(.001, cur.e - cur.s));
-    ctx.font = `700 ${size}px Poppins`; const full = ctx.measureText(c.text).width;
-    ctx.fillStyle = 'rgba(255,214,90,.95)';
-    rrect(ctx, -full / 2, size * .74, full * prog, size * .11, size * .055); ctx.fill();
-  }
+// Word-level kinetic typography, zero dependencies.
+// Research (vshukla7/remotion-captions-themes, Alrick92/kinetic-typography-pipeline,
+// matinmonshizadeh/animation-handbook) converges on the same grammar: the word being
+// spoken is the loudest thing in the frame, the words already spoken stay as context
+// but step back, and the line lands with a small overshoot — never a fade.
+// Emphasis is applied to ONE word per line, otherwise nothing is emphasised.
+const EMPH = /broke|control|advice|afford|money|humble|everything|competing|posting|say|do|moment|meal|outfit|never|nothing/i;
+function captionLine(ctx, c, t) {
+  const words = WORDS.filter(w => w.s < c.e + .001 && w.e > c.s - .001 && w.line === c.line);
+  if (!words.length) return;
+  // one size for the whole line, fitted to the widest moment of the line
+  let size = 78;
+  ctx.font = `700 ${size}px Poppins`;
+  const gap = 22;
+  const widths = words.map(w => ctx.measureText(w.w).width);
+  let total = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
+  if (total > 860) { size = Math.max(50, Math.floor(size * 860 / total)); ctx.font = `700 ${size}px Poppins`; }
+  const ws = words.map(w => ctx.measureText(w.w).width);
+  total = ws.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
+  let x = -total / 2;
+  const lineK = clamp((t - c.s) / .12);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.translate(540, 1490);
+  ctx.scale(.94 + .06 * backOut(lineK), .94 + .06 * backOut(lineK));
+  words.forEach((w, i) => {
+    const isCur = t >= w.s && t < w.e;
+    const spoken = t >= w.e;
+    const inK = clamp((t - (w.s - .06)) / .16);         // arrives a hair BEFORE the voice
+    const pop = isCur ? 1.06 + .04 * Math.sin((t - w.s) * 22) : 1;
+    const emph = EMPH.test(w.w);
+    const col = isCur && emph ? '#ffd45a' : isCur ? '#ffffff' : spoken ? 'rgba(255,255,255,.86)' : 'rgba(255,255,255,.34)';
+    ctx.save();
+    ctx.translate(x + ws[i] / 2, 0);
+    ctx.scale(pop * (0.86 + .14 * backOut(inK)), pop * (0.86 + .14 * backOut(inK)));
+    ctx.globalAlpha = .15 + .85 * inK;
+    ctx.shadowColor = 'rgba(0,0,0,.62)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 6;
+    if (isCur && emph) { ctx.shadowColor = 'rgba(255,190,90,.55)'; ctx.shadowBlur = 34; }
+    text(ctx, w.w, 0, 0, size, col, 'rgba(10,10,16,.55)', 10, 'Poppins', 700);
+    ctx.restore();
+    // the underline tracks the CURRENT word only: one moving highlight, not a sweep
+    if (isCur) {
+      const prog = clamp((t - w.s) / Math.max(.001, w.e - w.s));
+      ctx.save(); ctx.globalAlpha = .95;
+      rrect(ctx, x + ws[i] / 2 - ws[i] / 2, size * .70, ws[i] * prog, size * .085, size * .045);
+      ctx.fillStyle = emph ? '#ffd45a' : 'rgba(255,214,90,.55)'; ctx.fill();
+      ctx.restore();
+    }
+    x += ws[i] + gap;
+  });
   ctx.restore();
 }
+
+function drawCaption(ctx, t) {
+  const c = CAPS.find(c => t >= c.s && t < c.e); if (!c) return;
+  captionLine(ctx, c, t);
+}
+
 function renderShot(ctx, i, t) {
   const s = SHOTS[i];
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
@@ -110,8 +147,11 @@ function renderFrame(f) {
   // ---- post stack ----
   flashAt(tNew, f);
   bloom(canvas, .5);
+  // film halation: highlights bleed into the emulsion before the colour pass
+  halation(canvas, .42 + .22 * (Math.max(0, Math.sin(tNew * .9)) * .3));
   aberrate(canvas, 1.1 + ((pout >= 0 || pin >= 0) ? 1.4 : 0));
   grade(tNew, f, s);
+  lensAndDither(out, f);
   captionPlate(out, tNew);
   drawCaption(out, tNew);
 }
