@@ -18,6 +18,7 @@ import { applyEngineLaws } from './engine_laws.js';
 import { CinemaPost } from './render_post.js';
 import { TypeCompositor } from './type_compositor.js';
 import { applySetDressing } from './set_dressing.js';
+import { applyExposureLaw } from './exposure_law.js';
 
 const q = new URLSearchParams(location.search);
 const FPS = 30;
@@ -113,7 +114,21 @@ if (useLaws) {
   const base = lawReport.faceDriver;
   window.__faceDriver__ = (t) => (base ? base(t) : null);
 }
-const post = usePost ? new CinemaPost(THREE, renderer, W, H, { maxCoC: 20, grain: 0.05, halation: 0.05, ca: 0.0016, sat: 0.46 }) : null;
+// L0 exposure law: meters each shot into the plan's band (YAVG 44-61, dead <= 8%,
+// clipped < 0.5%). Opt-in (?exposure=1) so the shipped baseline is untouched.
+// HDR post (?hdr=1): scene-linear half-float target, exposure + AgX + sRGB inside the post
+// pass. Without it exposure never reaches the picture (see render_post.js). Off by default.
+const useExposure = q.get('exposure') === '1';
+const useHDR = q.get('hdr') === '1' || useExposure;
+const num = (k, d) => (q.get(k) !== null ? Number(q.get(k)) : d);
+// sat 0.46 was tuned against the broken (un-tone-mapped, clipped) picture. Through AgX the
+// same 0.46 measures 20.1 on the audit ruler and turns brown skin grey; 0.68 lands on the
+// benchmark's own number (V15 = 27.4; sweep: 0.46 -> 20.1, 0.62 -> 25.0, 0.78 -> 31.3).
+const POST_OPTS = { maxCoC: num('coc', 20), grain: num('grain', 0.05), halation: num('hal', 0.05), ca: num('ca', 0.0016), sat: num('sat', useHDR ? 0.68 : 0.46) };
+// black floor rides with the exposure law (it is the same fix: dead black); ?lift= overrides
+const LIFT = num('lift', useExposure ? 0.035 : 0.0);
+const post = usePost ? new CinemaPost(THREE, renderer, W, H, { ...POST_OPTS, hdr: useHDR, exposure: 1.28, lift: LIFT }) : null;
+const expLaw = useExposure ? applyExposureLaw(world, THREE, { renderer, post, sat: usePost ? POST_OPTS.sat : 1.0, lift: usePost ? LIFT : 0 }) : null;
 
 // --- the plan, for the type layer and the shot the camera is inside -------------
 const plan = await (await fetch('./director-plan.json')).json();
@@ -148,6 +163,21 @@ function applyCamera(c) {
   camera.lookAt(new THREE.Vector3(...c.look));
   camera.updateProjectionMatrix();
   renderer.toneMappingExposure = c.sc === 'clinic' ? 0.72 : 1.28;
+  if (post) post.setExposure(renderer.toneMappingExposure);   // no-op unless ?hdr=1
+}
+
+// pose the whole world + camera at an instant (used by the exposure meter)
+function poseAt(t) {
+  animateWorld(world, t);
+  if (window.__faceDriver__) window.__faceDriver__(t);
+  const c = (usePlanCam && planCamAt(t)) || cameraAt(t);
+  applyCamera(c);
+  camera.updateMatrixWorld(true);
+  return c;
+}
+function planShotAt(t) {
+  const shots = plan.shots || [];
+  return shots.find((x) => t >= x.t0 && t < x.t1) || shots[shots.length - 1];
 }
 
 // Motion blur is not a slider: it is where the subject lands on screen across one open
@@ -193,6 +223,19 @@ window.renderMasterFrameAt = (t, frameIndex = 0) => {
   const shotKey = `${c.sc}:${c.mm}:${(c.pos || []).join(',')}`;
   applyCamera(c);
   const scene = world.scenes[c.sc];
+  if (expLaw) {
+    // the closing void repeats the opening void "to the frame" (plan affinity_rule), so every
+    // void shot shares ONE metering — the first void shot's — or the loop seam would step
+    const here = planShotAt(t);
+    const sh = here.scene_id === 'SC_DARK_VOID' ? (plan.shots.find((x) => x.scene_id === 'SC_DARK_VOID') || here) : here;
+    if (!expLaw.has(sh.id)) {
+      // metered at fixed instants of the shot, so every render worker agrees
+      const poses = [0.2, 0.5, 0.8].map((k) => () => poseAt(sh.t0 + (sh.t1 - sh.t0) * k));
+      expLaw.meter(sh.id, scene, camera, poses);
+      poseAt(t);
+    }
+    expLaw.apply(sh.id);
+  }
 
   T.pose = Math.round(performance.now() - T.t0);
   if (post) {
@@ -253,10 +296,12 @@ window.renderMasterFrameAt = (t, frameIndex = 0) => {
 };
 
 window.__TC__ = tc;
+// debug handle for probes: lets a tool read/drive the real pipeline instead of a copy of it
+window.__MASTER_DBG__ = { THREE, renderer, camera, world, post, expLaw, out };
 window.__MASTER_READY__ = true;
 window.__MASTER_INFO__ = {
   laws: useLaws ? { laws: LAWS, ms: lawReport.ms, total: lawReport.total } : null,
-  post: usePost, type: useType,
+  post: usePost, type: useType, hdr: useHDR, exposure: useExposure,
   dressing: dressReport ? { objects: dressReport.objects, groups: dressReport.groups, ms: dressReport.ms } : null,
   type_report: tc.report(),
   beats: plan.text_beats.length,

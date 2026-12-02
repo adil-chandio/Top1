@@ -16,7 +16,7 @@ function decode(file) {
 function analyse(file) {
   const b = decode(file);
   const n = W * H;
-  let sumY = 0, sumS = 0, clipHi = 0, clipLo = 0;
+  let sumY = 0, sumS = 0, clipHi = 0, clipLo = 0, nearLo = 0;
   const hueBins = new Array(24).fill(0);
   const hist = new Map();
   const lum = new Float32Array(n);
@@ -30,6 +30,7 @@ function analyse(file) {
     sumS += s;
     if (mx >= 250 && mn >= 240) clipHi++;
     if (mx <= 6) clipLo++;
+    if (mx <= 14) nearLo++;
     if (mx - mn > 12) {
       let h;
       if (mx === r) h = ((g - bl) / (mx - mn)) % 6;
@@ -71,6 +72,7 @@ function analyse(file) {
     huesInUse: hueBins.filter((c) => c > n * 0.01).length,
     clipHiPct: +(clipHi / n * 100).toFixed(1),
     clipLoPct: +(clipLo / n * 100).toFixed(1),
+    nearBlackPct: +(nearLo / n * 100).toFixed(1),
     detail: +(grad / inner).toFixed(2),
     edgePct: +(edges / inner * 100).toFixed(1),
     flatPct: +(flat / inner * 100).toFixed(1),
