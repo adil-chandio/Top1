@@ -115,3 +115,53 @@ loudness discipline, vacuum integrity, decoded-file verification, filmic post pa
 
 Priority order to close it: **asset library → material library → reference metric → DOF/blur → DPOS plan emit.**
 Anything that claims "Tabahi level" before those four will be lying.
+
+
+---
+
+## 6. V16.2b — materials, depth of field, and a number for "level"
+
+### 6.1 Material Lab (`core/material_lab_v16.js`)
+
+Surfaces were a single flat colour, which is why frames read as "boxes". `createConcreteMaps()` now
+generates 512² PBR maps from seeded value noise + fBm — no image files, deterministic:
+
+| Map | Content |
+| --- | --- |
+| albedo | aggregate speckle + medium clumps + coarse blotches − stain − vertical water streaks − wet darkening |
+| roughness | wet streaks and polished patches toward 0.1, aggregate toward 0.95 |
+| normal | sobel of a combined height field (fine + med + coarse − streaks) |
+
+Wrappers: `makeConcreteMaterial({tone, stain, wet, tint})`, `makeWetAsphaltMaterial()` (river/bank),
+`makeSteelMaterial()` (girders, rebar). Fragments clone the concrete material, so debris is born with
+aggregate instead of plastic.
+
+### 6.2 Depth of field
+
+The post pass now reads the render target's `DepthTexture`, linearises it, and derives a circle of
+confusion from `|z − focus| / focalRange`; focus tracks the hero object, 12-tap ring blur, `coc²`
+falloff. That is what separates a subject from a set — flat vignette cannot.
+
+### 6.3 Frame Metrics (`validators/frame_metrics.py`) — "level" as a number
+
+Per frame: exposure (mean luma, clip %), contrast (luma σ, p05/p95), detail (Sobel edge density),
+chroma (saturation, Hasler-Süsstrunk colorfulness), palette (entropy), and a high/low frequency
+energy ratio. Each axis is scored against a cinematic target band and averaged into a 0–100
+**cinema-proximity** proxy.
+
+Measured on decoded MP4 frames, old plate → materials + DOF + exposure plate:
+
+| Time | Old | New | Δ |
+| --- | --- | --- | --- |
+| 0.7 s | 73.3 | 80.9 | +7.6 |
+| 1.9 s (hero) | 78.7 | **90.1** | +11.4 |
+| 2.7 s (impact) | 73.2 | 70.5 | −2.7 |
+| mean | 75.1 | 80.5 | **+5.4** |
+
+Two of three frames improved; the impact frame regressed because DOF softens the fragment field —
+honest, and it is the next thing to fix (reduce blur during the impact beat instead of during the
+whole film).
+
+**Ceiling check:** the same tool applied to a *film still* would be the reference. These proxies cannot
+judge composition, acting, or silhouette quality, so 90 proximity is "cinematically plausible exposure
+and contrast", not "Tabahi level".

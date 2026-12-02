@@ -9,6 +9,7 @@
 <script type="module">
 import * as THREE from 'three';
 import { createMotionDirector } from '/tools/monarch-v6-imax-sdk/core/motion_director_v16.js';
+import { makeConcreteMaterial, makeWetAsphaltMaterial, makeSteelMaterial } from '/tools/monarch-v6-imax-sdk/core/material_lab_v16.js';
 
 const FPS = 30;
 const TOTAL = 90;                 // 3.0 s slice
@@ -38,7 +39,7 @@ renderer.setPixelRatio(1);
 renderer.setSize(W, H, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
+renderer.toneMappingExposure = 1.34;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -74,7 +75,7 @@ const camera = new THREE.PerspectiveCamera(26, W / H, 0.05, 200);
 }
 
 // ---------------------------------------------------------------- lights (motivated: dusk sun + cool fill + practicals)
-const sun = new THREE.DirectionalLight(0xffb066, 4.2);
+const sun = new THREE.DirectionalLight(0xffb066, 5.4);
 sun.position.set(-9, 5.5, -7);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
@@ -99,7 +100,10 @@ practical.position.set(1.6, 3.4, 1.4);
 scene.add(practical);
 
 // ---------------------------------------------------------------- river (dark, slightly glossy, rippled by normal map)
-const waterMat = new THREE.MeshStandardMaterial({ color: 0x0a1420, roughness: 0.22, metalness: 0.65 });
+const waterMat = makeWetAsphaltMaterial({ seed: 77, repeat: [10, 10] });
+waterMat.color.set(0x141c26);
+waterMat.metalness = 0.72;
+waterMat.roughness = 0.24;
 {
   const water = new THREE.Mesh(new THREE.PlaneGeometry(120, 120, 1, 1), waterMat);
   water.rotation.x = -Math.PI / 2;
@@ -108,9 +112,9 @@ const waterMat = new THREE.MeshStandardMaterial({ color: 0x0a1420, roughness: 0.
 }
 
 // ---------------------------------------------------------------- bridge: deck + two piers + girders
-const concrete = new THREE.MeshStandardMaterial({ color: 0x8e8677, roughness: 0.9, metalness: 0.02 });
-const concreteDark = new THREE.MeshStandardMaterial({ color: 0x5f5a51, roughness: 0.95, metalness: 0.02 });
-const steel = new THREE.MeshStandardMaterial({ color: 0x2b3440, roughness: 0.45, metalness: 0.85 });
+const concrete = makeConcreteMaterial({ seed: 11, tone: 0.84, stain: 0.6, wet: 0.5, repeat: [2, 2], tint: 0xf2ece2 });
+const concreteDark = makeConcreteMaterial({ seed: 23, tone: 0.58, stain: 0.85, wet: 0.7, repeat: [4, 2], tint: 0xdcd8d0 });
+const steel = makeSteelMaterial({ seed: 41, repeat: [2, 2] });
 
 const bridge = new THREE.Group();
 const deck = new THREE.Mesh(new THREE.BoxGeometry(16, 0.55, 3.4), concreteDark);
@@ -246,10 +250,9 @@ const frags = [];
 const fragGeoBase = new THREE.BoxGeometry(1, 1, 1);
 for (let i = 0; i < FRAG; i++) {
   const s = 0.035 + rng() * 0.10;
-  const m = new THREE.Mesh(fragGeoBase, new THREE.MeshStandardMaterial({
-    color: new THREE.Color().setHSL(0.09, 0.08, 0.30 + rng() * 0.18),
-    roughness: 0.86, metalness: 0.02,
-  }));
+  const fragMat = concrete.clone();
+  fragMat.color = new THREE.Color().setHSL(0.09, 0.06, 0.42 + rng() * 0.22);
+  const m = new THREE.Mesh(fragGeoBase, fragMat);
   m.scale.set(s * (0.6 + rng()), s * (0.5 + rng() * 0.9), s * (0.6 + rng()));
   m.castShadow = true;
   m.visible = false;
@@ -328,6 +331,7 @@ const director = createMotionDirector({
 
 // ---------------------------------------------------------------- cinematic post pass (grain / vignette / CA / curve)
 const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 0 });
+rt.depthTexture = new THREE.DepthTexture(W, H, THREE.UnsignedIntType);
 const postScene = new THREE.Scene();
 const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 const postMat = new THREE.ShaderMaterial({
@@ -335,28 +339,58 @@ const postMat = new THREE.ShaderMaterial({
     uTex: { value: rt.texture },
     uTime: { value: 0 },
     uGrain: { value: 0.055 },
-    uVignette: { value: 0.42 },
+    uVignette: { value: 0.30 },
     uCA: { value: 0.0016 },
+    uDepth: { value: rt.depthTexture },
+    uNear: { value: camera.near },
+    uFar: { value: camera.far },
+    uFocus: { value: 8.0 },
+    uFocalRange: { value: 7.0 },
+    uMaxBlur: { value: 2.6 },
   },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
   fragmentShader: `
     precision highp float;
-    uniform sampler2D uTex; uniform float uTime, uGrain, uVignette, uCA;
+    uniform sampler2D uTex, uDepth;
+    uniform float uTime, uGrain, uVignette, uCA, uNear, uFar, uFocus, uFocalRange, uMaxBlur;
     varying vec2 vUv;
+    float linearZ(vec2 uv){
+      float z = texture2D(uDepth, uv).x;
+      float ndc = z * 2.0 - 1.0;
+      return (2.0 * uNear * uFar) / (uFar + uNear - ndc * (uFar - uNear));
+    }
     float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     void main(){
       vec2 c = vUv - 0.5;
       float r2 = dot(c, c);
       // lateral chromatic aberration grows toward the frame edge
       vec2 off = c * uCA * (0.35 + r2 * 2.4);
-      vec3 col;
-      col.r = texture2D(uTex, vUv + off).r;
-      col.g = texture2D(uTex, vUv).g;
-      col.b = texture2D(uTex, vUv - off).b;
+      // depth of field: circle of confusion from linear depth, 12-tap ring blur
+      float z = linearZ(vUv);
+      float coc = clamp(abs(z - uFocus) / max(0.001, uFocalRange), 0.0, 1.0);
+      float radius = coc * coc * uMaxBlur / 540.0;
+      vec3 sharp;
+      sharp.r = texture2D(uTex, vUv + off).r;
+      sharp.g = texture2D(uTex, vUv).g;
+      sharp.b = texture2D(uTex, vUv - off).b;
+      vec3 blur = sharp;
+      if (radius > 0.0004) {
+        float total = 1.0;
+        for (int i = 0; i < 12; i++) {
+          float a = float(i) * 0.5235988;           // 12 spokes, 30 degrees apart
+          float rr = radius * (0.45 + 0.55 * fract(float(i) * 0.37));
+          vec2 o = vec2(cos(a), sin(a)) * rr;
+          float w = 1.0 / (1.0 + 3.0 * length(o) / max(radius, 0.000001));
+          blur += texture2D(uTex, vUv + o).rgb * w;
+          total += w;
+        }
+        blur /= total;
+      }
+      vec3 col = mix(sharp, blur, clamp(coc * 1.35, 0.0, 1.0));
       // filmic S-curve: lift the shadows a touch, roll the highlights
       col = clamp(col, 0.0, 1.0);
       col = pow(col, vec3(0.94, 0.96, 1.02));
-      col = mix(col, col * col * (3.0 - 2.0 * col), 0.22);
+      col = mix(col, col * col * (3.0 - 2.0 * col), 0.10);
       // vignette
       col *= 1.0 - uVignette * smoothstep(0.18, 0.72, r2);
       // animated grain (per-frame, luminance-weighted so blacks stay clean)
