@@ -100,7 +100,7 @@ def validate_anti_clone(
     aid = ac.get("selected_archetype_id", "")
     if aid not in arch_map:
         errors.append(
-            f"Unknown selected_archetype_id '{aid}'. Choose one of the 24 studio archetypes: {sorted(arch_map.keys())}"
+            f"Unknown selected_archetype_id '{aid}'. Choose one of the {len(arch_map)} studio archetypes: {sorted(arch_map.keys())}"
         )
     else:
         arch = arch_map[aid]

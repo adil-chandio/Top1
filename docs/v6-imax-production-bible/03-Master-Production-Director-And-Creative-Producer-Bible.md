@@ -30,7 +30,7 @@ Volume `03` installs the **Creative Brain** above the V6 engine so that:
 │ HAT 1: EXECUTIVE CREATIVE PRODUCER                                       │
 │  • Interrogates emotional core ("Why should a stranger care in 1.5s?")   │
 │  • Separates EV0 Observed Fact vs EV1 Inference vs EV2 Model Abstraction │
-│  • Queries `production_fingerprints.json` -> Picks fresh `W01..W24` +    │
+│  • Queries `production_fingerprints.json` -> Picks fresh `W01..W28` +    │
 │    `H0..H5` achieving >= 65% Anti-Clone Divergence                       │
 └──────────────────────────────────────────────────────────────────────────┘
         │

@@ -16,6 +16,7 @@ export * from './core/god_v2_vfx_fracture_sdk.js';
 export * from './core/biomechanics_ik_garment_sdk.js';
 export * from './core/cinematic_camera_env_sdk.js';
 export * from './core/singularity_v14_cinema_sdk.js';
+export * from './core/chaos_negx_v16_cinema_sdk.js';
 export * from './plugins/thermal_glass_plugins.js';
 export * from './plugins/thermal_ultra_v6_plugins.js';
 export * from './plugins/karoo_burrow_plugins.js';

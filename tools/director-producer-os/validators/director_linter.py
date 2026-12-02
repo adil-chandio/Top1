@@ -6,8 +6,9 @@ Usage:
   python3 tools/director-producer-os/validators/director_linter.py <director-plan.json> [--no-history]
 
 Enforces 32 deterministic cinema, optical, staging, blocking, Walter Murch editing,
-Bruce Block visual-intensity, acoustic dramaturgy, and Anti-Clone divergence laws BEFORE
-writing a single line of Three.js scene code or rendering any media.
+Bruce Block visual-intensity, acoustic dramaturgy, and Anti-Clone divergence laws — plus the
+9 V16.0 AUTONOMOUS ULTRA CHAOS · TABAHI · NEGX · INVINCIBLE gates (`v16_chaos_engine`) —
+BEFORE writing a single line of Three.js scene code or rendering any media.
 """
 from __future__ import annotations
 
@@ -24,6 +25,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 from anti_clone_validator import validate_anti_clone
+from v16_chaos_engine import audit_v16_chaos_engine
 
 SHOT_SIZE_ORDER = ["EWS", "WS", "MWS", "MS", "MCU", "CU", "BCU", "ECU", "MACRO"]
 ACTIVE_MOVES = {
@@ -94,6 +96,7 @@ def lint_director_plan(
     plan: dict[str, Any],
     check_history: bool = True,
     history_override: list[dict[str, Any]] | None = None,
+    require_v16: bool = False,
 ) -> tuple[list[str], list[str], dict[str, Any]]:
     errors: list[str] = []
     warnings: list[str] = []
@@ -403,6 +406,17 @@ def lint_director_plan(
                 f"({s_last['eye_trace_end_xy']} -> {s_first['eye_trace_start_xy']})."
             )
 
+    # 11. V16.0 AUTONOMOUS ULTRA CHAOS · TABAHI · NEGX · INVINCIBLE Engine Gates
+    v16_errors, v16_warnings, v16_report = audit_v16_chaos_engine(plan)
+    errors.extend(v16_errors)
+    warnings.extend(v16_warnings)
+    if require_v16 and not v16_report.get("active"):
+        errors.append(
+            "V16-00: --require-v16 was set but this plan has no 'v16_chaos_engine' block. "
+            "Every V16 production must declare chaos_seed, negx, entropy_curve, tabahai_event, "
+            "invincible_gates, autonomy, and rewatch_gain."
+        )
+
     summary = {
         "project_id": plan["project_id"],
         "format": fmt,
@@ -415,6 +429,7 @@ def lint_director_plan(
         "stillness_beats": stillness_beats,
         "protected_climax_total_s": round(total_pw, 2),
         "anti_clone": ac_report,
+        "v16_chaos_engine": v16_report,
     }
     return errors, warnings, summary
 
@@ -423,12 +438,19 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Validate a Top1 Pre-Production director-plan.json")
     parser.add_argument("plan_json", help="Path to director-plan.json")
     parser.add_argument("--no-history", action="store_true", help="Skip historical anti-clone check")
+    parser.add_argument(
+        "--require-v16",
+        action="store_true",
+        help="Fail when the plan is missing the V16 'v16_chaos_engine' block (mandatory for new productions).",
+    )
     args = parser.parse_args(argv)
 
     with open(args.plan_json, "r", encoding="utf-8") as fh:
         plan = json.load(fh)
 
-    errors, warnings, summary = lint_director_plan(plan, check_history=not args.no_history)
+    errors, warnings, summary = lint_director_plan(
+        plan, check_history=not args.no_history, require_v16=args.require_v16
+    )
     for w in warnings:
         print(f"[WARN]  {w}")
     for e in errors:

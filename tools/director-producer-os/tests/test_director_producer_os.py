@@ -24,6 +24,12 @@ from anti_clone_validator import (
     validate_anti_clone,
 )
 from director_linter import compute_visible_dimensions_m, lint_director_plan
+from v16_chaos_engine import (
+    V16_ENGINE_ID,
+    audit_v16_chaos_engine,
+    compute_negx_composition,
+    compute_negx_screen_x,
+)
 from register_fingerprint import register_plan_fingerprint
 
 CANONICAL_TOPOLOGIES = {
@@ -43,12 +49,14 @@ def _load_example(name: str) -> dict:
 
 
 class TestDirectorProducerOS(unittest.TestCase):
-    def test_catalog_has_24_valid_world_archetypes_and_6_huds(self):
+    def test_catalog_has_28_valid_world_archetypes_and_6_huds(self):
         raw = json.loads((OS_DIR / "catalog" / "world_archetypes.json").read_text(encoding="utf-8"))
         archetypes = raw["archetypes"]
         huds = raw["hud_philosophies"]
-        self.assertEqual(len(archetypes), 24)
+        self.assertEqual(len(archetypes), 28)
         self.assertEqual(len(huds), 6)
+        v16_ids = {a["id"] for a in archetypes if a["id"].startswith(("W25", "W26", "W27", "W28"))}
+        self.assertEqual(len(v16_ids), 4, "V16 must register exactly 4 new world archetypes")
 
         seen_ids = set()
         for arch in archetypes:
@@ -215,6 +223,214 @@ class TestDirectorProducerOS(unittest.TestCase):
         self.assertAlmostEqual(out["sep"], 90.0, places=9)
         self.assertAlmostEqual(out["cr"]["stopsDifference"], 3.0, places=9)
         self.assertAlmostEqual(out["cr"]["fillIntensity"], 0.4, places=9)
+
+    # ------------------------------------------------------------------ V16.0 engine gates
+
+    def test_v16_exemplar_passes_zero_errors_zero_warnings_with_all_eight_gates(self):
+        plan = _load_example("04-v16-tabahi-pier-collapse-plan.json")
+        errors, warnings, summary = lint_director_plan(
+            plan, check_history=True, history_override=load_fingerprints()[:3], require_v16=True
+        )
+        self.assertEqual(errors, [], f"Unexpected V16 errors: {errors}")
+        self.assertEqual(warnings, [], f"Unexpected V16 warnings: {warnings}")
+        v16 = summary["v16_chaos_engine"]
+        self.assertTrue(v16["active"])
+        self.assertEqual(v16["engine"], V16_ENGINE_ID)
+        self.assertEqual(v16["chaos_seed"], 20261202)
+        self.assertEqual(v16["entropy_peak_beat"], "B5_TABAHI_COLLAPSE")
+        self.assertGreaterEqual(v16["entropy_peak"], 0.8)
+        self.assertEqual(v16["negx"]["violations"], 0)
+        self.assertGreaterEqual(v16["negx"]["worst"]["restChannelPct"], 26.0)
+        self.assertEqual(v16["invincible_gates_passed"], 8)
+        self.assertGreater(v16["tabahai"]["kineticEnergyJ"], 0.0)
+        self.assertGreaterEqual(summary["anti_clone"]["divergence_vs_latest_pct"], 85.0)
+
+    def test_legacy_plans_stay_clean_but_require_v16_flag_fails_them(self):
+        legacy = _load_example("01-sunlit-kitchen-pressure-cooker-plan.json")
+        errs, warns, summary = lint_director_plan(
+            legacy, check_history=True, history_override=load_fingerprints()[:3]
+        )
+        self.assertEqual(errs, [])
+        self.assertEqual(warns, [])
+        self.assertFalse(summary["v16_chaos_engine"]["active"])
+
+        strict_errs, _, _ = lint_director_plan(
+            legacy, check_history=False, require_v16=True
+        )
+        self.assertTrue(any(e.startswith("V16-00") for e in strict_errs))
+
+    def test_v16_gates_catch_unseeded_chaos_wrong_peak_and_chaos_in_the_vacuum(self):
+        plan = _load_example("04-v16-tabahi-pier-collapse-plan.json")
+
+        bad_seed = copy.deepcopy(plan)
+        bad_seed["v16_chaos_engine"]["chaos_law"] = "pure_random_unseeded"
+        errs, _, _ = audit_v16_chaos_engine(bad_seed)
+        self.assertTrue(any(e.startswith("V16-01") for e in errs))
+
+        wrong_peak = copy.deepcopy(plan)
+        for entry in wrong_peak["v16_chaos_engine"]["entropy_curve"]:
+            if entry["beat_id"] == "B5_TABAHI_COLLAPSE":
+                entry["entropy_0_to_1"] = 0.6
+            if entry["beat_id"] == "B3_HIDDEN_REBAR_WEAKNESS":
+                entry["entropy_0_to_1"] = 0.9
+        errs, _, _ = audit_v16_chaos_engine(wrong_peak)
+        self.assertTrue(any("chaos must peak at the climax" in e for e in errs))
+
+        loud_vacuum = copy.deepcopy(plan)
+        for entry in loud_vacuum["v16_chaos_engine"]["entropy_curve"]:
+            if entry["beat_id"] == "B4_VACUUM_HELD_FRAME":
+                entry["entropy_0_to_1"] = 0.6
+        errs, _, _ = audit_v16_chaos_engine(loud_vacuum)
+        self.assertTrue(any(e.startswith("V16-03") for e in errs))
+
+        low_peak = copy.deepcopy(plan)
+        for entry in low_peak["v16_chaos_engine"]["entropy_curve"]:
+            entry["entropy_0_to_1"] = min(0.5, entry["entropy_0_to_1"])
+        errs, _, _ = audit_v16_chaos_engine(low_peak)
+        self.assertTrue(any("peak chaos entropy" in e for e in errs))
+
+    def test_v16_tabahai_rules_block_second_destruction_and_gratuitous_harm(self):
+        plan = _load_example("04-v16-tabahi-pier-collapse-plan.json")
+
+        twice = copy.deepcopy(plan)
+        twice["v16_chaos_engine"]["tabahai_events"] = [twice["v16_chaos_engine"]["tabahai_event"]]
+        errs, _, _ = audit_v16_chaos_engine(twice)
+        self.assertTrue(any("exactly ONE tabahai_event" in e for e in errs))
+
+        weightless = copy.deepcopy(plan)
+        weightless["v16_chaos_engine"]["tabahai_event"]["mass_kg"] = 0
+        errs, _, _ = audit_v16_chaos_engine(weightless)
+        self.assertTrue(any("mass_kg" in e for e in errs))
+
+        bouncy = copy.deepcopy(plan)
+        bouncy["v16_chaos_engine"]["tabahai_event"]["restitution"] = 0.82
+        errs, _, _ = audit_v16_chaos_engine(bouncy)
+        self.assertTrue(any("restitution" in e for e in errs))
+
+        cruel = copy.deepcopy(plan)
+        cruel["v16_chaos_engine"]["tabahai_event"]["living_creature_harmed"] = True
+        errs, _, _ = audit_v16_chaos_engine(cruel)
+        self.assertTrue(any("living_creature_harmed" in e for e in errs))
+
+        wrong_beat = copy.deepcopy(plan)
+        wrong_beat["v16_chaos_engine"]["tabahai_event"]["beat_id"] = "B2_LOAD_PATH_MECHANISM"
+        errs, _, _ = audit_v16_chaos_engine(wrong_beat)
+        self.assertTrue(any("must sit in the climax beat" in e for e in errs))
+
+    def test_v16_negx_blocks_centered_hero_and_crowded_rest_channel(self):
+        plan = _load_example("04-v16-tabahi-pier-collapse-plan.json")
+
+        centered = copy.deepcopy(plan)
+        centered["shots"][2]["subject_anchor_xyz"] = centered["shots"][2]["look_at_xyz"]
+        errs, _, _ = audit_v16_chaos_engine(centered)
+        self.assertTrue(any("NegX violation" in e and "outside the +X band" in e for e in errs))
+
+        crowded = copy.deepcopy(plan)
+        crowded["v16_chaos_engine"]["negx"]["min_rest_channel_pct"] = 55
+        errs, _, _ = audit_v16_chaos_engine(crowded)
+        self.assertTrue(any("rest channel is only" in e for e in errs))
+
+        escaped_anchor = copy.deepcopy(plan)
+        escaped_anchor["shots"][2]["subject_anchor_xyz"] = [3.5, 1.2, 0.0]
+        errs, _, _ = audit_v16_chaos_engine(escaped_anchor)
+        self.assertTrue(any("inside the subject footprint" in e for e in errs))
+
+        wrong_side = copy.deepcopy(plan)
+        wrong_side["v16_chaos_engine"]["negx"]["rest_channel_side"] = "plus_x"
+        errs, _, _ = audit_v16_chaos_engine(wrong_side)
+        self.assertTrue(any("rest_channel_side" in e for e in errs))
+
+    def test_v16_invincible_gates_and_autonomy_are_unforgiving(self):
+        plan = _load_example("04-v16-tabahi-pier-collapse-plan.json")
+
+        missing = copy.deepcopy(plan)
+        missing["v16_chaos_engine"]["invincible_gates"] = [
+            g for g in missing["v16_chaos_engine"]["invincible_gates"] if g["gate_class"] != "decoded_mp4"
+        ]
+        errs, _, _ = audit_v16_chaos_engine(missing)
+        self.assertTrue(any("missing gate_class 'decoded_mp4'" in e for e in errs))
+
+        unverified = copy.deepcopy(plan)
+        unverified["v16_chaos_engine"]["invincible_gates"][0]["status"] = "unverified"
+        errs, _, _ = audit_v16_chaos_engine(unverified)
+        self.assertTrue(any("forbids unverified gates" in e for e in errs))
+
+        empty_evidence = copy.deepcopy(plan)
+        empty_evidence["v16_chaos_engine"]["invincible_gates"][1]["evidence"] = "ok"
+        errs, _, _ = audit_v16_chaos_engine(empty_evidence)
+        self.assertTrue(any("concrete evidence" in e for e in errs))
+
+        hand_held = copy.deepcopy(plan)
+        hand_held["v16_chaos_engine"]["autonomy"]["user_input_required"] = True
+        errs, _, _ = audit_v16_chaos_engine(hand_held)
+        self.assertTrue(any(e.startswith("V16-07") for e in errs))
+
+        no_gain = copy.deepcopy(plan)
+        no_gain["v16_chaos_engine"]["rewatch_gain"] = ["nice"]
+        errs, _, _ = audit_v16_chaos_engine(no_gain)
+        self.assertTrue(any(e.startswith("V16-08") for e in errs))
+
+    def test_python_and_js_v16_negx_math_and_plan_audit_parity(self):
+        node_bin = shutil.which("node")
+        self.assertIsNotNone(node_bin)
+        sdk_path = (ROOT / "tools" / "monarch-v6-imax-sdk" / "core" / "chaos_negx_v16_cinema_sdk.js").as_posix()
+        plan_path = (EXAMPLES_DIR / "04-v16-tabahi-pier-collapse-plan.json").as_posix()
+        js_code = f"""
+          import {{ readFileSync }} from 'node:fs';
+          import {{
+            auditV16ChaosEngine,
+            computeNegxComposition,
+            computeNegxScreenX,
+            tabahaiImpulse,
+            mulberry32,
+          }} from 'file://{sdk_path}';
+          const plan = JSON.parse(readFileSync('{plan_path}', 'utf8'));
+          const audit = auditV16ChaosEngine(plan);
+          const comp = computeNegxComposition({{
+            cameraPos: [0, 1.5, 4.2], lookAt: [0, 1.2, 0], subjectPos: [0.34, 1.2, 0],
+            subjectWidthM: 1.1, lensMm: 35, format: '9:16_short', band: [0.58, 0.74], minRestChannelPct: 26,
+          }});
+          const impulse = tabahaiImpulse({{ massKg: 380, impactSpeedMps: 5.8, restitution: 0.31, fragmentCount: 64, seed: 20261202 }});
+          const rng = mulberry32(20261202);
+          const stream = [rng(), rng(), rng()];
+          console.log(JSON.stringify({{
+            screenX: computeNegxScreenX({{ cameraPos: [0, 1.5, 4.2], lookAt: [0, 1.2, 0], subjectPos: [0.34, 1.2, 0], lensMm: 35, format: '9:16_short' }}),
+            comp,
+            errors: audit.errors,
+            energy: impulse.kineticEnergyJ,
+            impulse: impulse.impulseNs,
+            stream,
+          }}));
+        """
+        proc = subprocess.run(
+            [node_bin, "--input-type=module", "-e", js_code],
+            capture_output=True, text=True, check=True,
+        )
+        out = json.loads(proc.stdout.strip())
+
+        py_screen_x = compute_negx_screen_x([0, 1.5, 4.2], [0, 1.2, 0], [0.34, 1.2, 0], 35, "9:16_short")
+        self.assertAlmostEqual(out["screenX"], py_screen_x, places=9)
+
+        py_comp = compute_negx_composition(
+            [0, 1.5, 4.2], [0, 1.2, 0], [0.34, 1.2, 0], 1.1, 35, "9:16_short", (0.58, 0.74), 26
+        )
+        self.assertAlmostEqual(out["comp"]["screenX"], py_comp["screenX"], places=3)
+        self.assertAlmostEqual(out["comp"]["restChannelPct"], py_comp["restChannelPct"], places=2)
+        self.assertEqual(out["comp"]["ok"], py_comp["ok"])
+
+        plan = _load_example("04-v16-tabahi-pier-collapse-plan.json")
+        py_errs, _, py_report = audit_v16_chaos_engine(plan)
+        self.assertEqual(out["errors"], py_errs)
+        self.assertAlmostEqual(out["energy"], py_report["tabahai"]["kineticEnergyJ"], places=3)
+        self.assertAlmostEqual(out["impulse"], py_report["tabahai"]["impulseNs"], places=3)
+
+        # Seeded stream must be deterministic across engines.
+        self.assertEqual(len(set(out["stream"])), 3)
+        proc2 = subprocess.run(
+            [node_bin, "--input-type=module", "-e", js_code],
+            capture_output=True, text=True, check=True,
+        )
+        self.assertEqual(json.loads(proc2.stdout.strip())["stream"], out["stream"])
 
     def test_register_fingerprint_idempotent_round_trip(self):
         with tempfile.TemporaryDirectory() as td:

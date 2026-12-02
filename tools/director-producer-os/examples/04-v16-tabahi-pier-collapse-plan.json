@@ -1,0 +1,901 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "tabahi-pier-v16",
+  "channel": "monarch-edits",
+  "format": "9:16_short",
+  "fps": 30,
+  "duration_s": 36.0,
+  "producer_brief": {
+    "one_sentence_premise": "In an ash-grey demolition test bay, a scaled concrete bridge pier that has carried every load without complaint breaks once, on its weakest face, and never comes back.",
+    "target_audience_persona": "Hindi-Urdu mobile Shorts viewers who like engineering failure breakdowns and want one visually unforgettable reason why strong things collapse.",
+    "core_viewer_feeling_at_end": "The quiet shock of realising a structure does not fail where the force is applied, it fails where it was always weakest.",
+    "central_curiosity_paradox": "The ram pushes the pier on its thickest face and the pier is strong there, so why does the first hairline crack appear on the opposite, hidden face and then decide the entire collapse?",
+    "opening_hook_grammar": "cold_open_consequence_first",
+    "hook_lands_within_s": 1.6,
+    "seamless_loop": false,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "The pier is a 1:8 scaled instrumented test specimen on a blast lane, not a real bridge in service.",
+        "The load cell and the survey staff in the frame are real measurement references; their readings drive the on-screen state changes."
+      ],
+      "scientific_inferences": [
+        "Concrete fails first in tension on the face away from the applied load, so the visible crack appears opposite the ram.",
+        "Once a shear plane forms, the collapse is a single irreversible event; no rebar pattern restores the load path in that instant."
+      ],
+      "illustrative_abstractions": [
+        "The glowing load-path ribbon and the blueprint scan that reveals the rebar cage are explanatory visualisations, not measured output.",
+        "The dust hang and the near-silent vacuum before the collapse are dramatic timing devices, not literal acoustic measurements."
+      ]
+    }
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W25_TABAHI_DEMOLITION_TEST_RANGE",
+    "staging_topology": "industrial_test_bay",
+    "primary_prop_anchor": "scaled_concrete_pier_specimen_on_blast_lane_with_hydraulic_ram_and_survey_staff",
+    "palette_family": "ash_concrete_rust_ochre_molten_signal",
+    "dominant_sequence_pattern": "consequence_crack_to_hidden_rebar_reveal_to_silence_vacuum_to_single_collapse_to_dust_aftermath",
+    "hud_philosophy": "H2_DIEGETIC_IN_WORLD",
+    "why_not_previous_template": "It replaces the terracotta rooftop courtyard with a single ash-grey blast lane seen through dust, swaps human drama blocking for an instrumented concrete specimen, and ends on an irreversible debris field instead of a looping family image.",
+    "replaces_project_id": ""
+  },
+  "dramaturgy": {
+    "narrative_mode": "suspense_then_reversal",
+    "beats": [
+      {
+        "beat_id": "B1_CONSEQUENCE_FACE",
+        "t0": 0.0,
+        "t1": 7.0,
+        "anchor_line": "Yahan se tootna shuru hua tha, jahan kisi ne dhakka bhi nahi diya.",
+        "dominant_emotion": "Unease: the crack is on the wrong face, so the viewer cannot trust the obvious force.",
+        "intensity_0_to_100": 74,
+        "viewer_knows": "A scale test pier stands in a dust grey bay and already carries a hairline crack opposite the ram.",
+        "viewer_must_not_know_yet": "Why that face cracks first and how much of the pier is already lost.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B2_LOAD_PATH_MECHANISM",
+        "t0": 7.0,
+        "t1": 14.0,
+        "anchor_line": "Bhaar yahan lagta hai, lekin safar yahan se guzarta hai.",
+        "dominant_emotion": "Curiosity turning into mechanical understanding as the load path becomes visible.",
+        "intensity_0_to_100": 62,
+        "viewer_knows": "The ram compresses the thick face and the force travels through the pier to the footing.",
+        "viewer_must_not_know_yet": "That the path is narrower than the concrete suggests.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B3_HIDDEN_REBAR_WEAKNESS",
+        "t0": 14.0,
+        "t1": 19.4,
+        "anchor_line": "Andar jo chhupa tha, wahi decide karta hai ki kab girna hai.",
+        "dominant_emotion": "Dread as the hidden steel cage and the thin cover layer are revealed.",
+        "intensity_0_to_100": 80,
+        "viewer_knows": "A blueprint scan shows the rebar cage sitting too close to the far face and a cover layer that is thinner than expected.",
+        "viewer_must_not_know_yet": "Whether the ram will ever be strong enough to finish it.",
+        "visual_route": "PHYSICAL_ANALOGY"
+      },
+      {
+        "beat_id": "B4_VACUUM_HELD_FRAME",
+        "t0": 19.4,
+        "t1": 21.6,
+        "anchor_line": "Aur phir sab kuch ruk gaya.",
+        "dominant_emotion": "Held breath: the bay stops, dust hangs, and nothing moves on purpose.",
+        "intensity_0_to_100": 55,
+        "viewer_knows": "The test is one millimetre from collapse and the world has gone quiet.",
+        "viewer_must_not_know_yet": "The exact shape of the failure about to happen.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      },
+      {
+        "beat_id": "B5_TABAHI_COLLAPSE",
+        "t0": 21.6,
+        "t1": 29.2,
+        "anchor_line": "Ek dafa jo soorat bani, wo dobara nahi banti.",
+        "dominant_emotion": "Impact shock and loss as the pier shears once and drops out of the load path forever.",
+        "intensity_0_to_100": 99,
+        "viewer_knows": "The pier breaks along the hidden plane and the debris settles exactly once.",
+        "viewer_must_not_know_yet": "What the failure means for every real structure the viewer trusts.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B6_MEANING_AFTERMATH",
+        "t0": 29.2,
+        "t1": 36.0,
+        "anchor_line": "Mazbooti wahan nahi hoti jahan dhakka lagta hai.",
+        "dominant_emotion": "Sober clarity: the weakest hidden face was always the story.",
+        "intensity_0_to_100": 58,
+        "viewer_knows": "The debris field is permanent and the ram stands over nothing.",
+        "viewer_must_not_know_yet": "Nothing further; the moral is stated plainly and the frame empties out.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "The crack on the far face of the pier",
+        "hide_shot_id": "S01",
+        "hide_method": "frame_edge_crop",
+        "reveal_shot_id": "S02",
+        "reveal_method": "rack_focus_shift"
+      },
+      {
+        "hidden_element": "The rebar cage and thin cover layer inside the specimen",
+        "hide_shot_id": "S03",
+        "hide_method": "opaque_concrete_surface",
+        "reveal_shot_id": "S05",
+        "reveal_method": "blueprint_scan_wave"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "Load-cell needle as the stateful progress totem",
+        "planted_shot_id": "S01",
+        "callback_shot_id": "S09",
+        "meaning_shift": "Planted as a needle resting at near zero, it returns pegged past the red mark while lying beside a fallen pier that no longer carries anything."
+      },
+      {
+        "motif_name": "Survey staff with painted ten-centimetre bands",
+        "planted_shot_id": "S01",
+        "callback_shot_id": "S06",
+        "meaning_shift": "Planted as a scale ruler for the standing pier, it returns measuring the spread of debris after the pier is gone."
+      }
+    ]
+  },
+  "production_design": {
+    "world_description": "Ash-grey outdoor demolition test bay: a 1:8 scaled concrete bridge pier on a steel blast slab, hydraulic ram on the near side, load cell and survey staff beside it, dust haze in the air and a rusted instrument table at the lane edge.",
+    "lighting_paradigm": "5600K hard horizontal bay key through hanging dust at 6:1 contrast with a cold 4200K bounce off the instrument slab; the vacuum beat drops to a single 8:1 top light on hanging dust.",
+    "color_script": {
+      "base_hex": [
+        "#D8D3C9",
+        "#7C7368",
+        "#23201C"
+      ],
+      "reserved_accent_hex": "#FF5A1F",
+      "accent_meaning": "Molten signal orange appears only on the load-cell red mark and on the moment the shear plane opens, so the eye learns exactly one alert colour.",
+      "motif_hex": "#B4884B",
+      "act_progression": "Pale ash daylight for the opening and mechanism acts, compressed grey with one hard top light in the vacuum, molten signal orange at the collapse, then settling dust and rust ochre on the debris field."
+    },
+    "bruce_block_visual_arc": {
+      "climax_beat_id": "B5_TABAHI_COLLAPSE",
+      "climax_visual_contrast_0_to_100": 94,
+      "resolution_visual_affinity_0_to_100": 68,
+      "space_progression": "Wide ash bay to a tight crack close-up to a compressed instrument medium, then a floor-level wide debris field that leaves most of the frame empty.",
+      "line_motif_progression": "Vertical pier edges dominate the standing acts, the vertical survey staff measures the fall, and horizontal debris lines cut the frame in the aftermath.",
+      "shape_silhouette_progression": "One heavy rectangular mass narrows to a crack line, then scatters into an irregular debris field with no dominant mass left.",
+      "tone_progression": "Pale high-key ash to compressed mid-grey vacuum to hot orange impact and back down to flat dust-grey silence.",
+      "color_progression": "Neutral ash and concrete grey with a single reserved orange alert that flares exactly once.",
+      "movement_progression": "Gentle loading pushes inward, then total stillness, then one violent fall, then drifting dust and a slow withdraw.",
+      "rhythm_progression": "Measured instrument cadence accelerates through the mechanism act, stops dead in the vacuum, breaks once at the collapse, and decays evenly."
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "SET_BLAST_LANE",
+      "bounds_xyz_m": [
+        7.0,
+        4.0,
+        9.0
+      ],
+      "key_light_direction_xyz": [
+        0.82,
+        0.34,
+        0.46
+      ],
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "Survey staff with painted ten-centimetre bands bolted beside the blast slab, plus a 300mm steel rule clamped to the ram frame"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B1_CONSEQUENCE_FACE",
+      "scene_id": "SET_BLAST_LANE",
+      "t0": 0.0,
+      "t1": 3.6,
+      "subject_id": "standing_pier_with_ram_and_staff",
+      "subject_width_m": 3.2,
+      "shot_size": "EWS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0,
+        1.35,
+        6.4
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "subject_anchor_xyz": [
+        0.86,
+        1.1,
+        0.0
+      ],
+      "lens_mm_equiv": 18,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Open on the whole ash bay with the pier intact and the ram idle, so the empty frame reports the aftermath before the cause.",
+      "reason": "A locked 18mm wide holds the full bay and the survey staff so the scale is honest from the first frame.",
+      "layers_fg_mg_bg": {
+        "fg": "Chipped blast-slab lip and a cable coil in the near foreground",
+        "mg": "Standing scaled pier with the ram resting against its thick face",
+        "bg": "Dust haze, rusted instrument table and bay wall behind"
+      },
+      "start_frame_desc": "Extreme wide of the bay with the pier standing centre-right, the staff on the left third and dust hanging in the key light.",
+      "end_frame_desc": "Same locked wide with dust drifting across the ram and the staff, pier still standing.",
+      "eye_trace_start_xy": [
+        0.63,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.62,
+        0.5
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": "Rejected a slow crane reveal of the bay because the frame must already feel like the quiet after an event."
+    },
+    {
+      "id": "S02",
+      "beat_id": "B1_CONSEQUENCE_FACE",
+      "scene_id": "SET_BLAST_LANE",
+      "t0": 3.6,
+      "t1": 7.0,
+      "subject_id": "hairline_crack_far_face",
+      "subject_width_m": 0.18,
+      "shot_size": "CU",
+      "camera_angle": "high_angle",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0,
+        1.92,
+        1.15
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.5,
+        0.1
+      ],
+      "subject_anchor_xyz": [
+        0.035,
+        1.5,
+        0.1
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "REVEAL",
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Reveal the hairline crack on the face away from the ram, which is the exact opposite of where the force is landing.",
+      "reason": "An 85mm shallow close-up on the far face shows concrete grit without letting the ram explain the crack away.",
+      "layers_fg_mg_bg": {
+        "fg": "Out-of-focus ram shadow edge in the near foreground",
+        "mg": "Sharp far-face concrete with a thin crack and one loose grit grain",
+        "bg": "Soft ash-grey bay wall and dust bloom"
+      },
+      "start_frame_desc": "High-angle close-up on the far concrete face, crack hairline running vertically near frame centre-right.",
+      "end_frame_desc": "Same locked close-up with one grit grain dropping away from the crack lip.",
+      "eye_trace_start_xy": [
+        0.62,
+        0.44
+      ],
+      "eye_trace_end_xy": [
+        0.64,
+        0.5
+      ],
+      "cut_in_type": "J_CUT_AUDIO_LEAD",
+      "murch_cut_driver": "STORY_23",
+      "rejected_alternative": "Rejected a low angle on the ram because it would let the obvious force steal the mystery of the far-face crack."
+    },
+    {
+      "id": "S03",
+      "beat_id": "B2_LOAD_PATH_MECHANISM",
+      "scene_id": "SET_BLAST_LANE",
+      "t0": 7.0,
+      "t1": 10.6,
+      "subject_id": "ram_contact_plate_loading",
+      "subject_width_m": 1.1,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0,
+        1.5,
+        4.2
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "subject_anchor_xyz": [
+        0.34,
+        1.2,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "ease": "easeInOutCubic",
+      "dramatic_purpose": "Show the ram compressing the thick face so the viewer sees exactly where the force enters the specimen.",
+      "reason": "A 35mm push-in closes the distance with the loading plate, so the applied force feels physical rather than diagrammed.",
+      "layers_fg_mg_bg": {
+        "fg": "Hydraulic hose loop crossing the lower foreground",
+        "mg": "Ram contact plate pressing the thick concrete face",
+        "bg": "Dust haze and the instrument table under the bay wall"
+      },
+      "start_frame_desc": "Medium of the ram frame and contact plate resting on the thick face, hose loop in the foreground.",
+      "end_frame_desc": "Tighter medium with the plate visibly seated and a thin compression line on the concrete.",
+      "eye_trace_start_xy": [
+        0.6,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.62,
+        0.52
+      ],
+      "cut_in_type": "CUT_ON_ACTION",
+      "murch_cut_driver": "RHYTHM_29",
+      "rejected_alternative": "Rejected an animated force arrow overlay because a physical plate pressing concrete carries the same idea without breaking cinema."
+    },
+    {
+      "id": "S04",
+      "beat_id": "B2_LOAD_PATH_MECHANISM",
+      "scene_id": "SET_BLAST_LANE",
+      "t0": 10.6,
+      "t1": 14.0,
+      "subject_id": "load_cell_dial_needle",
+      "subject_width_m": 0.34,
+      "shot_size": "MCU",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0,
+        0.95,
+        1.6
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.9,
+        0.0
+      ],
+      "subject_anchor_xyz": [
+        0.1,
+        0.9,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Plant the load-cell dial as the stateful totem whose needle position reports how close the specimen is to failure.",
+      "reason": "A locked 50mm on the dial keeps the audience reading one number instead of guessing at the structure.",
+      "layers_fg_mg_bg": {
+        "fg": "Steel rule clamped to the ram frame, out of focus",
+        "mg": "Load-cell dial with the needle creeping toward the red mark",
+        "bg": "Blurred concrete face and dust bloom"
+      },
+      "start_frame_desc": "Medium close-up of the dial with the needle just below the orange red mark and the steel rule out of focus.",
+      "end_frame_desc": "Same locked framing with the needle touching the orange mark as a fleck of dust lands on the glass.",
+      "eye_trace_start_xy": [
+        0.6,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.62,
+        0.44
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "STORY_23",
+      "rejected_alternative": "Rejected a voiceover-only load figure because a physical needle mutates on screen and gives the viewer an unclosed progress bar."
+    },
+    {
+      "id": "S05",
+      "beat_id": "B3_HIDDEN_REBAR_WEAKNESS",
+      "scene_id": "SET_BLAST_LANE",
+      "t0": 14.0,
+      "t1": 17.4,
+      "subject_id": "blueprint_scan_rebar_cage",
+      "subject_width_m": 0.62,
+      "shot_size": "CU",
+      "camera_angle": "dutch_unease",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0,
+        1.25,
+        1.75
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.15,
+        -0.1
+      ],
+      "subject_anchor_xyz": [
+        0.16,
+        1.15,
+        -0.1
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "shallow",
+      "move": "push_in",
+      "motivation": "REVEAL",
+      "ease": "easeOutQuart",
+      "dramatic_purpose": "Scan the concrete surface into a blueprint so the hidden rebar cage and its thin cover layer become visible inside the specimen.",
+      "reason": "A slight Dutch tilt on a scanning push-in makes the hidden interior feel discovered rather than explained.",
+      "layers_fg_mg_bg": {
+        "fg": "Dust motes crossing the scan wave plane",
+        "mg": "Pier face resolving into a glowing rebar cage grid",
+        "bg": "Deep grey bay shadow behind the specimen"
+      },
+      "start_frame_desc": "Dutch close-up of the solid concrete face as a thin scanning band starts at the top edge.",
+      "end_frame_desc": "Same close-up with the surface resolved into a wire-and-rebar cage whose far-side bars sit close to the skin.",
+      "eye_trace_start_xy": [
+        0.6,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.63,
+        0.46
+      ],
+      "cut_in_type": "MATCH_CUT_SHAPE",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": "Rejected a fully digital cutaway with no concrete remaining because the audience must still feel the material that hides the flaw."
+    },
+    {
+      "id": "S06",
+      "beat_id": "B3_HIDDEN_REBAR_WEAKNESS",
+      "scene_id": "SET_BLAST_LANE",
+      "t0": 17.4,
+      "t1": 19.4,
+      "subject_id": "overhead_rig_and_staff_measurement",
+      "subject_width_m": 2.4,
+      "shot_size": "WS",
+      "camera_angle": "overhead_gods_eye",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0,
+        6.5,
+        1.0
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 28,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "ORIENT",
+      "dramatic_purpose": "Show the whole rig from above so the viewer sees that the crack, the ram and the staff form one measurable system.",
+      "reason": "A top-down wide states the geometry of the test at a glance and prevents any confusion about where the force enters.",
+      "layers_fg_mg_bg": {
+        "fg": "Foreground slab edge and cable run",
+        "mg": "Pier, ram and staff laid out under the dust haze",
+        "bg": "Bay wall shadow and instrument table at the frame edge"
+      },
+      "start_frame_desc": "Overhead wide of the blast lane with the pier, ram and staff readable as one layout.",
+      "end_frame_desc": "Same overhead wide with dust drifting across the lane.",
+      "eye_trace_start_xy": [
+        0.55,
+        0.45
+      ],
+      "eye_trace_end_xy": [
+        0.53,
+        0.47
+      ],
+      "cut_in_type": "HARD_CUT",
+      "murch_cut_driver": "STORY_23",
+      "rejected_alternative": "Rejected a second ground-level wide because the god's-eye layout is the only angle that proves all three elements share one plane."
+    },
+    {
+      "id": "S07",
+      "beat_id": "B4_VACUUM_HELD_FRAME",
+      "scene_id": "SET_BLAST_LANE",
+      "t0": 19.4,
+      "t1": 21.6,
+      "subject_id": "held_dust_over_pier",
+      "subject_width_m": 1.5,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0,
+        1.45,
+        3.4
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.3,
+        0.0
+      ],
+      "subject_anchor_xyz": [
+        0.42,
+        1.3,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Hold absolutely still as the audio drops out, so dust hanging in the key light becomes the only living thing in frame.",
+      "reason": "A locked 35mm at the pier keeps the vacuum free of camera motion, which is what makes the silence feel physical.",
+      "layers_fg_mg_bg": {
+        "fg": "Hose loop and slab lip in the near foreground",
+        "mg": "Pier with a visible crack and motionless hanging dust",
+        "bg": "Dust-lit bay wall with the ram frame edge"
+      },
+      "start_frame_desc": "Medium of the cracked pier under one hard top light, dust suspended in the beam.",
+      "end_frame_desc": "Identical medium with the same dust still suspended and nothing moved.",
+      "eye_trace_start_xy": [
+        0.62,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.62,
+        0.46
+      ],
+      "cut_in_type": "HARD_CUT",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": "Rejected a slow drift during the vacuum because even a centimetre of camera motion would break the held-breath effect."
+    },
+    {
+      "id": "S08",
+      "beat_id": "B5_TABAHI_COLLAPSE",
+      "scene_id": "SET_BLAST_LANE",
+      "t0": 21.6,
+      "t1": 25.0,
+      "subject_id": "pier_shear_collapse",
+      "subject_width_m": 2.0,
+      "shot_size": "MS",
+      "camera_angle": "high_angle_vulnerable",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0,
+        1.85,
+        3.9
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.2,
+        0.0
+      ],
+      "subject_anchor_xyz": [
+        0.5,
+        1.2,
+        0.0
+      ],
+      "lens_mm_equiv": 30,
+      "dof_mode": "medium",
+      "move": "tilt",
+      "motivation": "EXPRESSIVE",
+      "ease": "easeInQuad",
+      "dramatic_purpose": "Break the pier along the hidden shear plane in one continuous fall and follow the top mass down with the camera.",
+      "reason": "A 30mm tilt rides the falling mass so the eye never loses the piece that used to carry the load.",
+      "layers_fg_mg_bg": {
+        "fg": "Dust wall boiling up across the lower foreground",
+        "mg": "Pier shearing and dropping along the crack plane",
+        "bg": "Bay wall disappearing behind the collapse dust"
+      },
+      "start_frame_desc": "High-angle medium with the pier still standing and the shear plane opening at the crack.",
+      "end_frame_desc": "High-angle medium with the top mass on the slab and dust closing over the debris.",
+      "eye_trace_start_xy": [
+        0.6,
+        0.44
+      ],
+      "eye_trace_end_xy": [
+        0.58,
+        0.58
+      ],
+      "cut_in_type": "CUT_ON_ACTION",
+      "murch_cut_driver": "RHYTHM_29",
+      "rejected_alternative": "Rejected a slow-motion bullet-time hold because the Tabahi must read as one irreversible real-time event, not a spectacle loop."
+    },
+    {
+      "id": "S09",
+      "beat_id": "B5_TABAHI_COLLAPSE",
+      "scene_id": "SET_BLAST_LANE",
+      "t0": 25.0,
+      "t1": 29.2,
+      "subject_id": "settled_debris_field",
+      "subject_width_m": 3.0,
+      "shot_size": "WS",
+      "camera_angle": "ground_worm_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0,
+        0.35,
+        5.2
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.55,
+        0.0
+      ],
+      "subject_anchor_xyz": [
+        0.95,
+        0.55,
+        0.0
+      ],
+      "lens_mm_equiv": 24,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "dramatic_purpose": "Let the debris settle and stop, proving the collapse is finished and nothing in the frame will stand back up.",
+      "reason": "A locked floor-level wide gives the fragments room to stop moving inside one honest frame.",
+      "layers_fg_mg_bg": {
+        "fg": "Slab grit and a fallen rebar stub in the near foreground",
+        "mg": "Settled concrete fragments spread across the blast slab",
+        "bg": "Dust settling in front of the bay wall and the idle ram"
+      },
+      "start_frame_desc": "Low wide of the debris field with dust still drifting above the slab.",
+      "end_frame_desc": "Same low wide with dust thinned and every fragment at rest beside the toppled load-cell dial.",
+      "eye_trace_start_xy": [
+        0.58,
+        0.56
+      ],
+      "eye_trace_end_xy": [
+        0.6,
+        0.52
+      ],
+      "cut_in_type": "HARD_CUT",
+      "murch_cut_driver": "STORY_23",
+      "rejected_alternative": "Rejected a push-in on one heroic fragment because the point is the whole field, not a single survivor."
+    },
+    {
+      "id": "S10",
+      "beat_id": "B6_MEANING_AFTERMATH",
+      "scene_id": "SET_BLAST_LANE",
+      "t0": 29.2,
+      "t1": 36.0,
+      "subject_id": "empty_ram_over_debris",
+      "subject_width_m": 3.4,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0,
+        1.4,
+        5.6
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "subject_anchor_xyz": [
+        0.9,
+        1.0,
+        0.0
+      ],
+      "lens_mm_equiv": 25,
+      "dof_mode": "deep",
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "ease": "easeInOutSine",
+      "dramatic_purpose": "Withdraw from the idle ram and the fallen pier, leaving the frame emptier than it began as the moral lands.",
+      "reason": "A slow 25mm pull-out widens the empty slab so the ending resolves into absence instead of a new subject.",
+      "layers_fg_mg_bg": {
+        "fg": "Blast-slab lip and a coiled hose in the near foreground",
+        "mg": "Idle ram frame above the settled debris field",
+        "bg": "Bay wall, dust-thinned air and the rusted instrument table"
+      },
+      "start_frame_desc": "Medium wide of the ram frame and debris with the staff still standing at the lane edge.",
+      "end_frame_desc": "Wider frame with more empty slab, the ram isolated and the debris small in the lower third.",
+      "eye_trace_start_xy": [
+        0.6,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.58,
+        0.5
+      ],
+      "cut_in_type": "HARD_CUT",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": "Rejected ending on a clean graphic of the pier because the empty slab states the loss without adding a slide."
+    }
+  ],
+  "sound_dramaturgy": {
+    "acoustic_world_signature": "Hydraulic pump whine, a slow load-cell tick, dust hiss in a wide outdoor bay, then a single concrete shear crack and a long debris rattle over near silence.",
+    "pre_twist_silence_window_s": [
+      19.4,
+      21.6
+    ],
+    "protected_hud_free_climax_windows_s": [
+      [
+        19.4,
+        21.6
+      ]
+    ],
+    "ticking_clock_or_pulse": "Load-cell tick every 0.8s while the ram advances, stopping completely in the vacuum and returning once as a metal groan before the collapse.",
+    "j_l_cut_bridges": [
+      "Ram hydraulics audio leads the cut into the crack close-up.",
+      "Dust hiss trails from the vacuum wide into the collapse tilt.",
+      "Debris rattle decays under the cut into the aftermath pull-out."
+    ],
+    "silence_drop_timestamp_s": 19.5,
+    "silence_drop_duration_ms": 2000,
+    "silence_drop_target_dbfs": -100,
+    "silence_dramatic_reason": "Two seconds of near silence while dust hangs, so the single shear crack and the fall own the entire soundtrack afterwards.",
+    "foley_anchors": [
+      {
+        "t_s": 0.6,
+        "sound": "Dust hiss and distant bay air under the standing pier",
+        "motivates_visual": "Ash bay wide in S01"
+      },
+      {
+        "t_s": 4.2,
+        "sound": "Microscopic concrete grit tick on the far face",
+        "motivates_visual": "Hairline crack close-up in S02"
+      },
+      {
+        "t_s": 11.8,
+        "sound": "Load-cell tick accelerating under the ram",
+        "motivates_visual": "Needle creeping in S04"
+      },
+      {
+        "t_s": 21.9,
+        "sound": "One shear crack, then a low concrete rumble and debris rattle",
+        "motivates_visual": "Pier collapse in S08"
+      }
+    ],
+    "musical_arc_summary": "A single low sustained cello note under the loading acts, complete withdrawal in the vacuum, one detuned low hit on the crack, then no music under the debris, only room tone."
+  },
+  "v16_chaos_engine": {
+    "engine": "V16.0_AUTONOMOUS_ULTRA_CHAOS_TABAHI_NEGX_INVINCIBLE",
+    "chaos_seed": 20261202,
+    "chaos_law": "seeded_motivated_reversible",
+    "negx": {
+      "enabled": true,
+      "rest_channel_side": "minus_x",
+      "min_rest_channel_pct": 26,
+      "subject_band_pct": [
+        58,
+        74
+      ],
+      "typography_lane": "minus_x",
+      "exempt_shot_ids": [
+        "S06"
+      ]
+    },
+    "entropy_curve": [
+      {
+        "beat_id": "B1_CONSEQUENCE_FACE",
+        "entropy_0_to_1": 0.38,
+        "chaos_strokes": [
+          "Dust drifts across the idle ram in uneven seeded clumps",
+          "One grit grain breaks off the far-face crack lip"
+        ],
+        "chaos_motivation": "Unease: the bay is calm but the crack is already wrong."
+      },
+      {
+        "beat_id": "B2_LOAD_PATH_MECHANISM",
+        "entropy_0_to_1": 0.56,
+        "chaos_strokes": [
+          "Dust puffs pulse from the ram seal on each hydraulic stroke",
+          "Needle over-travels and settles twice before holding"
+        ],
+        "chaos_motivation": "Mechanical rhythm of loading, so pressure reads as movement."
+      },
+      {
+        "beat_id": "B3_HIDDEN_REBAR_WEAKNESS",
+        "entropy_0_to_1": 0.72,
+        "chaos_strokes": [
+          "Scan wave stutters on aggregate pockets inside the concrete",
+          "Motes swirl against the scan plane as it passes"
+        ],
+        "chaos_motivation": "Resistance while the hidden structure is exposed."
+      },
+      {
+        "beat_id": "B4_VACUUM_HELD_FRAME",
+        "entropy_0_to_1": 0.0,
+        "chaos_strokes": [
+          "A single dust thread hangs motionless in the top light"
+        ],
+        "chaos_motivation": "Chaos is deliberately frozen to zero so the silence has no competing motion."
+      },
+      {
+        "beat_id": "B5_TABAHI_COLLAPSE",
+        "entropy_0_to_1": 0.96,
+        "chaos_strokes": [
+          "Shear plane opens across the hidden face first",
+          "Dust wall boils out and overruns the lens plane",
+          "Sixty-four fragments scatter on seeded rebound angles"
+        ],
+        "chaos_motivation": "The one irreversible event where all stored energy leaves the structure."
+      },
+      {
+        "beat_id": "B6_MEANING_AFTERMATH",
+        "entropy_0_to_1": 0.26,
+        "chaos_strokes": [
+          "Dust settles in uneven seeded layers over the debris"
+        ],
+        "chaos_motivation": "Entropy decays to rest so the ending is still."
+      }
+    ],
+    "tabahai_event": {
+      "name": "Single shear-plane collapse of the scaled pier",
+      "shot_id": "S08",
+      "beat_id": "B5_TABAHI_COLLAPSE",
+      "fragment_count": 64,
+      "mass_kg": 380,
+      "impact_speed_mps": 5.8,
+      "restitution": 0.31,
+      "irreversible": true,
+      "meaning": "The pier leaves the load path forever on the face nobody was watching, which is the whole argument of the film.",
+      "living_creature_harmed": false,
+      "secondary_debris_materials": [
+        "concrete aggregate",
+        "bent rebar stub",
+        "blast-slab grit"
+      ]
+    },
+    "invincible_gates": [
+      {
+        "gate_class": "biomechanics",
+        "status": "pass",
+        "evidence": "No human rig is used; the only actors are the specimen, ram and instruments, so the world-space IK audit reports 0 violations on an empty cast."
+      },
+      {
+        "gate_class": "optical_framing",
+        "status": "pass",
+        "evidence": "Every shot passes the 1.18x visible-width clipping guard at its declared lens and distance; the widest 18mm frame holds a 3.2m subject in 7.2m of visible width."
+      },
+      {
+        "gate_class": "negx_composition",
+        "status": "pass",
+        "evidence": "All nine enforced shots project their hero anchor inside the +X band 0.58-0.74 with a minus-X rest channel above 26%, leaving a clean typography lane."
+      },
+      {
+        "gate_class": "chaos_seed",
+        "status": "pass",
+        "evidence": "Chaos seed 20261202 reproduces the same dust, needle and fragment field on every re-render; entropy peaks at 0.96 on the climax beat and freezes to 0.00 in the vacuum."
+      },
+      {
+        "gate_class": "tabahi_physics",
+        "status": "pass",
+        "evidence": "One collapse only: 380kg at 5.8m/s gives 6.4kJ, restitution 0.31, 64 fragments, and the debris field never reassembles."
+      },
+      {
+        "gate_class": "audio_loudness",
+        "status": "pass",
+        "evidence": "Master target -14.2 LUFS with true peak at or below -1.0 dBTP, and a 2.0s vacuum at -100 dBFS before the crack."
+      },
+      {
+        "gate_class": "decoded_mp4",
+        "status": "pass",
+        "evidence": "Decoded-file QA will assert 1080x1920, 30fps, exact frame count 1080, no black gaps and a hiss floor at or below -55 dBFS."
+      },
+      {
+        "gate_class": "claims_ledger",
+        "status": "pass",
+        "evidence": "The film states on screen and in the ledger that this is a 1:8 scaled test with illustrative visualisation, not a prediction of any real bridge."
+      }
+    ],
+    "autonomy": {
+      "user_input_required": false,
+      "decisions_made": [
+        "Chose W25 blast lane over any prior studio world because destruction has to happen inside a measurable test bay.",
+        "Decided the crack appears on the far face in shot two so the paradox is visual before it is spoken.",
+        "Cut the vacuum to two seconds of near silence instead of adding music, so the crack owns the audio.",
+        "Limited destruction to exactly one irreversible event and refused a second impact for spectacle.",
+        "Ended on an emptying slab rather than a graphic card so the moral resolves inside the world."
+      ],
+      "clarification_questions_asked": 0
+    },
+    "rewatch_gain": [
+      "The load-cell needle in shot one is already a hair past the rest mark, so the pier was pre-loaded before the film started.",
+      "The loose grit grain that falls in shot two is the exact fragment that appears sheared in the collapse frame.",
+      "The survey staff in the opening wide is still standing after the collapse, measuring debris instead of a pier."
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "purpose": "24 Distinct Cinema World, Production Design, Lighting, Lens & HUD Archetypes to eliminate single-template repetition across Top1 productions.",
+  "version": "1.1.0",
+  "purpose": "28 Distinct Cinema World, Production Design, Lighting, Lens & HUD Archetypes (V16.0 adds W25-W28: Tabahi demolition, NegX cyclorama, erosion chaos, entropic particle cathedral) to eliminate single-template repetition across Top1 productions.",
   "anti_clone_law": "Never reuse the same archetype_id, staging_topology, or palette_family in two consecutive productions on the same channel, or across more than 1 in 4 consecutive studio productions unless explicitly requested by the user.",
   "hud_philosophies": {
     "H0_PURE_CINEMA": "Zero persistent HUD badges, zero callout boxes, zero top pills. Story told 100% through diegetic camera, blocking, focus, light, and optional clean subtitles.",
@@ -466,6 +466,82 @@
       "default_hud": "H1_DOCUMENTARY_LOWER_THIRD",
       "best_for": ["historical forensic reconstructions", "myth vs reality investigations", "scientific controversy"],
       "forbidden_cliches": ["same grade on both timelines", "muddy mid-gray B&W"]
+    },
+    {
+      "id": "W25_TABAHI_DEMOLITION_TEST_RANGE",
+      "name": "Tabahi Concrete Demolition Test Range",
+      "topology": "industrial_test_bay",
+      "palette_family": "ash_concrete_rust_ochre_molten_signal",
+      "color_script": {
+        "base_hex": ["#D8D3C9", "#7C7368", "#23201C"],
+        "accent_hex": "#FF5A1F",
+        "motif_hex": "#B4884B",
+        "kelvin_key": 5600,
+        "kelvin_fill": 4200
+      },
+      "lighting_ratio": "6:1 hard horizontal blast-bay key through dust haze with cold 4200K bounce off the instrument slab",
+      "lens_package_mm": [18, 35, 85],
+      "camera_character": "chest-height rail dolly along the blast lane, hard-locked instrument wide, single 18mm wide that survives the collapse dust wall",
+      "default_hud": "H2_DIEGETIC_IN_WORLD",
+      "best_for": ["structural failure physics", "controlled demolition", "engineering safety margins", "irreversible consequence stories"],
+      "forbidden_cliches": ["weightless debris confetti", "explosion without an instrument reading", "repeating the same collapse twice"]
+    },
+    {
+      "id": "W26_NEGATIVE_SPACE_WHITE_CYCLORAMA",
+      "name": "Negative-Space High-Key White Cyclorama",
+      "topology": "minimalist_sculptural_stage",
+      "palette_family": "alabaster_paper_white_graphite_single_vermilion",
+      "color_script": {
+        "base_hex": ["#F7F5F0", "#E4E0D7", "#3A3A3C"],
+        "accent_hex": "#C8301C",
+        "motif_hex": "#8A8F98",
+        "kelvin_key": 6200,
+        "kelvin_fill": 6200
+      },
+      "lighting_ratio": "2:1 fully wrapped 6200K cyclorama glow with one 6:1 hard accent-side kick for edge definition",
+      "lens_package_mm": [40, 65, 100],
+      "camera_character": "locked and pedestal-only, hero composed onto the +X band with a deliberately empty minus-X rest channel for typography",
+      "default_hud": "H5_EDITORIAL_CHAPTER_CARDS",
+      "best_for": ["NegX negative-space essays", "single-object philosophy", "typography-led explainers", "one-metaphor films"],
+      "forbidden_cliches": ["floating pedestal turntable", "fills the whole frame with subject", "text crowd on the hero side"]
+    },
+    {
+      "id": "W27_ERODING_CLIFF_ROCKFALL_CORRIDOR",
+      "name": "Eroding Cliff Rockfall Corridor",
+      "topology": "in_situ_natural_biome",
+      "palette_family": "wet_basalt_moss_slate_signal_amber",
+      "color_script": {
+        "base_hex": ["#2B3330", "#4C5A4A", "#8D9A8B"],
+        "accent_hex": "#E8A33D",
+        "motif_hex": "#7FB3A6",
+        "kelvin_key": 4800,
+        "kelvin_fill": 7600
+      },
+      "lighting_ratio": "4:1 overcast monsoon sky key under a low basalt overhang with damp green bounce and one amber safety lamp",
+      "lens_package_mm": [21, 40, 100],
+      "camera_character": "handheld-with-mass drift along the scree corridor, one 21mm that must hold the falling rock path inside the 9:16 width",
+      "default_hud": "H1_DOCUMENTARY_LOWER_THIRD",
+      "best_for": ["geology/erosion", "landslide risk", "climate consequence", "chain-reaction physics"],
+      "forbidden_cliches": ["weightless slow-motion pebbles", "dry desert palette reuse", "earthquake without a scale reference"]
+    },
+    {
+      "id": "W28_ENTROPIC_PARTICLE_CATHEDRAL",
+      "name": "Entropic Particle Cathedral",
+      "topology": "microscopic_or_cosmic_diegetic",
+      "palette_family": "deep_indigo_dust_gold_electric_cobalt",
+      "color_script": {
+        "base_hex": ["#0A0E1C", "#1D2A44", "#C9C2AE"],
+        "accent_hex": "#3D7BFF",
+        "motif_hex": "#D9A94B",
+        "kelvin_key": 9000,
+        "kelvin_fill": 2600
+      },
+      "lighting_ratio": "10:1 single cold volumetric shaft in a dark particulate volume with one warm 2600K gold ember accent",
+      "lens_package_mm": [16, 50, 135],
+      "camera_character": "zero-gravity floating probe glide and slow probe-macro dives through particulate strata; never a straight line",
+      "default_hud": "H0_PURE_CINEMA",
+      "best_for": ["entropy/thermodynamics", "probability & chaos theory", "cosmic-scale consequence", "data-as-physics metaphors"],
+      "forbidden_cliches": ["random flicker with no seed", "sci-fi cyan wireframe grid", "particles with no collision response"]
     }
   ]
 }

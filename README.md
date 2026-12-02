@@ -45,6 +45,17 @@ Both rendered scenes are **illustrative models, not test results**: the melt dif
 
 Each pilot renders through the same compositor and harness — select it with the `pilot` query param (compositor) or `TOP1_DESI3D_PILOT=p1|e1` (render harness). Stills write to `.cache/monarch-desi-3d-explainer/`; MP4s are named `desi-3d-explainer-p1.mp4` / `desi-3d-explainer-e1.mp4`.
 
+## Studio law — V16.0 (active)
+
+`tools/director-producer-os/` now runs **V16.0 AUTONOMOUS ULTRA CHAOS · TABAHI · NEGX · INVINCIBLE**. Every new `director-plan.json` carries a `v16_chaos_engine` block and must clear `python3 tools/director-producer-os/validators/director_linter.py <plan> --require-v16`:
+
+- **Ultra Chaos** — one integer seed; the entropy curve peaks on the climax beat and freezes to zero inside the silence vacuum.
+- **Tabahi** — exactly one irreversible, physically plausible, meaningful destruction per film.
+- **NegX** — hero on the `+X` band (`0.58–0.74`), protected `−X` rest channel (`>= 26%`) for typography.
+- **Invincible** — eight gate classes, each `pass` only with concrete evidence.
+
+Doctrine: [`references/12-v16-autonomous-ultra-chaos-tabahai-negx-invincible.md`](tools/director-producer-os/references/12-v16-autonomous-ultra-chaos-tabahai-negx-invincible.md). Runtime twin: [`chaos_negx_v16_cinema_sdk.js`](tools/monarch-v6-imax-sdk/core/chaos_negx_v16_cinema_sdk.js). Worked exemplar: [`examples/04-v16-tabahi-pier-collapse-plan.json`](tools/director-producer-os/examples/04-v16-tabahi-pier-collapse-plan.json).
+
 ## Extinct Studio OS — production foundation
 
 The architecture behind every Monarch video (per the 2026-11-21 strategic review — A–Z / closed-loop): a shared, zero-dependency production substrate. It is **build source — not a published pipeline**: no publish, upload, or silent publication.

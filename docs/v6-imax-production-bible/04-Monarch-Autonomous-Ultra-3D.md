@@ -8,7 +8,7 @@ This document archives the complete architecture, research-backed DSP/biomechani
 
 ### A. Creative Producer & Film Director OS (`tools/director-producer-os/`)
 - **Catalogs & Schemas:**
-  - `catalog/world_archetypes.json` — 24 distinct physical world archetypes (`W01`–`W24`) paired with 6 HUD philosophies (`H0`–`H5`) to eliminate visual repetition across productions.
+  - `catalog/world_archetypes.json` — 28 distinct physical world archetypes (`W01`–`W28`, V16 adds `W25`–`W28`) paired with 6 HUD philosophies (`H0`–`H5`) to eliminate visual repetition across productions.
   - `catalog/production_fingerprints.json` — Historical production registry enforcing `>= 65%` structural, spatial, optical, and chromatic divergence against recent films.
   - `schemas/director-plan.schema.json` — Strict Gate 0.5 JSON schema governing story spine, Bruce Block visual intensity arc, Roger Deakins Kelvin/focal-length progression, `180°` spatial axis, `30°` cut separation, Walter Murch eye-trace continuity, and protected `0%`-HUD climax windows.
 - **Validators & Regression Suite:**

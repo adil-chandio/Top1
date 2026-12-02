@@ -349,6 +349,13 @@
             "minItems": 3,
             "maxItems": 3
           },
+          "subject_anchor_xyz": {
+            "description": "V16 NEGX: the hero's visual mass point inside the subject footprint. Must sit within subject_width_m/2 + 0.12m of look_at_xyz. Its projection drives the +X band check.",
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3
+          },
           "deliberate_axis_cross": { "type": "boolean" },
           "deliberate_jump_cut": { "type": "boolean" },
           "held_stillness_beat": { "type": "boolean" },
@@ -480,6 +487,120 @@
           "type": "array",
           "items": { "type": "string" }
         }
+      }
+    },
+
+    "v16_chaos_engine": {
+      "description": "V16.0 AUTONOMOUS ULTRA CHAOS · TABAHI · NEGX · INVINCIBLE engine block. Optional for legacy V13-V15 plans; MANDATORY for every new V16 production (`--require-v16`).",
+      "type": "object",
+      "required": [
+        "engine",
+        "chaos_seed",
+        "chaos_law",
+        "negx",
+        "entropy_curve",
+        "tabahai_event",
+        "invincible_gates",
+        "autonomy",
+        "rewatch_gain"
+      ],
+      "properties": {
+        "engine": { "const": "V16.0_AUTONOMOUS_ULTRA_CHAOS_TABAHI_NEGX_INVINCIBLE" },
+        "chaos_seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "chaos_law": { "const": "seeded_motivated_reversible" },
+        "negx": {
+          "type": "object",
+          "required": ["rest_channel_side", "min_rest_channel_pct", "subject_band_pct", "typography_lane"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "rest_channel_side": { "const": "minus_x" },
+            "min_rest_channel_pct": { "type": "number", "minimum": 24, "maximum": 60 },
+            "subject_band_pct": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "type": "number", "minimum": 45, "maximum": 90 }
+            },
+            "typography_lane": { "enum": ["minus_x", "plus_x", "centered"] },
+            "exempt_shot_ids": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "entropy_curve": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["beat_id", "entropy_0_to_1", "chaos_strokes"],
+            "properties": {
+              "beat_id": { "type": "string" },
+              "entropy_0_to_1": { "type": "number", "minimum": 0, "maximum": 1 },
+              "chaos_strokes": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 8 } },
+              "chaos_motivation": { "type": "string" }
+            }
+          }
+        },
+        "tabahai_event": {
+          "type": "object",
+          "required": [
+            "name",
+            "shot_id",
+            "beat_id",
+            "fragment_count",
+            "mass_kg",
+            "impact_speed_mps",
+            "restitution",
+            "irreversible",
+            "meaning",
+            "living_creature_harmed"
+          ],
+          "properties": {
+            "name": { "type": "string", "minLength": 5 },
+            "shot_id": { "type": "string" },
+            "beat_id": { "type": "string" },
+            "fragment_count": { "type": "integer", "minimum": 24 },
+            "mass_kg": { "type": "number", "exclusiveMinimum": 0 },
+            "impact_speed_mps": { "type": "number", "exclusiveMinimum": 0 },
+            "restitution": { "type": "number", "minimum": 0.15, "maximum": 0.55 },
+            "irreversible": { "const": true },
+            "meaning": { "type": "string", "minLength": 25 },
+            "living_creature_harmed": { "const": false },
+            "secondary_debris_materials": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "invincible_gates": {
+          "type": "array",
+          "minItems": 8,
+          "items": {
+            "type": "object",
+            "required": ["gate_class", "status", "evidence"],
+            "properties": {
+              "gate_class": {
+                "enum": [
+                  "biomechanics",
+                  "optical_framing",
+                  "negx_composition",
+                  "chaos_seed",
+                  "tabahi_physics",
+                  "audio_loudness",
+                  "decoded_mp4",
+                  "claims_ledger"
+                ]
+              },
+              "status": { "enum": ["pass", "fail", "unverified", "skipped"] },
+              "evidence": { "type": "string", "minLength": 12 }
+            }
+          }
+        },
+        "autonomy": {
+          "type": "object",
+          "required": ["user_input_required", "decisions_made"],
+          "properties": {
+            "user_input_required": { "const": false },
+            "decisions_made": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 12 } },
+            "clarification_questions_asked": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "rewatch_gain": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 15 } }
       }
     }
   }
