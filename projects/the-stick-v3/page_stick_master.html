@@ -40,11 +40,17 @@ renderer.setPixelRatio(1);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.AgXToneMapping ?? THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.28;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const SHADOW_MODE = q.get('shadows') ?? 'soft';
+renderer.shadowMap.enabled = SHADOW_MODE !== 'off';
+renderer.shadowMap.type = SHADOW_MODE === 'hard' ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 
 const camera = new THREE.PerspectiveCamera(38, W / H, 0.05, 80);
 const world = await buildStickWorld(renderer);
+if (q.get('shadowmap')) {
+  for (const sc of Object.values(world.scenes || {})) {
+    sc.traverse((o) => { if (o.isLight && o.shadow) { o.shadow.mapSize.setScalar(Number(q.get('shadowmap'))); } });
+  }
+}
 
 // a procedural studio environment so the aluminium has something to reflect
 function studioEnv() {
@@ -68,6 +74,31 @@ const env = studioEnv();
 for (const sc of Object.values(world.scenes)) sc.environment = env;
 
 const fovFromMM = (mm) => 2 * Math.atan(12 / mm) * 180 / Math.PI;
+
+// Plate statistics for the type layer, measured on a 108x192 target instead of the full gate.
+// (Reading the 1080x1920 canvas back through a 2D context cost ~5 s per shot in swiftshader.)
+const statTarget = new THREE.WebGLRenderTarget(108, 192);
+const statBuf = new Uint8Array(108 * 192 * 4);
+function samplePlateStats(scene, cam) {
+  renderer.setRenderTarget(statTarget);
+  renderer.render(scene, cam);
+  renderer.readRenderTargetPixels(statTarget, 0, 0, 108, 192, statBuf);
+  renderer.setRenderTarget(null);
+  const band = (y0, y1) => {
+    let sum = 0, n = 0, sq = 0;
+    for (let y = Math.round(y0 * 192); y < Math.round(y1 * 192); y++) {
+      for (let x = 0; x < 108; x++) {
+        const i = (y * 108 + x) * 4;
+        const l = (0.2126 * statBuf[i] + 0.7152 * statBuf[i + 1] + 0.0722 * statBuf[i + 2]) / 255;
+        sum += l; sq += l * l; n++;
+      }
+    }
+    const mean = sum / n;
+    return { mean, sd: Math.sqrt(Math.max(0, sq / n - mean * mean)) };
+  };
+  const top = band(0.10, 0.44), bottom = band(0.54, 0.90);
+  return { top, bottom, prefer: top.mean <= bottom.mean ? 'top' : 'bottom' };
+}
 
 // set dressing: off unless asked for, and reported as a number either way
 const dressParam = (q.get('dress') ?? 'none').trim();
@@ -151,14 +182,19 @@ function focusForShot(t, c) {
   return { d, mult };
 }
 
+let lastShotKey = null;
+
 window.renderMasterFrameAt = (t, frameIndex = 0) => {
   const t0 = performance.now();
   animateWorld(world, t);
+  const T = { t0: performance.now() };
   if (window.__faceDriver__) window.__faceDriver__(t);
   const c = (usePlanCam && planCamAt(t)) || cameraAt(t);
+  const shotKey = `${c.sc}:${c.mm}:${(c.pos || []).join(',')}`;
   applyCamera(c);
   const scene = world.scenes[c.sc];
 
+  T.pose = Math.round(performance.now() - T.t0);
   if (post) {
     const { d, mult } = focusForShot(t, c);
     post.setFocus(d);
@@ -171,22 +207,43 @@ window.renderMasterFrameAt = (t, frameIndex = 0) => {
     renderer.render(scene, camera);
   }
   const glMs = performance.now() - t0;
+  renderer.getContext().finish();               // submission -> completion, so the number is real
+  const tGpu = performance.now() - t0;
+  T.render = Math.round(performance.now() - T.t0);
 
   octx.fillStyle = '#05060A';
   octx.fillRect(0, 0, W, H);
   octx.drawImage(canvas, 0, 0);
+  T.blit = Math.round(performance.now() - T.t0);
 
   let typeInfo = null;
   if (useType) {
-    tc.setPlate(out);                 // the compositor reads the frame it is about to sit on
+    // Reading the plate back costs a full 1080x1920 GPU readback. Doing it every frame tripled
+    // the render time for information that only changes when the shot changes — so it is
+    // sampled once per shot and reused.
+    if (shotKey !== lastShotKey) {
+      tc.setPlateStats(samplePlateStats(scene, camera));
+      lastShotKey = shotKey;
+    }
+    T.sp = Math.round(performance.now() - T.t0);
     tctx.clearRect(0, 0, W, H);
     typeInfo = tc.draw(tctx, t);
+    T.tcd = Math.round(performance.now() - T.t0);
     octx.drawImage(typeCanvas, 0, 0);
+    T.blit2 = Math.round(performance.now() - T.t0);
   }
+  T.type = Math.round(performance.now() - T.t0);
 
+  const t1 = performance.now();
+  const data = out.toDataURL('image/jpeg', 0.94);
+  const tJpeg = performance.now() - t1;
+  const tType = typeInfo ? undefined : undefined;
   return {
-    b64: out.toDataURL('image/jpeg', 0.94).split(',')[1],
+    b64: data.split(',')[1],
     glMs: Math.round(glMs),
+    gpuMs: Math.round(tGpu),
+    jpegMs: Math.round(tJpeg),
+    breakdown: { ...T, total: Math.round(performance.now() - T.t0) },
     shot: shotIndexAt(t),
   cam: usePlanCam ? 'plan' : 'world',
   planShot: planCamAt(t)?.id || null,
@@ -195,6 +252,7 @@ window.renderMasterFrameAt = (t, frameIndex = 0) => {
   };
 };
 
+window.__TC__ = tc;
 window.__MASTER_READY__ = true;
 window.__MASTER_INFO__ = {
   laws: useLaws ? { laws: LAWS, ms: lawReport.ms, total: lawReport.total } : null,

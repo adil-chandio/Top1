@@ -65,6 +65,16 @@ const GAP_MS = 140;      // empty air after a beat leaves, before the next arriv
 
 const easeOutCubic = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
 
+// deterministic specks: Math.random() in a per-frame loop turns the chalk into crawling noise
+// in motion. Seeded per (beat, frame) so the texture is stable across a beat and different
+// between beats, which is what a real chalk surface does.
+const mulberry32 = (a) => () => {
+  a |= 0; a = (a + 0x6D2B79F5) | 0;
+  let t = Math.imul(a ^ (a >>> 15), 1 | a);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
 function words(text) { return text.split(/\s+/).filter(Boolean); }
 
 export class TypeCompositor {
@@ -83,6 +93,11 @@ export class TypeCompositor {
   // The plate decides where the type may live. Measure the two bands a title can occupy and
   // put the words in the quieter one; if the plate is busy in both, add a scrim only over the
   // type block. This is the difference between "text on a frame" and "text in a frame".
+  // stats can also arrive from the renderer's own tiny readback (see page_stick_master):
+  // drawImage on a 1080x1920 WebGL-backed canvas costs seconds in software, a 108x192
+  // render-target read costs milliseconds and carries the same two numbers.
+  setPlateStats(stats) { this.plateStats = stats; return stats; }
+
   setPlate(source) {
     const w = 108, h = 192;
     const c = document.createElement('canvas');
@@ -261,15 +276,18 @@ export class TypeCompositor {
 
       lc.globalAlpha = alpha;
       lc.fillStyle = colour;
-      // contrast guard: on a bright plate the letters get a shadow, not a bigger scrim
+      // Contrast guard WITHOUT canvas shadowBlur: a 32 px blur on a 1080x1920 canvas costs
+      // ~4.5 s per frame in software raster and it was the single slowest thing in the whole
+      // pipeline. Four offset passes of the same glyphs cost microseconds and read the same.
       if (bandMean > 0.42) {
-        lc.shadowColor = 'rgba(5,6,10,0.92)';
-        lc.shadowBlur = fit.px * 0.22;
-        lc.shadowOffsetX = 0;
-        lc.shadowOffsetY = 0;
-      } else {
-        lc.shadowColor = 'transparent';
-        lc.shadowBlur = 0;
+        const o = Math.max(2, fit.px * 0.035);
+        lc.globalAlpha = alpha * 0.55;
+        lc.fillStyle = 'rgba(5,6,10,0.85)';
+        for (const [dx, dy] of [[-o, 0], [o, 0], [0, -o], [0, o], [o * 0.7, o * 0.7], [-o * 0.7, -o * 0.7]]) {
+          lc.fillText(text, (st.align === 'center' ? W / 2 : x0) + dx, baseY + lift + dy);
+        }
+        lc.globalAlpha = alpha;
+        lc.fillStyle = colour;
       }
       const xx = st.align === 'center' ? W / 2 : x0;
       lc.fillText(text, xx, baseY + lift);
@@ -289,13 +307,14 @@ export class TypeCompositor {
     if (st.chalk > 0) {
       lc.save();
       lc.globalCompositeOperation = 'destination-out';
-      const specks = Math.round(240 * st.chalk);
+      const rng = mulberry32(Math.round(beat.tStart * 1000) + 7919);
+      const specks = Math.round(150 * st.chalk);
       for (let i = 0; i < specks; i++) {
-        const rx = x0 + Math.random() * fit.widest;
-        const ry = y - fit.px * 0.9 + Math.random() * (totalH + fit.px);
-        lc.globalAlpha = 0.05 + Math.random() * 0.18;
+        const rx = x0 + rng() * fit.widest;
+        const ry = y - fit.px * 0.9 + rng() * (totalH + fit.px);
+        lc.globalAlpha = 0.05 + rng() * 0.18;
         lc.beginPath();
-        lc.arc(rx, ry, 0.6 + Math.random() * 2.4, 0, Math.PI * 2);
+        lc.arc(rx, ry, 0.6 + rng() * 2.4, 0, Math.PI * 2);
         lc.fill();
       }
       lc.restore();
