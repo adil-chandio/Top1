@@ -220,3 +220,40 @@ most actionable number in this repository.
 | v2 | PBR maps + exposure (post pass not running) | 80.5 |
 | v3 | post pass fixed + sRGB + DOF gate | **84.8** |
 | reference | cinematic still | 99.5 |
+
+
+---
+
+## 8. V16.2d — layered set + lighting ratio closed most of the gap
+
+The reference gap said *contrast* and *entropy*, so the fix was set/lights, not grading:
+
+| Lever | Change |
+| --- | --- |
+| FG layer | 3 dark railing posts + rail + 2 sagging cables at z≈5.4 (between lens and hero, DOF-blurred) |
+| Atmospheric layer | 4 mist banks at z −5…−18, additive, 5%→2% opacity, drifting — enough to separate, not to veil |
+| Ground truth | 26 dodecahedron rubble chunks at the pier base + 5 glossy puddles (specular anchors) |
+| Lighting ratio | key 7.2 : fill 0.7 (≈10:1), hemisphere 0.20, warm rim 2.7 |
+| Highlight anchors | 2 sodium deck lamps: emissive core + additive halo + point light — this is what lifts p95 |
+| Post | S-curve mix 0.30, grain 0.032, vignette 0.34, exposure 1.32 |
+
+Measured on decoded MP4 frames:
+
+| Time | v1 | v4 | reference |
+| --- | --- | --- | --- |
+| 0.7 s | 73.3 | **94.9** | 99.5 |
+| 1.9 s (hero) | 78.7 | **93.9** | 99.5 |
+| 2.7 s (impact) | 73.2 | **91.6** | 99.5 |
+| mean | 75.1 | **93.5** | 99.5 |
+| p95 (highlights) | 0.42…0.51 | **0.57…0.68** | 0.78 |
+
+Gap to the reference fell from **24.4 → 6.0 points** in one set-dressing pass.
+
+What is still missing, in the metric's own words: **contrast 0.177 vs 0.231, entropy 4.96 vs 5.59,
+luma 0.224 vs 0.328.** Translation: the frame is still too dark on average and too empty of *varied*
+detail — that is authored set depth (more distinct layers at more distances), plus a real sky/mist
+luminance, not another shader.
+
+**Rule learned:** p95 (highlight level) is the axis a shader cannot fake. You cannot grade your way to
+highlights that do not exist in the scene — you have to put a light source, a lit face, or a bright
+surface in frame.

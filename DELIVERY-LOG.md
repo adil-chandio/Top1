@@ -12,6 +12,8 @@ phir link yahan likha jaata hai taake chat ke baad bhi mil sake.
 | 2026-12-02 | `tabahi-probe-frame-metrics.json` | Old vs new plate per frame: mean cinema-proximity 75.1 → 80.5 (hero beat 78.7 → 90.1, impact frame 73.2 → 70.5 — regressed, reported) | https://drive.google.com/file/d/1mafhzW5HfW444Jpkkp4HxXqVOlncfU2C/view |
 | 2026-12-02 | `Tabahi-Motion-Probe-V16.2-v3-postfix-DOFgate.mp4` | Post pass was defined but never routed in v2 — fixed (sRGB display transform) + DOF gated off on the impact beat. 90 frames, ABA 0, −14.2 LUFS, TP −2.8 dBTP, vacuum −180 dBFS. | https://drive.google.com/file/d/15zun6SLmKRht8bVpOBvIuZ8HSoeobkqD/view |
 | 2026-12-02 | `tabahi-probe-frame-metrics-v3.json` | Old vs v3 plate + cinematic reference still: mean 75.1 → 84.8, reference 99.5; deficits are contrast (0.152 vs 0.231) and entropy (4.55 vs 5.59) | https://drive.google.com/file/d/1sJ5z_wopAZYsJmfo0lCHPkPuIGg1JEyT/view |
+| 2026-12-02 | `Tabahi-Motion-Probe-V16.2-v4-layered-set.mp4` | Layered set (FG silhouettes/cables, mist banks, rubble, puddles), 10:1 key:fill, deck-lamp highlight anchors. 90 frames, ABA 0, −14.2 LUFS, TP −2.8 dBTP, vacuum −180 dBFS. | https://drive.google.com/file/d/1EL0HqfnTYJHlZF6J7YPTWey8AIlk-fyb/view |
+| 2026-12-02 | `tabahi-probe-frame-metrics-v4.json` | Mean cinema-proximity 75.1 → 93.5 vs reference still 99.5 (gap 24.4 → 6.0); remaining: contrast, entropy, luma | https://drive.google.com/file/d/16vDgpBzz1Crl33Y4MPIyExVzdbRj9LyW/view |
 
 Rule: a link goes here only for a file that was actually produced and (where relevant) measured.
 No placeholder links, ever.

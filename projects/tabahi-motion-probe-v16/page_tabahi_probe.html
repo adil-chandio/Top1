@@ -39,7 +39,7 @@ renderer.setPixelRatio(1);
 renderer.setSize(W, H, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.34;
+renderer.toneMappingExposure = 1.32;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -57,8 +57,8 @@ const camera = new THREE.PerspectiveCamera(26, W / H, 0.05, 200);
       side: THREE.BackSide, depthWrite: false,
       uniforms: {
         uTop: { value: new THREE.Color(0x05070f) },
-        uMid: { value: new THREE.Color(0x1b2540) },
-        uHorizon: { value: new THREE.Color(0xd97a3c) },
+        uMid: { value: new THREE.Color(0x2c3f63) },
+        uHorizon: { value: new THREE.Color(0xffb066) },
       },
       vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
       fragmentShader: `
@@ -86,14 +86,14 @@ sun.shadow.camera.top = 12; sun.shadow.camera.bottom = -12;
 sun.shadow.bias = -0.0006;
 scene.add(sun);
 
-const fill = new THREE.DirectionalLight(0x9bb8ff, 2.4);
+const fill = new THREE.DirectionalLight(0x9bb8ff, 0.7);
 fill.position.set(7, 3, 6);
 scene.add(fill);
 // warm afterglow rim from camera-right so the pier's shadow side is never dead flat
-const rim = new THREE.DirectionalLight(0xff9a5a, 1.7);
+const rim = new THREE.DirectionalLight(0xff9a5a, 2.7);
 rim.position.set(6.5, 2.2, -2.5);
 scene.add(rim);
-scene.add(new THREE.HemisphereLight(0x2a3550, 0x080a10, 0.7));
+scene.add(new THREE.HemisphereLight(0x141c2a, 0x030508, 0.20));
 
 const practical = new THREE.PointLight(0xffc078, 12, 14, 2.0);
 practical.position.set(1.6, 3.4, 1.4);
@@ -208,6 +208,85 @@ scene.add(pierB);
   scene.add(city);
 }
 
+// ---------------------------------------------------------------- FG silhouette layer (depth + contrast)
+// Nothing sells depth like something dark, close and out of focus between the lens and the hero.
+{
+  const fgMat = new THREE.MeshStandardMaterial({ color: 0x090c11, roughness: 0.78, metalness: 0.12 });
+  const fg = new THREE.Group();
+  for (let i = 0; i < 3; i++) {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.10, 2.6, 0.10), fgMat);
+    post.position.set(-1.9 + i * 1.75, 0.55, 5.4 + i * 0.25);
+    post.rotation.z = (i - 1) * 0.035;
+    fg.add(post);
+  }
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.075, 0.075), fgMat);
+  rail.position.set(0.2, 1.85, 5.45);
+  fg.add(rail);
+  // two sagging cables across the top third
+  for (let c = 0; c < 2; c++) {
+    const pts = [];
+    for (let i = 0; i <= 12; i++) {
+      const u = i / 12;
+      pts.push(new THREE.Vector3(-3.2 + u * 7.0, 3.1 - 0.45 * Math.sin(Math.PI * u) + c * 0.34, 4.6 + c * 0.5));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.014, 5, false), fgMat);
+    fg.add(tube);
+  }
+  scene.add(fg);
+}
+
+// ---------------------------------------------------------------- mist banks (atmospheric separation)
+function mistTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d');
+  const grd = g.createRadialGradient(128, 128, 8, 128, 128, 128);
+  grd.addColorStop(0.0, 'rgba(210,220,240,0.55)');
+  grd.addColorStop(0.45, 'rgba(180,196,222,0.24)');
+  grd.addColorStop(1.0, 'rgba(150,170,200,0.0)');
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const mistTex = mistTexture();
+const mists = [];
+for (let i = 0; i < 4; i++) {
+  const m = new THREE.Mesh(
+    new THREE.PlaneGeometry(16 + i * 6, 8 + i * 2),
+    new THREE.MeshBasicMaterial({ map: mistTex, transparent: true, opacity: 0.05 - i * 0.010, depthWrite: false, blending: THREE.AdditiveBlending })
+  );
+  m.position.set((i - 1.5) * 1.6, -0.4 + i * 0.55, -5 - i * 4.5);
+  mists.push(m);
+  scene.add(m);
+}
+
+// ---------------------------------------------------------------- rubble field at the pier base (entropy)
+const rubble = new THREE.Group();
+for (let i = 0; i < 26; i++) {
+  const s = 0.05 + rng() * 0.16;
+  const chunk = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), concreteDark);
+  const a = rng() * Math.PI * 2, r = 0.6 + rng() * 2.6;
+  chunk.position.set(HERO_X + Math.cos(a) * r, -2.0 + s * 0.4, 0.2 + Math.sin(a) * r * 0.8);
+  chunk.rotation.set(rng() * 3, rng() * 3, rng() * 3);
+  chunk.castShadow = chunk.receiveShadow = true;
+  rubble.add(chunk);
+}
+scene.add(rubble);
+
+// ---------------------------------------------------------------- puddles (specular anchors on the ground)
+for (let i = 0; i < 5; i++) {
+  const p = new THREE.Mesh(
+    new THREE.CircleGeometry(0.35 + rng() * 0.75, 24),
+    new THREE.MeshStandardMaterial({ color: 0x1a2430, roughness: 0.06, metalness: 0.92, transparent: true, opacity: 0.85 })
+  );
+  p.rotation.x = -Math.PI / 2;
+  p.position.set(HERO_X + (rng() - 0.5) * 5.0, -2.085, 0.2 + (rng() - 0.5) * 3.2);
+  scene.add(p);
+}
+
 // ---------------------------------------------------------------- god rays (additive volumetric proxies)
 const beams = new THREE.Group();
 for (let i = 0; i < 3; i++) {
@@ -285,6 +364,27 @@ const cloud = new THREE.Points(cloudGeo, new THREE.PointsMaterial({
 }));
 scene.add(cloud);
 
+// ---------------------------------------------------------------- deck lamps (highlight anchors)
+{
+  const lampCore = new THREE.MeshBasicMaterial({ color: 0xfff0cf });
+  for (let i = 0; i < 2; i++) {
+    const globe = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 8), lampCore);
+    globe.position.set(2.15 - i * 3.1, 4.05 - i * 0.05, 1.55);
+    scene.add(globe);
+
+    const halo = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.9, 0.9),
+      new THREE.MeshBasicMaterial({ map: mistTex, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffd7a0 })
+    );
+    halo.position.copy(globe.position);
+    scene.add(halo);
+
+    const lamp = new THREE.PointLight(0xffc078, 22, 16, 2.0);
+    lamp.position.copy(globe.position);
+    scene.add(lamp);
+  }
+}
+
 // ---------------------------------------------------------------- typography (NegX lane)
 function makeType(text, { size = 220, color = '#ffffff', weight = '900', font = 'Bebas Neue, Impact, sans-serif', tracking = 0, w = 1024, h = 320 } = {}) {
   const c = document.createElement('canvas');
@@ -338,8 +438,8 @@ const postMat = new THREE.ShaderMaterial({
   uniforms: {
     uTex: { value: rt.texture },
     uTime: { value: 0 },
-    uGrain: { value: 0.055 },
-    uVignette: { value: 0.30 },
+    uGrain: { value: 0.032 },
+    uVignette: { value: 0.34 },
     uCA: { value: 0.0016 },
     uDepth: { value: rt.depthTexture },
     uNear: { value: camera.near },
@@ -390,7 +490,7 @@ const postMat = new THREE.ShaderMaterial({
       // the render target holds tone-mapped LINEAR values (renderer.outputColorSpace only affects the
       // canvas), so the display transform has to happen here or the whole frame comes back crushed.
       col = clamp(col, 0.0, 1.0);
-      col = mix(col, col * col * (3.0 - 2.0 * col), 0.10);
+      col = mix(col, col * col * (3.0 - 2.0 * col), 0.30);
       col = pow(col, vec3(1.0 / 2.2));
       // vignette
       col *= 1.0 - uVignette * smoothstep(0.18, 0.72, r2);
@@ -497,6 +597,11 @@ function drawAt(frame) {
     titleMain.rotation.z = -st.roll * 0.2;
     titleSub.rotation.z = -st.roll * 0.12;
   }
+
+  mists.forEach((m, i) => {
+    m.position.x = (i - 1.5) * 1.6 + Math.sin(t * 0.22 + i) * 0.55;
+    m.material.opacity = (0.05 - i * 0.010) * (0.85 + 0.15 * Math.sin(t * 0.31 + i * 1.7));
+  });
 
   beams.children.forEach((b, i) => {
     b.material.opacity = (0.04 - i * 0.009) * (0.75 + 0.25 * Math.sin(t * 2.1 + i));
