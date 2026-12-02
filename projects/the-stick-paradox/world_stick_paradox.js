@@ -5,6 +5,7 @@
  * Zero-Box law: every surface carries procedural PBR canvas texture + material response.
  */
 import * as THREE from 'three';
+import { createSurfaceForge } from './surface_forge_v15.js';
 /* V15 PRESTIGE CINEMA SDK — the mandated actor/biomechanics layer (no primitive humans) */
 import {
   loadV15PrestigeDesiActor,
@@ -328,7 +329,10 @@ function buildWheelchair(THREE, metal, leatherDark) {
 /* ------------------------------------------------------------------ */
 /* World assembly                                                     */
 /* ------------------------------------------------------------------ */
+const smoothstep01 = (x, a, b) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+
 export async function createStickParadoxWorld() {
+  const forge = createSurfaceForge(THREE, { size: 512, skySize: 1024 });
   const tex = {
     cobble: cobblestoneTex(), plaster: plasterTex(), plasterClinic: plasterTex('#e8e4da', '#cfc9ba'),
     terrazzo: terrazzoTex(), galvanized: galvanizedTex(), woodDark: woodTex(true), wood: woodTex(false),
@@ -345,18 +349,19 @@ export async function createStickParadoxWorld() {
   tex.sky.wrapS = tex.sky.wrapT = THREE.ClampToEdgeWrapping;
 
   const mats = {
-    kurta: new THREE.MeshStandardMaterial({ map: tex.kurta, color: '#d9d0ba', roughness: 0.87, side: THREE.DoubleSide }),
-    shalwar: new THREE.MeshStandardMaterial({ map: tex.kurta, color: '#b3a992', roughness: 0.92, side: THREE.DoubleSide }),
-    shawl: new THREE.MeshStandardMaterial({ map: tex.shawl, color: '#6a4527', roughness: 0.82, side: THREE.DoubleSide }),
-    skin: new THREE.MeshStandardMaterial({ color: '#9c7150', roughness: 0.56, metalness: 0.0, envMapIntensity: 0.4 }),
-    beardHair: new THREE.MeshStandardMaterial({ color: '#b0aba0', roughness: 0.95, side: THREE.DoubleSide }),
-    browHair: new THREE.MeshStandardMaterial({ color: '#9f9889', roughness: 0.9 }),
-    eyeDark: new THREE.MeshStandardMaterial({ color: '#18120c', roughness: 0.18 }),
+    kurta: forge.cloth(6, 6, [241, 235, 222], [200, 193, 178]),
+    shalwar: forge.cloth(6, 6, [214, 206, 190], [172, 165, 151]),
+    shawl: forge.cloth(4, 4, [146, 96, 58], [96, 60, 38]),
+    skin: forge.skinDetail(26),
+    beardHair: forge.cloth(9, 9, [206, 202, 194], [150, 147, 141]),
+    browHair: forge.cloth(10, 10, [188, 184, 176], [138, 135, 130]),
+    eyeDark: new THREE.MeshPhysicalMaterial({ color: '#171009', roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.6 }),
     catchlight: new THREE.MeshBasicMaterial({ color: '#fff6dc' }),
-    sandal: new THREE.MeshStandardMaterial({ color: '#33241a', roughness: 0.82 }),
-    whiteCoat: new THREE.MeshStandardMaterial({ color: '#f5f5f2', roughness: 0.62 }),
-    doctorSkin: new THREE.MeshStandardMaterial({ color: '#6e4f38', roughness: 0.55 }),
+    sandal: forge.leather ? forge.leather() : forge.wood(2, 2),
+    whiteCoat: forge.cloth(5, 5, [246, 246, 243], [206, 208, 206]),
+    doctorSkin: forge.skinDetail(26),
   };
+  for (const m of Object.values(mats)) { m.envMapIntensity = m.envMapIntensity ?? 0.6; }
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#f5d9a8');
@@ -373,8 +378,7 @@ export async function createStickParadoxWorld() {
   // ========== STREET SET ==========
   const street = new THREE.Group(); street.name = 'set_street';
   {
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(26, 46),
-      new THREE.MeshStandardMaterial({ map: tex.cobble, color: '#c9c2b4', roughness: 0.9 }));
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(26, 46), forge.paving(30.0, 53.0));
     ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, 0); street.add(ground);
     // wall helper — long wall with jittered parapet silhouette
     const mkWall = (len) => {
@@ -382,29 +386,31 @@ export async function createStickParadoxWorld() {
       shape.moveTo(0, 0);
       let x = 0;
       const seg = 9;
+      // a real two-storey mohalla section: parapets near 4 m so the lane reads as a
+      // canyon (in the 9:16 frame the sky is then a slot, not a flat plate)
       for (let i = 0; i < seg; i++) {
         x += len / seg;
-        const y = 2.45 + Math.sin(i * 2.7 + len) * 0.16 + (i % 3) * 0.10;
+        const y = 3.92 + Math.sin(i * 2.7 + len) * 0.11 + (i % 3) * 0.13;
         shape.lineTo(x, y - 0.13); shape.lineTo(x, y); // stepped parapet caps
       }
       shape.lineTo(x, 0); shape.closePath();
       const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.4, bevelEnabled: false });
-      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex.plaster, color: '#f6efe0', roughness: 0.92 }));
+      const m = new THREE.Mesh(geo, forge.plaster(0.85, 0.85));
       return m;
     };
     const wallL = mkWall(26); wallL.position.set(-4.6, 0, 13); wallL.rotation.y = Math.PI / 2; street.add(wallL);
     const wallR = mkWall(26); wallR.position.set(4.6, 0, -13); wallR.rotation.y = -Math.PI / 2; street.add(wallR);
     // far-end mohalla gateway with the rising sun framed inside (Frame-0 tableau anchor)
     {
-      const endWallMat = new THREE.MeshStandardMaterial({ map: tex.plaster, color: '#e8dfc9', roughness: 0.95 });
-      const leftWing = new THREE.Mesh(new THREE.BoxGeometry(4.2, 3.12, 0.5), endWallMat);
-      leftWing.position.set(-3.6, 1.56, -13.0); street.add(leftWing);
-      const rightWing = new THREE.Mesh(new THREE.BoxGeometry(4.2, 3.36, 0.5), endWallMat);
-      rightWing.position.set(3.55, 1.68, -13.0); street.add(rightWing);
-      const lintel = new THREE.Mesh(new THREE.BoxGeometry(2.9, 1.0, 0.5), endWallMat);
-      lintel.position.set(-0.55, 2.62, -13.0); street.add(lintel);
+      const endWallMat = forge.plaster(2.6, 2.6);
+      const leftWing = new THREE.Mesh(new THREE.BoxGeometry(4.2, 4.42, 0.5), endWallMat);
+      leftWing.position.set(-3.6, 2.21, -13.0); street.add(leftWing);
+      const rightWing = new THREE.Mesh(new THREE.BoxGeometry(4.2, 4.76, 0.5), endWallMat);
+      rightWing.position.set(3.55, 2.38, -13.0); street.add(rightWing);
+      const lintel = new THREE.Mesh(new THREE.BoxGeometry(2.9, 1.15, 0.5), endWallMat);
+      lintel.position.set(-0.55, 3.62, -13.0); street.add(lintel);
       const arch = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.15, 10, 30, Math.PI), endWallMat);
-      arch.position.set(-0.55, 2.02, -12.90); street.add(arch);
+      arch.position.set(-0.55, 3.02, -12.90); street.add(arch);
       // glowing dawn void behind the arch
       const glowCv = document.createElement('canvas'); glowCv.width = 128; glowCv.height = 128;
       const g2 = glowCv.getContext('2d');
@@ -416,26 +422,93 @@ export async function createStickParadoxWorld() {
       glowPlane.position.set(-0.55, 1.42, -13.28); glowPlane.userData.noShadow = true; street.add(glowPlane);
     }
     // distant rooftop silhouettes against dawn
-    const roofMat = new THREE.MeshStandardMaterial({ color: '#2e251d', roughness: 1 });
-    for (const [x, z, w, h] of [[-3.4, -13.5, 4.2, 1.15], [1.1, -14.5, 5.4, 1.5], [5.2, -12.5, 3.4, 1.0], [-6.6, -12.2, 3.6, 0.9]]) {
+    const roofMat = new THREE.MeshStandardMaterial({ map: tex.plaster, color: '#9d8571', roughness: 1 });
+    for (const [x, z, w, h] of [[-3.4, -15.2, 4.2, 1.9], [1.1, -16.4, 5.4, 2.35], [5.9, -16.4, 3.4, 1.5], [-6.9, -16.0, 3.6, 1.3], [0.2, -20.2, 6.0, 2.4]]) {
       const roof = new THREE.Mesh(new THREE.BoxGeometry(w, h, 2.2), roofMat);
       roof.position.set(x, h / 2, z); roof.castShadow = false; street.add(roof);
+      // a parapet cap catches the first light and gives the box a built top edge
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(w + 0.12, 0.10, 2.32), roofMat);
+      cap.position.set(x, h + 0.04, z); cap.castShadow = false; street.add(cap);
       const dome = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), roofMat);
       dome.position.set(x + w * 0.2, h, z); street.add(dome);
     }
     // door + windows on right wall (glow from within = pre-dawn hearth)
     const door = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 1.95), new THREE.MeshStandardMaterial({ map: tex.wood, color: '#4d3a26', roughness: 0.75 }));
-    door.position.set(4.38, 0.975, 1.8); door.rotation.y = -Math.PI / 2; street.add(door);
+    door.position.set(4.16, 0.975, 1.8); door.rotation.y = -Math.PI / 2; street.add(door);
     const winMat = new THREE.MeshStandardMaterial({ color: '#191411', roughness: 0.4 });
     for (const [z, y] of [[-1.2, 1.55], [3.4, 1.62], [-5.6, 1.5]]) {
       const win = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.6), winMat);
-      win.position.set(4.38, y, z); win.rotation.y = -Math.PI / 2; street.add(win);
+      win.position.set(4.16, y, z); win.rotation.y = -Math.PI / 2; street.add(win);
       const bars = new THREE.Group();
       for (let b = -1; b <= 1; b++) {
         const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.6, 6), new THREE.MeshStandardMaterial({ color: '#2b241d', roughness: 0.5, metalness: 0.6 }));
-        bar.position.set(4.36, y, z + b * 0.22); bars.add(bar);
+        bar.position.set(4.14, y, z + b * 0.22); bars.add(bar);
       }
       street.add(bars);
+    }
+    // upper storey: a second row of voids and three projecting wooden balconies per
+    // side — the vertical rhythm that turns a flat wall into a lane people live in
+    {
+      const timber = new THREE.MeshStandardMaterial({ map: tex.wood, color: '#5b4028', roughness: 0.78, metalness: 0.02 });
+      const upperVoid = new THREE.MeshStandardMaterial({ color: '#3a2213', roughness: 0.7, emissive: new THREE.Color('#2a1408'), emissiveIntensity: 0.35 });
+      for (const sx of [-1, 1]) {
+        for (const z of [-7.4, -2.6, 2.4, 7.2]) {
+          const h = 0.86 + ((z * 7) % 1) * 0.1;
+          const o = new THREE.Mesh(new THREE.PlaneGeometry(0.78, h), upperVoid);
+          o.scale.set(1, 1, 1);
+          o.position.set(sx * 4.16, 3.02 + (z % 1) * 0.06, z); o.rotation.y = -sx * Math.PI / 2; street.add(o);
+          const shut = new THREE.Mesh(new THREE.BoxGeometry(0.045, h * 0.98, 0.40), timber);
+          shut.position.set(sx * 4.10, 3.02, z + 0.56); street.add(shut);
+        }
+        for (const z of [-5.0, 0.6, 5.8]) {   // balcony: a slab, a rail, two brackets
+          const slab = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.075, 1.06), timber);
+          slab.position.set(sx * 3.90, 2.42, z); slab.castShadow = true; street.add(slab);
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.44, 1.06), timber);
+          rail.position.set(sx * 4.10, 2.66, z); street.add(rail);
+          for (const dz of [-0.42, 0.42]) {
+            const br = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.055, 0.06), timber);
+            br.position.set(sx * 3.96, 2.36, z + dz); br.rotation.z = sx * 0.30; street.add(br);
+          }
+        }
+      }
+    }
+    // architecture, not noise: a stone coping along the parapet and a lime dado band
+    // at 1.1 m — the two horizontal shadow lines that make a wall read as built work.
+    {
+      const copingMat = forge.plaster(2.2, 0.6); copingMat.color.multiplyScalar(0.86);
+      const dadoMat = forge.plaster(2.2, 0.5); dadoMat.color.multiplyScalar(0.80);
+      for (const sx of [-1, 1]) {
+        // these run WITH the wall (26 m along z) and sit on the parapet cap / hug the
+        // inner face - unrotated they were a plank flying across the street
+        const coping = new THREE.Mesh(new THREE.BoxGeometry(26, 0.085, 0.52), copingMat);
+        coping.position.set(sx * 4.58, 4.04, 0); coping.rotation.y = Math.PI / 2; street.add(coping);
+        const dado = new THREE.Mesh(new THREE.BoxGeometry(25.6, 1.02, 0.05), dadoMat);
+        dado.position.set(sx * 4.35, 0.53, 0); dado.rotation.y = Math.PI / 2; street.add(dado);
+        const dadoLine = new THREE.Mesh(new THREE.BoxGeometry(25.6, 0.03, 0.075), copingMat);
+        dadoLine.position.set(sx * 4.34, 1.045, 0); dadoLine.rotation.y = Math.PI / 2; street.add(dadoLine);
+      }
+      // doorway + window reveals: the black holes were reading as missing pixels, so
+      // every opening now has a jamb, a lintel and an interior that holds a little light
+      const revealMat = forge.plaster(1.6, 1.2); revealMat.color.multiplyScalar(0.62);
+      const insideMat = new THREE.MeshStandardMaterial({ color: '#4a382a', roughness: 0.95, metalness: 0 });
+      for (const [x, z, w, hgt] of [[4.30, 1.80, 1.05, 1.95], [-4.30, -2.20, 1.24, 1.90]]) {
+        const room = new THREE.Mesh(new THREE.BoxGeometry(0.85, hgt * 0.92, w * 0.92), insideMat);
+        room.position.set(x + (x > 0 ? 0.60 : -0.60), hgt / 2 - 0.05, z); street.add(room);
+        for (const dz of [-w / 2 - 0.055, w / 2 + 0.055]) {
+          const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.15, hgt + 0.2, 0.12), revealMat);
+          jamb.position.set(x, (hgt + 0.2) / 2, z + dz); street.add(jamb);
+        }
+        const lintel = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.13, w + 0.42), revealMat);
+        lintel.position.set(x, hgt + 0.09, z); street.add(lintel);
+      }
+      // windows get wooden shutters, half open, instead of a flat black rectangle
+      const shutterMat = forge.wood(1.4, 2.2);
+      for (const [z, y] of [[-1.2, 1.55], [3.4, 1.62], [-5.6, 1.5]]) {
+        for (const s of [-1, 1]) {
+          const sh = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.6, 0.38), shutterMat);
+          sh.position.set(4.28, y, z + s * 0.21); sh.rotation.y = s * 0.42; street.add(sh);
+        }
+      }
     }
     // left wall: arched doorway shadow + small poster-free notice board
     const arch = new THREE.Mesh(new THREE.CircleGeometry(0.62, 20, 0, Math.PI), new THREE.MeshStandardMaterial({ color: '#241d16', roughness: 1 }));
@@ -480,11 +553,40 @@ export async function createStickParadoxWorld() {
     }
     // neem tree — left rear
     const neem = new THREE.Group();
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.30, 2.5, 9), new THREE.MeshStandardMaterial({ map: tex.wood, color: '#3a2c1e', roughness: 0.95 }));
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.30, 2.5, 12), forge.bark(1.4, 5));
     trunk.position.y = 1.25; neem.add(trunk);
-    for (const [ox, oy, oz, s] of [[0, 2.85, 0, 1.15], [-0.85, 2.35, 0.25, 0.8], [0.8, 2.45, -0.2, 0.85], [0.15, 3.5, 0.15, 0.75], [-0.3, 2.1, -0.5, 0.6]]) {
-      const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(s, 1), new THREE.MeshStandardMaterial({ color: '#1c281c', roughness: 1.0, flatShading: true }));
-      blob.position.set(ox, oy, oz); neem.add(blob);
+    // bare upper branches, then a canopy of alpha leaf cards: silhouette that breathes
+    const branchMat = forge.bark(1, 8);
+    for (const [bx, by, bz, sx, sy, sz, rot] of [
+      [0.05, 2.35, 0.02, 0.055, 0.9, 0.055, 0.55], [-0.10, 2.45, -0.06, 0.045, 0.8, 0.045, -0.7],
+      [0.0, 2.9, 0.0, 0.04, 0.7, 0.04, 0.2],
+    ]) {
+      const br = new THREE.Mesh(new THREE.CylinderGeometry(sx * 0.6, sx, sy, 7), branchMat);
+      br.position.set(bx, by, bz); br.rotation.z = rot; br.scale.z = sz / sx; neem.add(br);
+    }
+    const leafTex = forge.leafCard();
+    const leafMat = new THREE.MeshStandardMaterial({
+      map: leafTex, alphaMap: leafTex, transparent: true, alphaTest: 0.24, side: THREE.DoubleSide,
+      color: '#4d6142', roughness: 1.0, envMapIntensity: 0.5, depthWrite: true,
+    });
+    { let ls = 987654321;
+      const rndLeaf = () => { ls = (ls * 1664525 + 1013904223) >>> 0; return ls / 4294967296; };
+      const cards = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.55, 1.55), leafMat, 46);
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 46; i++) {
+        const a = rndLeaf() * Math.PI * 2, rr = Math.pow(rndLeaf(), 0.55) * 1.42;
+        dummy.position.set(Math.cos(a) * rr, 3.05 + rndLeaf() * 1.05 - rr * 0.16, Math.sin(a) * rr * 0.85);
+        dummy.rotation.set(rndLeaf() * 0.5 - 0.25, rndLeaf() * Math.PI, rndLeaf() * 0.4 - 0.2);
+        const sc = 0.72 + rndLeaf() * 0.62;
+        dummy.scale.setScalar(sc);
+        dummy.updateMatrix();
+        cards.setMatrixAt(i, dummy.matrix);
+      }
+      cards.instanceMatrix.needsUpdate = true;
+      cards.userData.noShadow = true;   // cards self-shadow the trunk into a black mat; the dappled
+      cards.castShadow = false;         // light comes from the shafts instead
+      cards.receiveShadow = false;
+      neem.add(cards);
     }
     neem.position.set(-3.6, 0, -7.6); street.add(neem);
     // stall canopies + goods (right side, mid-depth) for bazaar depth
@@ -738,7 +840,7 @@ export async function createStickParadoxWorld() {
      colors, garments or props are reused.                                            */
   const CAST_URL = '/projects/the-stick-paradox/assets_glb/stick_paradox_cast_v15.glb';
 
-  const PAL_ELDER = { kurta: '#ded8c8', shalwar: '#c8c3b2', shawl: '#39424f', sadri: '#31333c', buttons: '#a4823c', skin: '#9c7150' };
+  const PAL_ELDER = { kurta: '#c8bda1', shalwar: '#b9ae91', shawl: '#39424f', sadri: '#4a3a29', buttons: '#a4823c', skin: '#9c7150' };
   const PAL_DOCTOR = { kurta: '#eef0ee', shalwar: '#3b4048', shawl: null, skin: '#7d5a41' };
 
   const paint = (mesh, hex, rough, metal = 0.0) => {
@@ -770,10 +872,53 @@ export async function createStickParadoxWorld() {
     paint(m.Actor_Head, PAL_ELDER.skin, 0.55);
     paint(m.Actor_Shoes, '#2e2118', 0.80);
 
+    // ---- V15 next-level pass: the cast must be CLOTH, not a painted mannequin.
+    // The forged khadi/brass/skin materials replace the flat paints, the body shell and
+    // the shalwar get real drape (fold displacement on the bind-pose geometry, so the
+    // skinned deformation is untouched), and a pashmina is bone-parented over the
+    // shoulders. Wrapped in try/catch: a beauty pass must never break the film.
+    try {
+      const kurtaMat = forge.cloth(1.7, 1.7, [236, 230, 217], [221, 215, 201]);
+      kurtaMat.color.set(PAL_ELDER.kurta); kurtaMat.side = THREE.DoubleSide; kurtaMat.normalScale.set(0.10, 0.10);
+      const shalwarMat = forge.cloth(1.6, 1.6, [219, 212, 196], [203, 197, 182]);
+      shalwarMat.color.set(PAL_ELDER.shalwar); shalwarMat.side = THREE.DoubleSide; shalwarMat.normalScale.set(0.10, 0.10);
+      const sadriMat = forge.cloth(1.9, 1.9, [78, 60, 42], [50, 38, 27]);
+      sadriMat.color.set(PAL_ELDER.sadri); sadriMat.side = THREE.DoubleSide; sadriMat.normalScale.set(0.10, 0.10);
+      const brassMat = forge.brass(1.4, 1.4); brassMat.color.set(PAL_ELDER.buttons);
+
+      // NOTE (kept from the trial): bind-pose fold displacement and a bone-parented
+      // chadar were both tried on this shell. On a Ready Player Me torso there are not
+      // enough vertices for creases - they facet into corduroy - and a rigid drape
+      // floats off the chest. The honest look is real cloth SHADING at garment scale,
+      // so the weave stays and the geometry displacement goes.
+      m.Actor_SherwaniCoat.material = kurtaMat;
+      if (m.Actor_Shirt) m.Actor_Shirt.material = kurtaMat;
+      if (m.Actor_Trousers) m.Actor_Trousers.material = shalwarMat;
+      if (m.Actor_Waistcoat) m.Actor_Waistcoat.material = sadriMat;
+      if (m.Actor_Buttons) m.Actor_Buttons.material = brassMat;
+      // head / hands / hair / beard keep their PAINTED atlas material - swapping the
+      // material wipes the face texture and leaves a flat tan mask (seen in -n13/-n14).
+      // Only the response is nudged: matte skin, warm bounce, no plastic highlight.
+      for (const [mesh, rough] of [[m.Actor_Head, 0.62], [m.Actor_Hands, 0.60], [m.Actor_Hair, 0.9], [m.Wolf3D_Beard, 0.88]]) {
+        if (!mesh || !mesh.material) continue;
+        mesh.material.roughness = Math.max(mesh.material.roughness ?? 0.5, rough);
+        mesh.material.metalness = 0.0;
+        mesh.material.envMapIntensity = 0.5;
+        if (mesh === m.Wolf3D_Beard || mesh === m.Actor_Hair) {
+          if (mesh.material.color) mesh.material.color.multiplyScalar(mesh === m.Actor_Hair ? 0.62 : 0.74);
+        }
+        mesh.material.needsUpdate = true;
+      }
+
+    } catch (err) {
+      console.warn('[stick-paradox] cast beauty pass skipped:', err.message);
+    }
+
     // The GLB cast already arrives skinned-dressed (kurta shell, Sadri, Karakuli topi, beard).
     // NOTE: attachSkinnedCulturalGarments finds no bodyMesh in this cast (it needs a >3k-vert
     // SkinnedMesh) and would return {} — calling it also clobbers cast.garments, so we use the
-    // loader's own garment set and only re-colour it. (Follow-up: a bone-parented pashmina drape.)
+    // loader's own garment set and only re-colour it. (A bone-parented pashmina drape was
+    // tried and reverted - see the NOTE in the material block above.)
     if (elder.garments.headCapMesh) elder.garments.headCapMesh.visible = true; // Karakuli topi
 
     elder.rig.traverse((n) => { if (n.isMesh) { n.castShadow = true; n.receiveShadow = true; } });
@@ -818,16 +963,37 @@ export async function createStickParadoxWorld() {
 
   // ---- dust motes (additive)
   const moteGeo = new THREE.BufferGeometry();
-  const N = 130, pos = new Float32Array(N * 3);
-  for (let i = 0; i < N; i++) { pos[i * 3] = (rnd() - 0.5) * 7; pos[i * 3 + 1] = rnd() * 2.7 + 0.15; pos[i * 3 + 2] = (rnd() - 0.5) * 8; }
+  const N = 150, pos = new Float32Array(N * 3);
+  // dust lives in the light, not everywhere. Sampled from a GAUSSIAN around the shaft
+  // axis (three dice, not a box) so it fades out instead of ending in a hard triangle -
+  // a box-sampled column rendered as a visible wedge of additive dots.
+  const gauss = () => (rnd() + rnd() + rnd() - 1.5) * 0.82;
+  let w = 0;
+  while (w < N) {
+    const band = rnd();                                       // 0 at the arch, 1 at the man
+    const along = -11.6 + band * 10.8;
+    const spread = 0.55 + band * 1.35;
+    const lx = gauss(), ly = gauss(), lz = gauss();
+    if (Math.hypot(lx, ly) > 1.55) continue;                   // thin the tails out
+    pos[w * 3] = -1.0 + band * 0.7 + lx * spread * 1.15;
+    pos[w * 3 + 1] = 0.14 + (1.15 + band * 2.3) * (0.5 + ly * 0.5) + spread * 0.2;
+    pos[w * 3 + 2] = along + lz * spread * 0.9;
+    w++;
+  }
   moteGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const motes = new THREE.Points(moteGeo, new THREE.PointsMaterial({ map: tex.softDot, size: 0.021, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.85 }));
+  const motes = new THREE.Points(moteGeo, new THREE.PointsMaterial({ map: tex.softDot, size: 0.0062, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.22 }));
   scene.add(motes);
 
   // ---- god-ray cones (street sun)
   const rayMat = new THREE.MeshBasicMaterial({ color: '#ffd98e', transparent: true, opacity: 0.03, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
-  const ray1 = new THREE.Mesh(new THREE.ConeGeometry(0.62, 8.0, 14, 1, true), rayMat);
-  ray1.position.set(-1.15, 1.95, -7.6); ray1.rotation.set(1.18, 0.28, 0.12); ray1.userData.noShadow = true; street.add(ray1);
+  // A cone reads as a hard-edged wedge over the sky. The honest version is a SHEET of
+  // haze with a radial falloff on all four sides, so it dissolves into the air instead
+  // of drawing a triangle across the frame.
+  const hazeMat = rayMat.clone();
+  hazeMat.map = tex.softDot; hazeMat.opacity = 0.055;
+  const ray1 = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 8.6), hazeMat);
+  ray1.position.set(-1.55, 2.15, -6.6); ray1.rotation.set(-0.10, 0.52, 0.62);
+  ray1.userData.noShadow = true; street.add(ray1);
 
   // ---- sun disc
   const sun = new THREE.Mesh(new THREE.CircleGeometry(0.58, 40), new THREE.MeshBasicMaterial({ color: '#ffffff', fog: false }));
@@ -838,7 +1004,7 @@ export async function createStickParadoxWorld() {
   scene.add(street); scene.add(clinic); scene.add(workshop);
 
   // ---------- per-shot staging ----------
-  const elderAO = aoDecal(tex.aoBlob, 0, 0, 1.5, 1.15, 0.010, 0.62); street.add(elderAO);
+  const elderAO = aoDecal(tex.aoBlob, 0, 0, 1.12, 0.78, 0.009, 0.86); street.add(elderAO);
   const caneAO = aoDecal(tex.aoBlob, 0, 0, 0.42, 0.42, 0.011, 0.7); street.add(caneAO);
   const binAO = aoDecal(tex.aoBlob, 0, 0, 0.7, 0.7, 0.011, 0.7); street.add(binAO);
 
@@ -912,10 +1078,10 @@ export async function createStickParadoxWorld() {
   let handOverride = null;
 
   // Colour IS the story: B1-B3 are graded near-monochrome cold, sight arrives warm at S09.
-  const COOL = [0.93, 0.97, 1.08], WARM = [1.06, 1.0, 0.92];
+  const COOL = [0.965, 0.985, 1.045], WARM = [1.055, 1.0, 0.935];
   const GRADE = {
-    S01: [0.30, COOL], S02: [0.30, COOL], S03: [0.32, COOL], S04: [0.32, COOL], S05: [0.34, COOL],
-    S06: [0.28, COOL], S07: [0.34, COOL], S08: [0.28, COOL],
+    S01: [0.58, COOL], S02: [0.55, COOL], S03: [0.60, COOL], S04: [0.60, COOL], S05: [0.62, COOL],
+    S06: [0.54, COOL], S07: [0.62, COOL], S08: [0.52, COOL],
     S09: [0.66, WARM], S10: [1.0, WARM], S11: [1.0, WARM], S12: [1.0, WARM],
     S13: [0.82, WARM], S14: [1.0, WARM], S15: [1.0, WARM], S16: [1.0, WARM],
   };
@@ -1097,5 +1263,6 @@ export async function createStickParadoxWorld() {
     boneWorld: (cast, bone) => boneWorld(cast, bone),
     caneGripWorld: () => caneGripWorld(),
     poseTime: () => poseTime,
+    forge, skyTexture: () => forge.skyTexture(),
   };
 }

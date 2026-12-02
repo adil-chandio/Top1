@@ -73,27 +73,32 @@ const { scene, camera } = world;
 const composer = createGodV2CinemaComposer(renderer, RENDER_W, RENDER_H, { linearHdrScene: true });
 const hud = createGpuHudCompositor(renderer, RENDER_W, RENDER_H);
 
-// PMREM environment for PBR metals/leather
+// PMREM environment: the film's own dawn sky, so brass, eyes, the puddle and the
+// galvanised drum all reflect the light that is actually in the story. The old pass
+// used three's RoomEnvironment - a lit office - which is a large part of why the
+// street read as a greybox: every specular in frame was answering a ceiling light.
 const pmrem = new THREE.PMREMGenerator(renderer);
-const { RoomEnvironment } = await import('three/examples/jsm/environments/RoomEnvironment.js');
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.06).texture;
+const SKY_TEX = world.skyTexture();
+const ENV_TEX = pmrem.fromEquirectangular(SKY_TEX).texture;
+scene.environment = ENV_TEX;
+scene.environmentIntensity = 0.85;
 
 camera.aspect = RENDER_W / RENDER_H;
 camera.near = 0.06; camera.far = 140.0;
 
 /* ---------- lights (one authored rig per set; street also re-tinted per act) ---------- */
-const streetHemi = new THREE.HemisphereLight('#ffedd0', '#463a30', 0.34);
-const streetSun = new THREE.DirectionalLight('#ffdfae', 2.55);
+const streetHemi = new THREE.HemisphereLight('#a9c2ef', '#6d5136', 0.30); // cold zenith, warm bounce off the stone
+const streetSun = new THREE.DirectionalLight('#ffcf96', 3.62);
 streetSun.position.set(-8.0, 3.1, -6.8); // low dawn behind-left: backlit rim vs the framed sunrise
 streetSun.castShadow = true;
 streetSun.shadow.mapSize.set(2048, 2048);
 streetSun.shadow.camera.left = -8; streetSun.shadow.camera.right = 8;
 streetSun.shadow.camera.top = 9; streetSun.shadow.camera.bottom = -6;
 streetSun.shadow.camera.near = 1; streetSun.shadow.camera.far = 60;
-streetSun.shadow.bias = -0.0005; streetSun.shadow.radius = 2;
+streetSun.shadow.bias = -0.00035; streetSun.shadow.normalBias = 0.010; streetSun.shadow.radius = 4.2;
 streetSun.shadow.camera.updateProjectionMatrix();
-const streetFill = new THREE.DirectionalLight('#9db1d4', 0.22); streetFill.position.set(6.5, 3.6, 6.5);
-const streetBounce = new THREE.PointLight('#ffd0a0', 8, 13, 2); streetBounce.position.set(2.6, 2.3, 3.4);
+const streetFill = new THREE.DirectionalLight('#8fa9d8', 0.22); streetFill.position.set(6.5, 4.4, 6.5); // cold sky on the shadow side
+const streetBounce = new THREE.PointLight('#ffbe80', 4.0, 12, 2); streetBounce.position.set(2.6, 1.05, 3.4); // low, only a wall-bounce lift
 
 const clinicHemi = new THREE.HemisphereLight('#eef0ee', '#332e28', 0.42);
 const clinicKey = new THREE.DirectionalLight('#fff0d2', 1.55);
@@ -118,7 +123,7 @@ workshopShaft.shadow.mapSize.set(1024, 1024);
 workshopShaft.shadow.bias = -0.0004;
 
 const rig = {
-  street: { hemi: streetHemi, key: streetSun, extras: [streetFill, streetBounce], exposure: 1.00, fog: '#f2cf9a', fogNear: 15, fogFar: 46, bg: '#f5d9a8' },
+  street: { hemi: streetHemi, key: streetSun, extras: [streetFill, streetBounce], exposure: 0.955, sky: true, bgI: 0.60, fog: '#e9cfae', fogNear: 34, fogFar: 104, bg: '#f5d9a8' },
   clinic: { hemi: clinicHemi, key: clinicKey, extras: [chaiWarm, doorSpill], exposure: 1.00, fog: '#d9d6cc', fogNear: 14, fogFar: 34, bg: '#1a1815' },
   workshop: { hemi: workshopHemi, key: workshopShaft, extras: [], exposure: 0.98, fog: '#141010', fogNear: 9, fogFar: 24, bg: '#0e0c0a' },
 };
@@ -133,7 +138,10 @@ function bindRig(name) {
   if (r.key.target) scene.add(r.key.target);
   composerExposure = r.exposure;
   scene.fog = new THREE.Fog(r.fog, r.fogNear, r.fogFar);
-  scene.background = new THREE.Color(r.bg);
+  // the open street keeps the real sky (and its sun) behind the walls; the two
+  // interiors stay on a flat plate because their backgrounds are walls anyway
+  scene.background = r.sky ? SKY_TEX : new THREE.Color(r.bg);
+  scene.backgroundIntensity = r.bgI ?? 1.0;
 }
 
 const SET_OF = { S01: 'street', S02: 'street', S03: 'street', S04: 'street', S05: 'street', S06: 'clinic', S07: 'clinic', S08: 'clinic', S09: 'clinic', S10: 'street', S11: 'street', S12: 'street', S13: 'workshop', S14: 'street', S15: 'street', S16: 'street' };
@@ -316,8 +324,8 @@ function sampleThrow(t) {
    evidence card, surgical cross-section, blueprint scan wave.
    ========================================================================== */
 const godRays = [
-  createCylindricalGodRayBeam({ origin: new THREE.Vector3(-1.05, 5.15, -11.4), target: new THREE.Vector3(-0.30, 0.0, -0.75), topWidth: 0.10, bottomWidth: 1.28, color: '#ffdcab', intensity: 0.22 }),
-  createCylindricalGodRayBeam({ origin: new THREE.Vector3(2.9, 4.1, -3.1), target: new THREE.Vector3(0.7, 0.0, -0.35), topWidth: 0.10, bottomWidth: 0.78, color: '#ffeccc', intensity: 0.13 }),
+  createCylindricalGodRayBeam({ origin: new THREE.Vector3(-4.05, 3.10, -9.5), target: new THREE.Vector3(-0.30, 0.0, -0.75), topWidth: 3.05, bottomWidth: 2.55, color: '#ffd79e', intensity: 0.030 }),
+  createCylindricalGodRayBeam({ origin: new THREE.Vector3(3.5, 3.5, -7.4), target: new THREE.Vector3(1.55, 0.0, -4.4), topWidth: 0.95, bottomWidth: 1.35, color: '#ffeccc', intensity: 0.022 }),
 ];
 for (const b of godRays) { b.mesh.renderOrder = 40; scene.add(b.mesh); }
 
@@ -602,7 +610,9 @@ function render3DFrame(frame, opts = {}) {
   // ---- god-ray shafts: dawn on the crossroads only (B1 + B7 = the loop's bookends)
   const rayOn = shot.id === 'S01' || shot.id === 'S02' || shot.id === 'S15' || shot.id === 'S16';
   godRays.forEach((b, i) => {
-    b.mesh.visible = rayOn && !PLAIN;
+    // the near beam would rake straight across the wide-frame sky, so it only runs
+    // on the two shots framed down the lane (S15/S16); S01/S02 keep the far shaft alone
+    b.mesh.visible = rayOn && !PLAIN && (i === 0 || shot.id === 'S15' || shot.id === 'S16');
     if (b.mesh.visible) b.update(t, (i === 0 ? 0.30 : 0.20) * (0.75 + 0.25 * Math.sin(t * 0.5 + i)) * (shot.id === 'S16' ? 1.25 : 1.0));
   });
 
@@ -636,8 +646,8 @@ function render3DFrame(frame, opts = {}) {
   }
 
   composer.renderSingle(scene, camera, {
-    exposure: composerExposure, gtaoStrength: 0.42, bloomStrength: 0.34,
-    vignette: 0.24, grain: 0.010, chromatic: 0.0, focusDist, aperture, scopeCrop: 0.0,
+    exposure: composerExposure, gtaoStrength: 0.62, bloomStrength: 0.19,
+    vignette: 0.33, grain: 0.0135, chromatic: 0.0, focusDist, aperture, scopeCrop: 0.0,
     time: t, audioSub: audio.sub, audioTrans: audio.trans,
     motionVec: shot.move === 'static' ? [0, 0] : [0.0016 * (shot.move === 'crane_arc' ? 0.4 : 1) * rampIn, 0.0004 * rampIn],
     warmMemoryMix: shot.id === 'S13' ? 0.55 : (shot.id === 'S16' ? 0.22 * (1 - loopK) : 0.0),
