@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import VOICE_LOCK from './voice-lock-drone-car.json';
+import VOICE_LOCK from './voice-lock-drone-car.json' with { type: 'json' };
 
 // MONARCH CAM — Drone in an Accelerating Car : 8-shot director.
 export const SHOTS = VOICE_LOCK.shots;

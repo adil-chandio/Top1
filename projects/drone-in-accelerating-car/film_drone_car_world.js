@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import VOICE_LOCK from './voice-lock-drone-car.json';
+import VOICE_LOCK from './voice-lock-drone-car.json' with { type: 'json' };
 
 export const FPS = VOICE_LOCK.fps;
 export const DURATION = VOICE_LOCK.duration_s;
