@@ -570,40 +570,16 @@ def glue(x, thresh=.40, ratio=2.0):
 
 mix = glue(mix)
 mix = mix / (np.max(np.abs(mix)) + 1e-9) * .90
-
-# ---- loop close -------------------------------------------------------------
-# The last spoken word ends at 32.04 but the reel runs to 36.0. Left alone that
-# is 3.9s of dead air, which is where people swipe. Instead the tail is folded
-# back into the opening: bars 1-2 of the score come up under a long reverse
-# swell, so the reel ends sounding like it is about to start again.
-tail_start = int(VO_END + .30 * SR)
-tail_len = N - tail_start
-if tail_len > 0:
-    # the opening bed, faded up under the tail (0.5s fade so the splice is inaudible)
-    head = mix[:tail_len].copy()
-    w = np.ones(tail_len); fade = int(.5 * SR); w[:fade] = np.linspace(0, 1, fade)
-    tail_cur = mix[tail_start:]
-    mix[tail_start:] = tail_cur + head * .42 * w[:, None]
-    # a soft reverse swell that peaks exactly at the join
-    rs = int(.55 * SR)
-    a0 = max(0, tail_start - rs // 2)
-    seg = mix[a0:tail_start + rs - rs // 2]
-    ii = np.arange(len(seg))[::-1] / max(1, len(seg))
-    sw = (ii ** 2.2)[:, None]
-    mix[a0:tail_start + rs - rs // 2] = seg + .10 * sw
-# ---- final loudness + ceiling (must run after the loop fold) ----------------
 meter = pyln.Meter(SR)
 lufs = meter.integrated_loudness(mix)
 mix *= 10 ** ((-14.0 - lufs) / 20)
 pk = np.max(np.abs(mix))
-CEIL = 10 ** (-1.2 / 20)          # -1.2 dBFS, a hair under -1 dBTP after AAC
-if pk > CEIL:
-    mix *= CEIL / pk
+if pk > .885:
+    mix *= .885 / pk
 lufs2 = meter.integrated_loudness(mix)
 
-# a short fade at the very end so the loop point is clean, not a splice
-fl = int(.22 * SR)
-mix[-fl:] *= np.linspace(1, 0, fl)[:, None] ** 1.5
+fl = int(.7 * SR)
+mix[-fl:] *= np.linspace(1, 0, fl)[:, None] ** 1.7
 mix[:int(.012 * SR)] *= np.linspace(0, 1, int(.012 * SR))[:, None]
 
 sf.write(os.path.join(ROOT, 'audio/mix.wav'), mix.astype(np.float32), SR, subtype='PCM_24')
