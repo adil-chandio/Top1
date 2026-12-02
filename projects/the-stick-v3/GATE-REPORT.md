@@ -1,6 +1,6 @@
 # Gate report — the-stick-v3
 
-`projects/the-stick-v3/director-plan.json` · 2026-12-01T21:57:16+00:00 · **BLOCKED**
+`projects/the-stick-v3/director-plan.json` · 2026-12-02T08:55:24+00:00 · **BLOCKED**
 
 | Gate | Contract | Result |
 |---|---|---|

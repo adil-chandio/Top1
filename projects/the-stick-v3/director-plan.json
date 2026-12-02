@@ -215,9 +215,10 @@
     },
     {
       "t": 11.65,
-      "text": "JISNE USE CHALNA SIखAYA.",
+      "text": "JISNE USE CHALNA SIKHAYA.",
       "role": "fact",
-      "style": "micro_caps"
+      "style": "micro_caps",
+      "note": "transliterated: the display and condensed faces ship latin-only, a Devanagari half-form would render as tofu"
     },
     {
       "t": 13.95,
@@ -256,10 +257,11 @@
       "style": "micro_caps"
     },
     {
-      "t": 26.65,
+      "t": 26.95,
       "text": "ROSHNI.",
       "role": "pivot",
-      "style": "display_gold"
+      "style": "display_gold",
+      "note": "moved off the designed vacuum (26.60-26.90): the word arrives as the silence breaks"
     },
     {
       "t": 28.45,
