@@ -1,0 +1,586 @@
+{
+  "_note": "English reel. spoken tokens must join to 'say' exactly. caps = caption chunks as token index lists.",
+  "title": "People don't give advice. They give control.",
+  "duration": 36.0,
+  "lines": [
+    {
+      "say": "They'll tell you: be humble. Don't show off.",
+      "tokens": [
+        [
+          "They'll"
+        ],
+        [
+          "tell"
+        ],
+        [
+          "you:"
+        ],
+        [
+          "be"
+        ],
+        [
+          "humble."
+        ],
+        [
+          "Don't"
+        ],
+        [
+          "show"
+        ],
+        [
+          "off."
+        ]
+      ],
+      "caps": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          7
+        ]
+      ],
+      "gap_after": 0.16
+    },
+    {
+      "say": "Meanwhile... they're posting every meal, every outfit, every moment.",
+      "tokens": [
+        [
+          "Meanwhile..."
+        ],
+        [
+          "they're"
+        ],
+        [
+          "posting"
+        ],
+        [
+          "every"
+        ],
+        [
+          "meal,"
+        ],
+        [
+          "every"
+        ],
+        [
+          "outfit,"
+        ],
+        [
+          "every"
+        ],
+        [
+          "moment."
+        ]
+      ],
+      "caps": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "gap_after": 0.2,
+      "gap_before": 0.22
+    },
+    {
+      "say": "They'll tell you: money isn't everything.",
+      "tokens": [
+        [
+          "They'll"
+        ],
+        [
+          "tell"
+        ],
+        [
+          "you:"
+        ],
+        [
+          "money"
+        ],
+        [
+          "isn't"
+        ],
+        [
+          "everything."
+        ]
+      ],
+      "caps": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ]
+      ],
+      "gap_after": 0.16
+    },
+    {
+      "say": "Meanwhile... they won't even look at you if you're broke.",
+      "tokens": [
+        [
+          "Meanwhile..."
+        ],
+        [
+          "they"
+        ],
+        [
+          "won't"
+        ],
+        [
+          "even"
+        ],
+        [
+          "look"
+        ],
+        [
+          "at"
+        ],
+        [
+          "you"
+        ],
+        [
+          "if"
+        ],
+        [
+          "you're"
+        ],
+        [
+          "broke."
+        ]
+      ],
+      "caps": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8,
+          9
+        ]
+      ],
+      "gap_after": 0.2,
+      "gap_before": 0.22
+    },
+    {
+      "say": "They'll tell you: just be happy with what you have.",
+      "tokens": [
+        [
+          "They'll"
+        ],
+        [
+          "tell"
+        ],
+        [
+          "you:"
+        ],
+        [
+          "just"
+        ],
+        [
+          "be"
+        ],
+        [
+          "happy"
+        ],
+        [
+          "with"
+        ],
+        [
+          "what"
+        ],
+        [
+          "you"
+        ],
+        [
+          "have."
+        ]
+      ],
+      "caps": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "gap_after": 0.16
+    },
+    {
+      "say": "Meanwhile... they're competing for things they can't afford.",
+      "tokens": [
+        [
+          "Meanwhile..."
+        ],
+        [
+          "they're"
+        ],
+        [
+          "competing"
+        ],
+        [
+          "for"
+        ],
+        [
+          "things"
+        ],
+        [
+          "they"
+        ],
+        [
+          "can't"
+        ],
+        [
+          "afford."
+        ]
+      ],
+      "caps": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          7
+        ]
+      ],
+      "gap_after": 0.26,
+      "gap_before": 0.22
+    },
+    {
+      "say": "Remember, man... people don't give advice.",
+      "tokens": [
+        [
+          "Remember,"
+        ],
+        [
+          "man..."
+        ],
+        [
+          "people"
+        ],
+        [
+          "don't"
+        ],
+        [
+          "give"
+        ],
+        [
+          "advice."
+        ]
+      ],
+      "caps": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "gap_after": 0.1
+    },
+    {
+      "say": "They give control.",
+      "tokens": [
+        [
+          "They"
+        ],
+        [
+          "give"
+        ],
+        [
+          "control."
+        ]
+      ],
+      "caps": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "gap_after": 0.24
+    },
+    {
+      "say": "Listen to what they do. Not what they say.",
+      "tokens": [
+        [
+          "Listen"
+        ],
+        [
+          "to"
+        ],
+        [
+          "what"
+        ],
+        [
+          "they"
+        ],
+        [
+          "do."
+        ],
+        [
+          "Not"
+        ],
+        [
+          "what"
+        ],
+        [
+          "they"
+        ],
+        [
+          "say."
+        ]
+      ],
+      "caps": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ]
+      ],
+      "gap_after": 0.3
+    }
+  ],
+  "shots": [
+    {
+      "name": "hook",
+      "line": 0,
+      "tok": 0,
+      "lead": 0.0
+    },
+    {
+      "name": "say-humble",
+      "line": 0,
+      "tok": 3,
+      "lead": 0.35
+    },
+    {
+      "name": "feed",
+      "line": 1,
+      "tok": 1,
+      "lead": 0.3
+    },
+    {
+      "name": "say-money",
+      "line": 2,
+      "tok": 3,
+      "lead": 0.32
+    },
+    {
+      "name": "broke",
+      "line": 3,
+      "tok": 1,
+      "lead": 0.28
+    },
+    {
+      "name": "say-happy",
+      "line": 4,
+      "tok": 3,
+      "lead": 0.3
+    },
+    {
+      "name": "competing",
+      "line": 5,
+      "tok": 1,
+      "lead": 0.28
+    },
+    {
+      "name": "advice",
+      "line": 6,
+      "tok": 2,
+      "lead": 0.34
+    },
+    {
+      "name": "control",
+      "line": 7,
+      "tok": 0,
+      "lead": 0.14
+    },
+    {
+      "name": "do-not-say",
+      "line": 8,
+      "tok": 0,
+      "lead": 0.1
+    }
+  ],
+  "events": {
+    "start": [
+      0,
+      0,
+      0.0
+    ],
+    "humble": [
+      0,
+      3,
+      0.0
+    ],
+    "dont": [
+      0,
+      5,
+      0.0
+    ],
+    "feed_in": [
+      1,
+      1,
+      0.0
+    ],
+    "meal": [
+      1,
+      4,
+      0.0
+    ],
+    "outfit": [
+      1,
+      6,
+      0.0
+    ],
+    "moment": [
+      1,
+      8,
+      0.0
+    ],
+    "money": [
+      2,
+      3,
+      0.0
+    ],
+    "broke_in": [
+      3,
+      1,
+      0.0
+    ],
+    "look": [
+      3,
+      4,
+      0.0
+    ],
+    "broke": [
+      3,
+      9,
+      0.0
+    ],
+    "happy_in": [
+      4,
+      3,
+      0.0
+    ],
+    "have": [
+      4,
+      9,
+      0.0
+    ],
+    "compete_in": [
+      5,
+      1,
+      0.0
+    ],
+    "afford": [
+      5,
+      7,
+      0.0
+    ],
+    "remember": [
+      6,
+      0,
+      0.0
+    ],
+    "advice": [
+      6,
+      5,
+      0.0
+    ],
+    "control": [
+      7,
+      0,
+      0.0
+    ],
+    "control_hit": [
+      7,
+      2,
+      0.0
+    ],
+    "do": [
+      8,
+      4,
+      0.0
+    ],
+    "say": [
+      8,
+      8,
+      0.0
+    ],
+    "end": [
+      8,
+      8,
+      0.42
+    ]
+  }
+}
