@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>the stick — monarch master (laws + cinema post + type)</title>
+<style>html,body{margin:0;padding:0;background:#05060a;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<script type="module">
+// page_stick_master.html — the composite. Everything the director plans, in one frame:
+//   the world (stick_world.js, untouched) → the seven realism laws (engine_laws.js, flag-gated)
+//   → the camera's real optics (render_post.js: DoF, shutter blur, halation, grain, grade)
+//   → the type layer (type_compositor.js: 21 beats, placed off the eye trace).
+// The shipped page_stick.html and render_imax_ws.mjs are NOT touched; this is the new path.
+import * as THREE from 'three';
+import { buildStickWorld, W, H, cameraAt, animateWorld, shotIndexAt } from './stick_world.js';
+import { applyEngineLaws } from './engine_laws.js';
+import { CinemaPost } from './render_post.js';
+import { TypeCompositor } from './type_compositor.js';
+
+const q = new URLSearchParams(location.search);
+const FPS = 30;
+// the law set is a LIST. Passing the raw "a,b,c" string made Set() hold one bogus member,
+// so every law silently skipped and the report read total: 0 ms — which is exactly the kind
+// of thing a screenshot cannot tell you.
+const LAW_LIST = (q.get('laws') ?? 'skin,eyes,hair,face,wear,ground').split(',').map((s) => s.trim()).filter(Boolean);
+const LAWS = LAW_LIST.join(',');
+const usePost = q.get('post') !== '0';
+const useType = q.get('type') !== '0';
+const useLaws = LAW_LIST.length > 0 && LAW_LIST[0] !== 'none';
+
+const canvas = document.createElement('canvas');
+canvas.width = W; canvas.height = H;
+document.body.appendChild(canvas);
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.AgXToneMapping ?? THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.28;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const camera = new THREE.PerspectiveCamera(38, W / H, 0.05, 80);
+const world = await buildStickWorld(renderer);
+
+// a procedural studio environment so the aluminium has something to reflect
+function studioEnv() {
+  const s = new THREE.Scene();
+  s.background = new THREE.Color(0x0a0d11);
+  const box = (col, pw, w, h, pos, look) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(pw), side: THREE.DoubleSide, toneMapped: false }));
+    m.position.set(...pos); m.lookAt(new THREE.Vector3(...look)); s.add(m);
+  };
+  box(0xffb457, 3.4, 4, 2.5, [0.5, 4, 2], [0, 1, 0]);
+  box(0xffd9a8, 0.7, 3, 1.2, [-2.5, 1.1, 3], [0, 1, 0]);
+  box(0x93a7c0, 0.32, 3, 2, [-3, 2, -2], [0, 1, 0]);
+  box(0xffffff, 0.5, 2, 1, [3, 1.2, 1], [0, 1, 0]);
+  const pm = new THREE.PMREMGenerator(renderer);
+  const rt = pm.fromScene(s, 0.03, 0.1, 40);
+  pm.dispose();
+  return rt.texture;
+}
+const env = studioEnv();
+for (const sc of Object.values(world.scenes)) sc.environment = env;
+
+const fovFromMM = (mm) => 2 * Math.atan(12 / mm) * 180 / Math.PI;
+
+const lawReport = useLaws ? applyEngineLaws(world, renderer, { THREE, laws: LAW_LIST, width: W, height: H }) : { ms: {}, applied: {} };
+if (useLaws) {
+  // the eyelid driver has to run every frame or the blink is a still photograph of a blink
+  const base = lawReport.faceDriver;
+  window.__faceDriver__ = (t) => (base ? base(t) : null);
+}
+const post = usePost ? new CinemaPost(THREE, renderer, W, H, { maxCoC: 20, grain: 0.05, halation: 0.05, ca: 0.0016, sat: 0.46 }) : null;
+
+// --- the plan, for the type layer and the shot the camera is inside -------------
+const plan = await (await fetch('./director-plan.json')).json();
+const beats = plan.text_beats || [];
+const tc = new TypeCompositor({ width: W, height: H, beats });
+await tc.loadFonts();
+tc.setShots(plan.shots || []);
+
+const out = document.createElement('canvas');
+out.width = W; out.height = H;
+const octx = out.getContext('2d');
+const typeCanvas = document.createElement('canvas');
+typeCanvas.width = W; typeCanvas.height = H;
+const tctx = typeCanvas.getContext('2d');
+
+function applyCamera(c) {
+  camera.fov = fovFromMM(c.mm);
+  camera.near = c.mm >= 85 ? 0.02 : 0.05;
+  camera.far = 80;
+  camera.position.set(...c.pos);
+  camera.lookAt(new THREE.Vector3(...c.look));
+  camera.updateProjectionMatrix();
+  renderer.toneMappingExposure = c.sc === 'clinic' ? 0.72 : 1.28;
+}
+
+// Motion blur is not a slider: it is where the subject lands on screen across one open
+// shutter. Project the look point with the camera at the start and end of the 180° shutter
+// and smear along the difference.
+function shutterVector(t) {
+  const shutter = 0.5 / FPS;
+  const p = new THREE.Vector3();
+  const proj = (time) => {
+    const c = cameraAt(time);
+    const cam = new THREE.PerspectiveCamera(fovFromMM(c.mm), W / H, 0.02, 80);
+    cam.position.set(...c.pos);
+    cam.lookAt(new THREE.Vector3(...c.look));
+    cam.updateMatrixWorld(true);
+    p.set(...c.look).project(cam);
+    return { x: p.x, y: p.y };
+  };
+  const a = proj(t - shutter / 2);
+  const b = proj(t + shutter / 2);
+  const dx = (b.x - a.x) / 2, dy = (b.y - a.y) / 2;
+  const mag = Math.hypot(dx, dy);
+  const cap = 0.022;
+  if (mag < 1e-5) return { ux: 0, uy: 0, amount: 0 };
+  const k = Math.min(1, cap / mag);
+  return { ux: dx / mag, uy: dy / mag, amount: mag * k * (q.get('shutter') === '0' ? 0 : 1) };
+}
+
+function focusForShot(t, c) {
+  const d = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
+  const mode = (plan.shots || []).find((s) => t >= s.t0 && t < s.t1)?.dof_mode || 'shallow';
+  const mult = mode === 'deep' ? 0.28 : mode === 'medium' ? 0.6 : 1.0;
+  return { d, mult };
+}
+
+window.renderMasterFrameAt = (t, frameIndex = 0) => {
+  const t0 = performance.now();
+  animateWorld(world, t);
+  if (window.__faceDriver__) window.__faceDriver__(t);
+  const c = cameraAt(t);
+  applyCamera(c);
+  const scene = world.scenes[c.sc];
+
+  if (post) {
+    const { d, mult } = focusForShot(t, c);
+    post.setFocus(d);
+    post.setAperture(mult * (c.mm >= 85 ? 1.0 : c.mm >= 50 ? 0.62 : 0.34));
+    const sv = shutterVector(t);
+    post.setShutterBlur(sv.ux, sv.uy, sv.amount);
+    post.render(scene, camera, frameIndex);
+  } else {
+    renderer.setRenderTarget(null);
+    renderer.render(scene, camera);
+  }
+  const glMs = performance.now() - t0;
+
+  octx.fillStyle = '#05060A';
+  octx.fillRect(0, 0, W, H);
+  octx.drawImage(canvas, 0, 0);
+
+  let typeInfo = null;
+  if (useType) {
+    tc.setPlate(out);                 // the compositor reads the frame it is about to sit on
+    tctx.clearRect(0, 0, W, H);
+    typeInfo = tc.draw(tctx, t);
+    octx.drawImage(typeCanvas, 0, 0);
+  }
+
+  return {
+    b64: out.toDataURL('image/jpeg', 0.94).split(',')[1],
+    glMs: Math.round(glMs),
+    shot: shotIndexAt(t),
+    move: c.move, mm: c.mm, scene: c.sc,
+    type: typeInfo,
+  };
+};
+
+window.__MASTER_READY__ = true;
+window.__MASTER_INFO__ = {
+  laws: useLaws ? { laws: LAWS, ms: lawReport.ms, total: lawReport.total } : null,
+  post: usePost, type: useType,
+  type_report: tc.report(),
+  beats: plan.text_beats.length,
+  shots: (plan.shots || []).length,
+};
+</script>
+</body>
+</html>
