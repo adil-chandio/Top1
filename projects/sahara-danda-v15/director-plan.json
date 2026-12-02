@@ -1,0 +1,822 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sahara-danda-v15",
+  "channel": "monarch-edits",
+  "format": "9:16_short",
+  "fps": 30,
+  "duration_s": 42.76,
+  "producer_brief": {
+    "one_sentence_premise": "In a pitch-black void lit by one spotlight, a blind man's wooden cane is sliced open to reveal a golden thread inside, and after his sight returns and he drops the cane, his shadow becomes the people who supported him, then the frame loops back to the cane.",
+    "target_audience_persona": "South Asian Hindi-Urdu mobile Shorts viewers who value family, gratitude and emotional moral stories about people who stood by them in hard times.",
+    "core_viewer_feeling_at_end": "Quiet guilt turning into gratitude and a resolve not to discard the people who carried you through darkness, with the loop making the viewer watch it again.",
+    "central_curiosity_paradox": "If the cane guided him, protected him and never left him, why is throwing it away the first thing he does after he can finally see, and why does his shadow then turn into other people?",
+    "opening_hook_grammar": "cold_open_consequence_first",
+    "hook_lands_within_s": 1.8,
+    "seamless_loop": true,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "The story is presented as a fictional moral parable, not a documented case of a named person.",
+        "A white cane is a real mobility aid used by blind people for guidance and obstacle detection."
+      ],
+      "scientific_inferences": [
+        "Losing a long-used support object can feel like relief and loss at the same time, which is why the throw reads as betrayal rather than simple disposal."
+      ],
+      "illustrative_abstractions": [
+        "A pitch-black void stage with one spotlight is a theatrical abstraction, not a real street or hospital.",
+        "A golden thread inside the cane and a shadow turning into human silhouettes are deliberate visual metaphors for the supporters, stated in the final lines."
+      ]
+    }
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W20_STARK_CHIAROSCURO_VOID_SPOTLIGHT",
+    "staging_topology": "minimalist_sculptural_stage",
+    "primary_prop_anchor": "hand_worn_wooden_cane_with_golden_thread_core_and_crimson_wrap",
+    "palette_family": "pure_black_warm_ivory_crimson",
+    "dominant_sequence_pattern": "void_crosssection_to_shadow_walk_to_godray_first_sight_to_silence_drop_to_shadow_supporters_loop",
+    "hud_philosophy": "H0_PURE_CINEMA",
+    "why_not_previous_template": "This replaces the W24 split black-and-white street and hospital world with a single Caravaggio void stage lit by one spotlight cone, a surgical cross-section that reveals a golden thread inside the cane, a god-ray first sight, and a shadow that becomes human silhouettes, closing in a seamless loop instead of a street wide ending."
+  },
+  "dramaturgy": {
+    "narrative_mode": "surprise_reversal",
+    "beats": [
+      {
+        "beat_id": "B1_COLD_OPEN_AND_FLASHBACK",
+        "t0": 0.0,
+        "t1": 8.0,
+        "anchor_line": "Usne sab se pehle apna sahara hi phenk diya.",
+        "dominant_emotion": "Shock and curiosity as a cane floats in a black void and is sliced open to show gold inside.",
+        "intensity_0_to_100": 78,
+        "viewer_knows": "A wooden cane hides a golden thread and belongs to a man who can now see.",
+        "viewer_must_not_know_yet": "Why the cane mattered so much, and what the gold inside it means.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B2_BLIND_LIFE_CANE_AS_EYES",
+        "t0": 8.0,
+        "t1": 18.0,
+        "anchor_line": "Wahi danda jo use har jagah guide karta tha.",
+        "dominant_emotion": "Tender respect for a daily routine where tapping wood replaces sight in darkness.",
+        "intensity_0_to_100": 70,
+        "viewer_knows": "In the void the cane guides him through darkness, doorway and night.",
+        "viewer_must_not_know_yet": "Whether sight will change how he values that guidance.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B3_TREATMENT_FIRST_SIGHT",
+        "t0": 18.0,
+        "t1": 27.0,
+        "anchor_line": "Pehli baar usne duniya ko apni aankhon se dekha.",
+        "dominant_emotion": "Wonder as a golden god-ray beam replaces darkness and the bandage lifts.",
+        "intensity_0_to_100": 86,
+        "viewer_knows": "Treatment succeeded and a golden beam enters the void with his first sight.",
+        "viewer_must_not_know_yet": "What he will do first with his new sight.",
+        "visual_route": "PHYSICAL_ANALOGY"
+      },
+      {
+        "beat_id": "B4_THROW_SILENCE_CLIMAX",
+        "t0": 27.0,
+        "t1": 34.0,
+        "anchor_line": "Usne apne usi dande ko uthaya aur phenk diya.",
+        "dominant_emotion": "Sting and silence as the hand that was guided lets go of its guide in the void.",
+        "intensity_0_to_100": 98,
+        "viewer_knows": "He lifts the cane, holds it, then drops it onto the void floor in near silence.",
+        "viewer_must_not_know_yet": "That the cane was never only about wood.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B5_MORAL_REVEAL_RESOLUTION",
+        "t0": 34.0,
+        "t1": 42.76,
+        "anchor_line": "Ye baat dande ke liye nahi thi.",
+        "dominant_emotion": "Quiet remorse resolving into gratitude as his shadow becomes the people who stayed in the dark, then the loop returns to the cane.",
+        "intensity_0_to_100": 64,
+        "viewer_knows": "The cane stands for the people who supported him when he could not see.",
+        "viewer_must_not_know_yet": "Nothing further; the moral is stated plainly and the frame loops back to the opening cane.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "The golden thread inside the wooden cane",
+        "hide_shot_id": "S01",
+        "hide_method": "frame_edge_crop",
+        "reveal_shot_id": "S02",
+        "reveal_method": "camera_pull_out_scale_reveal"
+      },
+      {
+        "hidden_element": "The human silhouettes hidden inside the mans shadow",
+        "hide_shot_id": "S06",
+        "hide_method": "shallow_dof_blur",
+        "reveal_shot_id": "S11",
+        "reveal_method": "rack_focus_shift"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "Hand-worn wooden cane with golden thread core",
+        "planted_shot_id": "S01",
+        "callback_shot_id": "S12",
+        "meaning_shift": "Planted as a floating object sliced open in the void, it returns in the final loop frame as the same cane, now understood as the people who carried him."
+      },
+      {
+        "motif_name": "Golden thread glow inside the cane",
+        "planted_shot_id": "S02",
+        "callback_shot_id": "S11",
+        "meaning_shift": "Planted as a thin gold line inside wood, it returns as the warm rim light on the row of shadow supporters."
+      }
+    ]
+  },
+  "production_design": {
+    "color_script": {
+      "base_hex": [
+        "#030304",
+        "#171516",
+        "#E8DEC8"
+      ],
+      "reserved_accent_hex": "#B81D24",
+      "accent_meaning": "Crimson is reserved only for the wrap on the cane and the throw moment.",
+      "motif_hex": "#D4AF37",
+      "act_progression": "Pure black void with warm ivory spotlight for blind life, then golden god-ray at first sight, crimson edge at the throw, and warm gold resolve as the shadow becomes supporters."
+    },
+    "lighting_motivation": "One overhead theatrical spotlight cone motivates every key; blind acts use a narrow cone, sight acts use a wide golden god-ray beam from above.",
+    "bruce_block_visual_arc": {
+      "space_progression": "Tight cane close-up in the void opens to a wide void walk, then a vertical god-ray beam, then back to the same void floor for the throw and the loop return.",
+      "line_motif_progression": "Vertical cane lines dominate blind acts, vertical god-ray lines take over at first sight, then the horizontal fallen cane cuts across the floor.",
+      "shape_silhouette_code": "Thin vertical cane against a soft round human silhouette in black, then a row of human silhouettes at the moral reveal.",
+      "tone_contrast_progression": "Extreme 16 to 1 black contrast in blind acts rises to warm gold contrast at first sight, drops to near silence black at the throw, and settles to balanced gold at the end.",
+      "climax_beat_id": "B4_THROW_SILENCE_CLIMAX",
+      "climax_visual_contrast_0_to_100": 94,
+      "resolution_visual_affinity_0_to_100": 80
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "SET_VOID_STAGE",
+      "world_unit_scale": "1 unit equals 1 metre, man is 1.74 m tall",
+      "line_of_action_xz": [
+        -4.0,
+        0.0,
+        4.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Man always walks screen left to right in void shots, cane stays on his right side.",
+      "key_light_source_and_direction": "One overhead spotlight cone from above at camera centre, warm ivory key with gold rim from the right.",
+      "scale_reference_object": "1.74 m man holding a 0.95 m wooden cane under a 3 m spotlight cone"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B1_COLD_OPEN_AND_FLASHBACK",
+      "scene_id": "SET_VOID_STAGE",
+      "t0": 0.0,
+      "t1": 1.8,
+      "dramatic_purpose": "Open on the consequence first: a worn wooden cane floats in a black void under one spotlight so the viewer must ask whose support this was.",
+      "subject_id": "wooden_cane_in_void",
+      "subject_width_m": 0.95,
+      "shot_size": "CU",
+      "camera_angle": "ground_worm_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.6,
+        0.35,
+        2.2
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.25,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Stillness forces the eye to the cane and the spotlight cone before any face appears.",
+      "start_frame_desc": "Close ground framing of a worn wooden cane floating in a black void under a warm spotlight.",
+      "end_frame_desc": "Same cane and void held still, crimson wrap catching a small warm highlight.",
+      "layers_fg_mg_bg": {
+        "fg": "Dust motes in the spotlight cone in the near foreground",
+        "mg": "Worn wooden cane with crimson wrap floating in the black void",
+        "bg": "Pure black void behind the cane"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a smiling face opening in favour of the floating object that carries the question.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S02",
+      "beat_id": "B1_COLD_OPEN_AND_FLASHBACK",
+      "scene_id": "SET_VOID_STAGE",
+      "t0": 1.8,
+      "t1": 5.0,
+      "dramatic_purpose": "Slice the cane open in macro so a golden thread glows inside, proving the cane held more than wood.",
+      "subject_id": "golden_thread_in_cane",
+      "subject_width_m": 0.35,
+      "shot_size": "MACRO",
+      "camera_angle": "ground_worm_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.9,
+        0.25,
+        1.6
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.12,
+        0.0
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "shallow",
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "reason": "Slow approach narrows the distance to the cut so the gold thread can register.",
+      "start_frame_desc": "Extreme macro of a wooden cane sliced open in the void, a golden thread glowing inside.",
+      "end_frame_desc": "Closer macro with the golden thread bright and the wood grain sharp around it.",
+      "layers_fg_mg_bg": {
+        "fg": "Spotlight dust in the near foreground",
+        "mg": "Golden thread glowing inside the sliced wooden cane",
+        "bg": "Pure black void behind the cane"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected a plain cane close-up because the gold inside must be seen in the first seconds.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeOutCubic"
+    },
+    {
+      "id": "S03",
+      "beat_id": "B1_COLD_OPEN_AND_FLASHBACK",
+      "scene_id": "SET_VOID_STAGE",
+      "t0": 5.0,
+      "t1": 8.0,
+      "dramatic_purpose": "Show the blind man entering the spotlight with his cane, establishing the bond the opening just broke.",
+      "subject_id": "blind_man_enters_void",
+      "subject_width_m": 0.9,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -1.8,
+        1.4,
+        3.4
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A held medium frame lets the man and his listening posture register without camera distraction.",
+      "start_frame_desc": "Medium framing of a blind man in a dark kurta holding his cane at the edge of the spotlight.",
+      "end_frame_desc": "Same man held, his hand tightening on the cane grip as he listens.",
+      "layers_fg_mg_bg": {
+        "fg": "Spotlight edge in the near foreground",
+        "mg": "Blind man in a dark kurta holding his wooden cane",
+        "bg": "Pure black void behind him"
+      },
+      "eye_trace_start_xy": [
+        0.52,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "rhythm_10",
+      "rejected_alternative": "Rejected a wide walking shot here because the entrance itself is the bond being shown.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S04",
+      "beat_id": "B2_BLIND_LIFE_CANE_AS_EYES",
+      "scene_id": "SET_VOID_STAGE",
+      "t0": 8.0,
+      "t1": 12.0,
+      "dramatic_purpose": "Follow the man walking a full void length with the cane leading, proving the cane guides every step.",
+      "subject_id": "blind_man_walking_void",
+      "subject_width_m": 1.2,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        2.6,
+        1.5,
+        4.2
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lens_mm_equiv": 28,
+      "dof_mode": "deep",
+      "move": "tracking_follow",
+      "motivation": "FOLLOW",
+      "reason": "Tracking keeps the man centred while the void passes, matching his steady forward walk.",
+      "start_frame_desc": "Wide void framing with the man at frame left and the cane extended ahead.",
+      "end_frame_desc": "Wide framing with the man further right, cane still leading, spotlight cone following him.",
+      "layers_fg_mg_bg": {
+        "fg": "Void floor edge in the near foreground",
+        "mg": "Blind man walking with cane extended ahead",
+        "bg": "Pure black void and a faint spotlight cone behind him"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected a static wide shot because the walk must be felt as continuous guidance.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S05",
+      "beat_id": "B2_BLIND_LIFE_CANE_AS_EYES",
+      "scene_id": "SET_VOID_STAGE",
+      "t0": 12.0,
+      "t1": 15.5,
+      "dramatic_purpose": "Isolate the hand on the crimson wrap to show years of use in one close image.",
+      "subject_id": "man_hand_on_cane_wrap",
+      "subject_width_m": 0.45,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -1.2,
+        1.3,
+        2.4
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.05,
+        0.0
+      ],
+      "lens_mm_equiv": 65,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Stillness lets the worn wrap and the fingers wrapping it carry the history.",
+      "start_frame_desc": "Close framing of a hand wrapped around a crimson cane wrap in the void.",
+      "end_frame_desc": "Same hand and wrap held, fingers tightening slightly before the next step.",
+      "layers_fg_mg_bg": {
+        "fg": "Sleeve edge in the near foreground",
+        "mg": "Hand wrapped around the crimson cane wrap",
+        "bg": "Out-of-focus black void behind"
+      },
+      "eye_trace_start_xy": [
+        0.48,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a face close-up here because the hand and wrap tell the years of use.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S06",
+      "beat_id": "B2_BLIND_LIFE_CANE_AS_EYES",
+      "scene_id": "SET_VOID_STAGE",
+      "t0": 15.5,
+      "t1": 18.0,
+      "dramatic_purpose": "Hold the man alone in the dark void with only the cane beside him, closing the blind life.",
+      "subject_id": "blind_man_alone_void",
+      "subject_width_m": 1.1,
+      "shot_size": "MCU",
+      "camera_angle": "high_angle_vulnerable",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        1.4,
+        2.2,
+        3.0
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A high still frame makes the void feel vast and the man feel alone with his cane.",
+      "start_frame_desc": "Medium close-up from above of the man standing in darkness, cane upright beside him.",
+      "end_frame_desc": "Same void held, his head lowered slightly as darkness settles.",
+      "layers_fg_mg_bg": {
+        "fg": "Shadow edge in the near foreground",
+        "mg": "Man standing in darkness with cane upright",
+        "bg": "Pure black void behind him"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a bright interior shot because darkness must close the blind acts.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S07",
+      "beat_id": "B3_TREATMENT_FIRST_SIGHT",
+      "scene_id": "SET_VOID_STAGE",
+      "t0": 18.0,
+      "t1": 22.0,
+      "dramatic_purpose": "Enter the god-ray beam in gold as the bandage is about to come off, marking the change of world.",
+      "subject_id": "man_bandaged_eyes_godray",
+      "subject_width_m": 1.0,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -2.0,
+        1.45,
+        3.6
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.05,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "reason": "Approach builds anticipation toward the bandaged eyes before the reveal.",
+      "start_frame_desc": "Medium gold framing of the man standing in a god-ray beam, eyes covered by a white bandage.",
+      "end_frame_desc": "Closer medium framing with the bandage edge and gold light on his cheek.",
+      "layers_fg_mg_bg": {
+        "fg": "Beam dust in the near foreground",
+        "mg": "Man standing in a god-ray beam with bandaged eyes",
+        "bg": "Bright beam and black void behind him"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected starting in an operating room because the beam must mark the return.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeOutQuart"
+    },
+    {
+      "id": "S08",
+      "beat_id": "B3_TREATMENT_FIRST_SIGHT",
+      "scene_id": "SET_VOID_STAGE",
+      "t0": 22.0,
+      "t1": 27.0,
+      "dramatic_purpose": "Reveal first sight with a focus shift from blur to clear eyes as gold floods the frame.",
+      "subject_id": "man_first_sight_godray",
+      "subject_width_m": 1.2,
+      "shot_size": "MCU",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        1.6,
+        1.2,
+        2.8
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "shallow",
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "reason": "Pulling back gives the first sight room to breathe as gold light expands.",
+      "start_frame_desc": "Medium close-up of the man as the bandage lifts, eyes still soft in shallow focus.",
+      "end_frame_desc": "Wider medium close-up with his eyes clear, warm gold light across his face.",
+      "layers_fg_mg_bg": {
+        "fg": "Beam edge in the near foreground",
+        "mg": "Man with newly uncovered eyes facing warm gold light",
+        "bg": "Black void and gold beam behind him"
+      },
+      "eye_trace_start_xy": [
+        0.52,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "cut_in_type": "rack_focus_locked",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a fast cut to the street because the focus shift must carry the first sight.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S09",
+      "beat_id": "B4_THROW_SILENCE_CLIMAX",
+      "scene_id": "SET_VOID_STAGE",
+      "t0": 27.0,
+      "t1": 30.7,
+      "dramatic_purpose": "Hold the man with the cane over the void floor, so the throw is a choice.",
+      "subject_id": "man_holding_cane_void",
+      "subject_width_m": 1.2,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -1.7,
+        1.4,
+        3.3
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Stillness before the throw makes the decision visible instead of rushed.",
+      "start_frame_desc": "Medium framing of the man standing in the void, cane held horizontally in both hands.",
+      "end_frame_desc": "Same man held, his grip loosening as the decision settles.",
+      "layers_fg_mg_bg": {
+        "fg": "Void floor in the near foreground",
+        "mg": "Man holding the cane horizontally over the void floor",
+        "bg": "Black void behind him"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a walking throw because a held frame makes the choice deliberate.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S10",
+      "beat_id": "B4_THROW_SILENCE_CLIMAX",
+      "scene_id": "SET_VOID_STAGE",
+      "t0": 30.7,
+      "t1": 34.0,
+      "dramatic_purpose": "Drop the cane in near silence, letting the fall and the thud carry the climax without music.",
+      "subject_id": "cane_falling_void_floor",
+      "subject_width_m": 0.95,
+      "shot_size": "CU",
+      "camera_angle": "high_angle_vulnerable",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.8,
+        2.0,
+        2.6
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "lens_mm_equiv": 60,
+      "dof_mode": "medium",
+      "move": "tilt",
+      "motivation": "EXPRESSIVE",
+      "reason": "A slow tilt follows the cane down to the void floor, matching the fall with the camera.",
+      "start_frame_desc": "Close framing of the cane tipping from the hand, falling toward the void floor.",
+      "end_frame_desc": "Close framing looking down at the cane resting on the void floor.",
+      "layers_fg_mg_bg": {
+        "fg": "Void floor crossing the lower foreground",
+        "mg": "Cane falling onto the void floor",
+        "bg": "Black void below the floor edge"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.52
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a music swell here because silence must make the throw sting.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeInOutSine"
+    },
+    {
+      "id": "S11",
+      "beat_id": "B5_MORAL_REVEAL_RESOLUTION",
+      "scene_id": "SET_VOID_STAGE",
+      "t0": 34.0,
+      "t1": 38.0,
+      "dramatic_purpose": "Reveal the row of human silhouettes behind the man, so the moral lands on the supporters rather than on a face.",
+      "subject_id": "shadow_supporters_row",
+      "subject_width_m": 2.6,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        3.0,
+        1.6,
+        5.0
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lens_mm_equiv": 24,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Stillness on the row of silhouettes lets the viewer count the people who stayed.",
+      "start_frame_desc": "Wide void framing of the man with a row of human silhouettes standing behind him.",
+      "end_frame_desc": "Same wide framing held, gold rim light strengthening on the silhouettes.",
+      "layers_fg_mg_bg": {
+        "fg": "Void floor in the near foreground",
+        "mg": "Row of human silhouettes standing behind the man",
+        "bg": "Black void with a gold beam behind them"
+      },
+      "eye_trace_start_xy": [
+        0.48,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected a smiling face here because the row of silhouettes states the moral more plainly.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S12",
+      "beat_id": "B5_MORAL_REVEAL_RESOLUTION",
+      "scene_id": "SET_VOID_STAGE",
+      "t0": 38.0,
+      "t1": 42.76,
+      "dramatic_purpose": "Pull back to the same cane in the void as the opening, closing the loop so the film can play again.",
+      "subject_id": "cane_in_void_loop_return",
+      "subject_width_m": 1.15,
+      "shot_size": "WS",
+      "camera_angle": "ground_worm_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        2.8,
+        0.6,
+        4.4
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "lens_mm_equiv": 28,
+      "dof_mode": "deep",
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "reason": "Withdrawing to the opening cane frame returns the story to where it began.",
+      "start_frame_desc": "Wide low framing of the void with the wooden cane at centre under the spotlight.",
+      "end_frame_desc": "Wider void framing with the cane small in frame and the spotlight cone above it.",
+      "layers_fg_mg_bg": {
+        "fg": "Void floor stones in the near foreground",
+        "mg": "Wooden cane with golden thread in the black void",
+        "bg": "Black void and spotlight cone behind the cane"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "match_cut_shape",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected ending on a face close-up because the cane must hold the loop.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeOutCubic"
+    }
+  ],
+  "sound_dramaturgy": {
+    "acoustic_world_signature": "Tap of a wooden cane on a void floor, a low golden hum, then near-total silence before the throw.",
+    "pre_twist_silence_window_s": [
+      30.0,
+      31.0
+    ],
+    "protected_hud_free_climax_windows_s": [
+      [
+        27.0,
+        34.0
+      ]
+    ],
+    "ticking_clock_or_pulse": "Cane tap pulse at about 1.2 beats per second in the dark acts, stopping at first sight and returning as a single heartbeat thud at the throw.",
+    "j_l_cut_bridges": [
+      "Cane tap audio leads the cut from S01 void cane to S02 golden thread macro.",
+      "God-ray room tone trails from S08 first sight into S09 void return.",
+      "Silence from S10 throw trails into S11 shadow supporters."
+    ],
+    "silence_drop_timestamp_s": 31.0,
+    "silence_drop_duration_ms": 1000,
+    "silence_drop_target_dbfs": -100,
+    "silence_dramatic_reason": "One second of near silence at 31.0s after the cane leaves the hand, so the thud and the moral that follows land without music.",
+    "foley_anchors": [
+      {
+        "t_s": 0.5,
+        "sound": "Soft spotlight hum under the floating cane",
+        "motivates_visual": "Cane floating in the void in S01"
+      },
+      {
+        "t_s": 5.5,
+        "sound": "Golden thread hum rising inside the sliced cane",
+        "motivates_visual": "Macro golden thread in S02"
+      },
+      {
+        "t_s": 23.0,
+        "sound": "Warm god-ray tone rising as the bandage lifts",
+        "motivates_visual": "First sight focus shift in S08"
+      },
+      {
+        "t_s": 31.5,
+        "sound": "Single wooden thud on the void floor followed by silence",
+        "motivates_visual": "Cane falling in S10"
+      }
+    ],
+    "musical_arc_summary": "Sparse minor-key strings under the dark void acts, warm major lift at first sight, complete withdrawal at the throw, and a single soft string return for the moral reveal and loop."
+  }
+}
