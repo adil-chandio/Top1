@@ -216,8 +216,8 @@ R[s0:s1] = 0.0
 mix = np.stack([L, R], axis=1)
 mix = np.tanh(mix * 1.06) / 1.06  # soft limiter against stray transients
 
-# leave headroom: the delivery master is loudness-normalised by the studio
-# mastering step (ffmpeg two-pass loudnorm) that runs after this file.
+# Leave headroom only. Delivery loudness is set by the reproducible mastering
+# step in `master_audio.py` (two-pass ffmpeg loudnorm, linear), not guessed here.
 peak = float(np.max(np.abs(mix)))
 if peak > 0:
     mix *= 0.70 / peak

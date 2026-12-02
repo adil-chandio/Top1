@@ -26,17 +26,21 @@ designed silence, invisible loop) with original material — before scaling to
 | Film drawing (deterministic, frame-numbered) | `film_ghost.js` `drawFrame(ctx, W, H, frame)` | single entry point, no randomness |
 | Grade + finishing | V12 GOD-V2 composer (ACES, bloom, halation, grain, vignette) | `page_ghost.html` |
 | Frame render + encode | `tools/monarch-v6-imax-sdk/cli/render_imax_ws.mjs` (resumable chunks, 2 workers) | `exports/private-photos-ghost/*.mp4` |
-| Sound design (no music) | `audio_mix.py` — synthesised lamp hum, glass ticks, paper, brass, latch | `raw_mix.wav` → `master_mix.wav` |
-| Loudness master | ffmpeg `loudnorm` two-pass, linear | **−14.0 LUFS / −1.0 dBTP** |
+| Sound design (no music) | `audio_mix.py` — synthesised lamp hum, glass ticks, paper, brass, latch | `raw_mix.wav` |
+| Loudness master (reproducible) | `master_audio.py` — two-pass ffmpeg `loudnorm`, linear | **−14.0 LUFS / −1.0 dBTP** |
+| Decoded QA scorecard | `qa_scorecard.py` → `forensic_qa_sdk.verify_imax_mp4` | `exports/private-photos-ghost/qa_report.json` |
 | Editorial contract tests | `node --test film_ghost.test.mjs` | **5/5 pass** |
 
 ## Measured QA (not claimed — measured in this container)
 
-- Loop seam RGB MAE: **≈5.0 / 255** (reference-grade seam, invisible on a phone).
-- Integrated loudness: **−14.0 LUFS**; true peak **−1.0 dBTP** (reference clips at
-  +0.1/+0.3 dBTP — we deliberately do not copy that defect).
-- Designed silence: 43.0–44.0 s is **true digital zero** (measured −240 dBFS RMS),
-  which the reference does not attempt.
+- Decoded frames: **1845 / 1845 exact**, 0 decode errors, 0 black frames, **0 A→B→A flicker spikes**.
+- Loop seam RGB MAE: **5.98 / 255** (threshold 9.5; invisible on a phone).
+- Integrated loudness: **−14.0 LUFS**; true peak **−1.0 dBTP** on the master WAV,
+  **−2.8 dBTP** after the mux's AAC encode (reference clips at +0.1/+0.3 dBTP — we
+  deliberately do not copy that defect).
+- Designed silence: **43.15–43.95 s is true digital zero** (measured −240 dBFS RMS in
+  the decoded MP4), which neither reference attempts.
+- Repo test suite after this change: **106 / 106 pass**; director gate **0 errors**.
 - Caption safe area: every caption sits inside 60–1200 px of a 1920 px frame,
   above the platform chrome; longest line 44 characters.
 - Preflight contact sheet: `exports/private-photos-ghost/12Beat-QA-Sheet-V6-IMAX.jpg`.
@@ -66,9 +70,9 @@ node tools/monarch-v6-imax-sdk/cli/render_imax_ws.mjs \
   --w 1080 --h 1920 --frames 1845 \
   --build-dir /tmp/ghost_build --export-dir exports/private-photos-ghost
 
-# 3. Sound
+# 3. Sound + reproducible loudness master
 PYTHONPATH=/tmp/py python3 projects/private-photos-data-ghost-v16/audio_mix.py
-# (then the two-pass loudnorm command in this file's history)
+PYTHONPATH=/tmp/py python3 projects/private-photos-data-ghost-v16/master_audio.py
 
 # 4. Master
 node tools/monarch-v6-imax-sdk/cli/render_imax_ws.mjs \
@@ -77,7 +81,14 @@ node tools/monarch-v6-imax-sdk/cli/render_imax_ws.mjs \
   --build-dir /tmp/ghost_master --export-dir exports/private-photos-ghost \
   --audio exports/private-photos-ghost/master_mix.wav \
   --out-name Copy-Chain-Data-Ghost-V16-Proof.mp4
+
+# 5. Decoded QA scorecard (frame count, flicker, loop, LUFS, true peak, silence)
+PYTHONPATH=/tmp/py python3 projects/private-photos-data-ghost-v16/qa_scorecard.py
 ```
+
+Render is chunked and resumable: `plate_*.mp4` under `--build-dir` are kept, so a
+single changed beat re-renders only its own 175-frame chunk (~7 min) instead of the
+whole film (~47 min on 2 vCPUs).
 
 ## Next three moves (in order)
 

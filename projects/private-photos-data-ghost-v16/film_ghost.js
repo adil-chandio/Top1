@@ -261,11 +261,6 @@ function drawGallery(ctx, W, H, t) {
   ctx.scale(s, s);
   ctx.translate(-W / 2, -H * 0.44);
 
-  // status bar
-  mono(ctx, '12:41', 84, 150, 26, C.vellum, 0.72);
-  mono(ctx, '▮▮▮', W - 210, 150, 22, C.vellum, 0.5);
-  mono(ctx, '82%', W - 132, 150, 24, C.vellum, 0.5);
-
   // header
   grotesk(ctx, 'Gallery', 84, 268, 76, C.vellum, 1, 700);
   const count = t < 4.4 ? '6 photos' : '5 photos';
@@ -350,7 +345,7 @@ function drawGallery(ctx, W, H, t) {
   // trash row: 1 item, then emptying
   const trashIn = smooth(4.2, 4.6, t);
   if (trashIn > 0) {
-    const y = H * 0.630;
+    const y = H * 0.632;
     ctx.save();
     ctx.globalAlpha = trashIn * (1 - smooth(6.3, 6.8, t));
     panel(ctx, 72, y, W - 144, 104, 18, 'rgba(18,22,30,0.72)', 'rgba(236,230,216,0.18)');
@@ -361,11 +356,11 @@ function drawGallery(ctx, W, H, t) {
     if (emptied > 0.5) {
       ctx.save();
       ctx.strokeStyle = C.slate;
-      ctx.globalAlpha = 0.45 * emptied;
+      ctx.globalAlpha = ctx.globalAlpha * emptied * 0.85;
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.moveTo(96, y + 90);
-      ctx.lineTo(430, y + 34);
+      ctx.moveTo(96, y + 48);
+      ctx.lineTo(96 + 118 * emptied, y + 42);
       ctx.stroke();
       ctx.restore();
     }
@@ -376,7 +371,7 @@ function drawGallery(ctx, W, H, t) {
   const toast = smooth(6.1, 6.45, t);
   if (toast > 0) {
     const fadeToast = 1 - smooth(7.4, 8.1, t);
-    const y = H * 0.672;
+    const y = H * 0.700;
     ctx.save();
     ctx.globalAlpha = fadeToast;
     ctx.save();
@@ -892,9 +887,9 @@ const ACTS = [0.0, 11.0, 25.2, 35.8, 50.0, 61.5];
 function drawChrome(ctx, W, H, t) {
   // top rail
   mono(ctx, 'COPY CHAIN', 76, 86, 26, C.vellum, 0.72, 600);
-  mono(ctx, 'SHEET 01', W - 76, 86, 24, C.vellum, 0.42, 500);
   ctx.save();
   ctx.textAlign = 'right';
+  mono(ctx, 'SHEET 01', W - 76, 86, 24, C.vellum, 0.42, 500);
   ctx.restore();
 
   // left act ticks
