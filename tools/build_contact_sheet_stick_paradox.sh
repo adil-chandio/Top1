@@ -48,7 +48,7 @@ d = ImageDraw.Draw(sheet)
 d.rectangle([0, 0, W, M + HEADER_H - 26], fill=INK)
 d.text((M, M), "THE STICK PARADOX", font=f_title, fill=BONE)
 d.text((M, M + 88), "3D CONTACT SHEET — PROCEDURAL PLATES  ·  MONARCH V15  ·  9:16 VERTICAL SHORT", font=f_sub, fill=GOLD)
-nd = f"16 SHOTS  ·  7 BEATS  ·  46.0s @ 30fps  ·  QASBA MOHALLA DAWN · W01 ARCHETYPE  ·  H0_PURE_CINEMA  ·  lint PASSED 0 err / 0 warn (--require-prestige)  ·  anti-clone 71.75% vs 8 recent"
+nd = f"16 SHOTS  ·  7 BEATS  ·  46.0s @ 30fps  ·  QASBA MOHALLA PRE-DAWN · W01 ARCHETYPE  ·  H0_PURE_CINEMA  ·  lint 0 err / 0 warn (--require-prestige)  ·  anti-clone 71.75%  ·  look pass 2026-12-02"
 d.text((M, M + 132), nd, font=f_meta, fill=ASH)
 d.line([(M, M + HEADER_H - 26), (W - M, M + HEADER_H - 26)], fill=(72, 64, 54), width=3)
 
@@ -91,12 +91,12 @@ fy = M + HEADER_H + ROWS * CELL_H - 22 + 12
 d.line([(M, fy), (W - M, fy)], fill=(72, 64, 54), width=3)
 d.text((M, fy + 18), "ON-SCREEN SOURCE (B7 end-card):  WHO — cataract, the world's leading curable blindness   ·   Overmier & Seligman 1967 · Duhigg 2012 · Klass, Silverman & Nickman 1996",
         font=f_foot_b, fill=GOLD)
-d.text((M, fy + 58), "Every plate is a real render of the shared Three.js scene graph (projects/the-stick-paradox/world_stick_paradox.js) — canvas-baked textures, Zero-Box geometry, ACES tonemap, 1080x1920. The same world renders the video. Video deliberately NOT cut yet.",
+d.text((M, fy + 58), "Every plate is a real-time render of the shared Three.js scene graph (world_stick_paradox.js) — no AI plates: surface_forge_v15.js bakes ONE height field per material and drives map + normal + roughness off it, PMREM environment from a generated dawn equirect, GTAO / bloom / ACES at 1080x1920. The same world renders the film. Video deliberately NOT re-cut yet.",
         font=f_foot, fill=ASH)
 if missing:
-    d.text((M, fy + 100), f"PARTIAL — {16 - len(missing)}/16 plates ({', '.join(missing)} pending image generation)", font=f_foot_b, fill=(220, 120, 80))
+    d.text((M, fy + 100), f"PARTIAL — {16 - len(missing)}/16 plates ({', '.join(missing)} still pending render)", font=f_foot_b, fill=(220, 120, 80))
 else:
-    d.text((M, fy + 100), "16/16 procedural 3D plates · director-plan.json v15.0 · lint PASSED 0/0 --require-prestige · SwiftShader render 2026-12-01",
+    d.text((M, fy + 100), "16/16 procedural 3D plates · director-plan.json v15.0 · lint PASSED 0/0 --require-prestige · SwiftShader render 2026-12-02 · cast: forged khadi + painted atlas skin, 2-storey lane, 0.14 m pavers",
             font=f_foot_b, fill=(120, 200, 120))
 
 sheet.save(OUT, "JPEG", quality=92)

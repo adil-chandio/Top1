@@ -387,17 +387,22 @@ export async function createStickParadoxWorld() {
   {
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(26, 46), forge.paving(30.0, 53.0));
     ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, 0); street.add(ground);
+    // ONE profile function drives both the wall and its coping - a straight 26 m coping
+    // box can never follow the sawtooth, so it showed as a bright tab floating above
+    // every parapet that stepped down
+    const PSEG = 9, PLEN = 26;
+    const parapetTop = (i, len) => 3.92 + Math.sin(i * 2.7 + len) * 0.11 + (i % 3) * 0.13;
     // wall helper — long wall with jittered parapet silhouette
     const mkWall = (len) => {
       const shape = new THREE.Shape();
       shape.moveTo(0, 0);
       let x = 0;
-      const seg = 9;
+      const seg = PSEG;
       // a real two-storey mohalla section: parapets near 4 m so the lane reads as a
       // canyon (in the 9:16 frame the sky is then a slot, not a flat plate)
       for (let i = 0; i < seg; i++) {
         x += len / seg;
-        const y = 3.92 + Math.sin(i * 2.7 + len) * 0.11 + (i % 3) * 0.13;
+        const y = parapetTop(i, len);
         shape.lineTo(x, y - 0.13); shape.lineTo(x, y); // stepped parapet caps
       }
       shape.lineTo(x, 0); shape.closePath();
@@ -484,11 +489,23 @@ export async function createStickParadoxWorld() {
     {
       const copingMat = forge.plaster(2.2, 0.6); copingMat.color.multiplyScalar(0.86);
       const dadoMat = forge.plaster(2.2, 0.5); dadoMat.color.multiplyScalar(0.80);
+      const capRun = (mat, wall) => {
+        const g = new THREE.Group();
+        for (let i = 1; i < PSEG; i++) {        // segment 0 rakes up from the ground behind camera
+          const x0 = i * PLEN / PSEG, x1 = (i + 1) * PLEN / PSEG;
+          const y0 = parapetTop(i - 1, PLEN), y1 = parapetTop(i, PLEN) - 0.13;
+          const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy);
+          const b = new THREE.Mesh(new THREE.BoxGeometry(L + 0.03, 0.09, 0.54), mat);
+          b.position.set((x0 + x1) / 2, (y0 + y1) / 2 + 0.028, 0.2);
+          b.rotation.z = Math.atan2(dy, dx);
+          g.add(b);
+        }
+        g.position.copy(wall.position); g.rotation.y = wall.rotation.y;   // into the wall's frame
+        street.add(g);
+        return g;
+      };
+      capRun(copingMat, wallL); capRun(copingMat, wallR);
       for (const sx of [-1, 1]) {
-        // these run WITH the wall (26 m along z) and sit on the parapet cap / hug the
-        // inner face - unrotated they were a plank flying across the street
-        const coping = new THREE.Mesh(new THREE.BoxGeometry(26, 0.085, 0.52), copingMat);
-        coping.position.set(sx * 4.58, 4.04, 0); coping.rotation.y = Math.PI / 2; street.add(coping);
         const dado = new THREE.Mesh(new THREE.BoxGeometry(25.6, 1.02, 0.05), dadoMat);
         dado.position.set(sx * 4.35, 0.53, 0); dado.rotation.y = Math.PI / 2; street.add(dado);
         const dadoLine = new THREE.Mesh(new THREE.BoxGeometry(25.6, 0.03, 0.075), copingMat);
@@ -630,10 +647,16 @@ export async function createStickParadoxWorld() {
   // ========== CLINIC SET ==========
   const clinic = new THREE.Group(); clinic.name = 'set_clinic';
   {
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 9.6),
-      new THREE.MeshStandardMaterial({ map: tex.terrazzo, color: '#cfccc2', roughness: 0.32, metalness: 0.06, envMapIntensity: 0.7 }));
-    floor.rotation.x = -Math.PI / 2; clinic.add(floor);
-    const wallMat = new THREE.MeshStandardMaterial({ map: tex.plasterClinic, color: '#ece8dd', roughness: 0.9 });
+    // polished terrazzo with REAL chip scale. tex.terrazzo tiled 3x across 7.4 m made the
+    // aggregate the size of dinner plates - a speckle field that read as snow in S08.
+    const floorMat = forge.terrazzo(17, 22);
+    floorMat.color.set('#d9d5ca'); floorMat.envMapIntensity = 0.8;
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 9.6), floorMat);
+    floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; clinic.add(floor);
+    // one tile per wall height so the trowel arcs and the crack read as a plastered room,
+    // not as scribbles on a pink card
+    const wallMat = forge.plaster(4.6, 1.8, [240, 238, 232]);
+    wallMat.roughness = 0.95; wallMat.envMapIntensity = 0.4; wallMat.normalScale.set(0.3, 0.3);
     const back = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 2.95), wallMat); back.position.set(0, 1.475, -3.6); clinic.add(back);
     const left = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 2.95), wallMat); left.rotation.y = Math.PI / 2; left.position.set(-3.7, 1.475, 0); clinic.add(left);
     const right = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 2.95), wallMat); right.rotation.y = -Math.PI / 2; right.position.set(3.7, 1.475, 0); clinic.add(right);
@@ -666,7 +689,10 @@ export async function createStickParadoxWorld() {
     corridor.position.set(-2.2, 1.18, -3.58); corridor.userData.noShadow = true; clinic.add(corridor);
     // steel desk + modesty panel
     const steel = new THREE.MeshStandardMaterial({ color: '#8f959b', roughness: 0.3, metalness: 0.9, envMapIntensity: 1.1 });
-    const deskTop = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.055, 0.8), steel); deskTop.position.set(0.15, 0.755, -1.35); clinic.add(deskTop);
+    // a mirrored desk top reflected the whole warm room and turned the consulting
+    // table purple; clinic furniture is pale laminate over steel edging
+    const laminate = new THREE.MeshStandardMaterial({ color: '#c9ccc6', roughness: 0.42, metalness: 0.12, envMapIntensity: 0.5 });
+    const deskTop = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.055, 0.8), laminate); deskTop.position.set(0.15, 0.755, -1.35); clinic.add(deskTop);
     for (const [dx, dz] of [[-0.72, -0.28], [0.72, -0.28], [-0.72, 0.28], [0.72, 0.28]]) {
       const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.73, 10), steel);
       leg.position.set(0.15 + dx, 0.365, -1.35 + dz); clinic.add(leg);
