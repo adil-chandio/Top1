@@ -1,0 +1,889 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "private-photos-data-ghost-v16",
+  "channel": "monarch-edits",
+  "format": "9:16_short",
+  "fps": 30,
+  "duration_s": 61.5,
+  "producer_brief": {
+    "one_sentence_premise": "A deleted phone photo that still shows in your gallery is not one file but a chain of secret copies, and the phone keeps them because instant undo is worth more than instant privacy.",
+    "topic_summary": "Why a deleted Android or iPhone photo can reappear months later inside WhatsApp, a cloud backup, a thumbnail cache, a recovery file and a second account, and which copy the owner can honestly control.",
+    "target_audience_persona": "Urdu speaking Android phone owners aged 18 to 34 who resell, repair or share phones and believe the bin is the end of a file.",
+    "core_dramatic_question": "You delete the photo, you empty the bin, and the picture is back in your gallery. If the file is gone, what is still holding it?",
+    "core_viewer_feeling_at_end": "Sober relief: the copy chain is now visible, so deleting can finally become a checklist instead of a wish.",
+    "central_curiosity_paradox": "The gallery shows one tile while the same pixels quietly live as several independent copies with different owners.",
+    "audience_takeaway": "The bin empties a reference, not every copy; the honest delete is a named copy chain the owner has actually walked.",
+    "opening_hook_grammar": "in_medias_res_action",
+    "hook_lands_within_s": 1.8,
+    "seamless_loop": true,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "Android scoped storage moves a deleted image into a trash location that still occupies device space until it is emptied or expires.",
+        "Gallery apps keep a thumbnail cache, so a recently deleted image can still render as a blurred or low resolution tile.",
+        "Messaging apps and cloud photo services store their own independent uploaded copy of media shared to them.",
+        "Factory reset and resale guides warn that a normal delete is not a verified wipe, which is why they recommend encryption and verification steps instead of a bin empty."
+      ],
+      "scientific_inferences": [
+        "Deleting a gallery entry removes a reference plus the primary file, while derivative copies keep separate lifecycles and separate delete paths.",
+        "Recoverable remnants on flash storage are probabilistic rather than guaranteed, so honest advice is prevention and verification, not a promise of resurrection."
+      ],
+      "illustrative_abstractions": [
+        "The five copy chain diagram is an explanatory model with five labelled lanes, not a byte map of one real phone.",
+        "The locked vault door at the end is a metaphor for verified copy elimination, not a claim that one button wipes them all."
+      ]
+    }
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W18_ARCHITECTURAL_BLUEPRINT_CUTAWAY",
+    "staging_topology": "minimalist_sculptural_stage",
+    "primary_prop_anchor": "sliced_offline_smartphone_hull_with_five_labelled_copy_lanes",
+    "palette_family": "drafting_navy_vellum_brass_coral",
+    "dominant_sequence_pattern": "cold_copy_survival_paradox_then_xray_slice_then_closed_copy_lanes",
+    "hud_philosophy": "H3_FORENSIC_BLUEPRINT",
+    "why_not_previous_template": "The previous episode was a warm rain-lit desi rooftop courtyard drama with an elder actor in H0 pure cinema; this proof is a cold navy drafting vellum phone-hull cutaway with no characters, where every claim is carried by a labelled copy lane instead of a face.",
+    "replaces_project_id": ""
+  },
+  "dramaturgy": {
+    "narrative_mode": "investigative_proof",
+    "beats": [
+      {
+        "beat_id": "B1_RETURNED_TILE",
+        "t0": 0.0,
+        "t1": 11.0,
+        "anchor_line": "Delete kiya tha, phir bhi wapas.",
+        "dominant_emotion": "Recognition and unease",
+        "intensity_0_to_100": 62,
+        "viewer_knows": "A single photo tile survives two separate delete gestures on the same screen.",
+        "viewer_must_not_know_yet": "Which of the copies is the one still holding the pixels.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B2_COPY_CHAIN_OPEN",
+        "t0": 11.0,
+        "t1": 30.0,
+        "anchor_line": "Ek file nahi, paanch alag copies.",
+        "dominant_emotion": "Analytical focus",
+        "intensity_0_to_100": 78,
+        "viewer_knows": "The hull sections apart into five independent copy lanes with separate owners and delete paths.",
+        "viewer_must_not_know_yet": "Which lanes a normal user actually controls from the phone in their hand.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B3_WHO_OWNS_IT",
+        "t0": 30.0,
+        "t1": 44.0,
+        "anchor_line": "Har copy ka apna owner hai.",
+        "dominant_emotion": "Slow sober clarity",
+        "intensity_0_to_100": 88,
+        "viewer_knows": "Each lane is labelled with who holds it and what a real delete of that lane requires.",
+        "viewer_must_not_know_yet": "The one lane that no delete button can reach.",
+        "visual_route": "PHYSICAL_ANALOGY"
+      },
+      {
+        "beat_id": "B4_CLOSED_LANES",
+        "t0": 44.0,
+        "t1": 56.0,
+        "anchor_line": "Delete tab hota hai jab har darwaza band ho.",
+        "dominant_emotion": "Clean resolution",
+        "intensity_0_to_100": 71,
+        "viewer_knows": "Lanes close one by one until the last unnecessary copy is locked out.",
+        "viewer_must_not_know_yet": "That the loop will restore the first poster frame.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B5_SAME_TILE_LOOP",
+        "t0": 56.0,
+        "t1": 61.5,
+        "anchor_line": "Ab tasveer wapas nahi aayegi, agar aap yeh list poora karein.",
+        "dominant_emotion": "Grounded control",
+        "intensity_0_to_100": 41,
+        "viewer_knows": "The printout returns to the same photo tile, now with the five lanes visible as a checklist.",
+        "viewer_must_not_know_yet": "Nothing withheld; the loop closes on the opening frame geometry.",
+        "visual_route": "LITERAL_SPECIMEN"
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "The second live copy inside a messaging app received folder",
+        "hide_shot_id": "S01",
+        "hide_method": "frame_edge_crop",
+        "hide_shot_id_note": "the poster is cropped so the received copy sits outside the frame",
+        "reveal_shot_id": "S04",
+        "reveal_method": "camera_pull_out_scale_reveal"
+      },
+      {
+        "hidden_element": "The cloud lane that still holds the original upload",
+        "hide_shot_id": "S03",
+        "hide_method": "opaque_exterior_before_cutaway",
+        "reveal_shot_id": "S06",
+        "reveal_method": "light_sweep_or_ignition"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "The returned photo tile",
+        "planted_shot_id": "S01",
+        "callback_shot_id": "S08",
+        "meaning_shift": "First a creepy glitch on a phone screen, finally a checklist tile the owner can close lane by lane."
+      },
+      {
+        "motif_name": "Brass index finger rule",
+        "planted_shot_id": "S05",
+        "callback_shot_id": "S07",
+        "meaning_shift": "First a measuring ruler over glass, finally the tool that strikes through each closed lane."
+      }
+    ]
+  },
+  "production_design": {
+    "world_description": "A drafting table in a dark navy studio: a vellum printed phone schematic lies on the surface while a sliced matte graphite phone hull floats above it. Brass rules, coral annotation ink, drafting lamps and a soft paper grain keep the frame physical instead of neon.",
+    "lighting_paradigm": "One overhead drafting lamp at 5000K as the motivated key from camera left at 40 degrees, a cool 5500K paper bounce fill at 3:1 ratio, a narrow brass rim from behind the hull, and a single coral practical light inside the active copy lane.",
+    "color_script": {
+      "base_hex": [
+        "#0F1C2E",
+        "#1F3652",
+        "#ECE6D8"
+      ],
+      "reserved_accent_hex": "#F26444",
+      "accent_meaning": "Coral marks only the copy lane that is currently proven alive and the strike-through that closes it.",
+      "motif_hex": "#E5B84B",
+      "act_progression": "Act one is dark navy hull and cold screen glass, act two lifts to vellum paper white as the lanes open, act three returns to navy while brass rules close the lanes, and act four resolves on warm vellum with the checklist completed."
+    },
+    "bruce_block_visual_arc": {
+      "space_progression": "Flat poster close-up on a screen, then a floating three-quarter hull, then a wide isometric five-lane cutaway, then a slow return to the flat vellum sheet.",
+      "line_motif_progression": "Vertical screen edges dominate the hook, then horizontal lane rules carry the explanation, then brass diagonals strike each lane closed at the end.",
+      "shape_silhouette_code": "Rounded phone rectangle and circular lens motifs repeat in every frame, while the coral circle travels from the photo tile to the final checked lane.",
+      "tone_contrast_progression": "4:1 dark hook, 3:1 vellum explanation, 6:1 brass rim at the ownership reveal, and 2:1 soft paper finish.",
+      "climax_beat_id": "B3_WHO_OWNS_IT",
+      "climax_visual_contrast_0_to_100": 90,
+      "resolution_visual_affinity_0_to_100": 68
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "DRAFTING_TABLE_STAGE",
+      "world_unit_scale": "1 unit equals 1 metre, the phone hull is 0.152 m tall",
+      "line_of_action_xz": [
+        -1.2,
+        0.0,
+        1.2,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Copy lanes always open from camera left to right, and the owner labels stay on the right of each lane.",
+      "key_light_source_and_direction": "Drafting lamp above and camera left at 5000K, brass rim from camera right rear, vellum bounce filling from below.",
+      "scale_reference_object": "A 30 cm brass rule and a 0.152 m phone hull on a 0.9 m vellum sheet"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B1_RETURNED_TILE",
+      "scene_id": "DRAFTING_TABLE_STAGE",
+      "t0": 0.0,
+      "t1": 3.4,
+      "dramatic_purpose": "Open on the returned tile itself so the viewer recognises their own gallery before any explanation arrives.",
+      "subject_id": "returned_photo_tile",
+      "subject_width_m": 0.22,
+      "shot_size": "CU",
+      "camera_angle": "high_angle_vulnerable",
+      "pov_mode": "subjective",
+      "camera_pos_xyz": [
+        0.42,
+        0.46,
+        1.32
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "shallow",
+      "move": "push_in",
+      "ease": "easeOutCubic",
+      "motivation": "APPROACH",
+      "held_stillness_beat": false,
+      "reason": "A slow 50mm push over the shoulder compresses the space until the phone screen fills the frame and the returned tile becomes unavoidable.",
+      "start_frame_desc": "High over-shoulder frame of a dark phone screen on the vellum sheet with the returned tile small in the lower third.",
+      "end_frame_desc": "Tight over-shoulder frame with the returned tile centred and the bin empty behind it.",
+      "layers_fg_mg_bg": {
+        "fg": "Corner of a brass rule and a paper coffee ring on the vellum",
+        "mg": "Dark phone screen showing one returned photo tile above an empty bin row",
+        "bg": "Navy studio wall with a dim drafting lamp glow"
+      },
+      "eye_trace_start_xy": [
+        0.52,
+        0.34
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.44
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a generic stock phone in a hand because a hand hides the screen geometry the viewer must recognise."
+    },
+    {
+      "id": "S02",
+      "beat_id": "B1_RETURNED_TILE",
+      "scene_id": "DRAFTING_TABLE_STAGE",
+      "t0": 3.4,
+      "t1": 6.6,
+      "dramatic_purpose": "Show the second delete gesture failing so the paradox is physical rather than narrated.",
+      "subject_id": "delete_gesture_on_glass",
+      "subject_width_m": 0.11,
+      "shot_size": "ECU",
+      "camera_angle": "overhead_gods_eye",
+      "pov_mode": "subjective",
+      "camera_pos_xyz": [
+        0.1,
+        0.62,
+        0.42
+      ],
+      "look_at_xyz": [
+        0.02,
+        0.06,
+        0.0
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "reason": "A locked overhead macro lets the finger lift, the bin row clear, and the tile redraw in one unbroken read.",
+      "start_frame_desc": "Overhead macro of a thumb pressing the coral delete control as the bin row clears.",
+      "end_frame_desc": "Same overhead frame with the thumb lifted and the identical tile redrawn in the gallery grid.",
+      "layers_fg_mg_bg": {
+        "fg": "Thumb edge and a brass rule biting into the lower frame",
+        "mg": "Glass screen with the coral delete control and the redrawn tile",
+        "bg": "Blurred navy drafting mat with fine vellum fibres"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.4
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "rhythm_10",
+      "hold_for_text": [
+        [
+          3.9,
+          6.2
+        ]
+      ],
+      "rejected_alternative": "Rejected a spinning 3D bin icon because the failure must happen on the same glass surface the viewer owns."
+    },
+    {
+      "id": "S03",
+      "beat_id": "B1_RETURNED_TILE",
+      "scene_id": "DRAFTING_TABLE_STAGE",
+      "t0": 6.6,
+      "t1": 11.0,
+      "dramatic_purpose": "Pull back and assert that the deletion moved a reference while several copies stayed alive underneath.",
+      "subject_id": "phone_hull_closed",
+      "subject_width_m": 0.3,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.34,
+        0.3,
+        0.92
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "pull_out",
+      "ease": "easeInOutCubic",
+      "motivation": "WITHDRAW",
+      "held_stillness_beat": false,
+      "reason": "A 35mm pull-out from the glass reveals the sealed hull and the ruled vellum sheet, turning a personal screen into an engineering object.",
+      "start_frame_desc": "Medium frame beginning tight on the glowing screen edge at the hull surface.",
+      "end_frame_desc": "Medium wide frame with the closed graphite hull floating over the ruled vellum sheet.",
+      "layers_fg_mg_bg": {
+        "fg": "Brass rule and coral pencil marks crossing the vellum corner",
+        "mg": "Sealed matte graphite phone hull with one coral seam light",
+        "bg": "Navy wall and drafting lamp hood"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.44
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected cutting straight to the full cutaway because the viewer needs one beat to accept the hull as the object under study."
+    },
+    {
+      "id": "S04",
+      "beat_id": "B2_COPY_CHAIN_OPEN",
+      "scene_id": "DRAFTING_TABLE_STAGE",
+      "t0": 11.0,
+      "t1": 15.6,
+      "dramatic_purpose": "Split the hull on camera and reveal that the single tile is only the front of a stack of independent copies.",
+      "subject_id": "hull_section_split",
+      "subject_width_m": 0.34,
+      "shot_size": "MCU",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.3,
+        0.2,
+        0.78
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.14,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "deep",
+      "move": "truck_lateral",
+      "ease": "easeInOutSine",
+      "motivation": "REVEAL",
+      "held_stillness_beat": false,
+      "reason": "A lateral truck keeps the separated halves in the same plane so the section reads as engineering, not as a magic trick.",
+      "start_frame_desc": "Low angle frame of the closed hull with a hairline coral seam beginning to part.",
+      "end_frame_desc": "Low angle frame of the hull parted into two halves with coral light spilling from the inner channels.",
+      "layers_fg_mg_bg": {
+        "fg": "Coral pencil shavings on the vellum edge",
+        "mg": "Pared graphite hull halves with visible inner copy channels",
+        "bg": "Drafting lamp column and navy shadow"
+      },
+      "eye_trace_start_xy": [
+        0.52,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.56,
+        0.52
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "eye_trace_7",
+      "rejected_alternative": "Rejected an exploded-parts fly-apart because separation speed would hide which copies share the same source pixels."
+    },
+    {
+      "id": "S05",
+      "beat_id": "B2_COPY_CHAIN_OPEN",
+      "scene_id": "DRAFTING_TABLE_STAGE",
+      "t0": 15.6,
+      "t1": 20.4,
+      "dramatic_purpose": "Measure the first three copy lanes with the brass rule so the model is visibly a labelled diagram.",
+      "subject_id": "copy_lane_row_primary",
+      "subject_width_m": 0.46,
+      "shot_size": "WS",
+      "camera_angle": "isometric_section",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.52,
+        0.54,
+        1.05
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "crane_arc",
+      "ease": "easeInOutCubic",
+      "motivation": "ORIENT",
+      "held_stillness_beat": false,
+      "reason": "A short crane arc turns the isometric sheet into perspective so the lane depth and the owners labels can be read at once.",
+      "start_frame_desc": "Isometric frame of three parallel copy lanes labelled gallery, messaging and cloud on the vellum sheet.",
+      "end_frame_desc": "Slight perspective frame with the three lanes and the brass rule crossing all of them.",
+      "layers_fg_mg_bg": {
+        "fg": "Brass rule lying diagonally across the lower vellum",
+        "mg": "Three graphite copy lanes with coral active lane and printed owner labels",
+        "bg": "Drafting lamp and out-of-focus navy studio depth"
+      },
+      "eye_trace_start_xy": [
+        0.54,
+        0.54
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "match_cut_shape",
+      "murch_cut_driver": "screen_plane_5",
+      "rejected_alternative": "Rejected floating text labels in mid-air because printed labels on the actual sheet keep the diagram honest and readable on a phone."
+    },
+    {
+      "id": "S06",
+      "beat_id": "B2_COPY_CHAIN_OPEN",
+      "scene_id": "DRAFTING_TABLE_STAGE",
+      "t0": 20.4,
+      "t1": 25.2,
+      "dramatic_purpose": "Ignite the cloud lane with a lamp sweep to prove that copy has an owner outside the phone and survived the delete.",
+      "subject_id": "cloud_lane_ignition",
+      "subject_width_m": 0.34,
+      "shot_size": "CU",
+      "camera_angle": "dutch_unease",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.22,
+        0.26,
+        0.66
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "deep",
+      "move": "tracking_follow",
+      "ease": "easeOutQuart",
+      "motivation": "FOLLOW",
+      "held_stillness_beat": false,
+      "reason": "A rostrum tracking move follows the lamp reflection along the glass lane so the ignition is caused by light, not by a glow cheat.",
+      "start_frame_desc": "Close frame of the cloud lane labelled glass still dark and cold.",
+      "end_frame_desc": "Same close frame with a warm reflection travelling along the lane and the coral copy indicator lit.",
+      "layers_fg_mg_bg": {
+        "fg": "Drafting lamp hood edge casting the moving highlight",
+        "mg": "Cloud copy lane under glass with a printed source label",
+        "bg": "Navy paper shadow with visible ruled lines"
+      },
+      "eye_trace_start_xy": [
+        0.48,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.5
+      ],
+      "cut_in_type": "j_cut_audio_lead",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected a neon cloud icon because the reference style is physical print under real light, not glowing UI."
+    },
+    {
+      "id": "S07",
+      "beat_id": "B3_WHO_OWNS_IT",
+      "scene_id": "DRAFTING_TABLE_STAGE",
+      "t0": 25.2,
+      "t1": 30.0,
+      "dramatic_purpose": "Open all five lanes into one wide isometric plate so the viewer can count the copies and their owners at a glance.",
+      "subject_id": "five_lane_cutaway_plate",
+      "subject_width_m": 1.05,
+      "shot_size": "WS",
+      "camera_angle": "isometric_section",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.95,
+        0.62,
+        1.65
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "lens_mm_equiv": 28,
+      "dof_mode": "deep",
+      "move": "pedestal_vertical",
+      "ease": "easeInOutCubic",
+      "motivation": "ORIENT",
+      "held_stillness_beat": false,
+      "reason": "A slow pedestal rise centres the full plate and gives the eye one clean axis to travel across all five lanes.",
+      "start_frame_desc": "Low isometric frame with only the nearest three copy lanes visible.",
+      "end_frame_desc": "Centred isometric plate with all five copy lanes and their owner labels inside the frame.",
+      "layers_fg_mg_bg": {
+        "fg": "Brass rule and cork paperweight anchoring the sheet corner",
+        "mg": "Five parallel copy lanes with coral active lane and lined ownership note",
+        "bg": "Drafting lamp glow and navy studio void"
+      },
+      "eye_trace_start_xy": [
+        0.54,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.54
+      ],
+      "cut_in_type": "match_cut_motion",
+      "murch_cut_driver": "spatial_3d_4",
+      "rejected_alternative": "Rejected a top-down flat plan because 3D isometric depth separates the five lanes better on a vertical screen."
+    },
+    {
+      "id": "S08",
+      "beat_id": "B3_WHO_OWNS_IT",
+      "scene_id": "DRAFTING_TABLE_STAGE",
+      "t0": 30.0,
+      "t1": 35.8,
+      "dramatic_purpose": "Push into the lane whose copies sit on other people and servers so ownership becomes personal, not abstract.",
+      "subject_id": "lane_owner_labels",
+      "subject_width_m": 0.22,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.44,
+        0.26,
+        0.74
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "medium",
+      "move": "dolly_zoom",
+      "ease": "easeInOutQuart",
+      "motivation": "SUBJECTIVE",
+      "held_stillness_beat": false,
+      "reason": "A restrained dolly-zoom makes the label distance grow while the subject size holds, creating the exact sensation of losing control over a copy.",
+      "start_frame_desc": "Medium frame of the owner label beside the messaging lane with the hull edge behind it.",
+      "end_frame_desc": "Same medium label size with the background lanes compressed into a far corridor.",
+      "layers_fg_mg_bg": {
+        "fg": "Coral pencil annotation crossing the frame edge",
+        "mg": "Printed owner label and the coral copy indicator on the lane",
+        "bg": "Compressed corridor of the remaining copy lanes"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a wide two-shot of two hands over the phone because the film's subject is the copy chain, not a character scene."
+    },
+    {
+      "id": "S09",
+      "beat_id": "B4_CLOSED_LANES",
+      "scene_id": "DRAFTING_TABLE_STAGE",
+      "t0": 35.8,
+      "t1": 39.6,
+      "dramatic_purpose": "Strike the first lane closed with brass ink so deletion starts becoming a visible checklist.",
+      "subject_id": "lane_one_strike",
+      "subject_width_m": 0.18,
+      "shot_size": "CU",
+      "camera_angle": "high_angle_vulnerable",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.24,
+        0.4,
+        0.56
+      ],
+      "look_at_xyz": [
+        0.02,
+        0.1,
+        0.0
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "shallow",
+      "move": "probe_macro_glide",
+      "ease": "easeInOutCubic",
+      "motivation": "APPROACH",
+      "held_stillness_beat": false,
+      "reason": "A macro glide along the brass rule ends exactly where the strike lands, so the action and the camera arrive together.",
+      "start_frame_desc": "High angle close frame of the brass rule sliding across blank vellum toward the lane.",
+      "end_frame_desc": "Close frame of a single coral strike-through closing the gallery copy lane.",
+      "layers_fg_mg_bg": {
+        "fg": "Brass rule bevel catching the key lamp",
+        "mg": "First copy lane struck through in coral ink",
+        "bg": "Soft navy paper shadow and the next lane edge"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.44
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.48
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "rhythm_10",
+      "rejected_alternative": "Rejected a digital checkmark animation because a physical strike keeps the checklist metaphor consistent with the print world."
+    },
+    {
+      "id": "S10",
+      "beat_id": "B4_CLOSED_LANES",
+      "scene_id": "DRAFTING_TABLE_STAGE",
+      "t0": 39.6,
+      "t1": 44.0,
+      "dramatic_purpose": "Hold in near silence while the last two copy lanes close, letting the viewer complete the logic alone.",
+      "subject_id": "last_two_lanes_closing",
+      "subject_width_m": 0.52,
+      "shot_size": "MCU",
+      "camera_angle": "isometric_section",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.5,
+        0.44,
+        0.92
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "reason": "A locked isometric frame lets two strike-throughs land on their own rhythm without camera help or narration.",
+      "start_frame_desc": "Locked isometric frame with two copy lanes still open and one coral indicator lit.",
+      "end_frame_desc": "Same locked frame with both remaining lanes struck closed and the coral indicators dark.",
+      "layers_fg_mg_bg": {
+        "fg": "Brass rule and a loose coral pencil in the near corner",
+        "mg": "Two closing copy lanes with printed closure notes",
+        "bg": "Navy void with the drafting lamp glow falling off"
+      },
+      "eye_trace_start_xy": [
+        0.52,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "story_23",
+      "hold_for_text": [
+        [
+          40.4,
+          43.4
+        ]
+      ],
+      "rejected_alternative": "Rejected a whip pan between the two closures because stillness makes the double strike read as deliberate, not frantic."
+    },
+    {
+      "id": "S11",
+      "beat_id": "B4_CLOSED_LANES",
+      "scene_id": "DRAFTING_TABLE_STAGE",
+      "t0": 44.0,
+      "t1": 50.0,
+      "dramatic_purpose": "Lock the last unnecessary copy behind a vault door so the final instruction is a physical gate, not a slogan.",
+      "subject_id": "vault_door_copy_lock",
+      "subject_width_m": 0.4,
+      "shot_size": "MS",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.4,
+        0.2,
+        0.86
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "push_in",
+      "ease": "easeOutCubic",
+      "motivation": "APPROACH",
+      "held_stillness_beat": false,
+      "reason": "The low angle plus slow push makes the heavy door read as authority, while the lane stays the actual subject.",
+      "start_frame_desc": "Low angle medium frame of a brass vault door open beside the last open copy lane.",
+      "end_frame_desc": "Low angle medium tight frame with the vault door closed over the struck lane.",
+      "layers_fg_mg_bg": {
+        "fg": "Vellum sheet edge curling in the near foreground",
+        "mg": "Brass vault door and the final struck copy lane",
+        "bg": "Drafting lamp and navy studio depth"
+      },
+      "eye_trace_start_xy": [
+        0.48,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "l_cut_audio_trail",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a padlock icon because an oversized industrial door gives the same idea real weight and a better silhouette."
+    },
+    {
+      "id": "S12",
+      "beat_id": "B5_SAME_TILE_LOOP",
+      "scene_id": "DRAFTING_TABLE_STAGE",
+      "t0": 50.0,
+      "t1": 56.2,
+      "dramatic_purpose": "Return to the vellum sheet and read the five struck lanes as the completed proof, with the coral rule now quiet.",
+      "subject_id": "completed_checklist_sheet",
+      "subject_width_m": 0.42,
+      "shot_size": "MS",
+      "camera_angle": "high_angle_vulnerable",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.32,
+        0.44,
+        0.78
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "reason": "A locked high-angle frame hands the finished sheet back to the reader so the checklist can be copied without camera distraction.",
+      "start_frame_desc": "High angle frame centred on the coral rule crossing the completed lane list.",
+      "end_frame_desc": "High angle frame with the whole vellum sheet and all five struck lanes visible.",
+      "layers_fg_mg_bg": {
+        "fg": "Coral pencil resting on the vellum corner",
+        "mg": "Completed five-lane checklist sheet with brass rule",
+        "bg": "Drafting lamp light falling across the navy table"
+      },
+      "eye_trace_start_xy": [
+        0.52,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.44
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "eye_trace_7",
+      "rejected_alternative": "Rejected a fingertip scrolling the sheet because digital scrolling would pull the film back into ordinary phone footage.",
+      "hold_for_text": [
+        [
+          51.0,
+          55.4
+        ]
+      ]
+    },
+    {
+      "id": "S13",
+      "beat_id": "B5_SAME_TILE_LOOP",
+      "scene_id": "DRAFTING_TABLE_STAGE",
+      "t0": 56.2,
+      "t1": 61.5,
+      "dramatic_purpose": "Settle onto the same returned tile geometry that opened the film so the loop closes without a visible seam.",
+      "subject_id": "returned_photo_tile",
+      "subject_width_m": 0.22,
+      "shot_size": "CU",
+      "camera_angle": "high_angle_vulnerable",
+      "pov_mode": "subjective",
+      "camera_pos_xyz": [
+        0.42,
+        0.46,
+        1.32
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "held_stillness_beat": true,
+      "reason": "A locked frame on the opening lens, position and tile pose lets the last frame hand directly back to frame zero.",
+      "start_frame_desc": "High over-shoulder frame of the returned tile with all five checklist marks reflected on the glass.",
+      "end_frame_desc": "High over-shoulder frame matching the opening lens and pose of the returned tile alone.",
+      "layers_fg_mg_bg": {
+        "fg": "Brass rule corner and paper coffee ring on the vellum",
+        "mg": "Dark phone screen with the single returned tile and faint checklist reflections",
+        "bg": "Navy studio wall with the dim drafting lamp glow"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.44
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.34
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "eye_trace_7",
+      "rejected_alternative": "Rejected a fade to black because the film sells a loop, and a fade would announce an ending instead of a return."
+    }
+  ],
+  "sound_dramaturgy": {
+    "acoustic_world_signature": "A quiet drafting studio: lamp hum, paper friction, brass on vellum, a dry pencil scratch, and the faint cold tick of a glass screen, with no music bed in the proof.",
+    "pre_twist_silence_window_s": [
+      43.0,
+      44.0
+    ],
+    "protected_hud_free_climax_windows_s": [
+      [
+        44.0,
+        50.0
+      ]
+    ],
+    "ticking_clock_or_pulse": "A dry paper tick at roughly 1.1 per second under the explanation beats, stopping completely at 43.0s and returning once as the vault door seats.",
+    "j_l_cut_bridges": [
+      "Lamp hum leads into the hull pull-out before the cut from S02.",
+      "Paper friction trails from the five-lane plate across the cut into the owner label push.",
+      "Silence from the closing lanes trails into the vault door push.",
+      "Vault latch clunk trails back into the completed sheet pull-out."
+    ],
+    "silence_drop_timestamp_s": 43.0,
+    "silence_drop_duration_ms": 1000,
+    "silence_drop_target_dbfs": -100,
+    "silence_dramatic_reason": "One second of true silence after the second-last lane closes so the final strike and the vault door carry the ending without music.",
+    "foley_anchors": [
+      {
+        "t_s": 0.8,
+        "sound": "Cold glass tick as the returned tile redraws",
+        "motivates_visual": "Returned tile in S01"
+      },
+      {
+        "t_s": 4.1,
+        "sound": "Soft thumb press and a dry screen click",
+        "motivates_visual": "Delete gesture in S02"
+      },
+      {
+        "t_s": 11.3,
+        "sound": "Fine graphite seam parting under tension",
+        "motivates_visual": "Hull section split in S04"
+      },
+      {
+        "t_s": 16.2,
+        "sound": "Brass rule sliding across vellum",
+        "motivates_visual": "Measurement of copy lanes in S05"
+      },
+      {
+        "t_s": 21.0,
+        "sound": "Lamp glass warming with a faint filament buzz",
+        "motivates_visual": "Cloud lane ignition in S06"
+      },
+      {
+        "t_s": 26.0,
+        "sound": "Wide paper breath as the five-lane plate opens",
+        "motivates_visual": "Full cutaway in S07"
+      },
+      {
+        "t_s": 36.2,
+        "sound": "Single coral strike scratch across paper",
+        "motivates_visual": "First lane closure in S09"
+      },
+      {
+        "t_s": 40.6,
+        "sound": "Two dry strike scratches, then room silence",
+        "motivates_visual": "Last lanes closing in S10"
+      },
+      {
+        "t_s": 45.4,
+        "sound": "Heavy brass latch seating into the frame",
+        "motivates_visual": "Vault door copy lock in S11"
+      }
+    ],
+    "musical_arc_summary": "No score in the proof. The film earns its ending from lamp hum, paper friction, brass latch weight and one deliberate second of silence."
+  }
+}

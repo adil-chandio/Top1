@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8" />
+<title>Copy Chain / Data Ghost — V16 Proof (9:16)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #06080c; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { createGodV2CinemaComposer } from '/tools/monarch-v6-imax-sdk/core/god_v2_postfx_sdk.js';
+import { loadVerifiedCinemaFonts } from '/tools/monarch-v6-imax-sdk/core/fonts_hud_sdk.js';
+import {
+  FPS, TOTAL_FRAMES, DURATION, CAPTIONS, drawFrame,
+} from '/projects/private-photos-data-ghost-v16/film_ghost.js';
+
+const params = new URLSearchParams(window.location.search);
+const W = parseInt(params.get('w') || '1080', 10);
+const H = parseInt(params.get('h') || '1920', 10);
+
+await loadVerifiedCinemaFonts();
+
+// ---- art layer: everything the film draws ----
+const art = document.createElement('canvas');
+art.width = W;
+art.height = H;
+const actx = art.getContext('2d');
+
+// ---- offscreen render + grade: V12 GOD-V2 (ACES, bloom, halation, grain) ----
+const gl_canvas = document.createElement('canvas');
+gl_canvas.width = W;
+gl_canvas.height = H;
+document.body.appendChild(gl_canvas);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: gl_canvas, antialias: false, alpha: false,
+  preserveDrawingBuffer: true, powerPreference: 'high-performance',
+});
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.autoClear = false;
+
+const composer = createGodV2CinemaComposer(renderer, W, H, { linearHdrScene: true });
+
+const plateTexture = new THREE.CanvasTexture(art);
+plateTexture.colorSpace = THREE.LinearSRGBColorSpace;
+plateTexture.minFilter = THREE.LinearFilter;
+plateTexture.magFilter = THREE.LinearFilter;
+
+const plateScene = new THREE.Scene();
+const plateCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+plateScene.add(new THREE.Mesh(
+  new THREE.PlaneGeometry(2, 2),
+  new THREE.MeshBasicMaterial({ map: plateTexture, transparent: false, depthTest: false, depthWrite: false })
+));
+
+function renderFrame(frame) {
+  const t = drawFrame(actx, W, H, frame);
+  plateTexture.needsUpdate = true;
+
+  // gentle grade: keep the print density, add film halation and grain
+  const boom = 1 + 0.06 * Math.sin(t * 1.7);
+  composer.renderSingle(plateScene, plateCam, {
+    focusDist: 1.0,
+    aperture: 0.0,
+    bloomStrength: 0.18 * boom,
+    exposure: 0.98,
+    vignette: 0.02,
+    grain: 0.010,
+    chromatic: 0.0006,
+    time: t,
+    warmMemoryMix: t > 50 ? 0.16 : 0.0,
+  });
+  return t;
+}
+
+window.renderFramePNG = (frame) => {
+  renderFrame(frame);
+  return gl_canvas.toDataURL('image/png');
+};
+
+window.renderCoverPNG = () => {
+  renderFrame(372); // frame inside the "five copies" reveal
+  return gl_canvas.toDataURL('image/png');
+};
+
+window.measureLoopSeamMAE = () => {
+  const a = new Uint8Array(W * H * 4);
+  const b = new Uint8Array(W * H * 4);
+  const gl = renderer.getContext();
+  renderFrame(0);
+  gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, a);
+  renderFrame(TOTAL_FRAMES - 2);
+  renderFrame(TOTAL_FRAMES - 1);
+  gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, b);
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 4) {
+    diff += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]);
+  }
+  return diff / (W * H * 3);
+};
+
+const pixelBuf = new Uint8Array(W * H * 4);
+let activeWS = null;
+let wsWaitResolve = null;
+
+window.connectRawWS = (wsPort, workerId) => new Promise((resolve, reject) => {
+  const ws = new WebSocket(`ws://127.0.0.1:${wsPort}/?w=${workerId}`);
+  ws.binaryType = 'arraybuffer';
+  ws.onmessage = () => {
+    if (wsWaitResolve) { const r = wsWaitResolve; wsWaitResolve = null; r(); }
+  };
+  ws.onopen = () => { activeWS = ws; resolve(true); };
+  ws.onerror = (e) => reject(e);
+});
+
+window.streamFramesWS = async (fStart, fEnd) => {
+  const gl = renderer.getContext();
+  for (let f = fStart; f < fEnd; f++) {
+    renderFrame(f);
+    gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, pixelBuf);
+    await new Promise((res) => { wsWaitResolve = res; activeWS.send(pixelBuf); });
+  }
+  return fEnd - fStart;
+};
+
+window.__duration = DURATION;
+window.__totalFrames = TOTAL_FRAMES;
+window.__IMAX_READY__ = true;
+window.__SHORT_V6_READY__ = true;
+</script>
+</body>
+</html>
