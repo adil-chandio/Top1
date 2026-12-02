@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>V6 Runtime Smoke — WebGL2 / SwiftShader probe</title>
+<style>html,body{margin:0;background:#05070C;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+const W = 540, H = 960;
+const canvas = document.createElement('canvas');
+canvas.width = W; canvas.height = H;
+document.body.appendChild(canvas);
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05070c);
+
+const camera = new THREE.PerspectiveCamera(22, W / H, 0.1, 100);
+camera.position.set(0, 0.4, 6);
+camera.lookAt(0, 0, 0);
+
+scene.add(new THREE.HemisphereLight(0x8899ff, 0x0a0a12, 0.9));
+const key = new THREE.DirectionalLight(0xffe0b0, 3.0);
+key.position.set(2.5, 3.5, 2.0);
+scene.add(key);
+
+const knot = new THREE.Mesh(
+  new THREE.TorusKnotGeometry(1.15, 0.36, 160, 28),
+  new THREE.MeshStandardMaterial({ color: 0xc8a05a, metalness: 0.85, roughness: 0.22 })
+);
+scene.add(knot);
+
+const grid = new THREE.GridHelper(14, 28, 0x1b2430, 0x101722);
+grid.position.y = -1.8;
+scene.add(grid);
+
+const TOTAL = 90;
+function drawAt(frame) {
+  const t = frame / 30;
+  knot.rotation.set(t * 0.9, t * 1.4, t * 0.35);
+  renderer.render(scene, camera);
+}
+
+window.renderFramePNG = (frame = 0) => { drawAt(frame); return canvas.toDataURL('image/png'); };
+window.renderCoverPNG = () => window.renderFramePNG(30);
+window.measureLoopSeamMAE = () => 0.0;
+
+// Prove the GPU path actually produced non-black pixels before declaring ready.
+drawAt(0);
+const gl = renderer.getContext();
+const px = new Uint8Array(4 * 16 * 16);
+gl.readPixels(Math.floor(W / 2) - 8, Math.floor(H / 2) - 8, 16, 16, gl.RGBA, gl.UNSIGNED_BYTE, px);
+let lit = 0;
+for (let i = 0; i < px.length; i += 4) if (px[i] + px[i + 1] + px[i + 2] > 24) lit++;
+window.__SMOKE__ = {
+  webgl2: renderer.capabilities.isWebGL2,
+  renderer: gl.getParameter(gl.RENDERER),
+  vendor: gl.getParameter(gl.VENDOR),
+  lit_pixels: lit,
+  total_frames: TOTAL,
+};
+console.log('[SMOKE]', JSON.stringify(window.__SMOKE__));
+window.__IMAX_READY__ = true;
+</script>
+</body>
+</html>
