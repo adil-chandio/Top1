@@ -1,0 +1,486 @@
+{
+  "project": "planthopper-gears-ultra-v7",
+  "edition": "MONARCH_ULTRA_GODMODE_EN",
+  "physics_engine": "cannon-es 240Hz sub-frame (teeth drop + launch ballistic + bullet-time)",
+  "archetype_id": "W16_MICRO_MACHINE_BIOLOGY",
+  "hud_philosophy": "H2_DIEGETIC_IN_WORLD",
+  "specimen": "Issus coleoptratus (planthopper nymph/adult, IssusGears actual mechanism)",
+  "voice_id": "voice-01",
+  "time_stretch_applied": true,
+  "fps": 30,
+  "duration_s": 99.0,
+  "total_frames": 2970,
+  "vacuum_window_s": [
+    42.6,
+    43.45
+  ],
+  "vacuum_qa_window": [
+    42.6,
+    43.45
+  ],
+  "protected_climax_windows_s": [
+    [
+      43.41,
+      48.55
+    ]
+  ],
+  "audio_qa": {
+    "lufs_target": -14.0,
+    "tp_max_dbfs": -1.0,
+    "voice_rms_dbfs": -18.0
+  },
+  "lines": [
+    {
+      "id": "L01_HOOK",
+      "t0": 0.0,
+      "t1": 4.885,
+      "f0": 0,
+      "f1": 147,
+      "text": "This bug's legs run on real gears. Not watch gears — biological ones."
+    },
+    {
+      "id": "L02_GUESS",
+      "t0": 5.205,
+      "t1": 13.583,
+      "f0": 156,
+      "f1": 408,
+      "text": "It's five millimeters long, and it jumps a full meter. So think — without those gears, why can't it jump straight? Drop your guess in the comments."
+    },
+    {
+      "id": "L03_MECHANISM",
+      "t0": 13.903,
+      "t1": 29.013,
+      "f0": 417,
+      "f1": 870,
+      "text": "Here's the secret: both legs have to fire at the exact same moment, or the whole launch spins sideways. So nature welded a curved gear strip onto each hind leg — ten to twelve teeth, meshed perfectly. The result: both legs sync within thirty microseconds."
+    },
+    {
+      "id": "L04_PROOF",
+      "t0": 29.333,
+      "t1": 43.092,
+      "f0": 880,
+      "f1": 1293,
+      "text": "And the craziest proof? Scientists pulled just one leg of a dead planthopper — and both legs fired together. No signal. Just mechanics. Two milliseconds, three point nine meters per second — two hundred times its body length."
+    },
+    {
+      "id": "L05_TWIST",
+      "t0": 43.412,
+      "t1": 52.329,
+      "f0": 1302,
+      "f1": 1570,
+      "text": "But here's the twist. The moment it grows up... the gears are gone. Molted away. Adult planthoppers have no gears at all."
+    },
+    {
+      "id": "L06_INSIGHT",
+      "t0": 52.649,
+      "t1": 71.344,
+      "f0": 1579,
+      "f1": 2140,
+      "text": "Why? Here's the hypothesis: if a nymph snaps a gear, the next molt replaces it — five or six free chances. But for an adult, one broken tooth is permanent. So nature switched to friction. And the insane part — without gears, the adult jumps even better. Five point five meters per second, at seven hundred times gravity."
+    },
+    {
+      "id": "L07_PAYOFF",
+      "t0": 71.664,
+      "t1": 85.358,
+      "f0": 2150,
+      "f1": 2561,
+      "text": "These teeth are smarter than ours — they only rotate one way, with a curved root that stops shearing, the same trick we build into our machines. We first saw them in 1957. We finally understood them in 2013, with high-speed cameras."
+    },
+    {
+      "id": "L08_CTA_LOOP",
+      "t0": 85.678,
+      "t1": 97.782,
+      "f0": 2570,
+      "f1": 2933,
+      "text": "Every tiny creature hides a machine. Next time something jumps — watch closely. Tell me which animal we crack open next. And don't look away... this same insect is about to jump again."
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01_MACRO_HOOK",
+      "f0": 0,
+      "f1": 156,
+      "set": "MACRO_VOID",
+      "lens_mm": 35,
+      "move": "push_in"
+    },
+    {
+      "id": "S02_THE_SCALE",
+      "f0": 156,
+      "f1": 417,
+      "set": "LEAF_GARDEN",
+      "lens_mm": 50,
+      "move": "crane_down"
+    },
+    {
+      "id": "S03_THE_MECHANISM",
+      "f0": 417,
+      "f1": 880,
+      "set": "MECH_MACRO",
+      "lens_mm": 65,
+      "move": "static"
+    },
+    {
+      "id": "S04_THE_PROOF",
+      "f0": 880,
+      "f1": 1302,
+      "set": "LAB_BENCH",
+      "lens_mm": 50,
+      "move": "static"
+    },
+    {
+      "id": "S05_THE_TWIST",
+      "f0": 1302,
+      "f1": 1579,
+      "set": "MOULT_CHAMBER",
+      "lens_mm": 35,
+      "move": "static"
+    },
+    {
+      "id": "S06_THE_INSIGHT",
+      "f0": 1579,
+      "f1": 2150,
+      "set": "DIPTYCH",
+      "lens_mm": 40,
+      "move": "slider_lr"
+    },
+    {
+      "id": "S07_THE_PAYOFF",
+      "f0": 2150,
+      "f1": 2570,
+      "set": "MORPH_PEDESTAL",
+      "lens_mm": 50,
+      "move": "static"
+    },
+    {
+      "id": "S08_THE_LOOP",
+      "f0": 2570,
+      "f1": 2970,
+      "set": "MACRO_VOID",
+      "lens_mm": 35,
+      "move": "push_out"
+    }
+  ],
+  "captions": [
+    {
+      "id": "C01",
+      "t0": 0.1,
+      "t1": 1.88,
+      "l1": "THIS BUG'S LEGS",
+      "l2": "RUN ON REAL GEARS.",
+      "hi": "REAL GEARS",
+      "stage": "01 · HOOK",
+      "text": "THIS BUG'S LEGS RUN ON REAL GEARS."
+    },
+    {
+      "id": "C02",
+      "t0": 2.05,
+      "t1": 4.7,
+      "l1": "NOT WATCH GEARS -",
+      "l2": "BIOLOGICAL ONES.",
+      "hi": "BIOLOGICAL",
+      "stage": "01 · HOOK",
+      "text": "NOT WATCH GEARS - BIOLOGICAL ONES."
+    },
+    {
+      "id": "C03",
+      "t0": 5.3,
+      "t1": 7.55,
+      "l1": "FIVE MILLIMETERS LONG -",
+      "l2": "IT JUMPS A FULL METER.",
+      "hi": "METER",
+      "stage": "02 · SCALE",
+      "text": "FIVE MILLIMETERS LONG - IT JUMPS A FULL METER."
+    },
+    {
+      "id": "C04",
+      "t0": 7.7,
+      "t1": 9.55,
+      "l1": "SO THINK -",
+      "l2": "WITHOUT THOSE GEARS,",
+      "hi": "GEARS",
+      "stage": "02 · SCALE",
+      "text": "SO THINK - WITHOUT THOSE GEARS,"
+    },
+    {
+      "id": "C05",
+      "t0": 9.65,
+      "t1": 11.2,
+      "l1": "WHY CAN'T IT",
+      "l2": "JUMP STRAIGHT?",
+      "hi": "STRAIGHT",
+      "stage": "02 · SCALE",
+      "text": "WHY CAN'T IT JUMP STRAIGHT?"
+    },
+    {
+      "id": "C06",
+      "t0": 11.3,
+      "t1": 13.45,
+      "l1": "DROP YOUR GUESS",
+      "l2": "IN THE COMMENTS",
+      "hi": "COMMENTS",
+      "stage": "02 · SCALE",
+      "text": "DROP YOUR GUESS IN THE COMMENTS"
+    },
+    {
+      "id": "C07",
+      "t0": 13.99,
+      "t1": 15.95,
+      "l1": "HERE'S THE SECRET -",
+      "l2": "BOTH LEGS, ONE INSTANT",
+      "hi": "BOTH LEGS",
+      "stage": "03 · MECHANISM",
+      "text": "HERE'S THE SECRET - BOTH LEGS, ONE INSTANT"
+    },
+    {
+      "id": "C08",
+      "t0": 16.05,
+      "t1": 17.85,
+      "l1": "OR THE LAUNCH",
+      "l2": "SPINS SIDEWAYS",
+      "hi": "SIDEWAYS",
+      "stage": "03 · MECHANISM",
+      "text": "OR THE LAUNCH SPINS SIDEWAYS"
+    },
+    {
+      "id": "C09",
+      "t0": 17.95,
+      "t1": 19.75,
+      "l1": "SO NATURE WELDED A",
+      "l2": "CURVED GEAR STRIP",
+      "hi": "GEAR STRIP",
+      "stage": "03 · MECHANISM",
+      "text": "SO NATURE WELDED A CURVED GEAR STRIP"
+    },
+    {
+      "id": "C10",
+      "t0": 19.85,
+      "t1": 21.95,
+      "l1": "10-12 TEETH,",
+      "l2": "MESHED PERFECTLY",
+      "hi": "PERFECTLY",
+      "stage": "03 · MECHANISM",
+      "text": "10-12 TEETH, MESHED PERFECTLY"
+    },
+    {
+      "id": "C11",
+      "t0": 22.1,
+      "t1": 28.9,
+      "l1": "BOTH LEGS SYNC IN",
+      "l2": "30 MICROSECONDS",
+      "hi": "30 MICROSECONDS",
+      "stage": "03 · MECHANISM",
+      "text": "BOTH LEGS SYNC IN 30 MICROSECONDS"
+    },
+    {
+      "id": "C12",
+      "t0": 29.42,
+      "t1": 31.6,
+      "l1": "CRAZIEST PROOF?",
+      "l2": "PULLED JUST ONE LEG",
+      "hi": "ONE LEG",
+      "stage": "04 · PROOF",
+      "text": "CRAZIEST PROOF? PULLED JUST ONE LEG"
+    },
+    {
+      "id": "C13",
+      "t0": 31.75,
+      "t1": 33.55,
+      "l1": "AND BOTH FIRED",
+      "l2": "TOGETHER.",
+      "hi": "BOTH FIRED",
+      "stage": "04 · PROOF",
+      "text": "AND BOTH FIRED TOGETHER."
+    },
+    {
+      "id": "C14",
+      "t0": 33.7,
+      "t1": 35.3,
+      "l1": "NO SIGNAL.",
+      "l2": "JUST MECHANICS.",
+      "hi": "MECHANICS",
+      "stage": "04 · PROOF",
+      "text": "NO SIGNAL. JUST MECHANICS."
+    },
+    {
+      "id": "C15",
+      "t0": 35.45,
+      "t1": 42.9,
+      "l1": "2 ms · 3.9 m/s",
+      "l2": "200× BODY LENGTH",
+      "hi": "3.9 m/s",
+      "stage": "04 · PROOF",
+      "text": "2 ms · 3.9 m/s 200× BODY LENGTH"
+    },
+    {
+      "id": "C16",
+      "t0": 43.47,
+      "t1": 45.4,
+      "l1": "BUT HERE'S THE TWIST.",
+      "l2": "THE MOMENT IT GROWS UP...",
+      "hi": "TWIST",
+      "stage": "05 · TWIST",
+      "text": "BUT HERE'S THE TWIST. THE MOMENT IT GROWS UP..."
+    },
+    {
+      "id": "C17",
+      "t0": 45.55,
+      "t1": 47.6,
+      "l1": "THE GEARS ARE GONE.",
+      "l2": "MOLTED AWAY.",
+      "hi": "GONE",
+      "stage": "05 · TWIST",
+      "text": "THE GEARS ARE GONE. MOLTED AWAY."
+    },
+    {
+      "id": "C18",
+      "t0": 48.65,
+      "t1": 52.2,
+      "l1": "ADULT PLANTHOPPERS",
+      "l2": "HAVE NO GEARS AT ALL",
+      "hi": "NO GEARS",
+      "stage": "05 · TWIST",
+      "text": "ADULT PLANTHOPPERS HAVE NO GEARS AT ALL"
+    },
+    {
+      "id": "C19",
+      "t0": 52.74,
+      "t1": 54.6,
+      "l1": "WHY? HERE'S THE HYPOTHESIS -",
+      "l2": "A SNAPPED NYMPH GEAR",
+      "hi": "HYPOTHESIS",
+      "stage": "06 · INSIGHT",
+      "text": "WHY? HERE'S THE HYPOTHESIS - A SNAPPED NYMPH GEAR"
+    },
+    {
+      "id": "C20",
+      "t0": 54.75,
+      "t1": 57.3,
+      "l1": "THE NEXT MOLT",
+      "l2": "REPLACES IT - FREE",
+      "hi": "NEXT MOLT",
+      "stage": "06 · INSIGHT",
+      "text": "THE NEXT MOLT REPLACES IT - FREE"
+    },
+    {
+      "id": "C21",
+      "t0": 57.45,
+      "t1": 60.2,
+      "l1": "FIVE OR SIX CHANCES.",
+      "l2": "ADULTS GET NONE",
+      "hi": "CHANCES",
+      "stage": "06 · INSIGHT",
+      "text": "FIVE OR SIX CHANCES. ADULTS GET NONE"
+    },
+    {
+      "id": "C22",
+      "t0": 60.4,
+      "t1": 63.3,
+      "l1": "ONE BROKEN TOOTH",
+      "l2": "IS PERMANENT.",
+      "hi": "PERMANENT",
+      "stage": "06 · INSIGHT",
+      "text": "ONE BROKEN TOOTH IS PERMANENT."
+    },
+    {
+      "id": "C23",
+      "t0": 63.45,
+      "t1": 65.3,
+      "l1": "SO NATURE SWITCHED",
+      "l2": "TO FRICTION.",
+      "hi": "FRICTION",
+      "stage": "06 · INSIGHT",
+      "text": "SO NATURE SWITCHED TO FRICTION."
+    },
+    {
+      "id": "C24",
+      "t0": 65.45,
+      "t1": 68.55,
+      "l1": "AND WITHOUT GEARS,",
+      "l2": "IT JUMPS EVEN BETTER",
+      "hi": "EVEN BETTER",
+      "stage": "06 · INSIGHT",
+      "text": "AND WITHOUT GEARS, IT JUMPS EVEN BETTER"
+    },
+    {
+      "id": "C25",
+      "t0": 68.7,
+      "t1": 71.3,
+      "l1": "5.5 m/s",
+      "l2": "700× GRAVITY",
+      "hi": "5.5 m/s",
+      "stage": "06 · INSIGHT",
+      "text": "5.5 m/s 700× GRAVITY"
+    },
+    {
+      "id": "C26",
+      "t0": 71.75,
+      "t1": 75.8,
+      "l1": "ONE-WAY TEETH,",
+      "l2": "CURVED SHEAR-PROOF ROOT",
+      "hi": "CURVED SHEAR-PROOF ROOT",
+      "stage": "07 · PAYOFF",
+      "text": "ONE-WAY TEETH, CURVED SHEAR-PROOF ROOT"
+    },
+    {
+      "id": "C27",
+      "t0": 76.5,
+      "t1": 79.6,
+      "l1": "SPOTTED 1957.",
+      "l2": "UNDERSTOOD 2013.",
+      "hi": "2013",
+      "stage": "07 · PAYOFF",
+      "text": "SPOTTED 1957. UNDERSTOOD 2013."
+    },
+    {
+      "id": "C28",
+      "t0": 79.75,
+      "t1": 85.2,
+      "l1": "HIGH-SPEED CAMERAS",
+      "l2": "FINALLY SAW THE TRICK",
+      "hi": "HIGH-SPEED",
+      "stage": "07 · PAYOFF",
+      "text": "HIGH-SPEED CAMERAS FINALLY SAW THE TRICK"
+    },
+    {
+      "id": "C29",
+      "t0": 85.77,
+      "t1": 87.75,
+      "l1": "EVERY TINY CREATURE",
+      "l2": "HIDES A MACHINE.",
+      "hi": "MACHINE",
+      "stage": "08 · LOOP",
+      "text": "EVERY TINY CREATURE HIDES A MACHINE."
+    },
+    {
+      "id": "C30",
+      "t0": 87.9,
+      "t1": 90.55,
+      "l1": "NEXT TIME SOMETHING JUMPS -",
+      "l2": "WATCH CLOSELY.",
+      "hi": "WATCH",
+      "stage": "08 · LOOP",
+      "text": "NEXT TIME SOMETHING JUMPS - WATCH CLOSELY."
+    },
+    {
+      "id": "C31",
+      "t0": 90.7,
+      "t1": 93.9,
+      "l1": "WHICH ANIMAL SHOULD WE",
+      "l2": "CRACK OPEN NEXT?",
+      "hi": "NEXT?",
+      "stage": "08 · LOOP",
+      "text": "WHICH ANIMAL SHOULD WE CRACK OPEN NEXT?"
+    },
+    {
+      "id": "C32",
+      "t0": 94.05,
+      "t1": 97.7,
+      "l1": "DON'T LOOK AWAY -",
+      "l2": "THIS ONE JUMPS AGAIN.",
+      "hi": "AGAIN",
+      "stage": "08 · LOOP",
+      "text": "DON'T LOOK AWAY - THIS ONE JUMPS AGAIN."
+    }
+  ]
+}

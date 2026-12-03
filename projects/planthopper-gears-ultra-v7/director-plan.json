@@ -1,0 +1,705 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "planthopper-gears-ultra-v7",
+  "channel": "monarch-cam",
+  "format": "9:16_short",
+  "fps": 30,
+  "duration_s": 99.0,
+  "producer_brief": {
+    "one_sentence_premise": "A 5-millimeter planthopper nymph jumps one meter because the joints of its hind legs carry the only known functional biological gears on Earth — ten-to-twelve curved meshing teeth that fire both legs within thirty microseconds, then molt them away forever.",
+    "target_audience_persona": "Mobile Shorts science viewers who love impossible biology and engineering crossovers — watchers of 3Blue1Brown, Wired, Kurzgesagt who scroll past everything that feels like a textbook.",
+    "core_viewer_feeling_at_end": "Vertigo-grade awe at a 5mm living machine, then the unsettling realization that nature threw the gears away on purpose.",
+    "central_curiosity_paradox": "How can a softer-than-paper insect leg synchronize a jump better than a machined chronometer gearbox — and why does it destroy the mechanism the moment it grows up?",
+    "opening_hook_grammar": "in_medias_res_macro_action",
+    "hook_lands_within_s": 1.0,
+    "seamless_loop": true,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "Issus coleoptratus nymphs bear interlocking mechanical gears on the trochanteral joints of both hind legs; gears are functional in nymphal stages only (Burrows & Sutton, Science 2013, 341:1254-1256, DOI 10.1126/science.1240284).",
+        "Gear strips intermesh with 10-12 tapered teeth (350-400 um), 1:1 ratio, asymmetric one-way engagement, fillet-curved roots identical in principle to shear-stopping features in machine gears (Science 2013).",
+        "Synchronization of hind legs measured at ~21 microseconds (reported as 30 microseconds class), ~300x faster than neural conduction; coupling is 100% mechanical (dead-specimen tendon-pull test).",
+        "Fastest takeoff 2.01 ms, 3.9 m/s mean, ~400g; adults jump 5.5 m/s, 700g, 1.5 ms, 1.1 m with friction coupling and no gears."
+      ],
+      "scientific_inferences": [
+        "Adults couple legs via coxal friction pads; gear loss at the final molt correlates with improved jump performance (Science 2013)."
+      ],
+      "illustrative_abstractions": [
+        "ALL visuals are 3D illustrations. Gear morphologies are stylized for legibility at macro scale. The lab proof scene is a 3D re-enactment of Burrows & Sutton's tendon-pull experiment, labeled as such. Gear-loss 'why' is presented explicitly as hypothesis."
+      ],
+      "honesty_rules": [
+        "On-screen persistent label: 3D ILLUSTRATION; proof scene: BURROWS & SUTTON, SCIENCE 2013 — 3D RE-ENACTMENT",
+        "Spoken hypothesis must be verbalized as hypothesis (line B6). No 'proven', 'scientists agree', '100%' language anywhere.",
+        "Gears function demonstrated ONLY in Issus coleoptratus; 12,000+ planthopper species carry the structures but were not mechanically tested.",
+        "No spoken like/subscribe. Comment prompt only, per channel rule."
+      ]
+    }
+  },
+  "epistemic_ledger": {
+    "observed_evidence": [
+      "Issus coleoptratus nymphs bear interlocking mechanical gears on the trochanteral joints of both hind legs; gears are functional in nymphal stages only (Burrows & Sutton, Science 2013, 341:1254-1256, DOI 10.1126/science.1240284).",
+      "Gear strips intermesh with 10-12 tapered teeth (350-400 um), 1:1 ratio, asymmetric one-way engagement, fillet-curved roots identical in principle to shear-stopping features in machine gears (Science 2013).",
+      "Synchronization of hind legs measured at ~21 microseconds (reported as 30 microseconds class), ~300x faster than neural conduction; coupling is 100% mechanical (dead-specimen tendon-pull test).",
+      "Fastest takeoff 2.01 ms, 3.9 m/s mean, ~400g; adults jump 5.5 m/s, 700g, 1.5 ms, 1.1 m with friction coupling and no gears."
+    ],
+    "scientific_inferences": [
+      "Adults couple legs via coxal friction pads; gear loss at the final molt correlates with improved jump performance (Science 2013)."
+    ],
+    "illustrative_abstractions": [
+      "ALL visuals are 3D illustrations. Gear morphologies are stylized for legibility at macro scale. The lab proof scene is a 3D re-enactment of Burrows & Sutton's tendon-pull experiment, labeled as such. Gear-loss 'why' is presented explicitly as hypothesis."
+    ],
+    "honesty_rules": [
+      "On-screen persistent label: 3D ILLUSTRATION; proof scene: BURROWS & SUTTON, SCIENCE 2013 — 3D RE-ENACTMENT",
+      "Spoken hypothesis must be verbalized as hypothesis (line B6). No 'proven', 'scientists agree', '100%' language anywhere.",
+      "Gears function demonstrated ONLY in Issus coleoptratus; 12,000+ planthopper species carry the structures but were not mechanically tested.",
+      "No spoken like/subscribe. Comment prompt only, per channel rule."
+    ]
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W11_CELLULAR_INNER_CATHEDRAL",
+    "staging_topology": "microscopic_or_cosmic_diegetic",
+    "primary_prop_anchor": "issus_coleoptratus_hind_leg_gear_strips_amber_obsidian_lab",
+    "palette_family": "obsidian_chitin_amber_arthrodial_cyan_spine_gold_limit_coral",
+    "dominant_sequence_pattern": "macro_hook_to_scale_to_mechanism_to_proof_to_twist_to_insight_to_payoff_loop",
+    "hud_philosophy": "H2_DIEGETIC_IN_WORLD",
+    "why_not_previous_template": "Replaces coop/oviduct/bone bio-flesh worlds and synchrotron/field-dig archaeology worlds with a machined-biology macro void: obsidian glass obsidian-dark bench, amber chitin metal, cyan sync telemetry — a living gearbox aesthetic, no humans, no dirt, no husks."
+  },
+  "dramaturgy": {
+    "narrative_mode": "investigative_proof",
+    "intensity_arc": [
+      62,
+      70,
+      78,
+      88,
+      94,
+      76,
+      84,
+      58
+    ],
+    "beats": [
+      {
+        "beat_id": "B1_HOOK",
+        "t0": 0.0,
+        "t1": 5.2,
+        "anchor_line": "This bug's legs run on real gears. Not watch gears — biological ones.",
+        "dominant_emotion": "jolting disbelief, eyes locked on interlocking teeth",
+        "intensity_0_to_100": 62,
+        "visual_route": "MACRO_ACTION"
+      },
+      {
+        "beat_id": "B2_GUESS",
+        "t0": 5.2,
+        "t1": 13.9,
+        "anchor_line": "It's five millimeters long, and it jumps a full meter.",
+        "dominant_emotion": "scale vertigo + conspiratorial dare",
+        "intensity_0_to_100": 70,
+        "visual_route": "SCALE_TELEMETRY"
+      },
+      {
+        "beat_id": "B3_MECHANISM",
+        "t0": 13.9,
+        "t1": 29.333333,
+        "anchor_line": "Ten to twelve teeth, meshed perfectly. Both legs sync within thirty microseconds.",
+        "dominant_emotion": "ontological unease — nature as engineer",
+        "intensity_0_to_100": 78,
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B4_PROOF",
+        "t0": 29.333333,
+        "t1": 43.4,
+        "anchor_line": "Scientists pulled just one leg of a dead planthopper — and both legs fired together.",
+        "dominant_emotion": "peak shock — dead flesh obeys mechanics",
+        "intensity_0_to_100": 88,
+        "visual_route": "EVIDENCE_REENACTMENT"
+      },
+      {
+        "beat_id": "B5_TWIST",
+        "t0": 43.4,
+        "t1": 52.633333,
+        "anchor_line": "But here's the twist. The moment it grows up... the gears are gone.",
+        "dominant_emotion": "gut-drop betrayal, frame-wide silence vacuum",
+        "intensity_0_to_100": 94,
+        "visual_route": "TWIST_REVEAL"
+      },
+      {
+        "beat_id": "B6_INSIGHT",
+        "t0": 52.633333,
+        "t1": 71.666667,
+        "anchor_line": "The adult jumps even better. Five point five meters per second, at seven hundred times gravity.",
+        "dominant_emotion": "grudging admiration for a heartless design choice",
+        "intensity_0_to_100": 76,
+        "visual_route": "COMPARATIVE_DIPTYCH"
+      },
+      {
+        "beat_id": "B7_PAYOFF",
+        "t0": 71.666667,
+        "t1": 85.666667,
+        "anchor_line": "We first saw them in 1957. We finally understood them in 2013, with high-speed cameras.",
+        "dominant_emotion": "bridging awe — human ingenuity and nature rhyming",
+        "intensity_0_to_100": 84,
+        "visual_route": "MORPH_TIMELINE"
+      },
+      {
+        "beat_id": "B8_LOOP",
+        "t0": 85.666667,
+        "t1": 99.0,
+        "anchor_line": "Tell me which animal we crack open next. And don't look away... this same insect is about to jump again.",
+        "dominant_emotion": "anticipation, itch to rewatch (loop trigger)",
+        "intensity_0_to_100": 58,
+        "visual_route": "SEAMLESS_LOOP"
+      }
+    ],
+    "retention_architecture": {
+      "hook_within_s": 1.0,
+      "open_loop_at_s": 11.0,
+      "vacuum_before_twist_s": [
+        42.6,
+        43.45
+      ],
+      "protected_climax_windows_s": [
+        [
+          43.41,
+          48.55
+        ]
+      ],
+      "mid_roll_rehooks": [
+        13.9,
+        29.33,
+        43.41,
+        52.65,
+        71.66
+      ],
+      "loop_signal": "last frame == first frame; audio resolves to opening drone; CTA poses an open comment question"
+    },
+    "see_hide_pairs": [
+      {
+        "hidden_element": "Functional meshing gear strips hidden inside the nymphal hind-leg trochanter",
+        "hide_shot_id": "S03",
+        "hide_method": "in_situ_macro_encapsulation_in_obsidian_void",
+        "reveal_shot_id": "S07",
+        "reveal_method": "museum_relic_full_frame_revelation_under_tungsten_spot"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "Interlocking amber gear teeth returning to phase as a 99-second seamless-loop clockwork",
+        "planted_shot_id": "S01",
+        "callback_shot_id": "S08",
+        "meaning_shift": "Begins as swagger — the most precise machine ever evolved — and returns as elegy for a mechanism discarded at the final molt, looping forever."
+      }
+    ]
+  },
+  "production_design": {
+    "color_script": {
+      "base_hex": [
+        "#14161A",
+        "#C98A2B",
+        "#241C16",
+        "#0E3A38"
+      ],
+      "reserved_accent_hex": "#5CF2FF",
+      "accent_meaning": "The 30-microsecond hind-leg mechanical sync signature — reserved strictly for the gear-coupling flash and its telemetry ring, never for decoration.",
+      "motif_hex": "#E8A52C",
+      "act_progression": "Act 1 obsidian void + molten amber hero macro -> Act 2 cyan sync telemetry over cold steel tendon-lab -> Act 3 vermilion fire burst at the 30 us snap then funereal ivory exuvia -> museum tungsten amber requiem for the discarded mechanism."
+    },
+    "bruce_block_visual_arc": {
+      "space_progression": "Featureless macro void intimacy -> cramped leaf-midrib garden scale -> clinical lab bench confinement -> wide mournful moult cathedral -> dual petri diptych symmetry -> isolated museum pedestal.",
+      "line_motif_progression": "Radial gear-tooth sunburst straights -> matching male/female tooth arcs -> dying S-curve of the split exuvia -> paired mirrored dish rings -> crisp helix of the fossilized relic.",
+      "shape_silhouette_code": "Sunburst gear star against negative void; twin crescent strips; split dome of the cast-off shell; twin petri circles; solitary sunburst on a plinth.",
+      "tone_contrast_progression": "3.5:1 dark void key with amber kicker -> 5:1 lab chiaroscuro -> 9:1 vermilion snap at sync flash -> 8:1 sacred near-black moult -> 4:1 requiem warmth; climax holds the highest contrast and the ending returns to affinity.",
+      "climax_beat_id": "B5_TWIST",
+      "climax_visual_contrast_0_to_100": 86,
+      "resolution_visual_affinity_0_to_100": 71
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "GEARS_MACRO_VOID",
+      "world_unit_scale": "1.0 world unit = 1.0 millimeter macro space (hero gear strips ~4.0 units diameter, 10-12 teeth)",
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Gears advance left-to-right across the axis; camera stays strictly on the +Z side of the line; macro moves travel along +Z only.",
+      "key_light_source_and_direction": "Key 3200K tungsten-amber source from (+0.4, +0.9, +0.6) with cold #5CF2FF telemetry rim from (-0.7, +0.2, -0.5)",
+      "scale_reference_object": "12-tooth amber gear strip beside 1.0 mm millimetre scale ticks and the issus dorsal thorax silhouette"
+    },
+    {
+      "scene_id": "NYMPH_LEAF_CANOPY",
+      "world_unit_scale": "1.0 world unit = 1.0 centimeter (5 mm issus nymph on a midrib, monstera leaf two hands wide)",
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Nymph faces screen-right along the midrib (+X); camera stays on the +Z side; crane move descends only.",
+      "key_light_source_and_direction": "5200K diffuse canopy skylight from (+0.3, +1.0, +0.35) with leaf-green bounce fill from below (0.0, -0.2, +0.3)",
+      "scale_reference_object": "Issus coleoptratus nymph (5.0 mm body) standing on a 24 mm leaf midrib beside a 3 mm dew droplet"
+    },
+    {
+      "scene_id": "LAB_TENDON_BENCH",
+      "world_unit_scale": "1.0 world unit = 1.0 centimeter (dissected dead nymph pinned flat on obsidian bench)",
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Specimen axis runs along X with head screen-left; tendon pull travels +X; camera stays on the +Z side.",
+      "key_light_source_and_direction": "4800K hard lab spot from (0.0, +1.0, +0.35) with #5CF2FF telemetry bounce off anodized calipers",
+      "scale_reference_object": "Pinned issus nymph specimen (5.0 mm), jeweler calipers, 0.01 N load cell gauge, and a 3 mm brass bench scale"
+    },
+    {
+      "scene_id": "MOULT_MIDNIGHT",
+      "world_unit_scale": "1.0 world unit = 1.0 centimeter (empty exuvia hanging from an oat stem at midnight)",
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Exuvia hangs vertical screen-center; the split opens toward camera; camera stays on the +Z side.",
+      "key_light_source_and_direction": "2700K ember practicals from frame-left (-0.8, +0.3, +0.45) with a single moon-cool rim from upper-right (+0.6, +0.9, -0.3)",
+      "scale_reference_object": "Cast-off exuvia (5.5 mm) clinging to an oat stem beside a 4 mm rice grain"
+    },
+    {
+      "scene_id": "ADULT_VS_NYMPH_DIPTYCH",
+      "world_unit_scale": "1.0 world unit = 1.0 centimeter (two 60 mm petri dishes side by side on the void bench)",
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Nymph dish screen-left, adult dish screen-right; comparison axis along X; camera stays on the +Z side.",
+      "key_light_source_and_direction": "4400K dual dish spots from (+1.35, +1.0, +0.5) and (-1.35, +1.0, +0.5) with warm-left juvenile-amber vs cool-right adult-steel accents",
+      "scale_reference_object": "Two petri dishes (60 mm): left holds a pinned nymph tibia with gears, right holds an adult tibia with friction pads"
+    },
+    {
+      "scene_id": "MUSEUM_GRAND_HALL",
+      "world_unit_scale": "1.0 world unit = 10.0 centimeters (relic pedestal in a dark basalt hall)",
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Pedestal axis vertical screen-center; visitor sight-line along Z; camera stays on the +Z side.",
+      "key_light_source_and_direction": "2800K museum pin-spot from (0.0, +1.0, +0.25) with a cold moon shaft from a skylight (+0.3, +1.0, -0.6)",
+      "scale_reference_object": "Museum pedestal card: \"ISSUS COLEOPTRATUS - TROCHANTAL GEARING - 1957 / 2013\" beside a 25 mm display plaque"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B1_HOOK",
+      "scene_id": "GEARS_MACRO_VOID",
+      "t0": 0.0,
+      "t1": 5.2,
+      "subject_id": "gear_macro_amber",
+      "subject_width_m": 0.004,
+      "shot_size": "MACRO",
+      "camera_angle": "low_angle_hero",
+      "camera_pos_xyz": [
+        0.16,
+        0.94,
+        3.38
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.62,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "push_in",
+      "ease": "easeOutQuart",
+      "motivation": "APPROACH",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Anchor frame 0 on the interlocking amber sunburst gear pair inside the void while the hook flash ticks across the teeth.",
+      "reason": "A slow 35mm hero approach gives the 4 mm mechanism monument scale before the line lands, then tightens as the hook peaks.",
+      "layers_fg_mg_bg": {
+        "fg": "Neon-edged tooth arc shearing past frame-left bokeh",
+        "mg": "Amber 12-tooth gear at true mesh phase with obsidian hub",
+        "bg": "Starfield-grade dust motes over deep obsidian gradient"
+      },
+      "start_frame_desc": "Wide amber sunburst gear floating in obsidian void, hook tick flash frozen mid-flare, HUD line THIS BUG LEGS RUN ON REAL GEARS.",
+      "end_frame_desc": "Tighter macro of the same gear filling frame, teeth shearing past the lens, hook caption line completing.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.44,
+        0.5
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_10",
+      "rejected_alternative": "Rejected a talking-head intro; the machine itself must be the first image or the hook dies on scroll.",
+      "pov_mode": "objective"
+    },
+    {
+      "id": "S02",
+      "beat_id": "B2_GUESS",
+      "scene_id": "NYMPH_LEAF_CANOPY",
+      "t0": 5.2,
+      "t1": 13.9,
+      "subject_id": "issus_nymph_midrib",
+      "subject_width_m": 1.6,
+      "shot_size": "MS",
+      "camera_angle": "eye_level_wide",
+      "camera_pos_xyz": [
+        2.05,
+        1.62,
+        3.75
+      ],
+      "look_at_xyz": [
+        -0.28,
+        0.42,
+        0.55
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "medium",
+      "move": "crane_arc",
+      "ease": "easeInOutCubic",
+      "motivation": "REVEAL",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Reveal the actual animal, a 5 mm nymph on a midrib, to ground the impossible gear claim in a living body.",
+      "reason": "A descending crane from garden scale to the midrib converts macro astonishment into biological scale vertigo.",
+      "layers_fg_mg_bg": {
+        "fg": "Out-of-focus monstera fenestration blades crossing the near corner",
+        "mg": "Issus nymph gripping the dewed midrib with hind legs",
+        "bg": "Deep canopy bokeh, sunshafts, hanging vine silhouettes"
+      },
+      "start_frame_desc": "Monstera garden wide, nymph small on the midrib, impossible scale unexplained, lower-third WHY CANT IT JUMP STRAIGHT.",
+      "end_frame_desc": "Closer on the nymph body plan and the ghost-arc hologram sketching its 1-metre jump trajectory.",
+      "eye_trace_start_xy": [
+        0.44,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.36,
+        0.47
+      ],
+      "cut_in_type": "straight_cut",
+      "murch_cut_driver": "story_7",
+      "rejected_alternative": "Rejected cutting to a textbook diagram; the living insect on the leaf is the only scale ruler that matters.",
+      "pov_mode": "objective"
+    },
+    {
+      "id": "S03",
+      "beat_id": "B3_MECHANISM",
+      "scene_id": "GEARS_MACRO_VOID",
+      "t0": 13.9,
+      "t1": 29.333333,
+      "subject_id": "twin_gear_strips",
+      "subject_width_m": 0.003,
+      "shot_size": "ECU",
+      "camera_angle": "frontal_macro",
+      "camera_pos_xyz": [
+        0.05,
+        0.76,
+        2.35
+      ],
+      "look_at_xyz": [
+        0.01,
+        0.565,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "shallow",
+      "move": "static",
+      "ease": null,
+      "motivation": null,
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Witness lock on the meshing strips at the instant of the 30 microsecond synchronization flash; camera dead still, event violent.",
+      "reason": "A locked 50 mm frame forces the eye onto the mesh point; the flash, ring and tooth alignment do all the moving.",
+      "layers_fg_mg_bg": {
+        "fg": "void gradient",
+        "mg": "subject",
+        "bg": "obsidian void gradient"
+      },
+      "start_frame_desc": "Twin 12-tooth strips at half-tooth mesh phase, silent obsidian void, HUD 10-12 TEETH MESHED PERFECTLY.",
+      "end_frame_desc": "Same locked frame at the flash peak; twin strips white-lit for an instant, sync ring expanding, both legs fired together.",
+      "eye_trace_start_xy": [
+        0.36,
+        0.47
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "straight_cut",
+      "murch_cut_driver": "story_9",
+      "rejected_alternative": "Rejected orbiting the mechanism; a drifting camera dilutes the single-frame sync revelation to nothing.",
+      "pov_mode": "objective"
+    },
+    {
+      "id": "S04",
+      "beat_id": "B4_PROOF",
+      "scene_id": "LAB_TENDON_BENCH",
+      "t0": 29.333333,
+      "t1": 43.4,
+      "subject_id": "dead_specimen_tendon_pull",
+      "subject_width_m": 0.012,
+      "shot_size": "CU",
+      "camera_angle": "low_angle_macro",
+      "camera_pos_xyz": [
+        1.1,
+        1.02,
+        2.55
+      ],
+      "look_at_xyz": [
+        -0.28,
+        0.17,
+        -0.05
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "medium",
+      "move": "static",
+      "ease": null,
+      "motivation": null,
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Locked witness frame on the Burrows and Sutton dead-leg re-enactment as the severed leg pair snaps together under tendon pull.",
+      "reason": "A still bench, a dead animal, one disobedient machine; stillness is what makes the snap uncanny.",
+      "layers_fg_mg_bg": {
+        "fg": "void gradient",
+        "mg": "subject",
+        "bg": "obsidian void gradient"
+      },
+      "start_frame_desc": "Pinned nymph on obsidian bench, gauge at rest, callout BURROWS AND SUTTON SCIENCE 2013 DEAD LEG SNAPS.",
+      "end_frame_desc": "Gauge needle spiked, specimen mid-snap, vermilion flash dying, ghost launch arcing up-frame, 200x BODY LENGTH.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.46,
+        0.52
+      ],
+      "cut_in_type": "straight_cut",
+      "murch_cut_driver": "technical_7",
+      "rejected_alternative": "Rejected a sliding dolly across the bench; the audience must not be allowed to look away from the dead leg.",
+      "pov_mode": "objective"
+    },
+    {
+      "id": "S05",
+      "beat_id": "B5_TWIST",
+      "scene_id": "MOULT_MIDNIGHT",
+      "t0": 43.4,
+      "t1": 52.633333,
+      "subject_id": "exuvia_moult",
+      "subject_width_m": 0.02,
+      "shot_size": "CU",
+      "camera_angle": "high_angle_moult",
+      "camera_pos_xyz": [
+        1.95,
+        1.72,
+        3.05
+      ],
+      "look_at_xyz": [
+        0.02,
+        0.32,
+        0.02
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "shallow",
+      "move": "static",
+      "ease": null,
+      "motivation": null,
+      "held_stillness_beat": true,
+      "dramatic_purpose": "HUD-free sacred frame; the exuvia splits under midnight ember light and the gears are left inside the cast-off shell forever.",
+      "reason": "Protected silence; a locked wide lets the split dome, falling gold tooth fragments and void do the whole story.",
+      "layers_fg_mg_bg": {
+        "fg": "void gradient",
+        "mg": "subject",
+        "bg": "obsidian void gradient"
+      },
+      "start_frame_desc": "Hanging exuvia dome intact against ember-dark void, single rim light, absolute silence, no HUD, no captions.",
+      "end_frame_desc": "Dome split wide, hollow gear ring left glinting inside the shell, embers drifting, silence holding to the cut.",
+      "eye_trace_start_xy": [
+        0.46,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.49
+      ],
+      "cut_in_type": "hard_cut_to_silence",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected score, HUD and narration here; the cast-off shell in silence is the entire twist.",
+      "pov_mode": "objective"
+    },
+    {
+      "id": "S06",
+      "beat_id": "B6_INSIGHT",
+      "scene_id": "ADULT_VS_NYMPH_DIPTYCH",
+      "t0": 52.633333,
+      "t1": 71.666667,
+      "subject_id": "petri_diptych",
+      "subject_width_m": 1.4,
+      "shot_size": "MS",
+      "camera_angle": "eye_level_diptych",
+      "camera_pos_xyz": [
+        -2.75,
+        1.12,
+        2.95
+      ],
+      "look_at_xyz": [
+        -1.25,
+        0.34,
+        0.0
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "medium",
+      "move": "truck_lateral",
+      "ease": "easeInOutSine",
+      "motivation": "RELATE",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Truck laterally across the nymph-vs-adult diptych to prove adults jump better precisely because the gears are gone.",
+      "reason": "A lateral truck unifies the two dishes into one argument; same insect, two solutions, one wins.",
+      "layers_fg_mg_bg": {
+        "fg": "Bench edge specular streak with drifting spore bokeh",
+        "mg": "Twin petri dishes on steel ring stands",
+        "bg": "Amber-to-steel gradient void with ember dust"
+      },
+      "start_frame_desc": "Left dish; pinned nymph tibia, gears glinting, caption FIVE OR SIX CHANCES ADULTS GET NONE.",
+      "end_frame_desc": "Right dish; adult tibia with friction pads, steel ghost ring igniting, 5.5 m/s 700x GRAVITY ADULT.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.49
+      ],
+      "eye_trace_end_xy": [
+        0.56,
+        0.5
+      ],
+      "cut_in_type": "straight_cut",
+      "murch_cut_driver": "rhythm_8",
+      "rejected_alternative": "Rejected a split-screen wipe; a physical truck across real dishes keeps the comparison honest.",
+      "pov_mode": "objective"
+    },
+    {
+      "id": "S07",
+      "beat_id": "B7_PAYOFF",
+      "scene_id": "MUSEUM_GRAND_HALL",
+      "t0": 71.666667,
+      "t1": 85.666667,
+      "subject_id": "museum_gear_relic",
+      "subject_width_m": 0.014,
+      "shot_size": "CU",
+      "camera_angle": "eye_level_museum",
+      "camera_pos_xyz": [
+        -1.42,
+        1.86,
+        2.8
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.52,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "shallow",
+      "move": "static",
+      "ease": null,
+      "motivation": null,
+      "held_stillness_beat": true,
+      "dramatic_purpose": "Museum relic frame; amber specimen morphs to steel as the 1957-to-2013 timeline lands under a dead-still camera.",
+      "reason": "Stillness against the morph makes 56 years of ignorance feel like a single held breath.",
+      "layers_fg_mg_bg": {
+        "fg": "void gradient",
+        "mg": "subject",
+        "bg": "obsidian void gradient"
+      },
+      "start_frame_desc": "Relic on the plinth under pin-spot, plaque SPOTTED 1957 UNDERSTOOD 2013, timeline ring dim.",
+      "end_frame_desc": "Relic fully steel, timeline ring ignited cyan, brass-to-chrome morph complete, HIGH-SPEED CAMERAS FINALLY SAW THE TRICK.",
+      "eye_trace_start_xy": [
+        0.56,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "straight_cut",
+      "murch_cut_driver": "story_11",
+      "rejected_alternative": "Rejected orbiting the pedestal; reverence requires the visitor to stand still.",
+      "pov_mode": "objective"
+    },
+    {
+      "id": "S08",
+      "beat_id": "B8_LOOP",
+      "scene_id": "GEARS_MACRO_VOID",
+      "t0": 85.666667,
+      "t1": 99.0,
+      "subject_id": "gear_macro_amber",
+      "subject_width_m": 0.004,
+      "shot_size": "MACRO",
+      "camera_angle": "low_angle_hero",
+      "camera_pos_xyz": [
+        0.09,
+        0.76,
+        2.46
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.62,
+        0.05
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "pull_out",
+      "ease": "easeInOutCubic",
+      "motivation": "WITHDRAW",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Reverse-track out of the gear to the exact frame-0 wide so the loop closes invisibly on the comment question.",
+      "reason": "A mirror pull-out of the S01 approach makes the seam indistinguishable to a rewatching eye.",
+      "layers_fg_mg_bg": {
+        "fg": "Tooth arc shearing past frame-right bokeh",
+        "mg": "Amber 12-tooth gear at loop phase, hook tick re-armed",
+        "bg": "Starfield-grade dust motes over deep obsidian gradient"
+      },
+      "start_frame_desc": "Macro of the amber sunburst teeth overfilling frame, loop servo tick, caption EVERY TINY CREATURE HIDES A MACHINE.",
+      "end_frame_desc": "Exact frame-0 wide composition restored, hook line re-armed, comment question hanging, seam-free restart.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "cut_in_type": "match_cut_shape",
+      "murch_cut_driver": "emotion_10",
+      "rejected_alternative": "Rejected a hard fade to black; the loop only works if frame 2970 equals frame 0.",
+      "pov_mode": "objective"
+    }
+  ],
+  "sound_dramaturgy": {
+    "acoustic_world_signature": "Zero-hiss sub-240 Hz obsidian sub-drone bed riding a 99-second loop; Karplus-Strong plucked low strings and bowed sub-cello under MACRO beats; FM cyan sync pings reserved for the 30 us flash; powder-thin paper rustle and membrane snaps for the exuvia; close-mic lab foley (pin, probe, load-cell click) in S04; taiko-sized sine drop on the sync beat; vacuum-silent HUD-free window 43.41-48.55 s; dry loop-locked drone returns at 99.0 s to close the circle.",
+    "pre_twist_silence_window_s": [
+      42.6,
+      43.41
+    ],
+    "protected_hud_free_climax_windows_s": [
+      [
+        43.41,
+        48.55
+      ]
+    ],
+    "ticking_clock_or_pulse": "A felt-not-heard 52 bpm sub pulse under the gear-sync risers; the S03 30 us flash detonates on an off-beat taiko accent; S01 hook-tick servo re-arms at 97.55 s to hand the loop back to frame 0.",
+    "j_l_cut_bridges": [
+      "Shepard-tone riser swells through S03 and chokes to hard vacuum at the 30 us flash, then bleeds a decaying room-tone tail into S04.",
+      "The exuvia paper-crack L-cuts across the S05 hard cut into S06, bridging the twist into the diptych without breaking the silence."
+    ]
+  }
+}
