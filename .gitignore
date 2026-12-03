@@ -13,6 +13,7 @@ dist/
 # Local connector downloads, reference search results, and Python caches.
 /google_drive/
 /image-search/
+.venv*/
 __pycache__/
 *.pyc
 .pytest_cache/

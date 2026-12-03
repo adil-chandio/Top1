@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>THE STICK PARADOX — V15 Prestige Cinema Master (1080x1920 @ 30 fps, seamless loop)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+/* V15 Prestige Cinema SDK — the mandated composer / cast / VFX / typography layer. */
+import {
+  createGodV2CinemaComposer,
+  createGpuHudCompositor,
+  loadGodV2LuxuryAndArabicFonts,
+  createDepthOccluded3DTitleGodV2,
+  drawGodV2KineticTypography,
+  drawGodV2SpatialCallout,
+  createInvestigativeTrajectoryRibbon,
+  createCylindricalGodRayBeam,
+  createDiegeticEvidenceCard3D,
+  enableSurgicalCrossSectionOnMaterial,
+  enableBlueprintScanWaveOnMaterial,
+  assertSafeLatinGlyphs,
+} from '/tools/monarch-v6-imax-sdk/index.js';
+/* 240 Hz rigid-body solver for the throw — `cannon-es` (V15 gate 2). */
+import * as CANNON from '/@fs/tmp/v6_runtime/node_modules/cannon-es/dist/cannon-es.js';
+import { createStickParadoxWorld } from '/projects/the-stick-paradox/world_stick_paradox.js';
+
+const params = new URLSearchParams(window.location.search);
+const RENDER_W = parseInt(params.get('w') || '1080', 10);
+const RENDER_H = parseInt(params.get('h') || '1920', 10);
+const PLAIN = location.search.includes('plain=1');
+const FPS = 30;
+const TOTAL_FRAMES = 1380;
+const TOTAL_S = TOTAL_FRAMES / FPS;
+
+const plan = await (await fetch('/projects/the-stick-paradox/director-plan.json')).json();
+const cap = await (await fetch('/projects/the-stick-paradox/caption-timings.json')).json();
+const shotById = Object.fromEntries(plan.shots.map((s) => [s.id, s]));
+const SHOTS = plan.shots;
+const envFor = (t) => {
+  const f = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(t * FPS)));
+  const e = cap.frame_env[f] || [0, 0];
+  return { sub: e[0], trans: e[1] };
+};
+
+/* ---------- fonts: Bebas Neue + Montserrat var + Playfair italic + Amiri/Naskh ---------- */
+await loadGodV2LuxuryAndArabicFonts();
+
+const canvas = document.createElement('canvas');
+canvas.width = RENDER_W; canvas.height = RENDER_H;
+document.body.appendChild(canvas);
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+renderer.setSize(RENDER_W, RENDER_H, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+// God V2 composer owns tone/exposure/DOF/bloom — renderer must stay linear, untone-mapped
+renderer.toneMapping = PLAIN ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+renderer.outputColorSpace = PLAIN ? THREE.SRGBColorSpace : THREE.LinearSRGBColorSpace;
+if (PLAIN) renderer.toneMappingExposure = 1.04;
+renderer.autoClear = false;
+const gl = renderer.getContext();
+
+const world = await createStickParadoxWorld();
+const { scene, camera } = world;
+
+const composer = createGodV2CinemaComposer(renderer, RENDER_W, RENDER_H, { linearHdrScene: true });
+const hud = createGpuHudCompositor(renderer, RENDER_W, RENDER_H);
+
+// PMREM environment: the film's own dawn sky, so brass, eyes, the puddle and the
+// galvanised drum all reflect the light that is actually in the story. The old pass
+// used three's RoomEnvironment - a lit office - which is a large part of why the
+// street read as a greybox: every specular in frame was answering a ceiling light.
+const pmrem = new THREE.PMREMGenerator(renderer);
+const SKY_TEX = world.skyTexture();
+const ENV_TEX = pmrem.fromEquirectangular(SKY_TEX).texture;
+scene.environment = ENV_TEX;
+scene.environmentIntensity = 0.85;
+
+camera.aspect = RENDER_W / RENDER_H;
+camera.near = 0.06; camera.far = 140.0;
+
+/* ---------- lights (one authored rig per set; street also re-tinted per act) ---------- */
+const streetHemi = new THREE.HemisphereLight('#a9c2ef', '#6d5136', 0.30); // cold zenith, warm bounce off the stone
+const streetSun = new THREE.DirectionalLight('#ffcf96', 3.62);
+streetSun.position.set(-8.0, 3.1, -6.8); // low dawn behind-left: backlit rim vs the framed sunrise
+streetSun.castShadow = true;
+streetSun.shadow.mapSize.set(2048, 2048);
+streetSun.shadow.camera.left = -8; streetSun.shadow.camera.right = 8;
+streetSun.shadow.camera.top = 9; streetSun.shadow.camera.bottom = -6;
+streetSun.shadow.camera.near = 1; streetSun.shadow.camera.far = 60;
+streetSun.shadow.bias = -0.00035; streetSun.shadow.normalBias = 0.010; streetSun.shadow.radius = 4.2;
+streetSun.shadow.camera.updateProjectionMatrix();
+const streetFill = new THREE.DirectionalLight('#8fa9d8', 0.22); streetFill.position.set(6.5, 4.4, 6.5); // cold sky on the shadow side
+const streetBounce = new THREE.PointLight('#ffbe80', 4.0, 12, 2); streetBounce.position.set(2.6, 1.05, 3.4); // low, only a wall-bounce lift
+
+const clinicHemi = new THREE.HemisphereLight('#eef0ee', '#332e28', 0.42);
+const clinicKey = new THREE.DirectionalLight('#fff0d2', 1.55);
+clinicKey.position.set(7.4, 4.6, 0.8); // through the venetian slat window (right wall)
+clinicKey.castShadow = true;
+clinicKey.shadow.mapSize.set(2048, 2048);
+clinicKey.shadow.camera.left = -5; clinicKey.shadow.camera.right = 5;
+clinicKey.shadow.camera.top = 6; clinicKey.shadow.camera.bottom = -3;
+clinicKey.shadow.camera.near = 1; clinicKey.shadow.camera.far = 30;
+clinicKey.shadow.bias = -0.0005; clinicKey.shadow.radius = 4;
+clinicKey.shadow.camera.updateProjectionMatrix();
+const workshopBounce = new THREE.PointLight('#ffb877', 2.1, 4.2, 2); workshopBounce.position.set(0.9, 0.30, 0.55);
+const chaiWarm = new THREE.PointLight('#ffb066', 3.4, 3.6, 2); chaiWarm.position.set(-1.7, 0.95, -1.5);
+const doorSpill = new THREE.SpotLight('#ffedcd', 8.5, 9, 0.62, 0.65, 1.4);
+doorSpill.position.set(-2.2, 1.9, -3.4); doorSpill.target.position.set(0.1, 0.6, -1.2);
+
+// the room's only fill was landing on a near-black floor, so the bottom half of every
+// workshop frame went to mud; a lime floor bounces, and the key needs a little to bend
+const workshopHemi = new THREE.HemisphereLight('#e8d6ae', '#4a3520', 0.62);
+const workshopShaft = new THREE.SpotLight('#ffd88e', 32, 13, 0.42, 0.55, 1.6);
+const dawnBlade = new THREE.PointLight('#ffc96e', 5.2, 2.4, 2); dawnBlade.position.set(-0.42, 1.32, -0.72); // S16 only
+workshopShaft.position.set(3.1, 3.25, -0.35); workshopShaft.target.position.set(-0.6, 0.35, -1.6);
+workshopShaft.castShadow = true;
+workshopShaft.shadow.mapSize.set(1024, 1024);
+workshopShaft.shadow.bias = -0.0004;
+
+const rig = {
+  street: { hemi: streetHemi, key: streetSun, extras: [streetFill, streetBounce], exposure: 0.955, sky: true, bgI: 0.60, fog: '#e9cfae', fogNear: 34, fogFar: 104, bg: '#f5d9a8' },
+  clinic: { hemi: clinicHemi, key: clinicKey, extras: [chaiWarm, doorSpill], exposure: 1.00, fog: '#d9d6cc', fogNear: 14, fogFar: 34, bg: '#1a1815' },
+  workshop: { hemi: workshopHemi, key: workshopShaft, extras: [workshopBounce], exposure: 1.00, fog: '#141010', fogNear: 9, fogFar: 24, bg: '#0e0c0a' },
+};
+let active = [];
+let composerExposure = 1.0;
+function bindRig(name) {
+  for (const l of active) scene.remove(l);
+  active = [];
+  const r = rig[name];
+  active.push(r.hemi, r.key, ...r.extras);
+  for (const l of active) scene.add(l);
+  if (r.key.target) scene.add(r.key.target);
+  composerExposure = r.exposure;
+  scene.fog = new THREE.Fog(r.fog, r.fogNear, r.fogFar);
+  // the open street keeps the real sky (and its sun) behind the walls; the two
+  // interiors stay on a flat plate because their backgrounds are walls anyway
+  scene.background = r.sky ? SKY_TEX : new THREE.Color(r.bg);
+  scene.backgroundIntensity = r.bgI ?? 1.0;
+}
+
+const SET_OF = { S01: 'street', S02: 'street', S03: 'street', S04: 'street', S05: 'street', S06: 'clinic', S07: 'clinic', S08: 'clinic', S09: 'clinic', S10: 'street', S11: 'street', S12: 'street', S13: 'workshop', S14: 'street', S15: 'street', S16: 'street' };
+
+/* ==========================================================================
+   1. CAMERA TIMELINE — every shot's `move` becomes a real, frame-continuous
+   move (the stills pipeline keeps using the static anchor pose at t0).
+   ========================================================================== */
+const SENSOR_H_MM = 36.0;
+const fovYForLens = (lensMm) => THREE.MathUtils.radToDeg(2 * Math.atan((SENSOR_H_MM * 0.5) / lensMm));
+const easeInOutCubic = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const easeInCubic = (u) => u * u * u;
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+
+function shotAtFrame(f) {
+  const t = f / FPS;
+  for (let i = 0; i < SHOTS.length; i++) {
+    if (t >= SHOTS[i].t0 && (t < SHOTS[i].t1 || i === SHOTS.length - 1)) return { shot: SHOTS[i], u: clamp01((t - SHOTS[i].t0) / (SHOTS[i].t1 - SHOTS[i].t0)), i };
+  }
+  return { shot: SHOTS[0], u: 0, i: 0 };
+}
+
+const _look = new THREE.Vector3();
+const _right = new THREE.Vector3();
+const _fwd = new THREE.Vector3();
+const _camTarget = new THREE.Vector3();
+
+function stageCamera(shot, u = 0, t = 0) {
+  const [cx, cy, cz] = shot.camera_pos_xyz;
+  const [lx, ly, lz] = shot.look_at_xyz;
+  _look.set(lx, ly, lz);
+  _camTarget.set(cx, cy, cz);
+  let fov = fovYForLens(shot.lens_mm_equiv);
+
+  const eu = shot.ease === 'easeInCubic' ? easeInCubic(u) : shot.ease === 'easeInOutCubic' ? easeInOutCubic(u) : u;
+  _fwd.subVectors(_look, _camTarget).normalize();
+  _right.crossVectors(_fwd, camera.up).normalize();
+
+  if (shot.move === 'push_in') _camTarget.addScaledVector(_fwd, 0.115 * eu);
+  else if (shot.move === 'tracking_follow') _camTarget.addScaledVector(_right, -0.30 * (eu - 0.5) * 2 * 0.5).addScaledVector(_fwd, 0.05 * eu);
+  else if (shot.move === 'crane_arc') {
+    const ang = -0.16 * eu;
+    const off = _camTarget.clone().sub(_look);
+    off.applyAxisAngle(new THREE.Vector3(0, 1, 0), ang);
+    _camTarget.copy(_look).add(off);
+    _camTarget.y += 0.34 * eu;
+    fov -= 1.6 * eu;
+  }
+  // B7 loop law: the last shot glides onto the Frame-0 tableau so 1379 -> 0 is a true match cut.
+  const loopK = shot.id === 'S16' ? easeInOutCubic(clamp01((u - 0.26) / 0.74)) : 0;
+  // 0.22 Hz operator breathing on a sticks-shot reads as "held", never as locked off - and it
+  // releases to zero across the last 0.4 s so the loop seam lands on the same pixels it left.
+  const sway = (shot.move === 'static' ? 0.0035 : 0.0022) * (1 - loopK);
+  _camTarget.x += Math.sin(t * 1.37) * sway + Math.sin(t * 0.61 + 1.7) * sway * 0.6;
+  _camTarget.y += Math.sin(t * 1.11 + 0.9) * sway * 0.8;
+  _camTarget.z += Math.cos(t * 0.83 + 2.2) * sway * 0.7;
+  if (loopK > 0) {
+    const [ax, ay, az] = shotById.S01.camera_pos_xyz;
+    const [bx, by, bz] = shotById.S01.look_at_xyz;
+    _camTarget.lerp(new THREE.Vector3(ax, ay, az), loopK);
+    _look.lerp(new THREE.Vector3(bx, by, bz), loopK);
+    fov = THREE.MathUtils.lerp(fov, fovYForLens(shotById.S01.lens_mm_equiv), loopK);
+  }
+
+  camera.fov = fov;
+  camera.position.copy(_camTarget);
+  camera.lookAt(_look);
+  camera.updateProjectionMatrix();
+  return { look: _look.clone(), dist: camera.position.distanceTo(_look) };
+}
+
+/* ==========================================================================
+   2. 240 Hz `cannon-es` throw — baked once, sampled with sub-frame slerp.
+   The release frame, the bin strike and the audio clang share one clock.
+   ========================================================================== */
+const THROW = cap.throw || { release_s: 29.02, clang_s: 29.98 };
+const PHYS_HZ = 240;
+const BIN_AT = new THREE.Vector3(1.08, 0, 0.02);
+const RIM_Y = 0.56, BIN_R = 0.168;
+const COM_START = new THREE.Vector3(0.42, 1.58, 0.86);
+const FLIGHT_T = THROW.clang_s - THROW.release_s;
+
+const throwSamples = (() => {
+  const w = new CANNON.World({ gravity: new CANNON.Vec3(0, -9.82, 0) });
+  w.broadphase = new CANNON.SAPBroadphase(w);
+  w.allowSleep = false;
+  w.solver.iterations = 16;
+  w.defaultContactMaterial.friction = 0.32;
+  w.defaultContactMaterial.restitution = 0.28;
+
+  const steelBin = new CANNON.Material('galvanized');
+  const woodCane = new CANNON.Material('cane');
+  w.addContactMaterial(new CANNON.ContactMaterial(steelBin, woodCane, { friction: 0.24, restitution: 0.34 }));
+
+  const ground = new CANNON.Body({ mass: 0, shape: new CANNON.Plane(), material: steelBin });
+  ground.quaternion.setFromEuler(-Math.PI / 2, 0, 0);
+  ground.name = 'paving';
+  w.addBody(ground);
+
+  // Open-topped drum: floor disc + 8 wall panels so the stick can clang and rattle inside.
+  const binBodies = [];
+  const floor = new CANNON.Body({ mass: 0, material: steelBin });
+  floor.addShape(new CANNON.Box(new CANNON.Vec3(BIN_R, 0.02, BIN_R)));
+  floor.position.set(BIN_AT.x, 0.045, BIN_AT.z);
+  binBodies.push(floor);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    const wall = new CANNON.Body({ mass: 0, material: steelBin });
+    wall.addShape(new CANNON.Box(new CANNON.Vec3(BIN_R * 0.8, RIM_Y * 0.5, 0.012)));
+    wall.position.set(BIN_AT.x + Math.cos(a) * BIN_R, RIM_Y * 0.5, BIN_AT.z + Math.sin(a) * BIN_R);
+    wall.quaternion.setFromEuler(0, -a, 0);
+    binBodies.push(wall);
+  }
+  binBodies.forEach((b, i) => (b.name = i === 0 ? 'bin-floor' : 'bin-panel'));
+  for (const b of binBodies) w.addBody(b);
+
+  // Cane as a 0.86 m rod (mass 0.62 kg) — the visual group hangs from its butt end.
+  const caneBody = new CANNON.Body({ mass: 0.62, material: woodCane, position: new CANNON.Vec3().copy(COM_START) });
+  caneBody.addShape(new CANNON.Box(new CANNON.Vec3(0.024, 0.43, 0.024)));
+  caneBody.quaternion.setFromEuler(0.34, 0.18, -0.28);
+  const g = -9.82, T = FLIGHT_T;
+  const aim = new THREE.Vector3(BIN_AT.x, RIM_Y + 0.10, BIN_AT.z);
+  const d = aim.clone().sub(COM_START);
+  caneBody.velocity.set(d.x / T, (d.y - 0.5 * g * T * T) / T, d.z / T);
+  caneBody.angularVelocity.set(2.6, 1.5, -3.4);
+  w.addBody(caneBody);
+
+  const nSteps = Math.round((33.0 - THROW.release_s) * PHYS_HZ);
+  const out = new Float32Array(nSteps * 7);
+  const dt = 1 / PHYS_HZ;
+  // The solver's own first-contact record: the collide event is the truth the clang answers,
+  // and it also names what was hit (drum panel / drum rim / paving) — no geometric proxy.
+  let firstContact = -1, contactName = '';
+  let contactClock = 0; // advanced before every step, read by the collide listener below
+  caneBody.addEventListener('collide', (e) => {
+    if (firstContact >= 0) return;
+    firstContact = contactClock * dt;
+    contactName = (e.body && e.body.name) || (e.target && e.target.name) || 'unknown';
+  });
+  for (let i = 0; i < nSteps; i++) {
+    contactClock = i + 1;
+    w.step(dt);
+    const p = caneBody.position, q = caneBody.quaternion;
+    out[i * 7 + 0] = p.x; out[i * 7 + 1] = p.y; out[i * 7 + 2] = p.z;
+    out[i * 7 + 3] = q.x; out[i * 7 + 4] = q.y; out[i * 7 + 5] = q.z; out[i * 7 + 6] = q.w;
+  }
+  console.log(`[throw] solver first contact ${THROW.release_s + firstContact} s on "${contactName}"`);
+  const impact = (() => {
+    for (let i = 0; i < nSteps; i++) {
+      const x = out[i * 7], y = out[i * 7 + 1], z = out[i * 7 + 2];
+      if (y < RIM_Y + 0.06 && Math.hypot(x - BIN_AT.x, z - BIN_AT.z) < BIN_R + 0.05) return i;
+    }
+    return Math.round(FLIGHT_T * PHYS_HZ);
+  })();
+  return { out, nSteps, impact, firstContact_s: firstContact >= 0 ? firstContact : -1, contactName, impact_s: THROW.release_s + impact / PHYS_HZ };
+})();
+
+const _pos = new THREE.Vector3();
+const _qa = new THREE.Quaternion();
+const _qb = new THREE.Quaternion();
+const _qq = new THREE.Quaternion();
+const _off = new THREE.Vector3();
+const CANE_HALF = 0.43;
+
+function sampleThrow(t) {
+  if (t < THROW.release_s) return null;
+  const s = Math.min(throwSamples.nSteps - 1.001, (t - THROW.release_s) * PHYS_HZ);
+  const i = Math.floor(s), fr = s - i;
+  const A = throwSamples.out, j = i * 7, k = Math.min(throwSamples.nSteps - 1, i + 1) * 7;
+  _pos.set(A[j] + (A[k] - A[j]) * fr, A[j + 1] + (A[k + 1] - A[j + 1]) * fr, A[j + 2] + (A[k + 2] - A[j + 2]) * fr);
+  _qa.set(A[j + 3], A[j + 4], A[j + 5], A[j + 6]).normalize();
+  _qb.set(A[k + 3], A[k + 4], A[k + 5], A[k + 6]).normalize();
+  _qq.copy(_qa).slerp(_qb, fr);
+  _off.set(0, -CANE_HALF, 0).applyQuaternion(_qq);
+  return { butt: _pos.clone().add(_off), quat: _qq.clone(), com: _pos.clone() };
+}
+
+/* ==========================================================================
+   3. SDK VFX — god-ray shafts, investigative trajectory ribbon, diegetic
+   evidence card, surgical cross-section, blueprint scan wave.
+   ========================================================================== */
+const godRays = [
+  createCylindricalGodRayBeam({ origin: new THREE.Vector3(-4.05, 3.10, -9.5), target: new THREE.Vector3(-0.30, 0.0, -0.75), topWidth: 3.05, bottomWidth: 2.55, color: '#ffd79e', intensity: 0.030 }),
+  createCylindricalGodRayBeam({ origin: new THREE.Vector3(3.5, 3.5, -7.4), target: new THREE.Vector3(1.55, 0.0, -4.4), topWidth: 0.95, bottomWidth: 1.35, color: '#ffeccc', intensity: 0.022 }),
+];
+for (const b of godRays) { b.mesh.renderOrder = 40; scene.add(b.mesh); }
+
+const ribbonPts = (() => {
+  const pts = [];
+  const n = throwSamples.impact;
+  for (let i = 0; i <= n; i += 5) {
+    const j = Math.min(i, n) * 7;
+    _off.set(0, -CANE_HALF, 0).applyQuaternion(_qa.set(throwSamples.out[j + 3], throwSamples.out[j + 4], throwSamples.out[j + 5], throwSamples.out[j + 6]).normalize());
+    pts.push(new THREE.Vector3(throwSamples.out[j], throwSamples.out[j + 1], throwSamples.out[j + 2]).add(_off));
+  }
+  return pts;
+})();
+const ribbon = createInvestigativeTrajectoryRibbon(ribbonPts, {
+  radius: 0.0125, tubularSegments: 150, radialSegments: 8, color: '#7fd1ff', headColor: '#ffb703', dashRepeat: 0.0,
+});
+ribbon.group.traverse((o) => { if (o.material) o.material.renderOrder = 42; });
+ribbon.group.visible = false;
+scene.add(ribbon.group);
+
+// Exhibit 01 — the retina scan sitting on the doctor's tray (diegetic, not an overlay).
+const evidence = createDiegeticEvidenceCard3D({
+  widthM: 0.30, heightM: 0.40,
+  kicker: 'MOHALLA EYE CLINIC // FILE 19-B',
+  headline: 'RETINA SCAN',
+  highlightPhrase: 'CATARACT CLEARABLE',
+  paperHex: '#ded6c4', inkHex: '#1b1b1f', highlightHex: '#f0a72c',
+});
+evidence.mesh.position.set(0.16, 0.845, -1.24);
+evidence.mesh.rotation.set(-Math.PI / 2 + 0.30, 0.22, 0.10);
+evidence.mesh.visible = false;
+scene.add(evidence.mesh);
+
+// Blueprint scan wave on the clinic viewer panel the film invents for the diagnosis beat.
+const viewerMat = new THREE.MeshPhysicalMaterial({
+  color: new THREE.Color('#0c1420'), roughness: 0.28, metalness: 0.05,
+  emissive: new THREE.Color('#16324a'), emissiveIntensity: 0.55, clearcoat: 0.7, clearcoatRoughness: 0.22,
+});
+enableBlueprintScanWaveOnMaterial(viewerMat, {
+  scanAxis: new THREE.Vector3(0, 1, 0), scanCoord: 999.0, bandWidth: 0.085,
+  gridScale: 46.0, gridLineWidth: 0.055, blueprintBgColor: '#071523', blueprintLineColor: '#3f8fc4', scanFrontColor: '#ffb703',
+});
+// the SDK hooks PBR materials through `onBeforeCompile`, so the live uniforms live on userData
+const scanU = viewerMat.userData.v14ScanUniforms;
+const viewer = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.34, 0.022), viewerMat);
+viewer.position.set(0.30, 0.98, -1.16);
+viewer.rotation.set(-0.10, 0.34, 0.02);
+viewer.castShadow = true; viewer.receiveShadow = true;
+viewer.visible = false;
+scene.add(viewer);
+
+// Surgical cross-section: the cut is NOT taken through the actor's face (that flayed the cast
+// into a horror mask). It is taken through a diegetic anatomical explant standing on the clinic
+// viewer - sclera, cataracted lens, vitreous - which is what the beat is actually about.
+const explant = new THREE.Group();
+const scleraMat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#efe7db'), roughness: 0.34, metalness: 0.0, clearcoat: 0.55, clearcoatRoughness: 0.3 });
+const sclera = new THREE.Mesh(new THREE.SphereGeometry(0.052, 40, 28), scleraMat);
+enableSurgicalCrossSectionOnMaterial(scleraMat, {
+  normal: new THREE.Vector3(0, 0, 1), constant: 999.0,
+  capColor: '#8c2b24', glowColor: '#ff9e00', edgeWidth: 0.0055, enabled: 1.0,
+});
+const sliceU = scleraMat.userData.v14SliceUniforms;
+const lensMat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#ded3b4'), roughness: 0.62, metalness: 0.0, transmission: 0.42, thickness: 0.02, ior: 1.41 });
+const lens = new THREE.Mesh(new THREE.SphereGeometry(0.0175, 26, 18), lensMat);
+lens.scale.set(1.0, 1.0, 0.62);
+lens.position.set(0, 0, 0.0365);
+const cornea = new THREE.Mesh(new THREE.SphereGeometry(0.026, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.42),
+  new THREE.MeshPhysicalMaterial({ color: new THREE.Color('#cfe3ee'), roughness: 0.08, transmission: 0.72, thickness: 0.006, ior: 1.376, side: THREE.DoubleSide }));
+cornea.position.set(0, 0, 0.030);
+const nerve = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.014, 0.052, 14),
+  new THREE.MeshStandardMaterial({ color: '#d8c9a8', roughness: 0.72 }));
+nerve.rotation.x = Math.PI / 2; nerve.position.z = -0.070;
+explant.add(sclera, cornea, lens, nerve);
+explant.position.set(0.40, 1.06, -1.02);
+explant.rotation.set(-0.14, 0.52, 0.05);
+explant.scale.setScalar(2.35);
+explant.visible = false;
+scene.add(explant);
+
+/* ==========================================================================
+   4. Zero-Box typography — 3D depth-occluded Bebas monument + kinetic words.
+   ========================================================================== */
+const monument = createDepthOccluded3DTitleGodV2(renderer, { width: 1400, height: 460, planeW: 3.35, planeH: 1.10 });
+monument.mat.uniforms.uResolution.value.set(RENDER_W, RENDER_H);
+monument.mat.uniforms.uNear.value = camera.near;
+monument.mat.uniforms.uFar.value = camera.far;
+// Sampling rtA.depthTexture while rendering into rtA is a feedback loop (WebGL returns garbage and
+// the shader reads "near" everywhere, so the sculpture vanished). The hardware z-buffer already
+// occludes it against the set - which is the same tDepth law, done honestly.
+monument.mat.uniforms.tSceneDepth.value = null;
+monument.mat.uniforms.uUseSceneDepth.value = 0.0;
+scene.add(monument.mesh);
+
+const MONUMENT_WORD = { CH1: 'SAHARA', CH2: 'ILAJ', CH3A: 'PEHLE', CH3B: 'KACHRE', CH4: 'BAAT' };
+
+const heroFor = (w) => {
+  const u = w.toUpperCase();
+  if (/^(KACHRE|PHENK|DIYA|NAHI|ANDHA|DANDA|DANDE|SAHARA|ILAJ|SUCCESSFUL|PEHLE)$/.test(u)) return true;
+  return u.length >= 7;
+};
+const fxFor = (w) => {
+  const u = w.toUpperCase();
+  if (u === 'KACHRE' || u === 'DIYA') return 'CRUSH';
+  if (u === 'NAHI') return 'STRIKE';
+  if (u === 'ANDHA' || u === 'PHENK') return 'CHROMATIC';
+  return undefined;
+};
+
+// One beat per VO line; rows of <= 4 words keep the block inside the 930 px safe width.
+const beats = [];
+for (const ln of cap.lines) {
+  const ws = cap.words.filter((w) => w.line_id === ln.id);
+  if (!ws.length) continue;
+  const rows = [];
+  for (let i = 0; i < ws.length; i += 6) {
+    rows.push(ws.slice(i, i + 6).map((w) => ({
+      text: w.w,
+      t0: w.t0,
+      t1: w.t1,
+      style: {
+        font: heroFor(w.w) ? 'display' : undefined,
+        weight: heroFor(w.w) ? undefined : 800,
+        size: heroFor(w.w) ? 94 : 44,
+        hero: heroFor(w.w),
+        color: heroFor(w.w) ? '#FDFEFF' : '#DCE6F5',
+        glow: w.w.toUpperCase() === 'DIYA' ? 'rgba(255,183,3,0.85)' : undefined,
+        fx: fxFor(w.w),
+      },
+    })));
+  }
+  // Playfair Display italic gloss rides ABOVE the words as the editorial kicker.
+  if (ln.gloss) {
+    rows.unshift([{
+      text: ln.gloss,
+      t0: ws[0].t0 - 0.05,
+      t1: ws[ws.length - 1].t1 + 0.12,
+      style: { font: 'serifItalic', size: 32, color: '#F1F5FD' },
+    }]);
+  }
+  assertSafeLatinGlyphs(rows.flat().map((t) => t.text), 'Zero-Box captions');
+  const t0 = ws[0].t0 - 0.05, t1 = ws[ws.length - 1].t1 + 0.12;
+  const nRows = rows.length;
+  beats.push({ t0, t1, yNorm: nRows <= 2 ? 0.792 : nRows <= 3 ? 0.772 : 0.752, lineGap: 104, rows, lines: rows, id: ln.id });
+}
+const activeBeatAt = (t) => beats.find((b) => t >= b.t0 && t <= b.t1) || null;
+
+/* ---------- bespoke chrome: film telemetry, never a template overlay ---------- */
+const HUD_FREE = cap.hud_free_frames || [870, 990];
+const MORAL = 'Or yeh baat dande ke Liye NAHI thi.';
+assertSafeLatinGlyphs([MORAL], 'Amiri moral lockup');
+function drawChrome(ctx, st) {
+  const W = RENDER_W, H = RENDER_H;
+  ctx.clearRect(0, 0, W, H);
+  if (st.hudHidden) {
+    // The protected climax window is free of HUD *chrome*; the voice line stays, in 24K gold Amiri.
+    return;
+  }
+
+  ctx.save();
+  ctx.textBaseline = 'alphabetic';
+  ctx.shadowColor = 'rgba(2, 5, 12, 0.9)';
+  ctx.shadowBlur = 14;
+
+  // left rail: reel identity, rotated — sits inside the 138 px top / 905 px right safe zones
+  ctx.save();
+  ctx.translate(84, 700);
+  ctx.rotate(-Math.PI / 2);
+  ctx.font = '400 28px "Bebas Neue", Impact, sans-serif';
+  ctx.fillStyle = 'rgba(238, 245, 255, 0.58)';
+  ctx.fillText('THE STICK PARADOX  ·  REEL 01', 0, 0);
+  ctx.restore();
+
+  // shot slate
+  ctx.font = '400 46px "Bebas Neue", Impact, sans-serif';
+  ctx.fillStyle = 'rgba(255, 214, 148, 0.92)';
+  ctx.fillText(`${st.shotId}  ${st.lensMM}MM  ${st.dof.toUpperCase()}`, 132, 208);
+  ctx.font = '800 21px "Montserrat", sans-serif';
+  ctx.fillStyle = 'rgba(226, 236, 250, 0.72)';
+  ctx.fillText(`FOCUS ${st.focusDist.toFixed(2)}M   APERTURE ${st.aperture.toFixed(4)}   GRADE ${st.gradeK.toFixed(2)}`, 134, 244);
+
+  // 1.0 s micro-retention clock: 46 ticks, the elapsed second lit, the current one ringing
+  const tickY = 300, x0 = 132, dw = (W - 264) / 46;
+  for (let s = 0; s < 46; s++) {
+    const on = s < Math.floor(st.t);
+    const now = s === Math.floor(st.t);
+    ctx.fillStyle = now ? 'rgba(255,183,3,0.95)' : on ? 'rgba(230,240,255,0.38)' : 'rgba(230,240,255,0.13)';
+    const hh = now ? 16 + 10 * st.audioTrans : 7;
+    ctx.fillRect(x0 + s * dw, tickY - hh * 0.5, Math.max(2, dw * 0.42), hh);
+  }
+
+  // 24K gold Amiri lockup — the film's thesis, set in the script's own words (B6 -> B7)
+  if (st.t >= 33.40) {
+    const a = Math.min(1, (st.t - 33.40) / 0.9) * (st.t > 45.15 ? Math.max(0, 1 - (st.t - 45.15) / 0.85) : 1);
+    const yM = Math.round(H * 0.638);
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.textAlign = 'center';
+    ctx.font = '400 45px "Amiri", "Noto Naskh Arabic", serif';
+    const gg = ctx.createLinearGradient(0, yM - 34, 0, yM + 12);
+    gg.addColorStop(0.0, '#FFF7DC');
+    gg.addColorStop(0.48, '#FFD166');
+    gg.addColorStop(1.0, '#C98A2E');
+    ctx.lineWidth = 6.5;
+    ctx.strokeStyle = 'rgba(3, 6, 14, 0.86)';
+    ctx.strokeText(MORAL, W / 2, yM);
+    ctx.fillStyle = gg;
+    ctx.shadowColor = 'rgba(255, 183, 3, 0.45)';
+    ctx.shadowBlur = 22;
+    ctx.fillText(MORAL, W / 2, yM);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/* ==========================================================================
+   5. Frame driver — the single source of truth for stills AND the film.
+   ========================================================================== */
+const _tmpA = new THREE.Vector3();
+const _tmpB = new THREE.Vector3();
+
+function render3DFrame(frame, opts = {}) {
+  const t = frame / FPS;
+  const { shot, u } = shotAtFrame(frame);
+  const audio = envFor(t);
+  const hideMon = !!opts.hideTitle3D;
+  // the film's first move starts from rest, which also zeroes it into the loop seam
+  const rampIn = clamp01((t - shot.t0) / 0.42);
+  const loopK = shot.id === 'S16' ? easeInOutCubic(clamp01((u - 0.26) / 0.74)) : 0;
+
+  bindRig(SET_OF[shot.id]);
+  chaiWarm.intensity = shot.id === 'S09' ? 1.5 : 3.4;
+  scene.remove(dawnBlade);
+  if (shot.id === 'S16' || shot.id === 'S01') scene.add(dawnBlade); // same blade on both ends of the loop
+
+  // physics-driven follow-through of the releasing arm (S11)
+  if (shot.id === 'S11') {
+    const k = clamp01((t - THROW.release_s) / 1.30);
+    _tmpA.set(0.42, 1.98, 0.86).lerp(_tmpB.set(0.06, 1.06, 0.24), easeInOutCubic(k));
+    world.setRightHandOverride(_tmpA.clone());
+  } else {
+    world.setRightHandOverride(null);
+  }
+
+  world.placeShot(shot.id, t);
+
+  // saturation ride: colour arrives with his sight (S09), and drains back for the loop seam.
+  const gk0 = (world.GRADE[shot.id] || [1.0, world.WARM])[0];
+  const tintPrev = world.COOL, tintWarm = world.WARM;
+  let gk = gk0, gt = tintWarm;
+  if (shot.id === 'S16') {
+    const k = easeInOutCubic(clamp01((u - 0.25) / 0.75));
+    gk = THREE.MathUtils.lerp(1.0, world.GRADE.S01[0], k);
+    gt = [THREE.MathUtils.lerp(tintWarm[0], tintPrev[0], k), THREE.MathUtils.lerp(tintWarm[1], tintPrev[1], k), THREE.MathUtils.lerp(tintWarm[2], tintPrev[2], k)];
+  } else if (shot.id === 'S09') {
+    gk = THREE.MathUtils.lerp(0.40, 0.92, easeInOutCubic(u)); // the lift itself desaturates->blooms
+  } else if (gk0 < 0.5) {
+    gt = tintPrev;
+  }
+  world.setGrade(gk, gt);
+
+  const cam = stageCamera(shot, u, t);
+  const focusDist = cam.dist;
+  const aperture = shot.dof_mode === 'shallow' ? 0.0072 : shot.dof_mode === 'moderate' ? 0.0034 : 0.0016;
+
+  // ---- throw: hand-authored until the release, cannon-es from the release on.
+  // The bake ends at 33.0 s, so sampleThrow() clamps to the landed state forever after; it must own
+  // the cane only while the throw is on screen (S11 flight + S12 settle), or it would stamp that
+  // landed rod back over S16's planted cane and break the loop's match cut on Frame 0.
+  const sim = shot.id === 'S11' || shot.id === 'S12' ? sampleThrow(t) : null;
+  if (sim) {
+    world.cane.visible = true;
+    world.cane.position.copy(sim.butt);
+    world.cane.quaternion.copy(sim.quat);
+  }
+  const flight = t >= THROW.release_s && t < THROW.clang_s;
+  ribbon.group.visible = flight && !PLAIN;
+  if (ribbon.group.visible) {
+    ribbon.setProgress(clamp01((t - THROW.release_s) / (THROW.clang_s - THROW.release_s)));
+    ribbon.tubeMesh.material.uniforms.uTime.value = t;
+  }
+
+  // ---- god-ray shafts: dawn on the crossroads only (B1 + B7 = the loop's bookends)
+  const rayOn = shot.id === 'S01' || shot.id === 'S02' || shot.id === 'S15' || shot.id === 'S16';
+  godRays.forEach((b, i) => {
+    // the near beam would rake straight across the wide-frame sky, so it only runs
+    // on the two shots framed down the lane (S15/S16); S01/S02 keep the far shaft alone
+    b.mesh.visible = rayOn && !PLAIN && (i === 0 || shot.id === 'S15' || shot.id === 'S16');
+    if (b.mesh.visible) b.update(t, (i === 0 ? 0.30 : 0.20) * (0.75 + 0.25 * Math.sin(t * 0.5 + i)) * (shot.id === 'S16' ? 1.25 : 1.0));
+  });
+
+  // ---- clinic exhibits (B3) + the surgical cut (late B3 into B4)
+  const cardOn = shot.id === 'S06' || shot.id === 'S07';
+  evidence.mesh.visible = cardOn;
+  viewer.visible = cardOn;
+  if (cardOn) {
+    const cu = shot.id === 'S06' ? u * 0.5 : 0.5 + 0.5 * u;
+    evidence.setHighlightProgress(cu);
+    if (scanU && scanU.uScanCoord) scanU.uScanCoord.value = THREE.MathUtils.lerp(1.55, -0.05, easeInOutCubic(shot.id === 'S06' ? u : 1.0));
+    evidence.mesh.position.y = 0.845 + Math.sin(t * 1.9) * 0.0015;
+  }
+  // the explant centre is world z = -1.020 with a 2.35x-scaled 52 mm radius (-0.897 front face):
+  // sweeping the constant from -0.900 to -1.035 opens the sclera right across the cataracted lens
+  explant.visible = cardOn;
+  if (explant.visible) explant.rotation.y = 0.52 + Math.sin(t * 0.55) * 0.12;
+  if (sliceU && sliceU.uSliceConst) {
+    const cutting = shot.id === 'S07' && u > 0.22;
+    sliceU.uSliceEnabled.value = cutting ? 1.0 : 0.0;
+    if (cutting) {
+      const k = easeInOutCubic(clamp01((u - 0.22) / 0.50));
+      sliceU.uSliceConst.value = THREE.MathUtils.lerp(-0.9000, -1.0350, k);
+    }
+  }
+
+  if (PLAIN) {
+    renderer.render(scene, camera);
+    window.__lastAudit = world.getShotAudit();
+    return { frame, shotId: shot.id, plain: true, violations: window.__lastAudit.violations };
+  }
+
+  composer.renderSingle(scene, camera, {
+    exposure: composerExposure, gtaoStrength: 0.62, bloomStrength: 0.19,
+    vignette: 0.33, grain: 0.0135, chromatic: 0.0, focusDist, aperture, scopeCrop: 0.0,
+    time: t, audioSub: audio.sub, audioTrans: audio.trans,
+    motionVec: shot.move === 'static' ? [0, 0] : [0.0016 * (shot.move === 'crane_arc' ? 0.4 : 1) * rampIn, 0.0004 * rampIn],
+    warmMemoryMix: shot.id === 'S13' ? 0.55 : (shot.id === 'S16' ? 0.22 * (1 - loopK) : 0.0),
+    rainAmount: shot.id === 'S05' ? THREE.MathUtils.lerp(0.22, 0.42, u) : 0.0,
+  });
+
+  return {
+    frame, t, shotId: shot.id, u, look: cam.look,
+    focusDist, aperture, gradeK: gk,
+    lensMM: shot.lens_mm_equiv, dof: shot.dof_mode,
+    audioSub: audio.sub, audioTrans: audio.trans,
+    beat: shot.beat_id,
+    violations: (world.getShotAudit() || { violations: [] }).violations,
+  };
+}
+
+/* ---------- 3D monument placement (depth-occluded, never duplicated) ---------- */
+const _monFwd = new THREE.Vector3();
+function placeMonument(st) {
+  const beat = activeBeatAt(st.t);
+  const word = beat ? MONUMENT_WORD[beat.id] : null;
+  // Zero-duplication law: a word already hero-ing in the 2D caption never carves into the set.
+  const speaking = word && st.beatWord === word;
+  if (!word || PLAIN || speaking || !beat) { monument.mesh.visible = false; return; }
+  monument.mesh.visible = true;
+  monument.setText(word, '', '#F4EAD8', '#C98A2E');
+  const dist = 3.45 + 0.35 * Math.sin(st.t * 0.4);
+  _monFwd.copy(camera.getWorldDirection(new THREE.Vector3()));
+  monument.mesh.position.copy(st.look).addScaledVector(_monFwd, dist); // deeper into the set, never behind the gate
+  monument.mesh.position.y = Math.max(0.86, st.look.y + 0.52);
+  monument.mesh.quaternion.copy(camera.quaternion);
+  monument.mesh.scale.setScalar(THREE.MathUtils.lerp(0.86, 1.10, clamp01(st.u)));
+  const bp = clamp01((st.t - beat.t0) / Math.max(0.20, beat.t1 - beat.t0));
+  const fin = 1 - THREE.MathUtils.smoothstep(bp, 0.0, 0.10);
+  const fout = 1 - THREE.MathUtils.smoothstep(bp, 0.90, 1.0);
+  monument.mat.uniforms.uOpacity.value = 0.60 * fin * fout;
+}
+
+function renderCompleteFrame(frame, hudOpts = {}) {
+  const st = render3DFrame(frame, hudOpts);
+  // Gate 3 law: the 29.0-33.0 s climax is protected from HUD chrome; the VO caption line stays.
+  st.chromeHidden = (frame >= HUD_FREE[0] && frame < HUD_FREE[1]) || !!hudOpts.coverMode || !!params.get('nohud');
+  const ws = cap.words;
+  st.beatWord = (() => {
+    for (const w of ws) if (st.t >= w.t0 - 0.02 && st.t <= w.t1 + 0.06) return w.w.toUpperCase();
+    return null;
+  })();
+  st.audioTrans = st.audioTrans || 0;
+  placeMonument(st);
+  // the monument lives in the 3D pass; the flat HUD layer carries chrome + kinetic words
+  drawChrome(hud.ctx, { ...st, hudHidden: st.chromeHidden });
+  if (!PLAIN && hudOpts.showCaptions !== false) {
+    drawGodV2KineticTypography(hud.ctx, beats, st.t, st.audioTrans, st.audioSub, RENDER_W, RENDER_H);
+  }
+  if (hudOpts.coverMode) drawCoverLockup(hud.ctx, st);
+  if (!PLAIN) hud.composite();
+  window.__lastAudit = { shotId: st.shotId, violations: st.violations };
+  if (st.violations && st.violations.length) throw new Error(`[biomechanics] ${st.shotId}: ${st.violations.join(' | ')}`);
+  return st;
+}
+
+/* ---------- poster cover (Gate 5 artefact) ---------- */
+function drawCoverLockup(ctx, st) {
+  const W = RENDER_W, H = RENDER_H;
+  ctx.save();
+  const grd = ctx.createLinearGradient(0, H * 0.10, 0, H * 0.42);
+  grd.addColorStop(0, 'rgba(4,7,14,0.74)');
+  grd.addColorStop(1, 'rgba(4,7,14,0.0)');
+  ctx.fillStyle = grd;
+  ctx.fillRect(0, H * 0.10, W, H * 0.34);
+  ctx.textAlign = 'center';
+  ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 26;
+  ctx.font = '400 168px "Bebas Neue", Impact, sans-serif';
+  ctx.fillStyle = '#FBF6EA';
+  ctx.fillText('THE STICK', W / 2, H * 0.196);
+  ctx.fillStyle = '#FFC75C';
+  ctx.fillText('PARADOX', W / 2, H * 0.282);
+  ctx.font = 'italic 700 40px "Playfair Display", Georgia, serif';
+  ctx.fillStyle = 'rgba(244,248,255,0.95)';
+  ctx.fillText('yeh baat dande ke liye nahi thi', W / 2, H * 0.332);
+  ctx.restore();
+}
+
+/* ==========================================================================
+   6. V6 render-CLI contract (render_imax_ws.mjs) + stills pipeline
+   ========================================================================== */
+window.renderShotPNG = (shotId) => {
+  const shot = shotById[shotId];
+  if (!shot) throw new Error('unknown shot ' + shotId);
+  const st = render3DFrame(Math.round(shot.t0 * FPS), { showCaptions: false, hideTitle3D: true });
+  return canvas.toDataURL('image/png');
+};
+
+window.__biomechAudit = (shotId) => { world.placeShot(shotId); return world.getShotAudit(); };
+window.__shots = SHOTS.map((s) => s.id);
+window.__frameState = (f) => render3DFrame(f);
+
+window.renderFramePNG = (frame) => {
+  renderCompleteFrame(frame, { showCaptions: true });
+  return canvas.toDataURL('image/png');
+};
+window.renderCoverPNG = () => {
+  renderCompleteFrame(1138, { showCaptions: true, coverMode: true });
+  return canvas.toDataURL('image/png');
+};
+window.measureLoopSeamMAE = () => {
+  const b0 = new Uint8Array(RENDER_W * RENDER_H * 4);
+  const bN = new Uint8Array(RENDER_W * RENDER_H * 4);
+  render3DFrame(0, {});
+  gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, b0);
+  render3DFrame(TOTAL_FRAMES - 1, {});
+  gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, bN);
+  let diff = 0;
+  for (let i = 0; i < b0.length; i += 4) {
+    diff += Math.abs(b0[i] - bN[i]) + Math.abs(b0[i + 1] - bN[i + 1]) + Math.abs(b0[i + 2] - bN[i + 2]);
+  }
+  return diff / (RENDER_W * RENDER_H * 3);
+};
+
+let activeWS = null, wsWaitResolve = null, pixelBuf = null;
+window.connectRawWS = (wsPort, workerId) => new Promise((resolve, reject) => {
+  const ws = new WebSocket(`ws://127.0.0.1:${wsPort}/?w=${workerId}`);
+  ws.binaryType = 'arraybuffer';
+  ws.onmessage = () => { if (wsWaitResolve) { const r = wsWaitResolve; wsWaitResolve = null; r(); } };
+  ws.onopen = () => { activeWS = ws; resolve(true); };
+  ws.onerror = (e) => reject(e);
+});
+window.streamFramesWS = async (fStart, fEnd) => {
+  if (!pixelBuf) pixelBuf = new Uint8Array(RENDER_W * RENDER_H * 4);
+  for (let f = fStart; f < fEnd; f++) {
+    renderCompleteFrame(f, { showCaptions: true });
+    gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, pixelBuf);
+    await new Promise((res) => { wsWaitResolve = res; activeWS.send(pixelBuf); });
+  }
+  return fEnd - fStart;
+};
+
+window.__forensics = () => ({
+  frames: TOTAL_FRAMES, fps: FPS, duration_s: TOTAL_S, aspect: `${RENDER_W}x${RENDER_H}`,
+  throw: {
+    release_s: THROW.release_s, clang_s: THROW.clang_s, baked_impact_s: +throwSamples.impact_s.toFixed(4),
+    physics_hz: PHYS_HZ, substeps_baked: throwSamples.nSteps,
+    first_contact_s: +(THROW.release_s + throwSamples.firstContact_s).toFixed(4),
+    first_contact_on: throwSamples.contactName,
+  },
+  typography: { beats: beats.length, words: cap.words.length, monumentWords: MONUMENT_WORD, gpuCompositedHud: true, scopeCrop: 0.0 },
+  audio: { lufs_input: cap.audio_stats.input_i, peak_db: cap.audio_stats.peak_db, vacuum_db: cap.audio_stats.vacuum_db, vo_spread_db: cap.audio_stats.vo_line_spread_db, hiss_floor_db: cap.audio_stats.stationary_hiss_floor_db },
+  vfx: {
+    crossSectionUniforms: !!sliceU, blueprintScanUniforms: !!scanU,
+    trajectoryRibbonPoints: ribbonPts.length, godRayBeams: godRays.length,
+    evidenceCard: !!evidence.mesh, depthOccludedMonument: true,
+  },
+  cast: { loader: 'loadV15PrestigeDesiActor', composer: 'createGodV2CinemaComposer', linearHdrScene: true },
+});
+
+window.__ready = true; // the stills harness gate (the V6 CLI waits on __IMAX_READY__)
+window.__duration = TOTAL_S;
+window.__totalFrames = TOTAL_FRAMES;
+window.__IMAX_READY__ = true;
+console.log(`[StickParadox] film driver ready — ${TOTAL_FRAMES} frames @ ${FPS}fps, ${beats.length} caption beats, throw impact baked at ${throwSamples.impact_s.toFixed(3)}s`);
+</script>
+</body>
+</html>

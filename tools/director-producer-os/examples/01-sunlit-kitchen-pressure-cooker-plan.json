@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "project_id": "ref-01-sunlit-kitchen-pressure-cooker",
   "channel": "monarch-edits",
   "format": "9:16_short",
@@ -117,7 +117,12 @@
     "world_description": "Sunlit morning South Asian kitchen counter: cream terrazzo slab, blue-flame cast-iron burner, brushed 5L aluminum cooker, folded cotton dish towel in foreground, blurred ceramic spice jars in background.",
     "lighting_paradigm": "5400K morning casement window key from camera-right at 35 deg elevation + warm 3800K cream tile bounce fill (2.5:1 airy natural contrast; 6:1 inside steam cutaway).",
     "color_script": {
-      "base_hex": ["#F4EFE6", "#D9C3A3", "#8E979E", "#2C333A"],
+      "base_hex": [
+        "#F4EFE6",
+        "#D9C3A3",
+        "#8E979E",
+        "#2C333A"
+      ],
       "reserved_accent_hex": "#C83E2B",
       "accent_meaning": "Critical superheated thermal front reaching the fusible safety alloy",
       "act1_palette_mood": "Airy warm cream morning sunlight with crisp brushed-silver highlights",
@@ -135,9 +140,22 @@
   "scene_geography": [
     {
       "scene_id": "KITCHEN_STOVE_COUNTER",
-      "bounds_xyz_m": [2.2, 1.8, 1.6],
-      "key_light_direction_xyz": [0.65, 0.62, 0.44],
-      "line_of_action_xz": [-1.0, 0.0, 1.0, 0.0],
+      "bounds_xyz_m": [
+        2.2,
+        1.8,
+        1.6
+      ],
+      "key_light_direction_xyz": [
+        0.65,
+        0.62,
+        0.44
+      ],
+      "line_of_action_xz": [
+        -1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
       "allowed_camera_side": 1,
       "scale_reference_object": "Folded cotton kitchen towel, cast-iron burner ring, and ceramic chai cup beside the 22cm cooker"
     }
@@ -153,8 +171,16 @@
       "subject_width_m": 0.26,
       "shot_size": "MS",
       "camera_angle": "eye_level",
-      "camera_pos_xyz": [0.0, 0.34, 0.68],
-      "look_at_xyz": [0.0, 0.26, 0.0],
+      "camera_pos_xyz": [
+        0.0,
+        0.34,
+        0.68
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.26,
+        0.0
+      ],
       "lens_mm_equiv": 35,
       "dof_mode": "moderate",
       "move": "push_in",
@@ -170,8 +196,14 @@
       },
       "start_frame_desc": "Medium shot of full cooker over blue gas flame, lid handle centered at y=0.42 in crisp morning window shafts.",
       "end_frame_desc": "Tighter medium frame closing onto the motionless whistle and subtly flexing rubber gasket rim.",
-      "eye_trace_start_xy": [0.50, 0.42],
-      "eye_trace_end_xy": [0.50, 0.38],
+      "eye_trace_start_xy": [
+        0.5,
+        0.42
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.38
+      ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "EMOTION_51",
       "rejected_alternative": "Rejected spinning dark studio render of an isolated cooker because removing the stove flame and kitchen counter destroys real-world danger."
@@ -186,8 +218,16 @@
       "subject_width_m": 0.09,
       "shot_size": "CU",
       "camera_angle": "high_angle",
-      "camera_pos_xyz": [0.24, 0.48, 0.32],
-      "look_at_xyz": [0.02, 0.30, 0.0],
+      "camera_pos_xyz": [
+        0.24,
+        0.48,
+        0.32
+      ],
+      "look_at_xyz": [
+        0.02,
+        0.3,
+        0.0
+      ],
       "lens_mm_equiv": 85,
       "dof_mode": "shallow",
       "move": "static",
@@ -202,8 +242,14 @@
       },
       "start_frame_desc": "Static 85mm close-up framing silent whistle left-center and dull hex nut right-center.",
       "end_frame_desc": "Same locked frame as a single microscopic bead of water boils dry on the hot lid.",
-      "eye_trace_start_xy": [0.46, 0.40],
-      "eye_trace_end_xy": [0.54, 0.44],
+      "eye_trace_start_xy": [
+        0.46,
+        0.4
+      ],
+      "eye_trace_end_xy": [
+        0.54,
+        0.44
+      ],
       "cut_in_type": "J_CUT_AUDIO_LEAD",
       "murch_cut_driver": "STORY_23"
     },
@@ -217,8 +263,16 @@
       "subject_width_m": 0.14,
       "shot_size": "MCU",
       "camera_angle": "eye_level",
-      "camera_pos_xyz": [-0.22, 0.28, 0.46],
-      "look_at_xyz": [0.0, 0.26, 0.0],
+      "camera_pos_xyz": [
+        -0.22,
+        0.28,
+        0.46
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.26,
+        0.0
+      ],
       "lens_mm_equiv": 50,
       "dof_mode": "deep",
       "move": "truck_lateral",
@@ -234,8 +288,14 @@
       },
       "start_frame_desc": "Exterior bevel edge of lid parting cleanly along the central vertical plane.",
       "end_frame_desc": "Full cross-section showing gelatinized starch plug blocking upward steam arrows.",
-      "eye_trace_start_xy": [0.50, 0.46],
-      "eye_trace_end_xy": [0.48, 0.50],
+      "eye_trace_start_xy": [
+        0.5,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.5
+      ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "STORY_23",
       "hold_for_text": []
@@ -250,8 +310,16 @@
       "subject_width_m": 0.24,
       "shot_size": "MS",
       "camera_angle": "low_angle",
-      "camera_pos_xyz": [0.28, 0.16, 0.58],
-      "look_at_xyz": [0.0, 0.25, 0.0],
+      "camera_pos_xyz": [
+        0.28,
+        0.16,
+        0.58
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.25,
+        0.0
+      ],
       "lens_mm_equiv": 35,
       "dof_mode": "deep",
       "move": "static",
@@ -266,11 +334,22 @@
       },
       "start_frame_desc": "Locked low-angle shot looking up past blue burner flame at the strained lid flange.",
       "end_frame_desc": "Locked frame as internal thermal tint climbs along the upper lid dome.",
-      "eye_trace_start_xy": [0.50, 0.52],
-      "eye_trace_end_xy": [0.56, 0.42],
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.56,
+        0.42
+      ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "EYE_TRACE_7",
-      "hold_for_text": [[10.6, 13.8]]
+      "hold_for_text": [
+        [
+          10.6,
+          13.8
+        ]
+      ]
     },
     {
       "id": "S05",
@@ -282,8 +361,16 @@
       "subject_width_m": 0.03,
       "shot_size": "MACRO",
       "camera_angle": "eye_level",
-      "camera_pos_xyz": [0.08, 0.30, 0.22],
-      "look_at_xyz": [0.05, 0.30, 0.0],
+      "camera_pos_xyz": [
+        0.08,
+        0.3,
+        0.22
+      ],
+      "look_at_xyz": [
+        0.05,
+        0.3,
+        0.0
+      ],
       "lens_mm_equiv": 100,
       "dof_mode": "shallow",
       "move": "probe_macro_glide",
@@ -299,8 +386,14 @@
       },
       "start_frame_desc": "Macro cross-section of solid silver-grey alloy pellet seated inside threaded steel ring.",
       "end_frame_desc": "Lower face of alloy pellet shimmering liquid-mercury bright under #C83E2B thermal load.",
-      "eye_trace_start_xy": [0.54, 0.44],
-      "eye_trace_end_xy": [0.50, 0.48],
+      "eye_trace_start_xy": [
+        0.54,
+        0.44
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
       "cut_in_type": "MATCH_CUT_GEOMETRY",
       "murch_cut_driver": "STORY_23",
       "rejected_alternative": "Rejected abstract floating temperature chart; showing real metallic grain liquefaction communicates the fuse principle directly."
@@ -315,8 +408,16 @@
       "subject_width_m": 0.025,
       "shot_size": "ECU",
       "camera_angle": "high_angle",
-      "camera_pos_xyz": [-0.14, 0.42, 0.18],
-      "look_at_xyz": [0.05, 0.30, 0.0],
+      "camera_pos_xyz": [
+        -0.14,
+        0.42,
+        0.18
+      ],
+      "look_at_xyz": [
+        0.05,
+        0.3,
+        0.0
+      ],
       "lens_mm_equiv": 100,
       "dof_mode": "shallow",
       "move": "static",
@@ -331,8 +432,14 @@
       },
       "start_frame_desc": "High-angle ECU on the hex plug crown beginning to dome upward.",
       "end_frame_desc": "Thin silver meniscus stretching taut at the threshold millisecond of release.",
-      "eye_trace_start_xy": [0.50, 0.48],
-      "eye_trace_end_xy": [0.50, 0.50],
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "RHYTHM_10"
     },
@@ -346,8 +453,16 @@
       "subject_width_m": 0.38,
       "shot_size": "WS",
       "camera_angle": "low_angle",
-      "camera_pos_xyz": [-0.26, 0.22, 0.92],
-      "look_at_xyz": [0.0, 0.44, 0.0],
+      "camera_pos_xyz": [
+        -0.26,
+        0.22,
+        0.92
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.44,
+        0.0
+      ],
       "lens_mm_equiv": 28,
       "dof_mode": "deep",
       "move": "pull_out",
@@ -363,8 +478,14 @@
       },
       "start_frame_desc": "Instant of crisp alloy pop as high-velocity white steam erupts straight up from the safety port.",
       "end_frame_desc": "Wide kitchen view: steam pressure safely bled off, pot walls and handle completely unharmed.",
-      "eye_trace_start_xy": [0.50, 0.52],
-      "eye_trace_end_xy": [0.50, 0.40],
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.4
+      ],
       "cut_in_type": "HARD_CUT_ON_ACTION",
       "murch_cut_driver": "EMOTION_51",
       "rejected_alternative": "Rejected violent cartoon explosion of the pot because the scientific truth is how engineered controlled failure PREVENTS an explosion."
@@ -379,8 +500,16 @@
       "subject_width_m": 0.07,
       "shot_size": "CU",
       "camera_angle": "high_angle",
-      "camera_pos_xyz": [0.18, 0.44, 0.28],
-      "look_at_xyz": [0.05, 0.30, 0.0],
+      "camera_pos_xyz": [
+        0.18,
+        0.44,
+        0.28
+      ],
+      "look_at_xyz": [
+        0.05,
+        0.3,
+        0.0
+      ],
       "lens_mm_equiv": 85,
       "dof_mode": "moderate",
       "move": "static",
@@ -395,8 +524,14 @@
       },
       "start_frame_desc": "Close-up of the cleanly opened safety port exhaling gentle translucent steam.",
       "end_frame_desc": "Steam wisp thinning into warm morning air.",
-      "eye_trace_start_xy": [0.52, 0.44],
-      "eye_trace_end_xy": [0.50, 0.43],
+      "eye_trace_start_xy": [
+        0.52,
+        0.44
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.43
+      ],
       "cut_in_type": "L_CUT_AUDIO_TRAIL",
       "murch_cut_driver": "STORY_23"
     },
@@ -410,8 +545,16 @@
       "subject_width_m": 0.26,
       "shot_size": "MS",
       "camera_angle": "eye_level",
-      "camera_pos_xyz": [0.0, 0.34, 0.70],
-      "look_at_xyz": [0.0, 0.26, 0.0],
+      "camera_pos_xyz": [
+        0.0,
+        0.34,
+        0.7
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.26,
+        0.0
+      ],
       "lens_mm_equiv": 35,
       "dof_mode": "moderate",
       "move": "static",
@@ -426,16 +569,54 @@
       },
       "start_frame_desc": "Slight left-angle medium view of calm sunlit cooker on the stove.",
       "end_frame_desc": "Centered medium pose matching S01 Frame 0 for an invisible infinite loop.",
-      "eye_trace_start_xy": [0.48, 0.43],
-      "eye_trace_end_xy": [0.50, 0.42],
+      "eye_trace_start_xy": [
+        0.48,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.42
+      ],
       "cut_in_type": "LOOP_SEAM_MATCH",
       "murch_cut_driver": "EYE_TRACE_7"
     }
   ],
   "sound_dramaturgy": {
     "acoustic_world_bed": "Warm morning kitchen ambience: gentle gas-ring hiss, faint distant courtyard bird chirp, subtle aluminum thermal ticks.",
-    "silence_before_climax_window_s": [21.1, 22.0],
-    "protected_hud_free_climax_windows_s": [[22.0, 26.2]],
+    "silence_before_climax_window_s": [
+      21.1,
+      22.0
+    ],
+    "protected_hud_free_climax_windows_s": [
+      [
+        22.0,
+        26.2
+      ]
+    ],
     "audio_lead_notes": "Pull gas roar and room tone down to -58 dBFS at 21.1s so the crisp metallic alloy pop and vertical steam rush at 22.0s hit with tactile physical realism."
+  },
+  "prestige_gate": {
+    "research_source_count": 4,
+    "named_sources_on_screen": true,
+    "wtf_moments": [
+      {
+        "t_s": 0.8,
+        "kind": "hook_shock",
+        "description": "Frame-0 macro impossible image: silent whistle, dead-still stove light, and a half-lid cross-section already glowing 240C bismuth-red inside the steel belly."
+      },
+      {
+        "t_s": 25.5,
+        "kind": "climax_catharsis",
+        "description": "Fusible plug flashes molten and vents a surgical steam bloom in extreme slow motion while the camera pulls back through the rising vapor into the 2 AM quiet kitchen."
+      }
+    ],
+    "micro_pulse_max_gap_s": 1.1,
+    "meso_beat_max_gap_s": 3.4,
+    "v15_engine_weapons": [
+      "enableSurgicalCrossSectionOnMaterial",
+      "createCylindricalGodRayBeam",
+      "createGodV2CinemaComposer"
+    ],
+    "fidelity_frame_autopsy": true
   }
 }

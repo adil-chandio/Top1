@@ -1,0 +1,1006 @@
+{
+  "schema_version": "1.1.0",
+  "project_id": "the-stick-paradox",
+  "channel": "monarch-edits",
+  "format": "9:16_short",
+  "fps": 30,
+  "duration_s": 46.0,
+  "producer_brief": {
+    "topic_summary": "A lifelong blind elder, guided all his life by one wooden cane, finally receives successful eye treatment — and his first act with new sight is to throw that cane into the garbage.",
+    "core_dramatic_question": "The moment sight returns to a man who survived darkness by a single stick — what does he owe the stick, and what must he be free of?",
+    "target_emotion_arc": "Tender reverence for a humble companion -> surgical ache of loss -> confrontational catharsis of release -> quiet, unsettling reflection on every support we outgrow.",
+    "audience_takeaway": "The things that carried us through the dark are meant to be honored and set down, not worshipped forever — gratitude is not the same as permanent dependence.",
+    "opening_hook_grammar": "FAMILIAR_OBJECT_STRANGE_BEHAVIOR",
+    "hook_lands_within_s": 1.2,
+    "seamless_loop": true,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "Overmier & Seligman (1967), 'Effects of inescapable shock upon subsequent escape and avoidance responding', Journal of Comparative and Physiological Psychology, 63:28-33 — uncontrollable adversity trains organisms to persist in prior coping supports even after escape becomes possible; the cane survives the eyes.",
+        "Duhigg, The Power of Habit (2012), MIT/Graybiel habit-loop science — cue -> routine -> reward loops (a blind morning, the tap, safe passage home) decay only when the cue is consciously defused, not when the routine is simply removed.",
+        "Klass, Silverman & Nickman (1996), Continuing Bonds: New Understandings of Grief — attachment objects carry completed relationships; release with ritual preserves meaning, severance without ritual wounds.",
+        "WHO / Vision Loss Expert Group — cataract is the leading treatable cause of global blindness (~46-51%); a 15-20 minute phacoemulsification with IOL restores sight in the vast majority of patients, which is why this story's treatment arc is medically credible."
+      ],
+      "scientific_inferences": [
+        "Showing the throw in the same breath as first sight lets the audience feel habit overriding gratitude before reflection can catch up — maximal empathy for both the man and the stick.",
+        "Closing on the discarded cane in sunrise light converts an abandoned object into a completed relationship (continuing bonds), not a crueler ending."
+      ],
+      "illustrative_abstractions": [
+        "The dustbin = every comfort, dependency or crutch we keep past its season.",
+        "The 33-degree cane resting in the bin angled toward the dawn = permission to let go with love."
+      ]
+    }
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W01_SUNLIT_DOMESTIC_MORNING",
+    "staging_topology": "lived_in_human_interior",
+    "primary_prop_anchor": "worn_handforged_wooden_walking_cane_leather_grip",
+    "palette_family": "warm_linen_terracotta_daylight",
+    "dominant_sequence_pattern": "orient_escalate_payoff",
+    "hud_philosophy": "H0_PURE_CINEMA",
+    "why_not_previous_template": "Prior Monarch films leaned on chhat dusk amber, synchrotron surgery, or obsidian pedestals; a sun-drenched qasba mohalla + clinic gate stage with a single humble cane is a fresh emotional register with zero set overlap.",
+    "user_explicit_template_override": false
+  },
+  "production_design": {
+    "world_description": "A timeless South Asian qasba mohalla at three different hours of one story: (1) hard dawn crossroads with whitewashed walls, laundry lines and a neem tree, (2) a sunlit clinic interior with venetian-slat shadows, terrazzo floor and enamel chairs, (3) the clinic courtyard gate with a dented metal dustbin. Same street returns at the end for the loop.",
+    "lighting_paradigm": "Dawn 6500K backlit key (Act 1, high-contrast silhouettes) -> 3800K venetian-slat clinic practical mix (Act 2, 6:1) -> full warm 3200K noonward courtyard glare (Act 3, raw unflattering exposure) resolving to soft 5000K returning dawn for the loop.",
+    "color_script": {
+      "base_hex": [
+        "#F5EDE0",
+        "#D9C8A9",
+        "#8B8578",
+        "#3B3733"
+      ],
+      "reserved_accent_hex": "#D4A017",
+      "accent_meaning": "24K gold catching the cane's leather grip at its two emotional turns — the first open eye, and the throne of the discarded cane in the bin at dawn.",
+      "act1_palette_mood": "Pewter-silver blindness: desaturated warm whites, long cane shadow, blown dawn flare behind closed eyes.",
+      "act2_palette_mood": "Venetian slate-and-cream clinic light — clinical strips of 3800K slicing cool terrazzo.",
+      "act3_palette_mood": "Reborn full color — saturated rust, jasmine white, neem green; the world oversaturated against the man's lifelong greyscale."
+    },
+    "bruce_block_visual_arc": {
+      "climax_beat_id": "B5_THE_THROW",
+      "climax_visual_contrast_0_to_100": 94,
+      "resolution_visual_affinity_0_to_100": 76,
+      "space_progression": "Macro cane-tip/knuckles intimacy -> full-body wide dawn -> high-angle pre-op bay -> low-angle bin void -> returning symmetrical Frame-0 wide.",
+      "tone_progression": "High-contrast silver blindness chiaroscuro -> 6:1 clinical venetian slats -> overlit noonward courtyard -> resolving 2.5:1 golden loop dawn."
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "QASBA_STREET_DAWN",
+      "bounds_xyz_m": [
+        10.0,
+        3.2,
+        34.0
+      ],
+      "key_light_direction_xyz": [
+        0.72,
+        0.3,
+        0.48
+      ],
+      "line_of_action_xz": [
+        -9.0,
+        0.0,
+        9.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "Hand-worn cane grip (38mm) against a 2.05m courtyard doorframe and a man's sandal (280mm)"
+    },
+    {
+      "scene_id": "CLINIC_INTERIOR",
+      "bounds_xyz_m": [
+        5.0,
+        2.8,
+        7.5
+      ],
+      "key_light_direction_xyz": [
+        0.24,
+        0.82,
+        0.35
+      ],
+      "line_of_action_xz": [
+        -2.5,
+        0.0,
+        2.5,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "Clinic chair seat height 45cm and a standard A4 retina-scan envelope (297mm)"
+    }
+  ],
+  "dramaturgy": {
+    "dominant_mode": "SUSPENSE",
+    "beats": [
+      {
+        "beat_id": "B1_BLIND_DAWN_HOOK",
+        "t0": 0.0,
+        "t1": 5.5,
+        "narrative_claim": "A sightless elder stands at a hard dawn crossroads, cane planted before him like a flag.",
+        "audience_emotion": "Immediate ache — the sun is rising and this man cannot see it.",
+        "intensity_0_to_100": 66,
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS",
+        "audience_knows_vs_hidden": "Viewer reads blindness instantly; the cane's full biography is withheld."
+      },
+      {
+        "beat_id": "B2_THE_ONLY_COMPANION",
+        "t0": 5.5,
+        "t1": 14.0,
+        "narrative_claim": "For decades the cane has been eyes, legs, and the friend who never left — bazaar, rain, stairs, shoulders.",
+        "audience_emotion": "Warm gratitude and rising tenderness toward an inanimate object.",
+        "intensity_0_to_100": 56,
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS",
+        "audience_knows_vs_hidden": "Viewer watches the dependency deepen; the surgery is still unrevealed."
+      },
+      {
+        "beat_id": "B3_THE_PROMISE_OF_LIGHT",
+        "t0": 14.0,
+        "t1": 20.0,
+        "narrative_claim": "The doctor slides the retina scan across: the cataract can be cleared. Sight is possible.",
+        "audience_emotion": "Held-breath hope — too good to trust, too human to resist.",
+        "intensity_0_to_100": 78,
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS",
+        "audience_knows_vs_hidden": "Viewer sees the plan; the elder's inner weather remains hidden until the bandage lift."
+      },
+      {
+        "beat_id": "B4_BANDAGES_CAME_OFF",
+        "t0": 20.0,
+        "t1": 26.0,
+        "narrative_claim": "Gauze lifts; 40 years of greyscale fractures into color; the cane, for the first time, leans unheld against a wall.",
+        "audience_emotion": "Cathartic flood — the audience wets its eyes with him.",
+        "intensity_0_to_100": 88,
+        "visual_route": "CONSEQUENCE_AFTERMATH",
+        "audience_knows_vs_hidden": "Sight confirmed; the emotional bill — what to do with the cane — remains unpaid."
+      },
+      {
+        "beat_id": "B5_THE_THROW",
+        "t0": 26.0,
+        "t1": 33.0,
+        "narrative_claim": "Across the courtyard gate, a dented dustbin glints; without ceremony, he hurls the cane into it. Clang.",
+        "audience_emotion": "Gasp and rupture — the audience mourns the cane, not the man.",
+        "intensity_0_to_100": 97,
+        "visual_route": "CONSEQUENCE_AFTERMATH",
+        "audience_knows_vs_hidden": "The physical act lands before any explanation; its meaning is deliberately withheld."
+      },
+      {
+        "beat_id": "B6_YEH_BAAT_DANDE_KE_LIYE_NAHI_THI",
+        "t0": 33.0,
+        "t1": 42.0,
+        "narrative_claim": "Voiceover opens the allegory: crutches, bicycles with training wheels, silent phones — the things that carried us were never the point.",
+        "audience_emotion": "Vertiginous self-recognition — every viewer inventories their own cane.",
+        "intensity_0_to_100": 90,
+        "visual_route": "PHYSICAL_ANALOGY",
+        "audience_knows_vs_hidden": "The metaphor fully lands; what remains is the viewer's silent confession."
+      },
+      {
+        "beat_id": "B7_LOOP_CLOSED_DAWN",
+        "t0": 42.0,
+        "t1": 46.0,
+        "narrative_claim": "Frame-0 geometry returns: same crossroads, same dawn — one upright man, no cane, and the bin holding sunrise.",
+        "audience_emotion": "Bittersweet peace — release with gratitude, not cruelty.",
+        "intensity_0_to_100": 30,
+        "visual_route": "LITERAL_SPECIMEN",
+        "audience_knows_vs_hidden": "Loop closes; the cane remains in the bin as the final unanswered question — mercy or abandonment?"
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "The throw's true meaning (outgrown dependencies) ",
+        "setup_shot_id": "S01",
+        "hide_shot_id": "S11",
+        "reveal_shot_id": "S13"
+      },
+      {
+        "hidden_element": "The cane's biography as a lifetime of trust",
+        "setup_shot_id": "S02",
+        "hide_shot_id": "S08",
+        "reveal_shot_id": "S16"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "worn_wooden_cane_with_leather_grip",
+        "planted_shot_id": "S02",
+        "callback_shot_id": "S16",
+        "meaning_shift": "Guide becomes monument — discarded with ceremony, not tossed away."
+      },
+      {
+        "motif_name": "gold_catchlight_in_newborn_eyes",
+        "planted_shot_id": "S07",
+        "callback_shot_id": "S12",
+        "meaning_shift": "Hope entering the eyes becomes quiet self-trust after release."
+      }
+    ]
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B1_BLIND_DAWN_HOOK",
+      "scene_id": "QASBA_STREET_DAWN",
+      "t0": 0.0,
+      "t1": 2.6,
+      "subject_id": "elder_full_body",
+      "subject_width_m": 0.9,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        0.0,
+        1.5,
+        3.6
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.15,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "moderate",
+      "move": "push_in",
+      "ease": "easeInOutCubic",
+      "motivation": "APPROACH",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Establish the paradox on Frame 0: a man who cannot see the sunrise standing directly inside it.",
+      "reason": "Measured 35mm glide compresses the distance between viewer and a man walking toward a light he will never see.",
+      "layers_fg_mg_bg": {
+        "fg": "Long cane shadow and kicked-up dust in foreground",
+        "mg": "Elder silhouette, planted cane vertical as a flag",
+        "bg": "Blown dawn disc between whitewashed rooftops"
+      },
+      "start_frame_desc": "WS of the elder at the crossroads, cane planted, face lifted to a sunrise he cannot see.",
+      "end_frame_desc": "Tighter WS as the camera glides 0.8m closer — flare blooms behind his lifted, sightless face.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.42
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": "Rejected a black void with only a cane tapping because the viewer must fall in love with the man before the metaphor can wound."
+    },
+    {
+      "id": "S02",
+      "beat_id": "B1_BLIND_DAWN_HOOK",
+      "scene_id": "QASBA_STREET_DAWN",
+      "t0": 2.6,
+      "t1": 5.5,
+      "subject_id": "cane_tip_ecu",
+      "subject_width_m": 0.14,
+      "shot_size": "ECU",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        0.34,
+        0.1,
+        0.9
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "moderate",
+      "move": "static",
+      "ease": null,
+      "motivation": "ORIENT",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Introduce the cane as co-protagonist through its working-class biography: 60 years of taps worn into wood.",
+      "reason": "Held macro framing forces the audience to read trust in a worn circle of leather and stone dust.",
+      "layers_fg_mg_bg": {
+        "fg": "Cobblestone chips and dust at frame edge",
+        "mg": "Cane tip striking stone, worn wear-ring visible",
+        "bg": "Soft bokeh of dawn street behind"
+      },
+      "start_frame_desc": "Macro ECU: the cane's tip strikes cobblestone; a 60-year-old wear ring winks in the light.",
+      "end_frame_desc": "Same held framing: a second tap lands with the rhythm of a heartbeat.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.42
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.44
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "STORY_23",
+      "rejected_alternative": "Rejected a pristine showroom cane because worn leather and stone chips carry the entire trust story silently."
+    },
+    {
+      "id": "S03",
+      "beat_id": "B2_THE_ONLY_COMPANION",
+      "scene_id": "QASBA_STREET_DAWN",
+      "t0": 5.5,
+      "t1": 8.0,
+      "subject_id": "hands_grip_cu",
+      "subject_width_m": 0.32,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        0.5,
+        0.95,
+        1.1
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.82,
+        0.0
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "shallow",
+      "move": "static",
+      "ease": null,
+      "motivation": "RELATE",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Show the grip as a prayer: decades of certainty held in two hands.",
+      "reason": "85mm compression isolates tendon and leather — the only friendship he has ever needed.",
+      "layers_fg_mg_bg": {
+        "fg": "Bazaar bokeh smear at frame corners",
+        "mg": "Leathery knuckles wrapped around the nicked grip",
+        "bg": "Blurred saffron and green shade awnings"
+      },
+      "start_frame_desc": "CU: leathery knuckles wrapped around the nicked cane grip, gold wedding band against worn leather.",
+      "end_frame_desc": "Fingers tighten imperceptibly — the body remembering every road they crossed together.",
+      "eye_trace_start_xy": [
+        0.52,
+        0.44
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.5
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S04",
+      "beat_id": "B2_THE_ONLY_COMPANION",
+      "scene_id": "QASBA_STREET_DAWN",
+      "t0": 8.0,
+      "t1": 11.0,
+      "subject_id": "elder_bazaar_ms",
+      "subject_width_m": 0.75,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        0.9,
+        1.35,
+        2.6
+      ],
+      "look_at_xyz": [
+        0.1,
+        1.05,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "moderate",
+      "move": "tracking_follow",
+      "ease": "easeInOutCubic",
+      "motivation": "FOLLOW",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Demonstrate the cane's competence in chaos: the bazaar parts like water around a tapping tip.",
+      "reason": "Lateral tracking keeps the cane sharp while bodies blur — the rhythm of guided survival.",
+      "layers_fg_mg_bg": {
+        "fg": "Defocused shoppers crossing close to lens",
+        "mg": "Cane sweeping left-to-right, elder's torso above frame lip",
+        "bg": "Crowded bazaar stalls in amber haze"
+      },
+      "start_frame_desc": "MS: the cane sweeps probing arcs through a blurred crowded bazaar; bodies and baskets part around it.",
+      "end_frame_desc": "Camera tracks right as the cane finds clear ground — the crowd closing behind him like a tide.",
+      "eye_trace_start_xy": [
+        0.48,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.56,
+        0.52
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "STORY_23",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S05",
+      "beat_id": "B2_THE_ONLY_COMPANION",
+      "scene_id": "QASBA_STREET_DAWN",
+      "t0": 11.0,
+      "t1": 14.0,
+      "subject_id": "elder_rain_mcu",
+      "subject_width_m": 0.55,
+      "shot_size": "MCU",
+      "camera_angle": "high_angle",
+      "camera_pos_xyz": [
+        0.4,
+        1.6,
+        1.9
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.85,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "shallow",
+      "move": "push_in",
+      "ease": "easeInCubic",
+      "motivation": "APPROACH",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Pivot the montage to tenderness: rain, a puddle's mirror, one careful tap of verification.",
+      "reason": "High angle over the puddle shows the world upside down through the water — the only reflection he trusts.",
+      "layers_fg_mg_bg": {
+        "fg": "Neon-oil sheen on rain water at frame bottom",
+        "mg": "Cane tip hovering over the mirror edge of a rain puddle",
+        "bg": "Wet street with bent umbrellas"
+      },
+      "start_frame_desc": "MCU high: the cane tip hovers above a rain puddle's mirror edge; the upside-down whitewashed wall shimmers below.",
+      "end_frame_desc": "One tap verifies the step; a child's umbrella crosses frame left without a word.",
+      "eye_trace_start_xy": [
+        0.56,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.46,
+        0.54
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S06",
+      "beat_id": "B3_THE_PROMISE_OF_LIGHT",
+      "scene_id": "CLINIC_INTERIOR",
+      "t0": 14.0,
+      "t1": 17.0,
+      "subject_id": "doctor_scan_ms",
+      "subject_width_m": 0.8,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        0.3,
+        1.25,
+        2.5
+      ],
+      "look_at_xyz": [
+        0.1,
+        1.0,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "moderate",
+      "move": "static",
+      "ease": null,
+      "motivation": "RELATE",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Deliver the thesis object: the retina scan that makes the impossible negotiable.",
+      "reason": "Static two-shot geometry puts scan, doctor and elder on one conversational triangle — hope has a document now.",
+      "layers_fg_mg_bg": {
+        "fg": "Cool chai glass sweating on the side table",
+        "mg": "Doctor sliding the retina scan tablet forward",
+        "bg": "Venetian-slat shadow stripes across terrazzo wall"
+      },
+      "start_frame_desc": "MS: in the slatted clinic light, the doctor slides a retina-scan tablet across the steel desk toward the elder.",
+      "end_frame_desc": "The doctor's thumb stops over the flagged cataract rings; untouched chai cools between them.",
+      "eye_trace_start_xy": [
+        0.46,
+        0.54
+      ],
+      "eye_trace_end_xy": [
+        0.44,
+        0.44
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "STORY_23",
+      "rejected_alternative": "Rejected a medical-brochure close-up because the scan must feel like a door opening in a decades-dark house."
+    },
+    {
+      "id": "S07",
+      "beat_id": "B3_THE_PROMISE_OF_LIGHT",
+      "scene_id": "CLINIC_INTERIOR",
+      "t0": 17.0,
+      "t1": 20.0,
+      "subject_id": "elder_face_cu",
+      "subject_width_m": 0.3,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        0.25,
+        1.28,
+        1.15
+      ],
+      "look_at_xyz": [
+        0.05,
+        1.18,
+        0.0
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "shallow",
+      "move": "push_in",
+      "ease": "easeInOutCubic",
+      "motivation": "APPROACH",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Catch the exact second hope enters a face that has rationed it for forty years.",
+      "reason": "85mm push-in closes half a meter of psychological distance as his grip loosens on the cane.",
+      "layers_fg_mg_bg": {
+        "fg": "Blurred slat light dissolving to black at frame edges",
+        "mg": "The elder's cracked face, hope cracking through grief",
+        "bg": "Whitewash wall bleeding into clinic brightness"
+      },
+      "start_frame_desc": "CU: the elder's cracked face — hope fighting two decades of grief — as his grip loosens around the cane.",
+      "end_frame_desc": "His eyes open fully into the window light for the first time; the wet shine says the surgery is real.",
+      "eye_trace_start_xy": [
+        0.44,
+        0.44
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.42
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S08",
+      "beat_id": "B4_BANDAGES_CAME_OFF",
+      "scene_id": "CLINIC_INTERIOR",
+      "t0": 20.0,
+      "t1": 23.5,
+      "subject_id": "preop_bay_ms",
+      "subject_width_m": 0.85,
+      "shot_size": "MS",
+      "camera_angle": "high_angle",
+      "camera_pos_xyz": [
+        0.4,
+        2.1,
+        2.2
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "moderate",
+      "move": "static",
+      "ease": null,
+      "motivation": "ORIENT",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Show the cane's sudden redundancy: the first frame in its life where nobody reaches for it.",
+      "reason": "High angle reduces the cane to a single vertical exclamation in an emptied room.",
+      "layers_fg_mg_bg": {
+        "fg": "Folded surgical cloth and metal instruments at frame lip",
+        "mg": "Empty wheelchair; the cane leaning alone against the wall",
+        "bg": "Scrub corridor light spilling through the door crack"
+      },
+      "start_frame_desc": "High MS: pre-op bay, wheelchair empty, and for the first time in decades the cane leans unheld against the wall.",
+      "end_frame_desc": "The chair rolls out of frame left; the cane remains perfectly vertical — the only upright thing left standing.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.42
+      ],
+      "eye_trace_end_xy": [
+        0.55,
+        0.34
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "STORY_23",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S09",
+      "beat_id": "B4_BANDAGES_CAME_OFF",
+      "scene_id": "CLINIC_INTERIOR",
+      "t0": 23.5,
+      "t1": 26.0,
+      "subject_id": "bandage_lift_cu",
+      "subject_width_m": 0.28,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        0.2,
+        1.25,
+        1.05
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.15,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "moderate",
+      "move": "static",
+      "ease": null,
+      "motivation": "REVEAL",
+      "held_stillness_beat": true,
+      "dramatic_purpose": "The detonation: forty years of greyscale fracturing into color on one lifting bandage.",
+      "reason": "Held close-up denies the viewer any escape from his first full-color second.",
+      "layers_fg_mg_bg": {
+        "fg": "Gauze fibers and saline shine at frame bottom",
+        "mg": "Bandage gauze lifting away; eyes squeezing against light",
+        "bg": "Clinic wall blooming into rust, jasmine, whitewash"
+      },
+      "start_frame_desc": "CU: the bandage lifts away — hard window light floods an old face, eyes squeezing against four decades of dark.",
+      "end_frame_desc": "Tears cut the light; the room's edges bloom into color — rust, jasmine, whitewash — the first world he has ever owned.",
+      "eye_trace_start_xy": [
+        0.55,
+        0.34
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.44
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": "Rejected a POV color-blast from inside his eyes because we must watch the man receive the world, not the screen receive novelty."
+    },
+    {
+      "id": "S10",
+      "beat_id": "B5_THE_THROW",
+      "scene_id": "QASBA_STREET_DAWN",
+      "t0": 26.0,
+      "t1": 29.0,
+      "subject_id": "courtyard_gate_mcu",
+      "subject_width_m": 0.5,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        0.3,
+        1.3,
+        2.1
+      ],
+      "look_at_xyz": [
+        0.1,
+        1.0,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "shallow",
+      "move": "push_in",
+      "ease": "easeInOutCubic",
+      "motivation": "REVEAL",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Place the dustbin exactly where a pair of new eyes would land — the cruelest, funniest reflex in the scene.",
+      "reason": "Push-in aligns his head turn with the bin entering frame right — decision and object lock in one motion.",
+      "layers_fg_mg_bg": {
+        "fg": "Laundry lines crossing out-of-focus above",
+        "mg": "The elder blinking into noon courtyard glare",
+        "bg": "Whitewash gate and a dented metal dustbin catching sun"
+      },
+      "start_frame_desc": "MCU: the elder emerges blinking into the courtyard glare; across the gate a dented dustbin flashes sun like a cue.",
+      "end_frame_desc": "His head turns; the bin fills frame right; his hand drifts toward the cane's crook — then stops mid-air.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.44
+      ],
+      "eye_trace_end_xy": [
+        0.62,
+        0.52
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S11",
+      "beat_id": "B5_THE_THROW",
+      "scene_id": "QASBA_STREET_DAWN",
+      "t0": 29.0,
+      "t1": 33.0,
+      "subject_id": "throw_wide",
+      "subject_width_m": 1.4,
+      "shot_size": "WS",
+      "camera_angle": "low_angle",
+      "camera_pos_xyz": [
+        0.5,
+        0.7,
+        5.2
+      ],
+      "look_at_xyz": [
+        0.1,
+        0.9,
+        0.0
+      ],
+      "lens_mm_equiv": 28,
+      "dof_mode": "moderate",
+      "move": "static",
+      "ease": null,
+      "motivation": "REVEAL",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "The detonation: a lifetime of trust released in one arcing clang.",
+      "reason": "Low angle makes the dustbin a cathedral mouth and the cane a sacrifice crossing a hard sky.",
+      "layers_fg_mg_bg": {
+        "fg": "Bin rim cropped huge at frame bottom",
+        "mg": "The elder, arm back-swung, cane horizontal against blinding sky",
+        "bg": "Whitewash wall and neem silhouette in hard haze"
+      },
+      "start_frame_desc": "Low WS: the dustbin mouth-fills the lower frame; the elder's arm back-swings, cane horizontal against a hard sky.",
+      "end_frame_desc": "The cane arcs in dead slow motion into the bin — the clang ricochets off whitewash; his silhouette never moves.",
+      "eye_trace_start_xy": [
+        0.62,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.58,
+        0.56
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": "Rejected a bin-POV because the sun-silhouetted throw must read as ritual release, never as littering comedy."
+    },
+    {
+      "id": "S12",
+      "beat_id": "B6_YEH_BAAT_DANDE_KE_LIYE_NAHI_THI",
+      "scene_id": "QASBA_STREET_DAWN",
+      "t0": 33.0,
+      "t1": 36.5,
+      "subject_id": "reaching_hand_cu",
+      "subject_width_m": 0.3,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        0.25,
+        1.15,
+        1.05
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.02,
+        0.0
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "shallow",
+      "move": "static",
+      "ease": null,
+      "motivation": "RELATE",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Let the body betray the memory: the hand searches for the grip that is no longer there.",
+      "reason": "85mm stillness turns a 2-second habitual reach into an entire biography of trust.",
+      "layers_fg_mg_bg": {
+        "fg": "Empty air where leather used to live",
+        "mg": "His right hand hangs searching at hip-height",
+        "bg": "Blurred gate and neem leaves behind"
+      },
+      "start_frame_desc": "CU: his right hand hangs at hip-height, searching by ancient instinct where the grip used to rest — nothing there.",
+      "end_frame_desc": "Fingers close on open air; a small crooked smile arrives uninvited — the body's thirty years, forgiven.",
+      "eye_trace_start_xy": [
+        0.58,
+        0.56
+      ],
+      "eye_trace_end_xy": [
+        0.44,
+        0.55
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S13",
+      "beat_id": "B6_YEH_BAAT_DANDE_KE_LIYE_NAHI_THI",
+      "scene_id": "QASBA_STREET_DAWN",
+      "t0": 36.5,
+      "t1": 39.5,
+      "subject_id": "flash_tetrad_mcu",
+      "subject_width_m": 0.6,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        0.4,
+        1.3,
+        1.6
+      ],
+      "look_at_xyz": [
+        0.05,
+        1.05,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "moderate",
+      "move": "static",
+      "ease": null,
+      "motivation": "ORIENT",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Open the allegory wide: four objects that were once lifelines and are now artifacts.",
+      "reason": "Hard flash-cut tetrad forces recognition — every viewer's own 'cane' appears in the montage.",
+      "layers_fg_mg_bg": {
+        "fg": "Dusty light across forgotten objects",
+        "mg": "Flash-cut tetrad: crutch by a door / bicycle with training wheels / violin case under a bed / undialed glowing phone",
+        "bg": "Dark interiors flashing to morning again"
+      },
+      "start_frame_desc": "MCU flash-cuts: a dusty crutch by a door — a bicycle with training wheels — a violin case under a bed — a phone glowing with an undialed number.",
+      "end_frame_desc": "His face returns, seeing everything now and reaching for nothing — the allegory has been handed to the audience.",
+      "eye_trace_start_xy": [
+        0.44,
+        0.55
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "STORY_23",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S14",
+      "beat_id": "B6_YEH_BAAT_DANDE_KE_LIYE_NAHI_THI",
+      "scene_id": "QASBA_STREET_DAWN",
+      "t0": 39.5,
+      "t1": 42.0,
+      "subject_id": "upright_ms",
+      "subject_width_m": 0.78,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        0.35,
+        1.35,
+        2.6
+      ],
+      "look_at_xyz": [
+        0.05,
+        1.1,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "moderate",
+      "move": "static",
+      "ease": null,
+      "motivation": "RELATE",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Physicalize the thesis: a man stacking himself upward after forty years of stooping to survive.",
+      "reason": "50mm static frame lets the spine — not the dialogue — carry the sentence 'yeh baat dande ke liye nahi thi'.",
+      "layers_fg_mg_bg": {
+        "fg": "Laundry lines stirring above the lane at frame top",
+        "mg": "He stacks his spine, shoulders rolling back",
+        "bg": "Waking lane, jasmine and diesel in the air"
+      },
+      "start_frame_desc": "MS: he stacks his spine joint by joint; laundry lines stir above the lane in the new wind of noon.",
+      "end_frame_desc": "He inhales the whole street — jasmine, diesel, rain-washed stone — and lets it stay inside him.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S15",
+      "beat_id": "B7_LOOP_CLOSED_DAWN",
+      "scene_id": "QASBA_STREET_DAWN",
+      "t0": 42.0,
+      "t1": 44.3,
+      "subject_id": "release_ws",
+      "subject_width_m": 0.9,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        0.2,
+        1.6,
+        5.0
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "moderate",
+      "move": "crane_arc",
+      "ease": "easeInOutCubic",
+      "motivation": "WITHDRAW",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Mirror Frame 0 exactly: same crossroads, same dawn — one variable changed: the cane is gone.",
+      "reason": "Crane withdraw releases the man into the city — the camera lets him go the way the cane did.",
+      "layers_fg_mg_bg": {
+        "fg": "Neem leaves drifting through dawn rim-light",
+        "mg": "He crosses the same crossroads, empty-handed and upright",
+        "bg": "The waking city beyond the whitewash walls"
+      },
+      "start_frame_desc": "WS: the same crossroads, the same dawn geometry as Frame 0 — but he crosses it upright, empty-handed.",
+      "end_frame_desc": "The crane glides back as the lane releases him into the waking city; he does not look back at the frame.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.44
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S16",
+      "beat_id": "B7_LOOP_CLOSED_DAWN",
+      "scene_id": "QASBA_STREET_DAWN",
+      "t0": 44.3,
+      "t1": 46.0,
+      "subject_id": "bin_ecu",
+      "subject_width_m": 0.18,
+      "shot_size": "ECU",
+      "camera_angle": "eye_level",
+      "camera_pos_xyz": [
+        0.3,
+        1.1,
+        0.8
+      ],
+      "look_at_xyz": [
+        0.15,
+        0.95,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "moderate",
+      "move": "static",
+      "ease": null,
+      "motivation": "REVEAL",
+      "held_stillness_beat": false,
+      "dramatic_purpose": "Freeze the loop: the cane enthroned in the bin, one blade of sunrise across worn leather — end where we began.",
+      "reason": "ECU on the discarded cane makes abandonment read as a coronation.",
+      "layers_fg_mg_bg": {
+        "fg": "Bin's galvanized rim cropping the frame tight",
+        "mg": "The cane resting at 33 degrees inside the bin",
+        "bg": "Sunrise blade drifting across worn leather grip"
+      },
+      "start_frame_desc": "ECU inside the bin: the cane rests at a 33-degree angle, the leather grip catching one blade of sunrise.",
+      "end_frame_desc": "The light blooms across worn leather and holds perfectly still — the loop seam, breathing for one more Frame 0.",
+      "eye_trace_start_xy": [
+        0.5,
+        0.44
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.44
+      ],
+      "cut_in_type": "HARD_CUT_ON_ACTION",
+      "murch_cut_driver": "EMOTION_51",
+      "rejected_alternative": ""
+    }
+  ],
+  "sound_dramaturgy": {
+    "acoustic_world_bed": "Pre-dawn mohalla silence with distant azan thinning into crows and a pressure-cooker whistle two lanes over; clinic AC hum; courtyard noon cicadas after the throw.",
+    "silence_before_climax_window_s": [
+      26.2,
+      26.9
+    ],
+    "protected_hud_free_climax_windows_s": [
+      [
+        29.0,
+        33.0
+      ]
+    ],
+    "audio_lead_notes": "Duck room tone to -60 dBFS across 26.2-26.9s so the 29.0s throw's slow-motion whoosh into the bin clang hits like a struck temple bell; cicadas fade in only after the clang decays."
+  },
+  "prestige_gate": {
+    "research_source_count": 4,
+    "named_sources_on_screen": true,
+    "wtf_moments": [
+      {
+        "t_s": 0.6,
+        "kind": "hook_shock",
+        "description": "Frame-0 impossible paradox in pure cinema: an elder tilts his sightless face into a hard sunrise he cannot perceive — no text, no narration for the first 1.2 seconds, only cane-tap rhythm."
+      },
+      {
+        "t_s": 30.5,
+        "kind": "climax_catharsis",
+        "description": "The throw: 0.8s of reverse-suction silence, then brutal slow motion of the cane arcing into the dustbin with a cathedral clang that ricochets off whitewash walls — the audience mourns the stick, not the switch."
+      }
+    ],
+    "micro_pulse_max_gap_s": 1.1,
+    "meso_beat_max_gap_s": 3.6,
+    "v15_engine_weapons": [
+      "loadV15PrestigeDesiActor",
+      "createGodV2CinemaComposer",
+      "evaluateFlutterDisplacement"
+    ],
+    "fidelity_frame_autopsy": true
+  }
+}
