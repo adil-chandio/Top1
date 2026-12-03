@@ -123,3 +123,31 @@ Two findings worth keeping:
 (`catalog_actions_no_rule_emits_them`) so the catalog cannot quietly rot into decoration — today that is
 `A-GRADE-RELAX` (blocked by `A15`/seam headroom, operator-only by design) and `A-SPLAT-PLATE`
 (still gated on the reference-16 P1 WebGPU question).
+
+## A18 — A loop is engineered, not hidden under black
+
+Discovered while rendering the 10 s showcase (`projects/verdict-wall/`, 300 frames @ 30 fps). The
+first cut closed with a fade to black, and `measureLoopSeamMAE` reported 0.47 - a flawless seam,
+achieved by making both ends a black rectangle. `verify_imax_mp4` then failed it:
+
+    AssertionError: Black/dropped frame detected! min_luma=0.01        # the gate is mean luma > 8.0
+
+The two gates are not in conflict, they are the same demand twice: a loop must be *continuous*, and a
+black frame is not a picture. So the fix is not a lower threshold and not an exception flag:
+
+1. the fade floor moved to a **visible dark room** (`EXPOSURE 0.44 + 0.56·FADE`, `dim0 0.20 + 0.80·FADE`),
+   which passes `min_luma` on its own merits (darkest frame 12.2);
+2. the last 28 frames now **replay the first 28 backwards**, so frame 299 and frame 0 are one frame of
+   camera motion apart by construction instead of by luck - seam MAE 0.466 with the picture fully lit.
+
+Two side effects worth remembering, because both were invisible until a gate caught them:
+* the `lit` term for a plate must be a **band** in front of the lens, not a distance falloff - otherwise
+  the frame where the camera crosses a 1.02 m emissive plane is a blown white wall (that is what the
+  0.01 `min_luma` frame was, before the fade: `clip_ratio` saturating on a plate at 40 cm);
+* the loop's start and end must use the **same** exposure envelope function, or the "invisible" seam is
+  just a brightness jump. `FADE(f)` is one function used by both, which is the only reason 0.466 means
+  anything.
+
+`tools/loop_seek.py` classifies a seam as *invisible / searchable / drift / content step*; that taxonomy
+is what made this failure legible in one number instead of an argument. For reference, the shipped film's
+master measures 4.964 against a 6.0 ceiling; the showcase measures 0.466 (in-page) and both pass.

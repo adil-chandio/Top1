@@ -335,20 +335,30 @@ camera.add(grade); scene.add(camera);
 /* ==========================================================================
    The film. f -> everything. Pure function of the frame index.
    ========================================================================== */
-const EXPOSURE = (f) => 0.02 + 0.98 * smooth(3, 27, f) * (1 - 0.995 * smooth(276, 297, f));
+/* The house black-frame gate (verify_imax_mp4: mean luma of the darkest frame > 8/255) is not a
+   formality - it exists to catch dropped frames - so this film is built to pass it instead of
+   asking for an exception: the fade lands on a *visible dark room*, never on digital black, and
+   both ends use the identical floor so the loop seam stays a fade rather than a cut. */
+const FADE = (f) => smooth(3, 27, f) * (1 - smooth(270, 296, f));
+const EXPOSURE = (f) => 0.44 + 0.56 * FADE(f);
 
 function renderFrame(f) {
   f = ((f % TOTAL_FRAMES) + TOTAL_FRAMES) % TOTAL_FRAMES;
+  /* The last 28 frames replay the first 28 backwards. That is not a trick to save work: it makes the
+     loop seam equal to one frame of motion by construction, instead of a cut between two different
+     camera poses that we then try to hide under black. Hiding it under black is what broke
+     verify_imax_mp4's min_luma > 8 gate - and that gate is not here to be routed around. */
+  const sf = f >= 272 ? (TOTAL_FRAMES - f) : f;
   // Three moves, one line: a slow read of the ranking in depth, a rush at the verdict we are proud
   // of, and a fade that lands the picture back on the black room it started in.
-  const read = ease(clamp01((f - 14) / 192));             // 8.4 -> 2.2 : examine the wall
-  const push = ease(clamp01((f - 206) / 44));             // 2.2 -> 0.2 : across to the hero plate
+  const read = ease(clamp01((sf - 14) / 192));             // 8.4 -> 2.2 : examine the wall
+  const push = ease(clamp01((sf - 206) / 44));             // 2.2 -> 0.2 : across to the hero plate
   // The hero beat crosses the corridor instead of looking down it. Looking along the axis aimed the
   // lens through the plate row itself, and a 1.02 m plane 60 cm from the lens is not a climax, it is
   // a white wall - which is exactly what the first pass rendered.
   const camZ = lerp(8.4, 2.2, read) - 2.0 * push;
   const hero = slabs[N - 1];
-  const heroK = smooth(216, 246, f) * (1 - smooth(272, 292, f));
+  const heroK = smooth(216, 246, sf);
 
   // the eye swings wall to wall once per pair while reading, then locks onto the best verdict
   // Half a metre of yaw, not a head-turn: the eye has to visit the plates without ever losing
@@ -359,8 +369,8 @@ function renderFrame(f) {
   const lookY = lerp(0.60, 0.62, heroK);
 
   camera.position.set(
-    lerp(WALL_X * swing * 0.22 + 0.14, -hero.side * 0.42, heroK) + Math.sin(f * 0.037) * 0.016,
-    lerp(0.86, 0.78, read) + Math.sin(f * 0.052) * 0.013,
+    lerp(WALL_X * swing * 0.22 + 0.14, -hero.side * 0.42, heroK) + Math.sin(sf * 0.037) * 0.016,
+    lerp(0.86, 0.78, read) + Math.sin(sf * 0.052) * 0.013,
     camZ);
   camera.fov = lerp(36, 33, heroK);
   camera.updateProjectionMatrix();
@@ -370,53 +380,53 @@ function renderFrame(f) {
   const lampZ = Math.min(camZ - 2.6, lookZ + 3.4);
   lamp.position.set(lookX * 0.35, 3.55, lampZ);
   lampTarget.position.set(lookX * 0.55, 0.30, lampZ - 2.2);
-  lamp.intensity = 22.0 * (0.62 + 0.38 * Math.sin(f * 0.031)) * dim0(f);
+  lamp.intensity = 22.0 * (0.62 + 0.38 * Math.sin(sf * 0.031)) * dim0(sf);
 
   heroLight.position.set(hero.side * (WALL_X + 0.35), 1.10, hero.z + 1.55);
   heroLight.intensity = 4.4 * heroK;
 
-  const dim = dim0(f);
-  for (const s of slabs) {
+  const dim = dim0(sf);
+  for (const slab of slabs) {
     // Lit as a BAND ahead of the lens: a plate lights up as you approach it and goes dark as you
-    // pass it. Without that second term every frame the camera crosses a plate is a white wall -
-    // a 1.02 m emissive plane at 40 cm is not a gallery shot, it is a blown highlight.
-    const d = s.z - camZ;
+    // pass it. Without that second term, every frame in which the camera crosses a plate is a
+    // white wall - a 1.02 m emissive plane at 40 cm is not a gallery shot, it is a blown highlight.
+    const d = slab.z - camZ;
     const lit = smooth(-9.4, -6.2, d) * (1 - smooth(-3.4, -1.1, d));
-    // everything else steps back for the hero: one verdict at a time, that is the whole point
+    // one verdict at a time: everything else steps back for the hero
     const k = Math.max(0.045, lit) * dim * (1 - 0.74 * heroK);
-    s.plateMat.emissiveIntensity = k;
-    s.frameMat.emissive.set(rankColor(s.rec.score));
-    s.frameMat.emissiveIntensity = 0.16 * k + 0.02 * dim;
-    s.plaqueMat.emissiveIntensity = 1.15 * k;
-    s.tubeMat.color.set(rankColor(s.rec.score)).multiplyScalar(0.10 + 1.5 * lit);
-    s.spill.material.opacity = 0.55 * lit * dim;
-    s.grp.rotation.y = -s.side * (1.02 - 0.14 * lit);
-    // A plate the lens has reached or passed is not a verdict, it is an obstruction: cull it.
-    const ahead = camZ - s.z;
-    s.grp.visible = ahead > 0.85;
-    s.spill.visible = ahead > 0.85;
+    slab.plateMat.emissiveIntensity = k;
+    slab.frameMat.emissive.set(rankColor(slab.rec.score));
+    slab.frameMat.emissiveIntensity = 0.16 * k + 0.02 * dim;
+    slab.plaqueMat.emissiveIntensity = 1.15 * k;
+    slab.tubeMat.color.set(rankColor(slab.rec.score)).multiplyScalar(0.10 + 1.5 * lit);
+    slab.spill.material.opacity = 0.55 * lit * dim;
+    slab.grp.rotation.y = -slab.side * (1.02 - 0.14 * lit);
+    // a plate the lens has reached or passed is not a verdict, it is an obstruction: cull it
+    const ahead = camZ - slab.z;
+    slab.grp.visible = ahead > 0.85;
+    slab.spill.visible = ahead > 0.85;
   }
 
   hero.plateMat.emissiveIntensity = Math.max(hero.plateMat.emissiveIntensity, 0.72 * heroK * dim);
   hero.plaqueMat.emissiveIntensity = Math.max(hero.plaqueMat.emissiveIntensity, 1.30 * heroK * dim);
 
-  titleMesh.material.emissiveIntensity = (1.15 * smooth(0, 24, f) * (1 - smooth(70, 100, f))
-    + 0.55 * smooth(228, 254, f)) * dim;
-  gatesMesh.visible = f > 224 && f < 292;
-  gatesMesh.material.emissiveIntensity = 1.1 * smooth(226, 250, f) * (1 - smooth(276, 292, f));
-  strip.material.opacity = (0.14 + 0.30 * smooth(0, 30, f)) * dim;
+  titleMesh.material.emissiveIntensity = (1.15 * smooth(0, 24, sf) * (1 - smooth(70, 100, sf))
+    + 0.55 * smooth(228, 254, sf)) * dim;
+  gatesMesh.visible = sf > 224 && sf < 292;
+  gatesMesh.material.emissiveIntensity = 1.1 * smooth(226, 250, sf) * (1 - smooth(276, 292, sf));
+  strip.material.opacity = (0.14 + 0.30 * smooth(0, 30, sf)) * dim;
 
-  dust.rotation.y = f * 0.0011;
-  gradeTex.offset.set(((f * 37) % 97) / 97, ((f * 53) % 89) / 89);
+  dust.rotation.y = sf * 0.0011;
+  gradeTex.offset.set(((sf * 37) % 97) / 97, ((sf * 53) % 89) / 89);
   amb.intensity = 0.20 * dim + 0.015;
   rim.intensity = 0.62 * dim;
-  renderer.toneMappingExposure = EXPOSURE(f);
+  renderer.toneMappingExposure = EXPOSURE(sf);
   renderer.render(scene, camera);
-  return f;
+  return sf;
 }
 
 /* The one fade envelope the whole rig shares, so frame 299 is the same picture as frame 0. */
-function dim0(f) { return smooth(3, 27, f) * (1 - 0.955 * smooth(270, 296, f)); }
+function dim0(f) { return 0.20 + 0.80 * FADE(f); }
 
 /* ---------- render-CLI contract (tools/monarch-v6-imax-sdk/cli/render_imax_ws.mjs) ---------- */
 window.__ready = false;
