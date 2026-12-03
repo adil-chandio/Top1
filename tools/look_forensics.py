@@ -48,6 +48,7 @@ from __future__ import annotations
 
 import argparse
 import glob as shellglob
+import hashlib
 import json
 import math
 import os
@@ -165,6 +166,34 @@ ANCHOR_PATH_DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 _ANCHOR_CACHE = {}
 
 
+def _sha_of(path: str) -> str:
+    try:
+        return hashlib.sha1(open(path, "rb").read()).hexdigest()[:12]
+    except OSError:
+        return "unreadable"
+
+
+def anchors_sha() -> str:
+    """Hash of natural_anchors.json alone - so 'the ruler moved' and 'the reference corpus moved'
+    are distinguishable failures instead of one opaque number."""
+    return _sha_of(ANCHOR_PATH_DEFAULT)
+
+
+def scorer_sha() -> str:
+    """Content hash of the ruler itself: this file plus the anchor quantiles it reads.
+
+    A baseline written by a different scorer is not a baseline, it is a different question asked in
+    the same words. That is not hypothetical: changing the clip term's denominator moved our own
+    committed look-baseline cgi_risk by 0.6 while leaving every pixel statistic identical, and the
+    corpus drift gate compares cgi_risk_mean across baselines. Fingerprinting turns that silent
+    re-weighting into a printed refusal.
+    """
+    h = hashlib.sha1()
+    h.update(_sha_of(__file__).encode())
+    h.update(anchors_sha().encode())
+    return h.hexdigest()[:12]
+
+
 def load_anchor(path: str = "") -> dict:
     key = path or ANCHOR_PATH_DEFAULT
     if key not in _ANCHOR_CACHE:
@@ -174,6 +203,41 @@ def load_anchor(path: str = "") -> dict:
             _ANCHOR_CACHE[key] = {"alpha_p10": 2.39, "alpha_p05": 2.31, "beta_p10": 1.36,
                                   "flatness_p90": 0.67, "clip_ratio_p99": 0.0005}
     return _ANCHOR_CACHE[key]
+
+
+def defect_severities(g: dict, anchor: dict) -> dict:
+    """THE single ruler, shared by the scorer and by `frame_critic.py`, so the two can never drift.
+
+    Each value is 0..1: how far outside the measured photographic band this frame sits for that
+    defect. Every bound comes from tools/look_forensics_refs/natural_anchors.json - the distribution
+    of real photographs - not from taste. Definitions worth keeping:
+      * alpha is BAND-limited, not monotone: a plate with no microtexture decays FASTER than a
+        photograph (too steep = dead surfaces) while per-pixel noise/JPEG blocking decays SLOWER.
+      * flatness is measured on the LIT pixels: a pre-dawn wide legitimately contains flat sky, and a
+        metric that punished that would only teach us to shoot close-ups.
+      * clip has a razor threshold because a photographic p99 is 0.00053 - a render that pins
+        highlights to 255 has thrown away its own rolloff.
+    """
+    flat = g.get("flatness_lit")
+    if flat is None or not np.isfinite(flat):
+        flat = g.get("flatness", 0.0)
+    a, b, c = g.get("alpha", float("nan")), g.get("beta", float("nan")), g.get("clip_ratio", 0.0)
+    def cl(v):
+        return 0.0 if not np.isfinite(v) else float(min(max(v, 0.0), 1.0))
+    p90a = anchor.get("alpha_p90", 3.63)
+    p99a = anchor.get("alpha_p99", p90a * 1.06)
+    fl_p90 = anchor.get("flatness_lit_p90", anchor.get("flatness_p90", 0.67))
+    return {
+        "FLAT_MIDGROUND": cl(3.0 * (flat - fl_p90) / max(1.0 - fl_p90, 1e-6)),
+        "PLASTIC_SURFACE": cl(2.0 * (anchor["beta_p10"] - b) / max(anchor["beta_p10"], 1e-6)),
+        "SPECTRUM_OFF_BAND": cl(max((anchor["alpha_p10"] - a) / max(anchor["alpha_p10"], 1e-6),
+                                    (a - p90a) / max(p99a - p90a, 1e-6))),
+        # 1 % of the frame pinned to the ceiling is the full-strength defect. Deliberately ~20x
+        # looser than the photographic p99 (0.05 %): a couple of specular pixels are a lens, a
+        # blown sky is a defect - and the hen-egg master we shipped at 2.62 % is exactly the case
+        # this term exists to refuse.
+        "HIGHLIGHT_CLIP": cl(c / 0.01),
+    }
 
 
 def measure(path: str, anchor: dict | None = None) -> dict:
@@ -232,19 +296,18 @@ def measure(path: str, anchor: dict | None = None) -> dict:
     # (OpenCV rubber-whale plates) whose beta/alpha land INSIDE the photographic band.
     # So (a) absolute risk is a screening number, (b) the real gate is DRIFT against a
     # per-shot baseline, and (c) content-heavy outliers (big sky, motion blur) inflate it.
-    d_beta = max(0.0, (anchor["beta_p10"] - beta) / max(anchor["beta_p10"], 1e-6))
+    sev = defect_severities({"alpha": alpha, "beta": beta, "flatness_lit": flatness_lit,
+                             "flatness": flatness, "clip_ratio": clip}, anchor)
+    d_beta, d_alpha, d_flat, d_clip = (sev["PLASTIC_SURFACE"], sev["SPECTRUM_OFF_BAND"],
+                                       sev["FLAT_MIDGROUND"], sev["HIGHLIGHT_CLIP"])
     # alpha is BAND-limited, not monotone: a frame with no microtexture decays FASTER than
     # a photograph (too steep = dead surfaces), and a frame full of per-pixel noise or JPEG
     # blocking decays SLOWER (too flat = the grain is fighting the grade). Measured over the
     # anchor corpus: whole-frame alpha tracks content more than realism, so both tails count.
     d_alpha = max(0.0, (anchor["alpha_p10"] - alpha) / max(anchor["alpha_p10"], 1e-6),
                   (alpha - anchor["alpha_p90"]) / max(anchor["alpha_p90"], 1e-6))
-    fl = flatness_lit if np.isfinite(flatness_lit) else flatness
-    d_flat = max(0.0, (fl - anchor.get("flatness_lit_p90", anchor["flatness_p90"]))
-                 / max(1.0 - anchor.get("flatness_lit_p90", anchor["flatness_p90"]), 1e-6))
-    d_clip = max(0.0, (clip - anchor["clip_ratio_p99"]) / max(1.0 - anchor["clip_ratio_p99"], 1e-6))
     risk_raw = (0.40 * min(d_beta, 1.0) + 0.25 * min(d_alpha, 1.0)
-                + 0.25 * min(d_flat * 3.0, 1.0) + 0.10 * min(d_clip * 20.0, 1.0))
+                + 0.25 * d_flat + 0.10 * d_clip)
     risk = round(100.0 * min(max(risk_raw, 0.0), 1.0), 2)
 
     return {
@@ -336,13 +399,26 @@ def main(argv):
         return 2
     if args.json:
         os.makedirs(os.path.dirname(os.path.abspath(args.json)), exist_ok=True)
-        with open(args.json, "w", encoding="utf-8") as fh:
-            json.dump({"aggregate": agg, "frames": rows}, fh, indent=1)
+        # Atomic on purpose: a crashed writer must never leave a truncated baseline behind -
+        # that exact failure cost a committed artifact its content while this line was being added.
+        with open(args.json + ".tmp", "w", encoding="utf-8") as fh:
+            json.dump({"scorer_sha": scorer_sha(), "anchors_sha": anchors_sha(),
+                       "aggregate": agg, "frames": rows}, fh, indent=1)
+        os.replace(args.json + ".tmp", args.json)
         print("wrote", args.json)
 
     fail = 0
     if args.baseline and os.path.isfile(args.baseline):
         bdoc = json.load(open(args.baseline))
+        bs = bdoc.get("scorer_sha")
+        if bs and bs != scorer_sha():
+            print(f"STALE BASELINE: {args.baseline} was scored by ruler {bs}, this is {scorer_sha()}. "
+                  f"Every comparison below is between two different questions - re-snapshot with "
+                  f"--snapshot before trusting it.")
+            return 1
+        if not bs:
+            print(f"note: {args.baseline} predates scorer fingerprinting; comparisons are trusted "
+                  f"but unverifiable. Re-snapshot when the plates are on disk.")
         base = {f["file"]: f for f in bdoc["frames"]}
         for r in rows:
             b = base.get(r["file"])

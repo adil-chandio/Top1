@@ -1,4 +1,4 @@
-# Doctrine index — open the file your task triggers, not all fifteen
+# Doctrine index — open the file your task triggers, not all seventeen
 
 Adopted from `ibelick/ui-skills` (MIT): every entry ends in the **trigger phrases** that should make an
 agent open it. Read the ones you trigger; a skipped law is how a film ships with a sealed mouth.
@@ -15,14 +15,18 @@ agent open it. Read the ones you trigger; a skipped law is how a film ships with
 | 14 | `14-v16-monarch-autonomous-look-forensics-and-facial-life.md` | **laws A9–A10**: NSS `look_forensics` gating (drift gates, absolute scores screen only), procedural face/lipsync (`facial_life_sdk.js`), `face-tracks.json`, and the ranked P0–P3 capability buy-list (splats, postprocessing, VAT cloth, `pyiqa`, Audio2Face, camera-as-agent) |
 | 15 | `15-source-digest-agent-skills-and-motion-capture-2026-12.md` | **law A11 (verification is a deliverable)** + evaluating outside sources: `open-3d-skills` loop-seam search (`tools/loop_seek.py`), what React/GSAP/R3F skill packs do *not* apply to us, the skill-registry/trigger convention, and the verified DeepMotion Animate 3D API contract + `motion-tracks.json` audit rules |
 | 16 | `16-god-director-roadmap.md` | **the forward plan**: prompt→master autonomy, the Verdict Engine (`frame_critic.py`), atomic shot ops + `fix_actions.json`, bounded loops (**law A12**), `budget_planner` + `render_costs`, and the `outcome_ledger` that makes the next film better |
+| 17 | `17-verdict-engine-measured-defects-and-priced-actions.md` | **laws A13–A17**: a verdict = number + name + command, one shared ruler, `scorer_sha` baseline fingerprints, atomic writers, skip-with-restore gates — read before touching `frame_critic.py`, `fix_actions.json`, `look_forensics.py`, or any baseline json |
 
 **Standing commands** (all CPU-only, all green as of `15`):
 > Run `bash tools/bootstrap_look_env.sh` once per fresh sandbox first: `.venv-look/` and `/tmp/*` are wiped on recycle, so these paths do not exist in a clean checkout.
 
 ```bash
+# the whole gate, in the order a run should check it
 node --test tools/monarch-v6-imax-sdk/tests/facial_life.test.mjs
 /home/user/Top1/.venv-look/bin/python -m pytest tools/test_look_forensics.py tools/test_face_tracks.py tools/test_loop_seek.py -q
 /home/user/Top1/.venv-look/bin/python tools/look_forensics.py exports/<slug>/stills --baseline projects/<slug>/look-baseline.json
-/home/user/Top1/.venv-look/bin/python tools/loop_seek.py exports/<slug>/<master>.mp4
+/home/user/Top1/.venv-look/bin/python tools/loop_seek.py exports/<slug>/<master>.mp4 --json exports/<slug>/loop-seek.json
+/home/user/Top1/.venv-look/bin/python tools/director-producer-os/validators/frame_critic.py projects/<slug>   # per-shot verdict + priced actions
+/home/user/Top1/.venv-look/bin/python -m pytest tools -q                                                     # must be 0 failed; skips name their restore command
 python3 tools/director-producer-os/validators/director_linter.py projects/<slug>/director-plan.json --require-prestige
 ```

@@ -1,0 +1,173 @@
+{
+ "schema": "top1.fix_actions/1",
+ "purpose": "Every piece of advice the director emits must be an executable action id with a declared cost and a declared gate. Free-text 'improve the lighting' is not an action; it is a wish. This file is what turns the critic's verdict into something a render can actually apply, and it is what keeps a 72-minute full-film render from being spent on a change that only needed an 85-second stills pass. Every action also carries `run`: the command that applies or measures it, so a verdict can be handed to a shell without an interpretation step.",
+ "cost_units": {
+  "stills": "one 16-plate stills pass measured at ~85 s on 2 SwiftShader workers in 3.9 GB",
+  "full": "one full master render, 19 chunks x 76 frames at ~0.24 fps ~= 72 min"
+ },
+ "actions": [
+  {
+   "id": "A-MIDGROUND-TEXTURE",
+   "what": "Raise microtexture density on the surfaces occupying the mid-ground of the frame: plaster pores at the 0.5-1.5 % rule, road aggregate at real scale, cloth weave, wood grain at 3-6 m distance. Never a tiled map at 3x across a 7-9 m slab (aggregate becomes dinner-plate speckle).",
+   "touches": [
+    "world geometry/materials",
+    "surface_forge parameters"
+   ],
+   "cost_stills": 1,
+   "cost_full": 1,
+   "gate": "look_forensics: flatness_lit must fall toward the photographic p90; no other metric may regress",
+   "reversibility": "clean revert of the forge parameter block",
+   "measured_hook": "our 16 plates sit at flatness_lit 0.798 against a photographic 0.261 median - this is the single defect the film is carrying right now",
+   "run": "edit the forge parameter block, then: node projects/<slug>/render_stick_paradox_stills.mjs && python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --baseline projects/<slug>/look-baseline.json"
+  },
+  {
+   "id": "A-JAW-DEFORM",
+   "what": "Apply the baked face track to pixels with an onBeforeCompile deform pass over the EXISTING head/beard/teeth materials. Never swap the material: replacing head/hands/hair/beard materials wipes the painted GLB atlas.",
+   "touches": [
+    "material.onBeforeCompile",
+    "shared uniform set"
+   ],
+   "cost_stills": 1,
+   "cost_full": 1,
+   "gate": "mouth_openness_check: the wide-open frame must show a measurably darker mouth ROI than the same frame at REST, and auditActorBiomechanicsWorld must still return 0 violations",
+   "reversibility": "single install call, removable",
+   "measured_hook": "cast has 13 meshes / 0 morph targets / no jaw bone (measured), so this is the only cheap path",
+   "run": "install the onBeforeCompile deform in the scene module, then re-render the speech shots: node projects/<slug>/render_stick_paradox_stills.mjs --shot S01,S02 && node tools/monarch-v6-imax-sdk/validators/mouth_openness_check.mjs --project projects/<slug> --frames <rest>,<open>"
+  },
+  {
+   "id": "A-MOTION-TRACK-RETARGET",
+   "what": "Bake external or authored motion (BVH/FBX from DeepMotion Animate 3D, or a hand-authored take) into projects/<slug>/motion-tracks.json and drive the rig from the committed track.",
+   "touches": [
+    "motion-tracks.json",
+    "poseCharacterSeatedIK / poseCharacterStandingIK inputs"
+   ],
+   "cost_stills": 1,
+   "cost_full": 1,
+   "gate": "the 5 bake audits: bone-length drift <= 0.5 %, foot-glide during contact, root/floor at the shot's placeShot() frame, 30 fps frame grid, biomechanics 0 violations",
+   "reversibility": "drop the track file; procedural gait returns",
+   "measured_hook": "shuffle gaits are exactly the foot-gliding case an external solver fixes",
+   "run": "python3 tools/animate3d_bake.py <clip.mp4> --out projects/<slug>/motion-tracks.json (5 audits run inside the baker)"
+  },
+  {
+   "id": "A-REFRAME-90",
+   "what": "Change the shot by an atomic camera op (dolly, orbit, crane, pan, tilt, zoom, arc) rather than re-staging the world. Prefer a 90-degree switch over a 180-degree one so the subject stays framed and the axis never flips.",
+   "touches": [
+    "shots[].ops",
+    "camera rig params"
+   ],
+   "cost_stills": 1,
+   "cost_full": 0,
+   "gate": "director_linter: 180-degree and 30-degree separation rules, eye-trace continuity, protected climax windows",
+   "reversibility": "ops are declarative in the plan",
+   "measured_hook": "camera-as-agent work (CinemaTraj arXiv 2607.26910) uses atomic ops for exactly this reason: an orbit stays an orbit",
+   "run": "edit shots[].ops in projects/<slug>/director-plan.json, then: python3 tools/director-producer-os/validators/director_linter.py projects/<slug>/director-plan.json --require-prestige"
+  },
+  {
+   "id": "A-SHADOW-TEXEL",
+   "what": "Re-snap the shadow rig / tighten the texel budget so contact shading stops detaching from the surface (createTexelSnappedShadowRig, SHARED_LIGHT_UNIFORMS).",
+   "touches": [
+    "pbr_shadow_sdk rig config"
+   ],
+   "cost_stills": 1,
+   "cost_full": 1,
+   "gate": "floating-contact check on the still (subject must have a visible cast contact under the feet/props)",
+   "reversibility": "config only",
+   "measured_hook": "the bin-lid and charpoy fixes both landed here",
+   "run": "adjust the shadow rig config, then re-render the affected stills and inspect contact shading by eye AND by min_luma"
+  },
+  {
+   "id": "A-GRADE-RELAX",
+   "what": "Move the look grade back toward the previous master (exposure, crush, bloom, vignette).",
+   "touches": [
+    "toneMappingExposure",
+    "composer grade"
+   ],
+   "cost_stills": 1,
+   "cost_full": 1,
+   "gate": "verify_imax_mp4 loop_mae <= 6.0 with >= 15 % headroom; min_luma and highlight clip must not break their own bands",
+   "reversibility": "grade constants block",
+   "blocked_when": "loop_mae headroom < 15 % (current master: 4.964 against a 6.0 ceiling - the grade is already the binding constraint, do not push it)",
+   "run": "edit the grade constants, then re-measure: python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --baseline projects/<slug>/look-baseline.json"
+  },
+  {
+   "id": "A-CLIP-ROLLOFF",
+   "what": "Give highlights a shoulder instead of a ceiling: sun discs, lamp filaments and specular sheets must roll off, not pin to 255.",
+   "touches": [
+    "emissive colours",
+    "tone mapping"
+   ],
+   "cost_stills": 1,
+   "cost_full": 1,
+   "gate": "look_forensics clip_ratio <= the photographic p99 (0.00053); S16 after the sun-tone fix measures 0.0000",
+   "reversibility": "colour constants",
+   "measured_hook": "the hen-egg master we shipped carried clip_ratio 0.0262, ~50x the photographic p99",
+   "run": "lower emissive ceilings / add a shoulder, then re-measure clip_ratio the same way"
+  },
+  {
+   "id": "A-SPLAT-PLATE",
+   "what": "Replace a synthetic background with a real-world Gaussian-splat plate baked offline (three r186 native GaussianSplat / SPZ, or a still-capture sidecar), then feed it as an emissive background plane.",
+   "touches": [
+    "background plate asset",
+    "exposure only via toneMappingExposure"
+   ],
+   "cost_stills": 1,
+   "cost_full": 1,
+   "gate": "hero must stay mesh (splats are un-relightable); DoF/AO must not be expected to see the plate",
+   "reversibility": "swap the plane back to the procedural backdrop",
+   "measured_hook": "unresolved spike: WebGPU-only, so the sidecar question must be answered before this is budgeted",
+   "run": "blocked until the WebGPU sidecar question is answered - see references/16 P1"
+  },
+  {
+   "id": "A-FACE-TRACK-BUILD",
+   "what": "Run projects/<slug>/build_face_tracks.mjs so the solved performance exists as a committed, byte-reproducible asset. Cheapest real action in the catalog: no render at all.",
+   "touches": [
+    "projects/<slug>/face-tracks.json"
+   ],
+   "cost_stills": 0,
+   "cost_full": 0,
+   "gate": "tools/test_face_tracks.py: coverage >= 0.90 per line, peak jawOpen >= 0.4, lids reach full closure, vacuum window silent, byte-identical re-bake",
+   "reversibility": "delete the artifact",
+   "measured_hook": "the stick-paradox bake already passes; other projects have no track at all, which is a defect the critic will now name",
+   "run": "node projects/<slug>/build_face_tracks.mjs"
+  },
+  {
+   "id": "A-LOOK-BASELINE-SNAPSHOT",
+   "what": "Snapshot the current 16 stills as the shot's look baseline so every later pass is judged on drift, not on taste.",
+   "touches": [
+    "projects/<slug>/look-baseline.json"
+   ],
+   "cost_stills": 0,
+   "cost_full": 0,
+   "gate": "tools/test_look_forensics.py green; subsequent passes must run --baseline and exit 0",
+   "reversibility": "replace the snapshot",
+   "measured_hook": "without a baseline, 'the picture got worse' is an argument; with one it is an exit code",
+   "run": "python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --snapshot --json projects/<slug>/look-baseline.json"
+  },
+  {
+   "id": "A-SEAM-MEASURE",
+   "what": "Measure the loop seam of the rendered master and write it where the critic and the grade gate can both read it. No render, no pixels touched - the loop verdict for a film that is meant to loop is not optional data.",
+   "touches": [
+    "exports/<slug>/loop-seek.json"
+   ],
+   "cost_stills": 0,
+   "cost_full": 0,
+   "gate": "tools/test_loop_seek.py green; verdict must be 'invisible' or 'searchable' before any grade action is allowed",
+   "reversibility": "delete the json",
+   "measured_hook": "verify_imax_mp4 measured loop_mae 4.964 on the shipped master against a 6.0 ceiling - 17 % headroom, i.e. one grade push from a frozen grade",
+   "run": "python3 tools/loop_seek.py exports/<slug>/<master>.mp4 --json exports/<slug>/loop-seek.json"
+  },
+  {
+   "id": "A-RE-MASTER",
+   "what": "Re-render the whole film and re-mux it. This is not a fix, it is the bill that every other fix eventually presents; it is listed here so the critic can name it truthfully instead of pretending a 46-second master can be edited.",
+   "touches": [
+    "the contracted master"
+   ],
+   "cost_stills": 0,
+   "cost_full": 1,
+   "gate": "the full verify_imax_mp4 suite must pass on the new file (frame count, loudness, true peak, loop_mae <= 6.0, min_luma, A/B spikes) before it replaces the old one",
+   "reversibility": "CONTRACT - a master that has been delivered cannot be quietly re-issued; the previous file stays as the reference",
+   "measured_hook": "72 min of GPU at 0.24 fps on 2 SwiftShader workers: 19 chunks x 76 frames",
+   "run": "node projects/<slug>/render_the_stick_paradox_v6.mjs --build-dir /tmp/<slug>_build --out-name <Name>.mp4 --crf 22 && ffmpeg -i <Name>.mp4 -c copy -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart <Name>-muxed.mp4"
+  }
+ ]
+}

@@ -1,4 +1,6 @@
 {
+ "scorer_sha": "24efadd904be",
+ "anchors_sha": "73e2395877ec",
  "aggregate": {
   "n": 16,
   "alpha": 3.1462,
@@ -9,7 +11,7 @@
   "flatness_lit_median": 0.7977,
   "cgi_risk_median": 25.0,
   "flatness": 0.7917,
-  "cgi_risk_mean": 22.41,
+  "cgi_risk_mean": 22.43,
   "cgi_risk_worst": 25.46
  },
  "frames": [
@@ -57,7 +59,7 @@
    "saturation": 0.4408,
    "highlight_shoulder": 0.00136,
    "clip_ratio": 5e-06,
-   "cgi_risk": 11.39
+   "cgi_risk": 11.31
   },
   {
    "file": "S03.png",
@@ -80,7 +82,7 @@
    "saturation": 0.501,
    "highlight_shoulder": 0.0,
    "clip_ratio": 0.0,
-   "cgi_risk": 23.99
+   "cgi_risk": 23.92
   },
   {
    "file": "S04.png",
@@ -103,7 +105,7 @@
    "saturation": 0.3788,
    "highlight_shoulder": 0.00708,
    "clip_ratio": 0.0,
-   "cgi_risk": 23.17
+   "cgi_risk": 23.1
   },
   {
    "file": "S05.png",
@@ -149,7 +151,7 @@
    "saturation": 0.3276,
    "highlight_shoulder": 9e-05,
    "clip_ratio": 1e-06,
-   "cgi_risk": 25.12
+   "cgi_risk": 25.05
   },
   {
    "file": "S07.png",
@@ -172,7 +174,7 @@
    "saturation": 0.4373,
    "highlight_shoulder": 0.00033,
    "clip_ratio": 0.0,
-   "cgi_risk": 22.74
+   "cgi_risk": 22.67
   },
   {
    "file": "S08.png",
@@ -195,7 +197,7 @@
    "saturation": 0.2679,
    "highlight_shoulder": 0.00581,
    "clip_ratio": 0.000782,
-   "cgi_risk": 1.75
+   "cgi_risk": 2.39
   },
   {
    "file": "S09.png",

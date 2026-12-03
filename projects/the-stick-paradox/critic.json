@@ -1,0 +1,571 @@
+{
+ "schema": "top1.frame_critic/1",
+ "summary": {
+  "slug": "the-stick-paradox",
+  "plates_scored": 16,
+  "photographic_band": {
+   "alpha_p05": 2.3098,
+   "alpha_p90": 3.63488,
+   "beta_p10": 1.36492,
+   "flatness_lit_p90": 0.66828,
+   "clip_ratio_p99": 0.00053
+  },
+  "face_track": "present",
+  "look_baseline": "present (ruler 24efadd904be)",
+  "loop_mae": null,
+  "grade_actions_blocked": false,
+  "worst": "S06",
+  "best": "S08",
+  "worst_defect": "FLAT_MIDGROUND",
+  "actions_needed": [
+   "A-CLIP-ROLLOFF",
+   "A-MIDGROUND-TEXTURE",
+   "A-MOTION-TRACK-RETARGET"
+  ],
+  "contract_actions_needed": [],
+  "catalog_actions_no_rule_emits_them": [
+   "A-GRADE-RELAX",
+   "A-SPLAT-PLATE"
+  ],
+  "budget_advice": "16 plate(s) scored, 16 carrying at least one defect; clearing the top defect of the worst 15 needs 1 stills pass(es) per shot and 1 full render \u2014 full render only after the stills pass is green"
+ },
+ "shots": [
+  {
+   "shot": "S06",
+   "score": 59.47,
+   "defects": [
+    "FLAT_MIDGROUND",
+    "SPECTRUM_OFF_BAND"
+   ],
+   "severity": {
+    "FLAT_MIDGROUND": 0.9434,
+    "SPECTRUM_OFF_BAND": 1.0
+   },
+   "top_defect": "FLAT_MIDGROUND",
+   "actions": [
+    "A-MIDGROUND-TEXTURE",
+    "A-CLIP-ROLLOFF"
+   ],
+   "contract_actions": [],
+   "cost_stills_to_clear": 2,
+   "cost_full_to_clear": 1,
+   "next_command": "edit the forge parameter block, then: node projects/<slug>/render_stick_paradox_stills.mjs && python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --baseline projects/<slug>/look-baseline.json",
+   "nss": {
+    "alpha": 3.8491,
+    "beta": 1.7765,
+    "flatness_lit": 0.7726,
+    "flatness": 0.7709,
+    "clip_ratio": 1e-06,
+    "cgi_risk": 25.05
+   },
+   "coverage": 1.0,
+   "speech_lines": [
+    "CH2"
+   ],
+   "notes": [
+    "FLAT_MIDGROUND (0.94): textureless area dominates the lit frame: mid-ground needs real microtexture",
+    "SPECTRUM_OFF_BAND (1.00): power-spectrum slope outside the photographic band: dead-flat or grain-blown"
+   ]
+  },
+  {
+   "shot": "S01",
+   "score": 64.0,
+   "defects": [
+    "FLAT_MIDGROUND",
+    "NO_MOTION_TRACK"
+   ],
+   "severity": {
+    "FLAT_MIDGROUND": 1.0,
+    "NO_MOTION_TRACK": 1.0
+   },
+   "top_defect": "FLAT_MIDGROUND",
+   "actions": [
+    "A-MIDGROUND-TEXTURE",
+    "A-MOTION-TRACK-RETARGET"
+   ],
+   "contract_actions": [],
+   "cost_stills_to_clear": 2,
+   "cost_full_to_clear": 1,
+   "next_command": "edit the forge parameter block, then: node projects/<slug>/render_stick_paradox_stills.mjs && python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --baseline projects/<slug>/look-baseline.json",
+   "nss": {
+    "alpha": 3.1932,
+    "beta": 1.9531,
+    "flatness_lit": 0.7974,
+    "flatness": 0.7912,
+    "clip_ratio": 0.0,
+    "cgi_risk": 25.0
+   },
+   "coverage": 0.905,
+   "speech_lines": [
+    "CH1"
+   ],
+   "notes": [
+    "FLAT_MIDGROUND (1.00): textureless area dominates the lit frame: mid-ground needs real microtexture",
+    "NO_MOTION_TRACK (1.00): a full-body shot has no baked performance: the gait is procedural, so the feet are trusted to an IK solver frame by frame instead of a take"
+   ]
+  },
+  {
+   "shot": "S13",
+   "score": 68.83,
+   "defects": [
+    "FLAT_MIDGROUND",
+    "SPECTRUM_OFF_BAND"
+   ],
+   "severity": {
+    "FLAT_MIDGROUND": 1.0,
+    "SPECTRUM_OFF_BAND": 0.3228
+   },
+   "top_defect": "FLAT_MIDGROUND",
+   "actions": [
+    "A-MIDGROUND-TEXTURE",
+    "A-CLIP-ROLLOFF"
+   ],
+   "contract_actions": [],
+   "cost_stills_to_clear": 2,
+   "cost_full_to_clear": 1,
+   "next_command": "edit the forge parameter block, then: node projects/<slug>/render_stick_paradox_stills.mjs && python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --baseline projects/<slug>/look-baseline.json",
+   "nss": {
+    "alpha": 3.7013,
+    "beta": 1.7474,
+    "flatness_lit": 0.8335,
+    "flatness": 0.7779,
+    "clip_ratio": 0.0,
+    "cgi_risk": 25.46
+   },
+   "coverage": null,
+   "speech_lines": [],
+   "notes": [
+    "FLAT_MIDGROUND (1.00): textureless area dominates the lit frame: mid-ground needs real microtexture",
+    "SPECTRUM_OFF_BAND (0.32): power-spectrum slope outside the photographic band: dead-flat or grain-blown"
+   ]
+  },
+  {
+   "shot": "S05",
+   "score": 74.0,
+   "defects": [
+    "FLAT_MIDGROUND"
+   ],
+   "severity": {
+    "FLAT_MIDGROUND": 1.0
+   },
+   "top_defect": "FLAT_MIDGROUND",
+   "actions": [
+    "A-MIDGROUND-TEXTURE"
+   ],
+   "contract_actions": [],
+   "cost_stills_to_clear": 1,
+   "cost_full_to_clear": 1,
+   "next_command": "edit the forge parameter block, then: node projects/<slug>/render_stick_paradox_stills.mjs && python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --baseline projects/<slug>/look-baseline.json",
+   "nss": {
+    "alpha": 3.0228,
+    "beta": 2.0955,
+    "flatness_lit": 0.7975,
+    "flatness": 0.7917,
+    "clip_ratio": 0.0,
+    "cgi_risk": 25.0
+   },
+   "coverage": 0.9525,
+   "speech_lines": [
+    "CH1",
+    "CH2"
+   ],
+   "notes": [
+    "FLAT_MIDGROUND (1.00): textureless area dominates the lit frame: mid-ground needs real microtexture"
+   ]
+  },
+  {
+   "shot": "S09",
+   "score": 74.0,
+   "defects": [
+    "FLAT_MIDGROUND"
+   ],
+   "severity": {
+    "FLAT_MIDGROUND": 1.0
+   },
+   "top_defect": "FLAT_MIDGROUND",
+   "actions": [
+    "A-MIDGROUND-TEXTURE"
+   ],
+   "contract_actions": [],
+   "cost_stills_to_clear": 1,
+   "cost_full_to_clear": 1,
+   "next_command": "edit the forge parameter block, then: node projects/<slug>/render_stick_paradox_stills.mjs && python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --baseline projects/<slug>/look-baseline.json",
+   "nss": {
+    "alpha": 2.7699,
+    "beta": 1.6544,
+    "flatness_lit": 0.7979,
+    "flatness": 0.7966,
+    "clip_ratio": 0.0,
+    "cgi_risk": 25.0
+   },
+   "coverage": 0.973,
+   "speech_lines": [
+    "CH3A"
+   ],
+   "notes": [
+    "FLAT_MIDGROUND (1.00): textureless area dominates the lit frame: mid-ground needs real microtexture"
+   ]
+  },
+  {
+   "shot": "S10",
+   "score": 74.0,
+   "defects": [
+    "FLAT_MIDGROUND"
+   ],
+   "severity": {
+    "FLAT_MIDGROUND": 1.0
+   },
+   "top_defect": "FLAT_MIDGROUND",
+   "actions": [
+    "A-MIDGROUND-TEXTURE"
+   ],
+   "contract_actions": [],
+   "cost_stills_to_clear": 1,
+   "cost_full_to_clear": 1,
+   "next_command": "edit the forge parameter block, then: node projects/<slug>/render_stick_paradox_stills.mjs && python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --baseline projects/<slug>/look-baseline.json",
+   "nss": {
+    "alpha": 3.0618,
+    "beta": 2.2564,
+    "flatness_lit": 0.838,
+    "flatness": 0.8294,
+    "clip_ratio": 0.0,
+    "cgi_risk": 25.0
+   },
+   "coverage": 0.988,
+   "speech_lines": [
+    "CH3B"
+   ],
+   "notes": [
+    "FLAT_MIDGROUND (1.00): textureless area dominates the lit frame: mid-ground needs real microtexture"
+   ]
+  },
+  {
+   "shot": "S11",
+   "score": 74.0,
+   "defects": [
+    "FLAT_MIDGROUND"
+   ],
+   "severity": {
+    "FLAT_MIDGROUND": 1.0
+   },
+   "top_defect": "FLAT_MIDGROUND",
+   "actions": [
+    "A-MIDGROUND-TEXTURE"
+   ],
+   "contract_actions": [],
+   "cost_stills_to_clear": 1,
+   "cost_full_to_clear": 1,
+   "next_command": "edit the forge parameter block, then: node projects/<slug>/render_stick_paradox_stills.mjs && python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --baseline projects/<slug>/look-baseline.json",
+   "nss": {
+    "alpha": 3.2252,
+    "beta": 1.9147,
+    "flatness_lit": 0.8531,
+    "flatness": 0.8446,
+    "clip_ratio": 0.0,
+    "cgi_risk": 25.0
+   },
+   "coverage": 0.988,
+   "speech_lines": [
+    "CH3B"
+   ],
+   "notes": [
+    "FLAT_MIDGROUND (1.00): textureless area dominates the lit frame: mid-ground needs real microtexture"
+   ]
+  },
+  {
+   "shot": "S12",
+   "score": 74.0,
+   "defects": [
+    "FLAT_MIDGROUND"
+   ],
+   "severity": {
+    "FLAT_MIDGROUND": 1.0
+   },
+   "top_defect": "FLAT_MIDGROUND",
+   "actions": [
+    "A-MIDGROUND-TEXTURE"
+   ],
+   "contract_actions": [],
+   "cost_stills_to_clear": 1,
+   "cost_full_to_clear": 1,
+   "next_command": "edit the forge parameter block, then: node projects/<slug>/render_stick_paradox_stills.mjs && python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --baseline projects/<slug>/look-baseline.json",
+   "nss": {
+    "alpha": 3.2848,
+    "beta": 1.7537,
+    "flatness_lit": 0.832,
+    "flatness": 0.8499,
+    "clip_ratio": 0.0,
+    "cgi_risk": 25.0
+   },
+   "coverage": 0.946,
+   "speech_lines": [
+    "CH4"
+   ],
+   "notes": [
+    "FLAT_MIDGROUND (1.00): textureless area dominates the lit frame: mid-ground needs real microtexture"
+   ]
+  },
+  {
+   "shot": "S14",
+   "score": 74.0,
+   "defects": [
+    "FLAT_MIDGROUND"
+   ],
+   "severity": {
+    "FLAT_MIDGROUND": 1.0
+   },
+   "top_defect": "FLAT_MIDGROUND",
+   "actions": [
+    "A-MIDGROUND-TEXTURE"
+   ],
+   "contract_actions": [],
+   "cost_stills_to_clear": 1,
+   "cost_full_to_clear": 1,
+   "next_command": "edit the forge parameter block, then: node projects/<slug>/render_stick_paradox_stills.mjs && python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --baseline projects/<slug>/look-baseline.json",
+   "nss": {
+    "alpha": 3.0921,
+    "beta": 2.129,
+    "flatness_lit": 0.8379,
+    "flatness": 0.8333,
+    "clip_ratio": 0.0,
+    "cgi_risk": 25.0
+   },
+   "coverage": null,
+   "speech_lines": [],
+   "notes": [
+    "FLAT_MIDGROUND (1.00): textureless area dominates the lit frame: mid-ground needs real microtexture"
+   ]
+  },
+  {
+   "shot": "S15",
+   "score": 74.0,
+   "defects": [
+    "FLAT_MIDGROUND"
+   ],
+   "severity": {
+    "FLAT_MIDGROUND": 1.0
+   },
+   "top_defect": "FLAT_MIDGROUND",
+   "actions": [
+    "A-MIDGROUND-TEXTURE"
+   ],
+   "contract_actions": [],
+   "cost_stills_to_clear": 1,
+   "cost_full_to_clear": 1,
+   "next_command": "edit the forge parameter block, then: node projects/<slug>/render_stick_paradox_stills.mjs && python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --baseline projects/<slug>/look-baseline.json",
+   "nss": {
+    "alpha": 3.1473,
+    "beta": 1.9203,
+    "flatness_lit": 0.8087,
+    "flatness": 0.8022,
+    "clip_ratio": 0.0,
+    "cgi_risk": 25.0
+   },
+   "coverage": null,
+   "speech_lines": [],
+   "notes": [
+    "FLAT_MIDGROUND (1.00): textureless area dominates the lit frame: mid-ground needs real microtexture"
+   ]
+  },
+  {
+   "shot": "S16",
+   "score": 74.0,
+   "defects": [
+    "FLAT_MIDGROUND"
+   ],
+   "severity": {
+    "FLAT_MIDGROUND": 1.0
+   },
+   "top_defect": "FLAT_MIDGROUND",
+   "actions": [
+    "A-MIDGROUND-TEXTURE"
+   ],
+   "contract_actions": [],
+   "cost_stills_to_clear": 1,
+   "cost_full_to_clear": 1,
+   "next_command": "edit the forge parameter block, then: node projects/<slug>/render_stick_paradox_stills.mjs && python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --baseline projects/<slug>/look-baseline.json",
+   "nss": {
+    "alpha": 2.6298,
+    "beta": 1.7329,
+    "flatness_lit": 0.8717,
+    "flatness": 0.8709,
+    "clip_ratio": 2e-06,
+    "cgi_risk": 25.0
+   },
+   "coverage": null,
+   "speech_lines": [],
+   "notes": [
+    "FLAT_MIDGROUND (1.00): textureless area dominates the lit frame: mid-ground needs real microtexture"
+   ]
+  },
+  {
+   "shot": "S03",
+   "score": 75.12,
+   "defects": [
+    "FLAT_MIDGROUND"
+   ],
+   "severity": {
+    "FLAT_MIDGROUND": 0.957
+   },
+   "top_defect": "FLAT_MIDGROUND",
+   "actions": [
+    "A-MIDGROUND-TEXTURE"
+   ],
+   "contract_actions": [],
+   "cost_stills_to_clear": 1,
+   "cost_full_to_clear": 1,
+   "next_command": "edit the forge parameter block, then: node projects/<slug>/render_stick_paradox_stills.mjs && python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --baseline projects/<slug>/look-baseline.json",
+   "nss": {
+    "alpha": 3.2016,
+    "beta": 1.6194,
+    "flatness_lit": 0.7741,
+    "flatness": 0.7811,
+    "clip_ratio": 0.0,
+    "cgi_risk": 23.92
+   },
+   "coverage": 0.905,
+   "speech_lines": [
+    "CH1"
+   ],
+   "notes": [
+    "FLAT_MIDGROUND (0.96): textureless area dominates the lit frame: mid-ground needs real microtexture"
+   ]
+  },
+  {
+   "shot": "S04",
+   "score": 75.96,
+   "defects": [
+    "FLAT_MIDGROUND"
+   ],
+   "severity": {
+    "FLAT_MIDGROUND": 0.9245
+   },
+   "top_defect": "FLAT_MIDGROUND",
+   "actions": [
+    "A-MIDGROUND-TEXTURE"
+   ],
+   "contract_actions": [],
+   "cost_stills_to_clear": 1,
+   "cost_full_to_clear": 1,
+   "next_command": "edit the forge parameter block, then: node projects/<slug>/render_stick_paradox_stills.mjs && python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --baseline projects/<slug>/look-baseline.json",
+   "nss": {
+    "alpha": 3.1458,
+    "beta": 2.0253,
+    "flatness_lit": 0.7705,
+    "flatness": 0.7604,
+    "clip_ratio": 0.0,
+    "cgi_risk": 23.1
+   },
+   "coverage": 0.905,
+   "speech_lines": [
+    "CH1"
+   ],
+   "notes": [
+    "FLAT_MIDGROUND (0.92): textureless area dominates the lit frame: mid-ground needs real microtexture"
+   ]
+  },
+  {
+   "shot": "S07",
+   "score": 76.43,
+   "defects": [
+    "FLAT_MIDGROUND"
+   ],
+   "severity": {
+    "FLAT_MIDGROUND": 0.9064
+   },
+   "top_defect": "FLAT_MIDGROUND",
+   "actions": [
+    "A-MIDGROUND-TEXTURE"
+   ],
+   "contract_actions": [],
+   "cost_stills_to_clear": 1,
+   "cost_full_to_clear": 1,
+   "next_command": "edit the forge parameter block, then: node projects/<slug>/render_stick_paradox_stills.mjs && python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --baseline projects/<slug>/look-baseline.json",
+   "nss": {
+    "alpha": 2.7404,
+    "beta": 1.7027,
+    "flatness_lit": 0.7685,
+    "flatness": 0.768,
+    "clip_ratio": 0.0,
+    "cgi_risk": 22.67
+   },
+   "coverage": 1.0,
+   "speech_lines": [
+    "CH2"
+   ],
+   "notes": [
+    "FLAT_MIDGROUND (0.91): textureless area dominates the lit frame: mid-ground needs real microtexture"
+   ]
+  },
+  {
+   "shot": "S02",
+   "score": 88.24,
+   "defects": [
+    "FLAT_MIDGROUND"
+   ],
+   "severity": {
+    "FLAT_MIDGROUND": 0.4524
+   },
+   "top_defect": "FLAT_MIDGROUND",
+   "actions": [
+    "A-MIDGROUND-TEXTURE"
+   ],
+   "contract_actions": [],
+   "cost_stills_to_clear": 1,
+   "cost_full_to_clear": 1,
+   "next_command": "edit the forge parameter block, then: node projects/<slug>/render_stick_paradox_stills.mjs && python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --baseline projects/<slug>/look-baseline.json",
+   "nss": {
+    "alpha": 2.9978,
+    "beta": 1.7335,
+    "flatness_lit": 0.7183,
+    "flatness": 0.7215,
+    "clip_ratio": 5e-06,
+    "cgi_risk": 11.31
+   },
+   "coverage": 0.905,
+   "speech_lines": [
+    "CH1"
+   ],
+   "notes": [
+    "FLAT_MIDGROUND (0.45): textureless area dominates the lit frame: mid-ground needs real microtexture"
+   ]
+  },
+  {
+   "shot": "S08",
+   "score": 97.23,
+   "defects": [
+    "FLAT_MIDGROUND",
+    "HIGHLIGHT_CLIP"
+   ],
+   "severity": {
+    "FLAT_MIDGROUND": 0.0644,
+    "HIGHLIGHT_CLIP": 0.0782
+   },
+   "top_defect": "FLAT_MIDGROUND",
+   "actions": [
+    "A-MIDGROUND-TEXTURE",
+    "A-CLIP-ROLLOFF"
+   ],
+   "contract_actions": [],
+   "cost_stills_to_clear": 2,
+   "cost_full_to_clear": 1,
+   "next_command": "edit the forge parameter block, then: node projects/<slug>/render_stick_paradox_stills.mjs && python3 tools/look_forensics.py exports/<slug>/stills --glob 'S*.png' --baseline projects/<slug>/look-baseline.json",
+   "nss": {
+    "alpha": 3.2758,
+    "beta": 1.7141,
+    "flatness_lit": 0.6754,
+    "flatness": 0.6772,
+    "clip_ratio": 0.000782,
+    "cgi_risk": 2.39
+   },
+   "coverage": 0.973,
+   "speech_lines": [
+    "CH3A"
+   ],
+   "notes": [
+    "FLAT_MIDGROUND (0.06): textureless area dominates the lit frame: mid-ground needs real microtexture",
+    "HIGHLIGHT_CLIP (0.08): highlights pinned to the ceiling instead of rolling off"
+   ]
+  }
+ ]
+}

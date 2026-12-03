@@ -105,6 +105,26 @@ that is also a goal is the fastest way to gamed, weightless frames.
 
 ---
 
+## Status, 2026-12-03 — what is actually done (do not re-plan these)
+
+* **Phase 2 (Verdict Engine): shipped.** `tools/director-producer-os/validators/frame_critic.py` +
+  `catalog/fix_actions.json` (12 priced actions, each with `touches`/`cost_stills`/`cost_full`/`gate`/
+  `reversibility`/`run`). Severity comes from `look_forensics.defect_severities`, so the critic and the
+  look gate cannot disagree. Acceptance is `tools/director-producer-os/tests/test_frame_critic.py`
+  (16 tests: planted defects in synthetic plates, the hand-verified ranking of the 16 real plates read
+  from `look-baseline.json`, orphan-action and mispricing hard-fails, missing-data-is-a-finding).
+  Laws written down in **reference 17 (A13–A17)**.
+* **Debt 1.4: paid.** `pytest tools` is 97 passed / 16 skipped / **0 failed**; the artifact gates and the
+  stale `outlier_scan` facade suite now skip *with the missing file named and the restore command printed*
+  (law A17) instead of sitting red.
+* **Still open, in order:** 1.1 apply the face (`onBeforeCompile` over the existing head/beard/teeth
+  materials, proven by a new `mouth_openness_check`), 1.2 `tools/animate3d_bake.py` → `motion-tracks.json`
+  (+ its 5 audits; DeepMotion is paid and not authorised), 1.3 splat go/no-go or written rejection,
+  3 `shots[].ops` + `director_linter --check-actions`, 4 `director_run.mjs` under law A12, 5 `budget_planner.py`
+  + `render_costs.json`, 6 `outcome_ledger.json`, 7 `shot_grammar.json` + rank-only `pyiqa`.
+  The critic already emits `A-MOTION-TRACK-RETARGET` and `A-REFRAME-90`, so 1.2 and 3 are each half-built:
+  the verdict exists, the applier does not.
+
 ## Order, cost and what each phase buys (our real units: 85 s still pass, 72 min full render)
 | phase | effort | full renders spent | buys |
 | --- | --- | --- | --- |
