@@ -151,3 +151,30 @@ Two side effects worth remembering, because both were invisible until a gate cau
 `tools/loop_seek.py` classifies a seam as *invisible / searchable / drift / content step*; that taxonomy
 is what made this failure legible in one number instead of an argument. For reference, the shipped film's
 master measures 4.964 against a 6.0 ceiling; the showcase measures 0.466 (in-page) and both pass.
+
+## A19 — a lit-object law means the object *is* the light: never leave a diffuse term on top of it
+
+Zero-Box says every word lives on a lit surface. The corridor obeyed that and still failed, in a way
+no in-page test could see: the plates measured `clip_ratio 0.94 %` of the frame (house ceiling 1 %) with
+mean luma ~220 while the still they display has mean luma **127**. The material was
+
+    color '#ffffff', roughness 0.66, emissive '#c8d2e0', emissiveMap <the still>
+
+so the image was being added to the room's own lighting instead of replacing it. Three consequences, all
+measured in the render, none of them visible in the source:
+
+* a backlit plate wants `color '#000000', roughness 1.0` and emissive white - the *only* light on it is
+  the picture. `clip_ratio` went 0.94 % → **0.000 %** and the frame's own tones survived;
+* the material's own emissive colour must be neutral: a bluish `#c8d2e0` multiplies the still and is a
+  grade you did not intend to author;
+* a floor "spill" patch that reads as *architecture* in a still is the brightest object in a moving frame:
+  0.55 → 0.20 opacity and 2.2×3.0 → 1.5×2.0 m, or it becomes the white blob every eye lands on.
+
+Distance law, not a switch: `30 / (30 + d²)` with a pass-through cutoff. The first pass used a smoothstep
+over an approach window, which lit every plate inside 9 m equally - the corridor became two walls of
+blank white card, i.e. exactly the contact-sheet failure the 4×4 grid got rejected for. Depth is read
+from falloff; a gallery that is evenly lit is a grid.
+
+Finally: an emissive mesh whose intensity is 0 is **still visible**, because its `map` catches the room.
+Fading the title's `emissiveIntensity` to 0 left a grey "THE VERDICT ENGINE" floating mid-corridor;
+unlit diegetic type has to be `visible = false`, not dimmed.
