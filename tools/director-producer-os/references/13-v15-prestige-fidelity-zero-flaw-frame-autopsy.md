@@ -29,7 +29,7 @@ Use `loadV15PrestigeDesiActor(...)` with `actor_desi_rig_v15.glb` (`tools/monarc
 **A3 — Eyes are 80% of "alive".**
 - ≥1 specular catchlight per eye (window/practical/fire key — motivated!), plus wet-eye `roughness ≤ 0.08` on the cornea clearcoat layer.
 - Cornea not a black hole: deep brown/amber base + subtle radial iris fiber texture; limbal ring darkening.
-- Gaze: `solveHeadGazeWorld(...)` locked to a target — never default forward stare; blinks via `evaluateBlinkCurve(...)` at 3–6s irregular intervals, never metronomic.
+- Gaze: `solveHeadGazeWorld(...)` locked to a target — never default forward stare; blinks via `evaluateBlinkCurve(...)` (`tools/monarch-v6-imax-sdk/core/facial_life_sdk.js`) at 3–6s irregular intervals, never metronomic — and every speech frame gets `speakLine(...)` / `faceWeightsAt(...)` from the same module: a voiced shot with a still mouth violates A1 and A5 together (reference **14**).
 
 **A4 — Hair & beards: topology, not blobs.**
 - Skinned shells groomed to the scalp (`aBindScalp` / `aBindBeard` GLSL sub-pixel hairline curves on the V15 rig). Sideburns taper; crown vortex; salt-and-pepper via `getV15BeardMaps(true)`.

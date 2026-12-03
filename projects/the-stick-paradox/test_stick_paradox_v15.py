@@ -75,7 +75,8 @@ def forensics() -> dict:
 @pytest.fixture(scope="module")
 def master() -> str:
     if not os.path.isfile(MP4):
-        pytest.skip("master MP4 not rendered yet")
+        pytest.skip(f"master MP4 absent from this sandbox (exports/ is gitignored; the shipped copy is "
+                    f"The-Stick-Paradox-V15-lookpass.mp4 on Drive id 1io2cxkRLnLBLX_uuGSoit6MtGjYthPcC)")
     return MP4
 
 
@@ -144,7 +145,8 @@ def test_loudness_and_true_peak(master):
 # --------------------------------------------------------------------------- 4
 def test_zero_biomechanics_violations_across_the_whole_film():
     if not os.path.isfile(RENDER_LOG):
-        pytest.skip("render log absent")
+        pytest.skip(f"render log absent from this sandbox (it lives in /tmp, which is wiped on recycle; "
+                    f"re-run the chunked master and stash it with: cp /tmp/<log> {RENDER_LOG})")
     # The final run must be spotless; the history file documents the plates the master inherited.
     final = open(RENDER_LOG, encoding="utf-8", errors="replace").read()
     hist = open(RENDER_LOG_HISTORY, encoding="utf-8", errors="replace").read() if os.path.isfile(RENDER_LOG_HISTORY) else ""
@@ -162,6 +164,26 @@ def test_zero_biomechanics_violations_across_the_whole_film():
     assert [a for a, _ in spans] == [i * CHUNK for i in range(n_chunks)], "chunk frame ranges not contiguous"
     assert all(b - a == CHUNK for a, b in spans[:-1]), "an interior chunk did not cover its 76 frames"
     assert spans[-1][1] == TOTAL_FRAMES, f"tail chunk ends at {spans[-1][1]}, expected {TOTAL_FRAMES}"
+
+
+def test_the_picture_did_not_regress_against_its_own_look_baseline():
+    """Gate 3.5 (reference 14, law A9): the 16 plates are re-scored with the studio's own
+    no-reference NSS instrument and compared to `look-baseline.json`, which was measured off
+    the shipped look pass. Beta down >12 %, lit flat-field share up >24 %, or a plate leaving
+    the photographic alpha band fails the pass. This is the gate that catches 'a surface forge
+    got dropped and the plate went grey' — the failure mode that cost us four re-renders."""
+    stills = os.path.join(EXPORTS, "stills")
+    baseline = os.path.join(PROJ, "look-baseline.json")
+    scorer = os.path.join(ROOT, "tools", "look_forensics.py")
+    if not os.path.isfile(baseline):
+        pytest.skip(f"no look baseline yet - create one: python {scorer} {stills} --snapshot --json {baseline}")
+    if not os.path.isdir(stills) or not [f for f in os.listdir(stills) if f.startswith("S") and f.endswith(".png")]:
+        pytest.skip(f"stills absent in this sandbox - regenerate with render_stick_paradox_stills.mjs --forensics")
+    py = sys.executable
+    r = subprocess.run([py, scorer, stills, "--glob", "S*.png", "--baseline", baseline],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, f"look regression on the shipped plates:\n{r.stdout}\n{r.stderr}"
+    assert "REGRESSION" not in r.stdout, r.stdout
 
 
 def test_240hz_physics_throw_lands_on_the_audio_clang(forensics, timings):
