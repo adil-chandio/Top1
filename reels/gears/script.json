@@ -1,0 +1,1017 @@
+{
+ "_note": "Planthopper gears, English. 9 lines, 11 shots. Claims C1-C8 from Burrows & Sutton 2013.",
+ "title": "Planthopper gears",
+ "duration": 80.0,
+ "lines": [
+  {
+   "say": "Look closely. This insect has tiny gears. Real gears, inside its legs.",
+   "tokens": [
+    [
+     "Look"
+    ],
+    [
+     "closely."
+    ],
+    [
+     "This"
+    ],
+    [
+     "insect"
+    ],
+    [
+     "has"
+    ],
+    [
+     "tiny"
+    ],
+    [
+     "gears."
+    ],
+    [
+     "Real"
+    ],
+    [
+     "gears,"
+    ],
+    [
+     "inside"
+    ],
+    [
+     "its"
+    ],
+    [
+     "legs."
+    ]
+   ],
+   "caps": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     9,
+     10,
+     11
+    ]
+   ],
+   "gap_after": 0.18
+  },
+  {
+   "say": "It is five millimetres long, and it jumps one whole metre. So why does it need a gearbox?",
+   "tokens": [
+    [
+     "It"
+    ],
+    [
+     "is"
+    ],
+    [
+     "five"
+    ],
+    [
+     "millimetres"
+    ],
+    [
+     "long,"
+    ],
+    [
+     "and"
+    ],
+    [
+     "it"
+    ],
+    [
+     "jumps"
+    ],
+    [
+     "one"
+    ],
+    [
+     "whole"
+    ],
+    [
+     "metre."
+    ],
+    [
+     "So"
+    ],
+    [
+     "why"
+    ],
+    [
+     "does"
+    ],
+    [
+     "it"
+    ],
+    [
+     "need"
+    ],
+    [
+     "a"
+    ],
+    [
+     "gearbox?"
+    ]
+   ],
+   "caps": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     8,
+     9,
+     10
+    ],
+    [
+     11,
+     12,
+     13,
+     14
+    ],
+    [
+     15,
+     16,
+     17
+    ]
+   ],
+   "gap_after": 0.18
+  },
+  {
+   "say": "Both legs have to fire at the same instant, or the jump spins out of control. Nature solved it with a curved gear strip.",
+   "tokens": [
+    [
+     "Both"
+    ],
+    [
+     "legs"
+    ],
+    [
+     "have"
+    ],
+    [
+     "to"
+    ],
+    [
+     "fire"
+    ],
+    [
+     "at"
+    ],
+    [
+     "the"
+    ],
+    [
+     "same"
+    ],
+    [
+     "instant,"
+    ],
+    [
+     "or"
+    ],
+    [
+     "the"
+    ],
+    [
+     "jump"
+    ],
+    [
+     "spins"
+    ],
+    [
+     "out"
+    ],
+    [
+     "of"
+    ],
+    [
+     "control."
+    ],
+    [
+     "Nature"
+    ],
+    [
+     "solved"
+    ],
+    [
+     "it"
+    ],
+    [
+     "with"
+    ],
+    [
+     "a"
+    ],
+    [
+     "curved"
+    ],
+    [
+     "gear"
+    ],
+    [
+     "strip."
+    ]
+   ],
+   "caps": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     8,
+     9,
+     10,
+     11
+    ],
+    [
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ]
+   ],
+   "gap_after": 0.18
+  },
+  {
+   "say": "Ten to twelve teeth, interlocking on both legs. They lock the legs together in thirty microseconds.",
+   "tokens": [
+    [
+     "Ten"
+    ],
+    [
+     "to"
+    ],
+    [
+     "twelve"
+    ],
+    [
+     "teeth,"
+    ],
+    [
+     "interlocking"
+    ],
+    [
+     "on"
+    ],
+    [
+     "both"
+    ],
+    [
+     "legs."
+    ],
+    [
+     "They"
+    ],
+    [
+     "lock"
+    ],
+    [
+     "the"
+    ],
+    [
+     "legs"
+    ],
+    [
+     "together"
+    ],
+    [
+     "in"
+    ],
+    [
+     "thirty"
+    ],
+    [
+     "microseconds."
+    ]
+   ],
+   "caps": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     8,
+     9,
+     10,
+     11
+    ],
+    [
+     12,
+     13,
+     14,
+     15
+    ]
+   ],
+   "gap_after": 0.18
+  },
+  {
+   "say": "The proof? Scientists pulled one leg of a dead insect, and both legs fired. Pure mechanics.",
+   "tokens": [
+    [
+     "The"
+    ],
+    [
+     "proof?"
+    ],
+    [
+     "Scientists"
+    ],
+    [
+     "pulled"
+    ],
+    [
+     "one"
+    ],
+    [
+     "leg"
+    ],
+    [
+     "of"
+    ],
+    [
+     "a"
+    ],
+    [
+     "dead"
+    ],
+    [
+     "insect,"
+    ],
+    [
+     "and"
+    ],
+    [
+     "both"
+    ],
+    [
+     "legs"
+    ],
+    [
+     "fired."
+    ],
+    [
+     "Pure"
+    ],
+    [
+     "mechanics."
+    ]
+   ],
+   "caps": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    [
+     9,
+     10,
+     11,
+     12
+    ],
+    [
+     13,
+     14,
+     15
+    ]
+   ],
+   "gap_after": 0.18
+  },
+  {
+   "say": "But here is the twist. When it grows up, it throws those gears away. The adult has none.",
+   "tokens": [
+    [
+     "But"
+    ],
+    [
+     "here"
+    ],
+    [
+     "is"
+    ],
+    [
+     "the"
+    ],
+    [
+     "twist."
+    ],
+    [
+     "When"
+    ],
+    [
+     "it"
+    ],
+    [
+     "grows"
+    ],
+    [
+     "up,"
+    ],
+    [
+     "it"
+    ],
+    [
+     "throws"
+    ],
+    [
+     "those"
+    ],
+    [
+     "gears"
+    ],
+    [
+     "away."
+    ],
+    [
+     "The"
+    ],
+    [
+     "adult"
+    ],
+    [
+     "has"
+    ],
+    [
+     "none."
+    ]
+   ],
+   "caps": [
+    [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    [
+     9,
+     10,
+     11,
+     12
+    ],
+    [
+     13,
+     14,
+     15,
+     16
+    ]
+   ],
+   "gap_after": 0.18
+  },
+  {
+   "say": "A young one can grow a new gear every moult. An adult cannot repair a broken one. So it switches to friction. And it jumps even further.",
+   "tokens": [
+    [
+     "A"
+    ],
+    [
+     "young"
+    ],
+    [
+     "one"
+    ],
+    [
+     "can"
+    ],
+    [
+     "grow"
+    ],
+    [
+     "a"
+    ],
+    [
+     "new"
+    ],
+    [
+     "gear"
+    ],
+    [
+     "every"
+    ],
+    [
+     "moult."
+    ],
+    [
+     "An"
+    ],
+    [
+     "adult"
+    ],
+    [
+     "cannot"
+    ],
+    [
+     "repair"
+    ],
+    [
+     "a"
+    ],
+    [
+     "broken"
+    ],
+    [
+     "one."
+    ],
+    [
+     "So"
+    ],
+    [
+     "it"
+    ],
+    [
+     "switches"
+    ],
+    [
+     "to"
+    ],
+    [
+     "friction."
+    ],
+    [
+     "And"
+    ],
+    [
+     "it"
+    ],
+    [
+     "jumps"
+    ],
+    [
+     "even"
+    ],
+    [
+     "further."
+    ]
+   ],
+   "caps": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     8,
+     9,
+     10
+    ],
+    [
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    [
+     16,
+     17,
+     18,
+     19
+    ],
+    [
+     20,
+     21,
+     22,
+     23,
+     24
+    ]
+   ],
+   "gap_after": 0.18
+  },
+  {
+   "say": "The design was seen in nineteen fifty seven. It was only understood in twenty thirteen, when a high speed camera caught it.",
+   "tokens": [
+    [
+     "The"
+    ],
+    [
+     "design"
+    ],
+    [
+     "was"
+    ],
+    [
+     "seen"
+    ],
+    [
+     "in"
+    ],
+    [
+     "nineteen"
+    ],
+    [
+     "fifty"
+    ],
+    [
+     "seven."
+    ],
+    [
+     "It"
+    ],
+    [
+     "was"
+    ],
+    [
+     "only"
+    ],
+    [
+     "understood"
+    ],
+    [
+     "in"
+    ],
+    [
+     "twenty"
+    ],
+    [
+     "thirteen,"
+    ],
+    [
+     "when"
+    ],
+    [
+     "a"
+    ],
+    [
+     "high"
+    ],
+    [
+     "speed"
+    ],
+    [
+     "camera"
+    ],
+    [
+     "caught"
+    ],
+    [
+     "it."
+    ]
+   ],
+   "caps": [
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     4,
+     5,
+     6,
+     7
+    ],
+    [
+     8,
+     9,
+     10
+    ],
+    [
+     11,
+     12,
+     13,
+     14
+    ],
+    [
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   ],
+   "gap_after": 0.18
+  },
+  {
+   "say": "Every tiny insect is hiding a machine. So look again. This one is about to jump.",
+   "tokens": [
+    [
+     "Every"
+    ],
+    [
+     "tiny"
+    ],
+    [
+     "insect"
+    ],
+    [
+     "is"
+    ],
+    [
+     "hiding"
+    ],
+    [
+     "a"
+    ],
+    [
+     "machine."
+    ],
+    [
+     "So"
+    ],
+    [
+     "look"
+    ],
+    [
+     "again."
+    ],
+    [
+     "This"
+    ],
+    [
+     "one"
+    ],
+    [
+     "is"
+    ],
+    [
+     "about"
+    ],
+    [
+     "to"
+    ],
+    [
+     "jump."
+    ]
+   ],
+   "caps": [
+    [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     5,
+     6,
+     7
+    ],
+    [
+     8,
+     9,
+     10,
+     11
+    ],
+    [
+     12,
+     13,
+     14,
+     15
+    ]
+   ],
+   "gap_after": 0.18
+  }
+ ],
+ "shots": [
+  {
+   "name": "hook",
+   "line": 0,
+   "tok": 0,
+   "lead": 0
+  },
+  {
+   "name": "scale",
+   "line": 1,
+   "tok": 0,
+   "lead": 0.7
+  },
+  {
+   "name": "arc",
+   "line": 1,
+   "tok": 8,
+   "lead": 0.6
+  },
+  {
+   "name": "sync",
+   "line": 2,
+   "tok": 0,
+   "lead": 0.25
+  },
+  {
+   "name": "micro",
+   "line": 3,
+   "tok": 0,
+   "lead": 0.25
+  },
+  {
+   "name": "proof",
+   "line": 4,
+   "tok": 0,
+   "lead": 0.2
+  },
+  {
+   "name": "twist",
+   "line": 5,
+   "tok": 0,
+   "lead": 0.3
+  },
+  {
+   "name": "insight",
+   "line": 6,
+   "tok": 0,
+   "lead": 0.25
+  },
+  {
+   "name": "payoff",
+   "line": 7,
+   "tok": 0,
+   "lead": 0.2
+  },
+  {
+   "name": "loop",
+   "line": 8,
+   "tok": 8,
+   "lead": 0.3
+  },
+  {
+   "name": "outro",
+   "line": -1,
+   "tok": 0,
+   "lead": 0
+  }
+ ],
+ "events": {
+  "hook_gear": [
+   0,
+   6,
+   0.0
+  ],
+  "scale_in": [
+   1,
+   2,
+   0.0
+  ],
+  "jump": [
+   1,
+   7,
+   0.0
+  ],
+  "arc": [
+   1,
+   10,
+   0.0
+  ],
+  "sync": [
+   2,
+   0,
+   0.0
+  ],
+  "spin": [
+   2,
+   12,
+   0.0
+  ],
+  "strip": [
+   2,
+   22,
+   0.0
+  ],
+  "teeth": [
+   3,
+   2,
+   0.0
+  ],
+  "micros": [
+   3,
+   14,
+   0.0
+  ],
+  "proof": [
+   4,
+   0,
+   0.0
+  ],
+  "dead": [
+   4,
+   8,
+   0.0
+  ],
+  "twist": [
+   5,
+   4,
+   0.0
+  ],
+  "throw": [
+   5,
+   10,
+   0.0
+  ],
+  "adult": [
+   5,
+   15,
+   0.0
+  ],
+  "moult": [
+   6,
+   9,
+   0.0
+  ],
+  "friction": [
+   6,
+   19,
+   0.0
+  ],
+  "further": [
+   6,
+   21,
+   0.0
+  ],
+  "y1957": [
+   7,
+   4,
+   0.0
+  ],
+  "y2013": [
+   7,
+   11,
+   0.0
+  ],
+  "cam": [
+   7,
+   17,
+   0.0
+  ],
+  "look": [
+   8,
+   8,
+   0.0
+  ],
+  "loop": [
+   8,
+   12,
+   0.0
+  ]
+ }
+}

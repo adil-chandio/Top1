@@ -1,0 +1,9 @@
+# render byproducts — reproducible with tools/make.sh
+seg/
+stills/
+qa/
+silent.mp4
+*.part.mp4
+audio/mix.wav
+audio/lines_src/
+audio/line_srcs/

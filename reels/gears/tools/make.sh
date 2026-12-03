@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Build the gears reel end to end: voice timings -> score -> picture -> gears.mp4
+#   tools/make.sh [voice-tag] [output.mp4]      (default: gears, gears.mp4)
+#   AUDIO_ONLY=1 tools/make.sh                  remix the sound without re-rendering
+#   STILLS=1.5,4.2 tools/make.sh                only write stills at those times
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REELS="$(cd "$DIR/.." && pwd)"
+TAG="${1:-gears}"
+OUT="${2:-$DIR/gears.mp4}"
+PY="$REELS/.venv/bin/python"
+export PATH="$REELS/bin:$PATH"
+export NODE_PATH="$REELS/node_modules"
+cd "$DIR"
+
+if [ -n "${STILLS:-}" ]; then
+  node tools/render.js stills "$STILLS"
+  exit 0
+fi
+
+echo "== voice timings ($TAG)"
+"$PY" tools/build_vo.py "$TAG" --end 80 --pace 1.10 --gap-max 0.22
+
+echo "== score + sfx"
+"$PY" audio.py
+
+if [ "${AUDIO_ONLY:-0}" != "1" ] || [ ! -f silent.mp4 ]; then
+  echo "== rendering shots with ${WORKERS:-3} workers"
+  rm -rf seg; mkdir -p seg
+  N=$(grep -c "SHOTS.push" web/shots.js)
+  pids=()
+  for ((w = 0; w < ${WORKERS:-3}; w++)); do
+    ids=""; for ((i = w; i < N; i += ${WORKERS:-3})); do ids="${ids:+$ids,}$i"; done
+    [ -n "$ids" ] && { node tools/render.js segments "$ids" > "seg/log$w.txt" 2>&1 & pids+=($!); }
+  done
+  for p in "${pids[@]}"; do wait "$p"; done
+  [ "$(ls seg/shot_??.mp4 2>/dev/null | wc -l)" -eq "$N" ] || { echo "a shot failed to render, see $DIR/seg/log*.txt"; cat seg/log*.txt; exit 1; }
+  for f in seg/shot_??.mp4; do echo "file '$PWD/$f'"; done > seg/list.txt
+  ffmpeg -v error -y -f concat -safe 0 -i seg/list.txt -c copy silent.mp4
+fi
+
+echo "== final mux"
+# mix.wav is mastered to -14 LUFS and -1.0 dBFS in audio.py, so the mux is a
+# straight copy of the audio: no second limiter, no extra gain stage
+ffmpeg -v error -y -i silent.mp4 -i audio/mix.wav -map 0:v -map 1:a -c:v copy \
+  -c:a aac -b:a 192k -ar 48000 -t 80 -movflags +faststart "$OUT"
+echo "done: $OUT"

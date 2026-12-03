@@ -20,3 +20,12 @@ ai-2027/audio/test/
 # licensed source material (regenerate with ai-2027/tools/fetch_sfx.py)
 ai-2027/sfx/
 ai-2027/preview/
+
+# gears: build intermediates and masters stay local
+gears/seg/
+gears/stills/
+gears/qa/
+gears/silent.mp4
+gears/*.mp4
+gears/audio/mix.wav
+gears/audio/line_srcs/
