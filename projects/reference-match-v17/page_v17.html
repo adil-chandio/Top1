@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8" />
+<title>Copy Chain — V17 Cinematic CG (9:16)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #04070a; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import {
+  loadVerifiedCinemaFonts,
+  createImaxOpticalPass,
+  createGpuHudCompositor,
+} from '/tools/monarch-v6-imax-sdk/index.js';
+import {
+  FPS, DURATION, TOTAL_FRAMES, CAPTIONS, captionAt, shotAt, isCut,
+} from '/projects/reference-match-v17/film_v17.js';
+import {
+  buildRoom, buildLights, loadActor, buildProps, updateScene,
+} from '/projects/reference-match-v17/film_v17_world.js';
+
+const params = new URLSearchParams(location.search);
+const W = parseInt(params.get('w') || '1080', 10);
+const H = parseInt(params.get('h') || '1920', 10);
+
+await loadVerifiedCinemaFonts();
+
+const canvas = document.createElement('canvas');
+canvas.width = W; canvas.height = H;
+document.body.appendChild(canvas);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas, antialias: false, alpha: false,
+  powerPreference: 'high-performance', preserveDrawingBuffer: true,
+});
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.autoClear = false;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, W / H, 0.05, 60);
+
+const { dust } = buildRoom(scene);
+buildLights(scene);
+const props = buildProps(scene);
+const actor = await loadActor(scene);
+
+const imax = createImaxOpticalPass(renderer, W, H);
+const hud = createGpuHudCompositor(renderer, W, H);
+
+// ---------------------------------------------------------------- captions
+function drawCaptions(ctx, frame) {
+  const c = captionAt(frame);
+  if (!c) return;
+  const cx = W / 2;
+  const baseY = 1552;
+
+  const rows = [c.l1, c.l2].filter(Boolean);
+  // word-lock: the highlighted word gets the accent, the rest stays white
+  const hi = (c.hi || '').toLowerCase();
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  ctx.shadowColor = 'rgba(0,0,0,0.95)';
+  ctx.shadowBlur = 34;
+  ctx.shadowOffsetY = 5;
+
+  rows.forEach((row, ri) => {
+    const y = baseY - (rows.length - 1 - ri) * 92;
+    const size = row.length > 26 ? 56 : 66;
+    ctx.font = `800 ${size}px "Space Grotesk", sans-serif`;
+    const words = row.split(' ');
+    const space = ctx.measureText(' ').width;
+    const widths = words.map((w) => ctx.measureText(w).width);
+    const total = widths.reduce((a, b) => a + b, 0) + space * (words.length - 1);
+    let x = cx - total / 2;
+
+    words.forEach((w, i) => {
+      const isHi = hi && w.toLowerCase().replace(/[^a-z0-9]/g, '') === hi.replace(/[^a-z0-9]/g, '');
+      ctx.fillStyle = isHi ? '#7ef0d8' : '#ffffff';
+      ctx.fillText(w, x + widths[i] / 2, y);
+      x += widths[i] + space;
+    });
+  });
+  ctx.restore();
+}
+
+// ------------------------------------------------------------ end card overlay
+// The end card is a designed graphic, so it is drawn in the HUD layer: exact
+// control over type size, guaranteed inside the safe zone, no 3D guesswork.
+function drawEndCard(ctx, frame) {
+  const local = frame - 690;
+  const a = Math.min(1, local / 12);
+  const cx = W / 2;
+
+  ctx.save();
+  ctx.globalAlpha = a;
+  const g = ctx.createRadialGradient(cx, 900, 120, cx, 900, 1000);
+  g.addColorStop(0, 'rgba(6,10,14,0.72)');
+  g.addColorStop(1, 'rgba(6,10,14,0.92)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  const cw = 880, ch = 520, cxc = cx - cw / 2, cyc = 640;
+  ctx.beginPath();
+  ctx.roundRect(cxc, cyc, cw, ch, 36);
+  ctx.fillStyle = 'rgba(10,15,20,0.96)';
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = 'rgba(126,240,216,0.55)';
+  ctx.stroke();
+  ctx.fillStyle = '#7ef0d8';
+  ctx.beginPath();
+  ctx.roundRect(cxc + 30, cyc + 30, 10, ch - 60, 5);
+  ctx.fill();
+
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  ctx.shadowColor = 'rgba(0,0,0,0.7)';
+  ctx.shadowBlur = 18;
+  ctx.fillStyle = '#7ef0d8';
+  ctx.font = '800 96px "Space Grotesk", sans-serif';
+  ctx.fillText('COPY CHAIN', cxc + 74, cyc + 76);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '700 52px "Space Grotesk", sans-serif';
+  ctx.fillText('ek photo / paanch copies', cxc + 74, cyc + 210);
+  ctx.fillStyle = '#9fb4c4';
+  ctx.font = '500 40px "Space Grotesk", sans-serif';
+  ctx.fillText('delete is not one button', cxc + 74, cyc + 292);
+  ctx.fillText('it is five doors', cxc + 74, cyc + 348);
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------- frame
+let lastFocus = 2.4;
+function renderFrame(frame) {
+  const f = ((frame % TOTAL_FRAMES) + TOTAL_FRAMES) % TOTAL_FRAMES;
+  const state = updateScene({ actor, props, camera, scene, frame: f });
+  dust.update(f / FPS);
+
+  // cut = zero motion blur, so every edit lands clean
+  const onCut = isCut(f);
+  imax.render(scene, camera, {
+    focusDist: state.focus,
+    dofRange: 1.05,
+    maxBlur: 4.4,
+    bloomAmt: onCut ? 0.22 : 0.28,
+    exposure: 0.94,
+    time: f / FPS,
+    motionVec: new THREE.Vector2(0, 0),
+  });
+
+  hud.ctx.clearRect(0, 0, W, H);
+  const shotNow = shotAt(f);
+  if (shotNow.scene === 'endcard') drawEndCard(hud.ctx, f);
+  drawCaptions(hud.ctx, f);
+  hud.composite();
+  return state;
+}
+
+window.renderFramePNG = (frame) => {
+  renderFrame(frame);
+  return canvas.toDataURL('image/png');
+};
+
+window.renderCoverPNG = () => {
+  renderFrame(700); // end-card treatment
+  return canvas.toDataURL('image/png');
+};
+
+window.measureLoopSeamMAE = () => {
+  const gl = renderer.getContext();
+  const a = new Uint8Array(W * H * 4);
+  const b = new Uint8Array(W * H * 4);
+  renderFrame(0);
+  gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, a);
+  renderFrame(TOTAL_FRAMES - 1);
+  gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, b);
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 4) {
+    diff += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]);
+  }
+  return diff / (W * H * 3);
+};
+
+const pixelBuf = new Uint8Array(W * H * 4);
+let activeWS = null;
+let wsWaitResolve = null;
+
+window.connectRawWS = (wsPort, workerId) => new Promise((resolve, reject) => {
+  const ws = new WebSocket(`ws://127.0.0.1:${wsPort}/?w=${workerId}`);
+  ws.binaryType = 'arraybuffer';
+  ws.onmessage = () => {
+    if (wsWaitResolve) { const r = wsWaitResolve; wsWaitResolve = null; r(); }
+  };
+  ws.onopen = () => { activeWS = ws; resolve(true); };
+  ws.onerror = (e) => reject(e);
+});
+
+window.streamFramesWS = async (fStart, fEnd) => {
+  const gl = renderer.getContext();
+  for (let f = fStart; f < fEnd; f++) {
+    renderFrame(f);
+    gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, pixelBuf);
+    await new Promise((res) => { wsWaitResolve = res; activeWS.send(pixelBuf); });
+  }
+  return fEnd - fStart;
+};
+
+window.__duration = DURATION;
+window.__totalFrames = TOTAL_FRAMES;
+window.__IMAX_READY__ = true;
+window.__SHORT_V6_READY__ = true;
+console.log('[V17] ready', TOTAL_FRAMES, 'frames');
+</script>
+</body>
+</html>

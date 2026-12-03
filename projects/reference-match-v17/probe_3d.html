@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>V17 Probe — Real 3D character in a volumetric room</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #05070a; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import {
+  loadVerifiedCinemaFonts,
+  loadRiggedHumanActor,
+  BUILTIN_HUMAN_GLBS,
+  makeImaxMaterial,
+  createImaxOpticalPass,
+  createGpuHudCompositor,
+  createVolumetricLightBlade,
+  createLoopLockedDustMotes,
+} from '/tools/monarch-v6-imax-sdk/index.js';
+
+const params = new URLSearchParams(location.search);
+const W = parseInt(params.get('w') || '1080', 10);
+const H = parseInt(params.get('h') || '1920', 10);
+const ARM_DOWN = parseFloat(params.get('armDown') || '1.30');
+const CAM_DIST = parseFloat(params.get('camDist') || '2.40');
+const CAM_Y = parseFloat(params.get('camY') || '1.44');
+const CAM_FOV = parseFloat(params.get('fov') || '40');
+const ACTOR_ROT = parseFloat(params.get('rotY') || '-1.80');
+const KEY_I = parseFloat(params.get('keyI') || '70');
+const ARM_AXIS = params.get('armAxis') || 'z';
+
+await loadVerifiedCinemaFonts();
+console.log('[Probe] fonts ok');
+
+const canvas = document.createElement('canvas');
+canvas.width = W; canvas.height = H;
+document.body.appendChild(canvas);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas, antialias: false, alpha: false,
+  powerPreference: 'high-performance', preserveDrawingBuffer: true,
+});
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.autoClear = false;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#05070a');
+scene.fog = new THREE.FogExp2('#06090d', 0.055);
+
+const camera = new THREE.PerspectiveCamera(CAM_FOV, W / H, 0.05, 60);
+
+// ---------- room: floor + back wall, brushed steel look ----------
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(14, 14),
+  makeImaxMaterial({ color: '#101418', specular: '#5f7488', specPower: 0.42, rimTint: [0.22, 0.3, 0.38], rimStrength: 0.12, translucent: 0.04 })
+);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const wall = new THREE.Mesh(
+  new THREE.PlaneGeometry(14, 9),
+  makeImaxMaterial({ color: '#0e1216', specular: '#5d7387', specPower: 0.6, rimTint: [0.16, 0.24, 0.3], rimStrength: 0.1, translucent: 0.02 })
+);
+wall.position.set(0, 4.2, -3.2);
+wall.receiveShadow = true;
+scene.add(wall);
+
+// a few steel shelves to give the room depth + parallax
+for (let i = 0; i < 3; i++) {
+  const shelf = new THREE.Mesh(
+    new THREE.BoxGeometry(1.9, 0.08, 0.55),
+    makeImaxMaterial({ color: '#2a3138', specular: '#c8d8e6', specPower: 0.7 })
+  );
+  shelf.position.set(-1.9 + i * 0.12, 1.25 + i * 0.85, -2.35);
+  shelf.castShadow = true; shelf.receiveShadow = true;
+  scene.add(shelf);
+}
+
+// foreground desk edge + phone, out of focus, sells the depth
+const desk = new THREE.Mesh(
+  new THREE.BoxGeometry(3.4, 0.09, 0.7),
+  makeImaxMaterial({ color: '#232a31', specular: '#a8bccd', specPower: 0.5 })
+);
+desk.position.set(-0.35, 0.42, 0.95);
+desk.rotation.x = -0.02;
+desk.castShadow = true; desk.receiveShadow = true;
+scene.add(desk);
+
+const phone = new THREE.Mesh(
+  new THREE.BoxGeometry(0.075, 0.155, 0.009),
+  makeImaxMaterial({ color: '#0c1014', specular: '#eaf6ff', specPower: 0.9, emissive: '#12222e' })
+);
+phone.position.set(0.40, 0.55, 0.92);
+phone.rotation.set(-0.10, -0.45, 0.04);
+scene.add(phone);
+
+// ---------- actor ----------
+const ACTOR_URL = params.get('actor') || BUILTIN_HUMAN_GLBS.researcher;
+const actor = await loadRiggedHumanActor(ACTOR_URL, {
+  scale: 1.0,
+  fallbackColor: '#e2e6ea',
+  rimTint: [0.86, 0.92, 1.0],
+  rimStrength: 0.16,
+  specPower: 0.30,
+  translucent: 0.0,
+});
+// per-mesh materials: the shipped rig only has a lab-coat + one generic texture,
+// so we author the wardrobe ourselves for a clean, deliberate CG look.
+const CUSTOM_MATS = params.get('mats') === '1';
+actor.root.traverse((o) => {
+  if (!o.isMesh) return;
+  if (!CUSTOM_MATS) return;
+  const n = (o.name || '').toLowerCase();
+  let mat;
+  if (n.includes('coat') || n.includes('skirt')) {
+    mat = makeImaxMaterial({ color: '#e8ecf1', specular: '#8c99a6', specPower: 0.30, rimTint: [0.78, 0.86, 0.95], rimStrength: 0.2 });
+  } else if (n.includes('eye')) {
+    mat = makeImaxMaterial({ color: '#f3f6f8', specular: '#ffffff', specPower: 1.2 });
+  } else {
+    mat = makeImaxMaterial({ color: '#b98a6d', specular: '#6d5343', specPower: 0.26, rimTint: [0.86, 0.9, 0.96], rimStrength: 0.14 });
+  }
+  o.material = mat;
+  o.castShadow = true;
+  o.receiveShadow = true;
+});
+
+const meshNames = [];
+actor.root.traverse((o) => { if (o.isMesh) meshNames.push(o.name); });
+console.log('[Probe] meshes =', JSON.stringify(meshNames));
+
+// auto-fit: measure the raw model, then scale so the actor stands 1.78 m tall
+actor.root.updateMatrixWorld(true);
+const rawBox = new THREE.Box3().setFromObject(actor.root);
+const rawSize = rawBox.getSize(new THREE.Vector3());
+console.log('[Probe] raw bbox size =', rawSize.x.toFixed(3), rawSize.y.toFixed(3), rawSize.z.toFixed(3));
+const fit = rawSize.y > 1e-6 ? 1.78 / rawSize.y : 1.0;
+actor.root.scale.setScalar(fit);
+actor.root.updateMatrixWorld(true);
+const fitBox = new THREE.Box3().setFromObject(actor.root);
+console.log('[Probe] fit scale =', fit.toFixed(5), '-> height', fitBox.getSize(new THREE.Vector3()).y.toFixed(3));
+// drop the feet onto the floor
+actor.root.position.y -= fitBox.min.y;
+actor.root.position.x += 0.10;
+console.log('[Probe] actor loaded; bones =', Object.keys(actor.bones).length);
+actor.root.rotation.y = ACTOR_ROT;
+actor.root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+scene.add(actor.root);
+
+// ---- rig-agnostic "aim" poser: we rotate a bone so its child points in a world direction ----
+const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3();
+const _qw = new THREE.Quaternion(), _pq = new THREE.Quaternion(), _qd = new THREE.Quaternion();
+
+function aimBone(boneName, childName, dirWorld) {
+  const b = actor.bones[boneName];
+  const c = actor.bones[childName];
+  if (!b || !c) return;
+  actor.root.updateMatrixWorld(true);
+  const pw = _v1.setFromMatrixPosition(b.matrixWorld).clone();
+  const cw = _v2.setFromMatrixPosition(c.matrixWorld).clone();
+  const cur = cw.sub(pw).normalize();
+  const want = dirWorld.clone().normalize();
+  _qd.setFromUnitVectors(cur, want);
+  b.getWorldQuaternion(_qw);
+  const newWorldQ = _qd.clone().multiply(_qw);
+  b.parent.getWorldQuaternion(_pq);
+  b.quaternion.copy(_pq.invert().multiply(newWorldQ));
+  b.updateMatrixWorld(true);
+}
+
+function nudgeBone(boneName, rx, ry, rz) {
+  const b = actor.bones[boneName];
+  if (!b) return;
+  b.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, 'XYZ')));
+  b.updateMatrixWorld(true);
+}
+
+function poseActor(t) {
+  actor.resetAll();
+  actor.root.updateMatrixWorld(true);
+
+  // breath through the spine (small, always readable)
+  const br = Math.sin(t * 1.85) * 0.5 + 0.5;
+  nudgeBone('Spine', 0.010 * br, 0, 0);
+  nudgeBone('Spine1', 0.013 * br, 0, 0);
+  nudgeBone('Spine2', 0.011 * br, 0, 0);
+
+  // upper arms hang down and slightly out; forearms come forward -> real elbow bend
+  aimBone('RightArm', 'RightForeArm', new THREE.Vector3(0.30, -1.0, 0.10));
+  aimBone('LeftArm', 'LeftForeArm', new THREE.Vector3(-0.24, -1.0, 0.16));
+  aimBone('RightForeArm', 'RightHand', new THREE.Vector3(0.16, -0.62, 0.80));
+  aimBone('LeftForeArm', 'LeftHand', new THREE.Vector3(-0.20 + Math.sin(t * 1.5) * 0.10, -0.30, 0.95));
+  aimBone('LeftHand', 'LeftHandMiddle3', new THREE.Vector3(-0.10, 0.10, 1.0));
+  aimBone('RightHand', 'RightHandMiddle3', new THREE.Vector3(0.10, -0.05, 1.0));
+
+  // head/neck: subtle look-around + a nod, keeps him alive without looking robotic
+  nudgeBone('Neck', -0.04 + Math.sin(t * 1.25) * 0.035, Math.sin(t * 0.85) * 0.055, 0);
+  nudgeBone('Head', Math.sin(t * 1.05) * 0.045, Math.sin(t * 0.72 + 1.1) * 0.085, Math.sin(t * 1.6) * 0.022);
+}
+poseActor(0);
+
+// ---------- lighting: hard key + cold rim + practical ----------
+const key = new THREE.SpotLight('#fff2e2', KEY_I, 14, 0.66, 0.45, 1.6);
+key.position.set(1.55, 3.05, 2.1);
+key.target.position.set(0, 1.35, 0);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+key.shadow.bias = -0.0007;
+scene.add(key, key.target);
+
+const rim = new THREE.SpotLight('#8fd8ff', 95, 12, 0.7, 0.5, 1.8);
+rim.position.set(-2.3, 2.5, -1.4);
+rim.target.position.set(0, 1.3, 0.1);
+scene.add(rim, rim.target);
+
+const fill = new THREE.PointLight('#4a6f8c', 22, 9, 2);
+fill.position.set(-1.4, 1.5, 2.2);
+scene.add(fill);
+
+scene.add(new THREE.AmbientLight('#1a2733', 0.55));
+
+// volumetric blade through the haze (SDK units are scene-agnostic, so scale it down)
+const blade = createVolumetricLightBlade({ color: '#bfe4ff', intensity: 0.16, length: 620, width: 210 });
+if (blade) {
+  blade.scale.setScalar(0.0075);
+  blade.position.set(1.35, 1.1, -0.9);
+  blade.rotation.z = 0.34;
+  scene.add(blade);
+}
+
+const dust = createLoopLockedDustMotes({
+  count: 80, radius: 0.010, color: '#d8ecff', loopDurationS: 10,
+  bounds: { x0: -1.8, xSpan: 3.6, y0: 0.30, ySpan: 2.4, z0: -1.4, zSpan: 3.0 },
+});
+scene.add(dust.mesh);
+
+// ---------- render one frame ----------
+const imax = createImaxOpticalPass(renderer, W, H);
+const hud = createGpuHudCompositor(renderer, W, H);
+
+function renderFrame(t) {
+  poseActor(t);
+  camera.position.set(0.05 + Math.sin(t * 0.5) * 0.03, CAM_Y, CAM_DIST);
+  camera.lookAt(0.0, CAM_Y - 0.06, 0.10);
+  camera.updateMatrixWorld();
+  dust.update(t);
+  imax.render(scene, camera, {
+    focusDist: CAM_DIST, dofRange: 1.1, maxBlur: 4.6,
+    bloomAmt: 0.40, exposure: parseFloat(params.get('exp') || '0.92'), time: t,
+  });
+  hud.ctx.clearRect(0, 0, W, H);
+  hud.composite();
+}
+
+window.renderFramePNG = (frame) => {
+  renderFrame((frame || 0) / 30);
+  return canvas.toDataURL('image/png');
+};
+window.renderCoverPNG = () => window.renderFramePNG(45);
+window.measureLoopSeamMAE = () => 0;
+window.__PROBE_READY__ = true;
+console.log('[Probe] ready');
+</script>
+</body>
+</html>

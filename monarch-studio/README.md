@@ -48,3 +48,35 @@ flicker spikes, loop-seam MAE, LUFS, true peak and the designed-silence level. A
 number that is not measured there should not be quoted anywhere else.
 
 Run `FFMPEG=/path/to/ffmpeg FFPROBE=/path/to/ffprobe node tools/verify-reflector.mjs` to repeat the master verification against the committed file.
+
+## V17 — Copy Chain, cinematic CG (24 s)
+
+The same copy-chain story rebuilt on the 3D path: a rigged glTF actor talking to
+camera in a lit studio room, a phone that says DELETED, a server rack with five
+live drives, five owner cards wired to one photo, and five doors where four are
+open. 17 shots in 24 s, word-locked Roman Urdu captions, and a sound design with
+VO ducking windows already wired.
+
+- page: `/monarch-studio/proof-copy-chain-v17.html`
+- media: `public/proof/copy-chain-v17.mp4`, `public/proof/copy-chain-v17-poster.png`
+- project: `projects/reference-match-v17/` (film, world, audio, mastering, QA)
+- reference comparison: `docs/REFERENCE-MATCH-V17.md`
+
+### How to re-verify the V17 proof
+
+```bash
+node --test test/reference-match-v17.test.js      # 8 editorial contracts
+node --test test/copy-chain-v17-proof.test.js     # 5 delivery contracts
+npm test                                           # 124/124
+npm run build
+
+# forensic QA of the shipped MP4 (frame count, flicker, loudness, silence)
+PYTHONPATH=/tmp/py python3 projects/reference-match-v17/qa_v17.py
+```
+
+Measured on the delivered file: 720/720 frames, 0 decode errors, 0 black frames,
+0 single-frame flashes, loop seam MAE 16.98/255, **−14.1 LUFS**, true peak
+**−2.5 dBTP**, designed silence **−130 dBFS** (22.81–22.90 s). Verdict: PASS.
+
+Honest status: **no recorded voice-over yet** (caption-led), stock actor rig, one
+location. See `projects/reference-match-v17/PRODUCTION.md` for the gap list.
