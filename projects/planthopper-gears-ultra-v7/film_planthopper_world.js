@@ -737,9 +737,10 @@ export async function createPlanthopperGearsWorldV7(renderer) {
   const tmpColor = new THREE.Color();
 
   function gearSpinRamp(t) {
-    // S03 window 14.5..28.4s: ease 0 -> 1440 degrees (4 full revolutions, 12T gear => returns to phase)
+    // S03 window 14.5..28.4s: ease 0 -> 720 degrees (2 full revolutions, 12T gear => returns to phase).
+    // Kept strictly under the 15-degree half-tooth pitch (peak ~2.6 deg/frame) to avoid wagon-wheel strobing at 30 fps.
     const u = sstep(14.5, 28.4, t);
-    return u * u * (3 - 2 * u) * (1440 * Math.PI / 180);
+    return u * u * (3 - 2 * u) * (720 * Math.PI / 180);
   }
   function loopSway(t) {
     // periods 33 s and 11 s — both divide 99 s => frame0 == frameLast
@@ -784,8 +785,8 @@ export async function createPlanthopperGearsWorldV7(renderer) {
       if (gear12Mat.uniforms.uRimStrength) gear12Mat.uniforms.uRimStrength.value = 0.45 + hookPulse * 0.25;
 
       const spin = gearSpinRamp(t);
-      twinA.rotation.z = spin * 1.9 + loopSway(t);
-      twinB.rotation.z = -spin * 1.9 * (12 / 12) + Math.PI / 12 + loopSway(t) * 0.7; // +15° half-tooth mesh phase
+      twinA.rotation.z = spin * 1.3 + loopSway(t);
+      twinB.rotation.z = -spin * 1.3 + Math.PI / 12 + loopSway(t) * 0.7; // +15° half-tooth mesh phase
       twinMatA.uniforms.uEmissive.value.set(0.26 + flash03 * 0.30, 0.15 + flash03 * 0.17, 0.03 + flash03 * 0.05);
       twinMatB.uniforms.uEmissive.value.set(0.22 + flash03 * 0.30, 0.13 + flash03 * 0.17, 0.025 + flash03 * 0.05);
       // flash glint quad + shockwave ring
