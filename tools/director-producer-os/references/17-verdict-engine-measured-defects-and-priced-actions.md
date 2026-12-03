@@ -199,3 +199,22 @@ Same class of bug, two more instances found the same day:
   "fixed, no longer clipping" render came back as uniformly white slabs (the white was the uniform
   `emissive` colour, not the picture). A lightbox needs the still in `emissiveMap`; the `map` is then
   redundant except for grazing light. Check the *channel*, not just the intensity.
+
+## The 10 s showcase, shipped and measured
+
+`exports/verdict-wall/The-Verdict-Engine-V1.mp4` — 300 fr @ 30 fps, 1080×1920, h264 High yuv420p(tv,
+bt709) + AAC-LC 48 k, +faststart, 8,074,216 B. `verify_imax_mp4` on the delivered file:
+
+| gate | value | ceiling/floor |
+|---|---|---|
+| `decoded_frames` | 300 | exactly 300 |
+| `min_luma` | 9.90 | > 8.0 |
+| `aba_spikes` | 0 | 0 |
+| `loop_mae` | 0.515 | ≤ 6.0 |
+| `lufs` / `true_peak_dbfs` | −15.1 / −2.8 | −14 nominal / ≤ −1 |
+
+`tools/loop_seek.py` on the same file: `verdict "invisible: under the ~2.0 threshold, ship it"`,
+`gain_vs_current 0.0` (frame 299 is already the best possible tail; frame 1 would buy 0.2645 → not worth
+a cut), `midpoint_mae 37.35` — i.e. the seam is 76× quieter than a random frame pair, which is the number
+that proves the loop is engineered rather than merely dark. Per-frame `clip_ratio` on decoded frames at
+45/120/195/252/288: **0.0000 %** on all five.
