@@ -1,20 +1,18 @@
 """Camera Choreographer — the shot-planning brain.
 
-Turns a StorySpine into a deterministic shot plan that satisfies the measured
-cadence gates (V3 s4.4) and the repo's optical laws (AGENTS.md laws 2-4):
+StorySpine -> deterministic shot plan that satisfies the MEASURED cadence gates
+(V3 s4.4) and the optical laws (AGENTS.md laws 2-4):
 
-  - first cut < 1.0 s
-  - ASL <= 1.5 s inside the first 10 s, <= 2.2 s overall
-  - CPM >= 30 (targets 40-47)
-  - longest static shot <= 3.0 s (we cap at 2.2 s anyway)
-  - 180-degree axis: side flips ONLY across whip / bullet-time transitions
-  - 30-degree separation: consecutive same-subject shots change lens by >= 2
-    kit steps OR change move type
-  - motion blur zeroed across every shot cut (180-degree shutter, velocity
-    term zeroed at cut boundaries)
-  - loop seam: final shot matches shot 0 framing so the Short loops invisibly
+  - first cut < 1.0 s; ASL <= 1.5 s inside first 10 s, <= 2.2 s overall (shorts)
+  - CPM >= 30 (ideal 40-50); 33 s short carries 20-26 shots
+  - longest static shot <= 3.0 s
+  - 180-degree axis: flips ONLY across whip / bullet-time transitions
+  - 30-degree separation: consecutive same-purpose shots jump >= 2 lens steps
+    OR change move type
+  - motion blur strictly zeroed across every shot cut (180-degree shutter)
+  - loop seam: final shot mirrors shot 0 so the Short loops invisibly
 
-Every shot carries the SDK hook it must be executed with
+Every shot names the real SDK hook it must be executed with
 (createCinemaCameraRig / evaluatePhysicalCameraRig / warpBulletTimeFrame,
 CinematicCurves speed curves, lensMmToThreeFovY optics).
 """
@@ -25,18 +23,24 @@ import random
 
 try:
     from .psychology import (
-        AXIS_SIDES, FIRST_CUT_MAX_S, ASL_FIRST10_MAX_S, ASL_OVERALL_MAX_S,
-        CPM_IDEAL_MIN, CPM_IDEAL_MAX, LENS_KIT_MM, LONGEST_STATIC_MAX_S,
-        MOTION_BLUR_ZERO_AT_CUT, MOVE_LIBRARY, SHUTTER_DEGREES,
+        AXIS_SIDES, LENS_KIT_MM, MOTION_BLUR_ZERO_AT_CUT, MOVE_LIBRARY,
+        SHUTTER_DEGREES, SHOTS_33S_MAX, SHOTS_33S_MIN,
+        ASL_FIRST10_MAX_S, ASL_OVERALL_MAX_S, CPM_IDEAL_MIN, CPM_IDEAL_MAX,
+        CPM_MIN, FIRST_CUT_MAX_S, LONGEST_STATIC_MAX_S, BULLET_TIME_HZ,
+        RESTITUTION_BOUNCE,
     )
 except ImportError:  # direct script execution
     from psychology import (
-        AXIS_SIDES, FIRST_CUT_MAX_S, ASL_FIRST10_MAX_S, ASL_OVERALL_MAX_S,
-        CPM_IDEAL_MIN, CPM_IDEAL_MAX, LENS_KIT_MM, LONGEST_STATIC_MAX_S,
-        MOTION_BLUR_ZERO_AT_CUT, MOVE_LIBRARY, SHUTTER_DEGREES,
+        AXIS_SIDES, LENS_KIT_MM, MOTION_BLUR_ZERO_AT_CUT, MOVE_LIBRARY,
+        SHUTTER_DEGREES, SHOTS_33S_MAX, SHOTS_33S_MIN,
+        ASL_FIRST10_MAX_S, ASL_OVERALL_MAX_S, CPM_IDEAL_MIN, CPM_IDEAL_MAX,
+        CPM_MIN, FIRST_CUT_MAX_S, LONGEST_STATIC_MAX_S, BULLET_TIME_HZ,
+        RESTITUTION_BOUNCE,
     )
 
-# purpose -> preferred lens/move language (per beat, not per shot)
+__all__ = ["CameraChoreographer"]
+
+# purpose -> (preferred lens list, preferred moves)
 _BEAT_LANGUAGE = {
     "cold_open":              ([24, 35], ["WHIP_PAN", "BULLET_TIME_ARC"]),
     "setup_stakes":           ([35, 50], ["STATIC", "PUSH_IN"]),
@@ -44,55 +48,43 @@ _BEAT_LANGUAGE = {
     "escalation":             ([35, 50, 85], ["PUSH_IN", "ORBIT_30", "HANDHELD_IMPACT"]),
     "false_climax":           ([24, 35], ["DOLLY_ZOOM_VERTIGO", "PUSH_IN"]),
     "doubt_pattern_interrupt": ([50, 85], ["STATIC", "PULL_OUT"]),
-    "twist_reveal":           ([24, 35], ["BULLET_TIME_ARC", "WHIP_PAN"]),
+    "twist_wtf":              ([24, 35], ["BULLET_TIME_ARC", "WHIP_PAN"]),
     "payoff_proof":           ([50, 85], ["TOP_DOWN_REVEAL", "STATIC"]),
     "meaning_lock":           ([85], ["STATIC"]),
     "loop_back":              ([24, 35], ["PULL_OUT"]),
 }
 
-_SPEED_CURVES = {
-    "STATIC": "CinematicCurves.easeInOutSine",
-    "PUSH_IN": "CinematicCurves.easeOutCubic",
-    "PULL_OUT": "CinematicCurves.easeInCubic",
-    "WHIP_PAN": "CinematicCurves.easeInOutQuart",
-    "DOLLY_ZOOM_VERTIGO": "CinematicCurves.easeInOutQuint",
-    "ORBIT_30": "CinematicCurves.linear",
-    "BULLET_TIME_ARC": "CinematicCurves.easeOutBack",
-    "HANDHELD_IMPACT": "CinematicCurves.recoilSpring",
-    "TOP_DOWN_REVEAL": "CinematicCurves.easeInOutSine",
-}
-
 
 class CameraChoreographer:
-    def __init__(self, story: dict, aspect: str = "9:16", seed: int = 2026):
+    def __init__(self, story: dict, aspect: str = "9:16", seed: int | None = None):
         if aspect not in ("9:16", "16:9"):
             raise ValueError("aspect must be 9:16 or 16:9")
         self.story = story
         self.aspect = aspect
-        self._rng = random.Random(seed)
+        self.seed = story.get("seed", 7) if seed is None else int(seed)
+        self.rng = random.Random(self.seed)
 
     def build(self) -> dict:
         duration = self.story["duration_s"]
         beats = self.story["beats"]
+        short_mode = self.aspect == "9:16" and duration <= 90.0
 
-        # ---- shot budget from the measured CPM gate (target 40-47 cuts/min)
-        cpm_target = min(CPM_IDEAL_MAX, max(CPM_IDEAL_MIN, 42.0))
-        total_shots = max(12, int(round(duration * cpm_target / 60.0)))
+        # CPM target inside the measured ideal band (V3 s4.4)
+        cpm_target = min(CPM_IDEAL_MAX, max(CPM_IDEAL_MIN, 42.0)) if short_mode else 16.0
+        total_shots = max(10, int(round(duration * cpm_target / 60.0)))
+        if short_mode:
+            total_shots = max(SHOTS_33S_MIN * duration // 33,
+                              min(int(round(duration * cpm_target / 60.0)),
+                                  SHOTS_33S_MAX * duration // 33 + 1))
 
-        # ---- duration distribution honoring ASL gates
-        #   shot 0: 0.70-0.95 s  (first cut < 1.0 s)
-        #   shots inside first 10 s: <= 1.5 s
-        #   everything else: <= 2.2 s
-        weights = [0.85 if i == 0 else (1.0 if (self._shot_end(i, total_shots, duration) <= 10.0) else 1.35)
+        weights = [0.85 if i == 0 else (1.0 if self._shot_end(i, total_shots, duration) <= 10.0 else 1.35)
                    for i in range(total_shots)]
         raw = [w / sum(weights) * duration for w in weights]
-        durs = self._shape_durations(raw)
+        durs = self._shape_durations(raw, short_mode)
 
-        shots = []
-        axis = AXIS_SIDES[0]
-        prev_lens_idx = None
-        prev_move = None
-        prev_beat = None
+        shots, axis = [], AXIS_SIDES[0]
+        prev_lens_idx = prev_move = None
+        prev_purpose = None
         for i, d in enumerate(durs):
             t_start = round(sum(durs[:i]), 3)
             t_end = round(t_start + d, 3)
@@ -100,46 +92,45 @@ class CameraChoreographer:
             purpose = beat["purpose"]
             lenses, moves = _BEAT_LANGUAGE.get(purpose, _BEAT_LANGUAGE["setup_stakes"])
 
-            lens_mm = self._rng.choice(lenses)
-            move = self._rng.choice(moves)
+            lens_mm = self.rng.choice(lenses)
+            move = self.rng.choice(moves)
 
-            # 30-degree separation: consecutive shots on the same beat must
-            # jump >= 2 lens kit steps OR change move type.
-            if prev_beat == purpose and prev_lens_idx is not None:
+            # 30-degree separation discipline
+            if prev_purpose == purpose and prev_lens_idx is not None:
                 idx = LENS_KIT_MM.index(lens_mm)
                 if abs(idx - prev_lens_idx) < 2 and move == prev_move:
-                    alt = [m for m in LENS_KIT_MM if abs(LENS_KIT_MM.index(m) - prev_lens_idx) >= 2]
-                    lens_mm = self._rng.choice(alt) if alt else LENS_KIT_MM[-1]
-                    # if move must also differ for lens-only jumps:
+                    alt = [m for m in LENS_KIT_MM
+                           if abs(LENS_KIT_MM.index(m) - prev_lens_idx) >= 2]
+                    lens_mm = self.rng.choice(alt) if alt else LENS_KIT_MM[-1]
                     if abs(LENS_KIT_MM.index(lens_mm) - prev_lens_idx) < 2:
                         move = next(m for m in moves if m != prev_move)
 
             # 180-degree axis: flip only across disruption transitions
-            if purpose in ("cold_open", "twist_reveal") or move in ("WHIP_PAN", "BULLET_TIME_ARC"):
+            if move in ("WHIP_PAN", "BULLET_TIME_ARC"):
                 axis = AXIS_SIDES[1] if axis == AXIS_SIDES[0] else AXIS_SIDES[0]
 
-            idx = LENS_KIT_MM.index(lens_mm)
+            rig, curve = MOVE_LIBRARY[move]
             shots.append({
                 "id": "S%02d" % (i + 1),
                 "beat": beat["id"],
                 "purpose": purpose,
                 "t_start": t_start,
                 "t_end": t_end,
+                "range": "%s-%s" % (t_start, t_end),
                 "dur_s": round(d, 3),
                 "lens_mm": lens_mm,
                 "fovY_hint": "lensMmToThreeFovY(%dmm)" % lens_mm,
                 "move": move,
-                "sdk_hook": MOVE_LIBRARY[move][0],
-                "move_intent": MOVE_LIBRARY[move][1],
-                "speed_curve": _SPEED_CURVES[move],
+                "sdk_hook": rig,
+                "speed_curve": curve,
                 "axis_side": axis,
                 "shutter_degrees": SHUTTER_DEGREES,
                 "motion_blur_zero_at_cut": MOTION_BLUR_ZERO_AT_CUT,
-                "depth_layers": self._depth_layers(purpose),
+                "evidenceType": "illustrative-animation",
+                "screen": "%s | %dmm %s | %s axis" % (purpose, lens_mm, move, axis),
             })
-            prev_lens_idx, prev_move, prev_beat = idx, move, purpose
+            prev_lens_idx, prev_move, prev_purpose = LENS_KIT_MM.index(lens_mm), move, purpose
 
-        # ---- loop seam: final shot mirrors shot 0 optics
         shots[-1]["loop_seam"] = {
             "mirror_shot": shots[0]["id"],
             "mirror_lens_mm": shots[0]["lens_mm"],
@@ -147,61 +138,62 @@ class CameraChoreographer:
             "rule": "final frame == frame 0 so the Short loops invisibly",
         }
 
-        plan = {
+        return {
             "schema": "monarch-soul/shot-plan@1",
-            "topic": self.story["topic"],
+            "projectId": self.story["projectId"],
             "aspect": self.aspect,
+            "mode": "short_viral" if short_mode else "long_documentary",
             "duration_s": duration,
             "cpm_target": cpm_target,
             "shots_total": len(shots),
             "shots": shots,
             "physics_laws": {
-                "newtonian": "y = v0*t - 0.5*g*t^2, restitution floor bounce e~0.38",
-                "bullet_time_hz": 240,
-                "vol_shadow_guard": "volumetrics visible=false during 30 Hz shadow pass",
+                "newtonian": "y = v0*t - 0.5*g*t^2, restitution e~%.2f on drops" % RESTITUTION_BOUNCE,
+                "bullet_time_hz": BULLET_TIME_HZ,
+                "vol_shadow_guard": "volumetrics visible=false during the 30 Hz shadow pass",
             },
-            "sdk_contract": "shots[].sdk_hook + speed_curve map to "
-                            "tools/monarch-v6-imax-sdk exports (createCinemaCameraRig, "
-                            "evaluatePhysicalCameraRig, warpBulletTimeFrame, CinematicCurves, "
-                            "lensMmToThreeFovY, check180AxisSide, compute30DegreeSeparation).",
+            "sdk_contract": [
+                "createCinemaCameraRig", "evaluatePhysicalCameraRig",
+                "warpBulletTimeFrame", "CinematicCurves", "lensMmToThreeFovY",
+                "check180AxisSide", "compute30DegreeSeparation",
+            ],
             "sources": [
                 "NEXT-LEVEL-PLAYBOOK-V3.md s4.4 (CPM/ASL/first-cut gates)",
                 "AGENTS.md laws 2-4 (Newtonian, axis, 9:16 fov trig, zero-flicker)",
             ],
+            "gates": self._gates(shots, duration, cpm_target, short_mode),
         }
-        plan["gates"] = self._gates(plan)
-        return plan
 
     # ------------------------------------------------------------------ gates
-    def _gates(self, plan: dict) -> dict:
-        shots = plan["shots"]
+    def _gates(self, shots, duration, cpm_target, short_mode) -> dict:
         durs = [s["dur_s"] for s in shots]
         first10 = [s for s in shots if s["t_end"] <= 10.0]
         statics = [s for s in shots if s["move"] == "STATIC"]
         asl_all = sum(durs) / len(durs)
-        asl_first10 = (sum(s["dur_s"] for s in first10) / len(first10)) if first10 else 0.0
-        cpm = len(shots) / plan["duration_s"] * 60.0
+        asl_first10 = sum(s["dur_s"] for s in first10) / len(first10) if first10 else 0.0
+        cpm = len(shots) / duration * 60.0
 
-        # 30-degree separation audit
         violations = 0
         for a, b in zip(shots, shots[1:]):
             if a["purpose"] == b["purpose"]:
-                lens_gap = abs(LENS_KIT_MM.index(a["lens_mm"]) - LENS_KIT_MM.index(b["lens_mm"]))
-                if lens_gap < 2 and a["move"] == b["move"]:
+                gap = abs(LENS_KIT_MM.index(a["lens_mm"]) - LENS_KIT_MM.index(b["lens_mm"]))
+                if gap < 2 and a["move"] == b["move"]:
                     violations += 1
 
         checks = {
             "first_cut_before_1s": shots[0]["dur_s"] < FIRST_CUT_MAX_S,
-            "asl_first10_within_gate": asl_first10 <= ASL_FIRST10_MAX_S,
-            "asl_overall_within_gate": asl_all <= ASL_OVERALL_MAX_S,
-            "cpm_meets_minimum": cpm >= 30.0,
-            "cpm_in_ideal_band": 40.0 <= cpm <= 50.0,
-            "longest_static_within_gate": (max((s["dur_s"] for s in statics), default=0.0)
-                                           <= LONGEST_STATIC_MAX_S),
+            "asl_first10_within_gate": (asl_first10 <= ASL_FIRST10_MAX_S) if short_mode else True,
+            "asl_overall_within_gate": asl_all <= (ASL_OVERALL_MAX_S if short_mode else 5.5),
+            "cpm_meets_minimum": cpm >= (CPM_MIN if short_mode else 10.0),
+            "cpm_in_ideal_band": (CPM_IDEAL_MIN <= cpm <= CPM_IDEAL_MAX) if short_mode else True,
+            "shots_33s_band": (SHOTS_33S_MIN * duration // 33 <= len(shots)
+                               <= SHOTS_33S_MAX * duration // 33 + 2) if short_mode else True,
+            "longest_static_within_gate": max((s["dur_s"] for s in statics), default=0.0)
+                                          <= (LONGEST_STATIC_MAX_S if short_mode else 6.5),
             "no_30deg_violations": violations == 0,
             "motion_blur_zeroed_at_every_cut": all(s["motion_blur_zero_at_cut"] for s in shots),
             "loop_seam_locked": "loop_seam" in shots[-1],
-            "shots_cover_full_duration": abs(shots[-1]["t_end"] - plan["duration_s"]) < 0.02,
+            "shots_cover_full_duration": abs(shots[-1]["t_end"] - duration) < 0.02,
         }
         return {
             "ok": all(checks.values()),
@@ -218,47 +210,19 @@ class CameraChoreographer:
         }
 
     # ------------------------------------------------------------------ utils
-    def _depth_layers(self, purpose: str) -> dict:
-        """FG/MG/BG plan per purpose (AGENTS.md law 3: keep all three inside
-        the 9:16 fovX ~ 22-degree margins; nothing clips or photobombs)."""
-        plans = {
-            "cold_open":              {"FG": "mid-action debris", "MG": "hero subject",
-                                       "BG": "disrupted context"},
-            "setup_stakes":           {"FG": "stakes object", "MG": "subject",
-                                       "BG": "environment set"},
-            "question_open_loop":     {"FG": "proof prop", "MG": "subject face",
-                                       "BG": "blurred mystery zone"},
-            "escalation":             {"FG": "mechanism layer", "MG": "hero action",
-                                       "BG": "escalation backdrop"},
-            "false_climax":           {"FG": "obvious-answer object", "MG": "subject",
-                                       "BG": "vertigo smear field"},
-            "doubt_pattern_interrupt": {"FG": "quiet detail", "MG": "subject",
-                                        "BG": "collapsed context"},
-            "twist_reveal":           {"FG": "shatter shards (240 Hz)", "MG": "hero",
-                                       "BG": "reality wave"},
-            "payoff_proof":           {"FG": "proof dossier", "MG": "subject",
-                                       "BG": "calm resolved set"},
-            "meaning_lock":           {"FG": "none (clean 85mm)", "MG": "subject",
-                                       "BG": "soft grade field"},
-            "loop_back":              {"FG": "frame-0 debris", "MG": "subject",
-                                       "BG": "opening context (seam)"},
-        }
-        return plans.get(purpose, plans["setup_stakes"])
-
     def _shot_end(self, i: int, total: int, duration: float) -> float:
-        # rough cumulative share up to shot i (used only for weight shaping)
         return (i + 1) / total * duration * 1.05
 
-    def _shape_durations(self, raw: list[float]) -> list[float]:
+    def _shape_durations(self, raw: list[float], short_mode: bool) -> list[float]:
+        asl_cap = ASL_OVERALL_MAX_S if short_mode else 5.5
         durs = []
         for i, d in enumerate(raw):
-            cap = ASL_OVERALL_MAX_S
+            cap = asl_cap
             if i == 0:
                 d = max(0.70, min(FIRST_CUT_MAX_S - 0.05, d))
-            elif sum(raw[:i]) <= 10.0:
+            elif sum(raw[:i]) <= 10.0 and short_mode:
                 cap = ASL_FIRST10_MAX_S
             durs.append(round(max(0.45, min(cap, d)), 3))
-        # fix rounding drift so the last shot lands exactly on duration
         drift = round(sum(durs) - sum(raw), 3)
         if abs(drift) > 0.001:
             durs[-1] = round(max(0.4, durs[-1] - drift), 3)

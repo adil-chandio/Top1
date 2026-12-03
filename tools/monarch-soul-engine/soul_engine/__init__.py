@@ -1,35 +1,24 @@
-"""Monarch Soul Engine — executable autonomous director brain for Top1.
+"""Monarch Soul Engine — the executable autonomous director brain.
 
-The "soul" layer of the Monarch OS Director: turns ANY topic + duration into a
-deterministic, gate-checked production package (story spine + sound-design cue
-sheet + camera choreography) that downstream tools consume directly:
+Topic in -> gated production package out:
+  StorySpine (retention architecture) -> SoundDesigner (cue sheet) ->
+  CameraChoreographer (shot plan) -> director.produce (package + contracts)
 
-  - story beats      -> tools/director-producer-os (Gate 0.5, director-plan.json)
-  - sound cues       -> tools/monarch-v6-imax-sdk/python/audio_*.py synth names
-  - camera shots     -> tools/monarch-v6-imax-sdk (CinematicCurves, optics, rig)
-
-Zero third-party dependencies: stdlib only, deterministic under a fixed seed,
-every emitted number carries its source. Honesty law applies: this engine PLANS,
-it never claims a render happened.
+Zero third-party dependencies. Deterministic under seed. Honest: plans only.
 """
 
 __version__ = "1.0.0"
 
 try:
-    from .story_spine import StorySpine
+    from .story_spine import StorySpine, topic_seed
     from .sound_designer import SoundDesigner
     from .camera_choreographer import CameraChoreographer
-    from .director import produce
-except ImportError:  # direct script execution from the package folder
-    from story_spine import StorySpine
+    from .director import produce, export_story, export_shot_plan
+except ImportError:  # direct script execution
+    from story_spine import StorySpine, topic_seed
     from sound_designer import SoundDesigner
     from camera_choreographer import CameraChoreographer
-    from director import produce
+    from director import produce, export_story, export_shot_plan
 
-__all__ = [
-    "StorySpine",
-    "SoundDesigner",
-    "CameraChoreographer",
-    "produce",
-    "__version__",
-]
+__all__ = ["StorySpine", "topic_seed", "SoundDesigner", "CameraChoreographer",
+           "produce", "export_story", "export_shot_plan", "__version__"]
