@@ -17,9 +17,11 @@ Writes to `.cache/monarch-soul/<slug>-<seed>/`:
 
 | File | Contents |
 | --- | --- |
-| `monarch-soul-mix.wav` | 48 kHz stereo master, `-14.2 LUFS` target, `<= -1.0 dBTP` guard |
-| `monarch-soul-package.json` | beats + camera plan + full SFX cue sheet + master stats |
+| `monarch-soul-mix.wav` | 48 kHz stereo Node draft/reference master, `-14.2 LUFS` target, `<= -1.0 dBTP` guard |
+| `monarch-soul-package.json` | beats + camera plan + full SFX cue sheet + cue defaults + master stats + BODY seams |
 | `monarch-soul-report.md` | human-readable production report |
+| `monarch-body-mix.wav` | **with `--body`**: the same cue sheet re-rendered on the BODY Python eargasm kernels, mastered by `build_and_verify_eargasm_master` |
+| `monarch-body-render.json` | **with `--body`**: kernel usage + measured integrated LUFS / true peak / RMS / vacuum / hiss-floor |
 
 Same inputs → byte-identical outputs (determinism is enforced by tests). Different
 seeds → fully different packages (anti-clone).
@@ -32,7 +34,11 @@ seeds → fully different packages (anti-clone).
 | `retention-engine.mjs` | Beat planner: `<= 1.8 s` cold-open break, `<= 2.5 s` escalation cadence, open loop, `0.18 s` vacuum before payoff, retention-curve simulation + 0-100 score + diagnostics. |
 | `camera-engine.mjs` | Movement vocabulary with anti-repetition rotation, `easeOutBack` (0.24 spring overshoot), `snapGlide`, whip-pan only on interrupts, static-held freeze through the vacuum, single dolly-zoom for the paradox beat, focal map for `lensMmToThreeFovY`. |
 | `sound-designer.mjs` | The missing brain: composes the full cue sheet from the beat timeline automatically — hook stinger + sub-drop, whoosh on every cut, micro-dopamine ticks on the 1.0 s grid, riser into the payoff, braam + impact + shatter at the reveal, ambience beds per style. |
-| `monarch.mjs` | Conductor + CLI. Runs the whole chain and writes the package. Throws loudly if any doctrine gate fails. |
+| `monarch.mjs` | Conductor + CLI. Runs the whole chain and writes the package. `--body` also renders the cue sheet on the BODY kernels. Throws loudly if any doctrine gate fails. |
+| `body-kernel-map.json` | Single source of truth: all 25 cue types -> BODY Python kernel + bus, plus the silence/ducking/mastering seams. |
+| `body_renderer.py` | Heavy-DSP renderer: places mapped kernels on the 48 kHz timeline, honors pan/width/distance, carves the vacuum, masters via `build_and_verify_eargasm_master`, then independently measures LUFS/true peak. |
+| `body-render.mjs` | Zero-dependency Node bridge + CLI for the Python renderer. Never fabricates success: missing runtime or failed targets throw with real stderr. |
+| `bootstrap_body_runtime.sh` | Installs numpy/scipy/soundfile/imageio-ffmpeg into `/tmp/py` (workspace stays lean). |
 
 ## Doctrine encoded (from `tools/director-producer-os/references/10` + `11`)
 
@@ -48,7 +54,15 @@ seeds → fully different packages (anti-clone).
 The package JSON is designed to feed the existing pipeline without rework:
 
 - `camera.shots[].focalMm` → `lensMmToThreeFovY` (`tools/monarch-v6-imax-sdk/core/director_optics_sdk.js`)
-- `sound.cues[]` → the Python kernels (`audio_eargasm_v7.py`, `audio_singularity_v14.py`) can re-render any cue type with heavier DSP; type names map directly:
+- `sound.cues[]` → the Python kernels (`audio_eargasm_v7.py`, `audio_singularity_v14.py`) re-render every cue type with heavier DSP via `tools/soul/body-kernel-map.json`. Run it with:
+
+  ```sh
+  node tools/soul/monarch.mjs "<topic>" --duration 30 --style mechanical --seed 42 --body
+  # or, on an existing package:
+  node tools/soul/body-render.mjs .cache/monarch-soul/<slug>-<seed>/monarch-soul-package.json
+  ```
+
+  Type names map directly:
 
   | Node cue | Python kernel family |
   | --- | --- |
@@ -59,9 +73,19 @@ The package JSON is designed to feed the existing pipeline without rework:
   | `heartbeat` | `neural_heartbeat_thump` |
   | `snap` | `tactile_paper_dossier_snap` |
   | `riser` | `shepard_riser` |
-  | `silence` | `synth_shepard_suction_into_vacuum` (window) |
+  | `silence` | `apply_vacuum_window` (Villeneuve window) |
   | ducking | `lookahead_sidechain_duck` |
   | mastering | `build_and_verify_eargasm_master` |
+
+  The BODY printmaster runs first (`build_and_verify_eargasm_master`), then a
+  dynamic delivery pass (`loudnorm I=-14.2 TP=-1.2`) lands integrated loudness on
+  target while keeping true peak under the `-1.0 dBTP` law; the vacuum is
+  re-verified as digital silence on the final file.
+
+  `shepard_riser` and `lookahead_sidechain_duck` are real kernels in
+  `audio_eargasm_v7.py` (the names were documented before the functions existed;
+the SOUL-BODY integration made them real). The full 25-type mapping lives in
+  `body-kernel-map.json` and is enforced by `test/soul-body-integration.test.js`.
 
 - Next step after a package: author `projects/<slug>/director-plan.json` and run
   `python3 tools/director-producer-os/validators/director_linter.py` (Gate 0.5).
@@ -69,6 +93,17 @@ The package JSON is designed to feed the existing pipeline without rework:
 ## Honest scope
 
 This is a **sound-design, retention and camera conductor** — it produces the
-audio master and the production plan. It does not render video by itself; the
-Three.js compositors and render harnesses remain the BODY's job. All statuses in
-the report are real measurements from the rendered WAV, never fabricated.
+audio master (Node draft + BODY-kernel render) and the production plan. It does
+not render video by itself; the Three.js compositors and render harnesses remain
+the BODY's job. All statuses in the report are real measurements from the
+rendered WAV, never fabricated.
+
+## Tests
+
+```sh
+node --test test/soul.test.js test/soul-body-integration.test.js
+```
+
+55 tests: 49 SOUL engine/conductor tests (including the gapless-resolution
+regression) + 6 BODY integration tests (mapping coverage, kernel existence,
+byte-deterministic 48 kHz render, LUFS/true-peak targets, bad-cue rejection).

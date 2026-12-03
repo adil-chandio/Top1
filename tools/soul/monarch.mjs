@@ -24,7 +24,8 @@ import { join, resolve } from 'node:path';
 import { planRetention } from './retention-engine.mjs';
 import { buildCameraPlan, validateCameraPlan } from './camera-engine.mjs';
 import { designSound, STYLE_NAMES } from './sound-designer.mjs';
-import { mixProject, writeWav } from './sfx-engine.mjs';
+import { CUE_LIBRARY, mixProject, writeWav } from './sfx-engine.mjs';
+import { renderBody } from './body-render.mjs';
 
 function parseArgs(argv) {
   const args = { _: [] };
@@ -36,6 +37,7 @@ function parseArgs(argv) {
     else if (a === '--out') args.out = argv[++i];
     else if (a === '--rate') args.rate = Number(argv[++i]);
     else if (a === '--no-music') args.noMusic = true;
+    else if (a === '--body') args.body = true;
     else if (a === '--help' || a === '-h') args.help = true;
     else args._.push(a);
   }
@@ -97,6 +99,7 @@ export function orchestrate({ topic, durationSec = 30, style = 'tension', seed =
       cueCount: sound.cueCount,
       counts: sound.counts,
       librarySize: sound.librarySize,
+      cueDefaults: CUE_LIBRARY,
       diagnostics: sound.diagnostics,
       cues: sound.cues,
     },
@@ -105,6 +108,11 @@ export function orchestrate({ topic, durationSec = 30, style = 'tension', seed =
       renderManifest: 'tools/monarch-v6-imax-sdk/cli/render_imax_ws.mjs',
       cameraOptics: 'tools/monarch-v6-imax-sdk/core/director_optics_sdk.js#lensMmToThreeFovY',
       heavyDspEngine: 'tools/monarch-v6-imax-sdk/python/audio_eargasm_v7.py',
+      bodyRenderer: 'tools/soul/body_renderer.py',
+      bodyRenderCli: 'tools/soul/body-render.mjs',
+      cueKernelMap: 'tools/soul/body-kernel-map.json',
+      duckingSeam: 'tools/monarch-v6-imax-sdk/python/audio_eargasm_v7.py#lookahead_sidechain_duck',
+      masteringSeam: 'tools/monarch-v6-imax-sdk/python/audio_eargasm_v7.py#build_and_verify_eargasm_master',
       directorPlanNextStep: 'author projects/<slug>/director-plan.json and run tools/director-producer-os/validators/director_linter.py',
     },
   };
@@ -178,6 +186,7 @@ Options:
   --rate <hz>        sample rate (default 48000)
   --out <dir>        output directory (default .cache/monarch-soul)
   --no-music         skip the music bed (SFX-only master)
+  --body             also render the cue sheet on the BODY Python eargasm kernels
   -h, --help         this help
 `);
     return 0;
@@ -200,11 +209,18 @@ Options:
   writeFileSync(pkgPath, JSON.stringify(pkg, null, 2));
   writeFileSync(reportPath, report);
 
+  let bodyLine = '';
+  if (args.body) {
+    const bodyStats = renderBody({ packagePath: pkgPath, outDir: projectDir });
+    bodyLine = `\n  BODY master: ${bodyStats.wav} (LUFS ${bodyStats.measured.integratedLufs}, true peak ${bodyStats.measured.truePeakDb} dBTP, ${bodyStats.ok ? 'PASS' : 'FAIL'})`;
+    if (!bodyStats.ok) throw new Error('BODY master missed LUFS/true-peak targets — see monarch-body-render.json');
+  }
+
   process.stdout.write(`Monarch SOUL package ready: ${projectDir}
   retention score ${pkg.retention.score}/100 | ${pkg.sound.cueCount} cues | camera audit ${pkg.camera.audit.ok ? 'PASS' : 'FAIL'}
   wav: ${wavPath}
   package: ${pkgPath}
-  report: ${reportPath}
+  report: ${reportPath}${bodyLine}
 `);
   return 0;
 }

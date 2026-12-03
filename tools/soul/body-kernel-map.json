@@ -1,0 +1,41 @@
+{
+  "schema": "monarch-soul-body-kernel-map/v1",
+  "description": "SOUL cue type -> BODY Python DSP kernel seam. Single source of truth for tools/soul/body_renderer.py and test/soul-body-integration.test.js.",
+  "modules": {
+    "eargasm": "tools/monarch-v6-imax-sdk/python/audio_eargasm_v7.py",
+    "singularity": "tools/monarch-v6-imax-sdk/python/audio_singularity_v14.py",
+    "imax": "tools/monarch-v6-imax-sdk/python/audio_imax_dsp.py"
+  },
+  "cues": {
+    "impact-hard":   { "module": "eargasm",     "kernel": "synth_clean_sub_impact",          "bus": "impact", "rootHz": 41.2 },
+    "impact-soft":   { "module": "eargasm",     "kernel": "synth_clean_sub_impact",          "bus": "impact", "rootHz": 55.0, "gainScale": 0.75 },
+    "sub-drop":      { "module": "eargasm",     "kernel": "synth_clean_sub_impact",          "bus": "impact", "rootHz": 41.2 },
+    "whoosh":        { "module": "eargasm",     "kernel": "synth_strouhal_whoosh",           "bus": "foley",  "peakHz": 340.0 },
+    "riser":         { "module": "eargasm",     "kernel": "shepard_riser",                   "bus": "foley" },
+    "downlifter":    { "module": "singularity", "kernel": "reverse_suction_vacuum_drop",     "bus": "foley" },
+    "braam":         { "module": "singularity", "kernel": "cinematic_sub_braam_horn",        "bus": "impact", "f0Hz": 55.0, "drive": 2.4 },
+    "glass-shatter": { "module": "singularity", "kernel": "crystalline_shatter_burst",       "bus": "impact", "shards": 18 },
+    "glass-tick":    { "module": "singularity", "kernel": "crystalline_shatter_burst",       "bus": "foley",  "shards": 8 },
+    "tick":          { "module": "singularity", "kernel": "crisp_mechanical_ratchet_click",  "bus": "foley",  "clicks": 1, "metallic": 0.75 },
+    "click":         { "module": "singularity", "kernel": "crisp_mechanical_ratchet_click",  "bus": "foley",  "clicks": 1, "metallic": 0.25 },
+    "snap":          { "module": "singularity", "kernel": "tactile_paper_dossier_snap",      "bus": "foley" },
+    "splash":        { "module": "singularity", "kernel": "visceral_wet_squelch",            "bus": "foley",  "viscosity": 0.35 },
+    "bubble":        { "module": "singularity", "kernel": "visceral_wet_squelch",            "bus": "foley",  "viscosity": 0.85 },
+    "drip":          { "module": "singularity", "kernel": "visceral_wet_squelch",            "bus": "foley",  "viscosity": 0.55 },
+    "friction":      { "module": "eargasm",     "kernel": "synth_phisem_brush_and_grains",   "bus": "foley" },
+    "electric":      { "module": "singularity", "kernel": "metallic_blade_shing",            "bus": "foley",  "fRootHz": 2400.0 },
+    "servo":         { "module": "singularity", "kernel": "crisp_mechanical_ratchet_click",  "bus": "foley",  "clicks": 3, "spacing": 0.055, "metallic": 0.6 },
+    "heartbeat":     { "module": "singularity", "kernel": "neural_heartbeat_thump",          "bus": "foley" },
+    "tension-pulse": { "module": "eargasm",     "kernel": "synth_bowed_warm_cello_pad",      "bus": "foley",  "freqHz": 73.42 },
+    "shimmer":       { "module": "eargasm",     "kernel": "synth_marimba_bar",               "bus": "foley",  "freqHz": 1318.5 },
+    "sweep-up":      { "module": "singularity", "kernel": "hyper_speed_ramp_whoosh",         "bus": "foley",  "panStart": -0.75, "panEnd": 0.75 },
+    "sweep-down":    { "module": "singularity", "kernel": "hyper_speed_ramp_whoosh",         "bus": "foley",  "panStart": 0.75, "panEnd": -0.75 },
+    "boom-low":      { "module": "singularity", "kernel": "cinematic_sub_braam_horn",        "bus": "impact", "f0Hz": 41.2, "drive": 2.0 },
+    "stinger":       { "module": "singularity", "kernel": "cinematic_sub_braam_horn",        "bus": "impact", "f0Hz": 65.4, "drive": 2.8 }
+  },
+  "special": {
+    "silence":  { "module": "imax",    "kernel": "apply_vacuum_window" },
+    "ducking":  { "module": "eargasm", "kernel": "lookahead_sidechain_duck" },
+    "mastering":{ "module": "eargasm", "kernel": "build_and_verify_eargasm_master" }
+  }
+}
