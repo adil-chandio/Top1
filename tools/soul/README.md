@@ -90,6 +90,36 @@ the SOUL-BODY integration made them real). The full 25-type mapping lives in
 - Next step after a package: author `projects/<slug>/director-plan.json` and run
   `python3 tools/director-producer-os/validators/director_linter.py` (Gate 0.5).
 
+## Phase 2 — visual pipeline (camera plan -> real frames)
+
+```sh
+# Manifest only (fast, no browser):
+node tools/soul/visual-pipeline.mjs <project>/monarch-soul-package.json
+
+# Shot stills + QA contact sheet through the BODY renderer:
+node tools/soul/render-visual.mjs <project>/monarch-soul-package.json --mode preflight
+
+# Full frame render + BODY master mux -> MP4:
+node tools/soul/render-visual.mjs <project>/monarch-soul-package.json --mode full --width 540 --height 960
+```
+
+- `visual-pipeline.mjs` maps every `camera.shots[].focalMm` through
+  `lensMmToThreeFovY` (`integration.cameraOptics`), makes the shot timeline
+  frame-contiguous, and adds the `2.5 s` visual-upgrade grid + narrative beat
+  marks. It writes `monarch-render-manifest.json` and consumes
+  `integration.renderManifest` / `integration.visualPage`.
+- `visual/page.html` + `visual/soul-scene.js` are a deterministic Three.js
+  studio (parametric lofted metal + wood spoons, thermal rings, dust, volumetric
+  blade, shockwave, IMAX ACES optics, cadence HUD). Every frame is a pure
+  function of `(manifest, frame)`.
+- `render-visual.mjs` drives `tools/monarch-v6-imax-sdk/cli/render_imax_ws.mjs`
+  and writes `monarch-render-beats.json`, `monarch-visual-<mode>.json`, shot
+  PNGs + contact sheet (preflight) or `monarch-soul-visual.mp4` (full).
+
+Verified artifact (30 s, `mechanical`, seed 42): 13 shots, 900 frames, 25
+cadence marks; `monarch-soul-visual.mp4` = H.264 540x960 30 fps + AAC 48 kHz
+stereo, 30.0 s, post-AAC true peak `-2.9 dBTP`.
+
 ## Honest scope
 
 This is a **sound-design, retention and camera conductor** — it produces the
@@ -104,6 +134,8 @@ rendered WAV, never fabricated.
 node --test test/soul.test.js test/soul-body-integration.test.js
 ```
 
-55 tests: 49 SOUL engine/conductor tests (including the gapless-resolution
+61 tests: 49 SOUL engine/conductor tests (including the gapless-resolution
 regression) + 6 BODY integration tests (mapping coverage, kernel existence,
-byte-deterministic 48 kHz render, LUFS/true-peak targets, bad-cue rejection).
+byte-deterministic 48 kHz render, LUFS/true-peak targets, bad-cue rejection) +
+6 visual-pipeline tests (optics mapping, contiguous frames, cadence grid,
+camera doctrine, page protocol).

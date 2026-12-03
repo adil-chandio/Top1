@@ -19,3 +19,6 @@ __pycache__/
 
 # Consented voice samples never enter git
 /voice/
+
+# Generated visual-pipeline manifest (per-run, copied for the render page)
+tools/soul/visual/current-manifest.json
