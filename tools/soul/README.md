@@ -120,6 +120,25 @@ Verified artifact (30 s, `mechanical`, seed 42): 13 shots, 900 frames, 25
 cadence marks; `monarch-soul-visual.mp4` = H.264 540x960 30 fps + AAC 48 kHz
 stereo, 30.0 s, post-AAC true peak `-2.9 dBTP`.
 
+## Phase 3 — full autonomous director (topic -> final cut)
+
+```sh
+node tools/soul/director.mjs "Metal ka chamach zyada thanda kyun lagta hai?" \
+     --duration 12 --style mechanical --seed 42 --width 540 --height 960
+```
+
+`director.mjs` chains the whole studio with no human in the loop:
+retention beats -> automatic sound design -> camera plan -> Node draft ->
+BODY eargasm kernel master -> frame-accurate manifest -> Three.js render ->
+BODY-master mux -> `monarch-final-package.json` + `monarch-final-report.md`.
+Use `--no-render` for a fast plan/BODY pass or `--no-body` to keep the Node
+draft mix. Any gate failure throws with the real error.
+
+Verified end-to-end artifact (12 s, `mechanical`, seed 42, 540x960): retention
+76/100, 29 cues, 9 shots / 360 frames / 14 cadence marks, BODY master
+`-14.45 LUFS / -1.2 dBTP / -240 dBFS vacuum`, final MP4 H.264 + AAC 48 kHz,
+12.0 s, post-AAC `-14.80 LUFS / -2.96 dBTP`.
+
 ## Honest scope
 
 This is a **sound-design, retention and camera conductor** — it produces the
@@ -138,4 +157,5 @@ node --test test/soul.test.js test/soul-body-integration.test.js
 regression) + 6 BODY integration tests (mapping coverage, kernel existence,
 byte-deterministic 48 kHz render, LUFS/true-peak targets, bad-cue rejection) +
 6 visual-pipeline tests (optics mapping, contiguous frames, cadence grid,
-camera doctrine, page protocol).
+camera doctrine, page protocol) + 3 autonomous-director tests (full chain,
+deterministic final package, loud rejection). Total: 64 tests.

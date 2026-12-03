@@ -114,6 +114,7 @@ export function orchestrate({ topic, durationSec = 30, style = 'tension', seed =
       visualPipeline: 'tools/soul/visual-pipeline.mjs',
       visualPage: '/tools/soul/visual/page.html',
       visualRenderCli: 'tools/soul/render-visual.mjs',
+      directorCli: 'tools/soul/director.mjs',
       duckingSeam: 'tools/monarch-v6-imax-sdk/python/audio_eargasm_v7.py#lookahead_sidechain_duck',
       masteringSeam: 'tools/monarch-v6-imax-sdk/python/audio_eargasm_v7.py#build_and_verify_eargasm_master',
       directorPlanNextStep: 'author projects/<slug>/director-plan.json and run tools/director-producer-os/validators/director_linter.py',

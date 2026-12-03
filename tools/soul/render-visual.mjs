@@ -13,6 +13,7 @@
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   CURRENT_MANIFEST,
   RENDER_HARNESS,
@@ -48,6 +49,8 @@ export function renderVisual({ packagePath, mode = 'preflight', outDir, fps = 30
   // The page always reads this fixed path; the per-project manifest stays in out/.
   copyFileSync(manifestPath, CURRENT_MANIFEST);
 
+  const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+
   const beats = manifest.shots.map((s) => ({
     f: Math.min(manifest.frameCount - 1, Math.round((s.frameStart + s.frameEnd) / 2)),
     label: `${String(s.index + 1).padStart(2, '0')}_${s.role}_${s.move}`,
@@ -76,7 +79,7 @@ export function renderVisual({ packagePath, mode = 'preflight', outDir, fps = 30
   const audioPath = audio ? resolve(audio) : (existsSync(bodyWav) ? bodyWav : draftWav);
   if (mode === 'full' && existsSync(audioPath)) args.push('--audio', audioPath);
 
-  const r = spawnSync(process.execPath, args, { stdio: 'inherit', cwd: process.cwd() });
+  const r = spawnSync(process.execPath, args, { stdio: 'inherit', cwd: REPO_ROOT });
   if (r.status !== 0) throw new Error(`visual render failed (exit ${r.status})`);
 
   const result = {
