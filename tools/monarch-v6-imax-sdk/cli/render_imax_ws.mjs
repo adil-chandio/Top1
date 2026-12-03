@@ -66,6 +66,7 @@ function parseArgs(argv) {
     readyFlag: '__IMAX_READY__',
     beatsJson: '',
     crf: '16',
+    fps: 30,
   };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
@@ -86,6 +87,7 @@ function parseArgs(argv) {
     else if (a === '--ready-flag') opts.readyFlag = argv[++i];
     else if (a === '--beats') opts.beatsJson = argv[++i];
     else if (a === '--crf') opts.crf = String(argv[++i]);
+    else if (a === '--fps') opts.fps = Number(argv[++i]);
   }
   if (!opts.page) throw new Error('Missing required --page /tools/.../page.html');
   return opts;
@@ -176,13 +178,13 @@ function startRawWSServer(expectedBytes, onFrame) {
   return new Promise((resolve) => srv.listen(0, '127.0.0.1', () => resolve(srv)));
 }
 
-function startRawFfmpegPipe(outMp4, W, H) {
+function startRawFfmpegPipe(outMp4, W, H, fps = 30) {
   const args = [
     '-y',
     '-f', 'rawvideo',
     '-pix_fmt', 'rgba',
     '-s', `${W}x${H}`,
-    '-r', '30',
+    '-r', String(fps),
     '-i', '-',
     '-vf', 'vflip',
     '-c:v', 'libx264',
@@ -329,7 +331,7 @@ async function runFullRender(vitePort, opts) {
       while (nextIdx < pendingChunks.length) {
         const { ci, a, b, outMp4 } = pendingChunks[nextIdx++];
         const pendingMp4 = `${outMp4}.pending.mp4`;
-        const ff = startRawFfmpegPipe(pendingMp4, opts.w, opts.h);
+        const ff = startRawFfmpegPipe(pendingMp4, opts.w, opts.h, opts.fps);
         activePipes.set(wid, ff);
 
         const SUB = 35;
@@ -372,7 +374,7 @@ async function runFullRender(vitePort, opts) {
     ffArgs.push(
       '-i', opts.audio,
       '-map', '0:v:0', '-map', '1:a:0',
-      '-c:v', 'libx264', '-preset', 'medium', '-crf', opts.crf, '-g', '30', '-bf', '2',
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', opts.crf, '-r', String(opts.fps), '-g', String(opts.fps), '-bf', '2',
       '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
       '-af', 'alimiter=limit=0.708:level=false',
       '-c:a', 'aac', '-b:a', '320k', '-ar', '48000',
@@ -380,7 +382,7 @@ async function runFullRender(vitePort, opts) {
     );
   } else {
     ffArgs.push(
-      '-c:v', 'libx264', '-preset', 'medium', '-crf', opts.crf, '-g', '30', '-bf', '2',
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', opts.crf, '-r', String(opts.fps), '-g', String(opts.fps), '-bf', '2',
       '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
       '-movflags', '+faststart', finalMp4
     );

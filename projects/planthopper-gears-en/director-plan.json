@@ -1,0 +1,1047 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "planthopper-gears-en",
+  "channel": "monarch-science-en",
+  "format": "9:16_short",
+  "fps": 24,
+  "duration_s": 85.0,
+  "producer_brief": {
+    "one_sentence_premise": "An insect that cannot steer its jump uses two interlocking gear racks in its hips to launch both legs in perfect mechanical sync.",
+    "target_audience_persona": "English-speaking curious mobile viewers who love biomechanics, insect macro footage and hidden natural mechanisms.",
+    "core_viewer_feeling_at_end": "Astonishment that evolution invented a precision gear transmission before any human engineer.",
+    "central_curiosity_paradox": "How can a four-millimetre insect with no brain-level steering keep both jumping legs perfectly synchronized at every takeoff?",
+    "opening_hook_grammar": "solid_specimen_laser_xray_slice",
+    "hook_lands_within_s": 2.2,
+    "seamless_loop": false,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "Planthopper nymphs of the genus Issus have curved rows of gear-like teeth on each hindleg trochanter.",
+        "High-speed imaging studies show the two hindlegs move within about 20 to 30 microseconds of each other during takeoff.",
+        "Synchrotron micro-CT scans reveal the gear teeth are meshed at the midline of the insect body."
+      ],
+      "scientific_inferences": [
+        "The interlocking teeth mechanically couple left and right hindlegs, so one leg cannot fire early or late.",
+        "The asymmetric tooth geometry acts as a one-way clutch that re-engages after each jump."
+      ],
+      "illustrative_abstractions": [
+        "The glowing amber gear highlights and exploded cutaway views are illustrative exaggerations of real micro-CT density data.",
+        "Slow-motion timing and HUD reticles are editorial devices, not literal microscope overlays."
+      ]
+    }
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W19_SYNCHROTRON_TOMOGRAPHY_CHAMBER",
+    "staging_topology": "microscopic_or_cosmic_diegetic",
+    "primary_prop_anchor": "translucent_planthopper_nymph_specimen_on_micro_ct_turntable",
+    "palette_family": "obsidian_teal_amber_bio_cyan",
+    "dominant_sequence_pattern": "xray_slice_to_field_jump_to_hidden_tooth_silhouette_to_gear_reveal_to_clutch_test_to_turntable_resolution",
+    "hud_philosophy": "H3_FORENSIC_BLUEPRINT",
+    "why_not_previous_template": "This is a synchrotron micro-CT forensic chamber with a teal-black insect specimen and amber gear mechanism, not the previous warm domestic, desert or monochrome archive worlds; the central reveal is a meshing gear pair, not a human prop."
+  },
+  "dramaturgy": {
+    "narrative_mode": "mystery",
+    "beats": [
+      {
+        "beat_id": "B1_GEAR_COLD_OPEN",
+        "t0": 0.0,
+        "t1": 5.0,
+        "anchor_line": "This insect has gears. Real ones.",
+        "dominant_emotion": "Disbelief at a mechanical structure inside a living insect.",
+        "intensity_0_to_100": 78,
+        "viewer_knows": "A translucent planthopper specimen carries gear-like structures in its hips.",
+        "viewer_must_not_know_yet": "How the gears function or whether both legs are truly linked.",
+        "visual_route": "LITERAL_SPECIMEN"
+      },
+      {
+        "beat_id": "B2_TAKEOFF_PROBLEM",
+        "t0": 5.0,
+        "t1": 16.0,
+        "anchor_line": "It jumps like a spring-loaded trap. But one leg firing early would spin it out of control.",
+        "dominant_emotion": "Tension around a tiny synchronization problem.",
+        "intensity_0_to_100": 70,
+        "viewer_knows": "The nymph crouches and both hindlegs must release at the same instant.",
+        "viewer_must_not_know_yet": "The mechanical linkage hiding inside the body.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B3_SYNCHRONIZED_LEGS",
+        "t0": 16.0,
+        "t1": 28.0,
+        "anchor_line": "To jump that cleanly, both legs must leave at exactly the same instant.",
+        "dominant_emotion": "Precision awe as the launch freeze-frame locks both legs.",
+        "intensity_0_to_100": 72,
+        "viewer_knows": "Both hindlegs extend together in a controlled launch arc.",
+        "viewer_must_not_know_yet": "That hard teeth, not soft tissue, enforce the timing.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B4_GEAR_REVEAL",
+        "t0": 28.0,
+        "t1": 41.0,
+        "anchor_line": "So evolution built a gear pair. Look closely. Twelve to thirteen teeth, curved and perfectly interlocked.",
+        "dominant_emotion": "The central reveal lands in near silence.",
+        "intensity_0_to_100": 98,
+        "viewer_knows": "Two curved gear racks with roughly a dozen teeth mesh at the body midline.",
+        "viewer_must_not_know_yet": "How the mechanism re-engages after repeated jumps.",
+        "visual_route": "LITERAL_SPECIMEN"
+      },
+      {
+        "beat_id": "B5_LIVING_TRANSMISSION",
+        "t0": 41.0,
+        "t1": 52.0,
+        "anchor_line": "These are not decorative ridges. They are a living transmission, syncing left and right legs within microseconds.",
+        "dominant_emotion": "Confirmation that the structure is a functional machine.",
+        "intensity_0_to_100": 90,
+        "viewer_knows": "The gears drive both legs as one coupled transmission during takeoff and landing.",
+        "viewer_must_not_know_yet": "Whether the teeth survive thousands of jumps without slipping.",
+        "visual_route": "PHYSICAL_ANALOGY"
+      },
+      {
+        "beat_id": "B6_ONE_WAY_CLUTCH",
+        "t0": 52.0,
+        "t1": 64.0,
+        "anchor_line": "If one side slips, the teeth re-lock. A built-in one-way clutch, millions of years before humans invented one.",
+        "dominant_emotion": "Engineering respect for a self-correcting biological ratchet.",
+        "intensity_0_to_100": 86,
+        "viewer_knows": "Asymmetric teeth let the mechanism settle forward and lock against reverse slip.",
+        "viewer_must_not_know_yet": "How the insect re-cocks the system at full speed.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B7_SPEED_TEST",
+        "t0": 64.0,
+        "t1": 78.0,
+        "anchor_line": "And it resets in milliseconds. No stripped gears. No missed timing. Just perfect sync, jump after jump.",
+        "dominant_emotion": "Kinetic payoff as repeated jumps prove reliability.",
+        "intensity_0_to_100": 92,
+        "viewer_knows": "The gear pair re-meshes instantly and the insect repeats clean jumps.",
+        "viewer_must_not_know_yet": "Nothing further; the mechanism has been fully proven.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B8_NATURE_FIRST",
+        "t0": 78.0,
+        "t1": 85.0,
+        "anchor_line": "Nature invented gears before we did. And it hid them in a bug you have probably never noticed.",
+        "dominant_emotion": "Quiet wonder resolving into a new way of seeing ordinary insects.",
+        "intensity_0_to_100": 64,
+        "viewer_knows": "The specimen turns on the CT stage, its gear mechanism now obvious.",
+        "viewer_must_not_know_yet": "Nothing further; the film resolves on the specimen.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "The meshing gear teeth inside the hip joint",
+        "hide_shot_id": "S04",
+        "hide_method": "backlit_silhouette_and_defocus",
+        "reveal_shot_id": "S07",
+        "reveal_method": "rack_focus_into_interlocked_teeth"
+      },
+      {
+        "hidden_element": "The one-way clutch asymmetry of the tooth profile",
+        "hide_shot_id": "S08",
+        "hide_method": "flat_xray_density_without_directional_light",
+        "reveal_shot_id": "S11",
+        "reveal_method": "raking_light_across_asymmetric_tooth_faces"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "Amber gear-tooth glint",
+        "planted_shot_id": "S07",
+        "callback_shot_id": "S15",
+        "meaning_shift": "Planted as the first proof of a hidden machine, it returns on the final turntable frame as a quiet signature of nature's engineering."
+      },
+      {
+        "motif_name": "Twin-leg sync pulse",
+        "planted_shot_id": "S03",
+        "callback_shot_id": "S14",
+        "meaning_shift": "Planted as a single crouch and release, it returns as repeated jump after jump proving the mechanism never misses."
+      }
+    ]
+  },
+  "production_design": {
+    "color_script": {
+      "base_hex": [
+        "#05080B",
+        "#0E3A44",
+        "#7FE3D4"
+      ],
+      "reserved_accent_hex": "#FFB02E",
+      "accent_meaning": "Amber is reserved exclusively for the living gear teeth and their meshing contact points.",
+      "motif_hex": "#39C6B4",
+      "act_progression": "Obsidian teal CT darkness opens into desaturated meadow macro, tightens into black silhouette, then the amber gear reveal ignites the mid-film before returning to quiet teal specimen resolution."
+    },
+    "lighting_motivation": "A single synchrotron X-ray beam and a calibrated amber rim lamp motivate the chamber; natural overcast meadow light motivates field macro shots.",
+    "bruce_block_visual_arc": {
+      "space_progression": "Sealed micro-CT chamber opens to a meadow stem at insect scale, dives inside the hip joint for the gear reveal, then returns to the specimen turntable.",
+      "line_motif_progression": "Horizontal scan lines dominate the opening, diagonal leg lines take over at takeoff, and interlocking curved tooth arcs dominate the reveal.",
+      "shape_silhouette_code": "Round specimen stage against the angular insect silhouette, then repeating gear-tooth rhythm against the single amber contact point.",
+      "tone_contrast_progression": "Low teal contrast builds to stark backlit silhouette, peaks on amber-against-black meshing teeth, then settles into clean specimen contrast.",
+      "climax_beat_id": "B4_GEAR_REVEAL",
+      "climax_visual_contrast_0_to_100": 96,
+      "resolution_visual_affinity_0_to_100": 82
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "SET_CT_SCANNER",
+      "world_unit_scale": "1 unit equals 1 metre, planthopper nymph is 0.004 m long",
+      "line_of_action_xz": [
+        0,
+        -1,
+        0,
+        1
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "The specimen rotates screen-left to screen-right on the CT turntable in all chamber shots.",
+      "key_light_source_and_direction": "Synchrotron beam from above and behind, amber calibrated rim from camera right.",
+      "scale_reference_object": "4 mm planthopper nymph beside a 1 mm calibration sphere"
+    },
+    {
+      "scene_id": "SET_MEADOW_STEM",
+      "world_unit_scale": "1 unit equals 1 metre, stem is 0.006 m thick",
+      "line_of_action_xz": [
+        0,
+        -1,
+        0,
+        1
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "The nymph always jumps screen-left to screen-right along the stem.",
+      "key_light_source_and_direction": "Overcast sky key from above, soft cool fill from the meadow side.",
+      "scale_reference_object": "4 mm Issus nymph gripping a 6 mm grass stem"
+    },
+    {
+      "scene_id": "SET_GEAR_VOID",
+      "world_unit_scale": "1 unit equals 1 metre, gear pair spans 0.0006 m",
+      "line_of_action_xz": [
+        0,
+        -0.01,
+        0,
+        0.01
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Left and right gear racks always mesh from screen-left and screen-right toward centre.",
+      "key_light_source_and_direction": "Raking amber micro-beam from camera right, cold teal transmission fill from behind.",
+      "scale_reference_object": "0.6 mm gear pair with twelve to thirteen teeth per rack"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B1_GEAR_COLD_OPEN",
+      "scene_id": "SET_CT_SCANNER",
+      "t0": 0.0,
+      "t1": 2.2,
+      "dramatic_purpose": "Cold open inside the specimen as an X-ray slice exposes repeating tooth structures in the hip.",
+      "subject_id": "planthopper_xray_slice",
+      "subject_width_m": 0.004,
+      "shot_size": "MACRO",
+      "camera_angle": "ground_worm_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.02,
+        0.012,
+        0.03
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.012,
+        0.0
+      ],
+      "lens_mm_equiv": 100,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Stillness lets the viewer read the tooth comb before any movement explains it.",
+      "start_frame_desc": "Obsidian frame with a thin cyan X-ray slice crossing a translucent insect hip, amber tooth arcs barely visible.",
+      "end_frame_desc": "The same slice holds while one amber tooth arc catches the calibrated rim light.",
+      "layers_fg_mg_bg": {
+        "fg": "Floating micro-CT dust specks in the near beam",
+        "mg": "Translucent planthopper hip with repeating tooth arcs",
+        "bg": "Black synchrotron chamber falloff"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.5
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a wide laboratory establishing shot so the first frame is already inside the mystery.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S02",
+      "beat_id": "B1_GEAR_COLD_OPEN",
+      "scene_id": "SET_MEADOW_STEM",
+      "t0": 2.2,
+      "t1": 5.0,
+      "dramatic_purpose": "Reveal the whole insect on a stem so the hidden mechanism has a living owner.",
+      "subject_id": "planthopper_on_stem",
+      "subject_width_m": 0.006,
+      "shot_size": "MS",
+      "camera_angle": "low_side_profile",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.08,
+        0.02,
+        0.06
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "deep",
+      "move": "probe_macro_glide",
+      "motivation": "REVEAL",
+      "ease": "easeOutQuart",
+      "reason": "A short macro glide transfers the viewer from the scan to the living insect without losing scale.",
+      "start_frame_desc": "Tight teal macro of a grass stem with the nymph entering from the left edge.",
+      "end_frame_desc": "The nymph settles centre frame in side profile, hindlegs folded and ready.",
+      "layers_fg_mg_bg": {
+        "fg": "Out-of-focus grass blade crossing the lower left",
+        "mg": "Planthopper nymph gripping the main stem",
+        "bg": "Soft meadow bokeh and pale sky"
+      },
+      "eye_trace_start_xy": [
+        0.52,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.52
+      ],
+      "cut_in_type": "graphic_match",
+      "murch_cut_driver": "story_51",
+      "rejected_alternative": "Rejected a human hand holding the insect because the scale must stay insect-native.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S03",
+      "beat_id": "B2_TAKEOFF_PROBLEM",
+      "scene_id": "SET_MEADOW_STEM",
+      "t0": 5.0,
+      "t1": 10.5,
+      "dramatic_purpose": "Hold on the crouch so the audience feels the spring-loaded risk before release.",
+      "subject_id": "planthopper_hindlegs",
+      "subject_width_m": 0.004,
+      "shot_size": "CU",
+      "camera_angle": "low_side_profile",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.03,
+        0.008,
+        0.025
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.008,
+        0.0
+      ],
+      "lens_mm_equiv": 100,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A locked macro makes the tiny leg compression readable as a cocked mechanism.",
+      "start_frame_desc": "Side close-up of folded hindlegs with the stem bending slightly under load.",
+      "end_frame_desc": "The same frame holds as both hindlegs compress to their lowest point.",
+      "layers_fg_mg_bg": {
+        "fg": "Stem texture crossing the lower frame",
+        "mg": "Folded hindlegs storing elastic energy",
+        "bg": "Dim teal leaves behind the insect"
+      },
+      "eye_trace_start_xy": [
+        0.48,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.55
+      ],
+      "cut_in_type": "match_on_action",
+      "murch_cut_driver": "rhythm_25",
+      "rejected_alternative": "Rejected an immediate jump cut here; the crouch must be understood before the release.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S04",
+      "beat_id": "B2_TAKEOFF_PROBLEM",
+      "scene_id": "SET_GEAR_VOID",
+      "t0": 10.5,
+      "t1": 16.0,
+      "dramatic_purpose": "Hint at toothed structures inside the hip without revealing their meshing function.",
+      "subject_id": "gear_silhouette",
+      "subject_width_m": 0.0006,
+      "shot_size": "MACRO",
+      "camera_angle": "probe_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.004,
+        0.001,
+        0.003
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.001,
+        0.0
+      ],
+      "lens_mm_equiv": 100,
+      "dof_mode": "shallow",
+      "move": "truck_lateral",
+      "motivation": "APPROACH",
+      "ease": "easeInOutCubic",
+      "reason": "A lateral probe passes behind the joint so the teeth read only as a dark comb silhouette.",
+      "start_frame_desc": "Backlit translucent hip with a soft dark comb shape drifting through defocus.",
+      "end_frame_desc": "The comb silhouette slides behind the joint and disappears into teal shadow.",
+      "layers_fg_mg_bg": {
+        "fg": "Soft tissue fibres crossing the near field",
+        "mg": "Defocused toothed silhouette inside the hip",
+        "bg": "Cold teal transmission glow"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.55
+      ],
+      "eye_trace_end_xy": [
+        0.46,
+        0.5
+      ],
+      "cut_in_type": "sound_bridge",
+      "murch_cut_driver": "story_51",
+      "rejected_alternative": "Rejected showing sharp teeth here because the reveal must be saved for the midline mesh.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S05",
+      "beat_id": "B3_SYNCHRONIZED_LEGS",
+      "scene_id": "SET_MEADOW_STEM",
+      "t0": 16.0,
+      "t1": 22.0,
+      "dramatic_purpose": "Track the launch so both hindlegs are seen leaving the stem as one event.",
+      "subject_id": "planthopper_launch",
+      "subject_width_m": 0.006,
+      "shot_size": "MWS",
+      "camera_angle": "low_side_profile",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.09,
+        0.025,
+        0.07
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "lens_mm_equiv": 70,
+      "dof_mode": "deep",
+      "move": "tracking_follow",
+      "motivation": "FOLLOW",
+      "ease": "easeOutQuart",
+      "reason": "Tracking with the insect keeps the leg pair centred while the stem falls away.",
+      "start_frame_desc": "Coiled nymph filling the lower centre with the stem bending under full load.",
+      "end_frame_desc": "The nymph is airborne at centre frame with both hindlegs extended behind it.",
+      "layers_fg_mg_bg": {
+        "fg": "Stem tip whipping through the near foreground",
+        "mg": "Airborne nymph with paired hindlegs extended",
+        "bg": "Blurred meadow and bright launch direction"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.46
+      ],
+      "cut_in_type": "match_on_action",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a wide static launch because leg synchrony would be unreadable at that scale.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S06",
+      "beat_id": "B3_SYNCHRONIZED_LEGS",
+      "scene_id": "SET_GEAR_VOID",
+      "t0": 22.0,
+      "t1": 28.0,
+      "dramatic_purpose": "Freeze on the hip root where left and right motion is coupled into one synchronized event.",
+      "subject_id": "leg_root_sync",
+      "subject_width_m": 0.0006,
+      "shot_size": "ECU",
+      "camera_angle": "top_down_axial",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.002,
+        0.006,
+        0.001
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.001,
+        0.0
+      ],
+      "lens_mm_equiv": 100,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A locked axial view makes the bilateral timing comparison exact and prepares the reveal.",
+      "start_frame_desc": "Top-down translucent hip root with left and right leg roots aligned at centre.",
+      "end_frame_desc": "Both roots hold at full extension while a thin amber seam appears at the midline.",
+      "layers_fg_mg_bg": {
+        "fg": "Fine tracheal threads near the lens",
+        "mg": "Bilateral leg roots meeting at the midline",
+        "bg": "Dark teal body cavity"
+      },
+      "eye_trace_start_xy": [
+        0.52,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "graphic_match",
+      "murch_cut_driver": "story_51",
+      "rejected_alternative": "Rejected an animated arrow overlay because the anatomy itself should show the sync.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S07",
+      "beat_id": "B4_GEAR_REVEAL",
+      "scene_id": "SET_GEAR_VOID",
+      "t0": 28.0,
+      "t1": 34.5,
+      "dramatic_purpose": "Rack focus into the midline and reveal two curved gear racks meshing tooth by tooth.",
+      "subject_id": "gear_pair_reveal",
+      "subject_width_m": 0.0006,
+      "shot_size": "CU",
+      "camera_angle": "low_side_profile",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.003,
+        0.0015,
+        0.002
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.001,
+        0.0
+      ],
+      "lens_mm_equiv": 100,
+      "dof_mode": "shallow",
+      "move": "rack_focus_locked",
+      "motivation": "REVEAL",
+      "ease": "easeInOutCubic",
+      "reason": "The focus pull moves from soft tissue to hard amber teeth at the exact moment of the claim.",
+      "start_frame_desc": "Soft teal tissue fills the frame with an amber comb edge entering focus at centre.",
+      "end_frame_desc": "Two curved amber gear racks lock in sharp focus, teeth interleaved at the midline.",
+      "layers_fg_mg_bg": {
+        "fg": "Defocused tissue veil wiping the left edge",
+        "mg": "Interlocking amber gear teeth at the midline",
+        "bg": "Black-teal body cavity with faint transmission glow"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "silence_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a hard cut to a labelled diagram because the real anatomy must carry the reveal.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S08",
+      "beat_id": "B4_GEAR_REVEAL",
+      "scene_id": "SET_GEAR_VOID",
+      "t0": 34.5,
+      "t1": 41.0,
+      "dramatic_purpose": "Count the teeth in a locked axial frame so the audience can verify the mechanism personally.",
+      "subject_id": "gear_tooth_count",
+      "subject_width_m": 0.0006,
+      "shot_size": "MACRO",
+      "camera_angle": "top_down_axial",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.0015,
+        0.005,
+        0.001
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.001,
+        0.0
+      ],
+      "lens_mm_equiv": 100,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Stillness gives time to count the repeating teeth and trust the gear claim.",
+      "start_frame_desc": "Axial macro of the meshed gear pair with each amber tooth cleanly separated.",
+      "end_frame_desc": "The same locked frame holds while the contact point glows once at the midline.",
+      "layers_fg_mg_bg": {
+        "fg": "Fine cuticle texture at the frame edge",
+        "mg": "Meshed gear teeth with countable amber tips",
+        "bg": "Deep teal joint capsule"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "match_on_action",
+      "murch_cut_driver": "story_51",
+      "rejected_alternative": "Rejected zooming during the count because motion would make verification harder.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S09",
+      "beat_id": "B5_LIVING_TRANSMISSION",
+      "scene_id": "SET_CT_SCANNER",
+      "t0": 41.0,
+      "t1": 46.5,
+      "dramatic_purpose": "Pull the whole specimen into view so the tiny gear pair reads as part of a living transmission.",
+      "subject_id": "planthopper_full_xray",
+      "subject_width_m": 0.004,
+      "shot_size": "MS",
+      "camera_angle": "low_side_profile",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.12,
+        0.05,
+        0.08
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "deep",
+      "move": "dolly_zoom",
+      "motivation": "EXPRESSIVE",
+      "ease": "easeInOutCubic",
+      "reason": "The dolly-zoom keeps the gear region dominant while the body expands around it.",
+      "start_frame_desc": "Tight amber gear pair on the CT stage with the body fading into teal darkness.",
+      "end_frame_desc": "The full translucent nymph fills the frame with the gear pair still glowing at its centre.",
+      "layers_fg_mg_bg": {
+        "fg": "CT calibration sphere passing the left edge",
+        "mg": "Full planthopper specimen with glowing gear pair",
+        "bg": "Circular scanner gantry and teal beam"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.54,
+        0.5
+      ],
+      "cut_in_type": "scale_reveal",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a separate engineering animation because the anatomy must stay the hero.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S10",
+      "beat_id": "B5_LIVING_TRANSMISSION",
+      "scene_id": "SET_MEADOW_STEM",
+      "t0": 46.5,
+      "t1": 52.0,
+      "dramatic_purpose": "Follow the landing and show both hindlegs resetting together as one coupled system.",
+      "subject_id": "planthopper_landing_reset",
+      "subject_width_m": 0.006,
+      "shot_size": "MWS",
+      "camera_angle": "low_side_profile",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.1,
+        0.03,
+        0.075
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.025,
+        0.0
+      ],
+      "lens_mm_equiv": 65,
+      "dof_mode": "deep",
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "ease": "easeOutQuart",
+      "reason": "Withdrawing on landing reveals the whole body resetting instead of hiding the legs off-frame.",
+      "start_frame_desc": "Nymph touching down on a bent stem with legs still extended.",
+      "end_frame_desc": "Wider landing frame with both hindlegs folded back into the ready position.",
+      "layers_fg_mg_bg": {
+        "fg": "Bent stem tip rebounding through the foreground",
+        "mg": "Landing nymph re-cocking both hindlegs",
+        "bg": "Layered meadow stems and soft sky"
+      },
+      "eye_trace_start_xy": [
+        0.54,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.52
+      ],
+      "cut_in_type": "match_on_action",
+      "murch_cut_driver": "rhythm_25",
+      "rejected_alternative": "Rejected cutting away at touchdown because the reset is the proof of a reusable mechanism.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S11",
+      "beat_id": "B6_ONE_WAY_CLUTCH",
+      "scene_id": "SET_GEAR_VOID",
+      "t0": 52.0,
+      "t1": 58.0,
+      "dramatic_purpose": "Use raking light to expose the asymmetric tooth faces that make the mechanism a one-way clutch.",
+      "subject_id": "clutch_tooth_faces",
+      "subject_width_m": 0.0006,
+      "shot_size": "MACRO",
+      "camera_angle": "probe_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.0025,
+        0.0012,
+        0.002
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.001,
+        0.0
+      ],
+      "lens_mm_equiv": 100,
+      "dof_mode": "deep",
+      "move": "orbit_arc",
+      "motivation": "RELATE",
+      "ease": "easeInOutCubic",
+      "reason": "An arc around the tooth faces reveals the shallow drive side and steep locking side.",
+      "start_frame_desc": "Amber tooth profile lit flat with both faces looking almost symmetrical.",
+      "end_frame_desc": "Raking light reveals one shallow drive face and one steep locking face on each tooth.",
+      "layers_fg_mg_bg": {
+        "fg": "Near tooth flank sweeping past the lens",
+        "mg": "Asymmetric clutch teeth in meshing contact",
+        "bg": "Dark joint cavity with a thin teal rim"
+      },
+      "eye_trace_start_xy": [
+        0.48,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.5
+      ],
+      "cut_in_type": "detail_reveal",
+      "murch_cut_driver": "story_51",
+      "rejected_alternative": "Rejected a flat diagram because raking light proves the geometry on the real specimen.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S12",
+      "beat_id": "B6_ONE_WAY_CLUTCH",
+      "scene_id": "SET_MEADOW_STEM",
+      "t0": 58.0,
+      "t1": 64.0,
+      "dramatic_purpose": "Hold on repeated small re-locks that show the insect correcting slip without stopping.",
+      "subject_id": "planthopper_relock",
+      "subject_width_m": 0.004,
+      "shot_size": "CU",
+      "camera_angle": "low_side_profile",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.035,
+        0.009,
+        0.028
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.009,
+        0.0
+      ],
+      "lens_mm_equiv": 100,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A locked field frame makes the tiny corrective settle readable without visual noise.",
+      "start_frame_desc": "Crouched nymph on the stem with one hindleg slightly offset after landing.",
+      "end_frame_desc": "The offset leg settles back into bilateral alignment and holds.",
+      "layers_fg_mg_bg": {
+        "fg": "Stem hairs along the lower edge",
+        "mg": "Hindleg pair settling into alignment",
+        "bg": "Soft dark meadow falloff"
+      },
+      "eye_trace_start_xy": [
+        0.52,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "cut_in_type": "match_on_action",
+      "murch_cut_driver": "rhythm_25",
+      "rejected_alternative": "Rejected adding a slow-motion replay here; the correction is stronger at natural speed.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S13",
+      "beat_id": "B7_SPEED_TEST",
+      "scene_id": "SET_GEAR_VOID",
+      "t0": 64.0,
+      "t1": 71.0,
+      "dramatic_purpose": "Drive into the gear pair as it disengages and re-meshes at full jump speed.",
+      "subject_id": "gear_remesh_speed",
+      "subject_width_m": 0.0006,
+      "shot_size": "MACRO",
+      "camera_angle": "probe_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.003,
+        0.0015,
+        0.0025
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.001,
+        0.0
+      ],
+      "lens_mm_equiv": 100,
+      "dof_mode": "deep",
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "ease": "easeInOutCubic",
+      "reason": "Pushing into the contact point makes the re-mesh feel fast, exact and repeatable.",
+      "start_frame_desc": "Gear pair separating slightly as the legs reset at the start of the cycle.",
+      "end_frame_desc": "Teeth snap back into full mesh with a single amber contact glint at centre.",
+      "layers_fg_mg_bg": {
+        "fg": "Tooth tips blurring past the near plane",
+        "mg": "Gear pair re-meshing at the midline",
+        "bg": "Pulsing teal joint cavity"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.48
+      ],
+      "cut_in_type": "match_on_action",
+      "murch_cut_driver": "rhythm_25",
+      "rejected_alternative": "Rejected a generic motion-blur streak because the tooth contact must stay legible.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S14",
+      "beat_id": "B7_SPEED_TEST",
+      "scene_id": "SET_MEADOW_STEM",
+      "t0": 71.0,
+      "t1": 78.0,
+      "dramatic_purpose": "Open to a wider meadow view as the nymph lands and immediately repeats the jump.",
+      "subject_id": "planthopper_repeat_jumps",
+      "subject_width_m": 0.012,
+      "shot_size": "WS",
+      "camera_angle": "low_crane_profile",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.2,
+        0.08,
+        0.14
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.03,
+        0.0
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "deep",
+      "move": "crane_arc",
+      "motivation": "RHYTHM",
+      "ease": "easeInOutCubic",
+      "reason": "A rising arc reveals the repeated jump path while the insect stays screen-left to screen-right.",
+      "start_frame_desc": "Low wide meadow frame with the nymph landing on a foreground stem.",
+      "end_frame_desc": "Higher arc view shows the nymph launching again along the same clean path.",
+      "layers_fg_mg_bg": {
+        "fg": "Curved grass stems framing the lower corners",
+        "mg": "Nymph landing and relaunching along one path",
+        "bg": "Layered meadow depth and pale sky"
+      },
+      "eye_trace_start_xy": [
+        0.52,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "match_on_action",
+      "murch_cut_driver": "rhythm_25",
+      "rejected_alternative": "Rejected a montage of different insects; one individual proves repeatability.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S15",
+      "beat_id": "B8_NATURE_FIRST",
+      "scene_id": "SET_CT_SCANNER",
+      "t0": 78.0,
+      "t1": 85.0,
+      "dramatic_purpose": "Return to the quiet specimen turntable and let the final amber gear glint carry the closing thought.",
+      "subject_id": "planthopper_turntable_final",
+      "subject_width_m": 0.004,
+      "shot_size": "MS",
+      "camera_angle": "front_three_quarter",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.09,
+        0.04,
+        0.07
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.02,
+        0.0
+      ],
+      "lens_mm_equiv": 55,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A final still frame gives the closing line space and lets the viewer sit with the mechanism.",
+      "start_frame_desc": "Three-quarter specimen on the CT turntable with the gear pair visible at centre.",
+      "end_frame_desc": "The same frame holds as the turntable stops and one amber tooth glint fades.",
+      "layers_fg_mg_bg": {
+        "fg": "Calibration sphere resting at the lower left",
+        "mg": "Planthopper specimen with the amber gear pair",
+        "bg": "Dark scanner ring and soft teal beam"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "resolve_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected an end-card cutaway because the specimen itself is the final statement.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    }
+  ],
+  "sound_dramaturgy": {
+    "acoustic_world_signature": "Low synchrotron room hum, tiny chitin clicks and spring-latch transients, with near-silent vacuum around the gear reveal and warm meadow air in field shots.",
+    "pre_twist_silence_window_s": [
+      27.2,
+      28.0
+    ],
+    "protected_hud_free_climax_windows_s": [
+      [
+        28.0,
+        41.0
+      ],
+      [
+        64.0,
+        71.0
+      ]
+    ],
+    "ticking_clock_or_pulse": "A soft 2 Hz leg-tension pulse through the crouch that stops before the gear reveal and returns as a fast re-mesh tick in the speed test.",
+    "j_l_cut_bridges": [
+      "Meadow stem creak leads the cut from the CT slice to the living insect.",
+      "A single chitin click leads the cut from the launch into the hip-root freeze.",
+      "Gear-mesh room tone trails from the clutch detail into the repeated jump test."
+    ],
+    "silence_drop_timestamp_s": 34.0,
+    "silence_drop_duration_ms": 500,
+    "silence_drop_target_dbfs": -100,
+    "silence_dramatic_reason": "Half a second of near silence before the tooth-count line so the audience leans in to count the mechanism.",
+    "foley_anchors": [
+      {
+        "t_s": 1.2,
+        "sound": "Soft synchrotron relay tick under the X-ray slice",
+        "motivates_visual": "Amber tooth arc appearing in S01"
+      },
+      {
+        "t_s": 9.8,
+        "sound": "Elastic chitin creak at full crouch",
+        "motivates_visual": "Hindlegs reaching maximum compression in S03"
+      },
+      {
+        "t_s": 29.2,
+        "sound": "Delicate mechanical gear mesh with two tooth clicks",
+        "motivates_visual": "Amber racks locking together in S07"
+      },
+      {
+        "t_s": 46.9,
+        "sound": "Soft stem-thud and paired leg reset clicks",
+        "motivates_visual": "Nymph landing and re-cocking in S10"
+      },
+      {
+        "t_s": 64.6,
+        "sound": "Fast ratchet re-mesh tick",
+        "motivates_visual": "Gear pair snapping back into mesh in S13"
+      }
+    ],
+    "musical_arc_summary": "Low teal drone and sparse pulse under the problem, total withdrawal at the gear reveal, then a precise rhythmic ratchet figure that resolves into a warm sustained final chord."
+  }
+}

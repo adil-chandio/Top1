@@ -1,0 +1,766 @@
+{
+  "schema": "planthopper-gears-en-manifest/v1",
+  "projectId": "planthopper-gears-en",
+  "slug": "planthopper-gears-en",
+  "title": "The Insect That Invented Gears",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "frameCount": 2040,
+  "durationSec": 85,
+  "format": "9:16_short",
+  "seed": 64,
+  "shots": [
+    {
+      "index": 0,
+      "id": "S01",
+      "beatId": "B1_GEAR_COLD_OPEN",
+      "sceneId": "SET_CT_SCANNER",
+      "role": "hook",
+      "t0": 0,
+      "t1": 2.2,
+      "frameStart": 0,
+      "frameEnd": 53,
+      "frames": 53,
+      "shotSize": "MACRO",
+      "cameraAngle": "ground_worm_level",
+      "cameraPos": [
+        -0.02,
+        0.012,
+        0.03
+      ],
+      "lookAt": [
+        0,
+        0.012,
+        0
+      ],
+      "focalMm": 100,
+      "fovY": 20.408,
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "ease": null,
+      "dofMode": "shallow",
+      "subjectWidthM": 0.004,
+      "intensity": 0.78,
+      "dramaticPurpose": "Cold open inside the specimen as an X-ray slice exposes repeating tooth structures in the hip."
+    },
+    {
+      "index": 1,
+      "id": "S02",
+      "beatId": "B1_GEAR_COLD_OPEN",
+      "sceneId": "SET_MEADOW_STEM",
+      "role": "hook",
+      "t0": 2.2,
+      "t1": 5,
+      "frameStart": 53,
+      "frameEnd": 120,
+      "frames": 67,
+      "shotSize": "MS",
+      "cameraAngle": "low_side_profile",
+      "cameraPos": [
+        -0.08,
+        0.02,
+        0.06
+      ],
+      "lookAt": [
+        0,
+        0.02,
+        0
+      ],
+      "focalMm": 85,
+      "fovY": 23.913,
+      "move": "probe_macro_glide",
+      "motivation": "REVEAL",
+      "ease": "easeOutQuart",
+      "dofMode": "deep",
+      "subjectWidthM": 0.006,
+      "intensity": 0.78,
+      "dramaticPurpose": "Reveal the whole insect on a stem so the hidden mechanism has a living owner."
+    },
+    {
+      "index": 2,
+      "id": "S03",
+      "beatId": "B2_TAKEOFF_PROBLEM",
+      "sceneId": "SET_MEADOW_STEM",
+      "role": "setup",
+      "t0": 5,
+      "t1": 10.5,
+      "frameStart": 120,
+      "frameEnd": 252,
+      "frames": 132,
+      "shotSize": "CU",
+      "cameraAngle": "low_side_profile",
+      "cameraPos": [
+        -0.03,
+        0.008,
+        0.025
+      ],
+      "lookAt": [
+        0,
+        0.008,
+        0
+      ],
+      "focalMm": 100,
+      "fovY": 20.408,
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "ease": null,
+      "dofMode": "deep",
+      "subjectWidthM": 0.004,
+      "intensity": 0.7,
+      "dramaticPurpose": "Hold on the crouch so the audience feels the spring-loaded risk before release."
+    },
+    {
+      "index": 3,
+      "id": "S04",
+      "beatId": "B2_TAKEOFF_PROBLEM",
+      "sceneId": "SET_GEAR_VOID",
+      "role": "setup",
+      "t0": 10.5,
+      "t1": 16,
+      "frameStart": 252,
+      "frameEnd": 384,
+      "frames": 132,
+      "shotSize": "MACRO",
+      "cameraAngle": "probe_level",
+      "cameraPos": [
+        -0.004,
+        0.001,
+        0.003
+      ],
+      "lookAt": [
+        0,
+        0.001,
+        0
+      ],
+      "focalMm": 100,
+      "fovY": 20.408,
+      "move": "truck_lateral",
+      "motivation": "APPROACH",
+      "ease": "easeInOutCubic",
+      "dofMode": "shallow",
+      "subjectWidthM": 0.0006,
+      "intensity": 0.7,
+      "dramaticPurpose": "Hint at toothed structures inside the hip without revealing their meshing function."
+    },
+    {
+      "index": 4,
+      "id": "S05",
+      "beatId": "B3_SYNCHRONIZED_LEGS",
+      "sceneId": "SET_MEADOW_STEM",
+      "role": "escalation",
+      "t0": 16,
+      "t1": 22,
+      "frameStart": 384,
+      "frameEnd": 528,
+      "frames": 144,
+      "shotSize": "MWS",
+      "cameraAngle": "low_side_profile",
+      "cameraPos": [
+        -0.09,
+        0.025,
+        0.07
+      ],
+      "lookAt": [
+        0,
+        0.025,
+        0
+      ],
+      "focalMm": 70,
+      "fovY": 28.842,
+      "move": "tracking_follow",
+      "motivation": "FOLLOW",
+      "ease": "easeOutQuart",
+      "dofMode": "deep",
+      "subjectWidthM": 0.006,
+      "intensity": 0.72,
+      "dramaticPurpose": "Track the launch so both hindlegs are seen leaving the stem as one event."
+    },
+    {
+      "index": 5,
+      "id": "S06",
+      "beatId": "B3_SYNCHRONIZED_LEGS",
+      "sceneId": "SET_GEAR_VOID",
+      "role": "escalation",
+      "t0": 22,
+      "t1": 28,
+      "frameStart": 528,
+      "frameEnd": 672,
+      "frames": 144,
+      "shotSize": "ECU",
+      "cameraAngle": "top_down_axial",
+      "cameraPos": [
+        -0.002,
+        0.006,
+        0.001
+      ],
+      "lookAt": [
+        0,
+        0.001,
+        0
+      ],
+      "focalMm": 100,
+      "fovY": 20.408,
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "ease": null,
+      "dofMode": "deep",
+      "subjectWidthM": 0.0006,
+      "intensity": 0.72,
+      "dramaticPurpose": "Freeze on the hip root where left and right motion is coupled into one synchronized event."
+    },
+    {
+      "index": 6,
+      "id": "S07",
+      "beatId": "B4_GEAR_REVEAL",
+      "sceneId": "SET_GEAR_VOID",
+      "role": "payoff",
+      "t0": 28,
+      "t1": 34.5,
+      "frameStart": 672,
+      "frameEnd": 828,
+      "frames": 156,
+      "shotSize": "CU",
+      "cameraAngle": "low_side_profile",
+      "cameraPos": [
+        -0.003,
+        0.0015,
+        0.002
+      ],
+      "lookAt": [
+        0,
+        0.001,
+        0
+      ],
+      "focalMm": 100,
+      "fovY": 20.408,
+      "move": "rack_focus_locked",
+      "motivation": "REVEAL",
+      "ease": "easeInOutCubic",
+      "dofMode": "shallow",
+      "subjectWidthM": 0.0006,
+      "intensity": 0.98,
+      "dramaticPurpose": "Rack focus into the midline and reveal two curved gear racks meshing tooth by tooth."
+    },
+    {
+      "index": 7,
+      "id": "S08",
+      "beatId": "B4_GEAR_REVEAL",
+      "sceneId": "SET_GEAR_VOID",
+      "role": "payoff",
+      "t0": 34.5,
+      "t1": 41,
+      "frameStart": 828,
+      "frameEnd": 984,
+      "frames": 156,
+      "shotSize": "MACRO",
+      "cameraAngle": "top_down_axial",
+      "cameraPos": [
+        -0.0015,
+        0.005,
+        0.001
+      ],
+      "lookAt": [
+        0,
+        0.001,
+        0
+      ],
+      "focalMm": 100,
+      "fovY": 20.408,
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "ease": null,
+      "dofMode": "deep",
+      "subjectWidthM": 0.0006,
+      "intensity": 0.98,
+      "dramaticPurpose": "Count the teeth in a locked axial frame so the audience can verify the mechanism personally."
+    },
+    {
+      "index": 8,
+      "id": "S09",
+      "beatId": "B5_LIVING_TRANSMISSION",
+      "sceneId": "SET_CT_SCANNER",
+      "role": "ramp",
+      "t0": 41,
+      "t1": 46.5,
+      "frameStart": 984,
+      "frameEnd": 1116,
+      "frames": 132,
+      "shotSize": "MS",
+      "cameraAngle": "low_side_profile",
+      "cameraPos": [
+        -0.12,
+        0.05,
+        0.08
+      ],
+      "lookAt": [
+        0,
+        0.02,
+        0
+      ],
+      "focalMm": 50,
+      "fovY": 39.598,
+      "move": "dolly_zoom",
+      "motivation": "EXPRESSIVE",
+      "ease": "easeInOutCubic",
+      "dofMode": "deep",
+      "subjectWidthM": 0.004,
+      "intensity": 0.9,
+      "dramaticPurpose": "Pull the whole specimen into view so the tiny gear pair reads as part of a living transmission."
+    },
+    {
+      "index": 9,
+      "id": "S10",
+      "beatId": "B5_LIVING_TRANSMISSION",
+      "sceneId": "SET_MEADOW_STEM",
+      "role": "ramp",
+      "t0": 46.5,
+      "t1": 52,
+      "frameStart": 1116,
+      "frameEnd": 1248,
+      "frames": 132,
+      "shotSize": "MWS",
+      "cameraAngle": "low_side_profile",
+      "cameraPos": [
+        -0.1,
+        0.03,
+        0.075
+      ],
+      "lookAt": [
+        0,
+        0.025,
+        0
+      ],
+      "focalMm": 65,
+      "fovY": 30.957,
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "ease": "easeOutQuart",
+      "dofMode": "deep",
+      "subjectWidthM": 0.006,
+      "intensity": 0.9,
+      "dramaticPurpose": "Follow the landing and show both hindlegs resetting together as one coupled system."
+    },
+    {
+      "index": 10,
+      "id": "S11",
+      "beatId": "B6_ONE_WAY_CLUTCH",
+      "sceneId": "SET_GEAR_VOID",
+      "role": "ramp",
+      "t0": 52,
+      "t1": 58,
+      "frameStart": 1248,
+      "frameEnd": 1392,
+      "frames": 144,
+      "shotSize": "MACRO",
+      "cameraAngle": "probe_level",
+      "cameraPos": [
+        -0.0025,
+        0.0012,
+        0.002
+      ],
+      "lookAt": [
+        0,
+        0.001,
+        0
+      ],
+      "focalMm": 100,
+      "fovY": 20.408,
+      "move": "orbit_arc",
+      "motivation": "RELATE",
+      "ease": "easeInOutCubic",
+      "dofMode": "deep",
+      "subjectWidthM": 0.0006,
+      "intensity": 0.86,
+      "dramaticPurpose": "Use raking light to expose the asymmetric tooth faces that make the mechanism a one-way clutch."
+    },
+    {
+      "index": 11,
+      "id": "S12",
+      "beatId": "B6_ONE_WAY_CLUTCH",
+      "sceneId": "SET_MEADOW_STEM",
+      "role": "ramp",
+      "t0": 58,
+      "t1": 64,
+      "frameStart": 1392,
+      "frameEnd": 1536,
+      "frames": 144,
+      "shotSize": "CU",
+      "cameraAngle": "low_side_profile",
+      "cameraPos": [
+        -0.035,
+        0.009,
+        0.028
+      ],
+      "lookAt": [
+        0,
+        0.009,
+        0
+      ],
+      "focalMm": 100,
+      "fovY": 20.408,
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "ease": null,
+      "dofMode": "deep",
+      "subjectWidthM": 0.004,
+      "intensity": 0.86,
+      "dramaticPurpose": "Hold on repeated small re-locks that show the insect correcting slip without stopping."
+    },
+    {
+      "index": 12,
+      "id": "S13",
+      "beatId": "B7_SPEED_TEST",
+      "sceneId": "SET_GEAR_VOID",
+      "role": "payoff",
+      "t0": 64,
+      "t1": 71,
+      "frameStart": 1536,
+      "frameEnd": 1704,
+      "frames": 168,
+      "shotSize": "MACRO",
+      "cameraAngle": "probe_level",
+      "cameraPos": [
+        -0.003,
+        0.0015,
+        0.0025
+      ],
+      "lookAt": [
+        0,
+        0.001,
+        0
+      ],
+      "focalMm": 100,
+      "fovY": 20.408,
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "ease": "easeInOutCubic",
+      "dofMode": "deep",
+      "subjectWidthM": 0.0006,
+      "intensity": 0.92,
+      "dramaticPurpose": "Drive into the gear pair as it disengages and re-meshes at full jump speed."
+    },
+    {
+      "index": 13,
+      "id": "S14",
+      "beatId": "B7_SPEED_TEST",
+      "sceneId": "SET_MEADOW_STEM",
+      "role": "payoff",
+      "t0": 71,
+      "t1": 78,
+      "frameStart": 1704,
+      "frameEnd": 1872,
+      "frames": 168,
+      "shotSize": "WS",
+      "cameraAngle": "low_crane_profile",
+      "cameraPos": [
+        -0.2,
+        0.08,
+        0.14
+      ],
+      "lookAt": [
+        0,
+        0.03,
+        0
+      ],
+      "focalMm": 40,
+      "fovY": 48.455,
+      "move": "crane_arc",
+      "motivation": "RHYTHM",
+      "ease": "easeInOutCubic",
+      "dofMode": "deep",
+      "subjectWidthM": 0.012,
+      "intensity": 0.92,
+      "dramaticPurpose": "Open to a wider meadow view as the nymph lands and immediately repeats the jump."
+    },
+    {
+      "index": 14,
+      "id": "S15",
+      "beatId": "B8_NATURE_FIRST",
+      "sceneId": "SET_CT_SCANNER",
+      "role": "resolution",
+      "t0": 78,
+      "t1": 85,
+      "frameStart": 1872,
+      "frameEnd": 2040,
+      "frames": 168,
+      "shotSize": "MS",
+      "cameraAngle": "front_three_quarter",
+      "cameraPos": [
+        -0.09,
+        0.04,
+        0.07
+      ],
+      "lookAt": [
+        0,
+        0.02,
+        0
+      ],
+      "focalMm": 55,
+      "fovY": 36.244,
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "ease": null,
+      "dofMode": "deep",
+      "subjectWidthM": 0.004,
+      "intensity": 0.64,
+      "dramaticPurpose": "Return to the quiet specimen turntable and let the final amber gear glint carry the closing thought."
+    }
+  ],
+  "captions": [
+    {
+      "t0": 0.35,
+      "t1": 1.942,
+      "text": "This insect has gears.",
+      "beatId": "B1"
+    },
+    {
+      "t0": 1.942,
+      "t1": 2.649,
+      "text": "Real ones.",
+      "beatId": "B1"
+    },
+    {
+      "t0": 5.9,
+      "t1": 7.51,
+      "text": "It jumps like a spring-loaded",
+      "beatId": "B2"
+    },
+    {
+      "t0": 7.51,
+      "t1": 8.784,
+      "text": "trap. But one leg firing",
+      "beatId": "B2"
+    },
+    {
+      "t0": 8.784,
+      "t1": 10.058,
+      "text": "early would spin it out",
+      "beatId": "B2"
+    },
+    {
+      "t0": 10.058,
+      "t1": 10.662,
+      "text": "of control.",
+      "beatId": "B2"
+    },
+    {
+      "t0": 16.8,
+      "t1": 18.247,
+      "text": "To jump that cleanly, both",
+      "beatId": "B3"
+    },
+    {
+      "t0": 18.247,
+      "t1": 19.763,
+      "text": "legs must leave at exactly",
+      "beatId": "B3"
+    },
+    {
+      "t0": 19.763,
+      "t1": 20.728,
+      "text": "the same instant.",
+      "beatId": "B3"
+    },
+    {
+      "t0": 28.55,
+      "t1": 30.027,
+      "text": "So evolution built a gear",
+      "beatId": "B4"
+    },
+    {
+      "t0": 30.027,
+      "t1": 31.081,
+      "text": "pair. Look closely.",
+      "beatId": "B4"
+    },
+    {
+      "t0": 31.081,
+      "t1": 32.98,
+      "text": "Twelve to thirteen teeth, curved",
+      "beatId": "B4"
+    },
+    {
+      "t0": 32.98,
+      "t1": 34.597,
+      "text": "and perfectly interlocked.",
+      "beatId": "B4"
+    },
+    {
+      "t0": 41.7,
+      "t1": 43.43,
+      "text": "These are not decorative ridges.",
+      "beatId": "B5"
+    },
+    {
+      "t0": 43.43,
+      "t1": 45.097,
+      "text": "They are a living transmission,",
+      "beatId": "B5"
+    },
+    {
+      "t0": 45.097,
+      "t1": 46.571,
+      "text": "syncing left and right legs",
+      "beatId": "B5"
+    },
+    {
+      "t0": 46.571,
+      "t1": 47.724,
+      "text": "within microseconds.",
+      "beatId": "B5"
+    },
+    {
+      "t0": 52.9,
+      "t1": 54.172,
+      "text": "If one side slips, the",
+      "beatId": "B6"
+    },
+    {
+      "t0": 54.172,
+      "t1": 54.995,
+      "text": "teeth re-lock.",
+      "beatId": "B6"
+    },
+    {
+      "t0": 54.995,
+      "t1": 57.089,
+      "text": "A built-in one-way clutch, millions",
+      "beatId": "B6"
+    },
+    {
+      "t0": 57.089,
+      "t1": 59.109,
+      "text": "of years before humans invented",
+      "beatId": "B6"
+    },
+    {
+      "t0": 59.109,
+      "t1": 59.334,
+      "text": "one.",
+      "beatId": "B6"
+    },
+    {
+      "t0": 64.9,
+      "t1": 66.838,
+      "text": "And it resets in milliseconds.",
+      "beatId": "B7"
+    },
+    {
+      "t0": 66.838,
+      "t1": 68.001,
+      "text": "No stripped gears.",
+      "beatId": "B7"
+    },
+    {
+      "t0": 68.001,
+      "t1": 69.086,
+      "text": "No missed timing.",
+      "beatId": "B7"
+    },
+    {
+      "t0": 69.086,
+      "t1": 70.947,
+      "text": "Just perfect sync, jump after",
+      "beatId": "B7"
+    },
+    {
+      "t0": 70.947,
+      "t1": 71.257,
+      "text": "jump.",
+      "beatId": "B7"
+    },
+    {
+      "t0": 78.45,
+      "t1": 80.24,
+      "text": "Nature invented gears before we",
+      "beatId": "B8"
+    },
+    {
+      "t0": 80.24,
+      "t1": 81.234,
+      "text": "did. And it hid them",
+      "beatId": "B8"
+    },
+    {
+      "t0": 81.234,
+      "t1": 82.096,
+      "text": "in a bug you have",
+      "beatId": "B8"
+    },
+    {
+      "t0": 82.096,
+      "t1": 83.422,
+      "text": "probably never noticed.",
+      "beatId": "B8"
+    }
+  ],
+  "protectedWindows": [
+    [
+      28,
+      41
+    ],
+    [
+      64,
+      71
+    ]
+  ],
+  "beats": [
+    {
+      "id": "B1_GEAR_COLD_OPEN",
+      "t0": 0,
+      "t1": 5,
+      "intensity": 0.78,
+      "line": "This insect has gears. Real ones."
+    },
+    {
+      "id": "B2_TAKEOFF_PROBLEM",
+      "t0": 5,
+      "t1": 16,
+      "intensity": 0.7,
+      "line": "It jumps like a spring-loaded trap. But one leg firing early would spin it out of control."
+    },
+    {
+      "id": "B3_SYNCHRONIZED_LEGS",
+      "t0": 16,
+      "t1": 28,
+      "intensity": 0.72,
+      "line": "To jump that cleanly, both legs must leave at exactly the same instant."
+    },
+    {
+      "id": "B4_GEAR_REVEAL",
+      "t0": 28,
+      "t1": 41,
+      "intensity": 0.98,
+      "line": "So evolution built a gear pair. Look closely. Twelve to thirteen teeth, curved and perfectly interlocked."
+    },
+    {
+      "id": "B5_LIVING_TRANSMISSION",
+      "t0": 41,
+      "t1": 52,
+      "intensity": 0.9,
+      "line": "These are not decorative ridges. They are a living transmission, syncing left and right legs within microseconds."
+    },
+    {
+      "id": "B6_ONE_WAY_CLUTCH",
+      "t0": 52,
+      "t1": 64,
+      "intensity": 0.86,
+      "line": "If one side slips, the teeth re-lock. A built-in one-way clutch, millions of years before humans invented one."
+    },
+    {
+      "id": "B7_SPEED_TEST",
+      "t0": 64,
+      "t1": 78,
+      "intensity": 0.92,
+      "line": "And it resets in milliseconds. No stripped gears. No missed timing. Just perfect sync, jump after jump."
+    },
+    {
+      "id": "B8_NATURE_FIRST",
+      "t0": 78,
+      "t1": 85,
+      "intensity": 0.64,
+      "line": "Nature invented gears before we did. And it hid them in a bug you have probably never noticed."
+    }
+  ]
+}

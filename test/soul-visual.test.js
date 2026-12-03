@@ -121,3 +121,13 @@ test('visual page and BODY render harness expose the required protocol', () => {
     assert.ok(scene.includes(api), `scene missing ${api}`);
   }
 });
+test('render harness honours an explicit --fps for raw plates and final master', () => {
+  // Regression: a 24 fps director plan rendered through the old hard-coded
+  // 30 fps raw pipe became a 68 s video and cut the 85 s narration short.
+  const harness = readFileSync(join(ROOT, RENDER_HARNESS), 'utf8');
+  assert.match(harness, /fps:\s*30/, 'fps default missing');
+  assert.match(harness, /--fps/, 'CLI flag missing');
+  assert.match(harness, /function startRawFfmpegPipe\(outMp4, W, H, fps = 30\)/);
+  assert.match(harness, /startRawFfmpegPipe\(pendingMp4, opts\.w, opts\.h, opts\.fps\)/);
+  assert.match(harness, /'-r', String\(opts\.fps\)/);
+});

@@ -99,6 +99,19 @@
       "hud_philosophy": "H0_PURE_CINEMA",
       "format": "9:16_short",
       "completed_date": "2026-11-29"
+    },
+    {
+      "project_id": "planthopper-gears-en",
+      "channel": "monarch-science-en",
+      "archetype_id": "W19_SYNCHROTRON_TOMOGRAPHY_CHAMBER",
+      "staging_topology": "microscopic_or_cosmic_diegetic",
+      "primary_prop_anchor": "translucent_planthopper_nymph_specimen_on_micro_ct_turntable",
+      "palette_family": "obsidian_teal_amber_bio_cyan",
+      "opening_hook_grammar": "solid_specimen_laser_xray_slice",
+      "dominant_sequence_pattern": "xray_slice_to_field_jump_to_hidden_tooth_silhouette_to_gear_reveal_to_clutch_test_to_turntable_resolution",
+      "hud_philosophy": "H3_FORENSIC_BLUEPRINT",
+      "format": "9:16_short",
+      "completed_date": "2026-12-03"
     }
   ]
 }

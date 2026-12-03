@@ -1,0 +1,7 @@
+# Local runtime media — kept in the workspace, not committed.
+audio/vo/*.wav
+audio/*.wav
+preflight/
+final/
+render-full.log
+visual/current-manifest.json

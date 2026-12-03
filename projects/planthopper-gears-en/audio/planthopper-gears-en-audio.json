@@ -1,0 +1,156 @@
+{
+  "bodyMaster": {
+    "input_i": "-17.50",
+    "mix_lines_db": [
+      [
+        "B1",
+        -14.58
+      ],
+      [
+        "B2",
+        -14.75
+      ],
+      [
+        "B3",
+        -14.17
+      ],
+      [
+        "B4",
+        -13.98
+      ],
+      [
+        "B5",
+        -14.23
+      ],
+      [
+        "B6",
+        -13.68
+      ],
+      [
+        "B7",
+        -14.41
+      ],
+      [
+        "B8",
+        -14.43
+      ]
+    ],
+    "peak_db": -1.49,
+    "stationary_hiss_floor_db": -91.8,
+    "vacuum_db": -240.0,
+    "vo_line_spread_db": 0.0,
+    "vo_lines_db": [
+      [
+        "B1",
+        -18.0
+      ],
+      [
+        "B2",
+        -18.0
+      ],
+      [
+        "B3",
+        -18.0
+      ],
+      [
+        "B4",
+        -18.0
+      ],
+      [
+        "B5",
+        -18.0
+      ],
+      [
+        "B6",
+        -18.0
+      ],
+      [
+        "B7",
+        -18.0
+      ],
+      [
+        "B8",
+        -18.0
+      ]
+    ]
+  },
+  "cuesRendered": 79,
+  "durationSec": 85.0,
+  "kernelsUsed": {
+    "click": "crisp_mechanical_ratchet_click",
+    "downlifter": "reverse_suction_vacuum_drop",
+    "electric": "metallic_blade_shing",
+    "friction": "synth_phisem_brush_and_grains",
+    "glass-tick": "crystalline_shatter_burst",
+    "heartbeat": "neural_heartbeat_thump",
+    "impact-hard": "synth_clean_sub_impact",
+    "impact-soft": "synth_clean_sub_impact",
+    "riser": "shepard_riser",
+    "servo": "crisp_mechanical_ratchet_click",
+    "shimmer": "synth_marimba_bar",
+    "silence": "apply_vacuum_window",
+    "snap": "tactile_paper_dossier_snap",
+    "stinger": "cinematic_sub_braam_horn",
+    "sub-drop": "synth_clean_sub_impact",
+    "tension-pulse": "synth_bowed_warm_cello_pad",
+    "tick": "crisp_mechanical_ratchet_click",
+    "whoosh": "synth_strouhal_whoosh"
+  },
+  "lineTimings": [
+    {
+      "id": "B1",
+      "t0": 0.35,
+      "t1": 2.648979166666667
+    },
+    {
+      "id": "B2",
+      "t0": 5.9,
+      "t1": 10.662104166666667
+    },
+    {
+      "id": "B3",
+      "t0": 16.8,
+      "t1": 20.728166666666667
+    },
+    {
+      "id": "B4",
+      "t0": 28.55,
+      "t1": 34.5970625
+    },
+    {
+      "id": "B5",
+      "t0": 41.7,
+      "t1": 47.724270833333335
+    },
+    {
+      "id": "B6",
+      "t0": 52.9,
+      "t1": 59.333749999999995
+    },
+    {
+      "id": "B7",
+      "t0": 64.9,
+      "t1": 71.25658333333334
+    },
+    {
+      "id": "B8",
+      "t0": 78.45,
+      "t1": 83.42177083333334
+    }
+  ],
+  "mastering": "build_and_verify_eargasm_master + loudnorm delivery",
+  "measured": {
+    "integratedLufs": -14.4,
+    "lra": 6.2,
+    "rmsDb": -16.3,
+    "samplePeakDb": -1.2,
+    "threshold": -24.64,
+    "truePeakDb": -1.2,
+    "vacuum1Db": -240.0,
+    "vacuum2Db": -240.0
+  },
+  "ok": true,
+  "rate": 48000,
+  "schema": "planthopper-gears-en-audio/v1",
+  "wav": "/home/user/Top1/projects/planthopper-gears-en/audio/planthopper-gears-en-master.wav"
+}
