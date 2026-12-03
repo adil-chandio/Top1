@@ -30,3 +30,16 @@ node --test tools/monarch-v6-imax-sdk/tests/facial_life.test.mjs
 /home/user/Top1/.venv-look/bin/python -m pytest tools -q                                                     # must be 0 failed; skips name their restore command
 python3 tools/director-producer-os/validators/director_linter.py projects/<slug>/director-plan.json --require-prestige
 ```
+
+**Showcase render** (the 10 s verdict-wall film, `projects/verdict-wall/`): the picture is a pure function of
+`projects/<slug>/critic.json`, so it can be re-rendered after any verdict pass and it will tell the truth about
+the new numbers.
+
+```bash
+node projects/verdict-wall/render_verdict_wall_stills.mjs --frame 20,70,150,252,299      # full-res look check
+/home/user/Top1/.venv-look/bin/python projects/verdict-wall/build_verdict_wall_audio.py # 480000 samples = 10.000 s
+node tools/monarch-v6-imax-sdk/cli/render_imax_ws.mjs --mode render \
+  --page /projects/verdict-wall/page_verdict_wall.html --w 1080 --h 1920 --frames 300 \
+  --workers 1 --chunk 100 --build-dir /tmp/vw_build --export-dir exports/verdict-wall \
+  --audio /tmp/vw_audio/master.wav --out-name The-Verdict-Engine-V1.mp4 --crf 20 --ready-flag __ready
+```

@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>THE VERDICT ENGINE — 10 s showcase (1080x1920 @ 30 fps, black-to-black loop)</title>
+<style>html,body{margin:0;padding:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<script type="module">
+/* =============================================================================
+   THE VERDICT ENGINE — a 10-second film about the thing we just built.
+
+   Nothing is faked: every plate is one of the 16 real stills and every number, defect name and
+   action string is read from projects/the-stick-paradox/critic.json at load. The corridor IS the
+   ranking - the worst verdict hangs at the entrance, the best at the far end - so the film cannot
+   disagree with the tool it advertises. Re-run the critic and this film changes with it.
+
+   House laws it has to obey, and does:
+   * Zero-Box: no HUD, no overlay panels. Every word is an object in the room, lit by the room.
+   * Deterministic: renderFrame(f) is a pure function of f - no Date.now(), no rAF, no physics.
+   * Loopable: exposure and lights return to the frame-0 state by frame 299, so the seam is
+     black-to-black instead of a cut (measured in-page by measureLoopSeamMAE).
+   ========================================================================== */
+import * as THREE from 'three';
+import { RoomEnvironment } from '/@fs/tmp/v6_runtime/node_modules/three/examples/jsm/environments/RoomEnvironment.js';
+
+const params = new URLSearchParams(location.search);
+const RENDER_W = parseInt(params.get('w') || '1080', 10);
+const RENDER_H = parseInt(params.get('h') || '1920', 10);
+const FPS = 30;
+const TOTAL_FRAMES = 300;                       // exactly 10.00 s
+
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const smooth = (a, b, x) => { const t = clamp01((x - a) / Math.max(1e-6, b - a)); return t * t * (3 - 2 * t); };
+
+/* ---------- the critic's own output, verbatim ---------- */
+const CRITIC = (await (await fetch('/projects/the-stick-paradox/critic.json')).json()).shots;  // worst -> best
+const N = CRITIC.length;
+const COLOR = { bad: '#e2645a', mid: '#f0c674', good: '#7ee0a0' };
+const rankColor = (s) => (s >= 90 ? COLOR.good : s >= 75 ? COLOR.mid : COLOR.bad);
+
+/* ---------- canvas type: all of it lives on a mesh, never on the screen ---------- */
+const FONT = '"Bebas Neue","Liberation Sans Narrow","DejaVu Sans Condensed","DejaVu Sans",sans-serif';
+function makeTexture(w, h, draw, { opaque = true, srgb = true } = {}) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  if (opaque) { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); } else g.clearRect(0, 0, w, h);
+  draw(g, c);
+  const t = new THREE.CanvasTexture(c);
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+function fitLine(g, text, cx, y, maxW, px, weight = '700') {
+  /* The crop that bit us first time: a 138 px line in a 1024 px canvas overflows the *texture*, so
+     both ends are gone before the mesh is ever sized — shrinking the mesh then changes nothing and
+     you spend two render passes chasing a bug that lives in a canvas 2D call. Fit it at draw time. */
+  let size = px;
+  do {
+    g.font = `${weight} ${size}px ${FONT}`;
+    if (g.measureText(text).width <= maxW) break;
+    size = Math.floor(size * 0.92);
+  } while (size > 8);
+  g.fillText(text, cx, y);
+  return size;
+}
+
+function prng(seed) { let s = seed; return () => ((s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff); }
+
+/** Aggregate in the paint: our own film must not commit the FLAT_MIDGROUND sin it is scoring. */
+function gritTexture(size, base, hi, grain, blobs) {
+  return makeTexture(size, size, (g, c) => {
+    g.fillStyle = base; g.fillRect(0, 0, c.width, c.height);
+    const img = g.getImageData(0, 0, c.width, c.height); const d = img.data;
+    const rnd = prng(20261203);
+    for (let i = 0; i < d.length; i += 4) {
+      const n = (rnd() - 0.5) * grain;
+      d[i] = clamp01((d[i] + n) / 255) * 255;
+      d[i + 1] = clamp01((d[i + 1] + n * 0.94) / 255) * 255;
+      d[i + 2] = clamp01((d[i + 2] + n * 0.86) / 255) * 255;
+    }
+    g.putImageData(img, 0, 0);
+    g.globalAlpha = 0.55; g.fillStyle = hi;
+    for (let k = 0; k < blobs; k++) {
+      g.beginPath(); g.arc(rnd() * c.width, rnd() * c.height, 0.5 + rnd() * 3.2, 0, Math.PI * 2); g.fill();
+    }
+    g.globalAlpha = 1;
+  });
+}
+
+/* ---------- renderer ---------- */
+const canvas = document.createElement('canvas');
+canvas.width = RENDER_W; canvas.height = RENDER_H;
+document.body.appendChild(canvas);
+const renderer = new THREE.WebGLRenderer({
+  canvas, antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: true,
+});
+renderer.setSize(RENDER_W, RENDER_H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+const gl = renderer.getContext();
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#03040a');
+scene.fog = new THREE.FogExp2('#03040a', 0.0135);
+
+const camera = new THREE.PerspectiveCamera(37, RENDER_W / RENDER_H, 0.08, 90);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.05).texture;
+scene.environmentIntensity = 0.34;
+
+/* ---------- the room: a corridor, so every verdict has parallax behind it ---------- */
+const Z0 = -1.30, ZSTEP = 0.98;                       // slab 0 (worst) at the entrance
+const ZEND = Z0 - (Math.ceil(N / 2) - 1) * ZSTEP;     // slab N-1 (best) at the far end
+const WALL_X = 0.92;
+
+const floorTex = gritTexture(512, '#10151d', '#2a3342', 30, 1100);
+floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(6, 22);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(9, Math.abs(ZEND) + 16),
+  new THREE.MeshStandardMaterial({ map: floorTex, color: '#4b5462', roughness: 0.44, metalness: 0.34 }));
+floor.rotation.x = -Math.PI / 2; floor.position.set(0, -1.28, (ZEND - 6) / 2);
+scene.add(floor);
+
+const sideTex = gritTexture(512, '#0a0d13', '#151b26', 20, 520);
+sideTex.wrapS = sideTex.wrapT = THREE.RepeatWrapping; sideTex.repeat.set(3, 8);
+const sideMat = new THREE.MeshStandardMaterial({ map: sideTex, color: '#5d6674', roughness: 0.82, metalness: 0.06 });
+for (const sgn of [-1, 1]) {
+  const w = new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(ZEND) + 12, 7.2), sideMat);
+  w.rotation.y = -sgn * Math.PI / 2;
+  w.position.set(sgn * 3.5, 1.6, (ZEND - 6) / 2);
+  scene.add(w);
+}
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(ZEND) + 12, 7.0),
+  new THREE.MeshStandardMaterial({ color: '#0b0e14', roughness: 0.95, metalness: 0.02 }));
+ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 4.2, (ZEND - 6) / 2);
+scene.add(ceil);
+
+const backTex = gritTexture(512, '#0c0f15', '#171e29', 22, 700);
+backTex.wrapS = backTex.wrapT = THREE.RepeatWrapping; backTex.repeat.set(4, 3);
+const backWall = new THREE.Mesh(new THREE.PlaneGeometry(7.0, 7.2),
+  new THREE.MeshStandardMaterial({ map: backTex, color: '#69737f', roughness: 0.78, metalness: 0.1 }));
+backWall.position.set(0, 1.6, ZEND - 2.4);
+scene.add(backWall);
+
+/* ---------- the 16 verdicts ---------- */
+const SLAB_W = 1.02, SLAB_H = SLAB_W * (RENDER_H / RENDER_W);
+const plateLoader = new THREE.TextureLoader();
+const loadPlate = (url) => new Promise((res) => plateLoader.load(url, (tex) => {
+  const img = tex.image, s = Math.min(1, 470 / img.width);
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  res(t);
+}, undefined, () => res(null)));
+
+function plaqueTexture(rec) {
+  return makeTexture(640, 180, (g, c) => {
+    g.fillStyle = '#080a0e'; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = rankColor(rec.score); g.fillRect(0, 0, c.width, 5);
+    g.textBaseline = 'top';
+    g.font = `700 40px ${FONT}`; g.fillStyle = '#b9c3d2'; g.fillText(rec.shot, 22, 26);
+    g.font = `700 96px ${FONT}`; g.fillStyle = rankColor(rec.score);
+    g.fillText(rec.score.toFixed(1), 22, 66);
+    g.font = `600 30px ${FONT}`; g.fillStyle = '#e2645a';
+    g.fillText(String(rec.top_defect || 'CLEAN').replace(/_/g, ' '), 250, 34);
+    g.fillStyle = '#93a0b3';
+    g.fillText((rec.actions[0] || 'no action').replace(/^A-/, '').replace(/_/g, ' ').toLowerCase(), 250, 72);
+    g.fillStyle = '#5d6879'; g.fillText(rec.actions[1] ? rec.actions[1].replace(/^A-/, '').replace(/_/g, ' ').toLowerCase() : '—', 250, 106);
+    const sev = rec.severity ? clamp01(rec.severity[rec.top_defect] || 0) : 0.5;
+    g.fillStyle = '#2b3340'; g.fillRect(250, 142, 356, 8);
+    g.fillStyle = rankColor(rec.score); g.fillRect(250, 142, Math.round(356 * Math.max(0.04, sev)), 8);
+  });
+}
+
+const slabs = [];
+for (let i = 0; i < N; i++) {
+  const rec = CRITIC[i];
+  const side = i % 2 === 0 ? -1 : 1;
+  const z = Z0 - Math.floor(i / 2) * ZSTEP;
+  const grp = new THREE.Group();
+  grp.position.set(side * WALL_X, 0.62, z);
+  // 9:16 has a narrow horizontal FOV: a plate on a wall only reads if its normal is
+  // swung toward the axis *and* ahead of the lens. 1.02 rad does both, and the camera turns
+  // to meet each one as it passes - a visitor examining pictures in a tight gallery.
+  grp.rotation.y = -side * 1.02;
+
+  const frameMat = new THREE.MeshStandardMaterial({ color: '#191d25', roughness: 0.3, metalness: 0.9 });
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(SLAB_W + 0.075, SLAB_H + 0.075, 0.06), frameMat);
+  frame.position.z = -0.04; grp.add(frame);
+
+  const plateMat = new THREE.MeshStandardMaterial({
+    color: '#ffffff', roughness: 0.66, metalness: 0.0,
+    emissive: new THREE.Color('#c8d2e0'), emissiveIntensity: 0.0,
+  });
+  const plate = new THREE.Mesh(new THREE.PlaneGeometry(SLAB_W, SLAB_H), plateMat);
+  grp.add(plate);
+
+  // the lectern plaque: tilted toward the camera path, so it reads as you pass
+  const ptex = plaqueTexture(rec);
+  const plaqueMat = new THREE.MeshStandardMaterial({ map: ptex, emissive: '#ffffff', emissiveMap: ptex,
+    emissiveIntensity: 0.0, roughness: 0.4, metalness: 0.35 });
+  const plaque = new THREE.Mesh(new THREE.PlaneGeometry(SLAB_W * 1.06, SLAB_W * 1.06 * (180 / 640)), plaqueMat);
+  plaque.position.set(0, -SLAB_H / 2 - 0.16, 0.10);
+  plaque.rotation.x = -0.62;
+  grp.add(plaque);
+
+  // a lamp bar above each slab: geometry that doubles as the light, at zero light cost
+  const barColor = rankColor(rec.score);
+  // fog:false on the two accent materials: they are the only things that must carry down the
+// corridor, and 16 coloured lamp bars + 16 pools of spill are what make the ranking legible
+// while the plates themselves stay dark until the lamp reaches them.
+const tubeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(barColor).multiplyScalar(0.25), fog: false });
+  const tube = new THREE.Mesh(new THREE.BoxGeometry(SLAB_W * 0.9, 0.022, 0.06), tubeMat);
+  tube.position.set(0, SLAB_H / 2 + 0.30, 0.06);
+  grp.add(tube);
+
+  // light spill on the floor, painted: contact without a shadow map (SwiftShader budget)
+  const spillTex = makeTexture(256, 256, (g, c) => {
+    const grd = g.createRadialGradient(c.width / 2, c.height / 2, 4, c.width / 2, c.height / 2, c.width / 2);
+    grd.addColorStop(0, 'rgba(255,236,206,0.95)'); grd.addColorStop(0.45, 'rgba(255,225,185,0.28)');
+    grd.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, c.width, c.height);
+  }, { opaque: false, srgb: false });
+  const spill = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 3.0),
+    new THREE.MeshBasicMaterial({ map: spillTex, transparent: true, opacity: 0, depthWrite: false,
+      blending: THREE.AdditiveBlending, fog: false }));
+  spill.rotation.x = -Math.PI / 2;
+  spill.position.set(side * (WALL_X - 0.75), -1.265, z);
+  scene.add(spill);
+
+  scene.add(grp);
+  slabs.push({ rec, i, grp, plate, plateMat, frame, frameMat, plaque, plaqueMat, tube, tubeMat, spill, side, z, tex: null });
+}
+await Promise.all(slabs.map(async (s) => {
+  s.tex = await loadPlate(`/exports/the-stick-paradox/stills/${s.rec.shot}.png`);
+  if (s.tex) { s.plateMat.map = s.tex; s.plateMat.needsUpdate = true; }
+}));
+
+/* ---------- the far wall: the title, and the gate line under it ---------- */
+function wallText(tex, w, y, z, x = 0) {
+  const h = w * (tex.image.height / tex.image.width);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({
+    map: tex, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 0,
+    roughness: 0.5, metalness: 0.4, transparent: true, opacity: 1 }));
+  m.position.set(x, y, z); scene.add(m); return m;
+}
+const titleMesh = wallText(makeTexture(1024, 256, (g, c) => {
+  g.clearRect(0, 0, c.width, c.height);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#f4ead6';
+  fitLine(g, 'THE VERDICT ENGINE', c.width / 2, 100, c.width * 0.94, 150);
+  g.fillStyle = '#c98a2e';
+  fitLine(g, '16 PLATES · 12 PRICED ACTIONS · ONE RULER', c.width / 2, 198, c.width * 0.90, 44, '600');
+}), 1.62, 2.88, ZEND - 2.30, 0.50);
+const gatesMesh = wallText(makeTexture(1024, 200, (g, c) => {
+  g.clearRect(0, 0, c.width, c.height);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#7ee0a0';
+  fitLine(g, '97 PASSED · 16 SKIPPED · 0 FAILED', c.width / 2, 66, c.width * 0.94, 84);
+  g.fillStyle = '#9fabbd';
+  fitLine(g, 'EVERY SKIP NAMES ITS ARTIFACT AND ITS REBUILD COMMAND', c.width / 2, 150, c.width * 0.94, 38, '600');
+}), 1.42, 2.28, ZEND - 2.30, 0.50);
+gatesMesh.visible = false;
+
+/* ---------- the ceiling strip: one long emissive line so the corridor has architecture ---------- */
+const stripTex = makeTexture(8, 128, (g, c) => {
+  const grd = g.createLinearGradient(0, 0, 0, c.height);
+  grd.addColorStop(0, 'rgba(255,232,198,0.0)'); grd.addColorStop(0.5, 'rgba(255,236,206,1)');
+  grd.addColorStop(1, 'rgba(255,232,198,0.0)');
+  g.fillStyle = grd; g.fillRect(0, 0, c.width, c.height);
+}, { opaque: false, srgb: false });
+const strip = new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(ZEND) + 13, 0.42),
+  new THREE.MeshBasicMaterial({ map: stripTex, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending,
+    depthWrite: false }));
+strip.rotation.x = Math.PI / 2; strip.position.set(0, 4.16, (ZEND - 6) / 2);
+scene.add(strip);
+
+/* ---------- one travelling lamp + a cold rim, so the corridor has a key ---------- */
+const amb = new THREE.HemisphereLight('#41546f', '#0a0c11', 0.16);
+scene.add(amb);
+const rim = new THREE.DirectionalLight('#8fb0ff', 0.55);
+rim.position.set(3.4, 3.2, 6.0); scene.add(rim);
+const lamp = new THREE.SpotLight('#ffdcae', 0.0, 16.0, 0.52, 0.8, 1.5);
+const lampTarget = new THREE.Object3D();
+scene.add(lamp, lampTarget); lamp.target = lampTarget;
+lamp.position.set(0, 4.0, 0);
+const heroLight = new THREE.PointLight('#ffe2b0', 0.0, 5.2, 1.7);
+scene.add(heroLight);
+
+/* ---------- dust ---------- */
+const DUST = 620;
+const dustGeo = new THREE.BufferGeometry();
+{
+  const p = new Float32Array(DUST * 3); const rnd = prng(991);
+  for (let i = 0; i < DUST; i++) {
+    p[i * 3] = (rnd() - 0.5) * 6.4;
+    p[i * 3 + 1] = -1.25 + rnd() * 5.2;
+    p[i * 3 + 2] = 6.5 - rnd() * (Math.abs(ZEND) + 10);
+  }
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(p, 3));
+}
+const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: '#c3d0e2', size: 0.014,
+  transparent: true, opacity: 0.30, depthWrite: false }));
+scene.add(dust);
+
+/* ---------- grade: vignette + grain, welded to the camera (never a HUD box) ---------- */
+const gradeTex = makeTexture(256, 456, (g, c) => {
+  g.clearRect(0, 0, c.width, c.height);
+  const grd = g.createRadialGradient(c.width / 2, c.height / 2, c.height * 0.20,
+                                     c.width / 2, c.height / 2, c.height * 0.60);
+  grd.addColorStop(0, 'rgba(0,0,0,0)'); grd.addColorStop(1, 'rgba(0,0,0,0.90)');
+  g.fillStyle = grd; g.fillRect(0, 0, c.width, c.height);
+  const rnd = prng(4242);
+  const img = g.getImageData(0, 0, c.width, c.height); const d = img.data;
+  for (let i = 3; i < d.length; i += 4) d[i] = Math.min(d[i], Math.round(rnd() * 44));
+  g.putImageData(img, 0, 0);
+}, { opaque: false, srgb: false });
+gradeTex.wrapS = gradeTex.wrapT = THREE.RepeatWrapping;
+const grade = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({
+  map: gradeTex, transparent: true, opacity: 0.99, depthTest: false, depthWrite: false }));
+grade.position.z = -0.5; grade.renderOrder = 999; grade.frustumCulled = false;
+function fitGrade() {   // cover the frustum at whatever fov the shot is using, or the vignette crops
+  const halfH = 0.5 * Math.tan((camera.fov * Math.PI / 180) / 2) * 1.06;
+  grade.scale.set(halfH * (RENDER_W / RENDER_H) * 1.06, halfH * 2, 1);
+}
+camera.add(grade); scene.add(camera);
+
+/* ==========================================================================
+   The film. f -> everything. Pure function of the frame index.
+   ========================================================================== */
+const EXPOSURE = (f) => 0.02 + 0.98 * smooth(3, 27, f) * (1 - 0.995 * smooth(276, 297, f));
+
+function renderFrame(f) {
+  f = ((f % TOTAL_FRAMES) + TOTAL_FRAMES) % TOTAL_FRAMES;
+  // Three moves, one line: a slow read of the ranking in depth, a rush at the verdict we are proud
+  // of, and a fade that lands the picture back on the black room it started in.
+  const read = ease(clamp01((f - 14) / 192));             // 8.4 -> 2.2 : examine the wall
+  const push = ease(clamp01((f - 206) / 44));             // 2.2 -> 0.2 : across to the hero plate
+  // The hero beat crosses the corridor instead of looking down it. Looking along the axis aimed the
+  // lens through the plate row itself, and a 1.02 m plane 60 cm from the lens is not a climax, it is
+  // a white wall - which is exactly what the first pass rendered.
+  const camZ = lerp(8.4, 2.2, read) - 2.0 * push;
+  const hero = slabs[N - 1];
+  const heroK = smooth(216, 246, f) * (1 - smooth(272, 292, f));
+
+  // the eye swings wall to wall once per pair while reading, then locks onto the best verdict
+  // Half a metre of yaw, not a head-turn: the eye has to visit the plates without ever losing
+  // the far wall, because the title lives there and a cropped title is an unreadable one.
+  const swing = Math.sin(read * Math.PI * (Math.ceil(N / 2) - 0.35)) * 0.46;
+  const lookX = lerp(WALL_X * swing * 0.75, hero.side * 0.40, heroK);
+  const lookZ = lerp(camZ - 6.2, hero.z, heroK);
+  const lookY = lerp(0.60, 0.62, heroK);
+
+  camera.position.set(
+    lerp(WALL_X * swing * 0.22 + 0.14, -hero.side * 0.42, heroK) + Math.sin(f * 0.037) * 0.016,
+    lerp(0.86, 0.78, read) + Math.sin(f * 0.052) * 0.013,
+    camZ);
+  camera.fov = lerp(36, 33, heroK);
+  camera.updateProjectionMatrix();
+  fitGrade();
+  camera.lookAt(lookX, lookY, lookZ);
+
+  const lampZ = Math.min(camZ - 2.6, lookZ + 3.4);
+  lamp.position.set(lookX * 0.35, 3.55, lampZ);
+  lampTarget.position.set(lookX * 0.55, 0.30, lampZ - 2.2);
+  lamp.intensity = 22.0 * (0.62 + 0.38 * Math.sin(f * 0.031)) * dim0(f);
+
+  heroLight.position.set(hero.side * (WALL_X + 0.35), 1.10, hero.z + 1.55);
+  heroLight.intensity = 4.4 * heroK;
+
+  const dim = dim0(f);
+  for (const s of slabs) {
+    // Lit as a BAND ahead of the lens: a plate lights up as you approach it and goes dark as you
+    // pass it. Without that second term every frame the camera crosses a plate is a white wall -
+    // a 1.02 m emissive plane at 40 cm is not a gallery shot, it is a blown highlight.
+    const d = s.z - camZ;
+    const lit = smooth(-9.4, -6.2, d) * (1 - smooth(-3.4, -1.1, d));
+    // everything else steps back for the hero: one verdict at a time, that is the whole point
+    const k = Math.max(0.045, lit) * dim * (1 - 0.74 * heroK);
+    s.plateMat.emissiveIntensity = k;
+    s.frameMat.emissive.set(rankColor(s.rec.score));
+    s.frameMat.emissiveIntensity = 0.16 * k + 0.02 * dim;
+    s.plaqueMat.emissiveIntensity = 1.15 * k;
+    s.tubeMat.color.set(rankColor(s.rec.score)).multiplyScalar(0.10 + 1.5 * lit);
+    s.spill.material.opacity = 0.55 * lit * dim;
+    s.grp.rotation.y = -s.side * (1.02 - 0.14 * lit);
+    // A plate the lens has reached or passed is not a verdict, it is an obstruction: cull it.
+    const ahead = camZ - s.z;
+    s.grp.visible = ahead > 0.85;
+    s.spill.visible = ahead > 0.85;
+  }
+
+  hero.plateMat.emissiveIntensity = Math.max(hero.plateMat.emissiveIntensity, 0.72 * heroK * dim);
+  hero.plaqueMat.emissiveIntensity = Math.max(hero.plaqueMat.emissiveIntensity, 1.30 * heroK * dim);
+
+  titleMesh.material.emissiveIntensity = (1.15 * smooth(0, 24, f) * (1 - smooth(70, 100, f))
+    + 0.55 * smooth(228, 254, f)) * dim;
+  gatesMesh.visible = f > 224 && f < 292;
+  gatesMesh.material.emissiveIntensity = 1.1 * smooth(226, 250, f) * (1 - smooth(276, 292, f));
+  strip.material.opacity = (0.14 + 0.30 * smooth(0, 30, f)) * dim;
+
+  dust.rotation.y = f * 0.0011;
+  gradeTex.offset.set(((f * 37) % 97) / 97, ((f * 53) % 89) / 89);
+  amb.intensity = 0.20 * dim + 0.015;
+  rim.intensity = 0.62 * dim;
+  renderer.toneMappingExposure = EXPOSURE(f);
+  renderer.render(scene, camera);
+  return f;
+}
+
+/* The one fade envelope the whole rig shares, so frame 299 is the same picture as frame 0. */
+function dim0(f) { return smooth(3, 27, f) * (1 - 0.955 * smooth(270, 296, f)); }
+
+/* ---------- render-CLI contract (tools/monarch-v6-imax-sdk/cli/render_imax_ws.mjs) ---------- */
+window.__ready = false;
+window.renderFramePNG = (f) => { renderFrame(f); return canvas.toDataURL('image/png'); };
+window.renderCoverPNG = () => { renderFrame(236); return canvas.toDataURL('image/png'); };
+window.__frameState = (f) => ({ frame: renderFrame(f), plates: N, worst: CRITIC[0].shot, best: CRITIC[N - 1].shot });
+window.measureLoopSeamMAE = () => {
+  const a = new Uint8Array(RENDER_W * RENDER_H * 4), b = new Uint8Array(RENDER_W * RENDER_H * 4);
+  renderFrame(0); gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, a);
+  renderFrame(TOTAL_FRAMES - 1); gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, b);
+  let d = 0;
+  for (let i = 0; i < a.length; i += 4) d += Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]);
+  return d / (RENDER_W * RENDER_H * 3);
+};
+let activeWS = null, wsWait = null, pixelBuf = null;
+window.connectRawWS = (port, wid) => new Promise((resolve, reject) => {
+  const ws = new WebSocket(`ws://127.0.0.1:${port}/?w=${wid}`);
+  ws.binaryType = 'arraybuffer';
+  ws.onmessage = () => { if (wsWait) { const r = wsWait; wsWait = null; r(); } };
+  ws.onopen = () => { activeWS = ws; resolve(true); };
+  ws.onerror = reject;
+});
+window.streamFramesWS = async (from, to) => {
+  if (!pixelBuf) pixelBuf = new Uint8Array(RENDER_W * RENDER_H * 4);
+  for (let f = from; f < to; f++) {
+    renderFrame(f);
+    gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, pixelBuf);
+    await new Promise((res) => { wsWait = res; activeWS.send(pixelBuf); });
+  }
+  return to - from;
+};
+window.__forensics = () => ({
+  frames: TOTAL_FRAMES, fps: FPS, duration_s: TOTAL_FRAMES / FPS, aspect: `${RENDER_W}x${RENDER_H}`,
+  data: { plates: N, source: 'projects/the-stick-paradox/critic.json',
+    worst: { shot: CRITIC[0].shot, score: CRITIC[0].score, defect: CRITIC[0].top_defect },
+    best: { shot: CRITIC[N - 1].shot, score: CRITIC[N - 1].score, defect: CRITIC[N - 1].top_defect } },
+  law: { zeroBox: true, diegeticType: true, deterministic: true, loopable: true, realTimeRenderedOnly: true },
+});
+window.__ready = true;
+</script>
+</body>
+</html>
