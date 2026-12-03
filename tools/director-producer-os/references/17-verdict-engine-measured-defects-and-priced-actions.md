@@ -178,3 +178,24 @@ from falloff; a gallery that is evenly lit is a grid.
 Finally: an emissive mesh whose intensity is 0 is **still visible**, because its `map` catches the room.
 Fading the title's `emissiveIntensity` to 0 left a grey "THE VERDICT ENGINE" floating mid-corridor;
 unlit diegetic type has to be `visible = false`, not dimmed.
+
+## A20 — a set has to exist before it can be lit: the room was 7 m wide and the plates were at 0.92 m
+
+The corridor film spent a long time rendering "objects floating in a black void". The cause was not
+lighting at all - it was geometry: the side walls were built at `x = ±3.5` while the slabs were mounted
+at `WALL_X = 0.92`, so every plate hung in the middle of a room five metres wider than its own wall.
+Nothing in front of a wall is "mounted", and a lamp with nothing to graze has no falloff to show.
+Pulling the walls to `x = ±1.30` - so the outer edge of a swung slab lands within a centimetre of the
+plaster - did more for the look than every exposure change put together, and it also fixed the depth cue:
+a narrow room gives the lens a vanishing line, which is what "gallery" actually means.
+
+Same class of bug, two more instances found the same day:
+* the ceiling was at `y = 4.2` while the travelling spot sat at `y = 3.55`: the lamp was *inside* the
+  room and the ceiling was above it - fine - but when the ceiling dropped to 3.1 the spot ended up over
+  it, and the walls went black again. Any time a ceiling moves, every light height in the file is now
+  re-read, not assumed.
+* `loadPlate` assigned `plateMat.map` only. A `MeshStandardMaterial` with `color: '#000000'` and no
+  `emissiveMap` shows *nothing* in its emissive term and nothing in its diffuse term - which is how a
+  "fixed, no longer clipping" render came back as uniformly white slabs (the white was the uniform
+  `emissive` colour, not the picture). A lightbox needs the still in `emissiveMap`; the `map` is then
+  redundant except for grazing light. Check the *channel*, not just the intensity.

@@ -107,7 +107,7 @@ const gl = renderer.getContext();
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#03040a');
-scene.fog = new THREE.FogExp2('#03040a', 0.0135);
+scene.fog = new THREE.FogExp2('#03040a', 0.0142);
 
 const camera = new THREE.PerspectiveCamera(37, RENDER_W / RENDER_H, 0.08, 90);
 const pmrem = new THREE.PMREMGenerator(renderer);
@@ -121,30 +121,34 @@ const WALL_X = 0.92;
 
 const floorTex = gritTexture(512, '#10151d', '#2a3342', 30, 1100);
 floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(6, 22);
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(9, Math.abs(ZEND) + 16),
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(3.4, Math.abs(ZEND) + 16),
   new THREE.MeshStandardMaterial({ map: floorTex, color: '#4b5462', roughness: 0.44, metalness: 0.34 }));
 floor.rotation.x = -Math.PI / 2; floor.position.set(0, -1.28, (ZEND - 6) / 2);
 scene.add(floor);
 
 const sideTex = gritTexture(512, '#0a0d13', '#151b26', 20, 520);
 sideTex.wrapS = sideTex.wrapT = THREE.RepeatWrapping; sideTex.repeat.set(3, 8);
-const sideMat = new THREE.MeshStandardMaterial({ map: sideTex, color: '#5d6674', roughness: 0.82, metalness: 0.06 });
+const sideMat = new THREE.MeshStandardMaterial({ map: sideTex, color: '#7c8695', roughness: 0.74, metalness: 0.05 });
+/* The corridor used to be 7 m wide with the slabs floating at +/-0.92 - a black void with panels in
+   it, which is why mid-film frames read as empty. The room is now as narrow as the plates: the outer
+   edge of a swung slab lands within a centimetre of the wall, so every plate is *mounted*, and the
+   lamp has a surface to graze behind it. Narrow rooms also give the film its scale cue. */
 for (const sgn of [-1, 1]) {
-  const w = new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(ZEND) + 12, 7.2), sideMat);
+  const w = new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(ZEND) + 12, 5.6), sideMat);
   w.rotation.y = -sgn * Math.PI / 2;
-  w.position.set(sgn * 3.5, 1.6, (ZEND - 6) / 2);
+  w.position.set(sgn * 1.30, 1.5, (ZEND - 6) / 2);
   scene.add(w);
 }
-const ceil = new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(ZEND) + 12, 7.0),
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(ZEND) + 12, 2.7),
   new THREE.MeshStandardMaterial({ color: '#0b0e14', roughness: 0.95, metalness: 0.02 }));
-ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 4.2, (ZEND - 6) / 2);
+ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 3.35, (ZEND - 6) / 2);
 scene.add(ceil);
 
 const backTex = gritTexture(512, '#0c0f15', '#171e29', 22, 700);
 backTex.wrapS = backTex.wrapT = THREE.RepeatWrapping; backTex.repeat.set(4, 3);
-const backWall = new THREE.Mesh(new THREE.PlaneGeometry(7.0, 7.2),
+const backWall = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 4.6),
   new THREE.MeshStandardMaterial({ map: backTex, color: '#69737f', roughness: 0.78, metalness: 0.1 }));
-backWall.position.set(0, 1.6, ZEND - 2.4);
+backWall.position.set(0, 1.45, ZEND - 2.4);
 scene.add(backWall);
 
 /* ---------- the 16 verdicts ---------- */
@@ -196,8 +200,12 @@ for (let i = 0; i < N; i++) {
   frame.position.z = -0.04; grp.add(frame);
 
   const plateMat = new THREE.MeshStandardMaterial({
-    color: '#ffffff', roughness: 0.66, metalness: 0.0,
-    emissive: new THREE.Color('#c8d2e0'), emissiveIntensity: 0.0,
+    // A black albedo, on purpose. These are *backlit* plates: the picture is the light source, and
+    // the moment the material also takes diffuse light from the room the two add up - a mid-grey
+    // still (source mean luma 127) came out of the render at ~220 and every plate read as white
+    // card. Kill the diffuse term and the tone of the frame is exactly the tone of the frame.
+    color: '#000000', roughness: 1.0, metalness: 0.0,
+    emissive: new THREE.Color('#ffffff'), emissiveIntensity: 0.0,
   });
   const plate = new THREE.Mesh(new THREE.PlaneGeometry(SLAB_W, SLAB_H), plateMat);
   grp.add(plate);
@@ -228,7 +236,7 @@ const tubeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(barColor).m
     grd.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = grd; g.fillRect(0, 0, c.width, c.height);
   }, { opaque: false, srgb: false });
-  const spill = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 3.0),
+  const spill = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.0),
     new THREE.MeshBasicMaterial({ map: spillTex, transparent: true, opacity: 0, depthWrite: false,
       blending: THREE.AdditiveBlending, fog: false }));
   spill.rotation.x = -Math.PI / 2;
@@ -240,7 +248,14 @@ const tubeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(barColor).m
 }
 await Promise.all(slabs.map(async (s) => {
   s.tex = await loadPlate(`/exports/the-stick-paradox/stills/${s.rec.shot}.png`);
-  if (s.tex) { s.plateMat.map = s.tex; s.plateMat.needsUpdate = true; }
+  if (s.tex) {
+    // map *and* emissiveMap: the plate is a lightbox, so the still has to be the thing that glows.
+    // With only `map` set, the emissive term is a uniform white rectangle and the image is invisible
+    // at any intensity - which is exactly what a frame full of "blown white slabs" turned out to be.
+    s.plateMat.map = s.tex;
+    s.plateMat.emissiveMap = s.tex;
+    s.plateMat.needsUpdate = true;
+  }
 }));
 
 /* ---------- the far wall: the title, and the gate line under it ---------- */
@@ -292,6 +307,11 @@ const lampTarget = new THREE.Object3D();
 scene.add(lamp, lampTarget); lamp.target = lampTarget;
 lamp.position.set(0, 4.0, 0);
 const heroLight = new THREE.PointLight('#ffe2b0', 0.0, 5.2, 1.7);
+/* One travelling wash, parented to nothing and aimed at nothing: the room has plates that light
+   themselves, and a corridor whose walls stay black reads as objects in a void. A dim point at the
+   lens is the cheapest thing that gives the walls and floor a gradient to sit on. */
+const wash = new THREE.PointLight('#9fc0ff', 0.0, 11.0, 1.9);
+scene.add(wash);
 scene.add(heroLight);
 
 /* ---------- dust ---------- */
@@ -340,7 +360,7 @@ camera.add(grade); scene.add(camera);
    asking for an exception: the fade lands on a *visible dark room*, never on digital black, and
    both ends use the identical floor so the loop seam stays a fade rather than a cut. */
 const FADE = (f) => smooth(3, 27, f) * (1 - smooth(270, 296, f));
-const EXPOSURE = (f) => 0.44 + 0.56 * FADE(f);
+const EXPOSURE = (f) => 0.66 + 0.34 * FADE(f);
 
 function renderFrame(f) {
   f = ((f % TOTAL_FRAMES) + TOTAL_FRAMES) % TOTAL_FRAMES;
@@ -351,37 +371,44 @@ function renderFrame(f) {
   const sf = f >= 272 ? (TOTAL_FRAMES - f) : f;
   // Three moves, one line: a slow read of the ranking in depth, a rush at the verdict we are proud
   // of, and a fade that lands the picture back on the black room it started in.
-  const read = ease(clamp01((sf - 14) / 192));             // 8.4 -> 2.2 : examine the wall
-  const push = ease(clamp01((sf - 206) / 44));             // 2.2 -> 0.2 : across to the hero plate
-  // The hero beat crosses the corridor instead of looking down it. Looking along the axis aimed the
-  // lens through the plate row itself, and a 1.02 m plane 60 cm from the lens is not a climax, it is
-  // a white wall - which is exactly what the first pass rendered.
-  const camZ = lerp(8.4, 2.2, read) - 2.0 * push;
+  const read = ease(clamp01((sf - 14) / 192));             // the length of the wall, in one move
+  const push = ease(clamp01((sf - 206) / 44));             // the last half-metre, into the hero plate
+  /* The hero beat used to be "look sideways down the corridor at the far plate". From the entrance
+     that plate is 16 m away: a 1.02 m panel seen at grazing angle, i.e. a bright strip and a black
+     void - the same read-as-a-thumbnail failure in motion. So the camera has to actually *walk the
+     wall* and end up standing in front of the verdict, and the lens has to open, because a 1.84 m
+     corridor will not frame a 2.7 m plate at 33 degrees. HERO_D is solved from the room: the plate is
+     swung 1.02 rad, its normal is (-0.85, 0, 0.52), and standing further than 2.1 m along it puts the
+     camera inside the opposite wall. */
+  const HERO_D = 2.1;
   const hero = slabs[N - 1];
   const heroK = smooth(216, 246, sf);
+  const heroFrontX = hero.side * (WALL_X - 0.85 * HERO_D);
+  const heroFrontZ = hero.z + 0.52 * HERO_D;
 
+  const camZ = lerp(lerp(7.4, hero.z + 5.6, read), heroFrontZ, heroK) - 0.4 * push;
   // the eye swings wall to wall once per pair while reading, then locks onto the best verdict
-  // Half a metre of yaw, not a head-turn: the eye has to visit the plates without ever losing
-  // the far wall, because the title lives there and a cropped title is an unreadable one.
   const swing = Math.sin(read * Math.PI * (Math.ceil(N / 2) - 0.35)) * 0.46;
-  const lookX = lerp(WALL_X * swing * 0.75, hero.side * 0.40, heroK);
+  const lookX = lerp(WALL_X * swing * 0.75, hero.side * WALL_X, heroK);
   const lookZ = lerp(camZ - 6.2, hero.z, heroK);
-  const lookY = lerp(0.60, 0.62, heroK);
+  const lookY = lerp(0.60, 0.50, heroK);
 
   camera.position.set(
-    lerp(WALL_X * swing * 0.22 + 0.14, -hero.side * 0.42, heroK) + Math.sin(sf * 0.037) * 0.016,
-    lerp(0.86, 0.78, read) + Math.sin(sf * 0.052) * 0.013,
+    lerp(WALL_X * swing * 0.22 + 0.14, heroFrontX, heroK) + Math.sin(sf * 0.037) * 0.016,
+    lerp(0.86, 0.95, lerp(read, heroK, heroK)) + Math.sin(sf * 0.052) * 0.013,
     camZ);
-  camera.fov = lerp(36, 33, heroK);
+  camera.fov = lerp(lerp(46, 42, read), 66, heroK);
   camera.updateProjectionMatrix();
   fitGrade();
   camera.lookAt(lookX, lookY, lookZ);
 
   const lampZ = Math.min(camZ - 2.6, lookZ + 3.4);
-  lamp.position.set(lookX * 0.35, 3.55, lampZ);
+  lamp.position.set(lookX * 0.35, 3.05, lampZ);
   lampTarget.position.set(lookX * 0.55, 0.30, lampZ - 2.2);
   lamp.intensity = 22.0 * (0.62 + 0.38 * Math.sin(sf * 0.031)) * dim0(sf);
 
+  wash.position.set(camera.position.x * 0.4, 2.2, camZ - 1.6);
+  wash.intensity = 3.1 * dim0(sf);
   heroLight.position.set(hero.side * (WALL_X + 0.35), 1.10, hero.z + 1.55);
   heroLight.intensity = 4.4 * heroK;
 
@@ -391,34 +418,45 @@ function renderFrame(f) {
     // pass it. Without that second term, every frame in which the camera crosses a plate is a
     // white wall - a 1.02 m emissive plane at 40 cm is not a gallery shot, it is a blown highlight.
     const d = slab.z - camZ;
-    const lit = smooth(-9.4, -6.2, d) * (1 - smooth(-3.4, -1.1, d));
+    /* Brightness is a distance law, not a switch. The first version of this used a two-second
+       smoothstep on approach, which lit every plate inside 9 m equally and turned the corridor into
+       two walls of blank white card: the eye reads depth from falloff, and a gallery that is evenly
+       lit is a contact sheet - the exact failure the 4x4 grid got us. 30/(30+d^2) is a lamp's
+       inverse-square with its knee pulled in; the second term kills the plate as you pass it. */
+    const lit = (46 / (46 + d * d)) * (1 - smooth(-2.4, -1.0, d));
     // one verdict at a time: everything else steps back for the hero
-    const k = Math.max(0.045, lit) * dim * (1 - 0.74 * heroK);
+    const k = Math.max(0.03, 0.60 * lit) * dim * (1 - 0.74 * heroK);
     slab.plateMat.emissiveIntensity = k;
     slab.frameMat.emissive.set(rankColor(slab.rec.score));
     slab.frameMat.emissiveIntensity = 0.16 * k + 0.02 * dim;
     slab.plaqueMat.emissiveIntensity = 1.15 * k;
     slab.tubeMat.color.set(rankColor(slab.rec.score)).multiplyScalar(0.10 + 1.5 * lit);
-    slab.spill.material.opacity = 0.55 * lit * dim;
+    slab.spill.material.opacity = 0.20 * lit * dim;
     slab.grp.rotation.y = -slab.side * (1.02 - 0.14 * lit);
     // a plate the lens has reached or passed is not a verdict, it is an obstruction: cull it
     const ahead = camZ - slab.z;
-    slab.grp.visible = ahead > 0.85;
-    slab.spill.visible = ahead > 0.85;
+    slab.grp.visible = ahead > 0.34;
+    slab.spill.visible = ahead > 0.34;
   }
 
-  hero.plateMat.emissiveIntensity = Math.max(hero.plateMat.emissiveIntensity, 0.72 * heroK * dim);
+  /* 0.66, not 0.86: the hero plate holds S08, whose own p95 luma is 219. At 0.86 the ACES curve
+     pushes that whole highlight range to the ceiling and the *best frame in the film* renders as a
+     glowing rectangle - a lightbox with nothing in it. Backing off keeps the face inside it. */
+  hero.plateMat.emissiveIntensity = Math.min(0.66, Math.max(hero.plateMat.emissiveIntensity, 0.60 * heroK * dim));
   hero.plaqueMat.emissiveIntensity = Math.max(hero.plaqueMat.emissiveIntensity, 1.30 * heroK * dim);
 
-  titleMesh.material.emissiveIntensity = (1.15 * smooth(0, 24, sf) * (1 - smooth(70, 100, sf))
-    + 0.55 * smooth(228, 254, sf)) * dim;
+  /* The sign on the far wall stays lit for the whole film. It used to fade out after the title beat,
+     which left the middle of every read frame as a black hole - a film about FLAT_MIDGROUND shot
+     against an empty midground. A lit sign is diegetic architecture, and it gives the dolly a fixed
+     point to travel toward. */
+  titleMesh.material.emissiveIntensity = 1.05 * dim;
   gatesMesh.visible = sf > 224 && sf < 292;
   gatesMesh.material.emissiveIntensity = 1.1 * smooth(226, 250, sf) * (1 - smooth(276, 292, sf));
   strip.material.opacity = (0.14 + 0.30 * smooth(0, 30, sf)) * dim;
 
   dust.rotation.y = sf * 0.0011;
   gradeTex.offset.set(((sf * 37) % 97) / 97, ((sf * 53) % 89) / 89);
-  amb.intensity = 0.20 * dim + 0.015;
+  amb.intensity = 0.34 * dim + 0.02;
   rim.intensity = 0.62 * dim;
   renderer.toneMappingExposure = EXPOSURE(sf);
   renderer.render(scene, camera);
@@ -426,7 +464,7 @@ function renderFrame(f) {
 }
 
 /* The one fade envelope the whole rig shares, so frame 299 is the same picture as frame 0. */
-function dim0(f) { return 0.20 + 0.80 * FADE(f); }
+function dim0(f) { return 0.40 + 0.60 * FADE(f); }
 
 /* ---------- render-CLI contract (tools/monarch-v6-imax-sdk/cli/render_imax_ws.mjs) ---------- */
 window.__ready = false;
