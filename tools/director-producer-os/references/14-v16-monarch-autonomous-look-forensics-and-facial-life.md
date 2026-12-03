@@ -31,11 +31,40 @@ text**. Nothing is generated.
 
 ```bash
 node --test tools/monarch-v6-imax-sdk/tests/facial_life.test.mjs     # 9 tests, all green
+node projects/<slug>/build_face_tracks.mjs                           # bake + self-verify the face performance
+/home/user/Top1/.venv-look/bin/python -m pytest tools/test_face_tracks.py tools/test_look_forensics.py -q
 ```
 Those 9 tests are the contract: a talking elder **must** exceed `jawOpen 0.4` and hold ≥ 8 visible
 articulation frames per line; blink gaps must land in 2.6–6.6 s with > 0.5 s of spread (a metronome
 fails); closed span must be 2–16 frames at 30 fps; same seed ⇒ byte-identical track; asymmetric
 weights must actually differ left/right or the knob is dead code.
+
+**Baked per-film form (Gate 3.6 asset).** `bakeFilmFaceTracks(lines, opts)` takes the `caption-timings.json`
+line windows and returns frame-indexed rows — `[frame, jawOpen, mouthPucker, mouthFunnel, mouthStretch,
+eyeBlink, browInnerUp]` — which `projects/the-stick-paradox/build_face_tracks.mjs` writes to
+`projects/the-stick-paradox/face-tracks.json` (30,843 bytes, 1,065 rows over 1,380 frames). `createFaceTrackSampler(baked)`
+is the O(1) frame-time accessor for the render loop, and it applies the two things a real face needs and a
+generator forgets: the elder opens to 0.9× (dentures), and the right side of the mouth is 86–94 % of the left.
+Measured on the shipped script: 5/5 voiced beats covered, per-line mouth coverage **90.5 %–100 %**, peak
+`jawOpen` 0.77–0.816, **36 fully-closed lid frames** (≈ 9 blinks of 1.2 s total), and **20 rows stripped from
+the 21-frame pre-throw vacuum** because the face must not chew scenery in a beat of engineered silence.
+
+The builder *self-verifies* (it deletes its own output if coverage < 90 %, peak jaw < 0.4 or the lids never
+reach 0.95) and `tools/test_face_tracks.py` (4 tests, all green) re-asserts it, including **determinism: re-running
+the bake must produce byte-identical JSON** — the same property that makes a re-render of the master auditable.
+
+**Forensic fact the renderer must respect (measured, `0f976d4`):** the shipped cast `stick_paradox_cast_v15.glb`
+has **13 meshes and 0 morph-target sets**, on a **67-joint** skeleton that contains `Neck`, `Head`,
+`HeadTop_End`, `LeftEye`, `RightEye`, `EyeLeft`, `EyeRight`, `Actor_Head` and `Wolf3D_Teeth` — **and no jaw bone**.
+So the weights cannot be splatted as ARKit morphs; there are exactly two honest application paths:
+(a) a deterministic deform pass (`onBeforeCompile` over `Wolf3D_Head`/`Wolf3D_Beard`/`Wolf3D_Teeth`, jaw pivot
+derived from the `Head` joint, opening as a rotation about that pivot in view space), or
+(b) add a `Jaw` joint to the rig and skin the lower-face vertices to it.
+Both must be proven on **stills first** (≈ 85 s per 16-plate pass) at full 1080×1920, and both carry the known
+trap from this film's history: **replacing head/beard materials wipes the painted GLB atlas**, so the deformer
+must be installed *on the existing material* (`material.onBeforeCompile` + shared uniforms), never by swapping
+the material. Until one lands, `face-tracks.json` is the contract the renderer owes, and the deviation
+("voiced shots render with a solved but unapplied face track") stays recorded here.
 
 **Integration rule (Gate 3.6).** Any shot whose VO contains speech gets
 `speakLine(line, {fps: RENDER_FPS})` written to a JSON track, and the renderer applies

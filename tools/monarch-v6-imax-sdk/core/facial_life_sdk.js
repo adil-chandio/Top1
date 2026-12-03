@@ -384,6 +384,92 @@ export function unknownArkitChannels(weights = {}) {
   return Object.keys(weights).filter((k) => !known.has(k));
 }
 
+/**
+ * Bake a whole film: per-line mouth tracks aligned to the caption windows + one blink curve
+ * for the entire timeline, snapped to the line boundaries. Returns the compact, renderer-facing
+ * form (frame-indexed Int rows), which is what a JSON asset next to `caption-timings.json`
+ * should hold so the render loop never re-derives speech from text at frame time.
+ *
+ * `lines`: [{ id, t0, t1, display }] (the caption-timings shape this studio already owns).
+ */
+export function bakeFilmFaceTracks(lines = [], opts = {}) {
+  const { fps = 30, totalFrames = null, intensity = 0.92, asymmetry = 0.12, leadFrames = 2 } = opts;
+  const peaks = lines.map((l) => l.t1);
+  const out = {
+    schema: 'top1.face_tracks/1',
+    fps,
+    intensity,
+    asymmetry,
+    leadFrames,
+    lines: [],
+    /** frame -> [jawOpen, mouthPucker, mouthFunnel, mouthStretch, eyeBlink, browInnerUp] */
+    rows: [],
+  };
+  const table = new Map();
+  for (const ln of lines) {
+    const track = speakLine(ln.display || '', { fps, intensity, asymmetry, leadFrames });
+    const f0 = Math.round((ln.t0 || 0) * fps);
+    const f1 = Math.round((ln.t1 ?? ((ln.t0 || 0) + track.durationFrames / fps)) * fps);
+    for (let k = 0; k < track.frames.length; k += 1) {
+      const fr = track.frames[k];
+      const at = f0 + fr.frame;
+      if (fr.shape === 'REST') continue;
+      const a = fr.arkit;
+      const cur = table.get(at) || [0, 0, 0, 0, 0, 0];
+      cur[0] = Math.max(cur[0], a.jawOpen || 0);
+      cur[1] = Math.max(cur[1], a.mouthPucker || 0);
+      cur[2] = Math.max(cur[2], a.mouthFunnel || 0);
+      cur[3] = Math.max(cur[3], ((a.mouthStretchLeft || 0) + (a.mouthStretchRight || 0)) / 2);
+      table.set(at, cur);
+    }
+    const covered = [...table.keys()].filter((f) => f >= f0 && f <= f1).length;
+    out.lines.push({
+      id: ln.id, frame0: f0, frame1: f1,
+      phonemes: track.phonemes.length,
+      visemeEvents: track.eventCount,
+      coveredFrames: covered,
+      coverage: +((f1 > f0 ? covered / (f1 - f0 + 1) : 0)).toFixed(3),
+      peakJawOpen: +Math.max(0, ...track.frames.map((f) => f.arkit.jawOpen || 0)).toFixed(3),
+    });
+  }
+  const frames = totalFrames || Math.max(...lines.map((l) => Math.round((l.t1 || 0) * fps))) + 1;
+  for (let f = 0; f < frames; f += 1) {
+    const b = evaluateBlinkCurve(f / fps, { fps, phrasePeaks: peaks });
+    const row = table.get(f);
+    if (b.left > 0.02 || row) {
+      out.rows.push([
+        f,
+        +((row ? row[0] : 0)).toFixed(3),
+        +((row ? row[1] : 0)).toFixed(3),
+        +((row ? row[2] : 0)).toFixed(3),
+        +((row ? row[3] : 0)).toFixed(3),
+        +b.left.toFixed(3),
+        +b.brow.toFixed(3),
+      ]);
+    }
+  }
+  out.frames = frames;
+  return out;
+}
+
+/** Frame-time accessor used by the renderer: O(1) after a one-pass index build. */
+export function createFaceTrackSampler(baked) {
+  const idx = new Map();
+  for (const r of baked.rows || []) idx.set(r[0], r);
+  const KEYS = ['jawOpen', 'mouthPucker', 'mouthFunnel', 'mouthStretch', 'eyeBlink', 'browInnerUp'];
+  return function sample(frame) {
+    const r = idx.get(Math.round(frame));
+    const w = {};
+    KEYS.forEach((k, i) => { w[k] = r ? r[i + 1] : 0; });
+    w.mouthStretchLeft = w.mouthStretch;
+    w.mouthStretchRight = +(w.mouthStretch * 0.86).toFixed(3);   // the face is not symmetrical
+    w.eyeBlinkLeft = w.eyeBlink;
+    w.eyeBlinkRight = +(w.eyeBlink * 0.94).toFixed(3);
+    w.jawOpen = +(w.jawOpen * 0.9).toFixed(3);                    // an elder with dentures opens less
+    return w;
+  };
+}
+
 // ---------------------------------------------------------------------------- helpers
 
 function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
