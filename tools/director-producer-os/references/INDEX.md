@@ -17,6 +17,8 @@ agent open it. Read the ones you trigger; a skipped law is how a film ships with
 | 16 | `16-god-director-roadmap.md` | **the forward plan**: prompt→master autonomy, the Verdict Engine (`frame_critic.py`), atomic shot ops + `fix_actions.json`, bounded loops (**law A12**), `budget_planner` + `render_costs`, and the `outcome_ledger` that makes the next film better |
 
 **Standing commands** (all CPU-only, all green as of `15`):
+> Run `bash tools/bootstrap_look_env.sh` once per fresh sandbox first: `.venv-look/` and `/tmp/*` are wiped on recycle, so these paths do not exist in a clean checkout.
+
 ```bash
 node --test tools/monarch-v6-imax-sdk/tests/facial_life.test.mjs
 /home/user/Top1/.venv-look/bin/python -m pytest tools/test_look_forensics.py tools/test_face_tracks.py tools/test_loop_seek.py -q

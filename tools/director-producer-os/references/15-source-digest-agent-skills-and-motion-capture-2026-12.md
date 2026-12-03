@@ -49,6 +49,8 @@ cane-beat upper-body gesture, `model=<our uploaded custom character>` → poll `
    are the contract; `loop_seek.py` therefore defaults to `--plan` and refuses to touch audio unless
    `--keep-audio` is passed explicitly.
 
+> Run `bash tools/bootstrap_look_env.sh` once per fresh sandbox first: `.venv-look/` and `/tmp/*` are wiped on recycle, so these paths do not exist in a clean checkout.
+
 ```bash
 /home/user/Top1/.venv-look/bin/python tools/loop_seek.py exports/<slug>/<master>.mp4 --json exports/<slug>/loop-seek.json
 /home/user/Top1/.venv-look/bin/python -m pytest tools/test_loop_seek.py -q            # 5 passed
