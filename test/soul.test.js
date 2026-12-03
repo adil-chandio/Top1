@@ -132,6 +132,15 @@ test('retention curve scores a well-formed plan above 55', () => {
   assert.ok(plan.curve.length > 50);
 });
 
+test('planner stays gapless when the resolution window is short (regression)', () => {
+  // seed 3 / 12 s used to skip the resolution beat while the CTA still started
+  // at resolutionEnd, leaving a 0.24 s hole the validator rejected.
+  const beats = buildBeats({ topic: 'bad cue', durationSec: 12, seed: 3 });
+  const v = validateBeats(beats, 12);
+  assert.deepEqual(v.problems, [], v.problems.join('; '));
+  assert.ok(beats.some((b) => b.role === 'resolution'));
+});
+
 test('planner is deterministic for a fixed seed', () => {
   const a = planRetention({ topic: 'determinism', durationSec: 30, seed: 21 });
   const b = planRetention({ topic: 'determinism', durationSec: 30, seed: 21 });

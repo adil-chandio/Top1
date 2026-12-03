@@ -65,7 +65,10 @@ export function buildBeats({ topic, durationSec = 30, seed = 7 } = {}) {
   const payoffEnd = payoffAt + Math.min(3.5, D * 0.12);
   const ctaDur = Math.max(1.2, D * 0.08);
   const resolutionEnd = Math.max(payoffEnd, D - ctaDur);
-  if (resolutionEnd > payoffEnd + 0.4) {
+  // Always emit the resolution when there is any positive span. Skipping it
+  // while still starting the CTA at `resolutionEnd` leaves a gap that the
+  // validator (correctly) rejects — a real bug for short/seed-specific cuts.
+  if (resolutionEnd > payoffEnd + 1e-6) {
     beats.push({ role: 'resolution', t0: payoffEnd, t1: resolutionEnd, intensity: 0.4, interrupt: null,
       note: 'Let the truth breathe; score decays, downlifter exits.' });
   }

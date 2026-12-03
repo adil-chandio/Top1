@@ -477,6 +477,44 @@ def synth_shepard_suction_into_vacuum(dur_s: float = 0.92, seed: int = 7701) -> 
     return np.stack([mono, np.roll(mono, 10)], axis=1)
 
 
+def shepard_riser(
+    dur_s: float = 2.2,
+    seed: int = 7701,
+    n_octaves: int = 5,
+    base_hz: float = 55.0,
+) -> np.ndarray:
+    """
+    Continuous Shepard-Tone Curiosity Riser (no terminal vacuum choke).
+
+    The SOUL cue sheet's `riser` seam targets this kernel. It is the sustained
+    counterpart of `synth_shepard_suction_into_vacuum`: stacked octave glides with
+    a log-frequency Gaussian loudness window create the endless-rise illusion,
+    while band-limited pink air adds physical bow pressure. Always ends with a
+    short musical release so it can be placed under dialogue or a cut.
+    """
+    rng = np.random.default_rng(seed)
+    n = max(64, int(round(dur_s * SR)))
+    t = np.arange(n, dtype=np.float32) / SR
+    u = t / max(1e-4, dur_s)
+
+    shep = np.zeros(n, dtype=np.float32)
+    for oct_i in range(max(2, n_octaves)):
+        f_start = base_hz * (2.0 ** oct_i)
+        f_inst = f_start * (2.0 ** (u * 0.85))
+        ph = 2.0 * math.pi * np.cumsum(f_inst) / SR
+        bell_w = np.exp(-0.5 * ((np.log2(f_inst / 293.66)) / 1.15) ** 2)
+        shep += 0.35 * bell_w * np.sin(ph)
+
+    pink = kellet_pink_noise(n, rng)
+    sos = signal.butter(2, [180.0 / (SR * 0.5), 2400.0 / (SR * 0.5)], btype="bandpass", output="sos")
+    air = signal.sosfilt(sos, pink) * (u ** 2.2) * 0.35
+
+    mono = (shep * (u ** 1.4) + air).astype(np.float32)
+    mono /= (np.max(np.abs(mono)) + 1e-9)
+    stereo = np.stack([mono, np.roll(mono, 7)], axis=1)
+    return fade_io(stereo, 0.012, 0.06)
+
+
 def synth_clean_sub_impact(dur_s: float = 1.35, root_hz: float = 41.20) -> np.ndarray:
     """
     Pure Phase-Integrated Cinema Sub-Drop + Soft Brass Fifth (< 165 Hz, ZERO harsh tanh mid-buzz!).
@@ -780,6 +818,33 @@ def compute_smooth_sidechain_duck_db(
     activity = np.interp(idx, centers, det).astype(np.float32)
     duck_db = max_duck_db * activity
     return (10.0 ** (duck_db / 20.0)).astype(np.float32)
+
+
+def lookahead_sidechain_duck(
+    bus: np.ndarray,
+    key_bus: np.ndarray,
+    max_duck_db: float = -9.5,
+    lookahead_s: float = 0.055,
+    attack_s: float = 0.015,
+    release_s: float = 0.380,
+) -> np.ndarray:
+    """
+    Apply the Bregman lookahead sidechain duck to a bus, keyed by `key_bus`.
+
+    This is the SOUL package's `ducking` seam. It returns a new array and never
+    mutates the caller's bus. Mono or `(N, 2)` stereo inputs are supported.
+    """
+    gain = compute_smooth_sidechain_duck_db(
+        key_bus,
+        max_duck_db=max_duck_db,
+        lookahead_s=lookahead_s,
+        attack_s=attack_s,
+        release_s=release_s,
+    )
+    sig = np.asarray(bus, dtype=np.float32)
+    if sig.ndim == 1:
+        return (sig * gain).astype(np.float32)
+    return (sig * gain[:, None]).astype(np.float32)
 
 
 def build_and_verify_eargasm_master(
