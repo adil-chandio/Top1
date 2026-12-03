@@ -14,6 +14,7 @@ agent open it. Read the ones you trigger; a skipped law is how a film ships with
 | 13 | `13-v15-prestige-fidelity-zero-flaw-frame-autopsy.md` | **the realism laws A1–A8**: rig, skin/subsurface, eye catchlights, gaze+blink, pores, hair shells, digits, lighting (Rembrandt 15–45°); full-res 48-point frame autopsy |
 | 14 | `14-v16-monarch-autonomous-look-forensics-and-facial-life.md` | **laws A9–A10**: NSS `look_forensics` gating (drift gates, absolute scores screen only), procedural face/lipsync (`facial_life_sdk.js`), `face-tracks.json`, and the ranked P0–P3 capability buy-list (splats, postprocessing, VAT cloth, `pyiqa`, Audio2Face, camera-as-agent) |
 | 15 | `15-source-digest-agent-skills-and-motion-capture-2026-12.md` | **law A11 (verification is a deliverable)** + evaluating outside sources: `open-3d-skills` loop-seam search (`tools/loop_seek.py`), what React/GSAP/R3F skill packs do *not* apply to us, the skill-registry/trigger convention, and the verified DeepMotion Animate 3D API contract + `motion-tracks.json` audit rules |
+| 16 | `16-god-director-roadmap.md` | **the forward plan**: prompt→master autonomy, the Verdict Engine (`frame_critic.py`), atomic shot ops + `fix_actions.json`, bounded loops (**law A12**), `budget_planner` + `render_costs`, and the `outcome_ledger` that makes the next film better |
 
 **Standing commands** (all CPU-only, all green as of `15`):
 ```bash
