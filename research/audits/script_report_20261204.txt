@@ -1,0 +1,41 @@
+### projects/extinct-life-burrow-roommates/stage-2-script/script-locked.md
+
+projects/extinct-life-burrow-roommates/stage-2-script/script-locked.md: no timestamped sections found
+### projects/hen-egg-factory-limit/stage-2-script/script-locked.md
+
+projects/hen-egg-factory-limit/stage-2-script/script-locked.md: no timestamped sections found
+### projects/snake-gape-breathing-long/stage-2-script/script-locked-v2-engagement.md
+
+script-locked-v2-engagement.md  [long]  9 sections  240s  595 words
+  pacing   148.8 wpm   ASL 9.8   longest 32
+  cues     26 total, one every 9.2s, worst gap 14.0s, first at 0.0s
+  twist    135s (56.2% of runtime)
+  ok   wpm_in_band
+  FAIL longest_sentence_ok
+  ok   hook_cue_under_1s
+  ok   twist_present
+  ok   twist_in_window
+  FAIL cue_gap_ok
+  ok   no_banned_tropes
+  ok   has_sfx
+  hard failures: ['longest_sentence_ok']
+  advisory: ['cue_gap_ok']
+### projects/snake-gape-breathing-long/stage-2-script/script-locked.md
+
+script-locked.md  [long]  7 sections  260s  647 words
+  pacing   149.3 wpm   ASL 10.4   longest 36
+  cues     21 total, one every 12.4s, worst gap 18.0s, first at 0.0s
+  twist    158s (60.8% of runtime)
+  ok   wpm_in_band
+  FAIL longest_sentence_ok
+  ok   hook_cue_under_1s
+  ok   twist_present
+  ok   twist_in_window
+  FAIL cue_gap_ok
+  ok   no_banned_tropes
+  ok   has_sfx
+  hard failures: ['longest_sentence_ok']
+  advisory: ['cue_gap_ok']
+### projects/zhur-wolf-pup-permafrost/stage-2-script/script-locked.md
+
+projects/zhur-wolf-pup-permafrost/stage-2-script/script-locked.md: no timestamped sections found
