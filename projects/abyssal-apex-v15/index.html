@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ABYSSAL APEX — Chrono-Deep · No Blender · HTML + Python</title>
+<style>
+  :root { color-scheme: dark; --violet: #9b7bff; --coral: #ff6b4a; --cyan: #56e0ff; --ink: #040812; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: radial-gradient(1200px 700px at 50% -10%, #101a33 0%, var(--ink) 62%);
+    color: #e6ecfa; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    display: flex; flex-direction: column; align-items: center; padding: 28px 18px 40px;
+  }
+  .wrap { width: min(1180px, 100%); }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: clamp(20px, 3vw, 30px); letter-spacing: 0.16em; font-weight: 800; }
+  h1 span { color: var(--violet); }
+  .sub { color: #93a6c4; font-size: 13px; letter-spacing: 0.04em; margin-top: 4px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { border: 1px solid #263454; background: #0b1324; color: #b9c8ee; font-size: 11px; padding: 4px 9px; border-radius: 999px; }
+  .frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #22304d; box-shadow: 0 24px 70px rgba(0,0,0,0.7), 0 0 60px rgba(123,92,255,0.10); background: #000; aspect-ratio: 16/9; }
+  video, iframe { width: 100%; height: 100%; display: block; border: 0; background: #000; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+  button, a.btn {
+    cursor: pointer; border: 1px solid #33436b; background: #0d1629; color: #dfe8ff;
+    padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none;
+  }
+  button:hover, a.btn:hover { border-color: var(--violet); color: #fff; }
+  a.primary { background: linear-gradient(135deg, #5b3fd1, #32217c); border-color: #8d73ff; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 22px; }
+  .card { border: 1px solid #1b2740; background: rgba(10,17,32,0.78); border-radius: 10px; padding: 14px 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 13px; color: var(--violet); letter-spacing: 0.06em; text-transform: uppercase; }
+  .card p { margin: 0; font-size: 13px; line-height: 1.55; color: #a9b8d4; }
+  .note { margin-left: auto; font-size: 12px; color: #7d90b3; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>ABYSSAL <span>APEX</span> · CHRONO-DEEP</h1>
+      <div class="sub">30.0s seamless loop · 1280×720 @ 30 fps (900 frames) · 100% HTML/Three.js/WebGL2 + Python · Zero Blender</div>
+    </div>
+    <div class="badges">
+      <span class="badge">Extinct Paleozoic Apex Predators</span>
+      <span class="badge">4-Bar Placoderm Jaw Linkage</span>
+      <span class="badge">GPU Metachronal Lobes</span>
+      <span class="badge">36.71 Hz Physical DSP</span>
+    </div>
+  </header>
+
+  <div class="frame" id="stage">
+    <video id="film" src="/exports/abyssal-apex-v15/Abyssal_Apex_V15.mp4"
+           poster="/exports/abyssal-apex-v15/Cover.png"
+           controls loop autoplay muted playsinline preload="auto"></video>
+  </div>
+
+  <div class="bar">
+    <button id="soundBtn">🔊 Unmute Sound Design</button>
+    <button id="liveBtn">⚡ Run Live Real-Time WebGL2 Engine</button>
+    <a class="btn primary" href="/exports/abyssal-apex-v15/Abyssal_Apex_V15.mp4" download>⬇ Download MP4</a>
+    <a class="btn" href="/exports/abyssal-apex-v15/QA.jpg" target="_blank">🎞 12-Beat QA Sheet</a>
+    <span class="note" id="modeNote">Master MP4 (900 GPU-rendered frames · 30.0s)</span>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Fossil-Accurate Creatures</h3><p><em>Dunkleosteus terrelli</em> (8.8 m armored placoderm, four-bar cranial elevation + mandible shear, self-sharpening bone blades, radial amber iris), <em>Anomalocaris canadensis</em> (13 somites, 14-podomere spiny appendages, pineapple oral cone) &amp; <em>Opabinia regalis</em> (5 stalked compound eyes, annulated clawed proboscis).</p></div>
+    <div class="card"><h3>Python SDF → GLB Compiler</h3><p>67,443 vertices sculpted from NumPy signed-distance fields, marching cubes, Taubin smoothing, cavity AO &amp; custom <code>_SWIM</code> VEC4 weights exported as binary glTF 2.0 — zero Blender, zero downloaded models.</p></div>
+    <div class="card"><h3>Underwater GLSL Physics</h3><p>Wavelength-dependent Beer–Lambert extinction, analytic quadratic ray-cone volumetric ROV shafts, buoyant black-smoker plumes, hexagonal chrono-rift with Paleozoic ocean parallax, cyan sonar shells &amp; cavitation pressure torus.</p></div>
+    <div class="card"><h3>30s Physical Sound Design</h3><p>Integer-cycle hadal pressure bed, Minnaert bubbles, 1500 m/s trench sonar slapbacks at 12.4 s / 13.4 s, 330 ms digital vacuum at 16.10 s, 36.71 Hz D1 braaam &amp; 20.90 s guillotine bone-shear + cavitation collapse (−14.4 LUFS, −1.5 dBTP).</p></div>
+  </div>
+</div>
+<script>
+  const film = document.getElementById('film');
+  const stage = document.getElementById('stage');
+  const note = document.getElementById('modeNote');
+  document.getElementById('soundBtn').onclick = () => {
+    film.muted = !film.muted;
+    if (!film.muted) film.play().catch(() => {});
+    document.getElementById('soundBtn').textContent = film.muted ? '🔊 Unmute Sound Design' : '🔇 Mute';
+  };
+  let liveOn = false;
+  document.getElementById('liveBtn').onclick = () => {
+    liveOn = !liveOn;
+    if (liveOn) {
+      film.pause();
+      stage.innerHTML = '<iframe src="/projects/abyssal-apex-v15/page_abyssal.html?live=1&w=1280&h=720&snow=4500" allow="autoplay"></iframe>';
+      note.textContent = 'LIVE WebGL2 creature & underwater physics engine running in your browser right now';
+      document.getElementById('liveBtn').textContent = '🎬 Back to Master MP4';
+    } else {
+      location.reload();
+    }
+  };
+</script>
+</body>
+</html>

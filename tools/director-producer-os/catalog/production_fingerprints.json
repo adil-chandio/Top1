@@ -112,6 +112,19 @@
       "hud_philosophy": "H0_PURE_CINEMA",
       "format": "16:9_long",
       "completed_date": "2026-12-04"
+    },
+    {
+      "project_id": "abyssal-apex-v15",
+      "channel": "monarch-cam",
+      "archetype_id": "W03_ABYSSAL_HYDROTHERMAL_DARK",
+      "staging_topology": "in_situ_natural_biome",
+      "primary_prop_anchor": "titanium_chrono_submersible_violet_temporal_rift_hydrothermal_chimneys_and_armored_placoderm_bone_shears",
+      "palette_family": "abyssal_midnight_indigo_electric_violet_rift_bioluminescent_cyan_vent_coral",
+      "opening_hook_grammar": "threshold_intrusion_into_deep_time",
+      "dominant_sequence_pattern": "submersible_rift_descent_to_cambrian_specimens_to_sonar_vacuum_to_placoderm_guillotine_strike_to_rift_seal",
+      "hud_philosophy": "H0_PURE_CINEMA",
+      "format": "16:9_long",
+      "completed_date": "2026-12-04"
     }
   ]
 }

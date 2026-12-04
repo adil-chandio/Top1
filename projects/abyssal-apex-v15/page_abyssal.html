@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ABYSSAL APEX V15 — Chrono-Deep | Pure HTML + Python 3D Cinema</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; overflow: hidden; width: 100%; height: 100%; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { createGodV2CinemaComposer } from '/tools/monarch-v6-imax-sdk/core/god_v2_postfx_sdk.js';
+import { createAbyssalWorld, FPS, TOTAL_FRAMES } from './film_abyssal_world.js';
+import { createAbyssalDirector } from './film_abyssal.js';
+
+const params = new URLSearchParams(window.location.search);
+const RENDER_W = parseInt(params.get('w') || '1920', 10);
+const RENDER_H = parseInt(params.get('h') || '1080', 10);
+const SNOW = parseInt(params.get('snow') || '6500', 10);
+const IS_LIVE = params.get('live') === '1';
+
+const webglCanvas = document.createElement('canvas');
+webglCanvas.width = RENDER_W;
+webglCanvas.height = RENDER_H;
+if (IS_LIVE) {
+  webglCanvas.style.width = '100vw';
+  webglCanvas.style.height = '100vh';
+  webglCanvas.style.objectFit = 'contain';
+}
+document.body.appendChild(webglCanvas);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: webglCanvas,
+  antialias: false,
+  alpha: false,
+  powerPreference: 'high-performance',
+  preserveDrawingBuffer: true,
+});
+renderer.setSize(RENDER_W, RENDER_H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.sortObjects = true;
+renderer.autoClear = false;
+
+const world = await createAbyssalWorld(renderer, RENDER_W, RENDER_H, { snowCount: SNOW });
+const composer = createGodV2CinemaComposer(renderer, RENDER_W, RENDER_H, { linearHdrScene: true });
+const camera = new THREE.PerspectiveCamera(45, RENDER_W / RENDER_H, 0.15, 240.0);
+const director = createAbyssalDirector(renderer, world, composer, camera, RENDER_W, RENDER_H);
+const gl = renderer.getContext();
+
+function renderCompleteFrame(frame) {
+  return director.render3DFrame(frame);
+}
+
+window.renderFramePNG = (frame) => {
+  renderCompleteFrame(frame);
+  return webglCanvas.toDataURL('image/png');
+};
+
+window.renderCoverPNG = () => {
+  renderCompleteFrame(620); // S08 hero Dunkleosteus armored skull + guillotine blades over cyan decoy
+  return webglCanvas.toDataURL('image/png');
+};
+
+window.measureLoopSeamMAE = () => {
+  const b0 = new Uint8Array(RENDER_W * RENDER_H * 4);
+  const bN = new Uint8Array(RENDER_W * RENDER_H * 4);
+  renderCompleteFrame(0);
+  gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, b0);
+  renderCompleteFrame(TOTAL_FRAMES - 2);
+  renderCompleteFrame(TOTAL_FRAMES - 1);
+  gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, bN);
+  let diff = 0;
+  const pxCount = RENDER_W * RENDER_H * 3;
+  for (let i = 0; i < b0.length; i += 4) {
+    diff += Math.abs(b0[i] - bN[i]) + Math.abs(b0[i + 1] - bN[i + 1]) + Math.abs(b0[i + 2] - bN[i + 2]);
+  }
+  return diff / pxCount;
+};
+
+const pixelBuf = new Uint8Array(RENDER_W * RENDER_H * 4);
+let activeWS = null;
+let wsWaitResolve = null;
+
+window.connectRawWS = (wsPort, workerId) => new Promise((resolve, reject) => {
+  const ws = new WebSocket(`ws://127.0.0.1:${wsPort}/?w=${workerId}`);
+  ws.binaryType = 'arraybuffer';
+  ws.onmessage = () => {
+    if (wsWaitResolve) {
+      const r = wsWaitResolve;
+      wsWaitResolve = null;
+      r();
+    }
+  };
+  ws.onopen = () => { activeWS = ws; resolve(true); };
+  ws.onerror = (e) => reject(e);
+});
+
+window.streamFramesWS = async (fStart, fEnd) => {
+  for (let f = fStart; f < fEnd; f++) {
+    renderCompleteFrame(f);
+    gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, pixelBuf);
+    await new Promise((res) => {
+      wsWaitResolve = res;
+      activeWS.send(pixelBuf);
+    });
+  }
+  return fEnd - fStart;
+};
+
+window.__ABYSSAL__ = { renderer, world, composer, director, renderCompleteFrame, TOTAL_FRAMES, FPS };
+window.__duration = TOTAL_FRAMES / FPS;
+window.__totalFrames = TOTAL_FRAMES;
+window.__ready = true;
+window.__IMAX_READY__ = true;
+
+if (IS_LIVE) {
+  const t0 = performance.now();
+  const tick = () => {
+    const tSec = ((performance.now() - t0) / 1000) % (TOTAL_FRAMES / FPS);
+    renderCompleteFrame(Math.floor(tSec * FPS));
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
+</script>
+</body>
+</html>
