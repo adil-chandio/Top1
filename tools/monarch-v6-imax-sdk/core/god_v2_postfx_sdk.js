@@ -508,12 +508,15 @@ export function createGodV2CinemaComposer(renderer, width, height, composerOpts 
         return min(lin * knee, vec3(5.0));
       }
       void main() {
-        float dx = uTexel.x * 2.45;
-        vec3 acc = brightExtract(vUv) * 0.227027;
-        acc += (brightExtract(vUv + vec2(dx * 1.4, 0.0)) + brightExtract(vUv - vec2(dx * 1.4, 0.0))) * 0.194594;
-        acc += (brightExtract(vUv + vec2(dx * 3.2, 0.0)) + brightExtract(vUv - vec2(dx * 3.2, 0.0))) * 0.121621;
-        acc += (brightExtract(vUv + vec2(dx * 5.4, 0.0)) + brightExtract(vUv - vec2(dx * 5.4, 0.0))) * 0.054054;
-        acc += (brightExtract(vUv + vec2(dx * 8.0, 0.0)) + brightExtract(vUv - vec2(dx * 8.0, 0.0))) * 0.016216;
+        // Continuous 13-tap Gaussian (step <= 2 texels so LinearFilter leaves ZERO comb-filter gaps on thin lines)
+        float dx = uTexel.x * 1.95;
+        vec3 acc = brightExtract(vUv) * 0.15529;
+        acc += (brightExtract(vUv + vec2(dx * 1.0, 0.0)) + brightExtract(vUv - vec2(dx * 1.0, 0.0))) * 0.14422;
+        acc += (brightExtract(vUv + vec2(dx * 2.0, 0.0)) + brightExtract(vUv - vec2(dx * 2.0, 0.0))) * 0.11552;
+        acc += (brightExtract(vUv + vec2(dx * 3.0, 0.0)) + brightExtract(vUv - vec2(dx * 3.0, 0.0))) * 0.07981;
+        acc += (brightExtract(vUv + vec2(dx * 4.0, 0.0)) + brightExtract(vUv - vec2(dx * 4.0, 0.0))) * 0.04755;
+        acc += (brightExtract(vUv + vec2(dx * 5.0, 0.0)) + brightExtract(vUv - vec2(dx * 5.0, 0.0))) * 0.02441;
+        acc += (brightExtract(vUv + vec2(dx * 6.0, 0.0)) + brightExtract(vUv - vec2(dx * 6.0, 0.0))) * 0.01084;
         gl_FragColor = vec4(acc * 0.5, 1.0);
       }
     `,
@@ -531,11 +534,15 @@ export function createGodV2CinemaComposer(renderer, width, height, composerOpts 
       uniform vec2 uTexel;
       varying vec2 vUv;
       void main() {
-        float dy = uTexel.y * 1.25;
-        vec3 acc = texture2D(tInput, vUv).rgb * 0.227027;
-        acc += (texture2D(tInput, vUv + vec2(0.0, dy * 1.4)).rgb + texture2D(tInput, vUv - vec2(0.0, dy * 1.4)).rgb) * 0.194594;
-        acc += (texture2D(tInput, vUv + vec2(0.0, dy * 3.2)).rgb + texture2D(tInput, vUv - vec2(0.0, dy * 3.2)).rgb) * 0.121621;
-        acc += (texture2D(tInput, vUv + vec2(0.0, dy * 5.0)).rgb + texture2D(tInput, vUv - vec2(0.0, dy * 5.0)).rgb) * 0.070270;
+        // Continuous 13-tap vertical Gaussian (step 1.85 bloom texels) — anamorphic H/V ratio ~1.05, zero ghost rings
+        float dy = uTexel.y * 1.85;
+        vec3 acc = texture2D(tInput, vUv).rgb * 0.15529;
+        acc += (texture2D(tInput, vUv + vec2(0.0, dy * 1.0)).rgb + texture2D(tInput, vUv - vec2(0.0, dy * 1.0)).rgb) * 0.14422;
+        acc += (texture2D(tInput, vUv + vec2(0.0, dy * 2.0)).rgb + texture2D(tInput, vUv - vec2(0.0, dy * 2.0)).rgb) * 0.11552;
+        acc += (texture2D(tInput, vUv + vec2(0.0, dy * 3.0)).rgb + texture2D(tInput, vUv - vec2(0.0, dy * 3.0)).rgb) * 0.07981;
+        acc += (texture2D(tInput, vUv + vec2(0.0, dy * 4.0)).rgb + texture2D(tInput, vUv - vec2(0.0, dy * 4.0)).rgb) * 0.04755;
+        acc += (texture2D(tInput, vUv + vec2(0.0, dy * 5.0)).rgb + texture2D(tInput, vUv - vec2(0.0, dy * 5.0)).rgb) * 0.02441;
+        acc += (texture2D(tInput, vUv + vec2(0.0, dy * 6.0)).rgb + texture2D(tInput, vUv - vec2(0.0, dy * 6.0)).rgb) * 0.01084;
         gl_FragColor = vec4(acc, 1.0);
       }
     `,

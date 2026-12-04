@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KAIROS SINGULARITY — No Blender · HTML + Python</title>
+<style>
+  :root { color-scheme: dark; --gold: #ffc26b; --ink: #08080c; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: radial-gradient(1200px 700px at 50% -10%, #1c1614 0%, var(--ink) 60%);
+    color: #ece6de; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    display: flex; flex-direction: column; align-items: center; padding: 28px 18px 40px;
+  }
+  .wrap { width: min(1180px, 100%); }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 14px; }
+  h1 { margin: 0; font-size: clamp(20px, 3vw, 30px); letter-spacing: 0.16em; font-weight: 800; }
+  h1 span { color: var(--gold); }
+  .sub { color: #a89f94; font-size: 13px; letter-spacing: 0.04em; margin-top: 4px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { border: 1px solid #3a3129; background: #14110f; color: #d9c7ae; font-size: 11px; padding: 4px 9px; border-radius: 999px; }
+  .frame { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #2e2823; box-shadow: 0 24px 70px rgba(0,0,0,0.6); background: #000; aspect-ratio: 16/9; }
+  video, iframe { width: 100%; height: 100%; display: block; border: 0; background: #000; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+  button, a.btn {
+    cursor: pointer; border: 1px solid #4a3c2c; background: #1b1612; color: #f4e7d4;
+    padding: 9px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none;
+  }
+  button:hover, a.btn:hover { border-color: var(--gold); color: #fff; }
+  a.primary { background: linear-gradient(135deg, #b97a25, #7c4a14); border-color: #d99a44; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 22px; }
+  .card { border: 1px solid #25211d; background: rgba(20,18,16,0.7); border-radius: 10px; padding: 14px 16px; }
+  .card h3 { margin: 0 0 6px; font-size: 13px; color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; }
+  .card p { margin: 0; font-size: 13px; line-height: 1.55; color: #bfb5a8; }
+  .note { margin-left: auto; font-size: 12px; color: #8f8579; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>KAIROS <span>SINGULARITY</span></h1>
+      <div class="sub">16.0s seamless loop · 1280×720 @ 30 fps · 100% HTML/Three.js/WebGL2 + Python · Zero Blender</div>
+    </div>
+    <div class="badges">
+      <span class="badge">Schwarzschild Null-Geodesic GLSL</span>
+      <span class="badge">Python SDF → GLB</span>
+      <span class="badge">6-DOF IK Hexapod</span>
+      <span class="badge">-14.2 LUFS Physical DSP</span>
+    </div>
+  </header>
+
+  <div class="frame" id="stage">
+    <video id="film" src="/exports/kairos-singularity-v15/Kairos_Singularity_V15.mp4"
+           poster="/exports/kairos-singularity-v15/Cover.png"
+           controls loop autoplay muted playsinline preload="auto"></video>
+  </div>
+
+  <div class="bar">
+    <button id="soundBtn">🔊 Unmute Sound Design</button>
+    <button id="liveBtn">⚡ Run Live Real-Time WebGL2 Engine</button>
+    <a class="btn" href="/exports/kairos-singularity-v15/Kairos_Singularity_V15.mp4" download>⬇ Download MP4</a>
+    <a class="btn" href="/exports/kairos-singularity-v15/QA.jpg" target="_blank">🎞 6-Beat QA Sheet</a>
+    <span class="note" id="modeNote">Master MP4 (480 GPU-rendered frames)</span>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Black Hole Optics</h3><p>Custom GLSL integrates curved Schwarzschild photon paths in HDR: event-horizon shadow, thin photon ring, upper/lower gravitationally lensed disk arcs, orbital Doppler beaming &amp; gravitational redshift.</p></div>
+    <div class="card"><h3>Python-Sculpted Meshes</h3><p>87,779 vertices generated from NumPy signed-distance fields + marching cubes, Taubin smoothing, cavity AO and bevel lofts, exported as binary glTF 2.0 — no DCC tool touched.</p></div>
+    <div class="card"><h3>Simulation &amp; Water</h3><p>Analytic two-bone IK hexapod gait plants talons on a baked heightfield, driving 6 concentric ripple wavefronts in a planar-reflection river shader beneath height/Mie canyon fog.</p></div>
+    <div class="card"><h3>Acoustic Physics</h3><p>Woodworth ITD/ILD binaural hydraulic servos, Minnaert bubble splashes, 8→11 Hz scan ticks, a 330 ms digital vacuum at 6.15 s, a 42 Hz gravitational braaam &amp; hull-conduction orbital ping.</p></div>
+  </div>
+</div>
+<script>
+  const film = document.getElementById('film');
+  const stage = document.getElementById('stage');
+  const note = document.getElementById('modeNote');
+  document.getElementById('soundBtn').onclick = () => {
+    film.muted = !film.muted;
+    if (!film.muted) film.play().catch(() => {});
+    document.getElementById('soundBtn').textContent = film.muted ? '🔊 Unmute Sound Design' : '🔇 Mute';
+  };
+  let liveOn = false;
+  document.getElementById('liveBtn').onclick = () => {
+    liveOn = !liveOn;
+    if (liveOn) {
+      film.pause();
+      stage.innerHTML = '<iframe src="/projects/kairos-singularity-v15/page_kairos.html?live=1&w=1280&h=720&sky=0.5&steps=48" allow="autoplay"></iframe>';
+      note.textContent = 'LIVE WebGL2 shader engine running in your browser right now';
+      document.getElementById('liveBtn').textContent = '🎬 Back to Master MP4';
+    } else {
+      location.reload();
+    }
+  };
+</script>
+</body>
+</html>

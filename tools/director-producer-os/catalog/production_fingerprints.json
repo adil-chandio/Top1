@@ -99,6 +99,19 @@
       "hud_philosophy": "H0_PURE_CINEMA",
       "format": "9:16_short",
       "completed_date": "2026-11-29"
+    },
+    {
+      "project_id": "kairos-singularity-v15",
+      "channel": "monarch-cam",
+      "archetype_id": "W14_VOLCANIC_BASALT_EXTINCTION",
+      "staging_topology": "in_situ_natural_biome",
+      "primary_prop_anchor": "misty_basalt_river_canyon_hexapod_walker_gyroscopic_halo_monolith_and_raymarched_schwarzschild_horizon",
+      "palette_family": "rose_sandstone_silver_mist_incandescent_gold_deep_indigo",
+      "opening_hook_grammar": "impossible_scale_juxtaposition",
+      "dominant_sequence_pattern": "river_hexapod_hook_to_monolith_scan_to_vacuum_sky_reveal_to_orbital_probe_to_canyon_loop",
+      "hud_philosophy": "H0_PURE_CINEMA",
+      "format": "16:9_long",
+      "completed_date": "2026-12-04"
     }
   ]
 }

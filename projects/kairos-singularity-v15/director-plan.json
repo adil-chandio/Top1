@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "kairos-singularity-v15",
+  "channel": "monarch-cam",
+  "format": "16:9_long",
+  "fps": 30,
+  "duration_s": 16.0,
+  "producer_brief": {
+    "one_sentence_premise": "On a mist-shrouded exoplanet canyon, a colossal six-legged survey walker approaches an ancient halo monolith whose resonance reveals that the planet's blazing sky object is a gravitationally lensed supermassive black hole.",
+    "target_audience_persona": "Science, space and 3D rendering viewers who want Interstellar-scale real-time HTML/WebGL2 visuals built entirely from Python geometry compilers and GLSL physics shaders without Blender.",
+    "core_viewer_feeling_at_end": "Awe at gravitational scale and disbelief that real geodesic lensing, raymarched atmospherics and high-poly Python-sculpted assets run directly inside an HTML page.",
+    "central_curiosity_paradox": "How can a river-filled rocky planet exist beneath a sky dominated by a supermassive black hole whose accretion disk appears to pass both in front of and behind its dark centre?",
+    "opening_hook_grammar": "impossible_scale_juxtaposition",
+    "hook_lands_within_s": 2.5,
+    "seamless_loop": true,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "Supermassive black holes warp nearby light paths along curved null geodesics, producing an Einstein photon ring and lensed images of the far accretion disk above and below the shadow.",
+        "Relativistic orbital motion Doppler-shifts the approaching side of an accretion disk brighter and bluer than the receding side."
+      ],
+      "scientific_inferences": [
+        "A planet in a wide, stable orbit around a spinning black hole can receive steady illumination from an accretion disk without immediately crossing the tidal disruption radius.",
+        "Atmospheric Rayleigh and Mie scattering would diffuse distant disk light into a warm horizon haze while preserving the lensed silhouette in thinner upper air."
+      ],
+      "illustrative_abstractions": [
+        "The six-legged survey walker, halo monolith and gold-Kapton probe are fictional story vehicles designed for this HTML + Python rendering demonstration, not real spacecraft or alien artefacts.",
+        "Distances, time flow and disk brightness are compressed for readability inside a 16-second loop."
+      ]
+    }
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W14_VOLCANIC_BASALT_EXTINCTION",
+    "staging_topology": "in_situ_natural_biome",
+    "primary_prop_anchor": "misty_basalt_river_canyon_hexapod_walker_gyroscopic_halo_monolith_and_raymarched_schwarzschild_horizon",
+    "palette_family": "rose_sandstone_silver_mist_incandescent_gold_deep_indigo",
+    "dominant_sequence_pattern": "river_hexapod_hook_to_monolith_scan_to_vacuum_sky_reveal_to_orbital_probe_to_canyon_loop",
+    "hud_philosophy": "H0_PURE_CINEMA",
+    "why_not_previous_template": "This abandons interior rooms, studio pedestals and surgical tables for an open-air basalt river canyon combined with a GLSL null-geodesic black-hole raymarcher, a world-space IK hexapod walker and a zero-caption full-bleed 16:9 landscape frame."
+  },
+  "dramaturgy": {
+    "narrative_mode": "mystery",
+    "beats": [
+      {
+        "beat_id": "B1_RIVER_COLOSSUS",
+        "t0": 0.0,
+        "t1": 3.2,
+        "anchor_line": "Is dharti par koi bohot pehle se intezaar kar raha hai.",
+        "dominant_emotion": "Scale shock as a giant machine steps into a quiet reflective river.",
+        "intensity_0_to_100": 74,
+        "viewer_knows": "An 18-metre six-legged walker patrols a misty basalt river canyon.",
+        "viewer_must_not_know_yet": "What object in the sky the walker and canyon monolith are aligned toward.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      },
+      {
+        "beat_id": "B2_MONOLITH_RESONANCE",
+        "t0": 3.2,
+        "t1": 6.4,
+        "anchor_line": "Aur yeh pathar sirf pathar nahi, ek taala hai.",
+        "dominant_emotion": "Anticipation as a scan wave climbs the monolith and its halo ignites.",
+        "intensity_0_to_100": 80,
+        "viewer_knows": "The monolith responds with a rising blueprint scan and a rotating golden halo ring.",
+        "viewer_must_not_know_yet": "That the monolith points directly at a lensed black hole above the canyon rim.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B3_GARGANTUA_REVEAL",
+        "t0": 6.4,
+        "t1": 12.8,
+        "anchor_line": "Aasman me jo chamak raha hai, woh sitara nahi — ek black hole hai.",
+        "dominant_emotion": "Vertigo and cosmic awe as spacetime visibly bends light around the dark shadow.",
+        "intensity_0_to_100": 95,
+        "viewer_knows": "The bright ring is an accretion disk lensed into upper and lower arcs around the event horizon.",
+        "viewer_must_not_know_yet": "Nothing withheld at climax; full optical mechanism is shown from planet surface and orbit.",
+        "visual_route": "LITERAL_SPECIMEN"
+      },
+      {
+        "beat_id": "B4_ORBITAL_RETURN",
+        "t0": 12.8,
+        "t1": 16.0,
+        "anchor_line": "Aur usi siyah suraj ke neeche paani aaj bhi behta hai.",
+        "dominant_emotion": "Quiet wonder as river water still flows beneath the black hole sky.",
+        "intensity_0_to_100": 84,
+        "viewer_knows": "Planet surface, monolith and black-hole sky coexist in one stable orbital system.",
+        "viewer_must_not_know_yet": "Loop closes so the opening walker stride follows immediately.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "Gargantua black hole above the canyon rim",
+        "hide_shot_id": "S01",
+        "hide_method": "frame_edge_crop",
+        "reveal_shot_id": "S03",
+        "reveal_method": "camera_pan_or_tilt"
+      },
+      {
+        "hidden_element": "Monolith glyph channel ignition",
+        "hide_shot_id": "S01",
+        "hide_method": "shadow_or_silhouette",
+        "reveal_shot_id": "S02",
+        "reveal_method": "light_sweep_or_ignition"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "Expanding circular ring (foot ripple -> halo ring -> Einstein photon ring)",
+        "planted_shot_id": "S01",
+        "callback_shot_id": "S03",
+        "meaning_shift": "A physical water ripple under one walker foot grows in meaning into the monolith halo and finally the black hole photon ring that bends starlight itself."
+      }
+    ]
+  },
+  "production_design": {
+    "color_script": {
+      "base_hex": ["#2B1D22", "#8A6355", "#D9D2CB"],
+      "reserved_accent_hex": "#FFB347",
+      "accent_meaning": "Incandescent gold is reserved strictly for active resonance energy, the relativistic accretion disk and Kapton sun-glints.",
+      "motif_hex": "#6C7EA6",
+      "act_progression": "Muted rose sandstone and silver canyon mist in B1 warm toward incandescent gold on the monolith in B2, peak at blinding gold-white versus pitch black in B3, and resolve into balanced rose-gold haze in B4."
+    },
+    "lighting_motivation": "Low-elevation disk light from deep canyon -Z motivates warm grazing key and long shadows; orbital vacuum S04 uses a single unfiltered hard solar key with zero fog.",
+    "bruce_block_visual_arc": {
+      "space_progression": "Deep 120-metre canyon corridor compresses onto a single monolith monolith, explodes into infinite curved spacetime in B3, then returns to the opening canyon depth.",
+      "line_motif_progression": "Horizontal river and mesa strata lead into the vertical monolith, then curved circular geodesics dominate B3 before returning to horizontal water.",
+      "shape_silhouette_code": "Articulated angular hexapod legs contrast with a single vertical monolith slab and culminate in the perfect black sphere and photon ring.",
+      "tone_contrast_progression": "Soft 3:1 misty canyon contrast tightens to 8:1 on the ignited monolith, peaks at 40:1 shadow-versus-disk in vacuum, and settles back to 3:1 silver-rose haze.",
+      "climax_beat_id": "B3_GARGANTUA_REVEAL",
+      "climax_visual_contrast_0_to_100": 96,
+      "resolution_visual_affinity_0_to_100": 82
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "SET_ROSE_CANYON",
+      "world_unit_scale": "1 unit = 1 metre; walker stands 18 m tall with 16 m leg span; monolith is 24 m tall",
+      "line_of_action_xz": [-20.0, -8.0, 20.0, -8.0],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Walker advances screen-left to screen-right toward the monolith on the canyon axis; cameras stay on the +Z river bank.",
+      "key_light_source_and_direction": "Low accretion-disk key from (-0.35, 0.28, -0.89) behind mesas with cool silver sky fill from +Z.",
+      "scale_reference_object": "18 m six-legged walker beside a 24 m basalt monolith and 60 m stratified canyon mesas"
+    },
+    {
+      "scene_id": "SET_GARGANTUA_ORBIT",
+      "world_unit_scale": "1 unit = 1 probe bus metre; probe solar span 3.2 m; black hole shader uses Schwarzschild radii",
+      "line_of_action_xz": [-10.0, 0.0, 10.0, 0.0],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Probe drifts left to right across the locked orbital frame while the black hole remains centred behind it.",
+      "key_light_source_and_direction": "Single unfiltered 5780 K solar key from upper-left (-0.6, 0.5, 0.62) plus orange disk bounce from -Z.",
+      "scale_reference_object": "3.2 m gold-Kapton survey probe against the lensed Schwarzschild shadow"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B1_RIVER_COLOSSUS",
+      "scene_id": "SET_ROSE_CANYON",
+      "t0": 0.0,
+      "t1": 3.2,
+      "dramatic_purpose": "Establish river scale and hook the eye as the 18 m hexapod plants one talon into shallow water and sends a circular ripple toward camera.",
+      "subject_id": "hexapod_walker_river_stride",
+      "subject_width_m": 16.0,
+      "shot_size": "EWS",
+      "camera_angle": "ground_worm_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [0.0, 1.4, 38.0],
+      "look_at_xyz": [0.0, 7.5, -10.0],
+      "lens_mm_equiv": 24,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A locked riverbank camera lets the walker motion and expanding foot ripple carry the scale without camera distraction.",
+      "start_frame_desc": "Locked 1.4 m waterline frame: walker mid-stride between rose mesas, front-right talon hovering over the reflective river.",
+      "end_frame_desc": "Talon strikes the river surface, pushing an expanding golden-lit ripple ring and mist burst toward the foreground.",
+      "layers_fg_mg_bg": {
+        "fg": "Mirror-calm river ripples and drifting low mist wisps at 4–12 m",
+        "mg": "18 m six-legged walker planting its talon in shallow water at 30–48 m",
+        "bg": "60 m stratified basalt mesas and distant monolith silhouette at 90–160 m"
+      },
+      "eye_trace_start_xy": [0.50, 0.56],
+      "eye_trace_end_xy": [0.54, 0.52],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected an opening black-hole title card because grounding scale in water first makes the sky reveal larger.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S02",
+      "beat_id": "B2_MONOLITH_RESONANCE",
+      "scene_id": "SET_ROSE_CANYON",
+      "t0": 3.2,
+      "t1": 6.4,
+      "dramatic_purpose": "Approach the ancient monolith as a rising scan wave wakes its recessed glyph channels and rotates its levitating halo ring.",
+      "subject_id": "halo_monolith_awakening",
+      "subject_width_m": 14.0,
+      "shot_size": "WS",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [6.0, 2.2, 26.0],
+      "look_at_xyz": [0.0, 12.0, -14.0],
+      "lens_mm_equiv": 28,
+      "dof_mode": "medium",
+      "move": "push_in",
+      "ease": "easeInOutCubic",
+      "motivation": "APPROACH",
+      "reason": "Slow push-in follows the upward scan wave so the viewer feels drawn toward the unlocked glyph seam.",
+      "start_frame_desc": "Wide low-angle view of the dark basalt monolith at 41 m, halo ring dim and tilted above its crown.",
+      "end_frame_desc": "Camera 3.5 m closer as the scan wave reaches the crown, glyph grooves glow gold and the halo ring spins edge-on.",
+      "layers_fg_mg_bg": {
+        "fg": "Dark wet basalt boulders and river edge reeds on the lower-left bank",
+        "mg": "24 m bevelled monolith with recessed glyph channels and gyroscopic halo ring",
+        "bg": "Hazy canyon wall and pale disk glow just clearing the rim"
+      },
+      "eye_trace_start_xy": [0.52, 0.52],
+      "eye_trace_end_xy": [0.50, 0.44],
+      "cut_in_type": "match_cut_shape",
+      "murch_cut_driver": "eye_trace_7",
+      "rejected_alternative": "Rejected a top-down diagram of the monolith because a physical low-angle approach preserves human scale.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S03",
+      "beat_id": "B3_GARGANTUA_REVEAL",
+      "scene_id": "SET_ROSE_CANYON",
+      "t0": 6.4,
+      "t1": 9.6,
+      "dramatic_purpose": "Tilt past the monolith tip into thin upper air to reveal the black hole bending its accretion disk above and below its shadow.",
+      "subject_id": "gargantua_above_canyon_rim",
+      "subject_width_m": 40.0,
+      "shot_size": "EWS",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [2.0, 3.0, 18.0],
+      "look_at_xyz": [0.0, 26.0, -30.0],
+      "lens_mm_equiv": 24,
+      "dof_mode": "deep",
+      "move": "tilt",
+      "ease": "easeOutQuart",
+      "motivation": "REVEAL",
+      "reason": "A decelerating upward tilt hands the frame from the monolith tip to the photon ring right after the audio vacuum.",
+      "start_frame_desc": "Monolith tip silhouetted in lower frame with bright haze at the canyon rim as the tilt begins upward.",
+      "end_frame_desc": "Full Schwarzschild shadow centred in frame, far disk arc wrapping over and under the black sphere through high haze.",
+      "layers_fg_mg_bg": {
+        "fg": "Razor monolith crown silhouette at lower frame edge",
+        "mg": "High-altitude ice-crystal haze layer catching golden disk light",
+        "bg": "Raymarched null-geodesic black hole, Doppler accretion disk and bent starfield"
+      },
+      "eye_trace_start_xy": [0.50, 0.44],
+      "eye_trace_end_xy": [0.50, 0.50],
+      "cut_in_type": "j_cut_audio_lead",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Rejected an immediate hard cut to space because tilting from the monolith proves the black hole shares the planet sky.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S04",
+      "beat_id": "B3_GARGANTUA_REVEAL",
+      "scene_id": "SET_GARGANTUA_ORBIT",
+      "t0": 9.6,
+      "t1": 12.8,
+      "dramatic_purpose": "Show the unfiltered orbital view with a gold-Kapton probe drifting past so disk Doppler asymmetry and starfield lensing read without haze.",
+      "subject_id": "kapton_probe_and_lensed_disk",
+      "subject_width_m": 3.2,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [0.5, 0.3, 7.5],
+      "look_at_xyz": [0.0, 0.0, 0.0],
+      "lens_mm_equiv": 50,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Locked inertial camera in vacuum lets probe parallax and razor photon-ring curvature carry all depth cues.",
+      "start_frame_desc": "Gold-foil probe enters from left against the lensed disk, hard sunlight glinting off its parabolic dish.",
+      "end_frame_desc": "Probe reaches centre-right while blue-white approaching disk light flares on the left and bends around the photon ring.",
+      "layers_fg_mg_bg": {
+        "fg": "Out-of-focus Kapton antenna boom at 3 m left edge",
+        "mg": "3.2 m gold-Kapton survey probe at 7.5 m focal plane",
+        "bg": "Haze-free curved spacetime, relativistic accretion disk and lensed starfield"
+      },
+      "eye_trace_start_xy": [0.50, 0.50],
+      "eye_trace_end_xy": [0.52, 0.50],
+      "cut_in_type": "match_cut_shape",
+      "murch_cut_driver": "screen_plane_5",
+      "rejected_alternative": "Rejected a spinning camera orbit around the probe because locked framing makes geodesic curvature easiest to read.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S05",
+      "beat_id": "B4_ORBITAL_RETURN",
+      "scene_id": "SET_ROSE_CANYON",
+      "t0": 12.8,
+      "t1": 16.0,
+      "dramatic_purpose": "Return to the exact opening riverbank framing with the walker halted before the monolith under the hazy photon ring, closing the loop.",
+      "subject_id": "canyon_beneath_black_hole_sky",
+      "subject_width_m": 18.0,
+      "shot_size": "EWS",
+      "camera_angle": "ground_worm_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [0.0, 1.4, 38.0],
+      "look_at_xyz": [0.0, 7.5, -10.0],
+      "lens_mm_equiv": 24,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Matching the S01 tripod lock creates visual affinity and a zero-jump loop back into the walker footfall.",
+      "start_frame_desc": "Opening riverbank composition restored with walker silhouetted beside the glowing monolith and photon ring in high haze.",
+      "end_frame_desc": "River ripples settle into the exact S01 water normal state as golden haze dissolves smoothly into frame zero.",
+      "layers_fg_mg_bg": {
+        "fg": "Settling river ripple rings and foreground basalt pebbles at 4–12 m",
+        "mg": "Stationary hexapod walker aligned with the glowing monolith at 30–48 m",
+        "bg": "Canyon mesas framing the hazy lensed black hole above the rim"
+      },
+      "eye_trace_start_xy": [0.52, 0.52],
+      "eye_trace_end_xy": [0.50, 0.56],
+      "cut_in_type": "l_cut_audio_trail",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a fade-to-black end card so the video loops seamlessly in feeds without a visible seam.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    }
+  ],
+  "sound_dramaturgy": {
+    "acoustic_world_signature": "Hydraulic hexapod foot thud into water, resonant stone hum climbing with the monolith scan, Villeneuve vacuum before the sky reveal, then sub-bass gravitational drone and binaural river return.",
+    "pre_twist_silence_window_s": [6.15, 6.48],
+    "protected_hud_free_climax_windows_s": [[6.4, 12.8], [12.8, 16.0]],
+    "ticking_clock_or_pulse": "Slow 1.1 Hz hydraulic step pulse in S01, accelerating 8 Hz resonator ticks during the monolith scan, complete vacuum at 6.15–6.48 s, then 42 Hz sub-drone in orbit.",
+    "j_l_cut_bridges": [
+      "Monolith stone resonance begins 120 ms before S02 match cut from water ripple to halo ring.",
+      "330 ms digital vacuum at 6.15 s sucks all river and stone sound out before the S03 upward tilt reveals the photon ring.",
+      "Low river air and distant hydraulic servo return 180 ms before S05 cuts back to the canyon."
+    ],
+    "silence_drop_timestamp_s": 6.15,
+    "silence_drop_duration_ms": 330,
+    "silence_drop_target_dbfs": -120,
+    "silence_dramatic_reason": "A 330 ms digital vacuum right before the upward sky tilt removes all canyon ambience so the first sub-bass pulse of Gargantua feels physically larger.",
+    "foley_anchors": [
+      { "t_s": 0.65, "sound": "Hydraulic servo sigh and metallic talon lock", "motivates_visual": "Walker front-right leg planting in S01" },
+      { "t_s": 1.15, "sound": "Deep modal stone-water impact and stereo splash", "motivates_visual": "Talon striking the river surface and ripple ring expanding" },
+      { "t_s": 4.2, "sound": "Rising resonant scan shimmer and gyroscopic spin hum", "motivates_visual": "Blueprint scan wave climbing the monolith in S02" },
+      { "t_s": 6.6, "sound": "Sub-bass 42 Hz gravitational braaam emerging from silence", "motivates_visual": "Photon ring entering frame during S03 tilt" },
+      { "t_s": 10.4, "sound": "Filtered hull telemetry ping and Kapton micro-tick (interior conduction only)", "motivates_visual": "Probe drifting across the orbital frame in S04" },
+      { "t_s": 13.0, "sound": "Wide binaural river air and warm cello-gold pad resolution", "motivates_visual": "Return to canyon water beneath the hazy black hole in S05" }
+    ]
+  }
+}

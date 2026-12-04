@@ -1,0 +1,73 @@
+{
+  "generator": "build_glb_assets_kairos.py (NumPy SDF + Marching Cubes + Taubin + Cavity AO)",
+  "total_vertices": 87779,
+  "assets": {
+    "walker_chassis": 25553,
+    "walker_legs": 2436,
+    "monolith_halo": 42636,
+    "orbital_probe": 2172,
+    "canyon_mesas": 14982
+  },
+  "walker": {
+    "hips_local": [
+      [
+        2.6,
+        -0.7,
+        1.9
+      ],
+      [
+        2.6,
+        -0.7,
+        -1.9
+      ],
+      [
+        0.0,
+        -0.9,
+        2.15
+      ],
+      [
+        0.0,
+        -0.9,
+        -2.15
+      ],
+      [
+        -2.6,
+        -0.7,
+        1.9
+      ],
+      [
+        -2.6,
+        -0.7,
+        -1.9
+      ]
+    ],
+    "upper_len": 7.2,
+    "lower_len": 8.0,
+    "body_height_m": 12.2
+  },
+  "terrain": {
+    "grid_n": 257,
+    "x_min": -150.0,
+    "x_max": 150.0,
+    "z_min": -230.0,
+    "z_max": 90.0,
+    "water_y": 0.0
+  },
+  "staging": {
+    "monolith_pos": [
+      -3.5,
+      -0.6,
+      -18.0
+    ],
+    "halo_local_center": [
+      0.0,
+      18.2,
+      0.0
+    ],
+    "walker_base_pos": [
+      7.8,
+      12.2,
+      -2.5
+    ]
+  }
+}
