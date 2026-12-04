@@ -1,0 +1,679 @@
+{
+ "fps": 30,
+ "duration_s": 55.0667,
+ "total_frames": 1652,
+ "shots": [
+  {
+   "id": "S01_SCREEN_ONE_PERCENT",
+   "beat_id": "B1_HOOK",
+   "scene_id": "BEDROOM_2AM",
+   "t0": 0.0,
+   "t1": 4.6,
+   "az_deg": [
+    4,
+    8
+   ],
+   "el_deg": [
+    64,
+    56
+   ],
+   "want_h_m": 0.225,
+   "f0": 0,
+   "f1": 138,
+   "subject_id": "phone_screen",
+   "subject_width_m": 0.058,
+   "shot_size": "ECU",
+   "camera_angle": "overhead_gods_eye",
+   "pov_mode": "objective",
+   "shot_move": "push_in",
+   "camera_pos_xyz": [
+    -0.4481,
+    0.9095,
+    1.2701
+   ],
+   "look_at_xyz": [
+    -0.46,
+    0.56,
+    1.1
+   ],
+   "lens_mm_equiv": 35,
+   "dof_mode": "shallow",
+   "camera_start": [
+    -0.4481,
+    0.9095,
+    1.2701
+   ],
+   "camera_end": [
+    -0.4297,
+    0.8824,
+    1.3153
+   ],
+   "anchor_look": [
+    -0.46,
+    0.56,
+    1.1
+   ],
+   "ease": "easeOutQuart",
+   "move": "push_in",
+   "gate_width_m": 0.225,
+   "dist_start": 0.3889,
+   "dist_end": 0.3889
+  },
+  {
+   "id": "S02_HAND_SNAPS_TO_CABLE",
+   "beat_id": "B1_HOOK",
+   "scene_id": "BEDROOM_2AM",
+   "t0": 4.6,
+   "t1": 9.0,
+   "az_deg": [
+    30,
+    18
+   ],
+   "el_deg": [
+    50,
+    42
+   ],
+   "want_h_m": 0.3,
+   "f0": 138,
+   "f1": 270,
+   "subject_id": "phone_hand",
+   "subject_width_m": 0.2,
+   "shot_size": "MCU",
+   "camera_angle": "low_angle_hero",
+   "pov_mode": "objective",
+   "shot_move": "tracking_follow",
+   "camera_pos_xyz": [
+    -0.293,
+    1.107,
+    1.5754
+   ],
+   "look_at_xyz": [
+    -0.512,
+    0.585,
+    1.196
+   ],
+   "lens_mm_equiv": 46,
+   "dof_mode": "shallow",
+   "camera_start": [
+    -0.293,
+    1.107,
+    1.5754
+   ],
+   "camera_end": [
+    -0.3555,
+    1.041,
+    1.6777
+   ],
+   "anchor_look": [
+    -0.512,
+    0.585,
+    1.196
+   ],
+   "ease": "easeInOutCubic",
+   "move": "tracking_follow",
+   "gate_width_m": 0.3,
+   "dist_start": 0.6815,
+   "dist_end": 0.6815
+  },
+  {
+   "id": "S03_PLUGGED_AND_RELIEVED",
+   "beat_id": "B2_RITUAL",
+   "scene_id": "BEDROOM_2AM",
+   "t0": 9.0,
+   "t1": 13.4,
+   "az_deg": [
+    -22,
+    -22
+   ],
+   "el_deg": [
+    9,
+    9
+   ],
+   "want_h_m": 1.0,
+   "f0": 270,
+   "f1": 402,
+   "subject_id": "hero_seated",
+   "subject_width_m": 0.64,
+   "shot_size": "MWS",
+   "camera_angle": "eye_level",
+   "pov_mode": "objective",
+   "shot_move": "static",
+   "camera_pos_xyz": [
+    -0.4061,
+    1.1318,
+    2.4147
+   ],
+   "look_at_xyz": [
+    0.142,
+    0.9,
+    1.058
+   ],
+   "lens_mm_equiv": 30,
+   "dof_mode": "medium",
+   "camera_start": [
+    -0.4061,
+    1.1318,
+    2.4147
+   ],
+   "camera_end": [
+    -0.4061,
+    1.1318,
+    2.4147
+   ],
+   "anchor_look": [
+    0.142,
+    0.9,
+    1.058
+   ],
+   "ease": null,
+   "move": "static",
+   "gate_width_m": 1.0,
+   "dist_start": 1.4815,
+   "dist_end": 1.4815
+  },
+  {
+   "id": "S04_ACCESSORY_SHRINE",
+   "beat_id": "B2_RITUAL",
+   "scene_id": "BEDROOM_2AM",
+   "t0": 13.4,
+   "t1": 19.6,
+   "az_deg": [
+    -4,
+    -4
+   ],
+   "el_deg": [
+    54,
+    50
+   ],
+   "want_h_m": 0.42,
+   "f0": 402,
+   "f1": 588,
+   "subject_id": "shrine",
+   "subject_width_m": 0.38,
+   "shot_size": "MS",
+   "camera_angle": "isometric_section",
+   "pov_mode": "objective",
+   "shot_move": "static",
+   "camera_pos_xyz": [
+    -0.6655,
+    1.0784,
+    1.7648
+   ],
+   "look_at_xyz": [
+    -0.64,
+    0.575,
+    1.4
+   ],
+   "lens_mm_equiv": 30,
+   "dof_mode": "deep",
+   "camera_start": [
+    -0.6655,
+    1.0784,
+    1.7648
+   ],
+   "camera_end": [
+    -0.6679,
+    1.0516,
+    1.799
+   ],
+   "anchor_look": [
+    -0.64,
+    0.575,
+    1.4
+   ],
+   "ease": null,
+   "move": "static",
+   "gate_width_m": 0.42,
+   "dist_start": 0.6222,
+   "dist_end": 0.6222
+  },
+  {
+   "id": "S05_WHAT_IS_YOUR_BATTERY",
+   "beat_id": "B3_ACCUSATION",
+   "scene_id": "BEDROOM_2AM",
+   "t0": 19.6,
+   "t1": 24.3,
+   "az_deg": [
+    34,
+    40
+   ],
+   "el_deg": [
+    16,
+    13
+   ],
+   "want_h_m": 0.78,
+   "f0": 588,
+   "f1": 729,
+   "subject_id": "hero_seated",
+   "subject_width_m": 0.64,
+   "shot_size": "MCU",
+   "camera_angle": "ots_relational",
+   "pov_mode": "objective",
+   "shot_move": "push_in",
+   "camera_pos_xyz": [
+    0.9702,
+    1.3247,
+    2.2859
+   ],
+   "look_at_xyz": [
+    0.142,
+    0.9,
+    1.058
+   ],
+   "lens_mm_equiv": 40,
+   "dof_mode": "shallow",
+   "camera_start": [
+    0.9702,
+    1.3247,
+    2.2859
+   ],
+   "camera_end": [
+    1.107,
+    1.2466,
+    2.208
+   ],
+   "anchor_look": [
+    0.142,
+    0.9,
+    1.058
+   ],
+   "ease": "easeOutCubic",
+   "move": "push_in",
+   "gate_width_m": 0.78,
+   "dist_start": 1.5408,
+   "dist_end": 1.5407
+  },
+  {
+   "id": "S06_EYE_REFLECTION",
+   "beat_id": "B3_ACCUSATION",
+   "scene_id": "BEDROOM_2AM",
+   "t0": 24.3,
+   "t1": 27.9,
+   "az_deg": [
+    -8,
+    -14
+   ],
+   "el_deg": [
+    12,
+    9
+   ],
+   "want_h_m": 0.185,
+   "f0": 729,
+   "f1": 837,
+   "subject_id": "hero_eye",
+   "subject_width_m": 0.22,
+   "shot_size": "ECU",
+   "camera_angle": "overhead_gods_eye",
+   "pov_mode": "objective",
+   "shot_move": "rack_focus_locked",
+   "camera_pos_xyz": [
+    0.0223,
+    1.3915,
+    1.8302
+   ],
+   "look_at_xyz": [
+    0.128,
+    1.23,
+    1.078
+   ],
+   "lens_mm_equiv": 85,
+   "dof_mode": "shallow",
+   "camera_start": [
+    0.0223,
+    1.3915,
+    1.8302
+   ],
+   "camera_end": [
+    -0.0575,
+    1.3515,
+    1.8222
+   ],
+   "anchor_look": [
+    0.128,
+    1.23,
+    1.078
+   ],
+   "ease": "easeOutQuart",
+   "move": "rack_focus_locked",
+   "gate_width_m": 0.185,
+   "dist_start": 0.7766,
+   "dist_end": 0.7765
+  },
+  {
+   "id": "S07_THREE_PERCENT_GHOSTS",
+   "beat_id": "B4_DRAIN",
+   "scene_id": "BEDROOM_2AM",
+   "t0": 27.9,
+   "t1": 35.7,
+   "az_deg": [
+    -44,
+    -20
+   ],
+   "el_deg": [
+    24,
+    21
+   ],
+   "want_h_m": 1.55,
+   "f0": 837,
+   "f1": 1071,
+   "subject_id": "hero_triptych",
+   "subject_width_m": 0.9,
+   "shot_size": "WS",
+   "camera_angle": "high_angle_vulnerable",
+   "pov_mode": "objective",
+   "shot_move": "orbit_arc",
+   "camera_pos_xyz": [
+    -0.9266,
+    1.6349,
+    2.1666
+   ],
+   "look_at_xyz": [
+    0.142,
+    0.95,
+    1.06
+   ],
+   "lens_mm_equiv": 22,
+   "dof_mode": "medium",
+   "camera_start": [
+    -0.9266,
+    1.6349,
+    2.1666
+   ],
+   "camera_end": [
+    -0.3957,
+    1.5535,
+    2.5373
+   ],
+   "anchor_look": [
+    0.142,
+    0.95,
+    1.06
+   ],
+   "ease": "easeInOutCubic",
+   "move": "orbit_arc",
+   "gate_width_m": 1.55,
+   "dist_start": 1.6839,
+   "dist_end": 1.684
+  },
+  {
+   "id": "S08_NO_WARNING_LIGHT",
+   "beat_id": "B4_DRAIN",
+   "scene_id": "BEDROOM_2AM",
+   "t0": 35.7,
+   "t1": 42.5,
+   "az_deg": [
+    -14,
+    -8
+   ],
+   "el_deg": [
+    0,
+    9
+   ],
+   "want_h_m": 1.45,
+   "f0": 1071,
+   "f1": 1275,
+   "subject_id": "silent_room",
+   "subject_width_m": 1.15,
+   "shot_size": "WS",
+   "camera_angle": "ground_worm_level",
+   "pov_mode": "objective",
+   "shot_move": "pedestal_vertical",
+   "camera_pos_xyz": [
+    -0.2318,
+    0.86,
+    2.4306
+   ],
+   "look_at_xyz": [
+    0.08,
+    0.86,
+    1.18
+   ],
+   "lens_mm_equiv": 18,
+   "dof_mode": "deep",
+   "camera_start": [
+    -0.2318,
+    0.86,
+    2.4306
+   ],
+   "camera_end": [
+    -0.0972,
+    1.0616,
+    2.4406
+   ],
+   "anchor_look": [
+    0.08,
+    0.86,
+    1.18
+   ],
+   "ease": "easeInOutCubic",
+   "move": "pedestal_vertical",
+   "gate_width_m": 1.45,
+   "dist_start": 1.2889,
+   "dist_end": 1.2889
+  },
+  {
+   "id": "S09_PHONE_OUTLIVES",
+   "beat_id": "B5_TURN",
+   "scene_id": "BEDROOM_2AM",
+   "t0": 42.5,
+   "t1": 46.2,
+   "az_deg": [
+    -8,
+    -8
+   ],
+   "el_deg": [
+    2,
+    2
+   ],
+   "want_h_m": 0.34,
+   "f0": 1275,
+   "f1": 1386,
+   "subject_id": "phone_dock",
+   "subject_width_m": 0.3,
+   "shot_size": "MCU",
+   "camera_angle": "low_angle_hero",
+   "pov_mode": "objective",
+   "shot_move": "static",
+   "camera_pos_xyz": [
+    -0.6668,
+    0.6593,
+    2.2308
+   ],
+   "look_at_xyz": [
+    -0.55,
+    0.63,
+    1.4
+   ],
+   "lens_mm_equiv": 50,
+   "dof_mode": "medium",
+   "camera_start": [
+    -0.6668,
+    0.6593,
+    2.2308
+   ],
+   "camera_end": [
+    -0.6668,
+    0.6593,
+    2.2308
+   ],
+   "anchor_look": [
+    -0.55,
+    0.63,
+    1.4
+   ],
+   "ease": null,
+   "move": "static",
+   "gate_width_m": 0.34,
+   "dist_start": 0.8395,
+   "dist_end": 0.8395
+  },
+  {
+   "id": "S10_PLUG_YOURSELF_IN",
+   "beat_id": "B5_TURN",
+   "scene_id": "BEDROOM_2AM",
+   "t0": 46.2,
+   "t1": 50.4,
+   "az_deg": [
+    18,
+    10
+   ],
+   "el_deg": [
+    10,
+    14
+   ],
+   "want_h_m": 0.7,
+   "f0": 1386,
+   "f1": 1512,
+   "subject_id": "lamp_hand",
+   "subject_width_m": 0.9,
+   "shot_size": "MS",
+   "camera_angle": "ots_relational",
+   "pov_mode": "objective",
+   "shot_move": "crane_arc",
+   "camera_pos_xyz": [
+    -0.2023,
+    1.4441,
+    2.4608
+   ],
+   "look_at_xyz": [
+    -0.56,
+    1.24,
+    1.36
+   ],
+   "lens_mm_equiv": 34,
+   "dof_mode": "shallow",
+   "camera_start": [
+    -0.2023,
+    1.4441,
+    2.4608
+   ],
+   "camera_end": [
+    -0.362,
+    1.5243,
+    2.4831
+   ],
+   "anchor_look": [
+    -0.56,
+    1.24,
+    1.36
+   ],
+   "ease": "easeOutCubic",
+   "move": "crane_arc",
+   "gate_width_m": 0.7,
+   "dist_start": 1.1753,
+   "dist_end": 1.1753
+  },
+  {
+   "id": "S11_PHONE_FACE_DOWN",
+   "beat_id": "B5_TURN",
+   "scene_id": "BEDROOM_2AM",
+   "t0": 50.4,
+   "t1": 52.4,
+   "az_deg": [
+    40,
+    50
+   ],
+   "el_deg": [
+    7,
+    6
+   ],
+   "want_h_m": 1.35,
+   "f0": 1512,
+   "f1": 1572,
+   "subject_id": "hero_standing",
+   "subject_width_m": 0.62,
+   "shot_size": "MWS",
+   "camera_angle": "eye_level",
+   "pov_mode": "objective",
+   "shot_move": "pull_out",
+   "camera_pos_xyz": [
+    1.1409,
+    1.2275,
+    2.4693
+   ],
+   "look_at_xyz": [
+    -0.05,
+    1.0,
+    1.05
+   ],
+   "lens_mm_equiv": 28,
+   "dof_mode": "medium",
+   "camera_start": [
+    1.1409,
+    1.2275,
+    2.4693
+   ],
+   "camera_end": [
+    1.3721,
+    1.1951,
+    2.2433
+   ],
+   "anchor_look": [
+    -0.05,
+    1.0,
+    1.05
+   ],
+   "ease": "easeOutQuart",
+   "move": "pull_out",
+   "gate_width_m": 1.35,
+   "dist_start": 1.8667,
+   "dist_end": 1.8667
+  },
+  {
+   "id": "S12_ONE_PERCENT_TITLE",
+   "beat_id": "B5_TURN",
+   "scene_id": "BEDROOM_2AM",
+   "t0": 53.6,
+   "t1": 55.0667,
+   "az_deg": [
+    -2,
+    2
+   ],
+   "el_deg": [
+    4,
+    4
+   ],
+   "want_h_m": 1.15,
+   "f0": 1608,
+   "f1": 1652,
+   "subject_id": "hero_standing",
+   "subject_width_m": 0.62,
+   "shot_size": "MWS",
+   "camera_angle": "eye_level",
+   "pov_mode": "objective",
+   "shot_move": "static",
+   "camera_pos_xyz": [
+    -0.1034,
+    1.107,
+    2.5787
+   ],
+   "look_at_xyz": [
+    -0.05,
+    1.0,
+    1.05
+   ],
+   "lens_mm_equiv": 27,
+   "dof_mode": "medium",
+   "camera_start": [
+    -0.1034,
+    1.107,
+    2.5787
+   ],
+   "camera_end": [
+    0.0034,
+    1.107,
+    2.5787
+   ],
+   "anchor_look": [
+    -0.05,
+    1.0,
+    1.05
+   ],
+   "ease": null,
+   "move": "static",
+   "gate_width_m": 1.15,
+   "dist_start": 1.5334,
+   "dist_end": 1.5334
+  }
+ ]
+}

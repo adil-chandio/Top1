@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ONE PERCENT — 9:16, 1691 frames</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #030405; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { loadVerifiedCinemaFonts } from '/tools/monarch-v6-imax-sdk/index.js';
+import { createOnePercentWorld } from '/projects/one-percent/film_one_percent_world.js';
+import { createOnePercentDirector } from '/projects/one-percent/film_one_percent_director.js';
+
+const params = new URLSearchParams(window.location.search);
+const W = parseInt(params.get('w') || '1080', 10);
+const H = parseInt(params.get('h') || '1920', 10);
+
+await loadVerifiedCinemaFonts();
+const pfResp = await fetch('/@fs/tmp/v6_runtime/node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2').catch(() => null);
+if (pfResp && pfResp.ok) {
+  const pf = new FontFace('Playfair Display', await pfResp.arrayBuffer(), { style: 'italic', weight: '400 900' });
+  await pf.load();
+  document.fonts.add(pf);
+}
+await document.fonts.ready;
+const probe = document.createElement('canvas').getContext('2d');
+probe.font = '700 60px "Space Grotesk"';
+const pw = probe.measureText('ONE PERCENT 1%').width;
+if (pw < 200) throw new Error(`[FONT GATE] Space Grotesk probe too narrow: ${pw}`);
+
+const lock = await fetch('/projects/one-percent/voice-lock.json').then((r) => r.json());
+const shotTable = await fetch('/projects/one-percent/shot_table.json').then((r) => r.json());
+
+const canvas = document.createElement('canvas');
+canvas.width = W; canvas.height = H;
+document.body.appendChild(canvas);
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.BasicShadowMap;
+renderer.autoClear = false;
+
+const camera = new THREE.PerspectiveCamera(38, W / H, 0.05, 26.0);
+const world = await createOnePercentWorld(renderer);
+const director = createOnePercentDirector(renderer, world, camera, W, H, lock, shotTable);
+
+window.renderFramePNG = (f) => { director.render(f); return canvas.toDataURL('image/png'); };
+window.renderCoverPNG = () => { director.render(Math.round(20.4 * 30)); return canvas.toDataURL('image/png'); };
+window.measureLoopSeamMAE = () => -1;
+window.inspectSilhouettePreflight = (frames) => frames.map((f) => { director.render(f); return { frame: f }; });
+
+window.__auditFraming = (frames) => frames.map((f) => {
+  director.render(f);
+  camera.updateMatrixWorld(true);
+  const proj = (v) => {
+    const p = v.clone().project(camera);
+    return { x: +((p.x * 0.5 + 0.5)).toFixed(3), y: +((0.5 - p.y * 0.5)).toFixed(3), z: +p.z.toFixed(2) };
+  };
+  return { f, shot: world.currentShotId, camDist: +camera.userData.dist.toFixed(3),
+           world: world.auditWorld(), ...world.auditSubjects(proj) };
+});
+
+const gl = renderer.getContext();
+const buf = new Uint8Array(W * H * 4);
+let activeWS = null;
+let wsWait = null;
+window.connectRawWS = (wsPort, workerId) => new Promise((resolve, reject) => {
+  const ws = new WebSocket(`ws://127.0.0.1:${wsPort}/?w=${workerId}`);
+  ws.binaryType = 'arraybuffer';
+  ws.onmessage = () => { if (wsWait) { const r = wsWait; wsWait = null; r(); } };
+  ws.onopen = () => { activeWS = ws; resolve(true); };
+  ws.onerror = (e) => reject(e);
+});
+window.streamFramesWS = async (fStart, fEnd) => {
+  for (let f = fStart; f < fEnd; f++) {
+    director.render(f);
+    gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+    await new Promise((res) => { wsWait = res; activeWS.send(buf); });
+  }
+  return fEnd - fStart;
+};
+
+window.__WORLD__ = world;
+window.__CAM__ = camera;
+window.__DIRECTOR__ = director;
+window.__duration = lock.total_frames / 30;
+window.__totalFrames = lock.total_frames;
+window.__IMAX_READY__ = true;
+window.__PROJECT_READY__ = true;
+</script>
+</body>
+</html>
