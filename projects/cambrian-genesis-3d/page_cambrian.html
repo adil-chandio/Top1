@@ -63,6 +63,81 @@ window.__world = world;
 window.__director = director;
 const hud = createGpuHudCompositor(renderer, RENDER_W, RENDER_H);
 
+// ---- V3 frame grammar: blackout · money-shot tease · smear · impact invert ----
+function drawFrameFx(state) {
+  const c = hud.ctx;
+  const W = c.canvas.width;
+  const H = c.canvas.height;
+  const fx = state.fx || {};
+  if (fx.smear > 0) {
+    const off = Math.round(16 * (W / 1280));
+    c.save();
+    c.clearRect(0, 0, W, H);
+    c.globalAlpha = 0.5;
+    c.drawImage(canvas, off, 0);
+    c.drawImage(canvas, -off, 0);
+    c.globalAlpha = 1;
+    c.drawImage(canvas, 0, 0);
+    c.restore();
+  }
+  if (fx.invert > 0) {
+    c.save();
+    // solarised impact plate: half-inverted, hard contrast, warm — structure survives
+    // one-frame warm light hit: additive, never a strobe on the whole plate
+    c.globalCompositeOperation = 'lighter';
+    c.globalAlpha = fx.invert * 0.42;
+    c.fillStyle = '#ffe0cc';
+    c.fillRect(0, 0, W, H);
+    c.globalCompositeOperation = 'source-over';
+    c.globalAlpha = 1;
+    c.restore();
+  }
+  return Boolean(fx.smear > 0 || fx.invert > 0);
+}
+
+function drawFrame(frame, hudOpts = {}) {
+  const state = director.evaluateFrame(frame);
+  const fx = state.fx || {};
+  if (fx.blackout) {
+    renderer.setRenderTarget(null);
+    renderer.setClearColor(0x000000, 1);
+    renderer.clear(true, true, true);
+    return state;
+  }
+  if (fx.tease) {
+    const st = director.evaluateFrame(fx.teaseSource);
+    st.postParams.exposure *= 2.15;
+    st.postParams.ca = 0.006;
+    world.update({ t: st.time, frame: st.frame, shot: st.shot, shotP: st.shotP, env: st.env, choreo: st.creaturePose });
+    world.anomalocaris.updateMatrixWorld(true);
+    world.updateShadows(st.shadowFocus, st.shadowHalf);
+    imax.render(world.scene, camera, st.postParams);
+    if (!hudOpts.clean) {
+      const c = hud.ctx;
+      c.clearRect(0, 0, c.canvas.width, c.canvas.height);
+      c.filter = 'contrast(1.30) saturate(1.35)';
+      c.drawImage(canvas, 0, 0, c.canvas.width, c.canvas.height);
+      c.filter = 'none';
+      c.globalCompositeOperation = 'multiply';
+      c.fillStyle = 'rgba(255,92,40,0.30)';
+      c.fillRect(0, 0, c.canvas.width, c.canvas.height);
+      c.globalCompositeOperation = 'source-over';
+      hud.composite();
+    }
+    return state;
+  }
+  world.update({ t: state.time, frame, shot: state.shot, shotP: state.shotP, env: state.env, choreo: state.creaturePose });
+  world.anomalocaris.updateMatrixWorld(true);
+  world.updateShadows(state.shadowFocus, state.shadowHalf);
+  imax.render(world.scene, camera, state.postParams);
+  if (!hudOpts.clean) {
+    const painted = drawFrameFx(state);
+    drawCambrianHud(hud.ctx, state, lock.words, { preserve: painted });
+    hud.composite();
+  }
+  return state;
+}
+
 function renderCompleteFrame(frame, hudOpts = {}) {
   const state = director.evaluateFrame(frame);
   world.update({
@@ -84,16 +159,7 @@ function renderCompleteFrame(frame, hudOpts = {}) {
 
 // Proper ordering: update world transforms first, then render
 function renderFrame(frame, hudOpts = {}) {
-  const state = director.evaluateFrame(frame);
-  world.update({ t: state.time, frame, shot: state.shot, shotP: state.shotP, env: state.env, choreo: state.creaturePose });
-  world.anomalocaris.updateMatrixWorld(true);
-  world.updateShadows(state.shadowFocus, state.shadowHalf);
-  imax.render(world.scene, camera, state.postParams);
-  if (!hudOpts.clean) {
-    drawCambrianHud(hud.ctx, state, lock.words);
-    hud.composite();
-  }
-  return state;
+  return drawFrame(frame, hudOpts);
 }
 
 window.renderFramePNG = (frame) => {

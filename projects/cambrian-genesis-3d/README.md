@@ -1,15 +1,35 @@
-# CAMBRIAN GENESIS II — *The Dynasty That Built Us* (508 MYA)
+# CAMBRIAN GENESIS III — *The Dynasty That Built Us* (508 MYA)
 
 A **30.000-second (900 frames @ 30 fps)** procedural sci-fi paleo-cinema film about the Cambrian
 explosion and the Burgess Shale fauna — built with **zero AI imagery, zero imported 3D assets and
 zero Blender**. Every pixel is generated in code: Three.js geometry + custom GLSL shaders rendered
 headlessly through Chromium/SwiftShader, encoded by FFmpeg, and scored by a pure-Python DSP engine.
 
-**Master:** `exports/cambrian-genesis-3d/Cambrian-Genesis-II-30s-IMAX.mp4`
-(1280×720 · H.264 High · AAC 320 kbps · −14.4 LUFS · −2.5 dBTP)
+**Master:** `exports/cambrian-genesis-3d/Cambrian-Genesis-III-30s-IMAX.mp4`
+(1280×720 · H.264 High · AAC 320 kbps · −14.6 LUFS · −2.6 dBTP)
 
-> V1 (`Ancient-Cambrian-Titans-SciFi-30s.mp4`) is kept for comparison. V2 rebuilds the sound design,
-> the camera language and the on-screen type from scratch.
+> V1 (`Ancient-Cambrian-Titans-SciFi-30s.mp4`) and V2 (`Cambrian-Genesis-II-30s-IMAX.mp4`) are kept
+> for comparison. **V3 is a dynamics cut, not a re-skin**: it rebuilds the hook, the exposure curve,
+> the narration schedule and the score so the film swings from true black to blown-out assault
+> instead of sitting in one narrow band.
+
+## 0. What V3 changed (and why)
+
+V2 was measured, not judged: **LRA 2.2 LU** (a radio bed, not a trailer), every one of the 13 shots
+inside a **34–48 luma band**, and **no true black** anywhere in a film about extinction. The cause
+was structural — the narrator spoke across **28 of 30 seconds**, the longest gap between lines was
+**0.39 s**, so there was nowhere for silence to live.
+
+| change | before (V2) | after (V3) |
+|---|---|---|
+| loudness range | 2.2 LU | **6.0 LU** |
+| frame luma span | 34 → 48 (14) | **8.5 → 128 (119.5)** |
+| true black frames | 0 | **8 authored** (hook, vacuum blink, loop-out) |
+| spoken lines | 8 (28.0 s of voice) | **5 + button** (17.4 s), three 2–3.5 s wordless holes |
+| hook | slow iris open | **2f black → 6f money-shot tease → iris**, text at 0.4 s |
+| cut accents | none | 3 impact frames, 6 smear frames, 1 cut-to-black blink |
+| motif | arpeggio texture | **D–F–A–C hook**, answered inside the vacuum, closed on the slab |
+| grade | shadow lift `0/0.062` | high-contrast `0/0.018 0.25/0.345 0.65/0.79` |
 
 ---
 
@@ -17,7 +37,7 @@ headlessly through Chromium/SwiftShader, encoded by FFmpeg, and scored by a pure
 
 | # | Shot | Frames | Time | Content |
 |---|------|--------|------|---------|
-| 01 | IRIS COLD OPEN | 0–40 | 0.00–1.33 | The animal holds in the void, mouth the only heat in frame; plates crack open on *"Look."* |
+| 01 | IRIS COLD OPEN | 0–40 | 0.00–1.33 | **2 f black → 6 f strike tease (f505, +2.15 EV) →** the animal holds in the void; plates crack open on *"Look."* (type lands at 0.40 s) |
 | 02 | DESCENT | 40–100 | 1.33–3.33 | Free-fall glide through the vent field and the light shafts |
 | 03 | SILHOUETTE | 100–160 | 3.33–5.33 | Slow-motion lateral pass, backlit apex silhouette |
 | 04 | APEX REVEAL | 160–235 | 5.33–7.83 | Megalophobic low angle; FOV opens on the braam (5.333 s) |
@@ -50,17 +70,23 @@ Rebuild: `python3 projects/cambrian-genesis-3d/build_audio_cambrian_v2.py`
 * **Whoosh + hit combos** on every cut; **silence box 12.98–13.55 s** before the drop.
 * Foley: sonar pings, bubble columns, stone drag, 32-plate ratchet, mud surge, sub-heartbeat.
 * Look-ahead sidechain ducking (45 ms) under every impact, convolution tails, EBU R128 two-pass.
-* Result: **−14.4 LUFS, −2.5 dBTP, line spread 2.54 dB, hiss −46.2 dBFS**.
+* **V3 wordless holes** at `10.50–14.00` (bed ×0.09), `18.45–21.50` (×0.15), `26.20–29.34` (×0.22),
+  each with 0.28 s ramps — this is where the 6 LU of dynamic range comes from.
+* **V3 motif** `D5–F5–A5–C6` at 0.90 s on glass marimba, answered `A5–F5` inside the vacuum at
+  13.62 s, closed on the low `D2–A2` under the final braam.
+* Result: **−14.6 LUFS, −2.6 dBTP, LRA 6.0 LU, line spread 3.32 dB, hiss −53.4 dBFS**.
 
-Narrator: `voice-00`, 1.000× (no time-stretch), 8 lines, last word at 29.76 s.
+Narrator: `voice-00`, 1.000× (no time-stretch), **6 lines**, last word at 29.76 s:
+`Look.` (0.30) · `Half a billion years ago…` (1.10) · `Meet Anomalocaris…` (6.20) ·
+`Beneath its head sat an iris…` (14.00) · `Vanished into black stone.` (21.50) · `Gone.` (29.34).
 
 ## 3. Kinetic typography
 
 The only ink on screen. Eleven curated cards (`CARDS` in `director_cambrian.js`) replace subtitles:
 each masks up from its baseline, compresses its tracking into place, and lands on a musical event.
 
-`LOOK.` → `508,000,000 YEARS AGO` → `ANOMALOCARIS` → `RAPTOR CLAWS` → `24,240 LENSES` →
-`WAIT.` → `32 PLATES` → `FIVE EYES` → `VANISHED` → `INTO BLACK STONE` → `GONE.`
+`LOOK.` (0.24) → `508,000,000 YEARS AGO` → `ANOMALOCARIS` → `RAPTOR CLAWS` → `24,240 LENSES` →
+`32 PLATES` → `FIVE EYES` → `VANISHED` → `INTO BLACK STONE` → `GONE.`
 plus the end title **CAMBRIAN GENESIS / THE DYNASTY THAT BUILT US** at 28.15 s.
 
 No HUD, no callouts, no readouts, no progress bars.
@@ -73,7 +99,7 @@ No HUD, no callouts, no readouts, no progress bars.
 | `world_cambrian.js` | Abyss dome, caustic shafts, soft god-ray cones, shale seafloor, black smokers, snow, shoal, three creature rigs, burial system, fossil plate, `setStaging()` light control |
 | `surface_cambrian.js` | **Cambrian Surface** — custom GLSL material (half-lambert abyssal key, procedural pores/strata, Fresnel rim, photophores, exp² water fog, filmic shoulder) |
 | `director_cambrian.js` | 13-shot choreography + `choreoAt()` creature performance + camera rig + kinetic type |
-| `voice-lock-cambrian.json` | Frame lock: 8 lines, 59 word alignments, 900-frame `[sub, trans]` GPU audio envelope, 13 impacts, 41 beats |
+| `voice-lock-cambrian.json` | Frame lock: 6 lines, 33 word alignments, 900-frame `[sub, trans]` GPU audio envelope, 14 impacts, 41 beats |
 
 Post: `createImaxOpticalPass` — Vogel-spiral DoF, dual-kawase bloom, chromatic aberration, directional
 motion blur, ACES, grain.
@@ -84,38 +110,44 @@ motion blur, ACES, grain.
 node tools/monarch-v6-imax-sdk/cli/render_imax_ws.mjs \
   --page /projects/cambrian-genesis-3d/page_cambrian.html \
   --mode full --w 1280 --h 720 --frames 900 --workers 2 --chunk 90 \
-  --export-dir exports/cambrian-genesis-3d --build-dir /tmp/cambrian_v2_build \
-  --audio /tmp/cambrian_v2_build/cambrian_master_v2.wav \
-  --out-name Cambrian-Genesis-II-30s-IMAX.mp4
+  --export-dir exports/cambrian-genesis-3d --build-dir /tmp/cambrian_v3_build \
+  --audio /tmp/cambrian_v3_build/cambrian_master_v3.wav \
+  --out-name Cambrian-Genesis-III-30s-IMAX.mp4
 ```
 
-Grade (lifts the abyss without crushing the highlights):
+Grade (high-contrast, keeps true black at true black):
 
 ```bash
 ffmpeg -i raw.mp4 \
-  -vf "curves=all='0/0.062 0.30/0.368 0.68/0.724 1/1',eq=contrast=1.06:saturation=1.14" \
+  -vf "curves=all='0/0.018 0.25/0.345 0.65/0.79 1/1',eq=contrast=1.06:saturation=1.16" \
   -c:v libx264 -crf 17 -pix_fmt yuv420p -colorspace bt709 -c:a copy -movflags +faststart out.mp4
 ```
 
 Forensic QA (`forensic_qa_sdk.verify_imax_mp4`, 900 frames, 12 cuts, vacuum window `[13.2, 13.54]`,
 `max_line_spread_db=9.6`, `max_hiss_floor_db=-42`):
 
-| metric | value |
-|---|---|
-| decoded frames | **900 / 900** |
-| min luma | **13.57 / 255** |
-| A-B-A spikes | **0** |
-| integrated loudness | **−14.4 LUFS** |
-| true peak | **−2.5 dBFS** |
-| vacuum window | **−50.3 dBFS** |
-| VO line spread | **2.54 dB** |
-| stationary hiss | **−46.2 dBFS** |
+V3 passes `designed_black_frames={0,1,396–399,898,899}` so the authored black is not read as a dropout.
+
+| metric | V2 | **V3** |
+|---|---|---|
+| decoded frames | 900 / 900 | **900 / 900** |
+| min luma (non-designed) | 13.57 | **8.47** |
+| frame luma span | 34 → 48 | **8.5 → 128** |
+| A-B-A spikes | 0 | **0** |
+| integrated loudness | −14.4 LUFS | **−14.6 LUFS** |
+| true peak | −2.5 dBFS | **−2.6 dBFS** |
+| vacuum window | −50.3 dBFS | **−57.2 dBFS** |
+| VO line spread | 2.54 dB | **3.32 dB** |
+| stationary hiss | −46.2 dBFS | **−53.4 dBFS** |
+| loudness range | 2.2 LU | **6.0 LU** |
 
 ## 6. Deliverables
 
 | File | What |
 |------|------|
-| `Cambrian-Genesis-II-30s-IMAX.mp4` | the film (graded master) |
-| `Cambrian-Genesis-II-Poster.jpg/.png` | 1920×1080 key art |
-| `Cambrian-Genesis-II-QA-Sheet.jpg` | 13-shot forensic contact sheet |
-| `Cambrian-Genesis-3D-Captions.srt/.vtt` | word-locked captions for the VO |
+| `Cambrian-Genesis-III-30s-IMAX.mp4` | the film (graded master) |
+| `Cambrian-Genesis-III-Poster.jpg/.png` | 1280×720 key art (frame 430 + typography) |
+| `Cambrian-Genesis-III-QA-Sheet.jpg` | 13-shot forensic contact sheet with metrics header |
+| `Cambrian-Genesis-3D-Captions.srt/.vtt` | word-locked captions, regenerated for the 6-line V3 VO |
+| `UPGRADE-V3.md` | the research + diagnosis document that produced this cut |
+| `punch_up_master_v3.py` | additive remaster study (sub-drop bus) used to prove the LRA ceiling |

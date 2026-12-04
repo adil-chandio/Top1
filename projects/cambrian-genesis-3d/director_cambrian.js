@@ -255,8 +255,10 @@ export function createCambrianDirector(world, camera, lock) {
 
     // ---------------- S01 · IRIS COLD OPEN (0–40) ----------------
     if (shot.id === 'S01') {
-      const d = easeInOut(p);
-      const breathe = 1 - 0.05 * smooth(0, 0.6, p);
+      // V3 hook: f0–1 black, f2–7 strike tease, iris move occupies f8–40 only
+      const pS = clamp01((frame - 8) / 32);
+      const d = easeInOut(pS);
+      const breathe = 1 - 0.05 * smooth(0, 0.6, pS);
       const dist = lerp(6.6, 4.5, d) * breathe;
       const off = new THREE.Vector3(
         lerp(2.35, 1.55, d) + Math.sin(t * 1.9) * 0.03,
@@ -272,7 +274,7 @@ export function createCambrianDirector(world, camera, lock) {
       maxBlur = 3.4;
       bloom = 0.26 + sub * 0.18;
       exposure = lerp(0.92, 0.82, d);
-      shake = lerp(0.0022, 0.0012, p);
+      shake = lerp(0.0022, 0.0012, pS);
       warp = 0.85;
       out.shadowFocus.copy(world.anomalocaris.position);
       out.shadowHalf = 6.0;
@@ -562,6 +564,22 @@ export function createCambrianDirector(world, camera, lock) {
       out.shadowHalf = 26;
     }
 
+    // ---- V3 TONAL CONTOUR -------------------------------------------------
+    // Exposure is expanded non-linearly so the film swings from true shadow to
+    // blown-out assault instead of sitting in one 14-value band (V2 measured
+    // 34–48 luma across all 13 shots). pow(1.55) spreads the authored values.
+    const exposureAuthored = exposure; // staging lights must NOT be contoured twice
+    // Pivot-linear expansion around 1.0: shadows go down, assaults go up, no global darkening.
+    exposure = Math.min(2.0, Math.max(0.40, 1 + (exposure - 1) * 2.0));
+    if (shot.id === 'S07') exposure *= 0.72;   // the vacuum must be almost unreadable
+    if (shot.id === 'S12') exposure *= 0.86;   // burial falls into shadow
+    if (shot.id === 'S13') exposure *= 0.96;
+    if (shot.id === 'S04') exposure *= 1.10;   // apex reveal
+    if (shot.id === 'S05') exposure *= 1.06;   // the strike
+    if (shot.id === 'S09') exposure *= 1.22;   // the snap
+    if (shot.id === 'S10') exposure *= 1.08;   // the swarm
+    if (shot.id === 'S11') exposure *= 1.16;   // Opabinia orbit starts far
+
     // CamPos/lookTarget are set per shot; impulse shake is applied on top.
     out.cam.copy(camPos);
     out.look.copy(lookTarget);
@@ -572,6 +590,7 @@ export function createCambrianDirector(world, camera, lock) {
     out.maxBlur = maxBlur;
     out.bloom = bloom;
     out.exposure = exposure;
+    out.exposureAuthored = exposureAuthored;
     out.shake = shake;
     out.warp = warp;
     out.shotP = p;
@@ -585,6 +604,10 @@ export function createCambrianDirector(world, camera, lock) {
 
   const P0 = { cam: new THREE.Vector3(), look: new THREE.Vector3(), shadowFocus: new THREE.Vector3() };
   const P1 = { cam: new THREE.Vector3(), look: new THREE.Vector3(), shadowFocus: new THREE.Vector3() };
+
+  // One gesture per cut — these tables are the edit's accent marks.
+  const IMPACT_FRAMES = new Set([235, 480, 800]);
+  const SMEAR_FRAMES = new Set([235, 236, 300, 301, 545, 546]);
 
   function evaluateFrame(frame) {
     const f = Math.max(0, Math.min(TOTAL_FRAMES - 1, frame));
@@ -668,12 +691,26 @@ export function createCambrianDirector(world, camera, lock) {
       strike: c.anom.strike,
       lunge: c.anom.lunge,
       scatter: c.tri.scatter,
-      exposure: P0.exposure,
+      exposure: P0.exposureAuthored,
       bloom: P0.bloom,
     });
 
     const env = frameEnv ? frameEnv[Math.min(frameEnv.length - 1, f)] : [0, 0];
     const { shot, p, index } = shotAt(f);
+
+    // ---- V3 frame-scoped FX -------------------------------------------------
+    // Grammar, one gesture per cut: 2f black → 6f money-shot tease → iris.
+    // Impact frames invert a single plate; whips smear for 2f; the vacuum blinks
+    // to black before the drop; the last 10f fall to black so the loop is seamless.
+    const fadeToBlack = 1 - smooth(888, 899, f);
+    const fx = {
+      blackout: f <= 1 || (f >= 396 && f <= 399),
+      tease: f >= 2 && f <= 7,
+      teaseSource: 505,
+      invert: IMPACT_FRAMES.has(f) ? 0.62 : 0.0,
+      smear: SMEAR_FRAMES.has(f) ? 0.85 : SMEAR_FRAMES.has(f - 1) ? 0.42 : 0.0,
+      fade: fadeToBlack,
+    };
 
     return {
       frame: f,
@@ -689,7 +726,7 @@ export function createCambrianDirector(world, camera, lock) {
         dofRange: P0.dofRange,
         maxBlur: P0.maxBlur * (1 + imp.energy * 0.45),
         bloomAmt: P0.bloom * 1.08,
-        exposure: P0.exposure * 1.24 * (1 + imp.energy * 0.10),
+        exposure: P0.exposure * 1.80 * (1 + imp.energy * 0.42) * fadeToBlack,
         motionVec,
         zoomRate,
         ca: 0.0016 + imp.energy * 0.0045,
@@ -699,6 +736,7 @@ export function createCambrianDirector(world, camera, lock) {
       shadowFocus: P0.shadowFocus.clone(),
       shadowHalf: P0.shadowHalf || 14,
       creaturePose: c,
+      fx,
       hud: {
         shot: shot.id,
         name: shot.name,
@@ -723,27 +761,26 @@ const SANS = 'Space Grotesk, sans-serif';
 
 // t0/t1 in seconds · lines[].size in 1280-space · accent marks the one word that glows
 const CARDS = [
-  { t0: 0.22, t1: 1.26, align: 'center', y: 0.86, lines: [{ text: 'LOOK.', size: 74, track: 20, weight: 300, accent: true }] },
-  { t0: 1.42, t1: 3.28, align: 'center', y: 0.845, lines: [
+  { t0: 0.24, t1: 1.05, align: 'center', y: 0.86, lines: [{ text: 'LOOK.', size: 74, track: 20, weight: 500, accent: true }] },
+  { t0: 1.45, t1: 3.25, align: 'center', y: 0.845, lines: [
     { text: '508,000,000 YEARS AGO', size: 30, track: 7.5, weight: 500 },
     { text: 'EARTH BELONGED TO ALIENS', size: 15, track: 5.0, weight: 500, color: 'dim' } ] },
-  { t0: 5.40, t1: 7.55, align: 'center', y: 0.86, lines: [
-    { text: 'ANOMALOCARIS', size: 52, track: 11, weight: 300, accent: true },
+  { t0: 5.40, t1: 7.60, align: 'center', y: 0.86, lines: [
+    { text: 'ANOMALOCARIS', size: 52, track: 11, weight: 500, accent: true },
     { text: "EARTH'S FIRST APEX PREDATOR", size: 14.5, track: 5.6, weight: 500, color: 'dim' } ] },
-  { t0: 8.12, t1: 9.92, align: 'center', y: 0.875, lines: [{ text: 'RAPTOR CLAWS', size: 38, track: 9, weight: 400 }] },
-  { t0: 10.15, t1: 12.10, align: 'center', y: 0.86, lines: [
-    { text: '24,240 LENSES', size: 46, track: 10, weight: 300, accent: true },
+  { t0: 8.55, t1: 10.25, align: 'center', y: 0.875, lines: [{ text: 'RAPTOR CLAWS', size: 38, track: 9, weight: 400 }] },
+  { t0: 11.10, t1: 13.00, align: 'center', y: 0.86, lines: [
+    { text: '24,240 LENSES', size: 46, track: 10, weight: 500, accent: true },
     { text: 'ONE EYE', size: 15, track: 8.5, weight: 500, color: 'dim' } ] },
-  { t0: 13.40, t1: 15.40, align: 'center', y: 0.875, lines: [{ text: 'WAIT.', size: 44, track: 13, weight: 300 }] },
-  { t0: 16.06, t1: 18.10, align: 'center', y: 0.86, lines: [
-    { text: '32 PLATES', size: 50, track: 11, weight: 300, accent: true },
+  { t0: 15.20, t1: 17.30, align: 'center', y: 0.86, lines: [
+    { text: '32 PLATES', size: 50, track: 11, weight: 500, accent: true },
     { text: 'A LIVING CAMERA SHUTTER', size: 14.5, track: 5.4, weight: 500, color: 'dim' } ] },
-  { t0: 20.95, t1: 23.55, align: 'center', y: 0.86, lines: [
-    { text: 'FIVE EYES', size: 46, track: 10, weight: 300 },
+  { t0: 20.90, t1: 23.30, align: 'center', y: 0.86, lines: [
+    { text: 'FIVE EYES', size: 46, track: 10, weight: 500 },
     { text: 'OPABINIA · A CLAWED TRUNK', size: 14.5, track: 5.4, weight: 500, color: 'dim', accent: true } ] },
-  { t0: 24.28, t1: 26.55, align: 'center', y: 0.87, lines: [{ text: 'VANISHED', size: 54, track: 16, weight: 300 }] },
-  { t0: 26.95, t1: 28.10, align: 'center', y: 0.87, lines: [{ text: 'INTO BLACK STONE', size: 34, track: 8, weight: 400, color: 'dim' }] },
-  { t0: 29.28, t1: 30.20, align: 'center', y: 0.87, lines: [{ text: 'GONE.', size: 48, track: 16, weight: 300, accent: true }] },
+  { t0: 24.55, t1: 26.20, align: 'center', y: 0.87, lines: [{ text: 'VANISHED', size: 54, track: 16, weight: 500 }] },
+  { t0: 27.00, t1: 28.05, align: 'center', y: 0.87, lines: [{ text: 'INTO BLACK STONE', size: 34, track: 8, weight: 400, color: 'dim' }] },
+  { t0: 29.30, t1: 30.10, align: 'center', y: 0.87, lines: [{ text: 'GONE.', size: 48, track: 16, weight: 500, accent: true }] },
 ];
 
 const smooth01 = (a, b, x) => {
@@ -777,7 +814,7 @@ export function drawCambrianHud(ctx, state, words, opts = {}) {
   const W = ctx.canvas.width;
   const H = ctx.canvas.height;
   const s = W / 1280;
-  ctx.clearRect(0, 0, W, H);
+  if (!opts.preserve) ctx.clearRect(0, 0, W, H);
   if (opts.clean) return;
 
   const t = state.time;

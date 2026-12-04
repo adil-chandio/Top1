@@ -36,6 +36,7 @@ def verify_imax_mp4(
     max_hiss_floor_db: float = None,
     scale_w: int = 320,
     scale_h: int = 180,
+    designed_black_frames: set = None,
 ) -> dict:
     assert os.path.isfile(mp4_path), f"Missing MP4: {mp4_path}"
     ffmpeg = find_ffmpeg()
@@ -66,7 +67,10 @@ def verify_imax_mp4(
         assert len(buf) == frame_bytes, f"Truncated frame bytes at idx={n_frames}: {len(buf)}"
         cur = np.frombuffer(buf, dtype=np.uint8).reshape((scale_h, scale_w, 3)).astype(np.float32)
         luma = float(cur.mean())
-        if luma < min_luma:
+        # deliberately authored black frames (cold-open / blink / loop-out) are not dropouts
+        if designed_black_frames and n_frames in designed_black_frames:
+            pass
+        elif luma < min_luma:
             min_luma = luma
         if n_frames == 0:
             first_frame = cur.copy()
