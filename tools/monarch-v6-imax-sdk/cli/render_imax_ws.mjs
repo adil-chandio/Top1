@@ -187,7 +187,7 @@ function startRawFfmpegPipe(outMp4, W, H) {
     '-vf', 'vflip',
     '-c:v', 'libx264',
     '-preset', 'veryfast',
-    '-crf', '14',
+    '-crf', '18',
     '-pix_fmt', 'yuv420p',
     '-colorspace', 'bt709',
     '-color_primaries', 'bt709',

@@ -211,7 +211,7 @@ function buildRoom() {
   }
   const opening = new THREE.Mesh(
     new THREE.PlaneGeometry(W_.x1 - W_.x0, W_.y1 - W_.y0),
-    makeSurfaceMaterial({ color: '#0a0d12', specular: '#000000', specPower: 0.04, rimStrength: 0.0, emissive: '#0d1017' })
+    makeSurfaceMaterial({ color: '#0a0d12', specular: '#000000', specPower: 0.04, rimStrength: 0.0, emissive: '#000000' })
   );
   opening.position.set((W_.x0 + W_.x1) / 2, (W_.y0 + W_.y1) / 2, SET.room.z1 + 0.06);
   group.add(opening);
@@ -420,7 +420,7 @@ function buildPhone() {
 
   const screenMat = makeSurfaceMaterial({
     color: '#ffffff', specular: '#20242a', specPower: 0.2, map: tex,
-    emissive: '#6E7A88', rimStrength: 0.04,
+    emissive: '#000000', rimStrength: 0.04,
   });
   screenMat.uniforms.uHasMap.value = 1;
   screenMat.uniforms.uDetailGain.value = 1.25;
@@ -540,14 +540,14 @@ function buildLamp() {
   // shade
   const shadeMat = makeSurfaceMaterial({
     color: '#e8dcc6', specular: '#fff6e2', specPower: 0.2, rimStrength: 0.25,
-    side: THREE.DoubleSide, translucent: 0.6, emissive: '#000000',
+    side: THREE.DoubleSide, translucent: 0.6, emissive: '#2A1E10',
   });
   const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.185, 0.24, 36, 1, true), shadeMat);
   shade.position.set(x, 1.44, z);
   shade.castShadow = false;
   g.add(shade);
   // bulb
-  const bulbMat = makeSurfaceMaterial({ color: '#fff2d0', specular: '#ffffff', specPower: 0.2, emissive: '#000000', rimStrength: 0.1 });
+  const bulbMat = makeSurfaceMaterial({ color: '#fff2d0', specular: '#ffffff', specPower: 0.2, emissive: '#FFE7BE', rimStrength: 0.1 });
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.038, 18, 14), bulbMat);
   bulb.position.set(x, 1.395, z);
   g.add(bulb);
@@ -589,7 +589,7 @@ function buildWindow() {
   g.add(inst);
 
   // cold sodium sky behind the slats: an emissive plane
-  const skyMat = makeSurfaceMaterial({ color: '#0a1018', specular: '#000000', specPower: 0.02, emissive: '#16202e', rimStrength: 0.0 });
+  const skyMat = makeSurfaceMaterial({ color: '#0a1018', specular: '#000000', specPower: 0.02, emissive: '#000000', rimStrength: 0.0 });
   const sky = new THREE.Mesh(new THREE.PlaneGeometry(W_.x1 - W_.x0, W_.y1 - W_.y0), skyMat);
   sky.position.set((W_.x0 + W_.x1) / 2, (W_.y0 + W_.y1) / 2, SET.room.z1 + 0.10);
   sky.rotation.y = Math.PI;
@@ -613,7 +613,7 @@ function modernHead(char) {
   // recolour the preset's mandarin collar to the hoodie rather than hiding it: it covers the
   // seam where the neck meets the coat, and a hidden collar leaves a black gap.
   const neck = char.rig.getObjectByName('Neck');
-  const collarMat = makeSurfaceMaterial({ color: '#8b929c', specular: '#c2cad4', specPower: 0.12, rimStrength: 0.10, translucent: 0.18, tint2: '#464d57', tint2Mix: 0.4 });
+  const collarMat = makeSurfaceMaterial({ color: '#6f757e', specular: '#9aa3ad', specPower: 0.14, rimStrength: 0.08, translucent: 0.0, tint2: '#3a4048', tint2Mix: 0.35 });
   if (neck) for (const c of neck.children) if (c.isMesh) { c.material = collarMat; c.visible = true; }
   char.hair = null;
   char.rig.traverse((o) => {
@@ -643,12 +643,12 @@ function addHair(char) {
 function modernWardrobe(char) {
   const M = char.actor.meshes;
   const hoodie = makeSurfaceMaterial({
-    color: '#8d949e', specular: '#b8c0ca', specPower: 0.10, rimStrength: 0.10,
-    translucent: 0.22, tint2: '#4d545d', tint2Mix: 0.4,
+    color: '#6f757e', specular: '#9aa3ad', specPower: 0.14, rimStrength: 0.08,
+    translucent: 0.0, tint2: '#3a4048', tint2Mix: 0.35,
   });
-  const denim = makeSurfaceMaterial({ color: '#2f3a4a', specular: '#5a6674', specPower: 0.12, rimStrength: 0.06, translucent: 0.12 });
-  const skin = makeSurfaceMaterial({ color: '#c89b7b', specular: '#8a6a52', specPower: 0.22, rimStrength: 0.14, translucent: 0.30 });
-  const shoe = makeSurfaceMaterial({ color: '#1a1c20', specular: '#6a727c', specPower: 0.35, rimStrength: 0.08 });
+  const denim = makeSurfaceMaterial({ color: '#2a3340', specular: '#4a5563', specPower: 0.16, rimStrength: 0.05, translucent: 0.0 });
+  const skin = makeSurfaceMaterial({ color: '#b9895f', specular: '#8a6a52', specPower: 0.26, rimStrength: 0.12, translucent: 0.0 });
+  const shoe = makeSurfaceMaterial({ color: '#15171b', specular: '#5a626c', specPower: 0.35, rimStrength: 0.08, translucent: 0.0 });
 
   const put = (names, mat) => {
     for (const n of names) {
@@ -666,12 +666,23 @@ function modernWardrobe(char) {
   for (const n of ['EyeLeft', 'EyeRight']) {
     const e = M[n];
     if (!e) continue;
-    e.material = new THREE.MeshStandardMaterial({ color: '#241c17', roughness: 0.42, metalness: 0.0 });
-    e.scale.setScalar(0.86);
+    e.material = new THREE.MeshStandardMaterial({ color: '#e9e4dc', roughness: 0.22, metalness: 0.0 });
+    e.scale.setScalar(1.0);
   }
   if (M['Wolf3D_Teeth']) {
-    M['Wolf3D_Teeth'].material = new THREE.MeshStandardMaterial({ color: '#4a3b33', roughness: 0.6 });
-    M['Wolf3D_Teeth'].scale.setScalar(0.80);
+    M['Wolf3D_Teeth'].material = new THREE.MeshStandardMaterial({ color: '#3b2f29', roughness: 0.6 });
+    M['Wolf3D_Teeth'].scale.setScalar(0.72);
+  }
+  for (const n of ['EyeLeft', 'EyeRight']) {
+    const e = M[n];
+    if (!e) continue;
+    const pupil = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 12, 10),
+      new THREE.MeshStandardMaterial({ color: '#1b1512', roughness: 0.18, metalness: 0.0 })
+    );
+    pupil.scale.setScalar(0.0055);
+    pupil.position.set(0, 0, 0.012);
+    e.add(pupil);
   }
   const buttons = M['Actor_Buttons'];
   if (buttons) buttons.visible = false;
@@ -719,11 +730,11 @@ export async function createOnePercentWorld(renderer) {
   for (let i = 0; i < moteCount; i++) {
     mp[i * 3] = -1.2 + rng() * 2.8;
     mp[i * 3 + 1] = 0.2 + rng() * 2.2;
-    mp[i * 3 + 2] = 0.2 + rng() * 2.2;
+    mp[i * 3 + 2] = 0.55 + rng() * 1.95;
   }
   moteGeo.setAttribute('position', new THREE.BufferAttribute(mp, 3));
   const moteMat = new THREE.PointsMaterial({
-    color: '#ffe3b8', size: 0.0075, transparent: true, opacity: 0.16,
+    color: '#ffe3b8', size: 0.0016, transparent: true, opacity: 0.10,
     sizeAttenuation: true, depthWrite: false, blending: THREE.AdditiveBlending,
   });
   const motes = new THREE.Points(moteGeo, moteMat);
@@ -879,20 +890,34 @@ export async function createOnePercentWorld(renderer) {
         poseSeated(t, { rightHand: HAND.fall, spineLean: 0.30, gaze: new THREE.Vector3(0.2, 0.9, 2.4), breathAmp: 0.032 });
         break;
       case 'S09_PHONE_OUTLIVES':
-        poseSeated(t, { rightHand: HAND.lap, leftHand: HAND.fall, spineLean: 0.28, gaze: new THREE.Vector3(0.52, 0.64, 1.46), breathAmp: 0.022 });
-        break;
       case 'S10_PLUG_YOURSELF_IN': {
-        const reach = smooth(46.3, 47.7, t);
-        const press = smooth(47.8, 48.2, t);
-        const hand = new THREE.Vector3().lerpVectors(HAND.lap, HAND.lamp, reach);
-        poseSeated(t, { rightHand: hand, spineLean: 0.14 - 0.06 * press, gaze: new THREE.Vector3(SET.lamp.x, 1.42, SET.lamp.z), breathAmp: 0.026 });
+        // The turn is a BODY event: he stands, crosses to the lamp, and reaches for the switch.
+        // (The phone stays on the nightstand, charging itself to 100%.)
+        const rise = smooth(42.55, 43.9, t);
+        const step = smooth(44.3, 46.4, t);
+        const reach = smooth(46.35, 47.8, t);
+        if (rise < 0.02) {
+          poseSeated(t, { rightHand: HAND.lap, leftHand: HAND.fall, spineLean: 0.30, gaze: new THREE.Vector3(-0.55, 0.62, 1.40), breathAmp: 0.024 });
+          break;
+        }
+        const x = 0.08 + (-0.30 - 0.08) * step;
+        const z = 1.05 + (1.02 - 1.05) * step;
+        const hand = new THREE.Vector3().lerpVectors(
+          new THREE.Vector3(-0.22, 0.98, 1.10), HAND.lamp, reach
+        );
+        poseStanding(t, {
+          x, z, yaw: -0.62 + 0.30 * step,
+          rightHand: hand,
+          leftHand: new THREE.Vector3(-0.34, 0.96, 1.14),
+          gaze: new THREE.Vector3(SET.lamp.x, 1.40, SET.lamp.z),
+        });
         break;
       }
       case 'S11_PHONE_FACE_DOWN':
-        poseStanding(t, { x: -0.05, z: 1.05, yaw: -0.30 });
+        poseStanding(t, { x: -0.30, z: 1.02, yaw: -0.32, rightHand: new THREE.Vector3(-0.16, 0.96, 1.20), leftHand: new THREE.Vector3(-0.30, 0.94, 1.22), gaze: new THREE.Vector3(-0.55, 0.62, 1.36) });
         break;
       default:
-        poseStanding(t, { x: -0.05, z: 1.05, yaw: -0.30 });
+        poseStanding(t, { x: -0.30, z: 1.02, yaw: -0.32, rightHand: new THREE.Vector3(-0.16, 0.96, 1.20), leftHand: new THREE.Vector3(-0.30, 0.94, 1.22), gaze: new THREE.Vector3(-0.55, 0.62, 1.36) });
     }
   }
 
