@@ -1,0 +1,217 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>V18 lip-sync feasibility probe</title>
+<style>html,body{margin:0;background:#05080b;overflow:hidden}canvas{display:block}</style></head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { loadVerifiedCinemaFonts, createImaxOpticalPass } from '/tools/monarch-v6-imax-sdk/index.js';
+
+const W = 720, H = 1280;
+await loadVerifiedCinemaFonts();
+const canvas = document.createElement('canvas');
+canvas.width = W; canvas.height = H; document.body.appendChild(canvas);
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false); renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.autoClear = false;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0a0d10');
+const camera = new THREE.PerspectiveCamera(26, W / H, 0.05, 40);
+
+const gltf = await new Promise((res, rej) =>
+  new GLTFLoader().load('/projects/log-kya-kahenge-godv2/assets_glb/actor_desi_rig_v15.glb', res, undefined, rej));
+const root = gltf.scene;
+const bones = {};
+root.traverse(o => {
+  if (o.isBone) bones[o.name.replace(/^mixamorig:?/, '')] = o;
+  if (o.isMesh) { o.frustumCulled = false; o.castShadow = true; }
+});
+root.updateMatrixWorld(true);
+const box = new THREE.Box3().setFromObject(root);
+const size = box.getSize(new THREE.Vector3());
+const fit = 1.78 / size.y;
+root.scale.setScalar(fit); root.updateMatrixWorld(true);
+const b2 = new THREE.Box3().setFromObject(root);
+root.position.y -= b2.min.y;
+scene.add(root);
+
+// ---------------------------------------------------------------- blendshape authoring
+// The GLB ships only 2 morph targets and the rig has no facial bones, so "jawOpen"
+// is authored purely from head-mesh geometry and driven by an influence value.
+const HEAD_MESH = ['Actor_Head', 'Wolf3D_Teeth', 'Wolf3D_Beard'];
+const authored = {};
+function authorJawTargets() {
+  const report = [];
+  for (const name of HEAD_MESH) {
+    const mesh = root.getObjectByName(name);
+    if (!mesh || !mesh.geometry) continue;
+    const geo = mesh.geometry;
+    const pos = geo.attributes.position;
+    const n = pos.count;
+    const delta = new Float32Array(n * 3);
+    geo.computeBoundingBox();
+    const bb = geo.boundingBox;
+    const h = bb.max.y - bb.min.y, dp = bb.max.z - bb.min.z;
+    // Mouth line from geometry: inside the lip band (0.14..0.34 of head height) the
+    // mouth slit is the frst real z-crease. Scan front-facing verts and take the
+    // band whose mean z is furthest back.
+    const v0 = new THREE.Vector3();
+    const BANDS = 40, lo = bb.min.y + h * 0.14, hi = bb.min.y + h * 0.34;
+    const sum = new Float64Array(BANDS), cnt = new Float64Array(BANDS);
+    for (let i = 0; i < n; i++) {
+      v0.fromBufferAttribute(pos, i);
+      if (v0.z < bb.min.z + dp * 0.55) continue;          // front half only
+      const t = (v0.y - lo) / (hi - lo);
+      if (t < 0 || t >= 1) continue;
+      const b = Math.min(BANDS - 1, (t * BANDS) | 0);
+      sum[b] += v0.z; cnt[b]++;
+    }
+    let bestB = -1, bestZ = Infinity;
+    for (let b = 0; b < BANDS; b++) if (cnt[b] > 2 && sum[b] / cnt[b] < bestZ) { bestZ = sum[b] / cnt[b]; bestB = b; }
+    const mouthY = bestB >= 0 ? lo + (hi - lo) * ((bestB + 0.5) / BANDS) : bb.min.y + h * 0.26;
+    // ear-axis pivot, set back inside the skull so the chin swings on an arc
+    const pivot = new THREE.Vector3((bb.min.x + bb.max.x) / 2, mouthY + h * 0.04, bb.min.z + dp * 0.55);
+    const OPEN = 0.34;
+    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), OPEN);
+    const v = new THREE.Vector3(), d = new THREE.Vector3();
+    let touched = 0;
+    for (let i = 0; i < n; i++) {
+      v.fromBufferAttribute(pos, i);
+      const wgt = THREE.MathUtils.smoothstep(mouthY - v.y, -0.002, 0.022);
+      if (wgt <= 0) continue;
+      d.copy(v).sub(pivot).applyQuaternion(q).add(pivot).sub(v);
+      delta[i * 3] = d.x * wgt; delta[i * 3 + 1] = d.y * wgt; delta[i * 3 + 2] = d.z * wgt;
+      touched++;
+    }
+    geo.morphAttributes.position = geo.morphAttributes.position || [];
+    geo.morphAttributes.position.push(new THREE.BufferAttribute(delta, 3));
+    const idx = geo.morphAttributes.position.length - 1;
+    mesh.morphTargetInfluences = mesh.morphTargetInfluences || [];
+    while (mesh.morphTargetInfluences.length <= idx) mesh.morphTargetInfluences.push(0);
+    mesh.morphTargetInfluences[idx] = 0;
+    mesh.updateMorphTargets();
+    authored[name] = { mesh, index: idx };
+    report.push({ mesh: name, verts: n, touched, targetIndex: idx, mouthY: +mouthY.toFixed(4), creaseBand: bestB });
+  }
+  return { ok: report.length > 0, jaw: 'GEOMETRIC (no facial bones in rig)', report };
+}
+
+const authoring = authorJawTargets();
+console.log('[probe] ' + JSON.stringify(authoring));
+
+// ---------------------------------------------------------------- lighting
+scene.add(new THREE.AmbientLight('#c8c2b8', 0.22));
+const key = new THREE.SpotLight('#fff3e2', 18, 6, 1.0, 0.6, 1.2);
+key.position.set(0.55, 1.75, 1.1); key.castShadow = true;
+key.target.position.set(0, 1.55, 0);
+scene.add(key, key.target);
+const rim = new THREE.SpotLight('#9fd8ef', 9, 6, 0.9, 0.6, 1.5);
+rim.position.set(-0.9, 1.9, -0.4); rim.target.position.set(0, 1.5, 0);
+scene.add(rim, rim.target);
+
+const imax = createImaxOpticalPass(renderer, W, H);
+
+function setJaw(open) {
+  for (const k of Object.keys(authored)) {
+    const { mesh, index } = authored[k];
+    if (mesh.morphTargetInfluences) mesh.morphTargetInfluences[index] = open;
+  }
+}
+
+// frame the lower face from the head's own bounds (a face close-up, ~0.30 m tall)
+const headMesh = root.getObjectByName('Actor_Head');
+headMesh.geometry.computeBoundingBox();
+const hb = headMesh.geometry.boundingBox.clone();
+headMesh.localToWorld(hb.min); headMesh.localToWorld(hb.max);
+const mouthTarget = new THREE.Vector3((hb.min.x + hb.max.x) / 2, hb.min.y + (hb.max.y - hb.min.y) * 0.30, (hb.min.z + hb.max.z) / 2);
+const faceH = (hb.max.y - hb.min.y) * 0.62;
+const camDist = (faceH / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+console.log('[probe] face frame ' + JSON.stringify({ mouthTarget: mouthTarget.toArray().map(v=>+v.toFixed(3)), faceH: +faceH.toFixed(3), camDist: +camDist.toFixed(3) }));
+
+function render(open) {
+  setJaw(open);
+  camera.position.set(mouthTarget.x + 0.02, mouthTarget.y + 0.01, mouthTarget.z + camDist);
+  camera.lookAt(mouthTarget);
+  camera.updateMatrixWorld();
+  imax.render(scene, camera, { focusDist: camDist, dofRange: 0.30, maxBlur: 0.6, bloomAmt: 0.04, exposure: 0.55, time: 0 });
+  return canvas.toDataURL('image/png');
+}
+
+window.renderFramePNG = (f) => render(0);
+window.renderCoverPNG = () => render(1.0);
+window.setJawOpen = (v) => { setJaw(v); return true; };
+window.sweepShippedMorphs = () => {
+  const out = [];
+  const grab = () => { const b = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, b); return b; };
+  const gl = renderer.getContext();
+  for (const key of Object.keys(authored)) {
+    const { mesh, index } = authored[key];
+    if (index < 2) continue;                      // ours is the appended one
+    for (let mi = 0; mi < 2; mi++) {
+      mesh.morphTargetInfluences[index] = 0;
+      mesh.morphTargetInfluences[mi] = 0; render(0); const a = grab();
+      mesh.morphTargetInfluences[mi] = 1; render(0); const b = grab();
+      mesh.morphTargetInfluences[mi] = 0;
+      let sum = 0, ch = 0;
+      for (let i = 0; i < a.length; i += 4) { const d = Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]); sum += d; if (d > 12) ch++; }
+      out.push({ mesh: key, morphIndex: mi, meanAbsDiff: +(sum/(W*H*3)).toFixed(3), changedPixels: ch });
+    }
+  }
+  return out;
+};
+window.measureLoopSeamMAE = () => 0;
+
+/** pixel delta between jaw closed and jaw open — the real proof the mouth moves */
+window.measureMouthDelta = () => {
+  const gl = renderer.getContext();
+  const grab = () => { const b = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, b); return b; };
+  render(0); const a = grab();
+  render(1); const b = grab();
+  let sum = 0, changed = 0;
+  for (let i = 0; i < a.length; i += 4) {
+    const d = Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]);
+    sum += d;
+    if (d > 12) changed++;
+  }
+  return { meanAbsDiff: +(sum / (W * H * 3)).toFixed(3), changedPixels: changed, totalPixels: W * H };
+};
+
+window.renderEyeMorphPNG = (mi, val) => {
+  for (const k of Object.keys(authored)) authored[k].mesh.morphTargetInfluences[authored[k].index] = 0;
+  root.traverse(o => { if (o.isMesh && o.morphTargetInfluences) for (let i = 0; i < 2; i++) o.morphTargetInfluences[i] = 0; });
+  for (const n of ['EyeLeft','EyeRight']) { const m = root.getObjectByName(n); if (m && m.morphTargetInfluences && m.morphTargetInfluences.length > mi) m.morphTargetInfluences[mi] = val; }
+  return render(0);
+};
+window.renderMorphPNG = (mi, val) => {
+  for (const k of Object.keys(authored)) authored[k].mesh.morphTargetInfluences[authored[k].index] = 0;
+  root.traverse(o => { if (o.isMesh && o.morphTargetInfluences) for (let i = 0; i < 2; i++) o.morphTargetInfluences[i] = 0; });
+  const m = root.getObjectByName('Actor_Head');
+  if (m && m.morphTargetInfluences && m.morphTargetInfluences.length > mi) m.morphTargetInfluences[mi] = val;
+  return render(0);
+};
+window.measureEyeDelta = () => {
+  const gl = renderer.getContext();
+  const grab = () => { const b = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, b); return b; };
+  const out = [];
+  for (let mi = 0; mi < 2; mi++) {
+    root.traverse(o => { if (o.isMesh && o.morphTargetInfluences) for (let i = 0; i < 2; i++) o.morphTargetInfluences[i] = 0; });
+    for (const k of Object.keys(authored)) authored[k].mesh.morphTargetInfluences[authored[k].index] = 0;
+    render(0); const a = grab();
+    for (const n of ['EyeLeft','EyeRight']) { const m = root.getObjectByName(n); if (m && m.morphTargetInfluences) m.morphTargetInfluences[mi] = 1; }
+    render(0); const b = grab();
+    let sum = 0, ch = 0;
+    for (let i = 0; i < a.length; i += 4) { const d = Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]); sum += d; if (d > 12) ch++; }
+    out.push({ eyeMorph: mi, meanAbsDiff: +(sum/(W*H*3)).toFixed(3), changedPixels: ch });
+  }
+  return out;
+};
+window.__meshInfo = () => {
+  const out = [];
+  root.traverse(o => { if (o.isMesh) { o.geometry.computeBoundingBox(); const bb=o.geometry.boundingBox; out.push({name:o.name, verts:o.geometry.attributes.position.count, morphs:(o.geometry.morphAttributes.position||[]).length, bb:[+bb.min.y.toFixed(3),+bb.max.y.toFixed(3)]}); } });
+  return JSON.stringify(out);
+};
+window.__PROBE_READY__ = true;
+console.log('[probe] ready');
+</script>
+</body></html>

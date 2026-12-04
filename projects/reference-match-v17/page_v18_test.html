@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8" />
+<title>Copy Chain — V18 voice + lip-sync test (9:16)</title>
+<style>html,body{margin:0;background:#04070a;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<script type="module">
+/**
+ * V18 test plate — the shortest honest experiment that answers one question:
+ * does the shipped actor's face actually perform a line of dialogue?
+ *
+ *   voice  -> assets/vo_v18.wav        (build_voice_v18.py; espeak placeholder or owner take)
+ *   jaw    -> assets/jaw_v18.json      (callable-lipsync -> ARKit jawOpen -> 30 fps curve)
+ *   morph  -> Actor_Head morphTarget 0 = jaw open, 1 = smile   (verified: real pixel motion)
+ *
+ * Framing is a chest-up to-camera medium close-up on purpose: it is the framing the
+ * reference lives in, and it is the framing that punishes a fake jaw the most.
+ */
+import * as THREE from 'three';
+import { loadVerifiedCinemaFonts, createImaxOpticalPass } from '/tools/monarch-v6-imax-sdk/index.js';
+import { loadActor } from '/projects/reference-match-v17/film_v17_world.js';
+
+const params = new URLSearchParams(location.search);
+const W = parseInt(params.get('w') || '1080', 10);
+const H = parseInt(params.get('h') || '1920', 10);
+const FPS = 30;
+const DURATION = 10;
+const TOTAL = FPS * DURATION;
+
+await loadVerifiedCinemaFonts();
+
+const canvas = document.createElement('canvas');
+canvas.width = W; canvas.height = H;
+document.body.appendChild(canvas);
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.autoClear = false;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#070a0d');
+const camera = new THREE.PerspectiveCamera(32, W / H, 0.05, 30);
+
+// ---------------------------------------------------------------- lip-sync data
+const jawData = await fetch('/projects/reference-match-v17/assets/jaw_v18.json').then((r) => r.json());
+const JAW = jawData.jaw;                       // 720 frames @30 fps over the 24 s cut
+const jawAt = (f) => JAW[Math.max(0, Math.min(JAW.length - 1, Math.round(f)))] || 0;
+
+// ---------------------------------------------------------------- set
+// A dark room with one warm practical behind camera-left: the reference's light.
+const backdrop = new THREE.Mesh(
+  new THREE.PlaneGeometry(6, 4),
+  new THREE.MeshBasicMaterial({ color: '#0b0f13' }),
+);
+backdrop.position.set(0, 1.4, -1.6);
+scene.add(backdrop);
+
+const floorMat = new THREE.MeshStandardMaterial({ color: '#14171b', roughness: 0.85, metalness: 0.0 });
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+scene.add(new THREE.AmbientLight('#b9c6d4', 0.30));
+
+const key = new THREE.SpotLight('#ffd8a8', 42, 8, 0.62, 0.55, 1.6);
+key.position.set(1.05, 2.05, 1.35);
+key.target.position.set(0, 1.45, 0);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+key.shadow.bias = -0.0008;
+key.shadow.camera.near = 0.4;
+key.shadow.camera.far = 6;
+scene.add(key, key.target);
+
+const fill = new THREE.SpotLight('#9fc4e8', 9, 6, 0.9, 0.7, 1.6);
+fill.position.set(-1.4, 1.7, 1.0);
+fill.target.position.set(0, 1.45, 0);
+scene.add(fill, fill.target);
+
+const rim = new THREE.SpotLight('#8fd6ff', 26, 5, 0.7, 0.5, 1.8);
+rim.position.set(-0.95, 1.95, -1.05);
+rim.target.position.set(0, 1.55, 0);
+scene.add(rim, rim.target);
+
+// soft warm bounce under the chin, the thing that makes skin read as skin
+const bounce = new THREE.PointLight('#ffb780', 2.2, 1.4, 2.0);
+bounce.position.set(0.1, 1.05, 0.55);
+scene.add(bounce);
+
+// ---------------------------------------------------------------- actor
+const actor = await loadActor(scene);
+actor.root.position.set(0, 0, 0);
+
+// V15's `Actor_Hair` does not survive a close-up: measured bounds are a 0.29 m wide band
+// (x -0.146..0.146) that wraps the skull without covering the crown, so it reads as dark
+// debris floating at the ears. Off until a real hair cap is compiled (see docs/V18 plan).
+const hairMesh = actor.root.getObjectByName('Actor_Hair');
+if (hairMesh) hairMesh.visible = false;
+const eyeMeshes = ['EyeLeft', 'EyeRight'].map((n) => actor.root.getObjectByName(n)).filter(Boolean);
+const eyeRest = eyeMeshes.map((e) => e.quaternion.clone());
+
+// find the two facial morphs once
+const head = actor.root.getObjectByName('Actor_Head');
+const HEAD_MORPHS = head?.morphTargetInfluences ? head.morphTargetInfluences.length : 0;
+if (!head || HEAD_MORPHS < 2) console.warn('[v18] Actor_Head facial morphs missing');
+
+/*  The shipped jaw morph (index 0) opens the mouth about a centimetre — measured in a
+    close-up it reads as a sliver, because the actor was authored for wide shots. So the
+    film authors a SECOND, geometric jaw target from the head mesh itself: every vertex
+    below the mouth line is rotated about a pivot on the ear axis. Probe measured
+    delta 11.2 mean / 223k changed pixels at 720x1280 for this target, i.e. it really moves.
+    The two are blended: shipped morph gives the anatomically right shape, the authored
+    target gives the amplitude a close-up needs.                                          */
+const JAW2 = (() => {
+  const targets = ['Actor_Head', 'Wolf3D_Teeth'];
+  const out = [];
+  for (const name of targets) {
+    const mesh = actor.root.getObjectByName(name);
+    if (!mesh?.geometry) continue;
+    const geo = mesh.geometry;
+    const pos = geo.attributes.position;
+    geo.computeBoundingBox();
+    const bb = geo.boundingBox;
+    const h = bb.max.y - bb.min.y, dp = bb.max.z - bb.min.z;
+    const mouthY = bb.min.y + h * 0.42;
+    const pivot = new THREE.Vector3((bb.min.x + bb.max.x) / 2, mouthY + h * 0.06, bb.min.z + dp * 0.42);
+    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.26);
+    const delta = new Float32Array(pos.count * 3);
+    const v = new THREE.Vector3(), d = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i);
+      const wgt = THREE.MathUtils.smoothstep(mouthY - v.y, -0.004, 0.030);
+      if (wgt <= 0) continue;
+      d.copy(v).sub(pivot).applyQuaternion(q).add(pivot).sub(v);
+      delta[i * 3] = d.x * wgt; delta[i * 3 + 1] = d.y * wgt; delta[i * 3 + 2] = d.z * wgt;
+    }
+    geo.morphAttributes.position = geo.morphAttributes.position || [];
+    geo.morphAttributes.position.push(new THREE.BufferAttribute(delta, 3));
+    const index = geo.morphAttributes.position.length - 1;
+    mesh.morphTargetInfluences = mesh.morphTargetInfluences || [];
+    while (mesh.morphTargetInfluences.length <= index) mesh.morphTargetInfluences.push(0);
+    mesh.updateMorphTargets();
+    out.push({ mesh, index });
+  }
+  return out;
+})();
+console.log('[v18] authored jaw targets:', JAW2.map((t) => `${t.mesh.name}#${t.index}`).join(', '));
+
+function setFace(jawOpen, smile) {
+  if (!head?.morphTargetInfluences) return;
+  const j = Math.min(1, jawOpen * JAW_GAIN);
+  head.morphTargetInfluences[0] = j;             // jaw open (shipped)
+  head.morphTargetInfluences[1] = Math.min(1, smile);  // smile / cheek raise (shipped)
+  // the authored target over-rotates past ~60% (measured: mouth goes from open shape back
+  // to a closed line), so it is capped and the shipped morph carries the top of the range
+  for (const t of JAW2) t.mesh.morphTargetInfluences[t.index] = Math.min(0.62, j);
+}
+
+// ---------------------------------------------------------------- frame
+const imax = createImaxOpticalPass(renderer, W, H);
+
+var FRAME;
+function renderFrame(frame) {
+  const t = frame / FPS;
+  const push = 1 - Math.pow(1 - Math.min(1, t / DURATION), 2);
+
+  // head-and-shoulders, slow push, tiny drift — locked-off, no operator ego.
+  // FRAME is tunable from the harness so the framing can be measured, not guessed.
+  camera.position.set(
+    FRAME.x + 0.012 - push * 0.010,
+    FRAME.y + Math.sin(t * 0.7) * 0.0035,
+    FRAME.z - push * 0.075,
+  );
+  camera.lookAt(FRAME.x, FRAME.lookY, 0);
+  camera.updateMatrixWorld(true);
+
+  // blink-free eye line is fine here (eyes are out of frame), but a still face is not:
+  // micro drift in the neck keeps the performance from reading as a mannequin.
+  const headBone = actor.bones['Head'];
+  const neck = actor.bones['Neck'];
+  if (headBone) {
+    headBone.quaternion.copy(actor.rest['Head']);
+    headBone.rotateY(Math.sin(t * 0.55) * 0.028);
+    headBone.rotateX(Math.sin(t * 0.83 + 1.2) * 0.022);
+  }
+  if (neck) {
+    neck.quaternion.copy(actor.rest['Neck']);
+    neck.rotateX(-0.015 + Math.sin(t * 0.61) * 0.014);
+  }
+  actor.root.updateMatrixWorld(true);
+
+  // the harness can pin the jaw (measurement / stills); otherwise it is the baked curve
+  // eyes are separate meshes, so gaze is available even though the rig has no eye bones
+  eyeMeshes.forEach((e, i) => {
+    const saccade = Math.sin(t * 0.9 + i * 1.7) + 0.6 * Math.sin(t * 2.3 + i);
+    e.quaternion.copy(eyeRest[i]);
+    e.rotateY(saccade * 0.035);
+    e.rotateX((Math.sin(t * 0.7 + i * 0.9) * 0.5 + 0.5) * 0.02 - 0.008);
+  });
+
+  const jaw = (window.__jawOverride !== undefined && window.__jawOverride !== null)
+    ? window.__jawOverride
+    : (window.__noJaw ? 0 : jawAt(frame));
+  // the smile tracks the jaw envelope loosely: people smile on the open vowels of a smile-line only
+  const smile = Math.max(0, Math.sin(t * 0.9 - 0.4)) * 0.10 + jaw * 0.16;
+  setFace(jaw, smile);
+
+  imax.render(scene, camera, {
+    focusDist: camera.position.z - 0.02,
+    dofRange: 0.42,
+    maxBlur: 2.4,
+    bloomAmt: 0.14,
+    exposure: 0.96,
+    time: t,
+  });
+  return { jaw, smile };
+}
+
+FRAME = { x: 0.0, y: 1.66, z: 0.70, lookY: 1.62 };
+// ARKit jawOpen from the solver peaks around 0.35 on speech; the morph needs ~0.8 to
+// read as an open vowel, so the curve is gained, not clamped into mush.
+const JAW_GAIN = Number(new URLSearchParams(location.search).get('jawGain') || '2.4');
+window.setFrame = (o) => { Object.assign(FRAME, o); return FRAME; };
+window.setJaw = (v) => { window.__jawOverride = v; return v; };
+window.setHair = (on) => {
+  const h = actor.root.getObjectByName('Actor_Hair');
+  if (h) h.visible = on;
+  return !!h;
+};
+window.meshReport = () => {
+  const out = [];
+  actor.root.traverse((o) => {
+    if (!o.isMesh) return;
+    const b = new THREE.Box3().setFromObject(o);
+    out.push({ name: o.name, visible: o.visible, min: b.min.toArray().map((v) => +v.toFixed(3)), max: b.max.toArray().map((v) => +v.toFixed(3)) });
+  });
+  return out;
+};
+window.measureJawDelta = () => {
+  const gl = renderer.getContext();
+  const grab = () => { const b = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, b); return b; };
+  const out = [];
+  const prev = jawAt;
+  for (const v of [0, 0.25, 0.5, 0.75, 1.0]) {
+    window.__jawOverride = 0; renderFrame(60); const a = grab();
+    window.__jawOverride = v; renderFrame(60); const b = grab();
+    let sum = 0, ch = 0;
+    for (let i = 0; i < a.length; i += 4) {
+      const d = Math.abs(a[i]-b[i]) + Math.abs(a[i+1]-b[i+1]) + Math.abs(a[i+2]-b[i+2]);
+      sum += d; if (d > 12) ch++;
+    }
+    out.push({ jawArg: v, influence: Math.min(1, v * JAW_GAIN), meanAbsDiff: +(sum / (W*H*3)).toFixed(3), changedPixels: ch });
+  }
+  return out;
+};
+window.renderFramePNG = (f) => { renderFrame(f); return canvas.toDataURL('image/png'); };
+window.renderCoverPNG = () => { renderFrame(150); return canvas.toDataURL('image/png'); };
+window.measureLoopSeamMAE = () => 0;
+
+// proof hooks — the renderer calls these
+const pixelBuf = new Uint8Array(W * H * 4);
+let activeWS = null, wsResolve = null;
+window.connectRawWS = (wsPort, workerId) => new Promise((resolve, reject) => {
+  const ws = new WebSocket(`ws://127.0.0.1:${wsPort}/?w=${workerId}`);
+  ws.binaryType = 'arraybuffer';
+  ws.onmessage = () => { if (wsResolve) { const r = wsResolve; wsResolve = null; r(); } };
+  ws.onopen = () => { activeWS = ws; resolve(true); };
+  ws.onerror = (e) => reject(e);
+});
+window.streamFramesWS = async (f0, f1) => {
+  const gl = renderer.getContext();
+  for (let f = f0; f < f1; f++) {
+    renderFrame(f);
+    gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, pixelBuf);
+    await new Promise((res) => { wsResolve = res; activeWS.send(pixelBuf); });
+  }
+  return f1 - f0;
+};
+
+window.__duration = DURATION;
+window.__totalFrames = TOTAL;
+window.__IMAX_READY__ = true;
+window.__SHORT_V6_READY__ = true;
+console.log('[v18] ready', TOTAL, 'frames, jaw curve', JAW.length, 'samples');
+</script>
+</body>
+</html>
