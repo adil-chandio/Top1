@@ -1,0 +1,781 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "abyssal-apex-v16",
+  "channel": "monarch-cam",
+  "format": "16:9_long",
+  "fps": 30,
+  "duration_s": 30.0,
+  "producer_brief": {
+    "one_sentence_premise": "Seconds after a lone chrono-submersible screams past a hydrothermal chimney into a violet time rift, every Paleozoic creature it meets flees or burrows from an unseen hunter, until twin amber eyes open in a 330 ms dead-silent trench and Dunkleosteus shears the sub's sonar decoy before its snout slams the sealing rift.",
+    "target_audience_persona": "Prehistoric-life, deep-sea and hard-sci-fi viewers who want BBC-Earth creature realism fused with a time-rift thriller, generated entirely from Python-sculpted geometry and custom WebGL2 GLSL shaders.",
+    "core_viewer_feeling_at_end": "Breath-held relief fused with lingering dread: the doorway into deep time closed one metre ahead of the jaws.",
+    "central_curiosity_paradox": "Why did Earth's oceans produce five-eyed vacuum-proboscis hunters and armored fish with self-sharpening bone shears more than two hundred million years before dinosaurs existed?",
+    "opening_hook_grammar": "threshold_intrusion_into_deep_time",
+    "hook_lands_within_s": 2.2,
+    "seamless_loop": true,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "Anomalocaris canadensis (~508 Ma) propelled itself with a metachronal wave of lateral swimming lobes, tracked prey with stalked compound eyes and grasped with paired spiny frontal appendages.",
+        "Opabinia regalis (~508 Ma) bore five stalked eyes and a single flexible frontal proboscis tipped with a grasping claw.",
+        "Dunkleosteus terrelli (~382\u2013358 Ma) lacked true teeth and instead sheared prey with self-sharpening dermal bone blades on a four-bar cranial linkage, among the fastest jaw openings known in fossil vertebrates."
+      ],
+      "scientific_inferences": [
+        "Rapid cranial expansion in large arthrodire placoderms generated suction feeding inflow, while high-speed jaw closure expelled water as a cavitation-prone pressure front.",
+        "Soft-bodied Paleozoic deep-water communities likely responded to bioluminescent and hydrodynamic disturbances long before jawed vertebrates dominated pelagic food webs."
+      ],
+      "illustrative_abstractions": [
+        "The Kronos-7 chrono-submersible and violet temporal rift are fictional sci-fi framing devices; Anomalocaris and Opabinia are Cambrian (~508 Ma) whereas Dunkleosteus is Devonian (~380 Ma), so the rift stitches separate Paleozoic windows into one trench narrative.",
+        "Bioluminescent intensity, creature scale contrast and marine-snow density are heightened for HDR legibility inside a 30-second pure-cinema cut."
+      ]
+    }
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W03_ABYSSAL_HYDROTHERMAL_DARK",
+    "staging_topology": "in_situ_natural_biome",
+    "primary_prop_anchor": "titanium_chrono_submersible_pitted_placoderm_armor_iridescent_lobes_caustic_paleozoic_water_and_violet_hex_rift",
+    "palette_family": "abyssal_midnight_indigo_electric_violet_rift_bioluminescent_cyan_vent_coral",
+    "dominant_sequence_pattern": "cold_open_flyby_shadow_hook_to_rift_pierce_to_fleeing_cambrian_prey_to_sonar_vacuum_eye_contact_to_hitstop_guillotine_bite_to_rift_wall_jaw_slam",
+    "hud_philosophy": "H0_PURE_CINEMA",
+    "why_not_previous_template": "Replaces V15's passive specimen parade and static EWS opening with an in-media-res near-lens flyby, first-second predator shadow foreshadowing, prey flight/burrowing cause-and-effect, a Vertigo dolly-zoom vacuum, hitstop speed-ramped bite physics and a rift-wall snout impact payoff.",
+    "opening_hook_grammar": "in_media_res_near_lens_flyby_with_predator_shadow_plant"
+  },
+  "dramaturgy": {
+    "narrative_mode": "mystery",
+    "beats": [
+      {
+        "beat_id": "B1_INTRUSION_HOOK",
+        "t0": 0.0,
+        "t1": 5.4,
+        "anchor_line": "Darwaza khula \u2014 lekin andar kuch pehle se jaag raha tha.",
+        "dominant_emotion": "Immediate velocity thrill turning into threshold vertigo as a giant shadow crosses behind the rift.",
+        "intensity_0_to_100": 82,
+        "viewer_knows": "Kronos-7 skims a glowing vent throat and pierces a violet membrane into sunlit jade water; something enormous moved on the other side.",
+        "viewer_must_not_know_yet": "The exact anatomy of the hunter casting that shadow.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      },
+      {
+        "beat_id": "B2_PREY_REACTION",
+        "t0": 5.4,
+        "t1": 11.0,
+        "anchor_line": "Jab shikari aata hai, toh pehle chhote janwar bhaagte hain.",
+        "dominant_emotion": "Wonder hijacked by alarm as Anomalocaris bolts and Opabinia burrows from a sub-bass pressure wave.",
+        "intensity_0_to_100": 68,
+        "viewer_knows": "Even the Cambrian apex swimmer panics and the five-eyed seafloor feeder hides from a low-frequency tremor.",
+        "viewer_must_not_know_yet": "Whether the tremor came from the rift or a living predator.",
+        "visual_route": "LITERAL_SPECIMEN"
+      },
+      {
+        "beat_id": "B3_SONAR_VACUUM",
+        "t0": 11.0,
+        "t1": 16.2,
+        "anchor_line": "Awaaz gayi \u2014 aur andhere me do aankhen khul gayin.",
+        "dominant_emotion": "Claustrophobic acoustic suspense peaking in 330 ms of total digital vacuum and predator eye contact.",
+        "intensity_0_to_100": 88,
+        "viewer_knows": "The decoy's sonar woke something twelve metres out; all trench sound cuts out as two amber eyes ignite.",
+        "viewer_must_not_know_yet": "How fast an armored placoderm can close twelve metres.",
+        "visual_route": "PHYSICAL_ANALOGY"
+      },
+      {
+        "beat_id": "B4_GUILLOTINE_STRIKE",
+        "t0": 16.2,
+        "t1": 22.2,
+        "anchor_line": "Haddi ke blades \u2014 kharaj nahi, kaatne ke liye bane.",
+        "dominant_emotion": "Visceral shock as a tail blast shoves the camera and self-sharpening bone blades crush the decoy inside a 90 ms hitstop.",
+        "intensity_0_to_100": 98,
+        "viewer_knows": "Dunkleosteus hunts by explosive caudal propulsion and guillotine shearing plates, not conical teeth.",
+        "viewer_must_not_know_yet": "Whether Kronos-7 can reach the destabilizing rift before the second lunge.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B5_NARROW_SEAL",
+        "t0": 22.2,
+        "t1": 30.0,
+        "anchor_line": "Ek metre peeche \u2014 darwaza band.",
+        "dominant_emotion": "White-knuckle reverse chase released by a violet implosion as jaws strike the closing membrane.",
+        "intensity_0_to_100": 90,
+        "viewer_knows": "Kronos-7 escapes stern-first while Dunkleosteus hits the sealing rift wall one metre behind its thrusters.",
+        "viewer_must_not_know_yet": "What else still circles beyond the trench dark on the next loop.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "Dunkleosteus terrelli full armored skull and four-bar bone-blade jaws",
+        "hide_shot_id": "S01",
+        "hide_method": "shadow_or_silhouette",
+        "reveal_shot_id": "S07",
+        "reveal_method": "light_sweep_or_ignition"
+      },
+      {
+        "hidden_element": "Predator intent behind the pressure tremor",
+        "hide_shot_id": "S04",
+        "hide_method": "distance_atmospheric_obscurity",
+        "reveal_shot_id": "S06",
+        "reveal_method": "light_sweep_or_ignition"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "Ring / membrane barrier (rift hex rim -> cyan sonar shell -> white cavitation torus -> rift wall blocking jaws)",
+        "planted_shot_id": "S01",
+        "callback_shot_id": "S10",
+        "meaning_shift": "The membrane that lets the human machine invade deep time becomes the only wall that saves it from Earth's first superpredator."
+      }
+    ]
+  },
+  "production_design": {
+    "color_script": {
+      "base_hex": [
+        "#040812",
+        "#0B192E",
+        "#1D3549"
+      ],
+      "reserved_accent_hex": "#7B5CFF",
+      "accent_meaning": "Electric violet is reserved strictly for temporal-rift energy and the bioluminescent panic bloom triggered by the apex strike.",
+      "motif_hex": "#FF6B4A",
+      "act_progression": "Midnight indigo water and cool ROV cones anchor B1; cyan rim-lit Cambrian anatomy warms slightly on coral sponge stalks in B2; light collapses to near-black vent embers in B3; B4 detonates electric-violet plankton bloom against bronze-grey dermal bone; B5 drains back to quiet indigo marine snow."
+    },
+    "lighting_motivation": "Twin forward ROV spotlights motivate hard 12:1 underwater cones with wavelength-dependent red extinction; hydrothermal vents add faint #FF6B4A uplight; sonar and panic plankton motivate brief cyan/violet transient washes.",
+    "bruce_block_visual_arc": {
+      "space_progression": "Vast 40 m vent trench compresses into a 0.56 m macro sponge ledge, collapses into lightless void in B3, explodes around an 8.8 m charging placoderm in B4, and reopens into the original vent vista in B5.",
+      "line_motif_progression": "Vertical vent chimneys and downward ROV beams bend into undulating horizontal lobe waves, flatten into fading horizontal sonar rings, then snap into diagonal jaw-shear lines at climax.",
+      "shape_silhouette_code": "Smooth cylindrical titanium submersible and hexagonal rift contrast with segmented Cambrian lobes, delicate five-eye stalks and finally massive interlocking angular dermal skull plates.",
+      "tone_contrast_progression": "12:1 spotlit indigo shifts to 6:1 cyan macro softness, drops to 40:1 near-black eye glints in vacuum, peaks at violet bloom against bone-blade specular edges, and resolves to 10:1 trench haze.",
+      "climax_beat_id": "B4_GUILLOTINE_STRIKE",
+      "climax_visual_contrast_0_to_100": 96,
+      "resolution_visual_affinity_0_to_100": 80
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "SET_RIFT_TRENCH",
+      "world_unit_scale": "1 unit = 1 metre; Kronos-7 hull length 4.2 m; chrono-rift outer diameter 11 m; vent chimneys 6\u201318 m tall",
+      "line_of_action_xz": [
+        -80.0,
+        0.0,
+        80.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Submersible travels screen-left to screen-right and forward along -Z into the rift; all cameras remain on the +Z side of the trench axis.",
+      "key_light_source_and_direction": "Twin ROV spotlights point from (+1.5, 2.5, 6.0) toward (-1.0, 1.0, -12.0); violet rift rim glows from (0, 3.2, -4) and coral vents uplight from y=-4.",
+      "scale_reference_object": "4.2 m Kronos-7 submersible against an 11 m violet temporal rift and 18 m hydrothermal chimneys"
+    },
+    {
+      "scene_id": "SET_DEVONIAN_ABYSS",
+      "world_unit_scale": "1 unit = 1 metre; Anomalocaris length 1.2 m; Opabinia staged at 8x macro scale (0.56 m hero width); Dunkleosteus length 8.8 m with 2.4 m armored skull",
+      "line_of_action_xz": [
+        -80.0,
+        0.0,
+        80.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Creatures cruise screen-left to screen-right along -X/+X above the reef floor; Dunkleosteus charges from deep -Z toward +Z lens without camera crossing the +Z side.",
+      "key_light_source_and_direction": "Cool 9000 K water-column downlight from (+0.2, 1.0, 0.3), ROV chase beam from +Z, coral vent ember uplight from -Y, and violet bioluminescent panic wash during B4.",
+      "scale_reference_object": "4.2 m Kronos-7 submersible and 0.4 m trilobites beside the 8.8 m armored Dunkleosteus"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B1_INTRUSION_HOOK",
+      "scene_id": "SET_RIFT_TRENCH",
+      "t0": 0.0,
+      "t1": 2.5,
+      "dramatic_purpose": "Hook in the first second with a near-lens submersible flyby and plant a colossal shadow behind the rift at 1.6 s.",
+      "subject_id": "kronos7_vent_flyby",
+      "subject_width_m": 12.0,
+      "shot_size": "WS",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -4.5,
+        0.6,
+        12.5
+      ],
+      "look_at_xyz": [
+        1.2,
+        2.4,
+        0.5
+      ],
+      "lens_mm_equiv": 24,
+      "dof_mode": "deep",
+      "move": "truck_lateral",
+      "motivation": "FOLLOW",
+      "reason": "Lateral dolly skims a glowing vent rim in the foreground while the 4.2 m sub crosses from right foreground toward the rift.",
+      "start_frame_desc": "Camera sits just above a coral-crowned chimney throat at (-4.5, 0.6, 12.5) as Kronos-7's bow and beams enter from right at x=4.2.",
+      "end_frame_desc": "Camera trucks 2.2 m left as Kronos-7 passes close across mid-frame toward (0.2, 2.7, 3.0) and a 9 m silhouette slides behind the rift murk.",
+      "layers_fg_mg_bg": {
+        "fg": "Incandescent orange vent throat rim and out-of-focus tube worms 0.8-2 m from lens",
+        "mg": "Kronos-7 titanium hull sweeping right-to-left 6-10 m out with volumetric headlamp shafts",
+        "bg": "11 m violet hex rift, distant smoker spires and a 9 m armored shadow crossing behind murk at 1.6 s"
+      },
+      "eye_trace_start_xy": [
+        0.68,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.46
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected V15's distant 30 m static opening: starting far away delayed velocity and hid the predator foreshadowing.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeOutCubic"
+    },
+    {
+      "id": "S02",
+      "beat_id": "B1_INTRUSION_HOOK",
+      "scene_id": "SET_RIFT_TRENCH",
+      "t0": 2.5,
+      "t1": 5.4,
+      "dramatic_purpose": "Carry the viewer physically through the time membrane at 4.40 s using a tight chase and 0.3 s refraction speed-ramp.",
+      "subject_id": "kronos7_rift_pierce",
+      "subject_width_m": 9.5,
+      "shot_size": "MWS",
+      "camera_angle": "over_shoulder",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        1.8,
+        3.1,
+        12.0
+      ],
+      "look_at_xyz": [
+        1.5,
+        3.1,
+        -3.5
+      ],
+      "lens_mm_equiv": 28,
+      "dof_mode": "deep",
+      "move": "tracking_follow",
+      "motivation": "APPROACH",
+      "reason": "Chase rig trails Kronos-7's stern so the jade sunlit Paleozoic vista inside the hex grows from portal to surrounding world.",
+      "start_frame_desc": "Camera sits 5.5 m behind Kronos-7 at (1.8, 3.1, 12.0) with golden caustic sheets already visible through the violet hex rim.",
+      "end_frame_desc": "Bow pierces the membrane at 4.40 s; radial refraction ripple and violet arcs wrap the stern as chase halts 3 m short of the plane.",
+      "layers_fg_mg_bg": {
+        "fg": "Stern ducted propellers and cavitation bubble wake passing 2 m beneath the lens",
+        "mg": "Kronos-7 stern and titanium flank 4-7 m ahead",
+        "bg": "Refracted jade Paleozoic water, golden caustic shafts and giant sponge silhouettes inside the 11 m rift"
+      },
+      "eye_trace_start_xy": [
+        0.52,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "eye_trace_2",
+      "rejected_alternative": "Rejected unmotivated orbital coverage because locked or single-axis movement keeps the prey reaction legible.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S03",
+      "beat_id": "B2_PREY_REACTION",
+      "scene_id": "SET_DEVONIAN_ABYSS",
+      "t0": 5.4,
+      "t1": 8.2,
+      "dramatic_purpose": "Show iridescent Anomalocaris anatomy in golden caustics, then break the calm when its eyes snap right and it bolts at 7.55 s.",
+      "subject_id": "anomalocaris_flight_reaction",
+      "subject_width_m": 2.2,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -2.6,
+        1.55,
+        6.8
+      ],
+      "look_at_xyz": [
+        0.1,
+        1.35,
+        1.9
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "shallow",
+      "move": "truck_lateral",
+      "motivation": "FOLLOW",
+      "reason": "Camera tracks parallel with the swimmer's 2 m span, then holds as the predator-prey startle launches it out of frame.",
+      "start_frame_desc": "Anomalocaris glides left-of-centre at x=-0.9 with thin-film lobes rippling under caustic shafts from above.",
+      "end_frame_desc": "Stalked eyes snap right at 7.3 s; body coils and blasts out right at 7.55 s leaving a trailing bubble vortex.",
+      "layers_fg_mg_bg": {
+        "fg": "Soft foreground crinoid arms and drifting plankton bokeh 0.6-1.5 m from lens",
+        "mg": "Anomalocaris copper tergites, iridescent lobes and faceted stalked eyes 4-6 m away",
+        "bg": "Kronos-7 raking searchlights, jade water column and distant seafloor sponges 20-45 m away"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.72,
+        0.44
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "eye_trace_2",
+      "rejected_alternative": "Rejected a calm full-length swim-by: without the startle bolt S03 was a museum turntable instead of story.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeInOutSine"
+    },
+    {
+      "id": "S04",
+      "beat_id": "B2_PREY_REACTION",
+      "scene_id": "SET_DEVONIAN_ABYSS",
+      "t0": 8.2,
+      "t1": 11.0,
+      "dramatic_purpose": "Deliver intimate close-mic macro feeding detail, then pay off dread as Opabinia burrows from the 10.4 s pressure tremor.",
+      "subject_id": "opabinia_burrow_alarm",
+      "subject_width_m": 0.75,
+      "shot_size": "MACRO",
+      "camera_angle": "high_angle",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.78,
+        1.42,
+        1.72
+      ],
+      "look_at_xyz": [
+        -0.12,
+        1.05,
+        -0.15
+      ],
+      "lens_mm_equiv": 100,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Locked 100 mm macro isolates five eye stalks and the clawed proboscis so a 4 cm claw snap and silt burst read without camera competition.",
+      "start_frame_desc": "Opabinia hovers just above bacterial silt at (-0.25, 1.05, -0.25), proboscis probing the mat with five dark faceted eyes catching rim light.",
+      "end_frame_desc": "After claw snap at 9.30 s, a pressure tremor ripples the silt at 10.4 s and Opabinia dives into the bed, blowing a dense silt cloud across the lens.",
+      "layers_fg_mg_bg": {
+        "fg": "Out-of-focus silt grains and bacterial-mat filaments 0.15-0.4 m from macro front element",
+        "mg": "Opabinia pearlescent cuticle, five eye stalks and annulated proboscis 1.8-2.2 m from lens",
+        "bg": "Dark basalt cobbles and sponge stalks dissolving into jade-blue extinction 4-12 m back"
+      },
+      "eye_trace_start_xy": [
+        0.58,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.52
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "eye_trace_2",
+      "rejected_alternative": "Rejected unmotivated orbital coverage because locked or single-axis movement keeps the prey reaction legible.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S05",
+      "beat_id": "B3_SONAR_VACUUM",
+      "scene_id": "SET_DEVONIAN_ABYSS",
+      "t0": 11.0,
+      "t1": 13.6,
+      "dramatic_purpose": "Clear the silt wipe onto the belly decoy drop; two sonar shells startle trilobites and briefly catch a snout turning far behind.",
+      "subject_id": "kronos7_sonar_decoy_drop",
+      "subject_width_m": 4.6,
+      "shot_size": "MS",
+      "camera_angle": "low_angle",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        3.2,
+        1.15,
+        6.4
+      ],
+      "look_at_xyz": [
+        -0.55,
+        1.65,
+        0.1
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Low locked frame keeps Kronos-7 overhead while cyan sonar shells expand through foreground, midground and background depth planes.",
+      "start_frame_desc": "Settling silt clears beneath Kronos-7 at (-0.8, 2.3, 0.4) as its belly bay doors ratchet open at 11.2 s.",
+      "end_frame_desc": "Second ping at 12.90 s expands past trilobites curling into balls and for four frames rims a distant armored snout turning at z=-22.",
+      "layers_fg_mg_bg": {
+        "fg": "Settling silt cloud wisps and curled trilobites on boulders 1.5-4 m out",
+        "mg": "Kronos-7 belly bay, dropping cyan sonar decoy and expanding acoustic shells 5-9 m out",
+        "bg": "Black hadal water column where ping #2 briefly outlines a massive turning head 22-28 m away"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.42
+      ],
+      "eye_trace_end_xy": [
+        0.48,
+        0.5
+      ],
+      "cut_in_type": "dissolve",
+      "murch_cut_driver": "eye_trace_2",
+      "rejected_alternative": "Rejected unmotivated orbital coverage because locked or single-axis movement keeps the prey reaction legible.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S06",
+      "beat_id": "B3_SONAR_VACUUM",
+      "scene_id": "SET_DEVONIAN_ABYSS",
+      "t0": 13.6,
+      "t1": 16.2,
+      "dramatic_purpose": "Trap the sub in a slow Vertigo dolly-zoom as heartbeat accelerates into the 330 ms vacuum and two amber eyes open at 15.42 s.",
+      "subject_id": "kronos7_predator_eye_contact",
+      "subject_width_m": 10.5,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0,
+        1.9,
+        18.0
+      ],
+      "look_at_xyz": [
+        0.0,
+        2.1,
+        -2.0
+      ],
+      "lens_mm_equiv": 32,
+      "dof_mode": "shallow",
+      "move": "dolly_zoom",
+      "motivation": "EXPRESSIVE",
+      "reason": "Dolly forward while widening focal length keeps Kronos-7 pinned at identical size as the surrounding trench appears to stretch inward.",
+      "start_frame_desc": "Kronos-7 floats small and exposed at (-0.9, 2.2, 2.6), dimming lamps while bioluminescent snow slows around it.",
+      "end_frame_desc": "All sound cuts at 15.20 s; at 15.42 s two wet amber pupils with corneal catchlights open twelve metres behind the sub in the murk.",
+      "layers_fg_mg_bg": {
+        "fg": "Defocused near-lens plankton specks drifting slowly past 0.5-1.2 m",
+        "mg": "Kronos-7 rear running lights and suspended cyan decoy 12-15 m ahead",
+        "bg": "Twin amber predator eyes, faint violet panic plankton and distant vent embers 18-28 m ahead"
+      },
+      "eye_trace_start_xy": [
+        0.48,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.47
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected unmotivated orbital coverage because locked or single-axis movement keeps the prey reaction legible.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeInOutCubic"
+    },
+    {
+      "id": "S07",
+      "beat_id": "B4_GUILLOTINE_STRIKE",
+      "scene_id": "SET_DEVONIAN_ABYSS",
+      "t0": 16.2,
+      "t1": 18.6,
+      "dramatic_purpose": "Detonate the 36.71 Hz lunge: a violent tail stroke blasts water into the locked low camera, revealing pitted armor and four-bar skull flare.",
+      "subject_id": "dunkleosteus_explosive_lunge",
+      "subject_width_m": 9.0,
+      "shot_size": "WS",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -3.8,
+        0.75,
+        11.6
+      ],
+      "look_at_xyz": [
+        -0.4,
+        2.0,
+        0.5
+      ],
+      "lens_mm_equiv": 26,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Base tripod stays low and locked so the hydrodynamic shove and camera recoil come from the animal's mass, not arbitrary camera flying.",
+      "start_frame_desc": "Black water ahead of the low camera at (-3.8, 0.75, 11.6) suddenly parts as a white pressure bow-wave forms at 16.25 s.",
+      "end_frame_desc": "Dunkleosteus surges diagonally across frame from deep centre to (-2.6, 2.0, 1.6), skull elevating, while Kronos-7 banks hard up-right.",
+      "layers_fg_mg_bg": {
+        "fg": "Bubble vortex and silt blasted across the lens 0.4-2 m out at 16.35 s",
+        "mg": "8.8 m Dunkleosteus armored head, forward pectoral fins and stiff thunniform trunk 7-12 m out",
+        "bg": "Kronos-7 climbing away at right with searchlights raking the predator's flank 14-22 m back"
+      },
+      "eye_trace_start_xy": [
+        0.52,
+        0.47
+      ],
+      "eye_trace_end_xy": [
+        0.42,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected unmotivated orbital coverage because locked or single-axis movement keeps the prey reaction legible.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S08",
+      "beat_id": "B4_GUILLOTINE_STRIKE",
+      "scene_id": "SET_DEVONIAN_ABYSS",
+      "t0": 18.6,
+      "t1": 22.2,
+      "dramatic_purpose": "Land the guillotine bite at 19.90 s inside a 90 ms hitstop and 0.8 s speed-ramp so blade shear, cavitation torus and decoy shards read clearly.",
+      "subject_id": "dunkleosteus_decoy_blade_shear",
+      "subject_width_m": 3.2,
+      "shot_size": "MCU",
+      "camera_angle": "dutch_tilt",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        1.5,
+        2.05,
+        7.6
+      ],
+      "look_at_xyz": [
+        0.05,
+        1.65,
+        0.85
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Locked 3-degree Dutch MCU holds on the shear plane; only contact recoil and hitstop time-scaling move the image.",
+      "start_frame_desc": "Open inferognathal and supragnathal blades frame the tumbling cyan decoy at centre as reverse-swell suction pulls all sound inward.",
+      "end_frame_desc": "Blades slam at 19.90 s; cavitation torus expands past lens with glowing metal shards tumbling in slow motion before a 21.25 s crush chew.",
+      "layers_fg_mg_bg": {
+        "fg": "Out-of-focus pectoral fin edge and drifting titanium shards 0.6-1.8 m from lens",
+        "mg": "Interlocking dermal skull plates, wet dark palate and ivory-worn bone blades 5-7 m from lens",
+        "bg": "Kronos-7 thrusters flaring at right edge and violet panic plankton cloud 9-18 m back"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected a fast multi-angle bite montage: holding one shear-plane composition with hitstop makes the mechanism twice as readable.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    },
+    {
+      "id": "S09",
+      "beat_id": "B5_NARROW_SEAL",
+      "scene_id": "SET_DEVONIAN_ABYSS",
+      "t0": 22.2,
+      "t1": 26.0,
+      "dramatic_purpose": "Sustain chase momentum as Kronos-7 burns emergency reverse toward the destabilizing rift while Dunkleosteus turns for a second pass.",
+      "subject_id": "kronos7_reverse_pursuit",
+      "subject_width_m": 11.0,
+      "shot_size": "WS",
+      "camera_angle": "over_shoulder",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        1.2,
+        2.9,
+        9.5
+      ],
+      "look_at_xyz": [
+        0.2,
+        2.5,
+        -3.0
+      ],
+      "lens_mm_equiv": 28,
+      "dof_mode": "deep",
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "reason": "Camera retreats ahead of the backing sub toward the rift, keeping the fleeing hull and pursuing armored head in the same depth stack.",
+      "start_frame_desc": "Camera pulls back from (1.2, 2.9, 9.5) as Kronos-7 fires stern-reversal thrusters, white cavitation streaming forward past its hull.",
+      "end_frame_desc": "Sub stern approaches the flickering rift plane while Dunkleosteus banks out of its chew and accelerates after it from left-midground.",
+      "layers_fg_mg_bg": {
+        "fg": "Forward-washing thruster cavitation bubbles streaking past both lens edges 0.5-2 m out",
+        "mg": "Kronos-7 backing stern-first toward camera-rift line 5-9 m away",
+        "bg": "Dunkleosteus turning in violet panic plankton 16-26 m behind the sub"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.47
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "eye_trace_2",
+      "rejected_alternative": "Rejected unmotivated orbital coverage because locked or single-axis movement keeps the prey reaction legible.",
+      "held_stillness_beat": false,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false,
+      "ease": "easeOutQuart"
+    },
+    {
+      "id": "S10",
+      "beat_id": "B5_NARROW_SEAL",
+      "scene_id": "SET_RIFT_TRENCH",
+      "t0": 26.0,
+      "t1": 30.0,
+      "dramatic_purpose": "Pay off the barrier motif: sub exits stern-first at 27.20 s, Dunkleosteus snout slams the sealing rift at 28.40 s, mist loops into S01 f0.",
+      "subject_id": "kronos7_rift_wall_narrow_escape",
+      "subject_width_m": 14.0,
+      "shot_size": "WS",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -2.5,
+        0.9,
+        11.5
+      ],
+      "look_at_xyz": [
+        1.2,
+        2.6,
+        -2.5
+      ],
+      "lens_mm_equiv": 24,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Locked trench view lets the sub burst out backward toward the lens before the armored snout hits the collapsing hex wall inches behind it.",
+      "start_frame_desc": "Violet hex rift destabilizes with jagged arcs at (1.5, 3.2, -4.0) as Kronos-7's stern emerges backward into hadal water at 27.20 s.",
+      "end_frame_desc": "Dunkleosteus snout and blades strike the collapsing violet membrane at 28.40 s; rift implodes by 29.10 s and 0.8 s mist dissolve lands on S01 f0.",
+      "layers_fg_mg_bg": {
+        "fg": "Hydrothermal chimney rim and tube worms matching S01 foreground 0.8-2 m from lens",
+        "mg": "Kronos-7 backing toward foreground-right and collapsing violet rift membrane 8-16 m out",
+        "bg": "Brief armored snout behind violet membrane lattice, then midnight hadal vent spires 30-65 m out"
+      },
+      "eye_trace_start_xy": [
+        0.52,
+        0.47
+      ],
+      "eye_trace_end_xy": [
+        0.66,
+        0.48
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected letting the rift simply fade empty: the snout hitting the closing wall pays off the entire pursuit in one image.",
+      "held_stillness_beat": true,
+      "deliberate_axis_cross": false,
+      "deliberate_jump_cut": false,
+      "deliberate_eye_trace_shock": false
+    }
+  ],
+  "sound_dramaturgy": {
+    "acoustic_world_signature": "Loop-locked hadal hydrophone bed with close-mic titanium hull groans, Doppler ducted-prop pass-bys, dynamic underwater low-pass pressure sweeps, thin-shell ear-pop at rift crossings, binaural chitin stridulation and wet macro claw ticks, accelerating lub-dub heartbeat into a 330 ms digital vacuum, four-layer impacts (sub octave-drop + tuned body + 2-8 kHz crack + wide velvet cavern tail) with 60 ms lookahead sidechain ducking.",
+    "pre_twist_silence_window_s": [
+      15.2,
+      15.53
+    ],
+    "protected_hud_free_climax_windows_s": [
+      [
+        16.2,
+        22.2
+      ],
+      [
+        22.2,
+        30.0
+      ]
+    ],
+    "ticking_clock_or_pulse": "Lone 54 BPM lub-dub heartbeat at 1.60 s shadow plant; 1.9 Hz metachronal lobe swish cut off by 7.55 s startle; sonar pings at 11.90 s and 12.90 s; heartbeat accelerating 62->112 BPM from 13.6 s to 15.20 s dead stop; reverse-swell suction into 19.90 s hitstop slam; 28.40 s membrane slam resolving into the 1.60 s loop heartbeat.",
+    "j_l_cut_bridges": [
+      "Violet rift hum starts 160 ms before S02 push-in and carries across the portal cut into S03.",
+      "Opabinia glassy micro-chime J-cuts 90 ms before the S04 macro frame.",
+      "Second sonar ping tail L-cuts 200 ms into S06 before the suction choke at 16.10 s.",
+      "Submersible thruster rumble and vent crackle return 180 ms before S09 restores the opening trench."
+    ],
+    "silence_drop_timestamp_s": 15.2,
+    "silence_drop_duration_ms": 330,
+    "silence_drop_target_dbfs": -240.0,
+    "silence_dramatic_reason": "Removing all water, sonar and vent sound for 330 ms right as two armored eye glints appear makes the 8.8 m Dunkleosteus lunge feel physically massive when the 36.7 Hz braaam hits.",
+    "foley_anchors": [
+      {
+        "t_s": 0.35,
+        "sound": "Doppler thruster roar and near-lens water rush panning right-to-left",
+        "motivates_visual": "Kronos-7 close flyby over the vent throat in S01"
+      },
+      {
+        "t_s": 1.6,
+        "sound": "Distant 41 Hz hull-like displacement groan and lone sub heartbeat thud",
+        "motivates_visual": "9 m predator shadow sliding behind the rift murk in S01"
+      },
+      {
+        "t_s": 4.4,
+        "sound": "Underwater ear-pop low-pass sweep, crystalline membrane shear and reverse speed-ramp suction",
+        "motivates_visual": "Kronos-7 bow piercing the violet rift in S02"
+      },
+      {
+        "t_s": 7.55,
+        "sound": "Violent binaural chitin-lunge whoosh and rapid appendage stridulation",
+        "motivates_visual": "Anomalocaris bolting out of frame right in S03"
+      },
+      {
+        "t_s": 9.3,
+        "sound": "Close-mic right-ear wet chitin squelch and precision 3.2 kHz claw snap",
+        "motivates_visual": "Opabinia proboscis claw pinch in S04"
+      },
+      {
+        "t_s": 10.4,
+        "sound": "28 Hz pressure tremor and granular silt burrow rush",
+        "motivates_visual": "Opabinia diving into the seafloor silt cloud in S04"
+      },
+      {
+        "t_s": 11.25,
+        "sound": "Titanium belly-bay servo ratchet and decoy release clunk",
+        "motivates_visual": "Belly bay doors opening above the camera in S05"
+      },
+      {
+        "t_s": 11.9,
+        "sound": "1.25 kHz sonar ping with physical 1500 m/s trench wall slapbacks",
+        "motivates_visual": "First cyan acoustic shell expanding in S05"
+      },
+      {
+        "t_s": 12.9,
+        "sound": "Second sonar ping with deeper return echo and calcite trilobite curl clicks",
+        "motivates_visual": "Second sonar shell catching distant snout and curling trilobites in S05"
+      },
+      {
+        "t_s": 16.3,
+        "sound": "36.71 Hz D1 sub-braaam, tail-blast water displacement shock and camera-hull rattle",
+        "motivates_visual": "Dunkleosteus explosive caudal lunge in S07"
+      },
+      {
+        "t_s": 19.9,
+        "sound": "Four-layer guillotine impact: 92->34 Hz sub drop, bone-blade shing, 4.5 kHz shear crack and wide cavitation collapse tail",
+        "motivates_visual": "90 ms hitstop decoy slam in S08"
+      },
+      {
+        "t_s": 21.25,
+        "sound": "Secondary bone crunch and dying cyan decoy telemetry warble",
+        "motivates_visual": "Post-bite crush chew in S08"
+      },
+      {
+        "t_s": 28.4,
+        "sound": "Muffled armored-snout slam against temporal membrane, violet arc crackle and rift implosion",
+        "motivates_visual": "Dunkleosteus striking the sealing rift wall in S10"
+      }
+    ]
+  }
+}
