@@ -18,7 +18,7 @@ import {
   assertSafeLatinGlyphs,
 } from '/tools/monarch-v6-imax-sdk/index.js';
 import { createCambrianWorld, FPS, TOTAL_FRAMES } from '/projects/cambrian-genesis-3d/world_cambrian.js';
-import { createCambrianDirector, drawCambrianHud, drawEyeInstrument } from '/projects/cambrian-genesis-3d/director_cambrian.js';
+import { createCambrianDirector, drawCambrianHud } from '/projects/cambrian-genesis-3d/director_cambrian.js';
 
 const params = new URLSearchParams(window.location.search);
 const RENDER_W = parseInt(params.get('w') || '1280', 10);
@@ -59,6 +59,8 @@ const camera = new THREE.PerspectiveCamera(48, RENDER_W / RENDER_H, 0.03, 620);
 const world = await createCambrianWorld(renderer);
 const director = createCambrianDirector(world, camera, lock);
 const imax = createImaxOpticalPass(renderer, RENDER_W, RENDER_H);
+window.__world = world;
+window.__director = director;
 const hud = createGpuHudCompositor(renderer, RENDER_W, RENDER_H);
 
 function renderCompleteFrame(frame, hudOpts = {}) {
@@ -69,12 +71,12 @@ function renderCompleteFrame(frame, hudOpts = {}) {
     shot: state.shot,
     shotP: state.shotP,
     env: state.env,
+    choreo: state.creaturePose,
   });
   world.updateShadows(state.shadowFocus, state.shadowHalf);
   imax.render(world.scene, camera, state.postParams);
   if (!hudOpts.clean) {
     drawCambrianHud(hud.ctx, state, lock.words);
-    drawEyeInstrument(hud.ctx, state);
     hud.composite();
   }
   return state;
@@ -83,13 +85,12 @@ function renderCompleteFrame(frame, hudOpts = {}) {
 // Proper ordering: update world transforms first, then render
 function renderFrame(frame, hudOpts = {}) {
   const state = director.evaluateFrame(frame);
-  world.update({ t: state.time, frame, shot: state.shot, shotP: state.shotP, env: state.env });
+  world.update({ t: state.time, frame, shot: state.shot, shotP: state.shotP, env: state.env, choreo: state.creaturePose });
   world.anomalocaris.updateMatrixWorld(true);
   world.updateShadows(state.shadowFocus, state.shadowHalf);
   imax.render(world.scene, camera, state.postParams);
   if (!hudOpts.clean) {
     drawCambrianHud(hud.ctx, state, lock.words);
-    drawEyeInstrument(hud.ctx, state);
     hud.composite();
   }
   return state;
@@ -97,6 +98,11 @@ function renderFrame(frame, hudOpts = {}) {
 
 window.renderFramePNG = (frame) => {
   renderFrame(frame, {});
+  return canvas.toDataURL('image/png');
+};
+
+window.renderCleanPNG = (frame) => {
+  renderFrame(frame, { clean: true });
   return canvas.toDataURL('image/png');
 };
 

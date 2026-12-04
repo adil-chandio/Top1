@@ -18,7 +18,7 @@ import * as THREE from 'three';
 import {
   mulberry32,
   setImaxLightingPreset,
-  createVolumetricLightBlade,
+  SHARED_LIGHT_UNIFORMS,
 } from '/tools/monarch-v6-imax-sdk/index.js';
 import { makeSurfaceMaterial as makeImaxMaterial } from '/projects/cambrian-genesis-3d/surface_cambrian.js';
 
@@ -629,27 +629,27 @@ function makeCompoundEyeMaterial(colorA = '#0b3b3a', colorB = '#7dffd1') {
         vec3 aw = pow(abs(lp), vec3(5.0));
         aw /= max(1e-4, aw.x + aw.y + aw.z);
 
-        vec4 hA = hexCoords(lp.yz * 15.0);
-        vec4 hB = hexCoords(lp.zx * 15.0);
-        vec4 hC = hexCoords(lp.xy * 15.0);
+        vec4 hA = hexCoords(lp.yz * 56.0);
+        vec4 hB = hexCoords(lp.zx * 56.0);
+        vec4 hC = hexCoords(lp.xy * 56.0);
         float d = hexDist(hA.xy) * aw.x + hexDist(hB.xy) * aw.y + hexDist(hC.xy) * aw.z;
         vec2 hid = hA.zw * aw.x + hB.zw * aw.y + hC.zw * aw.z;
 
-        float facet = smoothstep(0.52, 0.30, d);
-        float edge = smoothstep(0.30, 0.52, d);
+        float facet = smoothstep(0.50, 0.16, d);
+        float edge = smoothstep(0.16, 0.50, d);
         float fid = fract(sin(dot(floor(hid * 4.0), vec2(12.9898, 78.233))) * 43758.5453);
         float sparkle = pow(fid, 9.0) * (0.4 + 0.6 * sin(uTime * 1.9 + fid * 54.0));
         float scan = exp(-pow((fract(uTime * 0.18) - 0.5) * 6.0, 2.0)) * 0.5;
 
-        vec3 col = mix(uColorA * 0.55, uColorA * 1.9, facet);
-        col += uColorB * (edge * 0.16 + facet * 0.05);
-        col += uColorB * sparkle * 0.55;
-        col += uColorB * scan * 0.7;
+        vec3 col = mix(uColorA * 0.50, uColorA * 3.4, facet);
+        col += uColorB * (edge * 0.26 + facet * 0.10) * (0.55 + 0.85 * fid);
+        col += uColorB * sparkle * 0.26;
+        col += uColorB * scan * 0.34;
         col += vec3(0.45, 0.72, 0.74) * fres * (0.16 + uOpen * 0.30);
 
         // Wet corneal dome highlight
-        float dome = pow(clamp(dot(n, normalize(v + vec3(0.3, 0.5, 0.2))), 0.0, 1.0), 26.0);
-        col += vec3(0.75, 0.95, 0.92) * dome * 0.55;
+        float dome = pow(clamp(dot(n, normalize(v + vec3(0.3, 0.5, 0.2))), 0.0, 1.0), 44.0);
+        col += vec3(0.75, 0.95, 0.92) * dome * 0.34;
         gl_FragColor = vec4(col, 1.0);
       }
     `,
@@ -662,51 +662,51 @@ function buildAnomalocaris() {
   chitinMap.repeat.set(2, 2);
 
   const shellMat = makeImaxMaterial({
-    color: '#5e2a0d',
+    color: '#4d2410',
     emissive: '#0d0401',
     specular: '#ffc98a',
     specPower: 0.66,
     map: chitinMap,
     mapRepeat: [2, 2],
     rimTint: [0.42, 0.84, 1.0],
-    rimStrength: 0.55,
+    rimStrength: 0.58,
     translucent: 0.10,
     bandFreq: 11.0,
     poreScale: 5.2,
-    glowAmt: 0.35,
+    glowAmt: 0.28,
     receiveShadow: false,
   });
   const flapMat = makeImaxMaterial({
-    color: '#7c3a12',
+    color: '#66300f',
     emissive: '#120602',
     specular: '#ffdcac',
     specPower: 0.48,
     map: chitinMap,
     mapRepeat: [3, 3],
     rimTint: [0.36, 0.88, 1.0],
-    rimStrength: 0.95,
-    translucent: 0.62,
+    rimStrength: 0.90,
+    translucent: 0.52,
     bandFreq: 6.0,
     poreScale: 4.0,
     side: THREE.DoubleSide,
-    glowAmt: 0.5,
+    glowAmt: 0.38,
     side: THREE.DoubleSide,
     receiveShadow: false,
   });
   const limbMat = makeImaxMaterial({
-    color: '#8a4218',
+    color: '#70350f',
     emissive: '#150703',
     specular: '#ffe8c2',
     specPower: 0.78,
     rimTint: [0.44, 0.88, 1.0],
-    rimStrength: 0.62,
+    rimStrength: 0.66,
     translucent: 0.10,
     bandFreq: 16.0,
     poreScale: 7.0,
-    glowAmt: 0.3,
+    glowAmt: 0.26,
     receiveShadow: false,
   });
-  const eyeMat = makeCompoundEyeMaterial('#02100f', '#28b394');
+  const eyeMat = makeCompoundEyeMaterial('#020b0b', '#25857a');
 
   const body = new THREE.Group();
   root.add(body);
@@ -837,7 +837,7 @@ function buildAnomalocaris() {
     uniforms: {
       uTime: { value: 0 },
       uOpen: { value: 0.0 },
-      uRim: { value: new THREE.Color('#ff7a2c') },
+      uRim: { value: new THREE.Color('#c9591a') },
       uDeep: { value: new THREE.Color('#120407') },
     },
     vertexShader: `
@@ -865,8 +865,8 @@ function buildAnomalocaris() {
         float tip = smoothstep(0.0, 0.85, vUv.y);
         vec3 col = mix(uDeep * 1.4, uDeep * 2.6 + uRim * 0.10, tip);
         float rim = pow(1.0 - clamp(dot(normalize(vN), normalize(vV)), 0.0, 1.0), 1.9);
-        col += uRim * rim * (0.55 + uOpen * 1.5);
-        col += uRim * tip * tip * 0.30 * (0.7 + 0.3 * sin(uTime * 2.6 + vUv.y * 11.0));
+        col += uRim * rim * (0.26 + uOpen * 0.34);
+        col += uRim * tip * tip * 0.15 * (0.7 + 0.3 * sin(uTime * 2.6 + vUv.y * 11.0));
         gl_FragColor = vec4(col, 1.0);
       }
     `,
@@ -1033,7 +1033,7 @@ function buildOpabinia() {
     root.add(claw);
   }
   // Five eyes on short stalks
-  const eyeMat = makeCompoundEyeMaterial('#101a0c', '#a8e04c');
+  const eyeMat = makeCompoundEyeMaterial('#0a1410', '#3d8f63');
   const eyes = [];
   for (let i = 0; i < 5; i++) {
     const a = -2.0 + i * 0.42;
@@ -1484,7 +1484,8 @@ function buildGodRayBeams() {
         float streak = n21(vec2(vUv.x * 9.0, vUv.y * 3.0 - uTime * 0.05));
         streak = smoothstep(0.25, 0.95, streak);
         float facing = clamp(abs(dot(normalize(vN), normalize(vV))), 0.0, 1.0);
-        float a = down * (0.15 + streak * 0.85) * (0.25 + facing * 0.35) * uStrength;
+        float capFade = smoothstep(0.0, 0.16, vUv.y) * (1.0 - smoothstep(0.86, 1.0, vUv.y));
+        float a = down * (0.15 + streak * 0.85) * (facing * facing * 0.9) * capFade * uStrength;
         gl_FragColor = vec4(uColor * a * 1.2, a);
       }
     `,
@@ -1734,9 +1735,9 @@ function buildFossilSlab() {
     rimStrength: 0.3,
     receiveShadow: false,
   });
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 8; i++) {
     const b = new THREE.Mesh(new THREE.BoxGeometry(2.4 + (i % 3) * 1.2, 0.4, 1.1), edgeMat);
-    b.position.set(-10 + i * 2.2, -0.16 + (i % 2) * 0.08, 16.0 + Math.sin(i) * 0.3);
+    b.position.set(-10 + i * 2.8, -0.42, 24.0 + Math.sin(i) * 0.3);
     b.rotation.y = 0.08 * Math.sin(i * 2.0);
     group.add(b);
   }
@@ -1749,31 +1750,21 @@ function buildFossilSlab() {
 // =============================================================================
 export async function createCambrianWorld(renderer) {
   setImaxLightingPreset('abyssal_biolum');
+  // Cambrian grade: push the bioluminescent key so silhouettes and shale both read.
+  SHARED_LIGHT_UNIFORMS.uKeyColor.value.multiplyScalar(1.12);
+  SHARED_LIGHT_UNIFORMS.uFillColor.value.multiplyScalar(1.95);
+  SHARED_LIGHT_UNIFORMS.uSkyColor.value.multiplyScalar(2.20);
+  SHARED_LIGHT_UNIFORMS.uGroundColor.value.multiplyScalar(2.10);
+  SHARED_LIGHT_UNIFORMS.uRimLightCol.value.multiplyScalar(1.00);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x010a10, 0.0165);
+  scene.fog = new THREE.FogExp2(0x03151f, 0.0128);
 
   const dome = createAbyssDome();
   scene.add(dome);
 
   const shafts = createCausticShafts();
   scene.add(shafts);
-
-  const blades = new THREE.Group();
-  for (let i = 0; i < 4; i++) {
-    const blade = createVolumetricLightBlade({
-      color: '#7ce8ff',
-      intensity: 0.30,
-      length: 210,
-      width: 42,
-      originX: -1.0 + i * 0.9,
-      renderOrder: 22,
-    });
-    blade.position.set(-24 + i * 17, 4, -34 + (i % 2) * 22);
-    blade.rotation.y = 0.4 + i * 0.5;
-    blades.add(blade);
-  }
-  scene.add(blades);
 
   const floorTex = buildShaleFloorTextures(30801);
   const seafloor = buildSeafloor(floorTex);
@@ -1796,11 +1787,11 @@ export async function createCambrianWorld(renderer) {
     map: buildGlowSprite('rgba(255,196,132,1)'),
     color: new THREE.Color('#ff8a3c'),
     transparent: true,
-    opacity: 0.12,
+    opacity: 0.20,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   }));
-  ventBackGlow.scale.set(30, 22, 1);
+  ventBackGlow.scale.set(34, 26, 1);
   ventBackGlow.position.set(11.5, 5.0, -27.0);
   ventBackGlow.renderOrder = 17;
   scene.add(ventBackGlow);
@@ -1812,12 +1803,12 @@ export async function createCambrianWorld(renderer) {
     map: buildGlowSprite('rgba(150,235,252,1)'),
     color: new THREE.Color('#2f8fa8'),
     transparent: true,
-    opacity: 0.22,
+    opacity: 0.36,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   }));
-  openHaze.scale.set(90, 70, 1);
-  openHaze.position.set(2, 14, -34);
+  openHaze.scale.set(104, 78, 1);
+  openHaze.position.set(2, 15, -32);
   openHaze.renderOrder = 16;
   scene.add(openHaze);
 
@@ -1832,6 +1823,7 @@ export async function createCambrianWorld(renderer) {
 
   const trilobites = buildTrilobites();
   scene.add(trilobites.group);
+  const triBase = trilobites.items.map((it) => it.position.clone());
 
   const opabinia = buildOpabinia();
   opabinia.position.set(6.2, 2.15, -15.6);
@@ -1870,6 +1862,9 @@ export async function createCambrianWorld(renderer) {
 
   function updateShadows() { /* custom surface shader: analytic lighting, no shadow pass */ }
 
+  const staging = { dim: 1, haze: 1, iris: 0.22, strike: 0, lunge: 0, scatter: 0, exposure: 1, bloom: 0.4 };
+  function setStaging(s2) { Object.assign(staging, s2); }
+
   const world0Focus = new THREE.Vector3(0, 4.6, -5.0);
 
   const state = {
@@ -1884,12 +1879,13 @@ export async function createCambrianWorld(renderer) {
     fossilReveal: 0,
   };
 
-  function update({ t, frame, shot, shotP, env }) {
+  function update({ t, frame, shot, shotP, env, choreo }) {
     state.t = t;
     state.frame = frame;
     state.shot = shot;
     state.shotP = shotP;
     state.env = env || [0, 0];
+    state.irisOpen = staging.iris;
 
     dome.material.uniforms.uTime.value = t;
     dome.material.uniforms.uGlow.value = env ? env[0] : 0;
@@ -1906,7 +1902,10 @@ export async function createCambrianWorld(renderer) {
     }
 
     godRays.userData.material.uniforms.uTime.value = t;
-    godRays.userData.material.uniforms.uStrength.value = 0.80 + (env ? env[0] * 0.25 : 0);
+    godRays.userData.material.uniforms.uStrength.value = (1.25 + (env ? env[0] * 0.35 : 0)) * staging.dim;
+    scene.fog.density = 0.0128 * (1 + (1 - staging.haze) * 2.2);
+    dome.material.uniforms.uGlow.value = (env ? env[0] : 0) * staging.dim;
+    shafts.userData.material.uniforms.uStrength.value = (0.09 + (env ? env[0] * 0.04 : 0)) * staging.dim;
 
     const shoalData = shoal.userData.data;
     const tmpM = new THREE.Matrix4();
@@ -1923,7 +1922,7 @@ export async function createCambrianWorld(renderer) {
       shoal.setMatrixAt(i, tmpM);
     }
     shoal.instanceMatrix.needsUpdate = true;
-    backGlow.material.opacity = 0.18 + (env ? env[0] * 0.14 : 0);
+    backGlow.material.opacity = (0.30 + (env ? env[0] * 0.18 : 0)) * staging.dim;
 
     for (const m of motes.children) {
       const p = m.userData.phase;
@@ -1958,6 +1957,16 @@ export async function createCambrianWorld(renderer) {
       }
       arm.group.rotation.y = arm.side * 0.34 + Math.sin(swim * 0.8) * 0.08;
       arm.group.rotation.x = 0.42 + Math.sin(swim * 0.6 + (arm.side > 0 ? 0 : 1.2)) * 0.06;
+    }
+    if (staging.strike > 0.001) {
+      const st = staging.strike;
+      for (const arm of u.arms) {
+        arm.group.rotation.x += st * (1.45 - arm.side * 0.12);
+        arm.group.rotation.y += arm.side * st * 0.45;
+        for (let k = 0; k < arm.podomere.length; k++) {
+          arm.podomere[k].rotation.x -= st * 0.42 * (1 - k * 0.12);
+        }
+      }
     }
     u.eyeMat.uniforms.uTime.value = t;
     u.eyeMat.uniforms.uScan.value = (t * 0.30) % 1.0;
@@ -2011,11 +2020,28 @@ export async function createCambrianWorld(renderer) {
     }
     hallucigenia.position.y = 0.16 + Math.abs(Math.sin(t * 1.8)) * 0.04;
 
-    // Trilobite scuttles
+    // Trilobite scuttles + panic scatter
+    const sc = staging.scatter;
     for (let i = 0; i < trilobites.items.length; i++) {
       const it = trilobites.items[i];
-      it.rotation.y += Math.sin(t * 0.7 + i) * 0.0009;
-      it.position.y = 0.16 + Math.abs(Math.sin(t * 2.4 + i * 0.8)) * 0.02;
+      const b = triBase[i];
+      const dx = b.x - 6.0;
+      const dirX = dx >= 0 ? 1 : -1;
+      it.rotation.y = b.x * 0.11 + Math.sin(t * 0.7 + i) * 0.10 + sc * 0.55 * dirX;
+      it.position.x = b.x + dirX * sc * (1.1 + (i % 5) * 0.42);
+      it.position.z = b.z - sc * (0.7 + (i % 3) * 0.55);
+      it.position.y = 0.16 + Math.abs(Math.sin(t * 2.4 + i * 0.8)) * 0.02 + sc * 0.05;
+    }
+
+    // Root choreography last: it must win over the procedural idle motion above.
+    if (choreo) {
+      const a = choreo.anom;
+      anomalocaris.position.set(a.p[0], a.p[1], a.p[2]);
+      anomalocaris.rotation.set(a.rx, a.ry, a.rz);
+      opabinia.position.set(choreo.opa.p[0], choreo.opa.p[1], choreo.opa.p[2]);
+      opabinia.rotation.set(0, choreo.opa.ry, choreo.opa.rz);
+      hallucigenia.position.set(choreo.hal.p[0], choreo.hal.p[1], choreo.hal.p[2]);
+      hallucigenia.rotation.y = choreo.hal.ry;
     }
   }
 
@@ -2039,5 +2065,6 @@ export async function createCambrianWorld(renderer) {
     shafts,
     dome,
     updateShadows,
+    setStaging,
   };
 }
