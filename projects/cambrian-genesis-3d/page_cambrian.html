@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Cambrian Genesis — 508 MYA Alien Dynasty (Procedural 3D Cinema)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #02101a; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import {
+  loadVerifiedCinemaFonts,
+  createImaxOpticalPass,
+  createGpuHudCompositor,
+  assertSafeLatinGlyphs,
+} from '/tools/monarch-v6-imax-sdk/index.js';
+import { createCambrianWorld, FPS, TOTAL_FRAMES } from '/projects/cambrian-genesis-3d/world_cambrian.js';
+import { createCambrianDirector, drawCambrianHud, drawEyeInstrument } from '/projects/cambrian-genesis-3d/director_cambrian.js';
+
+const params = new URLSearchParams(window.location.search);
+const RENDER_W = parseInt(params.get('w') || '1280', 10);
+const RENDER_H = parseInt(params.get('h') || '720', 10);
+
+await loadVerifiedCinemaFonts();
+console.log('[Fonts Verified] Cambrian Genesis 3D');
+
+const lockResp = await fetch('/projects/cambrian-genesis-3d/voice-lock-cambrian.json');
+const lock = await lockResp.json();
+console.log(`[Voice Lock] ${lock.total_frames}f @ ${lock.fps}fps · ${lock.words.length} words · vacuum=${lock.vacuum_window_s}`);
+
+assertSafeLatinGlyphs(
+  lock.lines.map((l) => l.text),
+  'Cambrian-Genesis-Captions'
+);
+
+const canvas = document.createElement('canvas');
+canvas.width = RENDER_W;
+canvas.height = RENDER_H;
+document.body.appendChild(canvas);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  antialias: false,
+  alpha: false,
+  powerPreference: 'high-performance',
+  preserveDrawingBuffer: true,
+});
+renderer.setSize(RENDER_W, RENDER_H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.autoClear = false;
+renderer.sortObjects = true;
+
+const camera = new THREE.PerspectiveCamera(48, RENDER_W / RENDER_H, 0.03, 620);
+
+const world = await createCambrianWorld(renderer);
+const director = createCambrianDirector(world, camera, lock);
+const imax = createImaxOpticalPass(renderer, RENDER_W, RENDER_H);
+const hud = createGpuHudCompositor(renderer, RENDER_W, RENDER_H);
+
+function renderCompleteFrame(frame, hudOpts = {}) {
+  const state = director.evaluateFrame(frame);
+  world.update({
+    t: state.time,
+    frame,
+    shot: state.shot,
+    shotP: state.shotP,
+    env: state.env,
+  });
+  world.updateShadows(state.shadowFocus, state.shadowHalf);
+  imax.render(world.scene, camera, state.postParams);
+  if (!hudOpts.clean) {
+    drawCambrianHud(hud.ctx, state, lock.words);
+    drawEyeInstrument(hud.ctx, state);
+    hud.composite();
+  }
+  return state;
+}
+
+// Proper ordering: update world transforms first, then render
+function renderFrame(frame, hudOpts = {}) {
+  const state = director.evaluateFrame(frame);
+  world.update({ t: state.time, frame, shot: state.shot, shotP: state.shotP, env: state.env });
+  world.anomalocaris.updateMatrixWorld(true);
+  world.updateShadows(state.shadowFocus, state.shadowHalf);
+  imax.render(world.scene, camera, state.postParams);
+  if (!hudOpts.clean) {
+    drawCambrianHud(hud.ctx, state, lock.words);
+    drawEyeInstrument(hud.ctx, state);
+    hud.composite();
+  }
+  return state;
+}
+
+window.renderFramePNG = (frame) => {
+  renderFrame(frame, {});
+  return canvas.toDataURL('image/png');
+};
+
+window.renderCoverPNG = () => {
+  renderFrame(196, { clean: true });
+  return canvas.toDataURL('image/png');
+};
+
+window.measureLoopSeamMAE = () => {
+  const gl = renderer.getContext();
+  const b0 = new Uint8Array(RENDER_W * RENDER_H * 4);
+  const bN = new Uint8Array(RENDER_W * RENDER_H * 4);
+  renderFrame(0, { clean: true });
+  gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, b0);
+  renderFrame(TOTAL_FRAMES - 1, { clean: true });
+  gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, bN);
+  let diff = 0;
+  for (let i = 0; i < b0.length; i += 4) {
+    diff += Math.abs(b0[i] - bN[i]) + Math.abs(b0[i + 1] - bN[i + 1]) + Math.abs(b0[i + 2] - bN[i + 2]);
+  }
+  return diff / (RENDER_W * RENDER_H * 3);
+};
+
+const gl = renderer.getContext();
+const pixelBuf = new Uint8Array(RENDER_W * RENDER_H * 4);
+let activeWS = null;
+let wsWaitResolve = null;
+
+window.connectRawWS = (wsPort, workerId) => new Promise((resolve, reject) => {
+  const ws = new WebSocket(`ws://127.0.0.1:${wsPort}/?w=${workerId}`);
+  ws.binaryType = 'arraybuffer';
+  ws.onmessage = () => {
+    if (wsWaitResolve) {
+      const r = wsWaitResolve;
+      wsWaitResolve = null;
+      r();
+    }
+  };
+  ws.onopen = () => { activeWS = ws; resolve(true); };
+  ws.onerror = (e) => reject(e);
+});
+
+window.streamFramesWS = async (fStart, fEnd) => {
+  if (fStart > 0) {
+    director.evaluateFrame(fStart - 1);
+  }
+  for (let f = fStart; f < fEnd; f++) {
+    renderFrame(f, {});
+    gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, pixelBuf);
+    await new Promise((res) => {
+      wsWaitResolve = res;
+      activeWS.send(pixelBuf);
+    });
+  }
+  return fEnd - fStart;
+};
+
+window.__duration = TOTAL_FRAMES / FPS;
+window.__totalFrames = TOTAL_FRAMES;
+window.__IMAX_READY__ = true;
+window.__SHORT_V6_READY__ = true;
+</script>
+</body>
+</html>
