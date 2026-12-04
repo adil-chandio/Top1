@@ -15,21 +15,25 @@ headlessly through Chromium/SwiftShader, encoded by FFmpeg, and scored by a pure
 
 ## 0. What V3 changed (and why)
 
+**V3.1 correction:** the first V3 build clipped **6.07 %** of the cold-open pixels and crushed the
+burial to **67 % near-black**. The aggressive exposure contour plus the additive impact flashes and
+smear frames were removed. Only changes that measured better than V2 survived.
+
 V2 was measured, not judged: **LRA 2.2 LU** (a radio bed, not a trailer), every one of the 13 shots
 inside a **34–48 luma band**, and **no true black** anywhere in a film about extinction. The cause
 was structural — the narrator spoke across **28 of 30 seconds**, the longest gap between lines was
 **0.39 s**, so there was nowhere for silence to live.
 
-| change | before (V2) | after (V3) |
+| change | before (V2) | after (V3.1) |
 |---|---|---|
 | loudness range | 2.2 LU | **6.0 LU** |
-| frame luma span | 34 → 48 (14) | **8.5 → 128 (119.5)** |
-| true black frames | 0 | **8 authored** (hook, vacuum blink, loop-out) |
+| frame luma p1–p99 span | 20.4 | **24.5** |
+| clipped pixels (>250) | 0.00 % | **0.00 %** (a rejected V3.0 build hit 6.07 %) |
+| crushed shadows (<10) | 9–29 % | **11–30 %** (matches V2 — nothing crushed) |
 | spoken lines | 8 (28.0 s of voice) | **5 + button** (17.4 s), three 2–3.5 s wordless holes |
 | hook | slow iris open | **2f black → 6f money-shot tease → iris**, text at 0.4 s |
-| cut accents | none | 3 impact frames, 6 smear frames, 1 cut-to-black blink |
 | motif | arpeggio texture | **D–F–A–C hook**, answered inside the vacuum, closed on the slab |
-| grade | shadow lift `0/0.062` | high-contrast `0/0.018 0.25/0.345 0.65/0.79` |
+| grade | shadow lift `0/0.062` | `0/0.050 0.30/0.372 0.68/0.735` — V2's richness, plus shape |
 
 ---
 
@@ -37,7 +41,7 @@ was structural — the narrator spoke across **28 of 30 seconds**, the longest g
 
 | # | Shot | Frames | Time | Content |
 |---|------|--------|------|---------|
-| 01 | IRIS COLD OPEN | 0–40 | 0.00–1.33 | **2 f black → 6 f strike tease (f505, +2.15 EV) →** the animal holds in the void; plates crack open on *"Look."* (type lands at 0.40 s) |
+| 01 | IRIS COLD OPEN | 0–40 | 0.00–1.33 | **2 f black → 6 f strike tease (f505, +0.22 EV, clip-free) →** the animal holds in the void; plates crack open on *"Look."* (type lands at 0.40 s) |
 | 02 | DESCENT | 40–100 | 1.33–3.33 | Free-fall glide through the vent field and the light shafts |
 | 03 | SILHOUETTE | 100–160 | 3.33–5.33 | Slow-motion lateral pass, backlit apex silhouette |
 | 04 | APEX REVEAL | 160–235 | 5.33–7.83 | Megalophobic low angle; FOV opens on the braam (5.333 s) |
@@ -119,20 +123,22 @@ Grade (high-contrast, keeps true black at true black):
 
 ```bash
 ffmpeg -i raw.mp4 \
-  -vf "curves=all='0/0.018 0.25/0.345 0.65/0.79 1/1',eq=contrast=1.06:saturation=1.16" \
+  -vf "curves=all='0/0.050 0.30/0.372 0.68/0.735 1/1',eq=contrast=1.05:saturation=1.15" \
   -c:v libx264 -crf 17 -pix_fmt yuv420p -colorspace bt709 -c:a copy -movflags +faststart out.mp4
 ```
 
 Forensic QA (`forensic_qa_sdk.verify_imax_mp4`, 900 frames, 12 cuts, vacuum window `[13.2, 13.54]`,
 `max_line_spread_db=9.6`, `max_hiss_floor_db=-42`):
 
-V3 passes `designed_black_frames={0,1,396–399,898,899}` so the authored black is not read as a dropout.
+V3.1 passes `designed_black_frames={0,1,898,899}` (cold-open and loop-out only), so authored black
+is not read as a dropout.
 
 | metric | V2 | **V3** |
 |---|---|---|
 | decoded frames | 900 / 900 | **900 / 900** |
-| min luma (non-designed) | 13.57 | **8.47** |
-| frame luma span | 34 → 48 | **8.5 → 128** |
+| min luma (non-designed) | 13.57 | **11.85** |
+| frame luma span (p1–p99) | 20.4 | **24.5** |
+| clipped pixels | 0.00 % | **0.00 %** |
 | A-B-A spikes | 0 | **0** |
 | integrated loudness | −14.4 LUFS | **−14.6 LUFS** |
 | true peak | −2.5 dBFS | **−2.6 dBFS** |

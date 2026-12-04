@@ -106,8 +106,8 @@ function drawFrame(frame, hudOpts = {}) {
   }
   if (fx.tease) {
     const st = director.evaluateFrame(fx.teaseSource);
-    st.postParams.exposure *= 2.15;
-    st.postParams.ca = 0.006;
+    st.postParams.exposure *= 1.22;   // V3.1: tease reads, never blows out
+    st.postParams.ca = 0.004;
     world.update({ t: st.time, frame: st.frame, shot: st.shot, shotP: st.shotP, env: st.env, choreo: st.creaturePose });
     world.anomalocaris.updateMatrixWorld(true);
     world.updateShadows(st.shadowFocus, st.shadowHalf);
@@ -115,13 +115,9 @@ function drawFrame(frame, hudOpts = {}) {
     if (!hudOpts.clean) {
       const c = hud.ctx;
       c.clearRect(0, 0, c.canvas.width, c.canvas.height);
-      c.filter = 'contrast(1.30) saturate(1.35)';
+      c.filter = 'contrast(1.10) saturate(1.12)';
       c.drawImage(canvas, 0, 0, c.canvas.width, c.canvas.height);
       c.filter = 'none';
-      c.globalCompositeOperation = 'multiply';
-      c.fillStyle = 'rgba(255,92,40,0.30)';
-      c.fillRect(0, 0, c.canvas.width, c.canvas.height);
-      c.globalCompositeOperation = 'source-over';
       hud.composite();
     }
     return state;

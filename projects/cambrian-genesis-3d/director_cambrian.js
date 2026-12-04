@@ -569,16 +569,14 @@ export function createCambrianDirector(world, camera, lock) {
     // blown-out assault instead of sitting in one 14-value band (V2 measured
     // 34–48 luma across all 13 shots). pow(1.55) spreads the authored values.
     const exposureAuthored = exposure; // staging lights must NOT be contoured twice
-    // Pivot-linear expansion around 1.0: shadows go down, assaults go up, no global darkening.
-    exposure = Math.min(2.0, Math.max(0.40, 1 + (exposure - 1) * 2.0));
-    if (shot.id === 'S07') exposure *= 0.72;   // the vacuum must be almost unreadable
-    if (shot.id === 'S12') exposure *= 0.86;   // burial falls into shadow
-    if (shot.id === 'S13') exposure *= 0.96;
-    if (shot.id === 'S04') exposure *= 1.10;   // apex reveal
-    if (shot.id === 'S05') exposure *= 1.06;   // the strike
-    if (shot.id === 'S09') exposure *= 1.22;   // the snap
-    if (shot.id === 'S10') exposure *= 1.08;   // the swarm
-    if (shot.id === 'S11') exposure *= 1.16;   // Opabinia orbit starts far
+    // Gentle pivot expansion (+45%): keeps V2's tonal richness, adds shape without crushing.
+    exposure = Math.min(1.85, Math.max(0.55, 1 + (exposure - 1) * 1.45));
+    if (shot.id === 'S07') exposure *= 0.80;   // the vacuum reads as shadow, not as a hole
+    if (shot.id === 'S12') exposure *= 0.90;   // burial goes dusk, never black
+    if (shot.id === 'S13') exposure *= 0.98;
+    if (shot.id === 'S04') exposure *= 1.05;   // apex reveal
+    if (shot.id === 'S09') exposure *= 1.05;   // the snap
+    if (shot.id === 'S11') exposure *= 1.10;   // Opabinia orbit starts far
 
     // CamPos/lookTarget are set per shot; impulse shake is applied on top.
     out.cam.copy(camPos);
@@ -606,8 +604,8 @@ export function createCambrianDirector(world, camera, lock) {
   const P1 = { cam: new THREE.Vector3(), look: new THREE.Vector3(), shadowFocus: new THREE.Vector3() };
 
   // One gesture per cut — these tables are the edit's accent marks.
-  const IMPACT_FRAMES = new Set([235, 480, 800]);
-  const SMEAR_FRAMES = new Set([235, 236, 300, 301, 545, 546]);
+  const IMPACT_FRAMES = new Set([]);   // V3.1: the optical pass already has the hit; no white strobes
+  const SMEAR_FRAMES = new Set([]);    // V3.1: removed — the smear read as a ghosting artefact
 
   function evaluateFrame(frame) {
     const f = Math.max(0, Math.min(TOTAL_FRAMES - 1, frame));
@@ -704,7 +702,7 @@ export function createCambrianDirector(world, camera, lock) {
     // to black before the drop; the last 10f fall to black so the loop is seamless.
     const fadeToBlack = 1 - smooth(888, 899, f);
     const fx = {
-      blackout: f <= 1 || (f >= 396 && f <= 399),
+      blackout: f <= 1,
       tease: f >= 2 && f <= 7,
       teaseSource: 505,
       invert: IMPACT_FRAMES.has(f) ? 0.62 : 0.0,
@@ -726,7 +724,7 @@ export function createCambrianDirector(world, camera, lock) {
         dofRange: P0.dofRange,
         maxBlur: P0.maxBlur * (1 + imp.energy * 0.45),
         bloomAmt: P0.bloom * 1.08,
-        exposure: P0.exposure * 1.80 * (1 + imp.energy * 0.42) * fadeToBlack,
+        exposure: P0.exposure * 1.45 * (1 + imp.energy * 0.18) * fadeToBlack,
         motionVec,
         zoomRate,
         ca: 0.0016 + imp.energy * 0.0045,
@@ -768,11 +766,11 @@ const CARDS = [
   { t0: 5.40, t1: 7.60, align: 'center', y: 0.86, lines: [
     { text: 'ANOMALOCARIS', size: 52, track: 11, weight: 500, accent: true },
     { text: "EARTH'S FIRST APEX PREDATOR", size: 14.5, track: 5.6, weight: 500, color: 'dim' } ] },
-  { t0: 8.55, t1: 10.25, align: 'center', y: 0.875, lines: [{ text: 'RAPTOR CLAWS', size: 38, track: 9, weight: 400 }] },
-  { t0: 11.10, t1: 13.00, align: 'center', y: 0.86, lines: [
+  { t0: 8.30, t1: 9.85, align: 'center', y: 0.875, lines: [{ text: 'RAPTOR CLAWS', size: 38, track: 9, weight: 400 }] },
+  { t0: 10.30, t1: 12.10, align: 'center', y: 0.86, lines: [
     { text: '24,240 LENSES', size: 46, track: 10, weight: 500, accent: true },
     { text: 'ONE EYE', size: 15, track: 8.5, weight: 500, color: 'dim' } ] },
-  { t0: 15.20, t1: 17.30, align: 'center', y: 0.86, lines: [
+  { t0: 14.70, t1: 15.95, align: 'center', y: 0.86, lines: [
     { text: '32 PLATES', size: 50, track: 11, weight: 500, accent: true },
     { text: 'A LIVING CAMERA SHUTTER', size: 14.5, track: 5.4, weight: 500, color: 'dim' } ] },
   { t0: 20.90, t1: 23.30, align: 'center', y: 0.86, lines: [
