@@ -55,6 +55,7 @@ figure, h1, h2, h3, p, dl, dd { margin: 0; }
 .header-inner > .store-link { justify-self: end; }
 
 .studio-premiere { margin-top: clamp(14px, 2.3vw, 30px); }
+.studio-premiere { display: grid; gap: 10px; }
 .studio-premiere > a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(10px, 2vw, 24px); min-height: 74px; padding: 9px clamp(12px, 2.9vw, 32px) 9px 9px; border: 1px solid #653849; border-radius: 12px; background: linear-gradient(106deg, #271c28, #101a2a); }
 .studio-premiere > a:hover { border-color: #ff9d8d; }
 .studio-premiere img { width: clamp(48px, 9vw, 102px); height: 57px; object-fit: cover; object-position: center 50%; border-radius: 6px; background: #111520; }

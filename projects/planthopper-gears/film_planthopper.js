@@ -108,34 +108,34 @@ function camAt(frame) {
 // Roman Urdu on screen, Latin-1 only (TofuGuard in the SDK rejects anything above U+00FF).
 export const CAPTIONS = [
   'GEARS?!',
-  'ASLI GEARS.',
-  'ghadi wali nahi - sachi.',
+  'REAL GEARS.',
+  'not a watch - actual gears',
   '5 mm',
   '1 METRE',
   '200x body',
-  'bina sync?',
-  'TIRCHA JUMP',
-  '11 daant',
-  '30 us',
+  'WITHOUT SYNC',
+  'A CROOKED JUMP',
+  '11 TEETH',
+  '30 µs',
   '0.000030 s',
-  'ek doosre mein phanse',
+  'locked into each other',
   '2 ms',
   '3.9 m/s',
   '3D RE-ENACTMENT - Burrows & Sutton 2013',
   'GEARS: OFF',
-  'final moult',
-  'naya gear = agla moult',
-  'toota daant = umar bhar',
-  'FEK DIYE',
+  'FINAL MOULT',
+  'a new gear = next moult',
+  'a broken tooth = for life',
+  'THROWN AWAY',
   '3.9 vs 5.5',
-  'friction behtar hai',
-  'wajah = HYPOTHESIS',
-  '1957 dekha',
-  '2013 samjha',
-  'fillet base',
-  'insaan ka gear',
-  'kis jaanwar ka mechanism?',
-  'comment mein batao',
+  'friction is better',
+  'reason = HYPOTHESIS',
+  'SEEN 1957',
+  'UNDERSTOOD 2013',
+  'FILLET BASE',
+  'a human gear',
+  'which animal next?',
+  'tell me in the comments',
   '3D ILLUSTRATION',
   'loop',
 ];
@@ -643,7 +643,7 @@ export function drawPlanthopperHud(ctx, state, hudOpts = {}) {
     headline(ctx, 'GEARS?!', 0, 0, 190, kick * 1.6, { align: 'center', track: 0.06, color: PALETTE.gold });
     ctx.restore();
     const sub = clamp01((u - 0.16) / 0.3);
-    mono(ctx, 'ghadi wali nahi - sachi.', 540, 1078, 34, PALETTE.ink, 'center', sub);
+    mono(ctx, 'not a watch. these are real.', 540, 1078, 34, PALETTE.ink, 'center', sub);
     scanline(ctx, 1112, 420, 330, 'rgba(247,195,95,0.55)');
     tag(ctx, 'ISSUS COLEOPTRATUS  ·  NYMPH', 540 - 186, 1140, { size: 18, color: PALETTE.cyan });
   }
@@ -656,7 +656,7 @@ export function drawPlanthopperHud(ctx, state, hudOpts = {}) {
 
     const p2 = clamp01((u - 0.16) / 0.25);
     headline(ctx, '1 METRE', 118, 840, 128, p2, { color: PALETTE.gold, track: 0.02 });
-    mono(ctx, 'asli jump - 200x body', 120, 886, 26, 'rgba(238,243,250,0.6)', 'left', p2);
+    mono(ctx, 'real jump - 200x its body', 120, 886, 26, 'rgba(238,243,250,0.6)', 'left', p2);
 
     // ruler
     const rr = clamp01((u - 0.22) / 0.3);
@@ -680,17 +680,17 @@ export function drawPlanthopperHud(ctx, state, hudOpts = {}) {
 
     const pf = clamp01((u - 0.55) / 0.12);
     if (pf > 0) {
-      tag(ctx, 'BINA SYNC', 118, 1024, { size: 22, color: PALETTE.coral, border: 'rgba(232,100,82,0.5)' });
-      headline(ctx, 'TIRCHA JUMP', 118, 1140, 76, pf, { color: PALETTE.coral, track: 0.05 });
-      mono(ctx, 'legs out of phase -> body yaws', 120, 1186, 24, 'rgba(238,243,250,0.55)', 'left', pf);
+      tag(ctx, 'WITHOUT SYNC', 118, 1024, { size: 22, color: PALETTE.coral, border: 'rgba(232,100,82,0.5)' });
+      headline(ctx, 'A CROOKED JUMP', 118, 1140, 76, pf, { color: PALETTE.coral, track: 0.05 });
+      mono(ctx, 'legs out of phase -> the body yaws', 120, 1186, 24, 'rgba(238,243,250,0.55)', 'left', pf);
     }
   }
 
   // ---------------------------------------------------------------- BEAT 3
   if (state.hud.type === 'mechanism') {
     const p1 = clamp01(u / 0.2);
-    headline(ctx, '11 DAANT', 118, 560, 96, p1, { color: PALETTE.ink });
-    mono(ctx, '10-12 tapered teeth · 350-400 um strip', 120, 606, 24, 'rgba(238,243,250,0.6)', 'left', p1);
+    headline(ctx, '11 TEETH', 118, 560, 96, p1, { color: PALETTE.ink });
+    mono(ctx, '10-12 tapered teeth on a 350-400 µm strip', 120, 606, 24, 'rgba(238,243,250,0.6)', 'left', p1);
 
     // the sync moment
     const sync = state.hud.sync;
@@ -699,28 +699,28 @@ export function drawPlanthopperHud(ctx, state, hudOpts = {}) {
       ctx.save();
       ctx.translate(540, 980);
       ctx.scale(s, s);
-      headline(ctx, '30 us', 0, 0, 210, sync, { align: 'center', track: 0.02, color: PALETTE.gold });
+      headline(ctx, '30 µs', 0, 0, 210, sync, { align: 'center', track: 0.02, color: PALETTE.gold });
       ctx.restore();
       mono(ctx, '0.000030 seconds', 540, 1046, 34, PALETTE.ink, 'center', sync);
-      mono(ctx, 'nerves would need ~300x longer', 540, 1092, 24, 'rgba(238,243,250,0.6)', 'center', sync);
-      tag(ctx, 'DONO TAANGEIN - EK SAATH', 540 - 232, 1160, { size: 19, color: PALETTE.cyan });
+      mono(ctx, 'a nerve signal would be ~300x slower', 540, 1092, 24, 'rgba(238,243,250,0.6)', 'center', sync);
+      tag(ctx, 'BOTH LEGS - ONE INSTANT', 540 - 240, 1160, { size: 19, color: PALETTE.cyan });
     }
 
     const d = state.hud.desync;
     if (d > 0.01) {
       tag(ctx, 'DESYNC', 118, 1240, { size: 22, color: PALETTE.coral, border: 'rgba(232,100,82,0.55)' });
-      headline(ctx, '=> GHOOOM', 118, 1352, 78, d, { color: PALETTE.coral, track: 0.04 });
-      mono(ctx, 'one leg late = yaw torque in air', 120, 1396, 24, 'rgba(238,243,250,0.55)', 'left', d);
+      headline(ctx, '=> SPIN', 118, 1352, 78, d, { color: PALETTE.coral, track: 0.04 });
+      mono(ctx, 'one leg late = a yaw torque in the air', 120, 1396, 24, 'rgba(238,243,250,0.55)', 'left', d);
     }
   }
 
   // ---------------------------------------------------------------- BEAT 4
   if (state.hud.type === 'proof') {
     const p1 = clamp01((u - 0.02) / 0.2);
-    tag(ctx, 'MARE HUE KEEDE KA TEST', 118, 380, { size: 21, color: PALETTE.cyan, border: 'rgba(58,212,190,0.45)' });
-    headline(ctx, 'EK LEG KHICHI', 118, 500, 74, p1, { color: PALETTE.ink, track: 0.05 });
+    tag(ctx, 'THE DEAD-INSECT TEST', 118, 380, { size: 21, color: PALETTE.cyan, border: 'rgba(58,212,190,0.45)' });
+    headline(ctx, 'ONE LEG PULLED', 118, 500, 74, p1, { color: PALETTE.ink, track: 0.05 });
     const p2 = clamp01((u - 0.18) / 0.22);
-    mono(ctx, 'dono taangein chali - koi signal nahi', 120, 550, 26, 'rgba(238,243,250,0.62)', 'left', p2);
+    mono(ctx, 'both legs fired - no signal at all', 120, 550, 26, 'rgba(238,243,250,0.62)', 'left', p2);
 
     // number cards on the jump
     const nc = clamp01((u - 0.40) / 0.2);
@@ -728,7 +728,7 @@ export function drawPlanthopperHud(ctx, state, hudOpts = {}) {
       const cards = [
         ['2 ms', 'take-off time'],
         ['3.9 m/s', 'peak speed'],
-        ['200x', 'own body length'],
+        ['200x', 'its own body length'],
       ];
       cards.forEach((c, i) => {
         const t = clamp01((nc - i * 0.12) / 0.5);
@@ -755,9 +755,9 @@ export function drawPlanthopperHud(ctx, state, hudOpts = {}) {
   if (state.hud.type === 'twist') {
     const p1 = clamp01((u - 0.02) / 0.18);
     mono(ctx, 'FINAL MOULT', 120, 470, 26, PALETTE.cyan, 'left', p1);
-    headline(ctx, 'FENK DIYE', 118, 600, 108, p1, { color: PALETTE.coral, track: 0.04 });
+    headline(ctx, 'THROWN AWAY', 118, 600, 96, p1, { color: PALETTE.coral, track: 0.04 });
     const p2 = clamp01((u - 0.16) / 0.24);
-    mono(ctx, 'adult ki taangon par koi gear nahi', 120, 652, 26, 'rgba(238,243,250,0.62)', 'left', p2);
+    mono(ctx, 'the adult carries no gears at all', 120, 652, 26, 'rgba(238,243,250,0.62)', 'left', p2);
 
     // stamp
     const sp = clamp01((u - 0.55) / 0.18);
@@ -777,7 +777,7 @@ export function drawPlanthopperHud(ctx, state, hudOpts = {}) {
       ctx.fillText('GEARS: OFF', 0, 34);
       ctx.restore();
     }
-    mono(ctx, 'grey = no chitin amber left', 540, 1320, 22, 'rgba(238,243,250,0.45)', 'center', clamp01((u - 0.7) / 0.2));
+    mono(ctx, 'the amber is gone with the gears', 540, 1320, 22, 'rgba(238,243,250,0.45)', 'center', clamp01((u - 0.7) / 0.2));
   }
 
   // ---------------------------------------------------------------- BEAT 6
@@ -792,8 +792,8 @@ export function drawPlanthopperHud(ctx, state, hudOpts = {}) {
     // repair vs permanent damage rows
     ctx.globalAlpha = a * clamp01((u - 0.12) / 0.2);
     const rows = [
-      ['naya gear', 'agla moult - 5-6 baar', PALETTE.cyan],
-      ['toota daant', 'umar bhar - moult khatam', PALETTE.coral],
+      ['new gear', 'next moult - 5 or 6 times', PALETTE.cyan],
+      ['broken tooth', 'for life - no moults left', PALETTE.coral],
     ];
     rows.forEach((r, i) => {
       const y = 830 + i * 82;
@@ -825,31 +825,31 @@ export function drawPlanthopperHud(ctx, state, hudOpts = {}) {
         mono(ctx, bar.label, x, baseY + 86, 22, 'rgba(238,243,250,0.85)');
         mono(ctx, bar.sub, x, baseY + 112, 18, 'rgba(238,243,250,0.45)');
       });
-      mono(ctx, 'wajah = HYPOTHESIS (Burrows & Sutton)', 540, 1762, 21, 'rgba(238,243,250,0.55)', 'center', clamp01((bc - 0.5) / 0.3));
+      mono(ctx, 'reason = HYPOTHESIS (Burrows & Sutton)', 540, 1762, 21, 'rgba(238,243,250,0.55)', 'center', clamp01((bc - 0.5) / 0.3));
     }
   }
 
   // ---------------------------------------------------------------- BEAT 7
   if (state.hud.type === 'payoff') {
     const p1 = clamp01(u / 0.18);
-    mono(ctx, '1957 DEKHA', 120, 1420, 28, 'rgba(238,243,250,0.65)', 'left', p1);
+    mono(ctx, 'SEEN IN 1957', 120, 1420, 28, 'rgba(238,243,250,0.65)', 'left', p1);
     const p2b = clamp01((u - 0.3) / 0.24);
-    headline(ctx, '2013 SAMJHA', 118, 1532, 82, p2b, { color: PALETTE.gold, track: 0.04 });
+    headline(ctx, 'UNDERSTOOD 2013', 118, 1532, 70, p2b, { color: PALETTE.gold, track: 0.04 });
     const p3 = clamp01((u - 0.6) / 0.2);
     if (p3 > 0.01) {
       tag(ctx, 'FILLET BASE', 118, 1596, { size: 21, color: PALETTE.cyan, border: 'rgba(58,212,190,0.5)' });
-      mono(ctx, 'same curve humans use against shear', 120, 1672, 23, 'rgba(238,243,250,0.6)', 'left', p3);
-      mono(ctx, 'one-way only - ulta impossible', 120, 1706, 23, 'rgba(238,243,250,0.6)', 'left', p3);
+      mono(ctx, 'the same curve engineers use against shear', 120, 1672, 23, 'rgba(238,243,250,0.6)', 'left', p3);
+      mono(ctx, 'one direction only - reverse is impossible', 120, 1706, 23, 'rgba(238,243,250,0.6)', 'left', p3);
     }
-    mono(ctx, 'insaan ka gear', 120, 300, 22, 'rgba(238,243,250,0.45)', 'left', clamp01(u / 0.2) * (1 - smooth((u - 0.5) / 0.2)));
-    mono(ctx, 'Issus ka gear', 120, 334, 22, PALETTE.amber, 'left', clamp01((u - 0.45) / 0.2));
+    mono(ctx, 'a human gear', 120, 300, 22, 'rgba(238,243,250,0.45)', 'left', clamp01(u / 0.2) * (1 - smooth((u - 0.5) / 0.2)));
+    mono(ctx, 'the Issus gear', 120, 334, 22, PALETTE.amber, 'left', clamp01((u - 0.45) / 0.2));
   }
 
   // ---------------------------------------------------------------- BEAT 8
   if (state.hud.type === 'loop') {
     const p1 = clamp01((u - 0.05) / 0.2);
-    headline(ctx, 'HAR KEEDE MEIN', 540, 760, 62, p1, { align: 'center', color: PALETTE.ink, track: 0.1 });
-    headline(ctx, 'EK MACHINE', 540, 850, 92, clamp01((u - 0.12) / 0.2), { align: 'center', color: PALETTE.gold, track: 0.08 });
+    headline(ctx, 'EVERY INSECT', 540, 760, 62, p1, { align: 'center', color: PALETTE.ink, track: 0.1 });
+    headline(ctx, 'HIDES A MACHINE', 540, 850, 76, clamp01((u - 0.12) / 0.2), { align: 'center', color: PALETTE.gold, track: 0.08 });
 
     const p2 = clamp01((u - 0.3) / 0.2);
     if (p2 > 0.01) {
@@ -862,13 +862,13 @@ export function drawPlanthopperHud(ctx, state, hudOpts = {}) {
       ctx.roundRect(150, 1180, 780, 210, 8);
       ctx.fill();
       ctx.stroke();
-      mono(ctx, 'KIS JAANWAR KA MECHANISM', 540, 1250, 26, PALETTE.cyan, 'center');
-      mono(ctx, 'AGLI BAAR KHOLEN?', 540, 1300, 40, PALETTE.ink, 'center');
-      mono(ctx, 'comment mein batao', 540, 1348, 24, 'rgba(238,243,250,0.6)', 'center');
+      mono(ctx, 'WHICH ANIMAL DO WE OPEN NEXT?', 540, 1250, 24, PALETTE.cyan, 'center');
+      mono(ctx, 'tell me in the comments', 540, 1300, 30, PALETTE.ink, 'center');
+      mono(ctx, 'and wait - it is about to jump again', 540, 1348, 22, 'rgba(238,243,250,0.6)', 'center');
       ctx.restore();
     }
     // loop hint
-    mono(ctx, '...phir se koodne wala hai', 540, 1470, 24, 'rgba(238,243,250,0.45)', 'center', clamp01((u - 0.55) / 0.2) * (1 - smooth((u - 0.85) / 0.15)));
+    mono(ctx, 'loop', 540, 1470, 20, 'rgba(238,243,250,0.35)', 'center', clamp01((u - 0.55) / 0.2) * (1 - smooth((u - 0.85) / 0.15)));
   }
 
   ctx.restore();
