@@ -34,11 +34,15 @@
 - **`nle_compositor_plant_v1.js`** — RGBA16F HalfFloat pipeline; adaptive Halton(2,3) 3-subframe 180° shutter; 9-blade gather bokeh; 3D depth-buffer-occluded Bebas typography; 2.45× barrel-refract loupe; 6 linear-HDR dual-FBO transitions (incl. bespoke gear-ratchet tooth wipe); ACES + Kodak-2383 split-tone + IGN triangular dither.
 - **`film_plant.js` / `page_plant.html`** — closed-form seek-safe director evaluation (no accumulated state), `assertFiniteMaterialUniforms()`, per-shot `CameraGuard`, glyph-verified kinetic cells (Montserrat fallback for `µ`/`×`).
 
-## Verified Preflight Metrics (1080×1920)
+## Final Decoded-MP4 Forensic QA (`Planthopper_RealGears_Monarch_V17.mp4`)
 
-- **All 28 shots `CameraGuard`: PASS**
-- **Engine loop-seam RGB MAE:** `0.061 / 255` (threshold `< 0.5 / 255`)
-- **Cover:** `exports/planthopper-gears-monarch-v1/Cover_Planthopper_V1.png`
+- **Drive package:** [Planthopper Gears — V17 Master (Monarch Cam)](https://drive.google.com/drive/folders/1907JNcEs0joXGtaDo1NgupDoFB6u2Xrj)
+- **Master:** 1080×1920 H.264 High (CRF 14, BT.709) + AAC 48 kHz stereo, `86.6667 s`, **68,422,557 bytes (65.25 MiB)**
+- **Decode:** **2600 / 2600 frames**, **0 decode errors**, **0 true-black frames**, **0 A→B→A flicker spikes**
+- **Seamless loop (frame 0 vs 2599):** upper-mid ROI MAE **`0.434 / 255`** (`< 0.5` target); full-frame MAE `0.731 / 255` (incl. H.264 grain quantization)
+- **Engine preflight loop-seam MAE:** `0.056 / 255`; all 28 shots `CameraGuard`: **PASS**
+- **Audio (post-AAC):** **−13.6 LUFS** integrated, **−1.8 dBFS** true peak, pre-twist vacuum **−83.56 dBFS**, VO line-to-line spread **0.347 dB** (≤4.2 dB limit), AAC-added 2.5–7 kHz noise **−0.079 dB** vs source WAV
+- **Artifacts:** `exports/planthopper-gears-monarch-v1/forensic_qa_v17.json`, `QA_Sheet_Planthopper_V17.jpg`, `Loop_Seam_Planthopper_V17.jpg`, `Cover_Planthopper_V1.png`, `Thumb_A_Glinting_Gears.jpg`, `Thumb_B_Nature_vs_Machine.jpg`, `Thumb_C_The_Throwaway.jpg`
 
 ## Reproduce
 
