@@ -80,8 +80,8 @@ Built with numpy/scipy at 48 kHz (`/tmp/build_ph_audio.py`, reproducible from th
 - one riser into the moult stamp, one impact as the gears leave
 - pad chords per beat, ducked 42 % under the voice
 
-Master measured **−14.9 LUFS integrated, −1.6 dBTP** before the MP4 limiter. The delivered MP4
-measures **−15.2 LUFS, −1.7 dBTP** (AAC 259 kbps VBR, `alimiter=limit=0.708`).
+Master measured **−14.8 LUFS integrated, −1.6 dBTP** before the MP4 limiter. The delivered MP4
+measures **−15.1 LUFS, −2.0 dBTP** (AAC 320 kbps, `alimiter=limit=0.708`).
 
 ## Honesty rules (binding)
 
