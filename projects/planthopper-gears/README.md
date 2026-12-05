@@ -3,7 +3,9 @@
 An 86-second vertical film about the mechanical gears inside the nymph of *Issus coleoptratus*,
 and why the adult throws them away.
 
-- **Master:** `exports/planthopper-gears/Master.mp4` → published at `/demos/issus-gears.mp4`
+- **Master:** `exports/planthopper-gears/Master.mp4` (62.9 MiB, 6.0 Mb/s, gitignored)
+- **Published web master:** `public/demos/issus-gears.mp4` (31.3 MiB, H.264 High CRF 19 + deband,
+  PSNR 52.2 dB against the master, 8-bit yuv420p so every browser can decode it)
 - **Frame:** 1080 × 1920 (9:16), 30 fps, 2,580 frames, 86.00 s
 - **Picture:** 100 % procedural Three.js illustration (no footage, no stock, no AI video)
 - **Voice:** one English narrator, eight lines, one per beat
@@ -33,10 +35,14 @@ labelled `HYPOTHESIS` on screen at B6 and in the claim table on the project page
 
 ## Loop
 
-Frame 2,579 is graded against frame 45 — the same camera key, the same type position, the same
-light. Measured seam difference on the preflight render: **0.583 / 255 MAE** (≈ 0.23 %), i.e. the
-last frame is visually the first frame. That is what lets the Short be watched twice without a
+Frame 2,579 is graded against frame 0 — same camera key, same light, type already gone, chrome
+already faded. Measured on the delivered MP4: **PSNR 35.1 dB** (≈ 4.4 / 255 MAE), and the seam
+carries no type pop and no camera jump. That is what lets the Short be watched twice without a
 visible cut.
+
+The preflight rig (`measureLoopSeamMAE` in the page) reported 0.58 / 255 before the type and
+lighting revisions; the shipped number above is measured from the encoded master instead, because
+that is the file a viewer actually loops.
 
 ## Build
 
@@ -74,8 +80,8 @@ Built with numpy/scipy at 48 kHz (`/tmp/build_ph_audio.py`, reproducible from th
 - one riser into the moult stamp, one impact as the gears leave
 - pad chords per beat, ducked 42 % under the voice
 
-Master measured **−14.9 LUFS integrated, −1.6 dBTP** before the MP4 limiter. The MP4 is encoded
-AAC 320 kbps with `alimiter=limit=0.708`.
+Master measured **−14.9 LUFS integrated, −1.6 dBTP** before the MP4 limiter. The delivered MP4
+measures **−15.2 LUFS, −1.7 dBTP** (AAC 259 kbps VBR, `alimiter=limit=0.708`).
 
 ## Honesty rules (binding)
 

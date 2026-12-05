@@ -75,9 +75,9 @@ const CAM_KEYS = [
   { f: 1470, pos: [-0.10, 0.60, 4.85], tgt: [0.65, -0.90, 0.00], fov: 33 },
 
   // B6 INSIGHT — side-on compare
-  { f: 1471, pos: [0.00, -2.60, 11.0], tgt: [0.00, -3.60, 0.00], fov: 36 },
-  { f: 1650, pos: [1.55, -2.75, 10.2], tgt: [0.15, -3.55, 0.00], fov: 35 },
-  { f: 1890, pos: [1.95, -2.85, 9.70], tgt: [0.20, -3.50, 0.00], fov: 35 },
+  { f: 1471, pos: [0.10, -2.30, 15.6], tgt: [0.48, -3.60, 0.00], fov: 36 },
+  { f: 1650, pos: [1.05, -2.45, 14.8], tgt: [0.55, -3.55, 0.00], fov: 36 },
+  { f: 1890, pos: [1.45, -2.55, 14.2], tgt: [0.58, -3.50, 0.00], fov: 36 },
 
   // B7 PAYOFF — human gear into Issus gear, fillet highlight
   { f: 1891, pos: [-2.40, 2.55, 6.60], tgt: [0.00, 0.00, 0.00], fov: 33 },
@@ -405,18 +405,19 @@ export function createPlanthopperDirector(world, camera) {
       st.lightTarget = [0.0, -3.2, 0];
       st.glow = 0.4 * (1 - toAdult);
       st.glowScale = 3.2;
-      st.rigX = -0.05; st.rigY = -0.25;
+      st.rigX = 1.55; st.rigY = -0.20;
       st.bodyYaw = 0.42 * Math.sin(u * 2.2) * 0.6 + 0.2;
-      st.bodyY = -3.4;
+      st.bodyY = -3.35;
       st.dustOpacity = 0.38;
       st.keyIntensity = 42;
       st.rimIntensity = 40;
       st.specIntensity = 130;
       st.keyIntensity = 24;
       st.rimIntensity = 20;
-      st.camFollow = 0.75;
+      st.camFollow = 0.0;
       st.sepOpacity = 0.30;
       st.padOpacity = toAdult;
+      st.showLegGears = toAdult < 0.45;
       st.hud = { beat: b, u, alpha: 1, type: 'insight', toAdult };
     }
 
@@ -754,10 +755,16 @@ export function drawPlanthopperHud(ctx, state, hudOpts = {}) {
   // ---------------------------------------------------------------- BEAT 5
   if (state.hud.type === 'twist') {
     const p1 = clamp01((u - 0.02) / 0.18);
-    mono(ctx, 'FINAL MOULT', 120, 470, 26, PALETTE.cyan, 'left', p1);
-    headline(ctx, 'THROWN AWAY', 118, 600, 96, p1, { color: PALETTE.coral, track: 0.04 });
+    const scrim = ctx.createLinearGradient(0, 1040, 0, 1420);
+    scrim.addColorStop(0, 'rgba(8,11,16,0)');
+    scrim.addColorStop(0.22, 'rgba(8,11,16,0.80)');
+    scrim.addColorStop(1, 'rgba(8,11,16,0.88)');
+    ctx.fillStyle = scrim;
+    ctx.fillRect(0, 1040, W, 440);
+    mono(ctx, 'FINAL MOULT', 120, 1128, 26, PALETTE.cyan, 'left', p1);
+    headline(ctx, 'THROWN AWAY', 118, 1268, 92, p1, { color: PALETTE.coral, track: 0.04 });
     const p2 = clamp01((u - 0.16) / 0.24);
-    mono(ctx, 'the adult carries no gears at all', 120, 652, 26, 'rgba(238,243,250,0.62)', 'left', p2);
+    mono(ctx, 'the adult carries no gears at all', 120, 1318, 26, 'rgba(238,243,250,0.7)', 'left', p2);
 
     // stamp
     const sp = clamp01((u - 0.55) / 0.18);
@@ -777,7 +784,7 @@ export function drawPlanthopperHud(ctx, state, hudOpts = {}) {
       ctx.fillText('GEARS: OFF', 0, 34);
       ctx.restore();
     }
-    mono(ctx, 'the amber is gone with the gears', 540, 1320, 22, 'rgba(238,243,250,0.45)', 'center', clamp01((u - 0.7) / 0.2));
+    mono(ctx, 'the amber is gone with the gears', 120, 1372, 22, 'rgba(238,243,250,0.45)', 'left', clamp01((u - 0.7) / 0.2));
   }
 
   // ---------------------------------------------------------------- BEAT 6
@@ -792,21 +799,21 @@ export function drawPlanthopperHud(ctx, state, hudOpts = {}) {
     // repair vs permanent damage rows
     ctx.globalAlpha = a * clamp01((u - 0.12) / 0.2);
     const rows = [
-      ['new gear', 'next moult - 5 or 6 times', PALETTE.cyan],
-      ['broken tooth', 'for life - no moults left', PALETTE.coral],
+      ['new gear', 'every moult', PALETTE.cyan],
+      ['broken tooth', 'for life', PALETTE.coral],
     ];
     rows.forEach((r, i) => {
-      const y = 830 + i * 82;
-      mono(ctx, r[0], 122, y, 30, r[2]);
-      mono(ctx, r[1], 470, y, 26, 'rgba(238,243,250,0.62)');
-      scanline(ctx, y + 18, 900, 120, 'rgba(238,243,250,0.10)');
+      const y = 668 + i * 88;
+      mono(ctx, r[0], 120, y, 29, r[2]);
+      mono(ctx, r[1], 344, y, 23, 'rgba(238,243,250,0.62)');
+      scanline(ctx, y + 20, 470, 120, 'rgba(238,243,250,0.12)');
     });
     ctx.globalAlpha = a;
 
     // bar chart
     const bc = clamp01((u - 0.42) / 0.26);
     if (bc > 0.01) {
-      const baseY = 1660;
+      const baseY = 1568;
       const bars = [
         { label: 'NYMPH', sub: 'with gears', v: 3.9, color: PALETTE.gold },
         { label: 'ADULT', sub: 'no gears', v: 5.5, color: PALETTE.cyan },
@@ -814,18 +821,18 @@ export function drawPlanthopperHud(ctx, state, hudOpts = {}) {
       const maxV = 5.5;
       bars.forEach((bar, i) => {
         const t = clamp01((bc - i * 0.16) / 0.6);
-        const x = 150 + i * 430;
-        const w = 190;
-        const h = (bar.v / maxV) * 270 * expoOut(t);
+        const x = 120 + i * 420;
+        const w = 176;
+        const h = (bar.v / maxV) * 236 * expoOut(t);
         ctx.fillStyle = 'rgba(238,243,250,0.10)';
-        ctx.fillRect(x, baseY - 270, w, 270);
+        ctx.fillRect(x, baseY - 236, w, 236);
         ctx.fillStyle = bar.color;
         ctx.fillRect(x, baseY - h, w, h);
-        mono(ctx, `${bar.v} m/s`, x, baseY + 46, 34, bar.color);
-        mono(ctx, bar.label, x, baseY + 86, 22, 'rgba(238,243,250,0.85)');
-        mono(ctx, bar.sub, x, baseY + 112, 18, 'rgba(238,243,250,0.45)');
+        mono(ctx, `${bar.v} m/s`, x, baseY + 44, 32, bar.color);
+        mono(ctx, bar.label, x, baseY + 80, 21, 'rgba(238,243,250,0.85)');
+        mono(ctx, bar.sub, x, baseY + 104, 18, 'rgba(238,243,250,0.45)');
       });
-      mono(ctx, 'reason = HYPOTHESIS (Burrows & Sutton)', 540, 1762, 21, 'rgba(238,243,250,0.55)', 'center', clamp01((bc - 0.5) / 0.3));
+      mono(ctx, 'reason = HYPOTHESIS (Burrows & Sutton)', 540, 1716, 21, 'rgba(238,243,250,0.55)', 'center', clamp01((bc - 0.5) / 0.3));
     }
   }
 
