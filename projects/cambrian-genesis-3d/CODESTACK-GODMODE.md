@@ -190,10 +190,37 @@ custom_shader_path=film_look.hook,hwdownload,format=yuv420p10le" \
   -c:v libx264 -crf 15 -pix_fmt yuv420p10le out.mp4
 ```
 
-**Reality check we must test first:** our current ffmpeg is the `imageio-ffmpeg` static build — very
-likely built **without** libplacebo and without libvmaf. First action is one command:
-`ffmpeg -filters | grep -E "placebo|vmaf"`. If absent, we either find a build that has them or do the
-equivalent in three.js (section 2), which is arguably better anyway.
+### 6.1 Verified on our own box (tested, not assumed)
+
+Our `imageio-ffmpeg` build **does** ship `libplacebo`, `libvmaf`, `zscale`, `libx264`, `libx265`.
+
+**But `vf_libplacebo` does not run here.** With `LD_LIBRARY_PATH`/`VK_ICD_FILENAMES` pointed at the
+SwiftShader ICD, the Vulkan device initialises, then the filter dies with `EINVAL` — even on a plain
+`hwupload,libplacebo=format=yuv420p,hwdownload`. SwiftShader does not expose what libplacebo needs.
+**Conclusion: the GPU shader chain is blocked on this sandbox.** Do the film-look shaders in TSL
+(section 2) instead, which also removes the extra decode/encode generation. Re-test libplacebo only if
+the box ever gets lavapipe or a real GPU.
+
+**CPU fallback works, and measurably kills banding.** Tested on a 640×360 dark gradient
+(`0x05070c → 0x1b3040`) at 30 fps:
+
+```
+-vf "deband=1thr=0.02:range=16:coupling=true,format=yuv420p10le"
+-c:v libx264 -crf 16 -pix_fmt yuv420p10le
+```
+
+Measured on one scanline (8-bit decode for comparison):
+
+| | distinct luma levels | max jump | jumps ≥ 2 levels |
+|---|---|---|---|
+| source 8-bit | 32 | 2 | **5** |
+| `deband` + 10-bit | 37 | **1** | **0** |
+
+Output profile confirmed `High 10 / yuv420p10le`. Note the build's `deband` options are
+`1thr..4thr`, `range`, `coupling`, `blur` — **not** `1radius/2radius`.
+
+This is a 20-minute change to the grade command and it removes the single most likely complaint
+("why does the fog look like a poster") on every platform that re-encodes us.
 
 **10-bit matters here.** Our film is dark fog and slow gradients — the exact content where 8-bit
 `yuv420p` bands. `yuv420p10le` + dither costs ~15 % bitrate and removes the flaw entirely.
@@ -259,10 +286,10 @@ cannot reach `exports/`.
 
 | Hrs | Work | Why first |
 |---|---|---|
-| 1 | `ffmpeg -filters \| grep placebo` + `--deterministic-mode` smoke test | tells us what is actually available |
+| 1 | `--deterministic-mode` + `beginFrame` smoke test | verified: ffmpeg has placebo/vmaf but **placebo is blocked here**; capture path still unchecked |
 | 4 | CDP `beginFrame` capture in the render CLI | determinism + 25–40 % faster, unblocks everything else |
 | 4 | `lut3D` + `traa` + `smaa` node passes | aliasing + double-encode gone |
-| 3 | 10-bit + deband + blue/temporal dither on the master | banding gone, permanently |
+| 0.5 | `deband` + `yuv420p10le` on the master (**verified: 5→0 hard jumps**) | banding gone, permanently |
 | 6 | GPUComputationRenderer curl-noise particles | the world starts moving like fluid |
 | 6 | Path-traced poster + OIDN | photoreal key art |
 | 8 | RIFE 60 fps / true slow-mo | perceived production value |
@@ -284,8 +311,8 @@ cannot reach `exports/`.
    we are on Linux, so this is a win, but pin the binary.
 6. **Path tracing needs a real GPU in practice.** SwiftShader will run it, slowly. Budget 1.2–5 h for
    anything film-length; use it for stills first.
-7. **`libplacebo` is Vulkan-only.** SwiftShader ships a Vulkan ICD, so it *may* work — test with one
-   frame before designing a chain around it.
+7. **`libplacebo` is Vulkan-only and SwiftShader is not enough.** Tested: device opens, filter returns
+   EINVAL on a plain format convert. Do not design a chain around it on this box.
 8. **Two grade generations = one generation of quality.** Moving the LUT into the renderer is not just
    tidier, it is measurably cleaner.
 
