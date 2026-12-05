@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Monarch Cam V18 — Hero Trochanter Biophysical Proof (Phase 1)</title>
+<style>html,body{margin:0;padding:0;background:#050708;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
+import { createCuticleMaterialV18, createSetaMaterialV18 } from './pbr_cuticle_v18.js';
+import { LaowaOpticsV18 } from './optics_laowa_v18.js';
+
+const params = new URLSearchParams(location.search);
+const W = parseInt(params.get('w') || '1080', 10);
+const H = parseInt(params.get('h') || '1080', 10);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#070b0d');
+const camera = new THREE.PerspectiveCamera(20.4, W / H, 0.00012, 0.03);
+
+const ASSET_BASE = '/projects/planthopper-gears-monarch-v18/assets_v18/';
+const texLoader = new THREE.TextureLoader();
+function loadDataTex(name) {
+  return new Promise((resolve, reject) => {
+    texLoader.load(ASSET_BASE + name, (t) => {
+      t.flipY = false; // matches glTF UV origin (top-left row 0 == v=0)
+      t.colorSpace = THREE.NoColorSpace;
+      t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+      t.minFilter = THREE.LinearMipmapLinearFilter;
+      t.magFilter = THREE.LinearFilter;
+      t.generateMipmaps = true;
+      t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      resolve(t);
+    }, undefined, reject);
+  });
+}
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+pmrem.compileEquirectangularShader();
+const hdrTex = await new RGBELoader().loadAsync(ASSET_BASE + 'studio_macro_v18.hdr');
+hdrTex.mapping = THREE.EquirectangularReflectionMapping;
+const envRT = pmrem.fromEquirectangular(hdrTex);
+scene.environment = envRT.texture;
+
+const [ormt, bentsem, curv, gltf] = await Promise.all([
+  loadDataTex('tex_cuticle_ormt_1k.png'),
+  loadDataTex('tex_cuticle_bentsem_1k.png'),
+  loadDataTex('tex_cuticle_curv_1k.png'),
+  new GLTFLoader().loadAsync(ASSET_BASE + 'hero_trochanter_uv_v18.glb'),
+]);
+
+// Ensure GLTF albedo/normal use full anisotropy & mipmaps
+gltf.scene.traverse((o) => {
+  if (o.isMesh && o.material) {
+    for (const t of [o.material.map, o.material.normalMap]) {
+      if (t) {
+        t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        t.minFilter = THREE.LinearMipmapLinearFilter;
+        t.generateMipmaps = true;
+      }
+    }
+  }
+});
+
+const maps = { albedo: null, normal: null, ormt, bentsem, curv };
+const matL = createCuticleMaterialV18({ ...maps, albedo: gltf.parser.json.images ? null : null }, {});
+// Extract loaded albedo/normal textures from GLTF's own material so colorSpace & flipY are exact
+let srcMat = null;
+gltf.scene.traverse((o) => { if (o.isMesh && o.name === 'trochanter_L') srcMat = o.material; });
+maps.albedo = srcMat.map;
+maps.normal = srcMat.normalMap;
+matL.dispose();
+const cuticleL = createCuticleMaterialV18(maps, { mirrorX: 1.0 });
+const cuticleR = createCuticleMaterialV18(maps, { mirrorX: -1.0 });
+const setaMatL = createSetaMaterialV18({});
+const setaMatR = createSetaMaterialV18({});
+
+// Rig: detach nodes from GLTF scene and place under pivotL / pivotR so rolling preserves curvature centers!
+const UM = 1e-6;
+const PITCH_R = 200 * UM;
+const root = new THREE.Group();
+scene.add(root);
+const pivotL = new THREE.Group(); pivotL.position.set(-PITCH_R, 0, 0);
+const pivotR = new THREE.Group(); pivotR.position.set(+PITCH_R, 0, 0);
+root.add(pivotL, pivotR);
+
+const nL = gltf.scene.getObjectByName('trochanter_L');
+const nR = gltf.scene.getObjectByName('trochanter_R');
+const sL = gltf.scene.getObjectByName('setae_L');
+const sR = gltf.scene.getObjectByName('setae_R');
+for (const n of [nL, nR, sL, sR]) { n.position.set(0, 0, 0); n.updateMatrix(); }
+nL.material = cuticleL;
+nR.material = cuticleR;
+sL.material = setaMatL;
+sR.material = setaMatR;
+for (const n of [nL, nR]) { n.castShadow = true; n.receiveShadow = true; }
+for (const n of [sL, sR]) { n.castShadow = false; n.receiveShadow = true; }
+pivotL.add(nL, sL);
+pivotR.add(nR, sR);
+
+// Deep inner-coxa cuticle backdrop behind ventral joint recess (organic dark chamber, not flat void)
+const backdropGeo = new THREE.SphereGeometry(1500 * UM, 64, 40);
+const backdropMat = new THREE.MeshStandardMaterial({ color: '#1a120c', roughness: 0.78, metalness: 0.0 });
+const backdrop = new THREE.Mesh(backdropGeo, backdropMat);
+backdrop.scale.set(1.15, 0.85, 0.11);
+backdrop.position.set(0, -30 * UM, -240 * UM);
+backdrop.receiveShadow = true;
+scene.add(backdrop);
+
+// Direct lights matched to HDRI cards (real inter-tooth & cross-trochanter shadows!)
+const keyDir = new THREE.Vector3(-0.484, 0.616, 0.622).normalize();
+const rimDir = new THREE.Vector3(-0.653, 0.375, -0.658).normalize();
+const keyLight = new THREE.DirectionalLight('#fff2dc', 1.55);
+keyLight.position.copy(keyDir).multiplyScalar(0.004);
+keyLight.castShadow = false; // Softbox cross-occlusion comes from baked 56-ray Embree dual-trochanter AO + bentN!
+keyLight.shadow.mapSize.set(2048, 2048);
+const sc = keyLight.shadow.camera;
+sc.left = -320 * UM; sc.right = 320 * UM; sc.top = 320 * UM; sc.bottom = -320 * UM;
+sc.near = 0.002; sc.far = 0.007;
+keyLight.shadow.bias = -2e-7;
+keyLight.shadow.normalBias = 0.35 * UM;
+keyLight.shadow.radius = 2.0;
+scene.add(keyLight, keyLight.target);
+
+const rimLight = new THREE.DirectionalLight('#ffd2a0', 1.85);
+rimLight.position.copy(rimDir).multiplyScalar(0.004);
+scene.add(rimLight, rimLight.target);
+
+const optics = new LaowaOpticsV18(renderer, W, H);
+
+const PRESETS = {
+  // 1. Matched V17 S01/S08 hook framing (100mm equiv at 2.61 mm) — square 1080x1080 proof
+  optical_s01: {
+    pos: [110 * UM, 140 * UM, 1560 * UM],
+    look: [0, 0, 4 * UM],
+    lensMm: 100, dutch: 0, rollDeg: 0.0,
+    na: 0.062, focusDist: 0.00157, maxCoC: 14, loca: 0.085,
+    sem: 0, exposure: 1.12, bloom: 0.10, sat: 1.12, dof: 1,
+  },
+  // 2. Matched V17 S02/S09 low-angle hero wide (85mm at 3.64 mm)
+  optical_s02: {
+    pos: [-780 * UM, 360 * UM, 2250 * UM],
+    look: [0, 0, 0],
+    lensMm: 85, dutch: 0, rollDeg: 2.0,
+    na: 0.060, focusDist: 0.00240, maxCoC: 10, loca: 0.08,
+    sem: 0, exposure: 1.08, bloom: 0.10, sat: 1.12, dof: 1,
+  },
+  // 3. Matched V17 S07 single-tooth fillet ECU (100mm at 1.45 mm, dutch -0.07)
+  optical_s07: {
+    pos: [320 * UM, 460 * UM, 1180 * UM],
+    look: [0, 20 * UM, 0],
+    lensMm: 100, dutch: -0.07, rollDeg: 0.0,
+    na: 0.085, focusDist: 0.00130, maxCoC: 18, loca: 0.11,
+    sem: 0, exposure: 1.22, bloom: 0.11, sat: 1.12, dof: 1,
+  },
+  // 4. Cambridge SEM Fig. 1D-style ventral oblique interdigitation (ETD clean-room mode)
+  sem_ventral: {
+    pos: [40 * UM, -360 * UM, 620 * UM],
+    look: [0, -10 * UM, -4 * UM],
+    lensMm: 115, dutch: 0.38, rollDeg: 0.0,
+    na: 0.080, focusDist: 0.00072, maxCoC: 8, loca: 0.0,
+    sem: 1, exposure: 1.0, bloom: 0.02, sat: 1.0, dof: 0.0,
+  },
+  // 5. Backlit ruby-amber melanin thin-edge transmission + setae rim
+  backlit_ruby: {
+    pos: [-120 * UM, 90 * UM, 520 * UM],
+    look: [0, 8 * UM, 4 * UM],
+    lensMm: 100, dutch: 0.04, rollDeg: -1.5,
+    na: 0.075, focusDist: 0.000535, maxCoC: 16, loca: 0.10,
+    sem: 0, exposure: 1.18, bloom: 0.12, sat: 1.12, dof: 1,
+  },
+  // 5b. Oblique 3/4 Laowa/Mitutoyo macro hero — shows 9 um paddle thickness, undercut shadows, ruby edges
+  optical_hero_34: {
+    pos: [-195 * UM, -235 * UM, 430 * UM],
+    look: [0, -4 * UM, 4 * UM],
+    lensMm: 100, dutch: 0.16, rollDeg: 0.0,
+    na: 0.068, focusDist: 0.00054, maxCoC: 16, loca: 0.10,
+    sem: 0, exposure: 1.28, bloom: 0.11, sat: 1.12, dof: 1,
+    fovDeg: 22.0,
+  },
+  // 6. Exact Cambridge SEM Fig. 1D field-of-view (~80 um wide) oblique interdigitation
+  sem_cambridge: {
+    pos: [-28 * UM, -120 * UM, 235 * UM],
+    look: [0, -2 * UM, 4 * UM],
+    lensMm: 100, dutch: 0.12, rollDeg: 0.0,
+    na: 0.08, focusDist: 0.000265, maxCoC: 8, loca: 0.0,
+    sem: 1, exposure: 1.05, bloom: 0.02, sat: 1.0, dof: 0.0,
+    fovDeg: 19.0,
+  },
+};
+
+function applyPreset(name, overrides = {}) {
+  const p = { ...(PRESETS[name] || PRESETS.optical_s01), ...overrides };
+  camera.position.set(...p.pos);
+  camera.up.set(0, 1, 0);
+  camera.lookAt(...p.look);
+  if (p.dutch) camera.rotateZ(p.dutch);
+  camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(18.0 / p.lensMm));
+  // For square proof canvas (W==H), vertical sensor is 36mm-equivalent full-height so framing matches 9:16 width!
+  // V17 used vertical fov = 2*atan(18/lens) on 9:16 -> horizontal fov was narrower. On 1:1 we match V17's HORIZONTAL width:
+  if (p.fovDeg) {
+    camera.fov = p.fovDeg;
+  } else if (Math.abs(W / H - 1.0) < 0.05) {
+    const hFovV17 = 2 * Math.atan((18.0 * (9 / 16)) / p.lensMm);
+    camera.fov = THREE.MathUtils.radToDeg(hFovV17);
+  }
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld();
+
+  const roll = THREE.MathUtils.degToRad(p.rollDeg);
+  pivotL.rotation.z = roll;
+  pivotR.rotation.z = -roll;
+
+  for (const m of [cuticleL, cuticleR, setaMatL, setaMatR]) {
+    m.userData.v18Uniforms.uSemMix.value = p.sem;
+  }
+  backdrop.visible = p.sem < 0.5;
+  scene.background.set(p.sem > 0.5 ? '#000000' : '#070b0d');
+  scene.environmentIntensity = THREE.MathUtils.lerp(1.0, 0.05, p.sem);
+  keyLight.intensity = (1.0 - p.sem) * 1.95;
+  rimLight.intensity = (1.0 - p.sem) * 1.85;
+
+  const lensInfo = optics.setMacroNA({
+    na: p.na, focusDist: p.focusDist, fovYDeg: camera.fov,
+    maxCoC: p.maxCoC, loca: p.loca, dofEnable: p.dof,
+  });
+  const su = optics.sensorMat.uniforms;
+  su.uExposure.value = p.exposure;
+  su.uBloom.value = p.bloom;
+  su.uHalation.value = p.sem > 0.5 ? 0.0 : 0.03;
+  su.uSaturation.value = p.sat;
+  su.uIsSem.value = p.sem;
+  su.uBaffleVignette.value = p.sem > 0.5 ? 0.0 : 0.16;
+  su.uVignette.value = p.sem > 0.5 ? 0.12 : 0.32;
+  su.uPhotonNoise.value = p.sem > 0.5 ? 0.012 : 0.022;
+  su.uReadNoise.value = p.sem > 0.5 ? 0.002 : 0.003;
+  return { preset: name, lensInfo };
+}
+
+window.__V18 = {
+  THREE, scene, camera, renderer, optics, cuticleL, cuticleR, pivotL, pivotR,
+  renderPreset(name, overrides = {}) {
+    const info = applyPreset(name, overrides);
+    optics.render(scene, camera, overrides.timeSec ?? 0.0, null);
+    return { info, dataUrl: renderer.domElement.toDataURL('image/png') };
+  },
+};
+applyPreset('optical_s01');
+optics.render(scene, camera, 0.0, null);
+window.__V18_READY__ = true;
+console.log('[V18] Hero proof stage ready');
+</script>
+</body>
+</html>

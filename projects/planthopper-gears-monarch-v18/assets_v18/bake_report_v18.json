@@ -1,0 +1,25 @@
+{
+  "atlas_utilization": 0.7553,
+  "atlas_charts": 201,
+  "proxy_tris": 24000,
+  "hero_tris_per_side": 211804,
+  "uv_transfer_max_err_um": 0.6495,
+  "ao_rays_per_texel": 56,
+  "thickness_um": {
+    "min": 0.785,
+    "p10": 9.988,
+    "median": 74.029,
+    "p90": 91.845
+  },
+  "ao_mean": 0.9656,
+  "etd_unshadowed_frac": 0.4123,
+  "roughness_range": [
+    0.26,
+    0.501
+  ],
+  "melanin_tooth_vs_cuticle": [
+    0.709,
+    0.29
+  ],
+  "elapsed_s": 89.85
+}

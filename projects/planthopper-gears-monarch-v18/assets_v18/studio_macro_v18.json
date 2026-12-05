@@ -1,0 +1,132 @@
+{
+  "width": 1024,
+  "height": 512,
+  "key_to_fill_ratio": 4.74,
+  "cards": [
+    {
+      "name": "key_diffused_52L",
+      "az_deg": 142.0,
+      "el_deg": 38.0,
+      "half_deg": [
+        18.0,
+        16.0
+      ],
+      "power": 6.4,
+      "color": [
+        1.0,
+        0.94,
+        0.85
+      ]
+    },
+    {
+      "name": "fill_bounce_6to1",
+      "az_deg": 32.0,
+      "el_deg": -24.0,
+      "half_deg": [
+        24.0,
+        18.0
+      ],
+      "power": 1.35,
+      "color": [
+        0.9,
+        0.95,
+        1.0
+      ]
+    },
+    {
+      "name": "rim_fiber_backL",
+      "az_deg": -135.0,
+      "el_deg": 22.0,
+      "half_deg": [
+        8.0,
+        38.0
+      ],
+      "power": 14.0,
+      "color": [
+        1.0,
+        0.8,
+        0.56
+      ]
+    },
+    {
+      "name": "rim_fiber_backR",
+      "az_deg": -52.0,
+      "el_deg": 14.0,
+      "half_deg": [
+        7.0,
+        34.0
+      ],
+      "power": 9.5,
+      "color": [
+        0.82,
+        0.93,
+        1.0
+      ]
+    },
+    {
+      "name": "catchlight_oval",
+      "az_deg": 118.0,
+      "el_deg": 58.0,
+      "half_deg": [
+        8.0,
+        4.5
+      ],
+      "power": 11.0,
+      "color": [
+        1.0,
+        0.99,
+        0.96
+      ]
+    },
+    {
+      "name": "leaf_bounce_below",
+      "az_deg": 90.0,
+      "el_deg": -58.0,
+      "half_deg": [
+        65.0,
+        18.0
+      ],
+      "power": 1.15,
+      "color": [
+        0.72,
+        0.7,
+        0.52
+      ]
+    }
+  ],
+  "negative_fill_flags": [
+    {
+      "name": "black_flag_front",
+      "az_deg": 78.0,
+      "el_deg": 0.0,
+      "half_deg": [
+        16.0,
+        18.0
+      ],
+      "attenuation": 0.92
+    },
+    {
+      "name": "black_flag_L",
+      "az_deg": 174.0,
+      "el_deg": 4.0,
+      "half_deg": [
+        15.0,
+        62.0
+      ],
+      "attenuation": 0.92
+    },
+    {
+      "name": "black_flag_R",
+      "az_deg": 2.0,
+      "el_deg": 4.0,
+      "half_deg": [
+        15.0,
+        62.0
+      ],
+      "attenuation": 0.92
+    }
+  ],
+  "max_radiance": 13.564961433410645,
+  "mean_radiance": 0.5538284182548523,
+  "mapping_note": "Three.js equirectUv: theta=atan2(z,x); camera front +Z is theta=+90 deg; row 0 = +Y up"
+}

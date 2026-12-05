@@ -1,0 +1,28 @@
+{
+  "pitch_radius_um": 200.0,
+  "pitch_deg": 8.5,
+  "arc_pitch_um": 29.6706,
+  "n_teeth": 12,
+  "arc_length_um": 356.04716740684324,
+  "voxel_um": 1.0,
+  "trochanter_tris_per_side": 211804,
+  "setae_count": 8,
+  "setae_tris_total": 2400,
+  "conjugate_sdf_separation_um": {
+    "-8.50deg": 2.404,
+    "-6.00deg": 2.333,
+    "-4.25deg": 2.552,
+    "-2.00deg": 2.861,
+    "+0.00deg": 2.591,
+    "+2.00deg": 2.561,
+    "+4.25deg": 2.649,
+    "+6.00deg": 3.014,
+    "+8.50deg": 3.618
+  },
+  "glb_bytes": 10290512,
+  "elapsed_s": 9.79,
+  "sources": [
+    "Burrows & Sutton 2013 Science 341:1254 (doi:10.1126/science.1240284)",
+    "Guilbert et al. 2025 Mechanics & Industry 26:14 CC-BY 4.0 (doi:10.1051/meca/2025005) \u2014 mid-flank tooth wear/fracture morphology"
+  ]
+}
