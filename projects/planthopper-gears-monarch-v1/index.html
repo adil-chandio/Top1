@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MONARCH CAM V17 — This Bug Has REAL GEARS in Its Legs · Issus coleoptratus</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --amber: #f7b955; --gold: #f7c35f; --cyan: #5be8d7; --coral: #ff7a63;
+    --ink: #05090e; --panel: rgba(12, 20, 26, 0.78); --line: #1e2d36; --muted: #93a7b3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    background:
+      radial-gradient(900px 600px at 18% -10%, rgba(30, 88, 74, 0.28) 0%, transparent 65%),
+      radial-gradient(900px 600px at 88% 0%, rgba(146, 84, 26, 0.20) 0%, transparent 60%),
+      var(--ink);
+    color: #eef3f7; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    padding: 26px 20px 48px;
+  }
+  .wrap { width: min(1240px, 100%); margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 18px; }
+  .eyebrow { color: var(--cyan); font-size: 12px; font-weight: 700; letter-spacing: 0.34em; text-transform: uppercase; margin-bottom: 6px; }
+  h1 { margin: 0; font-size: clamp(22px, 3.2vw, 34px); letter-spacing: 0.04em; font-weight: 850; line-height: 1.1; }
+  h1 span { color: var(--amber); }
+  h1 em { display: block; color: var(--muted); font-style: italic; font-weight: 500; font-size: 0.46em; letter-spacing: 0.06em; margin-top: 6px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; max-width: 520px; justify-content: flex-end; }
+  .badge { border: 1px solid #273a45; background: #0b141b; color: #c6d6e2; font-size: 11px; padding: 5px 10px; border-radius: 999px; letter-spacing: 0.02em; }
+  .hero { display: grid; grid-template-columns: minmax(280px, 430px) 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .badges { justify-content: flex-start; } .phone { margin: 0 auto; } }
+  .phone {
+    position: relative; width: 100%; max-width: 430px; aspect-ratio: 9 / 16;
+    border-radius: 22px; overflow: hidden; border: 1px solid #2b3f4c; background: #000;
+    box-shadow: 0 28px 80px rgba(0,0,0,0.78), 0 0 70px rgba(247,185,85,0.08);
+  }
+  .phone video, .phone iframe { width: 100%; height: 100%; display: block; border: 0; background: #000; object-fit: contain; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; max-width: 430px; }
+  button, a.btn {
+    cursor: pointer; border: 1px solid #2e4352; background: #0d1820; color: #e3edf5;
+    padding: 9px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 650; text-decoration: none;
+    transition: border-color .15s, transform .15s;
+  }
+  button:hover, a.btn:hover { border-color: var(--amber); color: #fff; transform: translateY(-1px); }
+  a.primary { background: linear-gradient(135deg, #9c5b17, #5e330a); border-color: var(--amber); color: #fff; }
+  .note { margin-top: 10px; font-size: 12px; color: var(--muted); max-width: 430px; line-height: 1.5; }
+  .side h2 { margin: 0 0 10px; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); }
+  .titles { display: grid; gap: 8px; margin-bottom: 20px; }
+  .titleOpt { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 11px 14px; display: flex; gap: 12px; align-items: center; }
+  .titleOpt b { color: var(--amber); font-size: 12px; min-width: 52px; letter-spacing: 0.08em; }
+  .titleOpt span { font-size: 14.5px; font-weight: 650; color: #f1f5f9; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .card { border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 15px 17px; }
+  .card h3 { margin: 0 0 7px; font-size: 12.5px; color: var(--amber); letter-spacing: 0.10em; text-transform: uppercase; }
+  .card p { margin: 0; font-size: 13px; line-height: 1.6; color: #b2c3d0; }
+  .card p b { color: #e9f1f7; }
+  .thumbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 14px; }
+  .thumb { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #080e13; }
+  .thumb img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+  .thumb div { padding: 7px 10px; font-size: 11.5px; color: #c6d6e2; display: flex; justify-content: space-between; }
+  .thumb a { color: var(--cyan); text-decoration: none; font-weight: 700; }
+  footer { margin-top: 22px; font-size: 11.5px; color: #6e8595; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Monarch Cam · V17 Science Cinema</div>
+      <h1>This Bug Has <span>REAL GEARS</span> in Its Legs<em>Issus coleoptratus · Burrows &amp; Sutton, Science 2013</em></h1>
+    </div>
+    <div class="badges">
+      <span class="badge">1080×1920 · 30 fps · 2600 frames</span>
+      <span class="badge">86.67s Seamless Loop (MAE 0.061/255)</span>
+      <span class="badge">−13.6 LUFS · −1.8 dBTP</span>
+      <span class="badge">100% HTML/Three.js + Python · Zero Blender</span>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <div class="phone" id="stage">
+        <video id="film" src="/exports/planthopper-gears-monarch-v1/Planthopper_RealGears_Monarch_V17.mp4"
+               poster="/exports/planthopper-gears-monarch-v1/Cover_Planthopper_V1.png"
+               controls loop autoplay muted playsinline preload="auto"></video>
+      </div>
+      <div class="bar">
+        <button id="soundBtn">🔊 Enable Sound</button>
+        <button id="liveBtn">⚡ Live WebGL2 Engine</button>
+        <a class="btn primary" href="/exports/planthopper-gears-monarch-v1/Planthopper_RealGears_Monarch_V17.mp4" download>⬇ MP4</a>
+        <a class="btn" href="/exports/planthopper-gears-monarch-v1/Planthopper_RealGears_Monarch_V17.srt" download>SRT</a>
+        <a class="btn" href="/exports/planthopper-gears-monarch-v1/Cover_Planthopper_V1.png" download>Cover</a>
+      </div>
+      <div class="note" id="modeNote">Headphones recommended — ratchet ticks, tendon snap, 220 ms dead-silence vacuum before the final-moult twist, binaural schlieren whooshes.</div>
+    </div>
+
+    <div class="side">
+      <h2>3 Title Options (A/B/C)</h2>
+      <div class="titles">
+        <div class="titleOpt"><b>A · CURIOSITY</b><span>This Bug Has REAL GEARS in Its Legs</span></div>
+        <div class="titleOpt"><b>B · CONTRAST</b><span>Nature Invented Mechanical Gears Before We Did — Then Threw Them Away</span></div>
+        <div class="titleOpt"><b>C · PRECISION</b><span>How a 5 mm Bug Syncs Its Legs Within 30 Microseconds</span></div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>1 · Conjugate Chitin Gears</h3>
+          <p><b>10–12 asymmetric filleted teeth</b> on each hind trochanter (400 µm pitch diameter, 1:1 ratio) mesh in rolling curves — locking both hind legs to <b>≤30 µs</b> (0.75° skew vs 24.9° at 1 ms). Without gears, asymmetric leg fire spins the nymph out of control mid-air.</p>
+        </div>
+        <div class="card">
+          <h3>2 · Dead-Nymph Tendon Proof</h3>
+          <p>Pulling <b>one tendon on a dead nymph</b> fires both legs together — <b>2.01 ms</b> pleural-arch catapult, <b>3.9 m/s @ 50°</b>, <b>432 g</b>. Synchronized takeoff is stored in mechanics, not live neural timing.</p>
+        </div>
+        <div class="card">
+          <h3>3 · The Throwaway Twist</h3>
+          <p>At the <b>final moult</b> the gears are shed with the exuvia: <b>GEARS: OFF</b>. Adults switch to <b>coxal friction</b> — <b>1.5 ms</b>, <b>5.5 m/s</b>, <b>~700–810 g</b>. Repairing a broken tooth across 5–6 moults is explicitly labeled <b>HYPOTHESIS</b>.</p>
+        </div>
+        <div class="card">
+          <h3>4 · Physics, Optics &amp; Sound</h3>
+          <p>cannon-es rigid-body bake (74 collisions) → RGBA16F adaptive 3-subframe 180° shutter, multi-scatter GGX + EON chitin with Airy thin-film, 9-blade gather bokeh, depth-occluded Bebas typography. SciPy DSP master: <b>−13.6 LUFS</b>, LRA 1.4 LU, TP <b>−1.8 dBFS</b>, −240 dBFS vacuum.</p>
+        </div>
+      </div>
+
+      <div class="thumbs">
+        <div class="thumb"><img src="/exports/planthopper-gears-monarch-v1/Thumb_A_Glinting_Gears.jpg" alt="Glinting Gears thumbnail" /><div><span>A · GLINTING GEARS</span><a href="/exports/planthopper-gears-monarch-v1/Thumb_A_Glinting_Gears.jpg" download>↓</a></div></div>
+        <div class="thumb"><img src="/exports/planthopper-gears-monarch-v1/Thumb_B_Nature_vs_Machine.jpg" alt="Nature vs Machine thumbnail" /><div><span>B · NATURE vs MACHINE</span><a href="/exports/planthopper-gears-monarch-v1/Thumb_B_Nature_vs_Machine.jpg" download>↓</a></div></div>
+        <div class="thumb"><img src="/exports/planthopper-gears-monarch-v1/Thumb_C_The_Throwaway.jpg" alt="The Throwaway thumbnail" /><div><span>C · THE THROWAWAY</span><a href="/exports/planthopper-gears-monarch-v1/Thumb_C_The_Throwaway.jpg" download>↓</a></div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Primary source: Burrows, M. &amp; Sutton, G. (2013). <i>Interacting Gears Synchronize Propulsive Leg Movements in a Jumping Insect.</i> Science 341(6151), 1254–1256. doi:10.1126/science.1240284.<br/>
+    Counterfactual yaw-spin, dead-nymph tendon pull, and trajectories are labeled on-screen as 3D illustrations / re-enactments / slowed comparisons. 1957 description vs 2013 functional proof shown in B7.
+  </footer>
+</div>
+<script>
+  const film = document.getElementById('film');
+  const stage = document.getElementById('stage');
+  const soundBtn = document.getElementById('soundBtn');
+  const liveBtn = document.getElementById('liveBtn');
+  const modeNote = document.getElementById('modeNote');
+  let live = false;
+  soundBtn.onclick = () => {
+    if (live) return;
+    film.muted = false; film.volume = 1.0;
+    film.play().catch(() => {});
+    soundBtn.textContent = '🔊 Sound On (Headphones!)';
+  };
+  film.addEventListener('error', () => { film.muted = true; });
+  liveBtn.onclick = () => {
+    live = !live;
+    if (live) {
+      film.pause();
+      stage.innerHTML = '<iframe src="/projects/planthopper-gears-monarch-v1/page_plant.html?live=1&w=540&h=960&sub=1" allow="autoplay"></iframe>';
+      liveBtn.textContent = '🎬 Back to Master MP4 + Audio';
+      modeNote.textContent = 'Live WebGL2 deterministic engine (real-time preview — no audio)';
+    } else {
+      stage.innerHTML = '';
+      stage.appendChild(film);
+      film.currentTime = 0;
+      film.play().catch(() => {});
+      liveBtn.textContent = '⚡ Live WebGL2 Engine';
+      modeNote.textContent = 'Headphones recommended — ratchet ticks, tendon snap, 220 ms dead-silence vacuum before the final-moult twist, binaural schlieren whooshes.';
+    }
+  };
+</script>
+</body>
+</html>

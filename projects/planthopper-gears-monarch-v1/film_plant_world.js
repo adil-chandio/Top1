@@ -299,7 +299,7 @@ export async function createPlantWorldV1(renderer, camera) {
   const coxaShell = new THREE.Mesh(new THREE.SphereGeometry(1500 * UM, 48, 32));
   coxaShell.scale.set(1.0, 0.85, 0.036);
   coxaShell.position.set(0, -20 * UM, -126 * UM); // front pole at z = -72 um; fills even S02/S09 wide frames edge-to-edge!
-  applyChitinMaterial(coxaShell, { color: '#2a180b', roughness: 0.58, clearcoat: 0.20, thinFilmNm: 0, patternMode: 0, receiveShadow: false });
+  applyChitinMaterial(coxaShell, { color: '#2a180b', roughness: 0.58, clearcoat: 0.20, thinFilmNm: 0, patternMode: 0, receiveShadow: false, bumpStrength: 0.0 });
   gearRoot.add(coxaShell);
 
   // Micron ruler ticks (100 µm) + bristles foreground

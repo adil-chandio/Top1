@@ -70,6 +70,7 @@ const CHITIN_FRAG = /* glsl */ `
   uniform float uPatternScale;    // world-space frequency multiplier (1 / pattern_world_size)
   uniform float uRimStrength;
   uniform float uAoStrength;
+  uniform float uBumpStrength;
   uniform float uOpacity;
   uniform float uReceiveShadow;
   uniform float uEnvIntensity;
@@ -327,17 +328,20 @@ const CHITIN_FRAG = /* glsl */ `
     }
 
     // Perturb normal from procedural height gradient (screen-space derivative bump)
-    if (abs(microBump) > 1e-4) {
+    if (abs(microBump) > 1e-4 && uBumpStrength > 0.001) {
       vec3 dpx = dFdx(vWorldPos), dpy = dFdy(vWorldPos);
       float dhx = dFdx(microBump), dhy = dFdy(microBump);
       vec3 r1 = cross(dpy, N), r2 = cross(N, dpx);
       float det = dot(dpx, r1);
+      float footprint = length(dpx) * length(dpy);
+      float sinGraze = abs(det) / max(1e-30, footprint);
+      // Physically smooth grazing fade: silhouette det->0 never flips sign into amoeba blotches!
+      float grazeFade = smoothstep(0.18, 0.60, sinGraze);
       float bumpScale = 0.020 / max(1.0, uPatternScale * 0.015);
-      vec3 grad = sign(det) * (dhx * r1 + dhy * r2);
+      vec3 grad = (det >= 0.0 ? 1.0 : -1.0) * (dhx * r1 + dhy * r2);
       float gLen = length(grad);
-      if (gLen > 1e-24 && abs(det) > 1e-30) {
-        // Scale-invariant tilt clamp (<= 0.28 rad ~ 16 deg): micro-relief never destroys micron-scale normals!
-        float tilt = clamp(gLen * bumpScale / abs(det), 0.0, 0.28);
+      if (gLen > 1e-24 && footprint > 1e-30 && grazeFade > 0.001) {
+        float tilt = clamp(gLen * bumpScale / footprint, 0.0, 0.28) * grazeFade * uBumpStrength;
         N = normalize(N - (grad / gLen) * tilt);
       }
     }
@@ -473,6 +477,7 @@ export function makeChitinMaterial({
   rimTint = [1.0, 0.82, 0.52],
   rimStrength = 0.35,
   aoStrength = 0.90,
+  bumpStrength = 1.0,
   envIntensity = 1.0,
   opacity = 1.0,
   transparent = false,
@@ -497,6 +502,7 @@ export function makeChitinMaterial({
     uPatternScale: { value: patternScale },
     uRimStrength: { value: rimStrength },
     uAoStrength: { value: aoStrength },
+    uBumpStrength: { value: bumpStrength },
     uOpacity: { value: opacity },
     uReceiveShadow: { value: receiveShadow && !transparent ? 1.0 : 0.0 },
     uEnvIntensity: { value: envIntensity },
