@@ -1,0 +1,1682 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "planthopper-gears-monarch-v1",
+  "channel": "monarch-cam",
+  "format": "9:16_short",
+  "fps": 30,
+  "duration_s": 86.66666666666667,
+  "producer_brief": {
+    "one_sentence_premise": "Juvenile Issus coleoptratus planthoppers synchronize their ballistic hind legs with real interlocking 10\u201312-tooth gears within 30 microseconds \u2014 then throw those gears away forever at adulthood and jump even harder using friction.",
+    "target_audience_persona": "English-speaking mobile science & engineering Shorts viewers who love real biomechanics, precision mechanisms, and honest counter-intuitive twists.",
+    "core_viewer_feeling_at_end": "Awe that evolution prototypes disposable ratchet gears in a millimeter-scale bug and upgrades past them, making every garden insect look like hidden machinery.",
+    "central_curiosity_paradox": "Why would an insect evolve working mechanical gears to jump straight \u2014 and then permanently shed them right when it becomes a stronger adult?",
+    "opening_hook_grammar": "in_medias_res_action",
+    "hook_lands_within_s": 1.5,
+    "seamless_loop": true,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "Burrows & Sutton (Science 2013, 341:1254\u20131256) demonstrated functional 1:1 interlocking gears on the hind trochanters of Issus coleoptratus nymphs.",
+        "Each curved strip (350\u2013400 \u00b5m long, ~200 \u00b5m radius) carries 10\u201312 asymmetric filleted teeth tapering from 80 \u00b5m at base to 30 \u00b5m at tip, ~9 \u00b5m thick.",
+        "Gear engagement synchronizes both hind legs within ~30 \u00b5s; nymph takeoff lasts ~2.01 ms reaching up to 3.9 m/s (~400g) across ~1 m (~200x body length).",
+        "Pulling one leg's tendon on a dead nymph moved both hind legs simultaneously and produced a jump, proving mechanical coupling without neural commands.",
+        "Gears are lost at the final moult; adults synchronize via coxal friction/protrusions and jump faster (up to 5.5 m/s in ~1.5 ms, ~700g, up to 1.1 m).",
+        "Planthopper hind-leg gears were anatomically described in 1957; their propulsive synchronization function was proven in 2013 with high-speed video."
+      ],
+      "scientific_inferences": [
+        "Burrows & Sutton's leading hypothesis: nymphs replace broken gear teeth across 5\u20136 moults, whereas terminal adults cannot repair a broken tooth \u2014 favoring friction coupling in larger, stronger adults. Explicitly labeled 'hypothesis (Burrows & Sutton)' on screen and spoken as 'One leading hypothesis' in VO."
+      ],
+      "illustrative_abstractions": [
+        "Macro 3D gear engagement, counterfactual unsynchronized yaw-spin trajectories, dead-nymph single-tendon pull re-enactment, 240 Hz cannon-es rigid-body tooth detachment, matched-scale chitin-to-steel morph, and 1957->2013 micro-CT portal are pure-code 3D illustrations/re-enactments labeled on screen \u2014 never presented as real lab footage."
+      ]
+    }
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W11_CELLULAR_INNER_CATHEDRAL",
+    "staging_topology": "micron_scale_orthogonal_conjugate_curved_gear_strips_and_canopy_ballistic_bay",
+    "primary_prop_anchor": "paired_1_to_1_asymmetric_filleted_400um_chitin_gear_strips_with_9um_teeth_and_1m_gold_ballistic_rail",
+    "palette_family": "monarch_cam_obsidian_slate_chitin_amber_arthrodial_cyan_spine_gold_limit_coral",
+    "dominant_sequence_pattern": "in_medias_res_gear_glint_to_canopy_ballistics_to_30us_mesh_to_dead_tendon_proof_to_moult_shedding_twist_to_friction_upgrade_to_1957_2013_archive",
+    "hud_philosophy": "H5_EDITORIAL_CHAPTER_CARDS_ZERO_BOX",
+    "why_not_previous_template": "Zero reuse of prior sets, props, or metaphors: unlike V7's warm timber hen-egg oviduct, V8's cryo-permafrost wolf pup, or V16's abyssal Dunkleosteus ocean, this film stages a 9:16 micrometer orthographic-conjugate twin-gear cathedral on an Issus hind coxa, a humid nettle-canopy 1 m ballistic bay, a final-moult 240 Hz shed-tooth spectacle, and a 1957 mahogany-to-2013 micro-CT portal \u2014 with 100% original SDF chitin meshes, hex-tiled reaction-diffusion cuticle shaders, and OpenPBR thin-film chitin glints."
+  },
+  "dramaturgy": {
+    "narrative_mode": "investigative_proof",
+    "beats": [
+      {
+        "beat_id": "B1_HOOK",
+        "t0": 0.0,
+        "t1": 6.2333,
+        "anchor_line": "This bug has real mechanical gears in its legs. Not watch-like \u2014 actual, working gears.",
+        "dominant_emotion": "Immediate disbelief and macro optical awe as amber light glints off sclerotized chitin teeth on a living insect joint.",
+        "intensity_0_to_100": 68,
+        "viewer_knows": "Hind trochanters of Issus coleoptratus carry curved rows of interlocking gear teeth, not watch cogs.",
+        "viewer_must_not_know_yet": "Whether those teeth are shed forever at adulthood \u2014 and why an animal would throw working gears away.",
+        "visual_route": "LITERAL_SPECIMEN"
+      },
+      {
+        "beat_id": "B2_SCALE_GUESS",
+        "t0": 6.2333,
+        "t1": 13.5,
+        "anchor_line": "It's five millimeters long \u2014 yet jumps a full meter! Without these gears, why can't it jump straight? Guess in the comments.",
+        "dominant_emotion": "Scale shock (5 mm -> 1 m) converting into active prediction as an unsynchronized launch corkscrews sideways.",
+        "intensity_0_to_100": 72,
+        "viewer_knows": "A few-millimeter planthopper launches roughly a meter (~200x body length), and uncoordinated legs cause mid-air yaw.",
+        "viewer_must_not_know_yet": "The mechanical tooth geometry that locks both hind legs within 30 microseconds.",
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS"
+      },
+      {
+        "beat_id": "B3_MECHANISM",
+        "t0": 13.5,
+        "t1": 26.4,
+        "anchor_line": "So nature built curved gear strips on its joints: ten to twelve interlocking teeth, syncing both legs within thirty microseconds!",
+        "dominant_emotion": "Mechanical clarity turning into speed disbelief at a 30 microsecond lock far faster than neural conduction.",
+        "intensity_0_to_100": 82,
+        "viewer_knows": "10\u201312 asymmetric filleted teeth on 350\u2013400 \u00b5m curved trochanter strips (radius ~200 \u00b5m) lock both legs within 30 \u00b5s.",
+        "viewer_must_not_know_yet": "Whether a dead nymph with zero nerve signals can still fire both legs together.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B4_DEAD_PROOF",
+        "t0": 26.4,
+        "t1": 38.8667,
+        "anchor_line": "Scientists pulled one tendon on a dead nymph \u2014 both legs fired, and it jumped! Pure mechanics. In two milliseconds it hits 3.9 meters per second \u2014 two hundred body lengths!",
+        "dominant_emotion": "Forensic satisfaction watching mechanical coupling proven without nerves, followed by ballistic catapult violence.",
+        "intensity_0_to_100": 86,
+        "viewer_knows": "Burrows & Sutton (2013) pulled one tendon on a dead nymph and both legs extended; takeoff takes ~2.01 ms up to 3.9 m/s.",
+        "viewer_must_not_know_yet": "That adulthood permanently discards the gear mechanism entirely.",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B5_TWIST",
+        "t0": 38.8667,
+        "t1": 47.8667,
+        "anchor_line": "But here's the twist: when this insect grows up... the gears vanish! Thrown away! Adult planthoppers have no gears on their legs at all.",
+        "dominant_emotion": "Vacuum-held suspense snapping into crystalline shock as 240 Hz rigid-body teeth detach across the final moult.",
+        "intensity_0_to_100": 96,
+        "viewer_knows": "At the final moult to adulthood, Issus sheds its gears completely; adult hind coxae are smooth.",
+        "viewer_must_not_know_yet": "How gearless adults synchronize and why losing gears can actually improve jumping.",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      },
+      {
+        "beat_id": "B6_HYPOTHESIS",
+        "t0": 47.8667,
+        "t1": 62.7,
+        "anchor_line": "One leading hypothesis: a nymph replaces a broken tooth at its next moult \u2014 five or six times. An adult can't. So nature switches to friction \u2014 and adults jump even harder: 5.5 meters per second, at seven hundred g!",
+        "dominant_emotion": "Analytical 'aha' tempered by scientific honesty, then surprise that friction-synced adults outperform geared nymphs.",
+        "intensity_0_to_100": 84,
+        "viewer_knows": "Burrows & Sutton hypothesize nymphs replace broken teeth across 5\u20136 moults whereas terminal adults cannot; adults sync by coxal friction and reach 5.5 m/s in 1.5 ms at ~700g.",
+        "viewer_must_not_know_yet": "How tooth root fillets and one-way ratchets mirror human gear engineering across 1957\u20132013 discovery history.",
+        "visual_route": "PHYSICAL_ANALOGY"
+      },
+      {
+        "beat_id": "B7_PAYOFF",
+        "t0": 62.7,
+        "t1": 75.4667,
+        "anchor_line": "These teeth turn one way only, with curved root fillets that stop shear \u2014 just like human engineering. Seen in 1957, but only understood in 2013, when high-speed cameras revealed the secret.",
+        "dominant_emotion": "Engineering reverence as asymmetric chitin ratchets morph against steel involutes and 1957 observation resolves into 2013 proof.",
+        "intensity_0_to_100": 78,
+        "viewer_knows": "Asymmetric one-way teeth with filleted roots resist shear; gears were described in 1957 but synchronized function was proven in 2013.",
+        "viewer_must_not_know_yet": "Which hidden animal mechanism should be opened next as the bug cocks its legs to jump again.",
+        "visual_route": "PHYSICAL_ANALOGY"
+      },
+      {
+        "beat_id": "B8_CTA_LOOP",
+        "t0": 75.4667,
+        "t1": 86.66666666666667,
+        "anchor_line": "Every tiny bug hides a machine. Next time one jumps, look closer. Which animal's mechanism should we open next? And wait \u2014 this same bug is about to jump again...",
+        "dominant_emotion": "Warm macro curiosity and anticipation as the canopy plunges back into the exact Frame-0 amber gear glint.",
+        "intensity_0_to_100": 64,
+        "viewer_knows": "Everyday insects hide precision mechanisms worth inspecting closely.",
+        "viewer_must_not_know_yet": "Nothing withheld \u2014 loop returns seamlessly into B1.",
+        "visual_route": "LITERAL_SPECIMEN"
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "Curved 10\u201312-tooth trochanter gear strips hidden behind the opaque hind femora during normal crouch",
+        "hide_shot_id": "S03",
+        "hide_method": "opaque_exterior_before_cutaway",
+        "reveal_shot_id": "S07",
+        "reveal_method": "sagittal_or_xray_section"
+      },
+      {
+        "hidden_element": "Gearless smooth adult coxa concealed inside the final-instar nymphal exuvia",
+        "hide_shot_id": "S15",
+        "hide_method": "opaque_exuvia_before_moult_split",
+        "reveal_shot_id": "S17",
+        "reveal_method": "moult_cutaway_to_smooth_adult_coxa"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "Amber #F7C35F raking glint rolling across asymmetric chitin gear teeth above cyan arthrodial membrane",
+        "planted_shot_id": "S01",
+        "callback_shot_id": "S28",
+        "meaning_shift": "Opens as an impossible 'watch inside a bug' glint; returns at the loop seam as a temporary nymphal tool that evolution itself discards."
+      },
+      {
+        "motif_name": "Twin bilateral hind-leg arcs (amber nymph gears vs cyan adult friction)",
+        "planted_shot_id": "S04",
+        "callback_shot_id": "S21",
+        "meaning_shift": "Starts as an unsynchronized red corkscrew failure; resolves as a gearless 5.5 m/s adult arc outjumping the geared 3.9 m/s nymph."
+      }
+    ]
+  },
+  "production_design": {
+    "color_script": {
+      "base_hex": [
+        "#0D121A",
+        "#141D2B",
+        "#D98A32",
+        "#3AD4BE",
+        "#EEF3FA"
+      ],
+      "reserved_accent_hex": "#E86452",
+      "accent_meaning": "Limit Coral #E86452 is reserved strictly for failure/loss states: out-of-sync yaw spin, broken unrepairable adult tooth, and the 'GEARS: OFF' moult climax.",
+      "motif_hex": "#F7C35F",
+      "act_progression": "Act 1 obsidian + chitin amber #D98A32 glints -> Act 2 humid canopy olive with #F7C35F 1 m ballistic gold -> Act 3 cyan/amber 30 \u00b5s mesh -> Act 4 slate lab re-enactment -> Act 5 amber draining to cold slate monochrome + #E86452 'GEARS: OFF' -> Act 6 cyan adult friction vs amber nymph -> Act 7 sepia 1957 resolving into cyan 2013 micro-CT -> Act 8 warm amber loop return."
+    },
+    "bruce_block_visual_arc": {
+      "space_progression": "Extreme 400 \u00b5m macro intimacy -> deep 1 m canopy ballistic space -> locked orthographic gear mesh -> clinical lab bench -> cavernous final-moult tooth-shedding bullet-time -> split compare vault -> mahogany-to-synchrotron tunnel -> Frame-0 macro intimacy.",
+      "line_motif_progression": "Curved conjugate gear arcs -> dotted parabolas and red corkscrew spirals -> straight 30 \u00b5s lock lines -> vertical tendon pull vector -> radial falling tooth trajectories -> vertical split bar chart -> involute curves -> loop arc.",
+      "shape_silhouette_code": "Stocky compact Issus nymph with sail-like hind femora contrasted against sharp asymmetric 80->30 \u00b5m ratchet teeth and smooth adult coxal domes.",
+      "tone_contrast_progression": "6:1 raking macro chiaroscuro -> 3:1 dappled humid canopy -> 5:1 clinical re-enactment -> 14:1 slate/coral monochrome climax at final moult -> 4:1 warm amber loop affinity.",
+      "climax_beat_id": "B5_TWIST",
+      "climax_visual_contrast_0_to_100": 95,
+      "resolution_visual_affinity_0_to_100": 82
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "TROCHANTER_MICRON_STAGE",
+      "world_unit_scale": "1.0 world unit = 1.0 meter in optical staging (specimen geometry authored at real micrometers: 400 \u00b5m gear strip, 9 \u00b5m tooth thickness, 200 \u00b5m pitch radius)",
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Hind-leg extension and forward jump travel progress screen-left to screen-right (+X); camera stays strictly on +Z side of the X-axis line of action.",
+      "key_light_source_and_direction": "Warm 4300K raking macro key from upper-right (+0.52, +0.68, +0.50) producing amber #D98A32/#F7C35F tooth-tip glints, with #3AD4BE cyan back-rim from (-0.6, +0.3, -0.7).",
+      "scale_reference_object": "350\u2013400 \u00b5m curved trochanter gear strip beside etched 100 \u00b5m platinum micron bar"
+    },
+    {
+      "scene_id": "DEW_NETTLE_CANOPY",
+      "world_unit_scale": "1.0 world unit = 1.0 meter (3.2 mm nymph on 60 mm nettle leaf, 2 mm dew droplets)",
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Hind-leg extension and forward jump travel progress screen-left to screen-right (+X); camera stays strictly on +Z side of the X-axis line of action.",
+      "key_light_source_and_direction": "Warm 4300K raking macro key from upper-right (+0.52, +0.68, +0.50) producing amber #D98A32/#F7C35F tooth-tip glints, with #3AD4BE cyan back-rim from (-0.6, +0.3, -0.7).",
+      "scale_reference_object": "5 mm gold-etched metric ruler resting on nettle leaf vein beside 3.2 mm nymph"
+    },
+    {
+      "scene_id": "BALLISTIC_SCHLIEREN_BAY",
+      "world_unit_scale": "1.0 world unit = 1.0 meter (1.0 m jump arc, 10 cm fiducial posts)",
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Hind-leg extension and forward jump travel progress screen-left to screen-right (+X); camera stays strictly on +Z side of the X-axis line of action.",
+      "key_light_source_and_direction": "Warm 4300K raking macro key from upper-right (+0.52, +0.68, +0.50) producing amber #D98A32/#F7C35F tooth-tip glints, with #3AD4BE cyan back-rim from (-0.6, +0.3, -0.7).",
+      "scale_reference_object": "1.0 m dual amber/cyan metric rail with 10 cm gold fiducial markers"
+    },
+    {
+      "scene_id": "TENDON_REENACTMENT_BENCH",
+      "world_unit_scale": "1.0 world unit = 1.0 meter (3.2 mm specimen on 12 mm cork stage)",
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Hind-leg extension and forward jump travel progress screen-left to screen-right (+X); camera stays strictly on +Z side of the X-axis line of action.",
+      "key_light_source_and_direction": "Warm 4300K raking macro key from upper-right (+0.52, +0.68, +0.50) producing amber #D98A32/#F7C35F tooth-tip glints, with #3AD4BE cyan back-rim from (-0.6, +0.3, -0.7).",
+      "scale_reference_object": "Tungsten micro-forceps tip (50 \u00b5m) and millimeter-etched wax specimen dish"
+    },
+    {
+      "scene_id": "FINAL_MOULT_CATHEDRAL",
+      "world_unit_scale": "1.0 world unit = 1.0 meter (5 mm emerging adult, 9 \u00b5m detached teeth)",
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Hind-leg extension and forward jump travel progress screen-left to screen-right (+X); camera stays strictly on +Z side of the X-axis line of action.",
+      "key_light_source_and_direction": "Warm 4300K raking macro key from upper-right (+0.52, +0.68, +0.50) producing amber #D98A32/#F7C35F tooth-tip glints, with #3AD4BE cyan back-rim from (-0.6, +0.3, -0.7).",
+      "scale_reference_object": "Discarded nymphal exuvia husk and 100 \u00b5m micron reference ticks"
+    },
+    {
+      "scene_id": "ADULT_COXA_FRICTION_STAGE",
+      "world_unit_scale": "1.0 world unit = 1.0 meter (adult coxa width ~600 \u00b5m)",
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Hind-leg extension and forward jump travel progress screen-left to screen-right (+X); camera stays strictly on +Z side of the X-axis line of action.",
+      "key_light_source_and_direction": "Warm 4300K raking macro key from upper-right (+0.52, +0.68, +0.50) producing amber #D98A32/#F7C35F tooth-tip glints, with #3AD4BE cyan back-rim from (-0.6, +0.3, -0.7).",
+      "scale_reference_object": "50 \u00b5m coxal protrusion micro-ridge scale"
+    },
+    {
+      "scene_id": "INSTAR_REGENERATION_VAULT",
+      "world_unit_scale": "1.0 world unit = 1.0 meter (3.2 mm nymph vs 5.8 mm adult)",
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Hind-leg extension and forward jump travel progress screen-left to screen-right (+X); camera stays strictly on +Z side of the X-axis line of action.",
+      "key_light_source_and_direction": "Warm 4300K raking macro key from upper-right (+0.52, +0.68, +0.50) producing amber #D98A32/#F7C35F tooth-tip glints, with #3AD4BE cyan back-rim from (-0.6, +0.3, -0.7).",
+      "scale_reference_object": "Six sequential moults increasing 1.9 mm -> 5.8 mm beside mm ruler"
+    },
+    {
+      "scene_id": "CHITIN_STEEL_MORPH_ATELIER",
+      "world_unit_scale": "1.0 world unit = 1.0 meter (400 \u00b5m chitin strip morphing into 4 mm horological steel gear at matched screen scale)",
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Hind-leg extension and forward jump travel progress screen-left to screen-right (+X); camera stays strictly on +Z side of the X-axis line of action.",
+      "key_light_source_and_direction": "Warm 4300K raking macro key from upper-right (+0.52, +0.68, +0.50) producing amber #D98A32/#F7C35F tooth-tip glints, with #3AD4BE cyan back-rim from (-0.6, +0.3, -0.7).",
+      "scale_reference_object": "10:1 matched-scale steel involute reference bar and 9 \u00b5m tooth-thickness caliper"
+    },
+    {
+      "scene_id": "ARCHIVE_TO_MICROCT_TUNNEL",
+      "world_unit_scale": "1.0 world unit = 1.0 meter (12 cm archival plate, 40 mm micro-CT specimen holder)",
+      "line_of_action_xz": [
+        -2.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Hind-leg extension and forward jump travel progress screen-left to screen-right (+X); camera stays strictly on +Z side of the X-axis line of action.",
+      "key_light_source_and_direction": "Warm 4300K raking macro key from upper-right (+0.52, +0.68, +0.50) producing amber #D98A32/#F7C35F tooth-tip glints, with #3AD4BE cyan back-rim from (-0.6, +0.3, -0.7).",
+      "scale_reference_object": "1957 brass monocular microscope barrel and 2013 10 mm micro-CT carbon specimen pin"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B1_HOOK",
+      "scene_id": "TROCHANTER_MICRON_STAGE",
+      "t0": 0.0,
+      "t1": 2.4,
+      "dramatic_purpose": "Advance B1_HOOK: interlocking 10\u201312 asymmetric filleted chitin teeth catching #f7c35f rim glint while narration states 'This bug has real mechanical gears in its legs'.",
+      "subject_id": "meshing_trochanter_gears",
+      "subject_width_m": 0.0011,
+      "shot_size": "MACRO",
+      "camera_angle": "profile_macro",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0002,
+        0.00025,
+        0.0026
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 100,
+      "dof_mode": "shallow",
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": false,
+      "reason": "MACRO at 100mm isolates meshing trochanter gears with shallow depth of field so the viewer reads interlocking 10\u201312 asymmetric filleted chitin teeth catching #f7c35f rim glint within 1.2s.",
+      "start_frame_desc": "Out-of-focus sclerotized femur bristle rim frames the left edge; meshing trochanter gears sits at eye-trace (0.50, 0.46) before camera settles.",
+      "end_frame_desc": "Camera resolves onto interlocking 10\u201312 asymmetric filleted chitin teeth catching #f7c35f rim glint, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Out-of-focus sclerotized femur bristle rim",
+        "mg": "Interlocking 10\u201312 asymmetric filleted chitin teeth catching #F7C35F rim glint",
+        "bg": "Obsidian inner-joint recess with cyan arthrodial membrane glow"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected calling macro CGI 'real lab footage'; every mechanism close-up carries a corner 'illustration' or '3D re-enactment' honesty label."
+    },
+    {
+      "id": "S02",
+      "beat_id": "B1_HOOK",
+      "scene_id": "TROCHANTER_MICRON_STAGE",
+      "t0": 2.4,
+      "t1": 6.2333,
+      "dramatic_purpose": "Advance B1_HOOK: both 1:1 curved gear strips rolling across pitch contact point while narration states 'This bug has real mechanical gears in its legs'.",
+      "subject_id": "meshing_trochanter_gears",
+      "subject_width_m": 0.0018,
+      "shot_size": "ECU",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.0012,
+        0.0005,
+        0.0034
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "medium",
+      "move": "orbit_arc",
+      "motivation": "REVEAL",
+      "ease": "easeInOutCubic",
+      "held_stillness_beat": false,
+      "reason": "ECU at 85mm isolates meshing trochanter gears with medium depth of field so the viewer reads both 1:1 curved gear strips rolling across pitch contact point within 1.2s.",
+      "start_frame_desc": "Near left trochanter condylar ridge frames the left edge; meshing trochanter gears sits at eye-trace (0.46, 0.43) before camera settles.",
+      "end_frame_desc": "Camera resolves onto both 1:1 curved gear strips rolling across pitch contact point, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Near left trochanter condylar ridge",
+        "mg": "Both 1:1 curved gear strips rolling across pitch contact point",
+        "bg": "Dark cuticle interior and out-of-focus leaf-green bokeh through joint gap"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "audio_j_cut",
+      "murch_cut_driver": "story_advance",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S03",
+      "beat_id": "B2_SCALE_GUESS",
+      "scene_id": "DEW_NETTLE_CANOPY",
+      "t0": 6.2333,
+      "t1": 9.6,
+      "dramatic_purpose": "Advance B2_SCALE_GUESS: crouched 3.2 mm brown-olive issus nymph with cocked hind femora while narration states 'It's five millimeters long \u2014 yet jumps a full meter! Without these gears, why can't it jump straight? Guess in the comments'.",
+      "subject_id": "issus_nymph_on_leaf",
+      "subject_width_m": 0.005,
+      "shot_size": "ECU",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.004,
+        0.0025,
+        0.016
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 65,
+      "dof_mode": "shallow",
+      "move": "truck_lateral",
+      "motivation": "APPROACH",
+      "ease": "easeInOutCubic",
+      "held_stillness_beat": false,
+      "reason": "ECU at 65mm isolates issus nymph on leaf with shallow depth of field so the viewer reads crouched 3.2 mm brown-olive issus nymph within 1.2s.",
+      "start_frame_desc": "Blurred nettle leaf serration and dew droplet frames the left edge; issus nymph on leaf sits at eye-trace (0.54, 0.43) before camera settles.",
+      "end_frame_desc": "Camera resolves onto crouched 3.2 mm brown-olive issus nymph with cocked hind femora, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Blurred nettle leaf serration and dew droplet",
+        "mg": "Crouched 3.2 mm brown-olive Issus nymph with cocked hind femora",
+        "bg": "Humid dappled understory foliage and 5 mm brass scale tick"
+      },
+      "eye_trace_start_xy": [
+        0.54,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S04",
+      "beat_id": "B2_SCALE_GUESS",
+      "scene_id": "BALLISTIC_SCHLIEREN_BAY",
+      "t0": 9.6,
+      "t1": 13.5,
+      "dramatic_purpose": "Advance B2_SCALE_GUESS: nymph body tracing dotted 1 m gold parabola vs red unsynchronized yaw-spin spiral while narration states 'It's five millimeters long \u2014 yet jumps a full meter! Without these gears, why can't it jump straight? Guess in the comments'.",
+      "subject_id": "ballistic_nymph_and_yaw",
+      "subject_width_m": 0.22,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.06,
+        0.08,
+        0.74
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "deep",
+      "move": "crane_arc",
+      "motivation": "FOLLOW",
+      "ease": "easeInOutCubic",
+      "held_stillness_beat": false,
+      "reason": "WS at 40mm isolates ballistic nymph and yaw with deep depth of field so the viewer reads nymph body tracing dotted 1 m gold parabola vs red unsynchronized yaw-spin spiral within 1.2s.",
+      "start_frame_desc": "Launch leaf tip at lower-left with 5 mm gold ruler frames the left edge; ballistic nymph and yaw sits at eye-trace (0.46, 0.49) before camera settles.",
+      "end_frame_desc": "Camera resolves onto nymph body tracing dotted 1 m gold parabola vs red unsynchronized yaw-spin spiral, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Launch leaf tip at lower-left with 5 mm gold ruler",
+        "mg": "Nymph body tracing dotted 1 m gold parabola vs red unsynchronized yaw-spin spiral",
+        "bg": "Slate ballistic volume with 10 cm metric fiducial posts"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.49
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S05",
+      "beat_id": "B3_MECHANISM",
+      "scene_id": "DEW_NETTLE_CANOPY",
+      "t0": 13.5,
+      "t1": 16.4667,
+      "dramatic_purpose": "Advance B3_MECHANISM: nymph compressing pleural arch on veined nettle leaf before takeoff while narration states 'So nature built curved gear strips on its joints: ten to twelve interlocking teeth, syncing both legs within thirty microseconds!'.",
+      "subject_id": "issus_nymph_on_leaf",
+      "subject_width_m": 0.014,
+      "shot_size": "MCU",
+      "camera_angle": "high_angle",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.006,
+        0.011,
+        0.038
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 55,
+      "dof_mode": "medium",
+      "move": "push_in",
+      "motivation": "WITHDRAW",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": false,
+      "reason": "MCU at 55mm isolates issus nymph on leaf with medium depth of field so the viewer reads nymph compressing pleural arch on veined nettle leaf before takeoff within 1.2s.",
+      "start_frame_desc": "Foreground trichome hairs crossing frame edge frames the left edge; issus nymph on leaf sits at eye-trace (0.54, 0.43) before camera settles.",
+      "end_frame_desc": "Camera resolves onto nymph compressing pleural arch on veined nettle leaf before takeoff, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Foreground trichome hairs crossing frame edge",
+        "mg": "Nymph compressing pleural arch on veined nettle leaf before takeoff",
+        "bg": "One-meter golden trajectory arc ascending through canopy bokeh"
+      },
+      "eye_trace_start_xy": [
+        0.54,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "story_advance",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S06",
+      "beat_id": "B3_MECHANISM",
+      "scene_id": "BALLISTIC_SCHLIEREN_BAY",
+      "t0": 16.4667,
+      "t1": 19.3333,
+      "dramatic_purpose": "Advance B3_MECHANISM: counterfactual out-of-sync nymph corkscrewing around body axis with #e86452 spin arrow while narration states 'So nature built curved gear strips on its joints: ten to twelve interlocking teeth, syncing both legs within thirty microseconds!'.",
+      "subject_id": "yaw_spin_nymph",
+      "subject_width_m": 0.06,
+      "shot_size": "MWS",
+      "camera_angle": "top_down",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.04,
+        0.1,
+        0.19
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "ORIENT",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": true,
+      "reason": "MWS at 50mm isolates yaw spin nymph with medium depth of field so the viewer reads counterfactual out-of-sync nymph corkscrewing around body axis within 1.2s.",
+      "start_frame_desc": "Dotted desired straight-arc guide line frames the left edge; yaw spin nymph sits at eye-trace (0.46, 0.43) before camera settles.",
+      "end_frame_desc": "Camera resolves onto counterfactual out-of-sync nymph corkscrewing around body axis with #e86452 spin arrow, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Dotted desired straight-arc guide line",
+        "mg": "Counterfactual out-of-sync nymph corkscrewing around body axis with #E86452 spin arrow",
+        "bg": "Faint schlieren air wake ribbons in obsidian void"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "audio_j_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S07",
+      "beat_id": "B3_MECHANISM",
+      "scene_id": "TROCHANTER_MICRON_STAGE",
+      "t0": 19.3333,
+      "t1": 21.1,
+      "dramatic_purpose": "Advance B3_MECHANISM: 80-to-30 \u00b5m tapered tooth and anti-shear root fillet in raking amber key while narration states 'So nature built curved gear strips on its joints: ten to twelve interlocking teeth, syncing both legs within thirty microseconds!'.",
+      "subject_id": "single_tooth_fillet",
+      "subject_width_m": 0.00045,
+      "shot_size": "MACRO",
+      "camera_angle": "dutch_macro",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0004,
+        0.0006,
+        0.0013
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 100,
+      "dof_mode": "deep",
+      "move": "probe_macro_glide",
+      "motivation": "ORIENT",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": false,
+      "reason": "MACRO at 100mm isolates single tooth fillet with deep depth of field so the viewer reads 80-to-30 \u00b5m tapered tooth and anti-shear root fillet in raking amber key within 1.2s.",
+      "start_frame_desc": "Translucent exocuticle flake edge frames the left edge; single tooth fillet sits at eye-trace (0.54, 0.49) before camera settles.",
+      "end_frame_desc": "Camera resolves onto 80-to-30 \u00b5m tapered tooth and anti-shear root fillet in raking amber key, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Translucent exocuticle flake edge",
+        "mg": "80-to-30 \u00b5m tapered tooth and anti-shear root fillet in raking amber key",
+        "bg": "Scale-etched micron reference grid etched into cuticle"
+      },
+      "eye_trace_start_xy": [
+        0.54,
+        0.49
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S08",
+      "beat_id": "B3_MECHANISM",
+      "scene_id": "TROCHANTER_MICRON_STAGE",
+      "t0": 21.1,
+      "t1": 23.7667,
+      "dramatic_purpose": "Advance B3_MECHANISM: interlocking 10\u201312 asymmetric filleted chitin teeth catching #f7c35f rim glint while narration states 'So nature built curved gear strips on its joints: ten to twelve interlocking teeth, syncing both legs within thirty microseconds!'.",
+      "subject_id": "meshing_trochanter_gears",
+      "subject_width_m": 0.0011,
+      "shot_size": "MACRO",
+      "camera_angle": "profile_macro",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0002,
+        0.00025,
+        0.0026
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 105,
+      "dof_mode": "shallow",
+      "move": "orbit_arc",
+      "motivation": "APPROACH",
+      "ease": "easeInOutCubic",
+      "held_stillness_beat": false,
+      "reason": "MACRO at 105mm isolates meshing trochanter gears with shallow depth of field so the viewer reads interlocking 10\u201312 asymmetric filleted chitin teeth catching #f7c35f rim glint within 1.2s.",
+      "start_frame_desc": "Out-of-focus sclerotized femur bristle rim frames the left edge; meshing trochanter gears sits at eye-trace (0.46, 0.43) before camera settles.",
+      "end_frame_desc": "Camera resolves onto interlocking 10\u201312 asymmetric filleted chitin teeth catching #f7c35f rim glint, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Out-of-focus sclerotized femur bristle rim",
+        "mg": "Interlocking 10\u201312 asymmetric filleted chitin teeth catching #F7C35F rim glint",
+        "bg": "Obsidian inner-joint recess with cyan arthrodial membrane glow"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "story_advance",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S09",
+      "beat_id": "B3_MECHANISM",
+      "scene_id": "TROCHANTER_MICRON_STAGE",
+      "t0": 23.7667,
+      "t1": 26.4,
+      "dramatic_purpose": "Advance B3_MECHANISM: both 1:1 curved gear strips rolling across pitch contact point while narration states 'So nature built curved gear strips on its joints: ten to twelve interlocking teeth, syncing both legs within thirty microseconds!'.",
+      "subject_id": "meshing_trochanter_gears",
+      "subject_width_m": 0.0018,
+      "shot_size": "ECU",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.0012,
+        0.0005,
+        0.0034
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 90,
+      "dof_mode": "medium",
+      "move": "probe_macro_glide",
+      "motivation": "REVEAL",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": false,
+      "reason": "ECU at 90mm isolates meshing trochanter gears with medium depth of field so the viewer reads both 1:1 curved gear strips rolling across pitch contact point within 1.2s.",
+      "start_frame_desc": "Near left trochanter condylar ridge frames the left edge; meshing trochanter gears sits at eye-trace (0.54, 0.43) before camera settles.",
+      "end_frame_desc": "Camera resolves onto both 1:1 curved gear strips rolling across pitch contact point, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Near left trochanter condylar ridge",
+        "mg": "Both 1:1 curved gear strips rolling across pitch contact point",
+        "bg": "Dark cuticle interior and out-of-focus leaf-green bokeh through joint gap"
+      },
+      "eye_trace_start_xy": [
+        0.54,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S10",
+      "beat_id": "B4_DEAD_PROOF",
+      "scene_id": "TENDON_REENACTMENT_BENCH",
+      "t0": 26.4,
+      "t1": 29.0667,
+      "dramatic_purpose": "Advance B4_DEAD_PROOF: single hind-leg tendon pulled on anesthetized-dead specimen re-enactment while narration states 'Scientists pulled one tendon on a dead nymph \u2014 both legs fired, and it jumped! Pure mechanics'.",
+      "subject_id": "dead_nymph_tendon_rig",
+      "subject_width_m": 0.008,
+      "shot_size": "ECU",
+      "camera_angle": "profile_macro",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.005,
+        0.002,
+        0.024
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 75,
+      "dof_mode": "medium",
+      "move": "truck_lateral",
+      "motivation": "FOLLOW",
+      "ease": "easeInOutCubic",
+      "held_stillness_beat": false,
+      "reason": "ECU at 75mm isolates dead nymph tendon rig with medium depth of field so the viewer reads single hind-leg tendon pulled on anesthetized-dead specimen re-enactment within 1.2s.",
+      "start_frame_desc": "Blunt micro-forceps jaw entering from upper-left frames the left edge; dead nymph tendon rig sits at eye-trace (0.46, 0.49) before camera settles.",
+      "end_frame_desc": "Camera resolves onto single hind-leg tendon pulled on anesthetized-dead specimen re-enactment, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Blunt micro-forceps jaw entering from upper-left",
+        "mg": "Single hind-leg tendon pulled on anesthetized-dead specimen re-enactment",
+        "bg": "Dark slate optical bench with Burrows & Sutton 2013 honesty tag"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.49
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "audio_j_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected calling macro CGI 'real lab footage'; every mechanism close-up carries a corner 'illustration' or '3D re-enactment' honesty label."
+    },
+    {
+      "id": "S11",
+      "beat_id": "B4_DEAD_PROOF",
+      "scene_id": "TENDON_REENACTMENT_BENCH",
+      "t0": 29.0667,
+      "t1": 31.7333,
+      "dramatic_purpose": "Advance B4_DEAD_PROOF: both hind femora snapping outward simultaneously with zero nerve input while narration states 'Scientists pulled one tendon on a dead nymph \u2014 both legs fired, and it jumped! Pure mechanics'.",
+      "subject_id": "dead_nymph_tendon_rig",
+      "subject_width_m": 0.012,
+      "shot_size": "CU",
+      "camera_angle": "top_down",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0,
+        0.022,
+        0.018
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 90,
+      "dof_mode": "shallow",
+      "move": "push_in",
+      "motivation": "ORIENT",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": false,
+      "reason": "CU at 90mm isolates dead nymph tendon rig with shallow depth of field so the viewer reads both hind femora snapping outward simultaneously within 1.2s.",
+      "start_frame_desc": "Forceps shaft crossing top edge frames the left edge; dead nymph tendon rig sits at eye-trace (0.54, 0.43) before camera settles.",
+      "end_frame_desc": "Camera resolves onto both hind femora snapping outward simultaneously with zero nerve input, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Forceps shaft crossing top edge",
+        "mg": "Both hind femora snapping outward simultaneously with zero nerve input",
+        "bg": "Cork-and-wax specimen stage grain"
+      },
+      "eye_trace_start_xy": [
+        0.54,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "story_advance",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S12",
+      "beat_id": "B4_DEAD_PROOF",
+      "scene_id": "TENDON_REENACTMENT_BENCH",
+      "t0": 31.7333,
+      "t1": 33.6,
+      "dramatic_purpose": "Advance B4_DEAD_PROOF: single hind-leg tendon pulled on anesthetized-dead specimen re-enactment while narration states 'Scientists pulled one tendon on a dead nymph \u2014 both legs fired, and it jumped! Pure mechanics'.",
+      "subject_id": "dead_nymph_tendon_rig",
+      "subject_width_m": 0.008,
+      "shot_size": "ECU",
+      "camera_angle": "profile_macro",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.005,
+        0.002,
+        0.024
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "medium",
+      "move": "tilt",
+      "motivation": "FOLLOW",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": false,
+      "reason": "ECU at 50mm isolates dead nymph tendon rig with medium depth of field so the viewer reads single hind-leg tendon pulled on anesthetized-dead specimen re-enactment within 1.2s.",
+      "start_frame_desc": "Blunt micro-forceps jaw entering from upper-left frames the left edge; dead nymph tendon rig sits at eye-trace (0.46, 0.43) before camera settles.",
+      "end_frame_desc": "Camera resolves onto single hind-leg tendon pulled on anesthetized-dead specimen re-enactment, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Blunt micro-forceps jaw entering from upper-left",
+        "mg": "Single hind-leg tendon pulled on anesthetized-dead specimen re-enactment",
+        "bg": "Dark slate optical bench with Burrows & Sutton 2013 honesty tag"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S13",
+      "beat_id": "B4_DEAD_PROOF",
+      "scene_id": "BALLISTIC_SCHLIEREN_BAY",
+      "t0": 33.6,
+      "t1": 36.2333,
+      "dramatic_purpose": "Advance B4_DEAD_PROOF: side-by-side 3.9 m/s nymph arc (amber) vs 5.5 m/s adult arc (cyan) with 1.1 m apex while narration states 'Scientists pulled one tendon on a dead nymph \u2014 both legs fired, and it jumped! Pure mechanics'.",
+      "subject_id": "adult_vs_nymph_speed",
+      "subject_width_m": 0.18,
+      "shot_size": "WS",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.05,
+        0.03,
+        0.52
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.04,
+        0.0
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "deep",
+      "move": "pull_out",
+      "motivation": "RELATE",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": false,
+      "reason": "WS at 40mm isolates adult vs nymph speed with deep depth of field so the viewer reads side-by-side 3.9 m/s nymph arc (amber) vs 5.5 m/s adult arc (cyan) within 1.2s.",
+      "start_frame_desc": "Dual launch leaves at frame base frames the left edge; adult vs nymph speed sits at eye-trace (0.54, 0.49) before camera settles.",
+      "end_frame_desc": "Camera resolves onto side-by-side 3.9 m/s nymph arc (amber) vs 5.5 m/s adult arc (cyan) with 1.1 m apex, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Dual launch leaves at frame base",
+        "mg": "Side-by-side 3.9 m/s nymph arc (amber) vs 5.5 m/s adult arc (cyan) with 1.1 m apex",
+        "bg": "Monumental depth-occluded metric ticks at 0.5 m and 1.0 m"
+      },
+      "eye_trace_start_xy": [
+        0.54,
+        0.49
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S14",
+      "beat_id": "B4_DEAD_PROOF",
+      "scene_id": "BALLISTIC_SCHLIEREN_BAY",
+      "t0": 36.2333,
+      "t1": 38.8667,
+      "dramatic_purpose": "Advance B4_DEAD_PROOF: nymph body tracing dotted 1 m gold parabola vs red unsynchronized yaw-spin spiral while narration states 'Scientists pulled one tendon on a dead nymph \u2014 both legs fired, and it jumped! Pure mechanics'.",
+      "subject_id": "ballistic_nymph_and_yaw",
+      "subject_width_m": 0.22,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.06,
+        0.08,
+        0.74
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "lens_mm_equiv": 55,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "ORIENT",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": true,
+      "reason": "WS at 55mm isolates ballistic nymph and yaw with deep depth of field so the viewer reads nymph body tracing dotted 1 m gold parabola vs red unsynchronized yaw-spin spiral within 1.2s.",
+      "start_frame_desc": "Launch leaf tip at lower-left with 5 mm gold ruler frames the left edge; ballistic nymph and yaw sits at eye-trace (0.46, 0.43) before camera settles.",
+      "end_frame_desc": "Camera resolves onto nymph body tracing dotted 1 m gold parabola vs red unsynchronized yaw-spin spiral, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Launch leaf tip at lower-left with 5 mm gold ruler",
+        "mg": "Nymph body tracing dotted 1 m gold parabola vs red unsynchronized yaw-spin spiral",
+        "bg": "Slate ballistic volume with 10 cm metric fiducial posts"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "audio_j_cut",
+      "murch_cut_driver": "story_advance",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S15",
+      "beat_id": "B5_TWIST",
+      "scene_id": "FINAL_MOULT_CATHEDRAL",
+      "t0": 38.8667,
+      "t1": 42.0333,
+      "dramatic_purpose": "Advance B5_TWIST: late-instar nymph swelling into adult inside final moult stage while narration states 'But here's the twist: when this insect grows up'.",
+      "subject_id": "moulting_issus_final_instar",
+      "subject_width_m": 0.009,
+      "shot_size": "CU",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.004,
+        0.002,
+        0.026
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 65,
+      "dof_mode": "medium",
+      "move": "dolly_zoom",
+      "motivation": "EXPRESSIVE",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": false,
+      "reason": "CU at 65mm isolates moulting issus final instar with medium depth of field so the viewer reads late-instar nymph swelling into adult inside final moult stage within 1.2s.",
+      "start_frame_desc": "Split translucent old nymphal cuticle husk frames the left edge; moulting issus final instar sits at eye-trace (0.54, 0.43) before camera settles.",
+      "end_frame_desc": "Camera resolves onto late-instar nymph swelling into adult inside final moult stage, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Split translucent old nymphal cuticle husk",
+        "mg": "Late-instar nymph swelling into adult inside final moult stage",
+        "bg": "Amber cathedral glow draining into cold slate monochrome toward vacuum"
+      },
+      "eye_trace_start_xy": [
+        0.54,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S16",
+      "beat_id": "B5_TWIST",
+      "scene_id": "FINAL_MOULT_CATHEDRAL",
+      "t0": 42.0333,
+      "t1": 44.2333,
+      "dramatic_purpose": "Advance B5_TWIST: individual 9 \u00b5m-thick chitin teeth detaching and tumbling in 240 hz bullet-time while narration states 'But here's the twist: when this insect grows up'.",
+      "subject_id": "detaching_gear_teeth",
+      "subject_width_m": 0.004,
+      "shot_size": "ECU",
+      "camera_angle": "dutch_macro",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.003,
+        0.004,
+        0.012
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "ORIENT",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": true,
+      "reason": "ECU at 85mm isolates detaching gear teeth with shallow depth of field so the viewer reads individual 9 \u00b5m-thick chitin teeth detaching and tumbling in 240 hz bullet-time within 1.2s.",
+      "start_frame_desc": "Old gear strip edge peeling from coxa frames the left edge; detaching gear teeth sits at eye-trace (0.46, 0.49) before camera settles.",
+      "end_frame_desc": "Camera resolves onto individual 9 \u00b5m-thick chitin teeth detaching and tumbling in 240 hz bullet-time, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Old gear strip edge peeling from coxa",
+        "mg": "Individual 9 \u00b5m-thick chitin teeth detaching and tumbling in 240 Hz bullet-time",
+        "bg": "High-contrast #E86452 'GEARS: OFF' depth-occluded stamp plane"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.49
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected calling macro CGI 'real lab footage'; every mechanism close-up carries a corner 'illustration' or '3D re-enactment' honesty label."
+    },
+    {
+      "id": "S17",
+      "beat_id": "B5_TWIST",
+      "scene_id": "ADULT_COXA_FRICTION_STAGE",
+      "t0": 44.2333,
+      "t1": 47.8667,
+      "dramatic_purpose": "Advance B5_TWIST: smooth gearless adult trochanters meeting at coxal protrusions while narration states 'But here's the twist: when this insect grows up'.",
+      "subject_id": "adult_smooth_coxae",
+      "subject_width_m": 0.003,
+      "shot_size": "MACRO",
+      "camera_angle": "profile_macro",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.001,
+        0.001,
+        0.008
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 100,
+      "dof_mode": "medium",
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": false,
+      "reason": "MACRO at 100mm isolates adult smooth coxae with medium depth of field so the viewer reads smooth gearless adult trochanters meeting at coxal protrusions within 1.2s.",
+      "start_frame_desc": "Adult femoral base seta frames the left edge; adult smooth coxae sits at eye-trace (0.54, 0.43) before camera settles.",
+      "end_frame_desc": "Camera resolves onto smooth gearless adult trochanters meeting at coxal protrusions, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Adult femoral base seta",
+        "mg": "Smooth gearless adult trochanters meeting at coxal protrusions",
+        "bg": "Dark adult sclerotized thorax with #3AD4BE friction-contact highlight"
+      },
+      "eye_trace_start_xy": [
+        0.54,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "story_advance",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S18",
+      "beat_id": "B6_HYPOTHESIS",
+      "scene_id": "INSTAR_REGENERATION_VAULT",
+      "t0": 47.8667,
+      "t1": 51.4667,
+      "dramatic_purpose": "Advance B6_HYPOTHESIS: left geared nymph repairing a coral chipped tooth vs right smooth gearless adult while narration states 'One leading hypothesis: a nymph replaces a broken tooth at its next moult \u2014 five or six times'.",
+      "subject_id": "nymph_vs_adult_split",
+      "subject_width_m": 0.014,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0,
+        0.002,
+        0.042
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 65,
+      "dof_mode": "deep",
+      "move": "truck_lateral",
+      "motivation": "RELATE",
+      "ease": "easeInOutCubic",
+      "held_stillness_beat": false,
+      "reason": "MCU at 65mm isolates nymph vs adult split with deep depth of field so the viewer reads left geared nymph repairing a coral chipped tooth vs right smooth gearless adult within 1.2s.",
+      "start_frame_desc": "Vertical cyan/amber split seam light frames the left edge; nymph vs adult split sits at eye-trace (0.46, 0.43) before camera settles.",
+      "end_frame_desc": "Camera resolves onto left geared nymph repairing a coral chipped tooth vs right smooth gearless adult, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Vertical cyan/amber split seam light",
+        "mg": "Left geared nymph repairing a coral chipped tooth vs right smooth gearless adult",
+        "bg": "Five-to-six instar exuviae silhouettes receding in depth"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "audio_j_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S19",
+      "beat_id": "B6_HYPOTHESIS",
+      "scene_id": "INSTAR_REGENERATION_VAULT",
+      "t0": 51.4667,
+      "t1": 55.0667,
+      "dramatic_purpose": "Advance B6_HYPOTHESIS: regenerated intact 12-tooth strip emerging at next moult beside 'hypothesis' label while narration states 'One leading hypothesis: a nymph replaces a broken tooth at its next moult \u2014 five or six times'.",
+      "subject_id": "moult_tooth_repair",
+      "subject_width_m": 0.005,
+      "shot_size": "ECU",
+      "camera_angle": "top_down",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.002,
+        0.012,
+        0.016
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 80,
+      "dof_mode": "medium",
+      "move": "push_in",
+      "motivation": "ORIENT",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": false,
+      "reason": "ECU at 80mm isolates moult tooth repair with medium depth of field so the viewer reads regenerated intact 12-tooth strip emerging at next moult beside 'hypothesis' label within 1.2s.",
+      "start_frame_desc": "Broken tooth chip on discarded exuvia frames the left edge; moult tooth repair sits at eye-trace (0.54, 0.49) before camera settles.",
+      "end_frame_desc": "Camera resolves onto regenerated intact 12-tooth strip emerging at next moult beside 'hypothesis' label, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Broken tooth chip on discarded exuvia",
+        "mg": "Regenerated intact 12-tooth strip emerging at next moult beside 'HYPOTHESIS' label",
+        "bg": "Terminal adult smooth coxa locked with coral fracture icon"
+      },
+      "eye_trace_start_xy": [
+        0.54,
+        0.49
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected calling macro CGI 'real lab footage'; every mechanism close-up carries a corner 'illustration' or '3D re-enactment' honesty label."
+    },
+    {
+      "id": "S20",
+      "beat_id": "B6_HYPOTHESIS",
+      "scene_id": "ADULT_COXA_FRICTION_STAGE",
+      "t0": 55.0667,
+      "t1": 59.3,
+      "dramatic_purpose": "Advance B6_HYPOTHESIS: micro-ridged coxal protrusions sliding in direct cyan friction lock while narration states 'One leading hypothesis: a nymph replaces a broken tooth at its next moult \u2014 five or six times'.",
+      "subject_id": "coxal_friction_pads",
+      "subject_width_m": 0.002,
+      "shot_size": "ECU",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.0015,
+        -0.0005,
+        0.006
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 95,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "ORIENT",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": true,
+      "reason": "ECU at 95mm isolates coxal friction pads with shallow depth of field so the viewer reads micro-ridged coxal protrusions sliding in direct cyan friction lock within 1.2s.",
+      "start_frame_desc": "Left coxal ridge frames the left edge; coxal friction pads sits at eye-trace (0.46, 0.43) before camera settles.",
+      "end_frame_desc": "Camera resolves onto micro-ridged coxal protrusions sliding in direct cyan friction lock, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Left coxal ridge",
+        "mg": "Micro-ridged coxal protrusions sliding in direct cyan friction lock",
+        "bg": "Subtle contact-pressure glow under adult cuticle"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "story_advance",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S21",
+      "beat_id": "B6_HYPOTHESIS",
+      "scene_id": "BALLISTIC_SCHLIEREN_BAY",
+      "t0": 59.3,
+      "t1": 62.7,
+      "dramatic_purpose": "Advance B6_HYPOTHESIS: counterfactual out-of-sync nymph corkscrewing around body axis with #e86452 spin arrow while narration states 'One leading hypothesis: a nymph replaces a broken tooth at its next moult \u2014 five or six times'.",
+      "subject_id": "yaw_spin_nymph",
+      "subject_width_m": 0.06,
+      "shot_size": "MWS",
+      "camera_angle": "top_down",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.04,
+        0.1,
+        0.19
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "ORIENT",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": true,
+      "reason": "MWS at 40mm isolates yaw spin nymph with medium depth of field so the viewer reads counterfactual out-of-sync nymph corkscrewing around body axis within 1.2s.",
+      "start_frame_desc": "Dotted desired straight-arc guide line frames the left edge; yaw spin nymph sits at eye-trace (0.54, 0.43) before camera settles.",
+      "end_frame_desc": "Camera resolves onto counterfactual out-of-sync nymph corkscrewing around body axis with #e86452 spin arrow, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Dotted desired straight-arc guide line",
+        "mg": "Counterfactual out-of-sync nymph corkscrewing around body axis with #E86452 spin arrow",
+        "bg": "Faint schlieren air wake ribbons in obsidian void"
+      },
+      "eye_trace_start_xy": [
+        0.54,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S22",
+      "beat_id": "B7_PAYOFF",
+      "scene_id": "CHITIN_STEEL_MORPH_ATELIER",
+      "t0": 62.7,
+      "t1": 66.2333,
+      "dramatic_purpose": "Advance B7_PAYOFF: continuous morph across filleted root into hardened steel watch/micro-gear involute while narration states 'These teeth turn one way only, with curved root fillets that stop shear \u2014 just like human engineering'.",
+      "subject_id": "chitin_to_steel_gear",
+      "subject_width_m": 0.0022,
+      "shot_size": "MACRO",
+      "camera_angle": "profile_macro",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0008,
+        0.0005,
+        0.0065
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 90,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "ORIENT",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": true,
+      "reason": "MACRO at 90mm isolates chitin to steel gear with medium depth of field so the viewer reads continuous morph across filleted root into hardened steel watch/micro-gear involute within 1.2s.",
+      "start_frame_desc": "Asymmetric chitin ratchet tooth on left frames the left edge; chitin to steel gear sits at eye-trace (0.46, 0.49) before camera settles.",
+      "end_frame_desc": "Camera resolves onto continuous morph across filleted root into hardened steel watch/micro-gear involute, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Asymmetric chitin ratchet tooth on left",
+        "mg": "Continuous morph across filleted root into hardened steel watch/micro-gear involute",
+        "bg": "High-key sculptural atelier rim strip"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.49
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "audio_j_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Rejected calling macro CGI 'real lab footage'; every mechanism close-up carries a corner 'illustration' or '3D re-enactment' honesty label."
+    },
+    {
+      "id": "S23",
+      "beat_id": "B7_PAYOFF",
+      "scene_id": "CHITIN_STEEL_MORPH_ATELIER",
+      "t0": 66.2333,
+      "t1": 69.8,
+      "dramatic_purpose": "Advance B7_PAYOFF: curved root fillet distributing stress into cyan gradient while narration states 'These teeth turn one way only, with curved root fillets that stop shear \u2014 just like human engineering'.",
+      "subject_id": "root_fillet_section",
+      "subject_width_m": 0.0012,
+      "shot_size": "ECU",
+      "camera_angle": "dutch_macro",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.0008,
+        0.0008,
+        0.0042
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 105,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "ORIENT",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": true,
+      "reason": "ECU at 105mm isolates root fillet section with deep depth of field so the viewer reads curved root fillet distributing stress into cyan gradient within 1.2s.",
+      "start_frame_desc": "Shear-stress coral contour line at sharp corner frames the left edge; root fillet section sits at eye-trace (0.54, 0.43) before camera settles.",
+      "end_frame_desc": "Camera resolves onto curved root fillet distributing stress into cyan gradient, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Shear-stress coral contour line at sharp corner",
+        "mg": "Curved root fillet distributing stress into cyan gradient",
+        "bg": "Micron scale bar 9 \u00b5m tooth thickness reference"
+      },
+      "eye_trace_start_xy": [
+        0.54,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "story_advance",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S24",
+      "beat_id": "B7_PAYOFF",
+      "scene_id": "ARCHIVE_TO_MICROCT_TUNNEL",
+      "t0": 69.8,
+      "t1": 72.6333,
+      "dramatic_purpose": "Advance B7_PAYOFF: hand-inked 1957 planthopper hind-leg gear drawing resolving into 2013 micro-ct volume while narration states 'These teeth turn one way only, with curved root fillets that stop shear \u2014 just like human engineering'.",
+      "subject_id": "archive_1957_to_2013",
+      "subject_width_m": 0.045,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0,
+        0.004,
+        0.18
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 60,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "ORIENT",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": true,
+      "reason": "MS at 60mm isolates archive 1957 to 2013 with deep depth of field so the viewer reads hand-inked 1957 planthopper hind-leg gear drawing resolving into 2013 micro-ct volume within 1.2s.",
+      "start_frame_desc": "Brass 1957 microscope barrel and sepia drawing plate frames the left edge; archive 1957 to 2013 sits at eye-trace (0.46, 0.43) before camera settles.",
+      "end_frame_desc": "Camera resolves onto hand-inked 1957 planthopper hind-leg gear drawing resolving into 2013 micro-ct volume, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Brass 1957 microscope barrel and sepia drawing plate",
+        "mg": "Hand-inked 1957 planthopper hind-leg gear drawing resolving into 2013 micro-CT volume",
+        "bg": "Mahogany naturalist drawer transitioning into cyan synchrotron ring"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S25",
+      "beat_id": "B7_PAYOFF",
+      "scene_id": "ARCHIVE_TO_MICROCT_TUNNEL",
+      "t0": 72.6333,
+      "t1": 75.4667,
+      "dramatic_purpose": "Advance B7_PAYOFF: high-speed frame strip (2.01 ms takeoff sequence) around glowing cyan micro-ct trochanter while narration states 'These teeth turn one way only, with curved root fillets that stop shear \u2014 just like human engineering'.",
+      "subject_id": "microct_2013_volume",
+      "subject_width_m": 0.018,
+      "shot_size": "CU",
+      "camera_angle": "high_angle",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.006,
+        0.018,
+        0.055
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 75,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "ORIENT",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": true,
+      "reason": "CU at 75mm isolates microct 2013 volume with medium depth of field so the viewer reads high-speed frame strip (2.01 ms takeoff sequence) around glowing cyan micro-ct trochanter within 1.2s.",
+      "start_frame_desc": "Translucent X-ray section plane sweeping front frames the left edge; microct 2013 volume sits at eye-trace (0.54, 0.49) before camera settles.",
+      "end_frame_desc": "Camera resolves onto high-speed frame strip (2.01 ms takeoff sequence) around glowing cyan micro-ct trochanter, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Translucent X-ray section plane sweeping front",
+        "mg": "High-speed frame strip (2.01 ms takeoff sequence) around glowing cyan micro-CT trochanter",
+        "bg": "Depth-occluded '2013' Bebas numerals behind specimen"
+      },
+      "eye_trace_start_xy": [
+        0.54,
+        0.49
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S26",
+      "beat_id": "B8_CTA_LOOP",
+      "scene_id": "DEW_NETTLE_CANOPY",
+      "t0": 75.4667,
+      "t1": 79.7333,
+      "dramatic_purpose": "Advance B8_CTA_LOOP: both hind legs loaded in bilateral symmetry seen from below while narration states 'Every tiny bug hides a machine'.",
+      "subject_id": "issus_nymph_crouch",
+      "subject_width_m": 0.006,
+      "shot_size": "CU",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.005,
+        -0.001,
+        0.022
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 55,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "ORIENT",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": true,
+      "reason": "CU at 55mm isolates issus nymph crouch with deep depth of field so the viewer reads both hind legs loaded in bilateral symmetry seen from below within 1.2s.",
+      "start_frame_desc": "Silhouetted leaf edge under tarsi frames the left edge; issus nymph crouch sits at eye-trace (0.46, 0.43) before camera settles.",
+      "end_frame_desc": "Camera resolves onto both hind legs loaded in bilateral symmetry seen from below, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Silhouetted leaf edge under tarsi",
+        "mg": "Both hind legs loaded in bilateral symmetry seen from below",
+        "bg": "Backlit sun shafts through humid canopy"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "audio_j_cut",
+      "murch_cut_driver": "story_advance",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S27",
+      "beat_id": "B8_CTA_LOOP",
+      "scene_id": "DEW_NETTLE_CANOPY",
+      "t0": 79.7333,
+      "t1": 82.6333,
+      "dramatic_purpose": "Advance B8_CTA_LOOP: crouched 3.2 mm brown-olive issus nymph with cocked hind femora while narration states 'Every tiny bug hides a machine'.",
+      "subject_id": "issus_nymph_on_leaf",
+      "subject_width_m": 0.005,
+      "shot_size": "ECU",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.004,
+        0.0025,
+        0.016
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 45,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "ORIENT",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": true,
+      "reason": "ECU at 45mm isolates issus nymph on leaf with shallow depth of field so the viewer reads crouched 3.2 mm brown-olive issus nymph within 1.2s.",
+      "start_frame_desc": "Blurred nettle leaf serration and dew droplet frames the left edge; issus nymph on leaf sits at eye-trace (0.54, 0.43) before camera settles.",
+      "end_frame_desc": "Camera resolves onto crouched 3.2 mm brown-olive issus nymph with cocked hind femora, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Blurred nettle leaf serration and dew droplet",
+        "mg": "Crouched 3.2 mm brown-olive Issus nymph with cocked hind femora",
+        "bg": "Humid dappled understory foliage and 5 mm brass scale tick"
+      },
+      "eye_trace_start_xy": [
+        0.54,
+        0.43
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "hard_cut_on_transient",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": ""
+    },
+    {
+      "id": "S28",
+      "beat_id": "B8_CTA_LOOP",
+      "scene_id": "TROCHANTER_MICRON_STAGE",
+      "t0": 82.6333,
+      "t1": 86.66666666666667,
+      "dramatic_purpose": "Advance B8_CTA_LOOP: interlocking chitin gear teeth converging onto exact frame-0 amber glint while narration states 'Every tiny bug hides a machine'.",
+      "subject_id": "meshing_trochanter_gears",
+      "subject_width_m": 0.0011,
+      "shot_size": "MACRO",
+      "camera_angle": "profile_macro",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0002,
+        0.00025,
+        0.0026
+      ],
+      "look_at_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "lens_mm_equiv": 100,
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "ORIENT",
+      "ease": "easeOutQuart",
+      "held_stillness_beat": true,
+      "reason": "MACRO at 100mm isolates meshing trochanter gears with shallow depth of field so the viewer reads interlocking chitin gear teeth converging onto exact frame-0 amber glint within 1.2s.",
+      "start_frame_desc": "Out-of-focus sclerotized femur bristle rim identical to Frame 0 frames the left edge; meshing trochanter gears sits at eye-trace (0.46, 0.48) before camera settles.",
+      "end_frame_desc": "Camera resolves onto interlocking chitin gear teeth converging onto exact frame-0 amber glint, holding eye-trace at (0.50, 0.46) for the next cut.",
+      "layers_fg_mg_bg": {
+        "fg": "Out-of-focus sclerotized femur bristle rim identical to Frame 0",
+        "mg": "Interlocking chitin gear teeth converging onto exact Frame-0 amber glint",
+        "bg": "Obsidian inner-joint recess with cyan arthrodial membrane glow"
+      },
+      "eye_trace_start_xy": [
+        0.46,
+        0.48
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "loop_match_seam",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": ""
+    }
+  ],
+  "sound_dramaturgy": {
+    "acoustic_world_signature": "Geometry-solved 3D chitin-tooth cotangent-Laplacian eigenmode clicks (1.25\u20139.5 kHz, zero samples), 2 ms pleural-arch catapult thwips, 12-tooth sequential ratchet foley, 26-body crystalline exuviae detach shower, Karplus-Strong D-minor clockwork ostinato + <245 Hz bowed cello bed, Shepard suction choked into a -240 dBFS vacuum, and pure-linear EBU R128 + 5 ms lookahead 4x true-peak limiter (no dynamic loudnorm pumping).",
+    "pre_twist_silence_window_s": [
+      42.0851,
+      42.3051
+    ],
+    "protected_hud_free_climax_windows_s": [
+      [
+        41.9651,
+        43.9021
+      ]
+    ],
+    "ticking_clock_or_pulse": "12 sequential tooth-mesh eigenmode clicks across S07\u2013S09, 2 ms dead-nymph catapult zip in S11, and Karplus-Strong 8-bar loop-locked clockwork plucks.",
+    "j_l_cut_bridges": [
+      "Shepard suction rises across 'when this insect grows up...' and chokes at 42.085s into 220 ms of digital vacuum before 'the gears vanish!'.",
+      "Crystalline gear-detach tail L-cuts over the smooth adult coxa reveal before cyan friction micro-ridge clicks answer.",
+      "Final loop line 'this same bug is about to jump again...' carries a soft amber glint click converging into Frame 0."
+    ]
+  }
+}

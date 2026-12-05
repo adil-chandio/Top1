@@ -1,0 +1,34 @@
+/**
+ * Monarch Cam V17 — Planthopper Gears Live Preview Server (Vite 6).
+ * Binds 0.0.0.0 and accepts any proxy host (https://{port}-{sandbox}.e2b.app).
+ * Usage: node projects/planthopper-gears-monarch-v1/serve_preview.mjs [port]
+ * Showcase: /projects/planthopper-gears-monarch-v1/index.html
+ */
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire('/tmp/v6_runtime/package.json');
+const { createServer } = require('vite');
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const PORT = Number(process.argv[2] || process.env.PORT || 4176);
+
+const server = await createServer({
+  configFile: false,
+  root: ROOT,
+  optimizeDeps: { noDiscovery: true, include: [] },
+  resolve: { alias: { three: '/tmp/v6_runtime/node_modules/three' } },
+  server: {
+    host: '0.0.0.0',
+    port: PORT,
+    strictPort: false,
+    allowedHosts: true,
+    cors: true,
+    fs: { allow: [ROOT, '/tmp/v6_runtime'] },
+  },
+  logLevel: 'info',
+});
+await server.listen();
+server.printUrls();
+console.log(`[MONARCH CAM V17 PREVIEW] Showcase: http://0.0.0.0:${PORT}/projects/planthopper-gears-monarch-v1/index.html`);
