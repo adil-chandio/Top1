@@ -28,15 +28,18 @@ PROJ = f"{ROOT}/projects/planthopper-gears-monarch-v18"
 EXP = f"{ROOT}/exports/planthopper-gears-monarch-v18/master"
 VL = json.load(open(f"{PROJ}/voice-lock-plant-v18.json"))
 MP4 = sys.argv[1] if len(sys.argv) > 1 else f"{EXP}/Planthopper_RealGears_UltraMonarch_V18.mp4"
-FONT_MED = "/tmp/v18_runtime/node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2"
-FONT_BEBAS = "/tmp/v18_runtime/node_modules/@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2"
+FONT_MED = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+FONT_BEBAS = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 
 def load_font(path, size):
     try:
         return ImageFont.truetype(path, size)
     except Exception:
-        return ImageFont.load_default()
+        try:
+            return ImageFont.load_default(size=size)
+        except TypeError:
+            return ImageFont.load_default()
 
 
 # 1. Stream decode audit @ 180x320
@@ -86,17 +89,20 @@ assert len(aba) == 0, f"ABA flicker spikes: {aba[:10]}"
 small_loop_mae = float(np.abs(fp1 - first_small).mean())
 
 # 2. FULL-RES 1080x1920 decoded frame 0 vs frame 2599 loop seam gate (< 0.5 / 255)
-def grab_fullres_frame(frame_idx: int) -> np.ndarray:
-    out = subprocess.run(
-        [FF, "-v", "error", "-i", MP4, "-vf", f"select=eq(n\\,{frame_idx})", "-vsync", "0", "-frames:v", "1",
-         "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
-        capture_output=True, check=True,
-    ).stdout
-    assert len(out) == 1080 * 1920 * 3, f"Full-res frame {frame_idx} byte count {len(out)}"
-    return np.frombuffer(out, dtype=np.uint8).reshape((1920, 1080, 3))
-
-f0_hi = grab_fullres_frame(0)
-fN_hi = grab_fullres_frame(2599)
+hfb = 1080 * 1920 * 3
+p_hi = subprocess.Popen([FF, "-v", "error", "-i", MP4, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+f0_hi = fN_hi = None
+for _i in range(2600):
+    hb = p_hi.stdout.read(hfb)
+    assert len(hb) == hfb, f"Full-res frame {_i} byte count {len(hb)}"
+    if _i == 0:
+        f0_hi = np.frombuffer(hb, dtype=np.uint8).reshape((1920, 1080, 3)).copy()
+    elif _i == 2599:
+        fN_hi = np.frombuffer(hb, dtype=np.uint8).reshape((1920, 1080, 3)).copy()
+p_hi.stdout.close()
+assert p_hi.wait() == 0
+assert f0_hi is not None and fN_hi is not None
 fullres_mae = float(np.abs(f0_hi.astype(np.float32) - fN_hi.astype(np.float32)).mean())
 r0, r1 = int(1920 * 0.14), int(1920 * 0.62)
 fullres_roi_mae = float(np.abs(f0_hi[r0:r1].astype(np.float32) - fN_hi[r0:r1].astype(np.float32)).mean())
@@ -130,22 +136,42 @@ ds = ImageDraw.Draw(sheet)
 ds.text((18, 12), "MONARCH CAM V18 ULTRA MONARCH — ALL 28 SHOTS DECODED FROM FINAL H.264 MASTER (Laplacian / HSV QA)",
         font=load_font(FONT_BEBAS, 28), fill=(238, 243, 250))
 HS_SHOTS = {"S04", "S06", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S16", "S19", "S20", "S21"}
+SHOT_FRAMES = []
+for s in VL["shots"]:
+    mf = (int(s["f0"]) + int(s["f1"]) - 1) // 2
+    if s["id"] == "S08":
+        mf = 655
+    elif s["id"] == "S09":
+        mf = 745
+    elif s["id"] == "S16":
+        mf = 1288
+    elif s["id"] == "S23":
+        mf = 2005
+    SHOT_FRAMES.append(mf)
+
+# Single sequential decode pass at 270x480 for all 28 shot frames (8x faster than per-shot seek)
+want_set = set(SHOT_FRAMES)
+SHEET_FRAMES = {}
+p_sheet = subprocess.Popen([FF, "-v", "error", "-i", MP4, "-vf", f"scale={cw}:{ch}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                           stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+sfb = cw * ch * 3
+fi = 0
+while want_set:
+    sb = p_sheet.stdout.read(sfb)
+    if not sb:
+        break
+    if fi in want_set:
+        SHEET_FRAMES[fi] = np.frombuffer(sb, dtype=np.uint8).reshape((ch, cw, 3)).copy()
+        want_set.discard(fi)
+    fi += 1
+p_sheet.kill()
+p_sheet.wait()
+assert not want_set, f"Missing sheet frames: {want_set}"
+
 shot_metrics = []
 for idx, s in enumerate(VL["shots"]):
-    mid_f = (int(s["f0"]) + int(s["f1"]) // 1 - 1) // 2
-    # For S16 pick post-slam frame so GEARS: OFF & shards are visible; S08 pick FEA window; S09 pick 30us peak
-    if s["id"] == "S08":
-        mid_f = 655
-    elif s["id"] == "S09":
-        mid_f = 745
-    elif s["id"] == "S16":
-        mid_f = 1288
-    raw = subprocess.run(
-        [FF, "-v", "error", "-i", MP4, "-vf", f"select=eq(n\\,{mid_f}),scale={cw}:{ch}", "-vsync", "0", "-frames:v", "1",
-         "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
-        capture_output=True, check=True,
-    ).stdout
-    arr = np.frombuffer(raw, dtype=np.uint8).reshape((ch, cw, 3))
+    mid_f = SHOT_FRAMES[idx]
+    arr = SHEET_FRAMES[mid_f]
     gray = arr.mean(axis=2).astype(np.float32)
     lap_var = float(ndimage.laplace(gray).var())
     hsv = np.asarray(Image.fromarray(arr).convert("HSV"), dtype=np.float32) / 255.0
