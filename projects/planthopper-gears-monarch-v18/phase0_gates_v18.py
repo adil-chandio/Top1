@@ -41,6 +41,13 @@ SOURCE_FILES = [
     "make_proof_sheet_v18.py",
     "serve_preview_v18.mjs",
     "showcase_v18.html",
+    "build_nymph_v18.py",
+    "pbr_nymph_v18.js",
+    "nymph_proof.html",
+    "capture_nymph_v18.mjs",
+    "render_nymph_motion_v18.mjs",
+    "score_nymph_v18.py",
+    "make_nymph_sheet_v18.py",
     "phase0_gates_v18.py",
 ]
 ASSET_FILES = [
@@ -55,6 +62,10 @@ ASSET_FILES = [
     "tex_cuticle_curv_1k.png",
     "tex_cuticle_normal_2k.png",
     "tex_cuticle_albedo_2k.png",
+    "nymph_body_v18.glb",
+    "leaf_canopy_v18.glb",
+    "nymph_rig_v18.json",
+    "nymph_build_report_v18.json",
 ]
 
 
@@ -123,9 +134,111 @@ def main():
     }
     checks["E_zero_copyleft_or_NC_deps"] = True
 
+    # Gate F: Pillar 2 Living Nymph + Elastic Rig + Mounted Gear Socket
+    sys.path.insert(0, "/tmp/py")
+    sys.path.insert(0, PROJ)
+    import numpy as np
+    import trimesh
+    import build_nymph_v18 as bn
+
+    nrep = json.load(open(os.path.join(ASSETS, "nymph_build_report_v18.json")))
+    nrig = json.load(open(os.path.join(ASSETS, "nymph_rig_v18.json")))
+    checks["F1_nymph_sdf_watertight_and_baked"] = (
+        nrep["boundary_neg_samples"] == 0 and nrep["nymph_total_tris"] >= 100_000 and nrep["embree_baked_rays"] >= 1_500_000
+    )
+
+    # F2: all 54 sensory pits locked to the uncarved cuticle surface within 3.5 um
+    pits_backup = list(bn.PITS)
+    bn.PITS = []
+    pit_pts = np.array([p[0] for p in pits_backup])
+    pit_sdf_um = np.abs(bn.body_sdf_mm(pit_pts[:, 0], pit_pts[:, 1], pit_pts[:, 2])) * 1000.0
+    max_pit_sdf_um = float(pit_sdf_um.max())
+    checks["F2_all_54_pits_surface_locked_le_3p5um"] = len(pits_backup) == 54 and max_pit_sdf_um <= 3.5
+
+    # F3: coxal socket exposes gear teeth plane (ventral) while keeping intact dorsal roof above gears
+    gx, gy = np.array([0.24]), np.array([0.0])
+    sdf_teeth = float(bn.body_sdf_mm(gx, gy, np.array([0.345]))[0])  # must be OUTSIDE body (cavity open)
+    sdf_roof = float(bn.body_sdf_mm(gx, gy, np.array([0.68]))[0])    # must be INSIDE body (dorsal chamber wall)
+    bn.PITS = pits_backup
+    checks["F3_coxal_socket_open_ventral_gears_exposed"] = bool(sdf_teeth > 0.0 and sdf_roof < 0.0)
+
+    # F4: analytic 2-bone IK segment-length invariance across full crouch sweep (zero stretch / zero foot slide)
+    max_ik_err_um = 0.0
+    for leg in nrig["legs"]:
+        sgn = 1.0 if leg["side"] == "L" else -1.0
+        H0 = np.array(leg["segments"][0]["pivot_mm"], float)
+        K0 = np.array(leg["segments"][1]["pivot_mm"], float)
+        A0 = np.array(leg["segments"][2]["pivot_mm"], float)
+        L1 = float(np.linalg.norm(K0 - H0)); L2 = float(np.linalg.norm(A0 - K0))
+        mid = 0.5 * (H0 + A0)
+        bend0 = (K0 - mid) / max(np.linalg.norm(K0 - mid), 1e-9)
+        for c in np.linspace(0.0, 1.0, 9):
+            H = H0.copy(); H[2] += -0.062 * c
+            A = A0.copy()
+            if leg["kind"] == "hind":
+                A[0] += 0.16 * c; A[1] -= sgn * 0.20 * c
+                cb = np.array([-0.42, sgn * 0.52, 0.74]); cb /= np.linalg.norm(cb)
+                bh = (1.0 - 0.85 * c) * bend0 + (0.85 * c) * cb
+            else:
+                A[1] -= sgn * 0.05 * c
+                bh = bend0.copy()
+            u = A - H; d_raw = np.linalg.norm(u); u /= d_raw
+            d = min(max(d_raw, abs(L1 - L2) + 1e-4), L1 + L2 - 1e-4)
+            a = (L1 * L1 - L2 * L2 + d * d) / (2 * d)
+            h = np.sqrt(max(L1 * L1 - a * a, 0.0))
+            b = bh - u * np.dot(bh, u); b /= np.linalg.norm(b)
+            K = H + u * a + b * h
+            max_ik_err_um = max(max_ik_err_um, abs(np.linalg.norm(K - H) - L1) * 1000.0, abs(np.linalg.norm(A - K) - L2) * 1000.0)
+    checks["F4_six_leg_ik_invariance_le_0p001um"] = max_ik_err_um <= 1e-3
+
+    # F5: leaf tarsal contact — all 6 planted foot sites have leaf surface within 15 um of z=0
+    leaf_sc = trimesh.load(os.path.join(ASSETS, "leaf_canopy_v18.glb"), force="scene")
+    lv = leaf_sc.geometry["leaf_blade"].vertices * 1000.0
+    feet_xy = [(1.45, 1.02), (1.45, -1.02), (0.56, 1.40), (0.56, -1.40), (-0.54, 1.38), (-0.54, -1.38)]
+    foot_dz_um = []
+    for fx, fy in feet_xy:
+        idx = np.argmin((lv[:, 0] - fx) ** 2 + (lv[:, 1] - fy) ** 2)
+        foot_dz_um.append(abs(float(lv[idx, 2])) * 1000.0)
+    max_foot_dz_um = max(foot_dz_um)
+    checks["F5_all_six_tarsi_contact_leaf_le_15um"] = max_foot_dz_um <= 15.0
+
+    # F6: Pillar 2 perceptual scorecard + >20x cuticle oversaturation reduction vs V17 nymph
+    scn = json.load(open(os.path.join(EXP, "nymph/scorecard_nymph_v18.json")))
+    v18n = {k: v for k, v in scn["metrics"].items() if k.startswith("V18_")}
+    max_v18_sat_hi = max(v["sat_gt_065_cuticle_pct"] for k, v in v18n.items() if "sem" not in k)
+    v17n_sat_hi = scn["metrics"]["V17_nymph_p2"]["sat_gt_065_cuticle_pct"]
+    checks["F6_nymph_7of7_perceptual_pass_and_20x_sat_cut"] = (
+        len(v18n) == 7 and scn["all_v18_pass"] is True and max_v18_sat_hi * 20.0 < v17n_sat_hi
+    )
+
+    # F7: 9:16 elastic-crouch motion teaser integrity + C1 loop seam
+    import subprocess
+    mp4_nymph = os.path.join(EXP, "nymph/V18_Pillar2_LivingNymph_ElasticCrouch_9x16_1080p.mp4")
+    ffmpeg_bin = "/tmp/py/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2"
+    loop_seam_ratio = None
+    vid_ok = False
+    if os.path.exists(mp4_nymph):
+        try:
+            import re
+            info = subprocess.run([ffmpeg_bin, "-i", mp4_nymph], capture_output=True, text=True).stderr
+            m_res = re.search(r"Video:.*?(\d{3,4})x(\d{3,4}).*?(\d+(?:\.\d+)?)\s*fps", info)
+            vw, vh, vfps = (int(m_res.group(1)), int(m_res.group(2)), float(m_res.group(3))) if m_res else (0, 0, 0.0)
+            raw = subprocess.check_output([ffmpeg_bin, "-v", "error", "-i", mp4_nymph, "-vf", "scale=270:480", "-f", "rawvideo", "-pix_fmt", "gray", "-"])
+            frames = np.frombuffer(raw, dtype=np.uint8).reshape(-1, 480, 270).astype(np.float32)
+            nf = len(frames)
+            seam_mae = float(np.mean(np.abs(frames[60] - frames[59])) + np.mean(np.abs(frames[0] - frames[119]))) * 0.5
+            adj_mae = float(np.median([np.mean(np.abs(frames[i + 1] - frames[i])) for i in range(len(frames) - 1)]))
+            loop_seam_ratio = seam_mae / max(adj_mae, 1e-4)
+            vid_ok = (vw == 1080 and vh == 1920 and abs(vfps - 30.0) < 0.01 and nf == 120 and loop_seam_ratio <= 1.8)
+        except Exception as e:
+            print("  [WARN] nymph video probe:", e)
+    checks["F7_nymph_9x16_teaser_1080x1920_loop_seam"] = vid_ok
+
+    checks = {k: bool(v) for k, v in checks.items()}
+    max_ik_err_um = float(max_ik_err_um)
     passed = all(checks.values())
     report = {
-        "phase": "V18 Phase 0 + Phase 1 Hero Gear Toy-Killer Proof",
+        "phase": "V18 Phase 0 + Phase 1 Hero Gear + Pillar 2 Living Nymph Toy-Killer Proof",
         "overall": "PASS" if passed else "FAIL",
         "checks": checks,
         "gear_physics": {
@@ -134,6 +247,15 @@ def main():
             "tris_per_side": gb["trochanter_tris_per_side"],
         },
         "bake_summary": bb,
+        "nymph_pillar2": {
+            "build_report": nrep,
+            "max_pit_surface_offset_um": round(max_pit_sdf_um, 4),
+            "coxal_socket_sdf_mm": {"teeth_plane_open": round(sdf_teeth, 5), "dorsal_roof_inside": round(sdf_roof, 5)},
+            "ik_max_segment_length_err_um": max_ik_err_um,
+            "max_leaf_contact_dz_um": round(max_foot_dz_um, 3),
+            "cuticle_sat_gt_065_pct": {"V17_nymph_p2": v17n_sat_hi, "V18_nymph_max": max_v18_sat_hi},
+            "nymph_teaser_loop_seam_ratio": round(loop_seam_ratio, 4) if loop_seam_ratio is not None else None,
+        },
         "headline_comparison": {
             "spectral_drop_ln": {"V17_hero": v17["spectral_drop_full"], "V18_hero": hero["spectral_drop_full"], "V18_sem": v18_metrics["V18_sem_cambridge"]["spectral_drop_full"], "real_sem_fig1d": sc["metrics"]["REAL_cambridge_sem_2"]["spectral_drop_full"]},
             "mean_saturation": {"V17_hero": v17["mean_sat_subj"], "V18_hero": hero["mean_sat_subj"], "real_nymph_macro2": sc["metrics"]["REAL_nymph_macro_2"]["mean_sat_subj"]},

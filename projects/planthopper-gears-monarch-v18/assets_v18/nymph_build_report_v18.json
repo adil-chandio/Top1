@@ -1,0 +1,15 @@
+{
+  "voxel_mm": 0.022,
+  "body_tris": 62572,
+  "nymph_total_tris": 112860,
+  "sensory_pits_carved": 54,
+  "pit_sensory_hairs": 46,
+  "wax_filaments": 61,
+  "leaf_tris": 23328,
+  "leaf_trichomes": 110,
+  "embree_baked_rays": 1687452,
+  "boundary_neg_samples": 0,
+  "nymph_glb_bytes": 4237968,
+  "leaf_glb_bytes": 1337844,
+  "elapsed_s": 5.47
+}

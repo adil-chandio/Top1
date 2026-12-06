@@ -1,4 +1,4 @@
-# Monarch Cam V18 — Phase 0 + Phase 1 ("Hero Gear Toy-Killer Proof")
+# Monarch Cam V18 — Phase 0 + Phase 1 (Hero Gears) + Pillar 2 (Living Nymph Look Proof)
 
 Isolated next-generation rebuild of the *Issus coleoptratus* hind-trochanter gear system.
 V17 (`projects/planthopper-gears-monarch-v1/`) is untouched. Full research & 7-pillar architecture:
@@ -30,7 +30,7 @@ Protocol: 512² LANCZOS center-crop, Hann-window 1D radial-bin mean-power natura
 | Laplacian std (micro-contrast) | 0.0803 | 0.0583 | 0.0641 | **0.0701** | **0.0721** | 0.0349 |
 | Highlight clipping | 0.05% | 0.05% | **0.00%** | 0.00% | 7.52% | 0.00% |
 
-- **Phase 0 + Phase 1 autonomous gate verdict: `15/15 PASS`** (`phase0_gate_report_v18.json`).
+- **Combined Phase 0 + Phase 1 + Pillar 2 autonomous gate verdict: `22/22 PASS`** (`phase0_gate_report_v18.json`).
 - All 6 V18 1080p presets pass two-sided biological saturation (`0.26 ≤ meanSat ≤ 0.48`), anti-toy ceiling (`Sat>0.65 ≤ 30%`), dynamic range, clipping, spectral-drop & SEM micro-contrast gates.
 
 ## Files & Reproduction
@@ -67,9 +67,48 @@ python3 projects/planthopper-gears-monarch-v18/phase0_gates_v18.py
 - `V18_{optical_s01,optical_s02,optical_s07,optical_hero_34,backlit_ruby,sem_cambridge}.png` — six 1080×1080 masters.
 - `scorecard_v18.json`, `phase0_gate_report_v18.json`, `capture_manifest_v18.json`.
 
-## Phase 2–3 (awaiting user approval)
+## Pillar 2 — Living Nymph Look Proof (`nymph_look_first`)
 
-Living nymph + sensory-pit frons + brochosome wax plume + canopy substrate (Pillar 2);
-elastic thorax/coxa deformation around stationary gear contact + Rapier/FEA-tuned flank compliance & mid-flank fracture event (Pillar 6);
-50k teeth/s contact audio synthesis + 5,000–30,000fps high-speed shutter language (Pillar 7);
-full cached 1080×1920 86.67 s V18 master render + automated Drive package.
+Built and verified **before** launching the ~8 h full 2600-frame master render, directly against real M.P. Lewis / O. Krischan *Issus* nymph macros (internal QA only).
+
+| Component | Implementation & measured verification |
+|---|---|
+| **Body SDF (`build_nymph_v18.py`)** | 22 µm voxel SDF: rounded wedge head (not boxy), pronotal carinae, smooth Gaussian thoracic suture, 7 blended ovate tergites, **open ventral hind-coxal socket** exposing mounted V18 gears (`SDF +0.215 mm` at teeth plane, intact dorsal roof `-0.110 mm`) — **62,572 body tris / 112,860 nymph tris, `boundary_neg = 0`** |
+| **Sensory-pit organs (Bräunig)** | **54 geometrically carved bowls + raised pale cuticular collars** (36 tergite `r=24–27 µm`, 10 frons `r=26 µm`, 8 pronotum `r=17 µm`), each locked to the exact uncarved `d=0` isosurface via **bracketed normal bisection** (`max offset 2.47 µm` incl. intentional `+2 µm` collar offset) + **46 horizontal pit sensory hairs** |
+| **Compound eyes & wing pads** | Real-scale dark chocolate-umber bead eyes (`400×420 µm`) with **C1-continuous 27-neighbor spherical Voronoi ommatidia** (zero seams / sparkles); compact **0.88 mm dorsal shoulder wing pads conformal-projected to 24 µm clearance** over the thorax SDF + tapered margin-sunk veins |
+| **Wax plume & leaf canopy** | **61 curled hollow-wax filaments** in a dorsal-posterior feather-duster fan (roots spread inside anal segment, forward-scatter + Charlie sheen, zero clipped root stub); *Rubus* leaf (23,328 tris) with midrib/lateral veins, serrated margin, domain-warped jigsaw epidermal cells, chlorophyll backlight transmission, **110 trichomes**, and **exact 6-foot tarsal contact (`max Δz = 0.82 µm`)** |
+| **Full-scene Embree vertex bake** | **1.69M rays** baked into float VEC4 GLB attributes `_bake1` (AO, `log2(1+thick_um)/12`, curvature, sclerotization), `_bake2` (pit mask, areole zone, wax zone, part ID), `_leaf` — seam-free 3D object-space procedural relief via cotangent-frame bump |
+| **Elastic 6-leg planted IK rig** | Analytic 2-bone IK per leg (`nymph_rig_v18.json`): body dips **−62 µm**, hind tarsi step into new grip points before loading (**0.000 µm foot slide during load**, segment-length error **`2.2e-13 µm`**), dorsolateral femur–tibia V-fold (no thorax penetration), resilin pad compression glow, **1:1 trochanter gear counter-rotation up to `+13.5°`** |
+| **Nymph forensic scorecard** | **7/7 V18 nymph presets PASS** (hue-aware cuticle mask): cuticle `Sat>0.65` **V17 `45.27%` → V18 `0.00–0.97%`** (>46× reduction), mean cuticle saturation **`0.155–0.247`** (real macro `0.208`), median hue **`0.115–0.150`** (real `0.104`), micro-contrast `LapStd 0.036–0.059` (real `0.031`), **`0.00%` clipping** across all 6 optical proofs |
+| **9:16 motion teaser** | `V18_Pillar2_LivingNymph_ElasticCrouch_9x16_1080p.mp4`: 1080×1920 @ 30 fps, 60-frame C1 elastic load/recoil loop ×2 = 4.0 s, **decoded loop-seam ratio `1.006×`** |
+
+### Pillar 2 Reproduction
+
+```bash
+# 1. Compile nymph + leaf GLBs, Embree vertex bakes & rig JSON (~5.5 s)
+PYTHONPATH=/tmp/py python3 projects/planthopper-gears-monarch-v18/build_nymph_v18.py
+
+# 2. Capture seven 1080x1080 living-nymph proof stills (~32 s on SwiftShader)
+V18_W=1080 V18_H=1080 \
+  V18_PRESETS=nymph_portrait,frons_pits_ecu,wax_backlit,ventral_gears_live,rest_rig,crouch_rig,sem_frons \
+  node projects/planthopper-gears-monarch-v18/capture_nymph_v18.mjs
+
+# 3. Render 1080x1920 9:16 elastic-crouch seamless motion teaser (~6 min)
+node projects/planthopper-gears-monarch-v18/render_nymph_motion_v18.mjs
+
+# 4. Nymph scorecard + license-clean V17-vs-V18 proof sheet + all 22 autonomous gates
+PYTHONPATH=/tmp/py python3 projects/planthopper-gears-monarch-v18/score_nymph_v18.py
+PYTHONPATH=/tmp/py python3 projects/planthopper-gears-monarch-v18/make_nymph_sheet_v18.py
+PYTHONPATH=/tmp/py python3 projects/planthopper-gears-monarch-v18/phase0_gates_v18.py
+```
+
+Pillar 2 outputs live in `exports/planthopper-gears-monarch-v18/nymph/` (git-ignored):
+`Nymph_Look_Proof_V17_vs_V18_1920x1480.jpg`, `V18_<preset>_1080x1080.png` (×7),
+`V18_Pillar2_LivingNymph_ElasticCrouch_9x16_1080p.mp4`, `scorecard_nymph_v18.json`.
+Live showcase (`serve_preview_v18.mjs`, port 4177) switches between **Pillar 1 · Hero Gears** and **Pillar 2 · Living Nymph** with an interactive elastic-crouch slider.
+
+## Remaining Pillars (awaiting nymph look-lock approval)
+
+- **Pillar 6**: FEA/Rapier-calibrated flank compliance (`~1.21 µm` under 3-tooth load, Guilbert 2025) & 5th-tooth fracture micro-event around stationary contact.
+- **Pillar 7**: 50,000 teeth/s dry-cuticle contact audio synthesis + 5,000–30,000 fps high-speed shutter language.
+- **Master film**: full cached 1080×1920 2600-frame / 86.67 s V18 render (~7–8 h on 2-vCPU SwiftShader) + automated QA & Drive package — **do not start until user locks nymph look**.

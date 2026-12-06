@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Monarch Cam V18 — Pillar 2 Living Nymph Look Proof</title>
+<style>html,body{margin:0;padding:0;background:#060908;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
+import { createCuticleMaterialV18, createSetaMaterialV18 } from './pbr_cuticle_v18.js';
+import {
+  createNymphCuticleMaterialV18, createCompoundEyeMaterialV18,
+  createWaxPlumeMaterialV18, createLeafMaterialV18, createTrichomeMaterialV18,
+} from './pbr_nymph_v18.js';
+import { LaowaOpticsV18 } from './optics_laowa_v18.js';
+
+const params = new URLSearchParams(location.search);
+const W = parseInt(params.get('w') || '1080', 10);
+const H = parseInt(params.get('h') || '1080', 10);
+const MM = 1e-3;
+const UM = 1e-6;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#0b120c');
+const camera = new THREE.PerspectiveCamera(38, W / H, 0.00035, 0.12);
+
+const ASSET_BASE = '/projects/planthopper-gears-monarch-v18/assets_v18/';
+const texLoader = new THREE.TextureLoader();
+function loadDataTex(name) {
+  return new Promise((resolve, reject) => {
+    texLoader.load(ASSET_BASE + name, (t) => {
+      t.flipY = false;
+      t.colorSpace = THREE.NoColorSpace;
+      t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+      t.minFilter = THREE.LinearMipmapLinearFilter;
+      t.magFilter = THREE.LinearFilter;
+      t.generateMipmaps = true;
+      t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      resolve(t);
+    }, undefined, reject);
+  });
+}
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+pmrem.compileEquirectangularShader();
+const hdrTex = await new RGBELoader().loadAsync(ASSET_BASE + 'studio_macro_v18.hdr');
+hdrTex.mapping = THREE.EquirectangularReflectionMapping;
+const envRT = pmrem.fromEquirectangular(hdrTex);
+scene.environment = envRT.texture;
+
+const [ormt, bentsem, curv, rig, gearGltf, nymphGltf, leafGltf] = await Promise.all([
+  loadDataTex('tex_cuticle_ormt_1k.png'),
+  loadDataTex('tex_cuticle_bentsem_1k.png'),
+  loadDataTex('tex_cuticle_curv_1k.png'),
+  fetch(ASSET_BASE + 'nymph_rig_v18.json').then((r) => r.json()),
+  new GLTFLoader().loadAsync(ASSET_BASE + 'hero_trochanter_uv_v18.glb'),
+  new GLTFLoader().loadAsync(ASSET_BASE + 'nymph_body_v18.glb'),
+  new GLTFLoader().loadAsync(ASSET_BASE + 'leaf_canopy_v18.glb'),
+]);
+
+// ---------------------------------------------------------------------------
+// 1. Materials
+// ---------------------------------------------------------------------------
+const keyDir = new THREE.Vector3(0.38, -0.52, 0.76).normalize();
+const backDir = new THREE.Vector3(-0.72, 0.42, 0.55).normalize();
+
+const nymphMat = createNymphCuticleMaterialV18({ envMapIntensity: 0.78 });
+const eyeMat = createCompoundEyeMaterialV18();
+const waxMat = createWaxPlumeMaterialV18({ boost: 0.72 });
+const leafMat = createLeafMaterialV18();
+const trichomeMat = createTrichomeMaterialV18();
+for (const m of [nymphMat, waxMat, leafMat]) {
+  m.userData.v18Uniforms.uKeyDir.value.copy(keyDir);
+  m.userData.v18Uniforms.uBackDir.value.copy(backDir);
+}
+
+let srcMat = null;
+gearGltf.scene.traverse((o) => { if (o.isMesh && o.name === 'trochanter_L') srcMat = o.material; });
+for (const t of [srcMat.map, srcMat.normalMap]) {
+  if (t) { t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; }
+}
+const gearMaps = { albedo: srcMat.map, normal: srcMat.normalMap, ormt, bentsem, curv };
+const gearMatL = createCuticleMaterialV18(gearMaps, { mirrorX: 1.0 });
+const gearMatR = createCuticleMaterialV18(gearMaps, { mirrorX: -1.0 });
+const setaMatL = createSetaMaterialV18({});
+const setaMatR = createSetaMaterialV18({});
+
+const allSemMats = [nymphMat, eyeMat, waxMat, leafMat, gearMatL, gearMatR, setaMatL, setaMatR];
+
+// ---------------------------------------------------------------------------
+// 2. Assemble Nymph + Mounted Hero Gears + Leaf
+// ---------------------------------------------------------------------------
+const worldRoot = new THREE.Group();
+scene.add(worldRoot);
+
+// Leaf canopy
+const leafRoot = new THREE.Group();
+worldRoot.add(leafRoot);
+leafGltf.scene.traverse((o) => {
+  if (!o.isMesh) return;
+  const matIdx = leafGltf.parser.json.meshes.find((m) => m.name === o.name)?.primitives[0]?.material;
+  const mesh = new THREE.Mesh(o.geometry, matIdx === 4 ? leafMat : trichomeMat);
+  mesh.name = o.name;
+  leafRoot.add(mesh);
+});
+
+// Canopy dome at 55 mm: soft dappled understorey light gaps (physically blurred into creamy bokeh by Laowa DOF — zero black void!)
+const canopyMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide,
+  uniforms: { uSem: { value: 0.0 } },
+  vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+  fragmentShader: `
+    varying vec3 vDir; uniform float uSem;
+    float h3(vec3 p){ p=fract(p*0.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }
+    float n3(vec3 p){ vec3 i=floor(p),f=fract(p); vec3 u=f*f*(3.0-2.0*f);
+      return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),u.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),u.x),u.y),
+                 mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),u.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),u.x),u.y),u.z); }
+    void main(){
+      float up = vDir.z * 0.35 + 0.65;
+      float dap = n3(vDir*5.5)*0.6 + n3(vDir*12.0)*0.4;
+      float gap = smoothstep(0.54, 0.80, dap);
+      vec3 base = mix(vec3(0.014,0.022,0.009), vec3(0.036,0.052,0.018), up);
+      vec3 lit = vec3(0.16,0.19,0.065) * gap;
+      gl_FragColor = vec4(mix(base + lit, vec3(0.0), uSem), 1.0);
+    }`,
+});
+const canopyDome = new THREE.Mesh(new THREE.SphereGeometry(0.055, 48, 32), canopyMat);
+scene.add(canopyDome);
+
+// Distant out-of-focus understorey leaves (physically blurred by Laowa DOF into real bokeh!)
+const bgLeafMat = new THREE.MeshStandardMaterial({ color: '#1c2b12', roughness: 0.82, metalness: 0.0, side: THREE.DoubleSide });
+const bgGroup = new THREE.Group();
+scene.add(bgGroup);
+const bgSpecs = [
+  { p: [-9, -7, -4.5], s: [14, 9, 1], r: [0.5, 0.2, 0.4], c: '#243517' },
+  { p: [7, -9, -3.0], s: [12, 8, 1], r: [-0.3, 0.5, -0.6], c: '#1a2a10' },
+  { p: [-6, 9, -6.5], s: [16, 10, 1], r: [0.8, -0.3, 1.2], c: '#2b3b1a' },
+  { p: [4, 2, -14.0], s: [26, 18, 1], r: [0.1, 0.0, 0.2], c: '#131d0c' },
+];
+for (const b of bgSpecs) {
+  const g = new THREE.PlaneGeometry(b.s[0] * MM, b.s[1] * MM, 8, 8);
+  const m = bgLeafMat.clone(); m.color.set(b.c);
+  const mesh = new THREE.Mesh(g, m);
+  mesh.position.set(b.p[0] * MM, b.p[1] * MM, b.p[2] * MM);
+  mesh.rotation.set(...b.r);
+  bgGroup.add(mesh);
+}
+
+// Nymph body root (dips vertically during elastic crouch)
+const bodyGroup = new THREE.Group();
+worldRoot.add(bodyGroup);
+
+const nymphMeshes = {};
+nymphGltf.scene.traverse((o) => {
+  if (!o.isMesh) return;
+  const matIdx = nymphGltf.parser.json.meshes.find((m) => m.name === o.name)?.primitives[0]?.material;
+  const mat = matIdx === 1 ? eyeMat : (matIdx === 3 ? waxMat : nymphMat);
+  const mesh = new THREE.Mesh(o.geometry, mat);
+  mesh.name = o.name;
+  nymphMeshes[o.name] = mesh;
+});
+
+const legNodeNames = new Set();
+for (const leg of rig.legs) for (const s of leg.segments) legNodeNames.add(s.node);
+for (const [name, mesh] of Object.entries(nymphMeshes)) {
+  if (!legNodeNames.has(name)) bodyGroup.add(mesh);
+}
+
+// Mounted V18 hero trochanter gears inside living hind coxae
+const gearMount = new THREE.Group();
+gearMount.position.set(...rig.gear_mount.translation_m);
+gearMount.quaternion.set(...rig.gear_mount.rotation_quat_xyzw);
+bodyGroup.add(gearMount);
+const PITCH_R = 200 * UM;
+const pivotL = new THREE.Group(); pivotL.position.set(-PITCH_R, 0, 0);
+const pivotR = new THREE.Group(); pivotR.position.set(+PITCH_R, 0, 0);
+gearMount.add(pivotL, pivotR);
+const nL = gearGltf.scene.getObjectByName('trochanter_L');
+const nR = gearGltf.scene.getObjectByName('trochanter_R');
+const sL = gearGltf.scene.getObjectByName('setae_L');
+const sR = gearGltf.scene.getObjectByName('setae_R');
+for (const n of [nL, nR, sL, sR]) { n.position.set(0, 0, 0); n.updateMatrix(); }
+nL.material = gearMatL; nR.material = gearMatR; sL.material = setaMatL; sR.material = setaMatR;
+pivotL.add(nL, sL); pivotR.add(nR, sR);
+
+// Resilin energy-storage pads at pleural/coxal arch (elastic protein glows warm amber under compression!)
+const resilinMat = new THREE.MeshPhysicalMaterial({
+  color: '#d87c28', roughness: 0.28, metalness: 0.0, transmission: 0.0,
+  emissive: new THREE.Color('#ff7a18'), emissiveIntensity: 0.0, clearcoat: 0.3,
+});
+const resilinPads = [];
+for (const sgn of [1, -1]) {
+  const pad = new THREE.Mesh(new THREE.SphereGeometry(0.055 * MM, 20, 14), resilinMat);
+  pad.scale.set(1.4, 0.75, 0.65);
+  pad.position.set(0.30 * MM, sgn * 0.31 * MM, 0.42 * MM);
+  bodyGroup.add(pad);
+  resilinPads.push(pad);
+}
+
+// ---------------------------------------------------------------------------
+// 3. Elastic Planted-Foot IK Rig (2-bone analytic IK per leg, zero foot sliding!)
+// ---------------------------------------------------------------------------
+const legRigs = [];
+for (const leg of rig.legs) {
+  const [fem, tib, tar] = leg.segments;
+  const H0 = new THREE.Vector3(...fem.pivot_mm);
+  const K0 = new THREE.Vector3(...tib.pivot_mm);
+  const A0 = new THREE.Vector3(...tar.pivot_mm);
+  const T0 = new THREE.Vector3(...tar.distal_mm);
+  const L1 = H0.distanceTo(K0);
+  const L2 = K0.distanceTo(A0);
+  const L3 = A0.distanceTo(T0);
+  worldRoot.add(nymphMeshes[fem.node], nymphMeshes[tib.node], nymphMeshes[tar.node]);
+  legRigs.push({
+    side: leg.side, kind: leg.kind, sgn: leg.side === 'L' ? 1 : -1,
+    H0, K0, A0, T0, L1, L2, L3,
+    femMesh: nymphMeshes[fem.node], tibMesh: nymphMeshes[tib.node], tarMesh: nymphMeshes[tar.node],
+    bend0: K0.clone().sub(H0.clone().add(A0).multiplyScalar(0.5)).normalize(),
+  });
+}
+
+const _u = new THREE.Vector3(), _b = new THREE.Vector3(), _v0 = new THREE.Vector3(), _v1 = new THREE.Vector3();
+const _q = new THREE.Quaternion(), _qr = new THREE.Quaternion();
+function setSegmentPose(mesh, p0Rest, p1Rest, p0Now, p1Now, preRotQuat = null) {
+  _v0.copy(p1Rest).sub(p0Rest).normalize();
+  _v1.copy(p1Now).sub(p0Now).normalize();
+  _q.setFromUnitVectors(_v0, _v1);
+  if (preRotQuat) _q.premultiply(preRotQuat);
+  // world matrix = T(p0Now) * Q * T(-p0Rest), expressed in millimeter meshes scaled to meters via matrix
+  const pShift = p0Rest.clone().applyQuaternion(_q);
+  const posM = p0Now.clone().sub(pShift).multiplyScalar(MM);
+  mesh.position.copy(posM);
+  mesh.quaternion.copy(_q);
+  mesh.scale.set(1, 1, 1);
+  mesh.updateMatrix();
+}
+
+function solveKnee(H, A, L1, L2, bendHint, outK) {
+  _u.copy(A).sub(H);
+  const dRaw = _u.length();
+  const d = Math.min(Math.max(dRaw, Math.abs(L1 - L2) + 1e-4), L1 + L2 - 1e-4);
+  _u.divideScalar(Math.max(dRaw, 1e-6));
+  const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d);
+  const h = Math.sqrt(Math.max(L1 * L1 - a * a, 0));
+  _b.copy(bendHint).addScaledVector(_u, -bendHint.dot(_u)).normalize();
+  outK.copy(H).addScaledVector(_u, a).addScaledVector(_b, h);
+}
+
+const vH = new THREE.Vector3(), vK = new THREE.Vector3(), vA = new THREE.Vector3(), vT = new THREE.Vector3();
+const bendHint = new THREE.Vector3(), zAxis = new THREE.Vector3(0, 0, 1);
+
+function applyRig({ crouch = 0.0, rollDeg = 0.0, timeSec = 0.0 }) {
+  // Elastic crouch: body dips toward leaf (-62 um at full cock), slight anterior pitch; gears counter-rotate
+  const breathe = Math.sin(timeSec * 2.1) * 0.004;
+  const dip = -0.062 * crouch;
+  bodyGroup.position.set(0, 0, dip * MM);
+  bodyGroup.rotation.set(0, 0.018 * crouch, 0);
+  const abdScale = 1.0 + breathe - 0.008 * crouch;
+  if (nymphMeshes.body) nymphMeshes.body.scale.set(1.0, 1.0, abdScale);
+
+  const roll = THREE.MathUtils.degToRad(rollDeg + 13.5 * crouch);
+  pivotL.rotation.z = roll;
+  pivotR.rotation.z = -roll;
+
+  resilinMat.emissiveIntensity = 0.65 * crouch;
+  for (const pad of resilinPads) pad.scale.set(1.4 - 0.22 * crouch, 0.75, 0.65 + 0.18 * crouch);
+
+  for (const lr of legRigs) {
+    vH.copy(lr.H0); vH.z += dip;
+    vA.copy(lr.A0);
+    vT.copy(lr.T0);
+    _qr.identity();
+    if (lr.kind === 'hind') {
+      // Pre-jump stance: hind tarsi step inward/forward onto new grip points BEFORE loading (zero slide during loading!)
+      vA.x += 0.16 * crouch; vA.y -= lr.sgn * 0.20 * crouch;
+      vT.x += 0.16 * crouch; vT.y -= lr.sgn * 0.20 * crouch;
+      // Gear roll is mechanically locked to trochanter-femur rotation!
+      const femRoll = -lr.sgn * roll;
+      _qr.setFromAxisAngle(zAxis, femRoll);
+      // Femur-tibia V-peak stays dorsolateral (up/out/back) — never penetrates thorax!
+      const cockedBend = new THREE.Vector3(-0.42, lr.sgn * 0.52, 0.74).normalize();
+      bendHint.copy(lr.bend0).lerp(cockedBend, crouch * 0.85).applyQuaternion(_qr).normalize();
+    } else {
+      // Front/mid tarsi brace slightly inward as body lowers
+      vA.y -= lr.sgn * 0.05 * crouch;
+      vT.y -= lr.sgn * 0.05 * crouch;
+      bendHint.copy(lr.bend0);
+    }
+    solveKnee(vH, vA, lr.L1, lr.L2, bendHint, vK);
+    setSegmentPose(lr.femMesh, lr.H0, lr.K0, vH, vK, lr.kind === 'hind' ? _qr : null);
+    setSegmentPose(lr.tibMesh, lr.K0, lr.A0, vK, vA);
+    setSegmentPose(lr.tarMesh, lr.A0, lr.T0, vA, vT);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 4. Macro Black-Flag Direct Lights (matched to studio HDRI cards)
+// ---------------------------------------------------------------------------
+const keyLight = new THREE.DirectionalLight('#fff3df', 1.85);
+keyLight.position.copy(keyDir).multiplyScalar(0.012);
+keyLight.target.position.set(-0.2 * MM, 0, 0.6 * MM);
+scene.add(keyLight, keyLight.target);
+
+const rimLight = new THREE.DirectionalLight('#ffe0b8', 2.15);
+rimLight.position.copy(backDir).multiplyScalar(0.012);
+rimLight.target.position.set(-0.8 * MM, 0, 0.8 * MM);
+scene.add(rimLight, rimLight.target);
+
+const fillLight = new THREE.DirectionalLight('#c9d8e8', 0.22);
+fillLight.position.set(0.006, -0.008, 0.002);
+scene.add(fillLight);
+
+const optics = new LaowaOpticsV18(renderer, W, H);
+
+// Helper: camera positioned in spherical offset around lookAt in nymph mm coords
+function camFromOffset(lookMm, offMm, fovDeg, dutch = 0) {
+  const look = new THREE.Vector3(...lookMm).multiplyScalar(MM);
+  const pos = look.clone().add(new THREE.Vector3(...offMm).multiplyScalar(MM));
+  camera.position.copy(pos);
+  camera.up.set(0, 0, 1); // nymph +Z is dorsal up!
+  camera.lookAt(look);
+  if (dutch) camera.rotateZ(dutch);
+  camera.fov = fovDeg;
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld();
+  return pos.distanceTo(look);
+}
+
+const PRESETS = {
+  // 1. Full living nymph 3/4 antero-lateral portrait on Rubus leaf (replaces V17 smooth bean!)
+  nymph_portrait: {
+    look: [-0.25, 0.05, 0.68], off: [4.4, 4.7, 2.35], fovDeg: 36, dutch: 0.0,
+    na: 0.044, focusPoint: [1.12, 0.42, 0.94], maxCoC: 14, loca: 0.06,
+    sem: 0, exposure: 1.24, bloom: 0.09, sat: 1.04, crouch: 0.0, rollDeg: 0.0, bg: true,
+  },
+  // 2. Sensory-pit frons + hex-ommatidia compound eye ECU (Laowa 4x macro feel — surface-locked pits at x~1.55!)
+  frons_pits_ecu: {
+    look: [1.45, 0.15, 0.93], off: [1.80, 0.95, 0.22], fovDeg: 26, dutch: -0.05,
+    na: 0.078, focusOffset: 0.00006, maxCoC: 16, loca: 0.06,
+    sem: 0, exposure: 1.28, bloom: 0.08, sat: 1.03, crouch: 0.0, rollDeg: 0.0, bg: true,
+  },
+  // 3. Backlit anal brochosome/wax plume + tergite pit rows + wing pads
+  wax_backlit: {
+    look: [-1.95, 0.0, 1.10], off: [-3.3, 2.7, 1.65], fovDeg: 33, dutch: 0.04,
+    na: 0.058, focusOffset: -0.0002, maxCoC: 14, loca: 0.05,
+    sem: 0, exposure: 1.22, bloom: 0.10, sat: 1.02, crouch: 0.0, rollDeg: 0.0, bg: true,
+  },
+  // 4. Ventral oblique between living hind coxae: mounted V18 shark-fin gears + trochanter condyles (leaf cutaway)
+  ventral_gears_live: {
+    look: [0.24, 0.0, 0.35], off: [-0.30, -0.42, -1.35], fovDeg: 25, dutch: 0.08,
+    na: 0.070, focusOffset: 0.00002, maxCoC: 12, loca: 0.08,
+    sem: 0, exposure: 1.35, bloom: 0.08, sat: 1.05, crouch: 0.15, rollDeg: 2.0, bg: false, ventral: true,
+  },
+  // 5. Elastic hind-leg cocked crouch (gears rolled +13.5deg, knees adducted, feet planted, resilin loaded)
+  crouch_rig: {
+    look: [-0.15, 0.30, 0.52], off: [0.5, 5.3, 1.55], fovDeg: 36, dutch: 0.0,
+    na: 0.048, focusOffset: 0.0001, maxCoC: 14, loca: 0.06,
+    sem: 0, exposure: 1.26, bloom: 0.09, sat: 1.03, crouch: 1.0, rollDeg: 0.0, bg: true,
+  },
+  // 5b. Matching REST stance from identical camera as crouch_rig (A/B elastic deformation proof!)
+  rest_rig: {
+    look: [-0.15, 0.30, 0.52], off: [0.5, 5.3, 1.55], fovDeg: 36, dutch: 0.0,
+    na: 0.048, focusOffset: 0.0001, maxCoC: 14, loca: 0.06,
+    sem: 0, exposure: 1.26, bloom: 0.09, sat: 1.03, crouch: 0.0, rollDeg: 0.0, bg: true,
+  },
+  // 6. SEM ETD inspection of frons sensory pits + reticulated areoles
+  sem_frons: {
+    look: [1.46, 0.14, 0.93], off: [1.30, 0.72, 0.28], fovDeg: 23, dutch: 0.10,
+    na: 0.08, focusOffset: 0.0, maxCoC: 6, loca: 0.0,
+    sem: 1, exposure: 1.05, bloom: 0.02, sat: 1.0, crouch: 0.0, rollDeg: 0.0, bg: false,
+  },
+};
+
+function applyPreset(name, overrides = {}) {
+  const p = { ...(PRESETS[name] || PRESETS.nymph_portrait), ...overrides };
+  applyRig({ crouch: p.crouch, rollDeg: p.rollDeg, timeSec: p.timeSec ?? 0.0 });
+  const dist = camFromOffset(p.look, p.off, p.fovDeg, p.dutch);
+  camera.near = Math.max(0.00012, dist * 0.12);
+  camera.far = 0.12;
+  camera.updateProjectionMatrix();
+
+  for (const m of allSemMats) m.userData.v18Uniforms.uSemMix.value = p.sem;
+  bgGroup.visible = !!p.bg && p.sem < 0.5 && !p.ventral;
+  canopyMat.uniforms.uSem.value = p.ventral ? 1.0 : p.sem;
+  leafRoot.visible = !p.ventral; // anatomical leaf cutaway for ventral gear inspection!
+  scene.background.set(p.sem > 0.5 ? '#000000' : '#0b120c');
+  scene.environmentIntensity = THREE.MathUtils.lerp(1.0, 0.05, p.sem);
+  keyLight.intensity = (1.0 - p.sem) * (p.ventral ? 1.9 : 1.85);
+  rimLight.intensity = (1.0 - p.sem) * (p.ventral ? 1.3 : 2.15);
+  fillLight.intensity = (1.0 - p.sem) * (p.ventral ? 0.30 : 0.22);
+  resilinMat.emissiveIntensity *= (1.0 - p.sem);
+
+  const focusDist = p.focusPoint
+    ? camera.position.distanceTo(new THREE.Vector3(...p.focusPoint).multiplyScalar(MM)) + (p.focusOffset || 0)
+    : dist + (p.focusOffset || 0);
+  const lensInfo = optics.setMacroNA({
+    na: p.na, focusDist, fovYDeg: camera.fov,
+    maxCoC: p.maxCoC, loca: p.loca, dofEnable: p.sem > 0.5 ? 0.0 : 1.0,
+  });
+  const su = optics.sensorMat.uniforms;
+  su.uExposure.value = p.exposure;
+  su.uBloom.value = p.bloom;
+  su.uHalation.value = p.sem > 0.5 ? 0.0 : 0.025;
+  su.uSaturation.value = p.sat;
+  su.uIsSem.value = p.sem;
+  su.uBaffleVignette.value = p.sem > 0.5 ? 0.0 : 0.14;
+  su.uVignette.value = p.sem > 0.5 ? 0.12 : 0.28;
+  su.uPhotonNoise.value = p.sem > 0.5 ? 0.012 : 0.018;
+  su.uReadNoise.value = p.sem > 0.5 ? 0.002 : 0.003;
+  return { preset: name, focusDist, lensInfo, crouch: p.crouch, rollDeg: p.rollDeg + 13.5 * p.crouch };
+}
+
+window.__V18_NYMPH = {
+  THREE, scene, camera, renderer, optics, applyRig, PRESETS,
+  renderPreset(name, overrides = {}) {
+    const info = applyPreset(name, overrides);
+    optics.render(scene, camera, overrides.timeSec ?? 0.0, null);
+    return { info, dataUrl: renderer.domElement.toDataURL('image/png') };
+  },
+};
+applyPreset(params.get('preset') || 'nymph_portrait');
+optics.render(scene, camera, 0.0, null);
+window.__V18_READY__ = true;
+console.log('[V18] Living nymph proof stage ready');
+</script>
+</body>
+</html>
