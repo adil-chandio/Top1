@@ -1,0 +1,139 @@
+{
+  "tooth_index": 4,
+  "th_k_rad": -0.22252947962927705,
+  "th_k_deg": -12.75,
+  "step_um": 0.45,
+  "chunks": [
+    {
+      "name": "tooth5_cap",
+      "kind": "cap",
+      "centroid_L_um": [
+        197.47941131878653,
+        -45.53894681151956,
+        1.1067341069343335
+      ],
+      "volume_um3": 529.5743157333418,
+      "half_extents_m": [
+        5.691093444824218e-06,
+        5.619108200073242e-06,
+        4.54564893245697e-06
+      ],
+      "tris": 5564
+    },
+    {
+      "name": "splinter_0",
+      "kind": "splinter",
+      "centroid_L_um": [
+        192.11769399916744,
+        -45.52506064983311,
+        0.7874739518959362
+      ],
+      "volume_um3": 31.656989366981332,
+      "half_extents_m": [
+        2.7857360839843747e-06,
+        1.3310832977294922e-06,
+        4.479782104492187e-06
+      ],
+      "tris": 1372
+    },
+    {
+      "name": "splinter_1",
+      "kind": "splinter",
+      "centroid_L_um": [
+        192.58496807354348,
+        -44.0876959107677,
+        0.8188096225863789
+      ],
+      "volume_um3": 32.514816660979704,
+      "half_extents_m": [
+        2.7175903320312497e-06,
+        2.1203765869140625e-06,
+        4.474631071090698e-06
+      ],
+      "tris": 1284
+    },
+    {
+      "name": "splinter_2",
+      "kind": "splinter",
+      "centroid_L_um": [
+        192.62593835522995,
+        -42.60516250999457,
+        0.9392479134831463
+      ],
+      "volume_um3": 33.4808874132209,
+      "half_extents_m": [
+        2.8238525390624997e-06,
+        1.8822441101074219e-06,
+        4.611055612564087e-06
+      ],
+      "tris": 1404
+    },
+    {
+      "name": "splinter_3",
+      "kind": "splinter",
+      "centroid_L_um": [
+        193.1558528823632,
+        -41.212908222212285,
+        1.0944502271308731
+      ],
+      "volume_um3": 31.946233334726156,
+      "half_extents_m": [
+        2.772224426269531e-06,
+        1.3402004241943358e-06,
+        4.553181171417236e-06
+      ],
+      "tris": 1342
+    }
+  ],
+  "total_tris": 10966,
+  "glb_bytes": 379184,
+  "fea": {
+    "source": "Guilbert et al. 2025 Mechanics & Industry 26:14 (CC-BY 4.0, doi:10.1051/meca/2025005)",
+    "E_cuticle_gpa": 8.5,
+    "tensile_strength_mpa": 490.0,
+    "worst_case_one_leg_force_mN": 46.37,
+    "tooth_height_um": 22.4960228719697,
+    "three_tooth_sharing": {
+      "load_per_tooth_mN": 15.4567,
+      "tip_deflection_um": 1.21,
+      "peak_von_mises_mpa": 190.0,
+      "peak_height_fraction_u": 0.455,
+      "safety_factor": 2.579,
+      "survives": true
+    },
+    "one_tooth_overload": {
+      "load_per_tooth_mN": 46.37,
+      "tip_deflection_um": 3.63,
+      "peak_von_mises_mpa": 570.0,
+      "peak_height_fraction_u": 0.455,
+      "safety_factor": 0.86,
+      "fractures_mid_flank": true
+    },
+    "root_stress_vs_flank_ratio": 0.357,
+    "eb_raw_deflection_um": {
+      "three_tooth": 4.20239,
+      "one_tooth": 12.60717
+    },
+    "calibration_3d_fillet_factors": {
+      "k_defl": 0.28793,
+      "k_vm": 0.14981
+    },
+    "glsl_model": {
+      "poly_vm_desc_u": [
+        -20.008069,
+        57.513372,
+        -54.383923,
+        16.3853,
+        -1.627794,
+        1.813632,
+        0.3546
+      ],
+      "deflection_shape": "u*u*(3.0-2.0*u)*0.5*(3.0-u) -> smooth root clamp to tip",
+      "fracture_band_u": [
+        0.42,
+        0.56
+      ]
+    }
+  },
+  "elapsed_s": 0.44
+}

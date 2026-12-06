@@ -1,0 +1,514 @@
+{
+  "schema": "pillar6_rapier_v18",
+  "rate_hz": 240,
+  "engine": "@dimforge/rapier3d-compat@0.21.0 (Apache-2.0)",
+  "sims": {
+    "midflank_snap": {
+      "bodies": [
+        {
+          "name": "tooth5_cap",
+          "kind": "cap"
+        },
+        {
+          "name": "splinter_0",
+          "kind": "splinter"
+        },
+        {
+          "name": "splinter_1",
+          "kind": "splinter"
+        },
+        {
+          "name": "splinter_2",
+          "kind": "splinter"
+        },
+        {
+          "name": "splinter_3",
+          "kind": "splinter"
+        }
+      ],
+      "frames": 96,
+      "sample_rate": 240,
+      "offset_floats": 0,
+      "contact_events": [
+        {
+          "t_s": 0,
+          "body": 3,
+          "speed_mps": 0.0498,
+          "mass_kg": 2.9003e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0,
+          "body": 4,
+          "speed_mps": 0.02512,
+          "mass_kg": 2.8639e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0,
+          "body": 2,
+          "speed_mps": 0.04957,
+          "mass_kg": 2.8145e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0,
+          "body": 3,
+          "speed_mps": 0.0498,
+          "mass_kg": 2.9003e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0,
+          "body": 2,
+          "speed_mps": 0.04957,
+          "mass_kg": 2.8145e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0,
+          "body": 4,
+          "speed_mps": 0.02512,
+          "mass_kg": 2.8639e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0,
+          "body": 1,
+          "speed_mps": 0.02128,
+          "mass_kg": 2.8177e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0,
+          "body": 2,
+          "speed_mps": 0.04957,
+          "mass_kg": 2.8145e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0,
+          "body": 1,
+          "speed_mps": 0.02128,
+          "mass_kg": 2.8177e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0,
+          "body": 3,
+          "speed_mps": 0.0498,
+          "mass_kg": 2.9003e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0,
+          "body": 1,
+          "speed_mps": 0.02128,
+          "mass_kg": 2.8177e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0,
+          "body": 4,
+          "speed_mps": 0.02512,
+          "mass_kg": 2.8639e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0,
+          "body": 0,
+          "speed_mps": 0.05463,
+          "mass_kg": 1.1201e-13,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0,
+          "body": 1,
+          "speed_mps": 0.02128,
+          "mass_kg": 2.8177e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0,
+          "body": 0,
+          "speed_mps": 0.05463,
+          "mass_kg": 1.1201e-13,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0,
+          "body": 2,
+          "speed_mps": 0.04957,
+          "mass_kg": 2.8145e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0,
+          "body": 0,
+          "speed_mps": 0.05463,
+          "mass_kg": 1.1201e-13,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0,
+          "body": 3,
+          "speed_mps": 0.0498,
+          "mass_kg": 2.9003e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0,
+          "body": 0,
+          "speed_mps": 0.05463,
+          "mass_kg": 1.1201e-13,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0,
+          "body": 4,
+          "speed_mps": 0.02512,
+          "mass_kg": 2.8639e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0.00417,
+          "body": 0,
+          "speed_mps": 0.08029,
+          "mass_kg": 1.1201e-13,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.00417,
+          "body": 1,
+          "speed_mps": 0.0677,
+          "mass_kg": 2.8177e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0.00417,
+          "body": 2,
+          "speed_mps": 0.06588,
+          "mass_kg": 2.8145e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0.00417,
+          "body": 3,
+          "speed_mps": 0.0703,
+          "mass_kg": 2.9003e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0.00417,
+          "body": 4,
+          "speed_mps": 0.05192,
+          "mass_kg": 2.8639e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0.00833,
+          "body": 4,
+          "speed_mps": 0.01386,
+          "mass_kg": 2.8639e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0.0375,
+          "body": 1,
+          "speed_mps": 0.12247,
+          "mass_kg": 2.8177e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0.0375,
+          "body": 4,
+          "speed_mps": 0.12256,
+          "mass_kg": 2.8639e-14,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0.08333,
+          "body": 1,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.8177e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.08333,
+          "body": 4,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.8639e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.14583,
+          "body": 1,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.8177e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.14583,
+          "body": 4,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.8639e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.18333,
+          "body": 3,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.9003e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.18333,
+          "body": 4,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.8639e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.19167,
+          "body": 1,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.8177e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.19167,
+          "body": 4,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.8639e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.2375,
+          "body": 1,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.8177e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.2375,
+          "body": 4,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.8639e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.2375,
+          "body": 3,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.9003e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.2375,
+          "body": 4,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.8639e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.275,
+          "body": 3,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.9003e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.275,
+          "body": 4,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.8639e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.29167,
+          "body": 1,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.8177e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.29167,
+          "body": 4,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.8639e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.325,
+          "body": 3,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.9003e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.325,
+          "body": 4,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.8639e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.37083,
+          "body": 1,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.8177e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.37083,
+          "body": 4,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.8639e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.37083,
+          "body": 3,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.9003e-14,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.37083,
+          "body": 4,
+          "speed_mps": 0.3998,
+          "mass_kg": 2.8639e-14,
+          "impulse_ns": 0.00001
+        }
+      ]
+    },
+    "moult_shed": {
+      "bodies": [
+        {
+          "name": "shed_tooth_0",
+          "kind": "shed"
+        },
+        {
+          "name": "shed_tooth_1",
+          "kind": "shed"
+        },
+        {
+          "name": "shed_tooth_2",
+          "kind": "shed"
+        },
+        {
+          "name": "shed_tooth_3",
+          "kind": "shed"
+        },
+        {
+          "name": "shed_tooth_4",
+          "kind": "shed"
+        },
+        {
+          "name": "shed_tooth_5",
+          "kind": "shed"
+        },
+        {
+          "name": "shed_tooth_6",
+          "kind": "shed"
+        }
+      ],
+      "frames": 180,
+      "sample_rate": 240,
+      "offset_floats": 3360,
+      "contact_events": [
+        {
+          "t_s": 0.00417,
+          "body": 2,
+          "speed_mps": 0.07739,
+          "mass_kg": 1.1201e-13,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.00417,
+          "body": 1,
+          "speed_mps": 0.07225,
+          "mass_kg": 1.1201e-13,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.00417,
+          "body": 0,
+          "speed_mps": 0.06716,
+          "mass_kg": 1.1201e-13,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.00833,
+          "body": 2,
+          "speed_mps": 0.01716,
+          "mass_kg": 1.1201e-13,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0.00833,
+          "body": 4,
+          "speed_mps": 0.12786,
+          "mass_kg": 1.1201e-13,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.00833,
+          "body": 1,
+          "speed_mps": 0.01606,
+          "mass_kg": 1.1201e-13,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0.00833,
+          "body": 3,
+          "speed_mps": 0.12271,
+          "mass_kg": 1.1201e-13,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.00833,
+          "body": 3,
+          "speed_mps": 0.12271,
+          "mass_kg": 1.1201e-13,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.00833,
+          "body": 4,
+          "speed_mps": 0.12786,
+          "mass_kg": 1.1201e-13,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.00833,
+          "body": 5,
+          "speed_mps": 0.13302,
+          "mass_kg": 1.1201e-13,
+          "impulse_ns": 0.00001
+        },
+        {
+          "t_s": 0.00833,
+          "body": 6,
+          "speed_mps": 0.1382,
+          "mass_kg": 1.1201e-13,
+          "impulse_ns": 0.00002
+        },
+        {
+          "t_s": 0.0125,
+          "body": 4,
+          "speed_mps": 0.02834,
+          "mass_kg": 1.1201e-13,
+          "impulse_ns": 0
+        },
+        {
+          "t_s": 0.0125,
+          "body": 6,
+          "speed_mps": 0.03146,
+          "mass_kg": 1.1201e-13,
+          "impulse_ns": 0
+        }
+      ]
+    }
+  }
+}

@@ -55,6 +55,10 @@ export function createCuticleMaterialV18(maps, opts = {}) {
     uTime: { value: 0.0 },
     uExposureHint: { value: 1.0 },
     uMirrorX: { value: opts.mirrorX ?? 1.0 },
+    // Pillar 6 (Guilbert 2025): all default 0 -> locked Pillar 1/2 look stays bit-identical
+    uFeaStressMix: { value: opts.feaStressMix ?? 0.0 },
+    uFeaOverload: { value: opts.feaOverload ?? 0.0 },
+    uFeaDeflectUm: { value: opts.feaDeflectUm ?? 0.0 },
   };
   mat.userData.v18Uniforms = uniforms;
 
@@ -66,7 +70,35 @@ export function createCuticleMaterialV18(maps, opts = {}) {
         '#include <common>',
         `#include <common>
          varying vec3 vWorldPosV18;
-         varying vec2 vRotCSV18;`
+         varying vec2 vRotCSV18;
+         varying float vFeaU;
+         varying float vFeaTh;
+         uniform float uFeaDeflectUm;
+         uniform float uMirrorX;`
+      )
+      .replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+         {
+           // Guilbert et al. 2025 Fig. 6: elastic trochanter/tooth compliance around a STATIONARY mesh contact!
+           vec2 pUm = vec2(position.x * uMirrorX, position.y) * 1e6; // fold R gear so mesh zone is th~0 on BOTH sides
+           float rUm = max(length(pUm), 1e-3);
+           float thUm = atan(pUm.y, pUm.x);
+           float Hloc = 24.0;
+           float uLoc = clamp((rUm - 185.5) / Hloc, 0.0, 1.0);
+           vFeaU = uLoc;
+           vFeaTh = thUm;
+           if (abs(uFeaDeflectUm) > 1e-5) {
+             // Stationary engagement zone near th=0, r=205 um pins the contact point (zero slip!)
+             float dContact2 = (rUm - 205.0) * (rUm - 205.0) + (thUm * 205.0) * (thUm * 205.0);
+             float pinRelease = 1.0 - exp(-dContact2 / 650.0);
+             float toothBend = step(186.5, rUm) * (uLoc * uLoc * (3.0 - uLoc) * 0.5);
+             float coxaBow = (1.0 - step(186.5, rUm)) * smoothstep(185.5, 95.0, rUm) * 0.85;
+             float defl = uFeaDeflectUm * (toothBend + coxaBow) * pinRelease;
+             vec2 tang = vec2(-pUm.y, pUm.x) / rUm;
+             transformed.xy += tang * defl * 1e-6;
+           }
+         }`
       )
       .replace(
         '#include <worldpos_vertex>',
@@ -82,6 +114,10 @@ export function createCuticleMaterialV18(maps, opts = {}) {
         `#include <common>
          varying vec3 vWorldPosV18;
          varying vec2 vRotCSV18;
+         varying float vFeaU;
+         varying float vFeaTh;
+         uniform float uFeaStressMix;
+         uniform float uFeaOverload;
          uniform float uMirrorX;
          uniform sampler2D uOrmt;
          uniform sampler2D uBentSem;
@@ -221,6 +257,27 @@ export function createCuticleMaterialV18(maps, opts = {}) {
            vec3 bioLight = sssBack + sssKey + waxLobe + glintTerm + edgeTerm;
            outgoingLight += bioLight * ( 1.0 - uSemMix );
 
+           // --- 5b. PILLAR 6 GUILBERT 2025 VON-MISES FLANK STRESS FIELD (labeled FEA insert) ---
+           if ( uFeaStressMix > 0.001 && toothMask > 0.04 ) {
+             float uF = clamp( vFeaU, 0.0, 1.0 );
+             float vmN = clamp((((((-20.008069*uF + 57.513372)*uF - 54.383923)*uF + 16.3853)*uF - 1.627794)*uF + 1.813632)*uF + 0.3546, 0.0, 1.0);
+             // 3-tooth load sharing spans central |th| < 0.30 rad; 1-tooth overload focuses on a single flank
+             float share3 = exp(-pow(vFeaTh / 0.30, 4.0));
+             float over1 = exp(-pow((vFeaTh + 0.0742) / 0.115, 2.0));
+             float loadW = mix(share3, over1, uFeaOverload);
+             float stress01 = vmN * loadW;
+             vec3 cold = vec3(0.04, 0.16, 0.42);
+             vec3 midc = vec3(0.10, 0.78, 0.72);
+             vec3 warm = vec3(0.98, 0.72, 0.16);
+             vec3 hot  = vec3(0.95, 0.07, 0.03);
+             float sc = stress01 * mix(0.62, 1.0, uFeaOverload);
+             vec3 heat = sc < 0.35 ? mix(cold, midc, sc / 0.35)
+                       : (sc < 0.72 ? mix(midc, warm, (sc - 0.35) / 0.37) : mix(warm, hot, clamp((sc - 0.72) / 0.28, 0.0, 1.0)));
+             float lumS = dot(outgoingLight, vec3(0.2126, 0.7152, 0.0722));
+             vec3 shadedHeat = min(heat * (0.55 + 0.65 * lumS), vec3(0.96, 0.85, 0.82)); // keep FEA contour readable on shadowed undercut flanks
+             outgoingLight = mix(outgoingLight, shadedHeat, uFeaStressMix * toothMask * (0.30 + 0.70 * loadW));
+           }
+
            // --- 6. CLEAN-ROOM EVERHART-THORNLEY SEM DETECTOR (uSemMix) ---
            if ( uSemMix > 0.001 ) {
              // Primary beam along optical axis (-Vw): cos(theta_beam) = |dot(Nw, Vw)|
@@ -258,7 +315,59 @@ export function createCuticleMaterialV18(maps, opts = {}) {
          #include <opaque_fragment>`
       );
   };
-  mat.customProgramCacheKey = () => 'MonarchCuticleV18-r174-v1';
+  mat.customProgramCacheKey = () => 'MonarchCuticleV18-r174-p6b';
+  return mat;
+}
+
+/**
+ * Pillar 6 fractured chitin: dark melanized exocuticle exterior vs pale unsclerotized endocuticle
+ * interior on fresh mid-flank fracture faces (`_FRACT` attribute -> GLTFLoader lowercases `_fract`).
+ */
+export function createFractureChitinMaterialV18(opts = {}) {
+  const mat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#3a2513'),
+    vertexColors: false,
+    metalness: 0.0,
+    roughness: 0.34,
+    ior: 1.56,
+    clearcoat: 0.12,
+    clearcoatRoughness: 0.28,
+    sheen: 0.12,
+    sheenColor: new THREE.Color('#cbb896'),
+    envMapIntensity: opts.envMapIntensity ?? 0.72,
+  });
+  const uniforms = {
+    uSemMix: { value: 0.0 },
+    uKeyDir: { value: new THREE.Vector3(-0.484, 0.616, 0.622).normalize() },
+    uBackDir: { value: new THREE.Vector3(-0.653, 0.375, -0.658).normalize() },
+  };
+  mat.userData.v18Uniforms = uniforms;
+  mat.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', `#include <common>\nattribute float _fract;\nvarying float vFractF;`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>\nvFractF = _fract;`);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>\nvarying float vFractF;\nuniform float uSemMix;\nuniform vec3 uKeyDir;\nuniform vec3 uBackDir;`)
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        float fr = clamp(vFractF, 0.0, 1.0);
+        vec3 extCol = vec3(0.085, 0.048, 0.020);
+        vec3 intCol = vec3(0.72, 0.61, 0.44); // pale fibrous endocuticle lamellae
+        diffuseColor.rgb = mix(extCol, intCol, smoothstep(0.12, 0.75, fr));`)
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+        roughnessFactor = mix(0.30, 0.58, clamp(vFractF, 0.0, 1.0));`)
+      .replace('#include <opaque_fragment>', `{
+        vec3 NwF = inverseTransformDirection(normal, viewMatrix);
+        float backF = pow(clamp(dot(-NwF, normalize(uBackDir)) * 0.5 + 0.5, 0.0, 1.0), 2.0);
+        outgoingLight += diffuseColor.rgb * vec3(1.0, 0.68, 0.38) * backF * (0.12 + 0.55 * vFractF) * (1.0 - uSemMix);
+        if (uSemMix > 0.001) {
+          float sv = clamp(dot(NwF, normalize(vec3(0.76, 0.28, 0.59))) * 0.55 + 0.42, 0.0, 1.0);
+          outgoingLight = mix(outgoingLight, vec3(pow(sv, 1.3)), uSemMix);
+        }
+      }
+      #include <opaque_fragment>`);
+  };
+  mat.customProgramCacheKey = () => 'MonarchFractureChitinV18-v1';
   return mat;
 }
 

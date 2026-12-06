@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Monarch Cam V18 — This Bug Has REAL GEARS in Its Legs (Issus coleoptratus)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0D121A; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script src="/tools/monarch-v6-imax-sdk/js/monarch_ultra_rig_v7.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {
+  loadVerifiedCinemaFonts,
+  createGpuHudCompositor,
+  assertSafeLatinGlyphs,
+} from '/tools/monarch-v6-imax-sdk/index.js';
+import { FPS, TOTAL_FRAMES, DURATION_S, createPlantWorldV18 } from '/projects/planthopper-gears-monarch-v18/film_plant_world_v18.js';
+import { CAPTIONS, createPlantDirectorV18, drawPlantHudV18 } from '/projects/planthopper-gears-monarch-v18/film_plant_v18.js';
+import VL from '/projects/planthopper-gears-monarch-v18/voice-lock-plant-v18.json';
+import { createPlantNleCompositorV18 } from '/projects/planthopper-gears-monarch-v18/nle_compositor_plant_v18.js';
+
+const params = new URLSearchParams(window.location.search);
+const RENDER_W = parseInt(params.get('w') || '1080', 10);
+const RENDER_H = parseInt(params.get('h') || '1920', 10);
+const MAX_SUB = parseInt(params.get('sub') || '3', 10);
+const LIVE_MODE = params.get('live') === '1';
+
+const allKineticText = (VL.kinetic_specs || []).flatMap((s) => s.rows.flat().map((c) => c.txt || VL.word_tokens[c.i].w))
+  .map((s) => s.replace(/[\u2013\u2014]/g, '-'));
+assertSafeLatinGlyphs(
+  [...allKineticText, ...CAPTIONS.map((c) => c.text.replace(/[\u2013\u2014]/g, '-')), '30 µs', '200×', '3.9 m/s', '5.5 m/s', '700 g', 'GEARS: OFF', 'HYPOTHESIS',
+   '3D RE-ENACTMENT - BURROWS & SUTTON, 2013', 'FEA · 3 TEETH SHARE: 190 MPa (<490 MPa LIMIT)', 'FEA · 1 TOOTH: 570 MPa > LIMIT · 12× DEFL.', 'FINAL MOULT · 240 Hz RAPIER MID-FLANK SNAP', '30,000 fps · 0.03 ms FLASH · 1 µm SDF', '3D ILLUSTRATION · HIND TROCHANTER · 1 µm SDF', 'CHITIN vs STEEL · FLANK STRESS vs ROOT FILLET', 'COUNTERFACTUAL SIM · WITHOUT GEARS', 'NYMPH · GEARS ON', 'ADULT · GEARS OFF'],
+  'Plant-Gears-V18-Kinetic-And-Honesty'
+);
+
+await loadVerifiedCinemaFonts();
+const extraFonts = [
+  { family: 'Montserrat', url: '/@fs/tmp/v18_runtime/node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2', desc: { style: 'normal', weight: '100 900' } },
+  { family: 'Montserrat', url: '/@fs/tmp/v18_runtime/node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-italic.woff2', desc: { style: 'italic', weight: '100 900' } },
+  { family: 'Bebas Neue', url: '/@fs/tmp/v18_runtime/node_modules/@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2', desc: { style: 'normal', weight: '400' } },
+  { family: 'Playfair Display', url: '/@fs/tmp/v18_runtime/node_modules/@fontsource-variable/playfair-display/files/playfair-display-latin-wght-italic.woff2', desc: { style: 'italic', weight: '400 900' } },
+];
+for (const sp of extraFonts) {
+  const resp = await fetch(sp.url);
+  if (!resp.ok) throw new Error(`Failed to load font ${sp.url}: ${resp.status}`);
+  const ff = new FontFace(sp.family, await resp.arrayBuffer(), sp.desc);
+  await ff.load();
+  document.fonts.add(ff);
+}
+await document.fonts.ready;
+console.log('[Fonts Verified] Monarch Cam V18 (Montserrat + Bebas Neue + Playfair Display + IBM Plex Mono)');
+
+const webglCanvas = document.createElement('canvas');
+webglCanvas.width = RENDER_W;
+webglCanvas.height = RENDER_H;
+document.body.appendChild(webglCanvas);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: webglCanvas,
+  antialias: false,
+  alpha: false,
+  powerPreference: 'high-performance',
+  preserveDrawingBuffer: true,
+});
+renderer.setSize(RENDER_W, RENDER_H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.sortObjects = true;
+renderer.autoClear = false;
+
+const camera = new THREE.PerspectiveCamera(36.2, RENDER_W / RENDER_H, 0.0001, 10.0);
+const world = await createPlantWorldV18(renderer, camera);
+const director = createPlantDirectorV18(world, camera);
+const nleComp = createPlantNleCompositorV18(renderer, RENDER_W, RENDER_H, { maxSubframes: MAX_SUB });
+const hud = createGpuHudCompositor(renderer, RENDER_W, RENDER_H);
+
+let uniformGuardDone = false;
+const checkedShots = new Set();
+function assertFiniteMaterialUniforms() {
+  for (let mi = 0; mi < world.allMaterials.length; mi++) {
+    const m = world.allMaterials[mi];
+    if (!m.uniforms) continue;
+    for (const [k, u] of Object.entries(m.uniforms)) {
+      const v = u?.value;
+      if (typeof v === 'number' && !Number.isFinite(v)) throw new Error(`[UniformGuard] mat#${mi}.${k} = ${v}`);
+      if (v && (v.isVector3 || v.isColor)) {
+        const arr = [v.x ?? v.r, v.y ?? v.g, v.z ?? v.b];
+        if (arr.some((c) => typeof c !== 'number' || !Number.isFinite(c))) throw new Error(`[UniformGuard] mat#${mi}.${k} non-finite vec3: ${JSON.stringify(arr)}`);
+      }
+    }
+  }
+}
+
+function renderCompleteFrame(frame, hudOpts = { showCaptions: true }) {
+  const state = nleComp.renderMasterFrame(world, camera, director, frame, hudOpts);
+  if (!uniformGuardDone) { assertFiniteMaterialUniforms(); uniformGuardDone = true; }
+  if (!hudOpts.coverMode && !checkedShots.has(state.shot)) {
+    checkedShots.add(state.shot);
+    const cp = camera.position;
+    if (![cp.x, cp.y, cp.z, camera.fov, camera.near, camera.far].every(Number.isFinite) || cp.length() < 1e-5) {
+      throw new Error(`[CameraGuard] ${state.shot} invalid camera pos=${cp.toArray()} fov=${camera.fov}`);
+    }
+  }
+  if (hudOpts.showCaptions || hudOpts.coverMode) {
+    drawPlantHudV18(hud.ctx, state, hudOpts);
+    hud.composite();
+  }
+  return state;
+}
+
+window.renderFramePNG = (frame, hudOpts = { showCaptions: true }) => {
+  renderCompleteFrame(frame, hudOpts);
+  return webglCanvas.toDataURL('image/png');
+};
+
+window.renderCoverPNG = () => {
+  renderCompleteFrame(24, { showCaptions: false, coverMode: true });
+  return webglCanvas.toDataURL('image/png');
+};
+
+window.benchFrames = (framesList) => {
+  const out = [];
+  for (const f of framesList) {
+    const t0 = performance.now();
+    renderCompleteFrame(f, { showCaptions: true });
+    renderer.getContext().finish();
+    const dt = performance.now() - t0;
+    out.push({ frame: f, ms: Math.round(dt * 10) / 10 });
+  }
+  return out;
+};
+
+window.measureLoopSeamMAE = () => {
+  const gl = renderer.getContext();
+  const b0 = new Uint8Array(RENDER_W * RENDER_H * 4);
+  const bN = new Uint8Array(RENDER_W * RENDER_H * 4);
+  renderCompleteFrame(0, { showCaptions: false });
+  gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, b0);
+  renderCompleteFrame(TOTAL_FRAMES - 2, { showCaptions: false });
+  renderCompleteFrame(TOTAL_FRAMES - 1, { showCaptions: false });
+  gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, bN);
+  let diff = 0;
+  const pxCount = RENDER_W * RENDER_H * 3;
+  for (let i = 0; i < b0.length; i += 4) {
+    diff += Math.abs(b0[i] - bN[i]) + Math.abs(b0[i + 1] - bN[i + 1]) + Math.abs(b0[i + 2] - bN[i + 2]);
+  }
+  return diff / pxCount;
+};
+
+const gl = renderer.getContext();
+const pixelBuf = new Uint8Array(RENDER_W * RENDER_H * 4);
+let activeWS = null;
+let wsWaitResolve = null;
+
+window.connectRawWS = (wsPort, workerId) => new Promise((resolve, reject) => {
+  const ws = new WebSocket(`ws://127.0.0.1:${wsPort}/?w=${workerId}`);
+  ws.binaryType = 'arraybuffer';
+  ws.onmessage = () => {
+    if (wsWaitResolve) { const r = wsWaitResolve; wsWaitResolve = null; r(); }
+  };
+  ws.onopen = () => { activeWS = ws; resolve(true); };
+  ws.onerror = (e) => reject(e);
+});
+
+window.streamFramesWS = async (fStart, fEnd) => {
+  for (let f = fStart; f < fEnd; f++) {
+    renderCompleteFrame(f, { showCaptions: true });
+    gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, pixelBuf);
+    await new Promise((res) => {
+      wsWaitResolve = res;
+      activeWS.send(pixelBuf);
+    });
+  }
+  return fEnd - fStart;
+};
+
+// Live interactive preview playback (audio-synced)
+if (LIVE_MODE) {
+  const audio = new Audio('/exports/planthopper-gears-monarch-v18/Master_Mix_Planthopper_V18.wav');
+  audio.loop = true;
+  window.__plantAudio = audio;
+  let playing = false;
+  let tStart = 0;
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') {
+      e.preventDefault();
+      if (playing) { audio.pause(); playing = false; }
+      else { audio.play(); tStart = performance.now() - audio.currentTime * 1000; playing = true; }
+    }
+  });
+  webglCanvas.addEventListener('click', () => {
+    if (playing) { audio.pause(); playing = false; }
+    else { audio.play(); playing = true; }
+  });
+  const tick = () => {
+    const f = playing ? Math.floor((audio.currentTime % DURATION_S) * FPS) : 24;
+    renderCompleteFrame(f, { showCaptions: true });
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+window.__plantDebug = { world, director, nleComp, renderer, camera, THREE };
+window.__duration = DURATION_S;
+window.__totalFrames = TOTAL_FRAMES;
+window.__IMAX_READY__ = true;
+window.__SHORT_V6_READY__ = true;
+console.log(`[Plant V17 Ready] ${TOTAL_FRAMES} frames (${DURATION_S.toFixed(3)}s) @ ${RENDER_W}x${RENDER_H}, maxSubframes=${MAX_SUB}, hdr=${nleComp.hdrType === THREE.HalfFloatType ? 'RGBA16F' : 'RGBA8'}`);
+</script>
+</body>
+</html>

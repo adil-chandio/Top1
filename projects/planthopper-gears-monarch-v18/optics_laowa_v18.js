@@ -121,6 +121,40 @@ const LENS_FRAG = /* glsl */ `
   }
 `;
 
+const EMBED_FRAG = /* glsl */ `
+  precision highp float;
+  varying vec2 vUv;
+  uniform sampler2D tColor;
+  uniform sampler2D tDepth;
+  uniform sampler2D tEmbed;
+  uniform vec2 uTexel;
+  uniform float uNear;
+  uniform float uFar;
+  uniform float uHasEmbed;
+  uniform float uEmbedDepthZ;
+  uniform float uEmbedBlend;
+  float viewZE( float d ) { return ( uNear * uFar ) / max( 1e-9, ( uFar - d * ( uFar - uNear ) ) ); }
+  void main() {
+    vec3 base = texture2D( tColor, vUv ).rgb;
+    if ( uHasEmbed < 0.5 || vUv.y < 0.10 || vUv.y > 0.92 ) { gl_FragColor = vec4( base, 1.0 ); return; }
+    vec4 tx = texture2D( tEmbed, vUv );
+    if ( tx.a < 0.002 ) { gl_FragColor = vec4( base, 1.0 ); return; }
+    float zScene = viewZE( texture2D( tDepth, vUv ).x );
+    // Text sits at uEmbedDepthZ in real 3D space: foreground insect/leaf nearer than text occludes it!
+    float visible = smoothstep( uEmbedDepthZ - uEmbedDepthZ * 0.035, uEmbedDepthZ + uEmbedDepthZ * 0.035, zScene );
+    // Soft silhouette light-wrap from nearby foreground edges onto monumental letters
+    vec4 g4 = ( texture2D( tEmbed, vUv + vec2( uTexel.x * 3.0, 0.0 ) )
+              + texture2D( tEmbed, vUv - vec2( uTexel.x * 3.0, 0.0 ) )
+              + texture2D( tEmbed, vUv + vec2( 0.0, uTexel.y * 3.0 ) )
+              + texture2D( tEmbed, vUv - vec2( 0.0, uTexel.y * 3.0 ) ) ) * 0.25;
+    float halo = clamp( g4.a - tx.a, 0.0, 1.0 );
+    vec3 col = base + vec3( 1.0, 0.82, 0.50 ) * halo * 0.08;
+    vec3 linText = pow( max( tx.rgb, vec3( 0.0 ) ), vec3( 2.2 ) ) * 1.35;
+    col = mix( col, linText + base * 0.12, tx.a * visible * uEmbedBlend );
+    gl_FragColor = vec4( col, 1.0 );
+  }
+`;
+
 const DOWN_FRAG = /* glsl */ `
   precision highp float;
   varying vec2 vUv;
@@ -181,6 +215,8 @@ const SENSOR_FRAG = /* glsl */ `
   uniform float uSaturation;
   uniform float uTime;
   uniform float uIsSem;
+  uniform float uMonoMix;
+  uniform float uColorEra;
 
   float ign( vec2 p ) {
     return fract( 52.9829189 * fract( dot( p, vec2( 0.06711056, 0.00583715 ) ) ) );
@@ -254,6 +290,12 @@ const SENSOR_FRAG = /* glsl */ `
     // Gentle saturation control in linear (real cuticle is NOT uniformly hyper-saturated)
     float lLin = dot( hdr, vec3( 0.2126, 0.7152, 0.0722 ) );
     hdr = mix( vec3( lLin ), hdr, uSaturation );
+    // NLE era / monochrome drain (1957 archive warm sepia <-> 2013 micro-CT cool cyan, B5 vacuum drain)
+    if ( uColorEra > 0.001 ) {
+      vec3 eraTint = mix( vec3( 1.12, 0.92, 0.68 ), vec3( 0.72, 1.04, 1.12 ), clamp( ( uColorEra - 1.0 ), 0.0, 1.0 ) );
+      hdr = mix( hdr, hdr * eraTint, clamp( uColorEra, 0.0, 1.0 ) * 0.65 + clamp( uColorEra - 1.0, 0.0, 1.0 ) * 0.65 );
+    }
+    if ( uMonoMix > 0.001 ) hdr = mix( hdr, vec3( lLin ), clamp( uMonoMix, 0.0, 1.0 ) );
 
     vec3 col = acesDesat( hdr );
     // SEM PMT amplifier uses linear log/gamma brightness-contrast, NOT filmic color print S-curve
@@ -289,6 +331,7 @@ export class LaowaOpticsV18 {
     this.sceneRT = new THREE.WebGLRenderTarget(width, height, rtOpts);
     this.sceneRT.depthTexture = new THREE.DepthTexture(width, height, THREE.UnsignedIntType);
     this.lensRT = new THREE.WebGLRenderTarget(width, height, { ...rtOpts, depthBuffer: false });
+    this.embedRT = new THREE.WebGLRenderTarget(width, height, { ...rtOpts, depthBuffer: false });
     this.downRTs = [];
     this.upRTs = [];
     let w = Math.max(1, width >> 1);
@@ -326,6 +369,20 @@ export class LaowaOpticsV18 {
         uDofEnable: { value: 1.0 },
       },
     });
+    this.embedMat = new THREE.ShaderMaterial({
+      vertexShader: QUAD_VERT, fragmentShader: EMBED_FRAG, depthTest: false, depthWrite: false,
+      uniforms: {
+        tColor: { value: this.sceneRT.texture },
+        tDepth: { value: this.sceneRT.depthTexture },
+        tEmbed: { value: null },
+        uTexel: { value: new THREE.Vector2(1 / width, 1 / height) },
+        uNear: { value: 1e-5 },
+        uFar: { value: 0.1 },
+        uHasEmbed: { value: 0.0 },
+        uEmbedDepthZ: { value: 0.003 },
+        uEmbedBlend: { value: 1.0 },
+      },
+    });
     this.downMat = new THREE.ShaderMaterial({
       vertexShader: QUAD_VERT, fragmentShader: DOWN_FRAG, depthTest: false, depthWrite: false,
       uniforms: { tColor: { value: null }, uTexel: { value: new THREE.Vector2() }, uThreshold: { value: 0.0 } },
@@ -350,8 +407,19 @@ export class LaowaOpticsV18 {
         uSaturation: { value: 0.88 },
         uTime: { value: 0.0 },
         uIsSem: { value: 0.0 },
+        uMonoMix: { value: 0.0 },
+        uColorEra: { value: 0.0 },
       },
     });
+  }
+
+  /** Optional 3D depth-occluded monumental typography composited in linear HDR BEFORE lens DOF/bloom. */
+  setEmbed({ texture = null, enabled = false, depthZ = 0.003, opacity = 1.0 } = {}) {
+    const u = this.embedMat.uniforms;
+    u.tEmbed.value = texture;
+    u.uHasEmbed.value = enabled && texture ? 1.0 : 0.0;
+    u.uEmbedDepthZ.value = depthZ;
+    u.uEmbedBlend.value = opacity;
   }
 
   /**
@@ -395,6 +463,18 @@ export class LaowaOpticsV18 {
     r.setRenderTarget(this.sceneRT);
     r.clear();
     r.render(scene, camera);
+
+    // 1b. Optional depth-occluded monumental text in linear HDR (receives true lens Airy/bloom downstream)
+    let sceneTex = this.sceneRT.texture;
+    if (this.embedMat.uniforms.uHasEmbed.value > 0.5) {
+      this.embedMat.uniforms.uNear.value = camera.near;
+      this.embedMat.uniforms.uFar.value = camera.far;
+      this.quad.material = this.embedMat;
+      r.setRenderTarget(this.embedRT);
+      r.render(this.quadScene, this.quadCam);
+      sceneTex = this.embedRT.texture;
+    }
+    this.lensMat.uniforms.tColor.value = sceneTex;
 
     // 2. Lens gather + LoCA + Airy MTF
     this.quad.material = this.lensMat;
