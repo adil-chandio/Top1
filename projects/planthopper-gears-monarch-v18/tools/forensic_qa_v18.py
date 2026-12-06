@@ -19,6 +19,7 @@ import sys
 sys.path.insert(0, "/tmp/py")
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+import soundfile as sf
 from scipy import ndimage, signal as sig
 
 FF = "/tmp/py/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2"
@@ -199,14 +200,20 @@ nw = len(hi) // wl
 wrms = np.sqrt(np.mean(hi[: nw * wl].reshape(nw, wl) ** 2, axis=1))
 hiss = float(20.0 * np.log10(float(np.percentile(wrms, 15)) + 1e-12))
 
-# 5. Pillar 7 dry-modal FFT + RT30 decay proof on isolated S03 launch zip (t = 9.3002..9.3066)
-zip_seg = mono[int(9.3000 * 48000) : int(9.3600 * 48000)]
+# 5. Pillar 7 dry-modal FFT + RT30 decay proof on ISOLATED dry joint bus (gear_bus) at S03 launch zip
+gb, sr_gb = sf.read(f"{EXP}/qa_stems/gear_bus_v18.wav", dtype="float32", always_2d=True)
+gb_mono = gb.mean(axis=1)
+zip_seg = gb_mono[int(9.3000 * 48000) : int(9.3600 * 48000)]
 freqs, psd = sig.welch(zip_seg, fs=48000, nperseg=1024)
 band_mask = (freqs >= 4200) & (freqs <= 5600)
 f1_expected = 4897.3
 peak_in_band = float(freqs[band_mask][np.argmax(psd[band_mask])])
-# Envelope decay after last zip click (9.3066s) to -30 dB
-tail_env = np.sqrt(np.convolve(mono[int(9.307 * 48000) : int(9.400 * 48000)] ** 2, np.ones(48) / 48, mode="same"))
+# Also verify modal energy survives into the final MP4 mix during S09 (24.75..25.95)
+mix_freqs, mix_psd = sig.welch(mono[int(24.80 * 48000) : int(25.60 * 48000)], fs=48000, nperseg=4096)
+mix_modal_ratio_db = float(10.0 * np.log10(mix_psd[(mix_freqs >= 4400) & (mix_freqs <= 5400)].mean() /
+                                           mix_psd[(mix_freqs >= 9000) & (mix_freqs <= 13000)].mean() + 1e-12))
+# Envelope decay after last zip click (9.3066s) to -30 dB on isolated dry joint bus
+tail_env = np.sqrt(np.convolve(gb_mono[int(9.307 * 48000) : int(9.400 * 48000)] ** 2, np.ones(48) / 48, mode="same"))
 pk0 = float(np.max(tail_env[: int(0.004 * 48000)])) + 1e-9
 below = np.where(tail_env < pk0 * (10 ** (-30.0 / 20.0)))[0]
 rt30_ms = float(below[0] / 48.0) if len(below) else 999.0
@@ -244,6 +251,7 @@ rep = {
         "rapier_impacts_rendered": aud_rep["rapier_impacts_rendered"],
         "max_av_sync_error_us": aud_rep["max_av_sync_error_us"],
         "modal_f1_1000x_peak_hz": round(peak_in_band, 1),
+        "mix_s09_modal_band_ratio_db": round(mix_modal_ratio_db, 2),
         "joint_rt30_ms": round(rt30_ms, 2),
         "joint_reverb": "NONE (RT30 < 35 ms)",
     },

@@ -740,7 +740,7 @@ export async function createPlantWorldV18(renderer, camera) {
   const steelGear = histGlb.scene.getObjectByName('steel_micro_gear').clone(true);
   steelGear.scale.setScalar(0.27); // 4.12 mm -> 1.11 mm at matched macro scale
   steelGear.position.set(0.38 * MM, 0.02 * MM, -0.06 * MM);
-  applyChitinMaterial(steelGear, { color: '#c4ccd6', metalness: 0.94, roughness: 0.20, clearcoat: 0.1, thinFilmNm: 0, patternMode: 3, patternScale: 1000 });
+  applyChitinMaterial(steelGear, { color: '#cfd6df', metalness: 0.88, roughness: 0.24, clearcoat: 0.1, thinFilmNm: 0, patternMode: 0, patternScale: 1000 });
   morphSet.add(steelGear);
 
   const morphChitinMat = v18Gears.cuticleL.clone();
@@ -748,13 +748,17 @@ export async function createPlantWorldV18(renderer, camera) {
   morphChitinMat.userData.v18Uniforms.uFeaStressMix = { value: 0.0 };
   morphChitinMat.userData.v18Uniforms.uFeaOverload = { value: 0.0 };
   morphChitinMat.userData.v18Uniforms.uFeaDeflectUm = { value: 0.0 };
-  morphChitinMat.onBeforeCompile = v18Gears.cuticleL.onBeforeCompile;
+  const _stageOBC = v18Gears.cuticleL.onBeforeCompile;
+  morphChitinMat.onBeforeCompile = (shader, rnd) => {
+    _stageOBC(shader, rnd);
+    Object.assign(shader.uniforms, morphChitinMat.userData.v18Uniforms); // bind CLONED FEA uniforms, not stage closure!
+  };
   morphChitinMat.customProgramCacheKey = v18Gears.cuticleL.customProgramCacheKey;
   kit.allV18Mats.add(morphChitinMat);
   const morphChitinStrip = new THREE.Mesh(kit.gearGeo.trochanter_L, morphChitinMat);
-  morphChitinStrip.scale.setScalar(1.65); // V18 400 um trochanter -> ~0.66 mm display strip on LEFT half
-  morphChitinStrip.rotation.z = Math.PI;
-  morphChitinStrip.position.set(0.30 * MM, 0.02 * MM, 0.04 * MM);
+  morphChitinStrip.scale.setScalar(2.35); // V18 200 um pitch R -> 0.47 mm crescent on LEFT half
+  morphChitinStrip.rotation.z = 0.0; // shark-fin teeth point +X toward machined steel involute gear on right
+  morphChitinStrip.position.set(-0.52 * MM, 0.02 * MM, 0.08 * MM);
   morphSet.add(morphChitinStrip);
 
   // Root-fillet stress ribbons: coral sharp-corner vs cyan smooth fillet
@@ -892,7 +896,7 @@ export async function createPlantWorldV18(renderer, camera) {
       U.uFillDir.value.set(-0.45, 0.25, 0.86).normalize();
       U.uRimDir.value.set(-0.62, 0.35, -0.70).normalize();
       if (sceneId === 'ADULT_COXA_FRICTION_STAGE') { rimInt = 1.05; sbCol = '#d8fff8'; }
-      if (sceneId === 'CHITIN_STEEL_MORPH_ATELIER') { keyInt = 1.15; skyInt = 0.48; sbPow = 2.2; }
+      if (sceneId === 'CHITIN_STEEL_MORPH_ATELIER') { keyInt = 1.15; skyInt = 0.42; sbPow = 2.2; rimCol = '#e6eef8'; sbCol = '#fff0d8'; }
     } else if (sceneId === 'DEW_NETTLE_CANOPY') {
       clearHex = 0x101b14;
       U.uKeyDir.value.set(0.48, 0.74, 0.47).normalize();
@@ -1418,7 +1422,7 @@ export async function createPlantWorldV18(renderer, camera) {
       shadowHalf = 0.0028;
       const morphU = smoothstep(CUES.one_way_t - 0.2, CUES.root_fillets_t + 0.4, t);
       steelGear.rotation.z = -t * 0.35;
-      morphChitinStrip.rotation.z = Math.PI + Math.sin(t * 0.8) * 0.08;
+      morphChitinStrip.rotation.z = Math.sin(t * 0.8) * 0.08;
       // As morph advances, steel takes on warm amber reflection & chitin gains metallic glint
       steelGear.traverse((o) => {
         if (o.isMesh) {

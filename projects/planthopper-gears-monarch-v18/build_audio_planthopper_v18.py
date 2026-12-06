@@ -516,7 +516,8 @@ def main():
     apply_vacuum_window(pre, vac_t0, vac_t1, taper_s=0.008)
 
     out_wav = os.path.join(EXPORT_DIR, "Master_Mix_Planthopper_V18.wav")
-    master_info = pure_linear_lookahead_master_v18(pre, out_wav, target_i=-14.0, ceiling_db=-1.5)
+    sf.write(os.path.join(CACHE_DIR, "gear_bus_v18.wav"), gear_bus, SR, subtype="FLOAT")
+    master_info = pure_linear_lookahead_master_v18(pre, out_wav, target_i=-13.8, ceiling_db=-1.5)
 
     master_pcm, _ = sf.read(out_wav, dtype="float32", always_2d=True)
     apply_vacuum_window(master_pcm, vac_t0 + 0.010, vac_t1 - 0.010, taper_s=0.005)
