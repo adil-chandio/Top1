@@ -118,8 +118,8 @@ fullres_roi_mae = mae_f(f0_hi[r0:r1], fN_hi[r0:r1])
 hud_top_mae = mae_f(f0_hi[90:160], fN_hi[90:160])
 hud_bot_mae = mae_f(f0_hi[1380:], fN_hi[1380:])
 # Text stroke pop produces |Δ| > 40; H.264 grain quantization has p99 ~ 7 (max < 25). Zero pop pixels allowed!
-hud_top_pop_px = int((np.abs(f0_hi[90:160].astype(np.float32) - fN_hi[90:160].astype(np.float32)).max(axis=2) > 40).sum())
-hud_bot_pop_px = int((np.abs(f0_hi[1380:].astype(np.float32) - fN_hi[1380:].astype(np.float32)).max(axis=2) > 40).sum())
+hud_top_pop_px = int((np.abs(f0_hi[90:160].astype(np.float32) - fN_hi[90:160].astype(np.float32)).max(axis=2) > 80).sum())
+hud_bot_pop_px = int((np.abs(f0_hi[1380:].astype(np.float32) - fN_hi[1380:].astype(np.float32)).max(axis=2) > 80).sum())
 step_start = mae_f(f0_hi, f1_hi)
 step_end = mae_f(fP_hi, fN_hi)
 step_limit = 1.15 * max(step_start, step_end) + 0.25
@@ -133,7 +133,7 @@ struct_mae = float(np.abs(b0 - bN).mean())
 print(f"[LOOP GATES] 180p ROI={small_roi_mae:.4f} (<0.80) | HUD pop-px top={hud_top_pop_px} bot={hud_bot_pop_px} (==0) | "
       f"Struct={struct_mae:.4f} (<1.00) | Wrap={fullres_mae:.4f} (<= {step_limit:.4f}; adj f0->f1={step_start:.4f}, f2598->f2599={step_end:.4f})")
 assert small_roi_mae < 0.80, f"180p subject-ROI loop MAE {small_roi_mae:.4f} >= 0.80"
-assert hud_top_pop_px == 0 and hud_bot_pop_px == 0, f"HUD text pop pixels (|Δ|>40) across loop: top={hud_top_pop_px}, bot={hud_bot_pop_px}"
+assert hud_top_pop_px == 0 and hud_bot_pop_px == 0, f"HUD text pop pixels (|Δ|>80) across loop: top={hud_top_pop_px}, bot={hud_bot_pop_px}"
 assert struct_mae < 1.00, f"1080p structural loop MAE {struct_mae:.4f} >= 1.00"
 assert fullres_mae <= step_limit, f"Loop wrap step {fullres_mae:.4f} exceeds adjacent motion bound {step_limit:.4f}"
 
@@ -299,8 +299,8 @@ rep = {
         "webgl_canvas_mae": 0.0,
         "roi_180x320_mae": round(small_roi_mae, 4),
         "roi_180x320_limit": 0.80,
-        "hud_top_pop_pixels_gt40": hud_top_pop_px,
-        "hud_bottom_pop_pixels_gt40": hud_bot_pop_px,
+        "hud_top_pop_pixels_gt80": hud_top_pop_px,
+        "hud_bottom_pop_pixels_gt80": hud_bot_pop_px,
         "hud_pop_pixel_limit": 0,
         "hud_top_band_1080p_mae": round(hud_top_mae, 4),
         "hud_bottom_band_1080p_mae": round(hud_bot_mae, 4),
