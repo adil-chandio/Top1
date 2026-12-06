@@ -601,10 +601,47 @@ export async function createPlantWorldV18(renderer, camera) {
   moultGearStage.add(moultGearsV18.root);
   const moultFractV18 = attachMidflankFractureV18(kit, moultGearsV18, moultGearStage);
   const moultShardsV18 = [];
+  const shedInitP = [];
+  const shedBakeOrigin = new THREE.Vector3();
   for (let i = 0; i < 7; i++) {
     const sm = new THREE.Mesh(kit.fractGeo.tooth5_cap, kit.fractMat);
+    sm.scale.setScalar(1.7); // readable exuvial flakes at the tooth nip (same Rapier rigid-body trajectories)
     moultGearStage.add(sm);
     moultShardsV18.push(sm);
+    const ip = new THREE.Vector3(), iq = new THREE.Quaternion();
+    if (kit.sampleP6('moult_shed', 0, i, ip, iq)) { shedInitP.push(ip); shedBakeOrigin.add(ip); }
+  }
+  if (shedInitP.length) shedBakeOrigin.multiplyScalar(1 / shedInitP.length);
+  // Rapier moult_shed arc was authored above its y=-300um exuvial floor; remap that arc onto the live tooth nip!
+  const shedNipOrigin = new THREE.Vector3(0, -12 * UM, 95 * UM);
+  // Smooth gearless adult coxal condyles sitting right behind the nymphal gear crescents, revealed on shed
+  const adultPivotGeo = new THREE.SphereGeometry(155 * UM, 40, 28);
+  {
+    const pa = adultPivotGeo.getAttribute('position');
+    const b1 = new Float32Array(pa.count * 4), b2 = new Float32Array(pa.count * 4);
+    for (let i = 0; i < pa.count; i++) {
+      const open = 0.58 + 0.38 * Math.max(0, pa.getZ(i) / (155 * UM));
+      b1.set([open, 0.52, 0.10, 0.55], i * 4);
+      b2.set([0.0, 1.0, 0.12, 0.0], i * 4);
+    }
+    adultPivotGeo.setAttribute('_bake1', new THREE.BufferAttribute(b1, 4));
+    adultPivotGeo.setAttribute('_bake2', new THREE.BufferAttribute(b2, 4));
+  }
+  const adultPivotMat = createNymphCuticleMaterialV18({ envMapIntensity: 0.62 });
+  adultPivotMat.color.set('#6b5236'); // pale newly-moulted adult sclerite (warmer than S17 '#4a3722')
+  adultPivotMat.roughness = 0.42;
+  adultPivotMat.clearcoat = 0.22;
+  adultPivotMat.userData.v18Uniforms.uKeyDir.value.copy(v18KeyDirW);
+  adultPivotMat.userData.v18Uniforms.uBackDir.value.copy(v18BackDirW);
+  adultPivotMat.uniforms = adultPivotMat.userData.v18Uniforms;
+  kit.allV18Mats.add(adultPivotMat);
+  const adultPivotL = new THREE.Mesh(adultPivotGeo, adultPivotMat);
+  const adultPivotR = new THREE.Mesh(adultPivotGeo, adultPivotMat);
+  for (const [dome, sx] of [[adultPivotL, -1], [adultPivotR, 1]]) {
+    dome.position.set(sx * 165 * UM, -30 * UM, -65 * UM);
+    dome.userData.baseScale = new THREE.Vector3(0.82, 1.08, 0.48);
+    dome.scale.copy(dome.userData.baseScale);
+    moultGearStage.add(dome);
   }
   const coxaDome = new THREE.Mesh(new THREE.SphereGeometry(0.085, 28, 20));
   applyChitinMaterial(coxaDome, { color: '#4a3a26', roughness: 0.38, clearcoat: 0.5, thinFilmNm: 270, subsurface: 0.35, patternMode: 1, patternScale: 12 });
@@ -1338,20 +1375,46 @@ export async function createPlantWorldV18(renderer, camera) {
         }
         shedBacking.visible = false; // V18 hero gear pair replaces V17 flat orange backing!
         moultGearStage.visible = true;
-        const vanishRoll = smoothstep(CUES.gears_vanish_t - 0.35, CUES.gears_vanish_t + 0.9, t);
-        moultGearsV18.pivotL.rotation.z = vanishRoll * 0.22;
-        moultGearsV18.pivotR.rotation.z = -vanishRoll * 0.22;
-        // Mid-flank 5th-tooth snap fires right as exuvia teeth release!
+        // Pre-shed micro-tension roll, then at gears_vanish_t BOTH nymphal trochanter gears physically
+        // unmesh, peel outward & gravity-drop out of frame -> smooth adult coxal condyles revealed!
+        const preRoll = smoothstep(CUES.gears_vanish_t - 0.35, CUES.gears_vanish_t, t) * 0.08;
+        const shedU = clamp((t - CUES.gears_vanish_t) / 1.12);
+        const g = shedU * shedU; // gravity accel from rest at release
+        for (const [piv, sx] of [[moultGearsV18.pivotL, -1], [moultGearsV18.pivotR, 1]]) {
+          piv.position.set(sx * (200 * UM + 0.30 * MM * shedU), -0.08 * MM * shedU - 1.35 * MM * g, 0.14 * MM * shedU);
+          piv.rotation.set(sx * -0.85 * g, sx * 0.55 * g, sx * -(preRoll + 0.26 * shedU + 1.25 * g));
+          piv.visible = shedU < 0.995;
+        }
+        const revealU = smoothstep(0.04, 0.55, shedU);
+        adultPivotL.scale.copy(adultPivotL.userData.baseScale).multiplyScalar(lerp(0.84, 1.0, revealU));
+        adultPivotR.scale.copy(adultPivotR.userData.baseScale).multiplyScalar(lerp(0.84, 1.0, revealU));
+        // Mid-flank 5th-tooth snap fires right as exuvia teeth release; snapped splinters ride the falling L gear
         moultFractV18.update(t - (CUES.gears_vanish_t - 0.12));
-        const shedTauSim = Math.min(0.034, Math.max(0, (t - (CUES.gears_vanish_t - 0.30)) * 0.012));
+        if (shedU > 0) {
+          moultFractV18.flyGrp.position.copy(moultGearsV18.pivotL.position);
+          moultFractV18.flyGrp.quaternion.copy(moultGearsV18.pivotL.quaternion);
+          moultFractV18.flyGrp.visible = shedU < 0.85;
+        } else {
+          moultFractV18.flyGrp.position.set(0, 0, 0);
+          moultFractV18.flyGrp.quaternion.identity();
+          moultFractV18.flyGrp.visible = true;
+        }
+        // EXACT audio-matched sim clock (13 contacts at 42.899 / 43.246 / 43.594 s) — zero AV-sync change!
+        const shedTauSim = Math.min(0.014, Math.max(0, (t - (CUES.gears_vanish_t - 0.30)) * 0.012));
+        const flakeFall = Math.max(0, t - (CUES.gears_vanish_t + 0.74)); // after final Rapier contact (43.594s), gravity takes flakes down
         for (let i = 0; i < moultShardsV18.length; i++) {
-          moultShardsV18[i].visible = shedTauSim > 0;
+          moultShardsV18[i].visible = shedTauSim > 0 && shedU < 0.995;
           if (kit.sampleP6('moult_shed', shedTauSim, i, tmpP, tmpQ)) {
-            moultShardsV18[i].position.copy(tmpP);
+            moultShardsV18[i].position.copy(tmpP).sub(shedBakeOrigin).add(shedNipOrigin);
+            moultShardsV18[i].position.x += (i - 3) * 0.045 * MM * flakeFall;
+            moultShardsV18[i].position.y -= 1.9 * MM * flakeFall * flakeFall;
             moultShardsV18[i].quaternion.copy(tmpQ);
+            if (flakeFall > 0) moultShardsV18[i].rotateX(flakeFall * (2.0 + i * 0.35));
           }
         }
-        for (const m of allMaterials) if (m.uniforms?.uMonoMix) m.uniforms.uMonoMix.value = 0.82;
+        // Vacuum drains color to monochrome; once gears are thrown away, warm adult cuticle blooms back!
+        const monoBack = lerp(0.85, 0.22, smoothstep(CUES.gears_vanish_t + 0.05, CUES.gears_vanish_t + 0.95, t));
+        for (const m of allMaterials) if (m.uniforms?.uMonoMix) m.uniforms.uMonoMix.value = monoBack;
       }
       moultDust.material.uniforms.uTime.value = t;
     } else if (activeSet === 'ADULT_COXA_FRICTION_STAGE') {
