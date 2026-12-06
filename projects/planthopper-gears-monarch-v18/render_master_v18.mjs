@@ -387,7 +387,7 @@ async function runFullRender(vitePort, opts) {
     ffArgs.push(
       '-i', opts.audio,
       '-map', '0:v:0', '-map', '1:a:0',
-      '-c:v', 'libx264', '-preset', 'medium', '-crf', opts.crf, '-g', '30', '-bf', '2',
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', opts.crf, '-g', '30', '-bf', '2', '-x264-params', 'mbtree=0',
       '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
       '-af', 'alimiter=limit=0.708:level=false',
       '-c:a', 'aac', '-b:a', '320k', '-ar', '48000',
@@ -395,7 +395,7 @@ async function runFullRender(vitePort, opts) {
     );
   } else {
     ffArgs.push(
-      '-c:v', 'libx264', '-preset', 'medium', '-crf', opts.crf, '-g', '30', '-bf', '2',
+      '-c:v', 'libx264', '-preset', 'medium', '-crf', opts.crf, '-g', '30', '-bf', '2', '-x264-params', 'mbtree=0',
       '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
       '-movflags', '+faststart', finalMp4
     );

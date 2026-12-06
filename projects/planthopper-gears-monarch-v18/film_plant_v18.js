@@ -374,7 +374,7 @@ export function createPlantDirectorV18(world, camera) {
         transition: null,
       },
       hud: {
-        time: rawT,
+        time: isFinalLoopFrame ? 0.0 : rawT,
         frame: f,
         shot: isFinalLoopFrame ? 'S01' : shot.id,
         shotU: u,
@@ -569,7 +569,7 @@ export function drawPlantHudV18(ctx, state, opts = { showCaptions: true }) {
     return;
   }
 
-  if (!opts.showCaptions || hud.isLoopSeam) { ctx.restore(); return; }
+  if (!opts.showCaptions) { ctx.restore(); return; } // isLoopSeam renders S01 f=0 world -> MUST render S01 f=0 HUD too!
 
   const t = hud.time;
   const inTrans = Boolean(state.nle?.transition?.active);

@@ -34,7 +34,7 @@ if [ "$BYTES" -gt 95000000 ]; then
     -i "$EXP/Planthopper_RealGears_UltraMonarch_V18_archival_uncapped.mp4" \
     -map 0:v:0 -map 0:a:0 \
     -c:v libx264 -preset slow -crf 16 -maxrate 8.5M -bufsize 17M -profile:v high -level 4.0 \
-    -g 30 -bf 2 -pix_fmt yuv420p \
+    -g 30 -bf 2 -x264-params mbtree=0 -pix_fmt yuv420p \
     -c:a copy \
     "${META[@]}" \
     "$VOUT"
