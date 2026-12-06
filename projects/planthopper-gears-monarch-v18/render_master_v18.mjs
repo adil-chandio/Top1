@@ -411,7 +411,12 @@ async function main() {
     root: ROOT,
     optimizeDeps: { noDiscovery: true, include: [] },
     resolve: { alias: { three: '/tmp/v18_runtime/node_modules/three' } },
-    server: { port: 0, host: '127.0.0.1', fs: { allow: [ROOT, '/tmp/v18_runtime', '/tmp/v6_runtime', '/tmp/sparticuz_libs'] } },
+    server: {
+      port: 0, host: '127.0.0.1',
+      hmr: false, // NEVER full-reload render workers when source files are edited/committed mid-render!
+      watch: { ignored: ['**/*'] },
+      fs: { allow: [ROOT, '/tmp/v18_runtime', '/tmp/v6_runtime', '/tmp/sparticuz_libs'] },
+    },
     logLevel: 'error',
   });
   await vite.listen();
