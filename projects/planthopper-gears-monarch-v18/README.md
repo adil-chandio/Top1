@@ -107,8 +107,64 @@ Pillar 2 outputs live in `exports/planthopper-gears-monarch-v18/nymph/` (git-ign
 `V18_Pillar2_LivingNymph_ElasticCrouch_9x16_1080p.mp4`, `scorecard_nymph_v18.json`.
 Live showcase (`serve_preview_v18.mjs`, port 4177) switches between **Pillar 1 · Hero Gears** and **Pillar 2 · Living Nymph** with an interactive elastic-crouch slider.
 
-## Remaining Pillars (awaiting nymph look-lock approval)
+## Pillar 6 — FEA Compliance, Root-Fillet Stress & Rapier 240 Hz Fracture/Moult (LOCKED)
 
-- **Pillar 6**: FEA/Rapier-calibrated flank compliance (`~1.21 µm` under 3-tooth load, Guilbert 2025) & 5th-tooth fracture micro-event around stationary contact.
-- **Pillar 7**: 50,000 teeth/s dry-cuticle contact audio synthesis + 5,000–30,000 fps high-speed shutter language.
-- **Master film**: full cached 1080×1920 2600-frame / 86.67 s V18 render (~7–8 h on 2-vCPU SwiftShader) + automated QA & Drive package — **do not start until user locks nymph look**.
+User look-lock decision: **`lock_and_render`**.
+
+| Sub-system | Measured result |
+|---|---|
+| **Guilbert et al. 2025 FEA** (`pillar6_fea_v18.json`) | `E = 8.5 GPa`, hind-leg jump force `Fc = 46.37 mN`, chitin flexural strength `490 MPa`. **3-tooth load sharing**: tip deflection **`1.21 µm`**, peak von Mises **`190 MPa`** → **SF `2.58`**. **1-tooth overload**: **`3.63 µm`**, **`570 MPa`** → **SF `0.86`** (fracture initiates at `u = 0.455`). **Root-stress / flank-stress ratio = `0.357`** (curved root fillets resist shear better than sharp steel roots — visualized in S22/S23 atelier with 2.45× loupe) |
+| **S08 FEA compliance insert** (`21.45..23.70 s`) | Flank elastically yields `1.21 → 3.63 µm` under load with GPU FEA stress field (`uFeaStressMix`, `uFeaOverload`) driven from solved beam/cantilever model, then unloads back to unloaded conjugate mesh |
+| **Rapier 0.21 240 Hz CCD bakes** (`rapier_fracture_v18.json`) | `lengthUnit = 1.0` (mm world), `S = 1000`, 7×f32/body/frame. `midflank_snap`: 5 bodies, 96 frames, **50 contacts** (25 rendered audio impacts). `moult_shed`: 7 bodies, 180 frames, **13 contacts** (all 13 rendered) |
+| **S16 final moult plot twist** (`41.31..45.0 s`) | 220 ms anechoic **vacuum window** (`42.085..42.305 s`) → red `GEARS: OFF` slam → 7 chitin gear shards shed at `gears_vanish_t = 42.852 s`, exposing smooth adult hind-coxal pivots |
+
+## Pillar 7 — Exact ω(t) Telemetry & Dry Modal Chitin Audio (ALL GATES PASS)
+
+| Sub-system | Measured result |
+|---|---|
+| **`export_gear_omega_v18.mjs`** | Exports actual runtime conjugate gear angular velocity `ω(t)` at **120 Hz** (10,401 samples over 86.67 s) with sub-step tooth-crossing interpolation across whitelisted meshing sets: **89 tooth engagements**, real-time peak **`50,000 teeth/s`** @ `9.3083 s` (`Δθ = 8.5° = 0.158333 rad` per tooth) |
+| **Guilbert dry modal bank** | Measured chitin trochanter modal frequencies scaled 1000× into audible band: `f1 = 4.897 MHz → 4,897.3 Hz`, root mode `0.967 MHz`, stub `16.488 MHz`, `Q = 28.6` (`E = 8.5 GPa`, loss factor `η = 0.035`). **Zero hall reverb on `gear_bus`**: isolated dry-bus RT30 = **`18.44 ms`** |
+| **S09 30 µs synchronization** | High-speed time dilation (`realDil = 700×`) visual + audio proof of Burrows & Sutton 30 µs left/right synchronization window (`24.731..25.95 s`, 73 ω-driven engagements) |
+| **Master mix (`Master_Mix_Planthopper_V18.wav`)** | 48 kHz stereo PCM, **integrated `-14.0 LUFS`** (linear gain only, no `loudnorm` pumping), LRA `1.4 LU`, **true peak `-1.9 dBTP`**, vacuum **`-240.0 dBFS`**, VO line spread **`0.0 dB`**, loop-sample jump **`0.0`**, **max AV sync error `10.333 µs`** (hard gate `≤ 30 µs`) |
+
+## Master Film Pipeline, Director Lint & Forensic QA
+
+`voice-lock-plant-v18.json` is **SHA-locked** (28 shots, 2,600 frames @ 30 fps = 86.667 s seamless loop).
+`render_master_v18.mjs` runs with **Vite HMR & file-watch disabled** so mid-render edits/commits never reload workers, and writes resumable 100-frame H.264 CRF-14 plates before a unified `libx264 medium crf 16` High@L4.0 BT.709 concat pass.
+
+```bash
+# 1. Export exact 120 Hz gear telemetry omega(t) (< 60 s, WebGL render stubbed)
+node projects/planthopper-gears-monarch-v18/export_gear_omega_v18.mjs
+
+# 2. Compile Pillar 7 master mix + SRT/VTT + audio_report_plant_v18.json (~48 s)
+PYTHONPATH=/tmp/py python3 projects/planthopper-gears-monarch-v18/build_audio_planthopper_v18.py
+
+# 3. Runtime 2600-frame director linter -> director_lint_v18.json (PASS: 0 errors, 28/28 shots)
+node projects/planthopper-gears-monarch-v18/tools/director_lint_v18.mjs
+
+# 4. Resumable 1080x1920 2600-frame master render (HMR disabled, 2 workers, 100f chunks)
+node projects/planthopper-gears-monarch-v18/render_master_v18.mjs \
+  --page /projects/planthopper-gears-monarch-v18/page_plant_v18.html \
+  --mode full --w 1080 --h 1920 --frames 2600 --workers 2 --chunk 100 \
+  --build-dir /tmp/v18_master_build \
+  --export-dir exports/planthopper-gears-monarch-v18/master \
+  --out-name Master_VideoOnly_Planthopper_V18.mp4
+
+# 5. Lossless -c:v copy mux + AAC 320k + BT.709 & CC-BY metadata (+ 95 MB Drive broadcast guard)
+bash projects/planthopper-gears-monarch-v18/tools/remux_v18.sh
+
+# 6. End-to-end decoded forensic QA on the final H.264/AAC deliverable
+PYTHONPATH=/tmp/py python3 projects/planthopper-gears-monarch-v18/tools/forensic_qa_v18.py
+
+# 7. 1920x1080 YouTube thumbnails A / B / C from caption-free 1080x1920 V18 frames
+node projects/planthopper-gears-monarch-v18/tools/thumbs/build_thumbs_v18.mjs
+```
+
+### Master Deliverables (`exports/planthopper-gears-monarch-v18/master/`)
+
+- `Planthopper_RealGears_UltraMonarch_V18.{mp4,srt,vtt}` — final 1080×1920 @ 30 fps H.264/AAC master + locked captions
+- `Cover_Planthopper_V18.png` — 1080×1920 micro-CT hero cover
+- `Thumb_{A_Glinting_Gears,B_Nature_vs_Machine,C_The_Throwaway}.{png,jpg}` — 1920×1080 thumbnails
+- `Loop_Seam_Planthopper_V18.jpg` — decoded full-res frame 0 vs 2599 + 10× |Δ| proof (gate `< 0.5 / 255`)
+- `QA_All28_Final_Planthopper_V18.jpg` — all 28 shots decoded from final MP4 with Laplacian sharpness & HS-flash tags
+- `forensic_qa_v18.json`, `audio_report_plant_v18.json`, `director_lint_v18.json`
