@@ -1,0 +1,138 @@
+[
+  {
+    "file": "thumb-egg-9x16-final.png",
+    "size": [
+      1080,
+      1920
+    ],
+    "luma": 76.1,
+    "contrast": 174,
+    "saturation": 113.4,
+    "saliency": {
+      "centroid": [
+        0.502,
+        0.486
+      ],
+      "concentration": 0.985,
+      "centre_biased": true,
+      "share": 5.0
+    },
+    "text_load_pct": 2.14,
+    "small_size_survival": 1.0,
+    "distinctness": 0.659,
+    "competing_thumbs_in_centroid": 70,
+    "checks": {
+      "luma_in_band": true,
+      "contrast_ok": true,
+      "focal_centred": true,
+      "focal_concentrated": true,
+      "small_size_survives": true,
+      "text_load_ok": true,
+      "distinct_enough": true
+    },
+    "score": "7/7",
+    "verdict": "PASS"
+  },
+  {
+    "file": "thumb-egg-9x16-v2-final.png",
+    "size": [
+      1080,
+      1920
+    ],
+    "luma": 79.1,
+    "contrast": 177,
+    "saturation": 150.3,
+    "saliency": {
+      "centroid": [
+        0.506,
+        0.486
+      ],
+      "concentration": 0.975,
+      "centre_biased": true,
+      "share": 5.0
+    },
+    "text_load_pct": 4.86,
+    "small_size_survival": 1.0,
+    "distinctness": 0.649,
+    "competing_thumbs_in_centroid": 70,
+    "checks": {
+      "luma_in_band": true,
+      "contrast_ok": true,
+      "focal_centred": true,
+      "focal_concentrated": true,
+      "small_size_survives": true,
+      "text_load_ok": true,
+      "distinct_enough": true
+    },
+    "score": "7/7",
+    "verdict": "PASS"
+  },
+  {
+    "file": "thumb-wolf-9x16-final.png",
+    "size": [
+      1080,
+      1920
+    ],
+    "luma": 48.1,
+    "contrast": 145,
+    "saturation": 126.4,
+    "saliency": {
+      "centroid": [
+        0.463,
+        0.495
+      ],
+      "concentration": 0.894,
+      "centre_biased": true,
+      "share": 5.0
+    },
+    "text_load_pct": 1.48,
+    "small_size_survival": 1.0,
+    "distinctness": 0.642,
+    "competing_thumbs_in_centroid": 70,
+    "checks": {
+      "luma_in_band": true,
+      "contrast_ok": true,
+      "focal_centred": true,
+      "focal_concentrated": true,
+      "small_size_survives": true,
+      "text_load_ok": true,
+      "distinct_enough": true
+    },
+    "score": "7/7",
+    "verdict": "PASS"
+  },
+  {
+    "file": "thumb-wolf-9x16-v3-final.png",
+    "size": [
+      1080,
+      1920
+    ],
+    "luma": 73.7,
+    "contrast": 181,
+    "saturation": 131.4,
+    "saliency": {
+      "centroid": [
+        0.499,
+        0.477
+      ],
+      "concentration": 0.962,
+      "centre_biased": true,
+      "share": 5.0
+    },
+    "text_load_pct": 5.62,
+    "small_size_survival": 1.0,
+    "distinctness": 0.627,
+    "competing_thumbs_in_centroid": 70,
+    "checks": {
+      "luma_in_band": true,
+      "contrast_ok": true,
+      "focal_centred": true,
+      "focal_concentrated": true,
+      "small_size_survives": true,
+      "text_load_ok": true,
+      "distinct_enough": true
+    },
+    "score": "7/7",
+    "verdict": "PASS"
+  }
+]
