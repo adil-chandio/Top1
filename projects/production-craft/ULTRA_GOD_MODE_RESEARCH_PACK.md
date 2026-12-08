@@ -169,3 +169,40 @@ script (my packs) → animals (assets/gobkit + Horse + more GLBs!) → scene (HD
 → motion (attack/walk clips + procedural gaits) → render (chunks) → VO (Kokoro draft / voice-00 final)
 → sound (CC0 SFX + music bed) → captions (HUD v2 / remocn) → master + QA → DRIVE link!
 ```
+
+---
+
+# 🌊 WAVE 5 ADDENDUM — THE FINAL "INVINCIBLE" PIECES (2026-12-08)
+## 💎 #1 PHOTOREAL BACKGROUNDS = GAUSSIAN SPLATS (three.js NATIVE r186!)
+- three.js r186 (Sep 2026) = **NATIVE GaussianSplat** + SPZ/PLY/SPLAT/KSPLAT loaders (7KB!) — real scanned scenes/objects as 3D backgrounds!
+- **`WilliamLiu-1997/Gaussian-Splat-Lite` ★548** = WebGPU + **WebGL2 support** (hamara renderer compatible!) + GaussianSplats3D + Spark (LOD/streaming)
+- = real jungle/ice/cave scans = "photoreal environment" tier without modeling!
+
+## 💎 #2 MOTION GRAPHICS SKILLS (premium animations, zero guesswork!)
+- **`Darkshanu/motion-graphics-skills`** — 6 SKILL.md + MCP + zero-dep Python compiler: **RK4 spring physics (exact!), Lottie JSON, 60fps kinetic SVG, GLSL shaders (aurora-mesh/liquid-chrome/noir-grain!), BPM storyboards + ffmpeg plans!**
+- **`misbahsy/24fps-skills`** — **4,600+ motion presets + 2,100 editor presets (captions/hooks/transitions/grades/font-pairs!) + 40 explainer styles**, MIT engine (HyperFrames/Remotion)!
+- `avenoxai/avenoxskills` ★176 — production video-pipeline skills!
+
+## 💎 #3 EDITING LAYER = ffmpeg-skill (41 TOOLS + MCP!)
+- **`kajisho5/ffmpeg-skill`** — probe→edit→verify workflow: cut/join/silence-removal/captions+karaoke/overlays/**HDR→SDR + LUTs**/audio dynamics/sync-drift/multicam/**loudness (LUFS!)**/platform exports/delivery checks! Machine-readable contract + MCP!
+- = hamara MASTER/QA layer = broadcast-grade automated!
+
+## 💎 #4 VOICE AT FLASH SPEED (CPU benchmarks measured!)
+- **Piper TTS (`piper-tts` pypi) = 8-14x FASTER than real-time on CPU!** (Kokoro 0.9x = quality option!)
+- **faster-whisper (pypi) = word timestamps!** = WORD-TIMED captions + camera beats 100% automated!
+- `agjs/voicebox` = self-hosted OpenAI-compatible TTS/STT server (Piper + Kokoro + whisper)!
+
+# 👑 FINAL "MONARCH INVINCIBLE" STACK — COMPLETE MAP (waves 1-5)
+| Layer | Weapon(s) | Status |
+|---|---|---|
+| CREATURES | gobkit 60 GLBs + Horse + Kirin/Tripo/Meshy + gobkit Forge API | ✅ READY |
+| MOTION | attack/walk clips + Kirin data + RK4 springs + Hildebrand gaits | ✅ READY |
+| PHOTOREAL BG | Gaussian Splats (three.js r186 + Splat-Lite WebGL2) | ✅ RESEARCHED |
+| LOOK | HDRI + LUT + grade pass + grain/vignette + ACES | ✅ READY |
+| TYPE/CAPTIONS | HUD v2 + remocn 256 + 24fps presets (2,100!) + kinetic SVG | ✅ READY |
+| VOICE | Piper (8x speed!) / Kokoro (quality) / voice-00 final + whisper word-timing | ✅ READY |
+| SOUND | CC0 SFX (260+) + music beds + ducking law + ffmpeg loudness | ✅ READY |
+| EDIT/MASTER | ffmpeg-skill 41 tools + our V6 IMAX chunks + QA sheets | ✅ READY |
+| RENDER | WebGL chunks + bpy Cycles/EEVEE + PNG-seq | ✅ READY |
+| FORMULA | zack-explainer style_bible + curiosity-loop + GOD_MODE pack | ✅ READY |
+| AUTONOMY | Director-Producer-OS + MCP skills + templates-first law | ✅ READY |
