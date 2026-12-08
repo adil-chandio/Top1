@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>MONARCH CAM - Polar Bear v3 BENCHMARK</title>
+<style>html,body{margin:0;padding:0;background:#04070c;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/examples/jsm/":"/node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { loadVerifiedCinemaFonts } from '/tools/monarch-v6-imax-sdk/index.js';
+import { createPolarBearWorld } from '/projects/polar-bear-3d/film_polar_world.js';
+import { createDirector8, drawHUD8, drawVFX8, drawGrade8, FPS24, TOTAL20, clamp01 } from '/projects/polar-bear-3d/film_polar_v3.js';
+import { drawLetterbox } from '/projects/polar-bear-3d/cinematic_kit.js';
+
+await loadVerifiedCinemaFonts();
+for (const sp of [
+  { family: 'Montserrat', url: '/@fs/tmp/v6_runtime/node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2', desc: { style: 'normal', weight: '100 900' } },
+]) {
+  const resp = await fetch(sp.url);
+  if (resp.ok) {
+    const ff = new FontFace(sp.family, await resp.arrayBuffer(), sp.desc);
+    await ff.load();
+    document.fonts.add(ff);
+  }
+}
+await document.fonts.ready;
+
+const params = new URLSearchParams(window.location.search);
+const RENDER_W = parseInt(params.get('w') || '1920', 10);
+const RENDER_H = parseInt(params.get('h') || '1080', 10);
+
+const webglCanvas = document.createElement('canvas');
+webglCanvas.width = RENDER_W;
+webglCanvas.height = RENDER_H;
+document.body.appendChild(webglCanvas);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: webglCanvas, antialias: true, alpha: false,
+  powerPreference: 'high-performance', preserveDrawingBuffer: true,
+});
+renderer.setSize(RENDER_W, RENDER_H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.02;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const camera = new THREE.PerspectiveCamera(46, RENDER_W / RENDER_H, 0.1, 120);
+const world = await createPolarBearWorld(renderer);
+
+// ---- glitch fixes (v2 proven): aurora black planes + per-shot silhouettes ----
+const silhouettes = [];
+world.scene.traverse((o) => {
+  if (o.isMesh && o.material && o.material.isMeshBasicMaterial && o.material.map) o.visible = false;
+  if (o.name && (o.name.includes('Silhouette') || o.name.includes('Tusks') || o.name.includes('Claws'))) silhouettes.push(o);
+});
+
+// ---- LIGHT GRADE: deep mood (dark base, warm key, blue rim) ----
+const lights = [];
+world.scene.traverse((o) => { if (o.isLight) lights.push(o); });
+for (const l of lights) {
+  if (l.isHemisphereLight) { l.intensity = 0.30; }
+  else if (l.isDirectionalLight) {
+    if (l.position.x > 0) { l.intensity = 2.15; l.color.setHex(0xffe2ba); }   // key warm
+    else { l.intensity = 1.75; l.color.setHex(0x4a86ff); }                    // rim cold
+  }
+}
+
+// ==================== THE ANIMATOR (JAAN LAYER) ====================
+const cast = { bear: {}, wolf: {} };
+world.scene.traverse((o) => {
+  const n = o.name || '';
+  if (n === 'BearTorsoSDF') cast.bear.torso = o;
+  else if (n === 'BearHeadSDF') cast.bear.head = o;
+  else if (n === 'BearJawSDF') cast.bear.jaw = o;
+  else if (n === 'BearForeLegL') cast.bear.flL = o;
+  else if (n === 'BearForeLegR') cast.bear.flR = o;
+  else if (n === 'BearHindLegL') cast.bear.hlL = o;
+  else if (n === 'BearHindLegR') cast.bear.hlR = o;
+  else if (n === 'BearTail') cast.bear.tail = o;
+  else if (n === 'WolfTorsoSDF') cast.wolf.torso = o;
+  else if (n === 'WolfHeadSDF') cast.wolf.head = o;
+  else if (n === 'WolfTail') cast.wolf.tail = o;
+});
+
+function animateCast(t) {
+  const b = cast.bear;
+  if (b.torso) {
+    const breath = 1 + 0.017 * Math.sin(t * 2 * Math.PI / 3.1);
+    b.torso.scale.set(1, breath, breath * 0.995);
+    b.torso.rotation.z = 0.018 * Math.sin(t * 0.9);
+  }
+  if (b.head) {
+    b.head.rotation.y = 0.17 * Math.sin(t * 0.42 + 1.2) + 0.06 * Math.sin(t * 1.1);
+    b.head.rotation.x = -0.035 + 0.045 * Math.sin(t * 0.55 + 0.6);
+    b.head.rotation.z = 0.03 * Math.sin(t * 0.33 + 2.1);
+  }
+  if (b.jaw) b.jaw.rotation.x = 0.045 + 0.05 * Math.max(0, Math.sin(t * 0.7 + 2));
+  if (b.tail) {
+    b.tail.rotation.y = 0.32 * Math.sin(t * 1.6);
+    b.tail.rotation.x = 0.10 * Math.sin(t * 2.3);
+  }
+  // leg walk cycle (strong in S1 = walking approach, subtle idle otherwise)
+  const inS1 = t < 2.2;
+  const amp = inS1 ? 0.32 : 0.085;
+  const w = 2 * Math.PI * t / 1.35;
+  if (b.flL) {
+    b.flL.rotation.z = amp * Math.sin(w);
+    b.flR.rotation.z = amp * Math.sin(w + Math.PI);
+    b.hlL.rotation.z = amp * Math.sin(w + Math.PI * 0.82);
+    b.hlR.rotation.z = amp * Math.sin(w + Math.PI * 1.82);
+  }
+  // body bob while walking
+  if (b.torso && inS1) b.torso.position.y = 0.042 * Math.abs(Math.sin(w));
+
+  const wf = cast.wolf;
+  if (wf.torso) wf.torso.scale.set(1, 1 + 0.014 * Math.sin(t * 2 * Math.PI / 2.6 + 1.4), 1);
+  if (wf.head) {
+    wf.head.rotation.y = 0.22 * Math.sin(t * 0.5 + 2.6);
+    wf.head.rotation.x = 0.05 * Math.sin(t * 0.8);
+  }
+  if (wf.tail) wf.tail.rotation.y = 0.38 * Math.sin(t * 1.9 + 1);
+}
+// ================================================================
+
+const director = createDirector8(world, camera);
+
+const cap2d = document.createElement('canvas');
+cap2d.width = RENDER_W; cap2d.height = RENDER_H;
+const capCtx = cap2d.getContext('2d');
+const capTex = new THREE.CanvasTexture(cap2d);
+capTex.colorSpace = THREE.SRGBColorSpace;
+const capScene = new THREE.Scene();
+const capCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+capScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: capTex, transparent: true })));
+
+const breathVec = new THREE.Vector3(1.52, 2.30, 0.12); // muzzle front (world)
+
+function renderCompleteFrame(frame, hudOpts = { showCaptions: true }) {
+  const state = director.evaluateFrame(frame);
+  animateCast(state.t);
+  // silhouettes ONLY during S4 gauntlet tease (6.25-8.58s)
+  const showSil = state.t >= 6.15 && state.t < 8.62;
+  for (const s of silhouettes) s.visible = showSil;
+
+  renderer.autoClear = true;
+  renderer.render(world.scene, camera);
+
+  // breath vapor screen pos
+  const bp = breathVec.clone().project(camera);
+  const breathAt = [
+    (bp.x * 0.5 + 0.5) * RENDER_W,
+    (-bp.y * 0.5 + 0.5) * RENDER_H,
+    bp.z < 1 ? 0.85 : 0,
+  ];
+
+  capCtx.clearRect(0, 0, RENDER_W, RENDER_H);
+  capCtx.drawImage(webglCanvas, 0, 0);
+  drawGrade8(capCtx, state.t);
+  drawHUD8(capCtx, state, hudOpts);
+  drawVFX8(capCtx, state, { breathAt });
+  drawLetterbox(capCtx, { barRatio: 0.052 });
+  capTex.needsUpdate = true;
+  renderer.autoClear = false;
+  renderer.render(capScene, capCam);
+  renderer.autoClear = true;
+  return state;
+}
+
+window.renderFramePNG = (frame, hudOpts = { showCaptions: true }) => {
+  renderCompleteFrame(frame, hudOpts);
+  return webglCanvas.toDataURL('image/png');
+};
+window.renderFrame = (frame, hudOpts = { showCaptions: true }) => { renderCompleteFrame(frame, hudOpts); };
+window.renderCoverPNG = () => {
+  renderCompleteFrame(420, { showCaptions: false, coverMode: true });
+  return webglCanvas.toDataURL('image/png');
+};
+
+const gl = renderer.getContext();
+const pixelBuf = new Uint8Array(RENDER_W * RENDER_H * 4);
+let activeWS = null;
+let wsWaitResolve = null;
+
+window.connectRawWS = (wsPort, workerId) => new Promise((resolve, reject) => {
+  const ws = new WebSocket(`ws://127.0.0.1:${wsPort}/?w=${workerId}`);
+  ws.binaryType = 'arraybuffer';
+  ws.onmessage = () => {
+    if (wsWaitResolve) {
+      const r = wsWaitResolve;
+      wsWaitResolve = null;
+      r();
+    }
+  };
+  ws.onopen = () => { activeWS = ws; resolve(true); };
+  ws.onerror = (e) => reject(e);
+});
+
+window.streamFramesWS = async (fStart, fEnd) => {
+  if (fStart > 0) {
+    director.evaluateFrame(fStart - 1);
+  }
+  for (let f = fStart; f < fEnd; f++) {
+    renderCompleteFrame(f, { showCaptions: true });
+    gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, pixelBuf);
+    await new Promise((res) => {
+      wsWaitResolve = res;
+      activeWS.send(pixelBuf);
+    });
+  }
+};
+
+window.__IMAX_READY__ = true;
+window.__TOTAL_FRAMES__ = TOTAL20;
+window.__FPS__ = FPS24;
+window.__DBG__ = () => ({ bear: Object.keys(cast.bear), wolf: Object.keys(cast.wolf), sil: silhouettes.length, lights: lights.length });
+</script>
+</body>
+</html>
