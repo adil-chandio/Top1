@@ -1,0 +1,116 @@
+{
+  "id": "c_nBGCTXHsw",
+  "title": "ANIMAIS ENCONTRADOS CONGELADOS!",
+  "duration_s": 48,
+  "lang": "pt",
+  "lines": [
+    {
+      "t": 0,
+      "text": "Animais que foram encontrados"
+    },
+    {
+      "t": 1,
+      "text": "congelados. Número um: cobra. Um caçador"
+    },
+    {
+      "t": 5,
+      "text": "caminhava por uma floresta no inverno"
+    },
+    {
+      "t": 7,
+      "text": "quando encontrou uma cobra parada. De"
+    },
+    {
+      "t": 9,
+      "text": "longe parecia viva, mas de perto viu que"
+    },
+    {
+      "t": 11,
+      "text": "estava totalmente congelada e o mais"
+    },
+    {
+      "t": 14,
+      "text": "estranho, em posição de ataque, como se"
+    },
+    {
+      "t": 16,
+      "text": "fosse atacar a presa, mas congelou"
+    },
+    {
+      "t": 18,
+      "text": "antes. Número dois: porca. Olha só essa"
+    },
+    {
+      "t": 22,
+      "text": "cena. Uma porca foi encontrada"
+    },
+    {
+      "t": 24,
+      "text": "totalmente congelada enquanto amamentava"
+    },
+    {
+      "t": 26,
+      "text": "seus filhotes. Provavelmente, ela estava"
+    },
+    {
+      "t": 28,
+      "text": "tentando proteger seus filhotes quando a"
+    },
+    {
+      "t": 30,
+      "text": "nevasca chegou. Número três: peixes. Nos"
+    },
+    {
+      "t": 34,
+      "text": "Estados Unidos, dois irmãos encontraram"
+    },
+    {
+      "t": 36,
+      "text": "um peixe congelado na beira de um lago."
+    },
+    {
+      "t": 38,
+      "text": "O mais curioso é que dentro dele havia"
+    },
+    {
+      "t": 41,
+      "text": "outro peixe, ainda sendo engolido."
+    },
+    {
+      "t": 43,
+      "text": "Provavelmente, eles estavam brigando"
+    },
+    {
+      "t": 45,
+      "text": "quando o frio chegou de repente e"
+    },
+    {
+      "t": 46,
+      "text": "congelou os dois."
+    }
+  ],
+  "source": "youtubetotranscript.com Copy(Timestamp ON) — user phone copy, verbatim; real segment timings",
+  "fetched_at": "2026-12-02T16:35:00Z",
+  "attempts": [
+    {
+      "route": "apps-script-bridge captions lang=en",
+      "result": "no caption tracks (player-response parse dead)"
+    },
+    {
+      "route": "youtube timedtext direct (datacenter)",
+      "result": "HTTP 500 / empty"
+    },
+    {
+      "route": "watch-page transcript panel via fetch_page",
+      "result": "COMPLETE — 8 caption blocks, Portuguese, no timestamps in rendered markdown"
+    },
+    {
+      "route": "apps-script-bridge v5 ts (next->get_transcript)",
+      "result": "get_transcript 400 FAILED_PRECONDITION (bot gate)"
+    },
+    {
+      "route": "youtubetotranscript.com user phone copy (Timestamp ON)",
+      "result": "COMPLETE WITH TIMESTAMPS — 21 segments [HH:MM:SS], verbatim"
+    }
+  ]
+}

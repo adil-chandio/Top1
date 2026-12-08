@@ -185,6 +185,38 @@ def analyse(d):
     if wpm > 210:
         fixes.append(f"{wpm} wpm: past the point where a viewer can absorb; check the read")
 
+    # read-aloud gate (V3 §6.4): can a mouth actually say this at pace?
+    def _syl(t):
+        n = 0
+        for wd in re.findall(r"[a-zA-Z]+", t):
+            groups = re.findall(r"[aeiouy]+", wd.lower())
+            k = len(groups)
+            if wd.lower().endswith("e") and k > 1:
+                k -= 1
+            n += max(1, k)
+        return n
+
+    syll = _syl(full)
+    syll_rate = round(syll / dur, 2) if dur else None
+    # lines are cue units — a voice actor breathes at line boundaries even when
+    # the caption carries no punctuation, so join with a pause marker first.
+    breaths = re.split(r"[,;:—–()]|\.\s|\!\s|\?\s",
+                       " ; ".join(l["text"] for l in d["lines"]))
+    breath_words = max((len(b.split()) for b in breaths if b.strip()), default=0)
+    bad_numbers = sorted(set(re.findall(r"\b\d{5,}\b|\b\d+\.\d{3,}\b", full)))
+    readaloud = {
+        "syllables": syll,
+        "syllable_rate_per_s": syll_rate,
+        "longest_breath_words": breath_words,
+        "unreadable_numbers": bad_numbers,
+    }
+    if syll_rate is not None and syll_rate > 5.9:
+        fixes.append(f"{syll_rate} syllables/s: faster than a natural read (~4-5); split the lines")
+    if breath_words > 14:
+        fixes.append(f"a breath group runs {breath_words} words: add a pause, the lungs will invent one")
+    if bad_numbers:
+        fixes.append(f"numbers a mouth cannot say cleanly: {', '.join(bad_numbers[:4])} — round or reword")
+
     return {
         "id": d.get("id", ""),
         "title": title,
@@ -214,6 +246,7 @@ def analyse(d):
         "superlatives": sup,
         "twist": {"at_s": twist_t, "at_ratio": twist_ratio, "line": twist_line},
         "loop_overlap": loop_overlap,
+        "readaloud": readaloud,
         "title_stats": {"words": t_words, "chars": t_chars,
                         "over_words": t_words > BENCH_TITLE_WORDS,
                         "over_chars": t_chars > BENCH_TITLE_CHARS},

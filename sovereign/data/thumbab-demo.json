@@ -1,0 +1,12 @@
+{
+  "kind": "thumbab-demo-windows",
+  "note": "demo measurements for report --fixture. winner rule: watch-time share, CTR secondary",
+  "windows": [
+    {"variant": "v1", "window": "2026-12-02T00:00Z", "impressions": 1400, "views": 62, "watch_time_min": 210.0},
+    {"variant": "v2", "window": "2026-12-02T00:00Z", "impressions": 1380, "views": 88, "watch_time_min": 340.0},
+    {"variant": "v3", "window": "2026-12-02T00:00Z", "impressions": 1420, "views": 55, "watch_time_min": 180.0},
+    {"variant": "v1", "window": "2026-12-03T00:00Z", "impressions": 1200, "views": 51, "watch_time_min": 175.0},
+    {"variant": "v2", "window": "2026-12-03T00:00Z", "impressions": 1250, "views": 79, "watch_time_min": 305.0},
+    {"variant": "v3", "window": "2026-12-03T00:00Z", "impressions": 1180, "views": 44, "watch_time_min": 150.0}
+  ]
+}

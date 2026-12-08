@@ -90,5 +90,22 @@
   "upload"
  ],
  "handoff": "the studio reads this file; it never writes back",
- "disclosure": "the thumbnail is a render. no camera has seen fish bones inside this pup; the diet is isotope evidence. if the frame appears in the film it is labelled a reconstruction."
+ "disclosure": "the thumbnail is a render. no camera has seen fish bones inside this pup; the diet is isotope evidence. if the frame appears in the film it is labelled a reconstruction.",
+ "claims": {
+  "ledger": "sovereign/missions/20261201-1024-extinct-life/claims.json",
+  "verdicts": {
+   "c1": "supported",
+   "c2": "supported",
+   "c3": "supported",
+   "c4": "supported",
+   "c5": "supported"
+  },
+  "proof_summary": {
+   "total": 5,
+   "hard_fail": 0,
+   "unresolved": 0
+  },
+  "proof_service": "OpenAlex + Crossref (offline cache for this file; live proof is the CI job)"
+ },
+ "claim_confidence": 1.0
 }

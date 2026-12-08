@@ -6,31 +6,38 @@
  "lines": [
   {
    "t": 0.0,
-   "text": "You are looking at a 57,000-year-old meal."
+   "text": "You are looking at a 57,000-year-old meal.",
+   "claim": "c1"
   },
   {
    "t": 3.0,
-   "text": "She died with it still inside her."
+   "text": "She died with it still inside her.",
+   "claim": "c4"
   },
   {
    "t": 5.5,
-   "text": "A miner found her melting out of Yukon mud."
+   "text": "A miner found her melting out of Yukon mud.",
+   "claim": "c2"
   },
   {
    "t": 8.5,
-   "text": "Fur, lips, stomach. All intact."
+   "text": "Fur, lips, stomach. All intact.",
+   "claim": "c5"
   },
   {
    "t": 11.0,
-   "text": "Then isotopes answered a question nobody asked."
+   "text": "Then isotopes answered a question nobody asked.",
+   "claim": "c3"
   },
   {
    "t": 13.5,
-   "text": "She had been eating fish."
+   "text": "She had been eating fish.",
+   "claim": "c3"
   },
   {
    "t": 16.0,
-   "text": "Fish, in what is frozen tundra now."
+   "text": "Fish, in what is frozen tundra now.",
+   "claim": "c3"
   },
   {
    "t": 18.5,
@@ -46,7 +53,8 @@
   },
   {
    "t": 27.0,
-   "text": "You are looking at a 57,000-year-old meal."
+   "text": "You are looking at a 57,000-year-old meal.",
+   "claim": "c1"
   }
  ]
 }

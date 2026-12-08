@@ -23,7 +23,7 @@ on:
         required: false
         default: '10'
       signals_mode:
-        description: 'Free signals to collect after the pull: none | skips | rss | suggest'
+        description: 'Free signals to collect after the pull: none | skips | rss | suggest | social'
         required: false
         default: 'none'
       capture_mode:
@@ -69,7 +69,7 @@ jobs:
       - name: Record the mission
         run: |
           mkdir -p sovereign/missions
-          cat > sovereign/missions/$(date -u +%F)-${{ github.event.inputs.niche }}.json <<JSON
+          cat > sovereign/missions/$(date -u +%F-%H%M%S)-${{ github.event.inputs.niche }}.json <<JSON
           {
             "activated_at": "$(date -u +%FT%TZ)",
             "activated_by": "${{ github.actor }}",
@@ -111,6 +111,7 @@ jobs:
         if: github.event.inputs.capture_mode != 'none'
         env:
           YT_COOKIES: ${{ secrets.YT_COOKIES }}
+          SOVEREIGN_BRIDGE_URL: ${{ secrets.SOVEREIGN_BRIDGE_URL }}
         run: |
           set +e
           pip install --quiet yt-dlp youtube-transcript-api
@@ -137,6 +138,21 @@ jobs:
               python3 sovereign/fetch.py subs --video "$VID" \
                 --out "sovereign/data/captures/$VID.transcript.json" >> "$REPORT" 2>&1
               echo "subs exit=$?" >> "$REPORT"
+            fi
+            if { [ "$MODE" = "transcript" ] || [ "$MODE" = "all" ]; } \
+               && [ ! -s "sovereign/data/captures/$VID.transcript.json" ]; then
+              echo "-- whisper fallback (audio -> speech recognition)" >> "$REPORT"
+              python3 sovereign/fetch.py audio --video "$VID" \
+                --out "$RUNNER_TEMP/$VID.m4a" >> "$REPORT" 2>&1
+              if [ -s "$RUNNER_TEMP/$VID.m4a" ]; then
+                pip install --quiet faster-whisper >> "$REPORT" 2>&1
+                python3 sovereign/whisper_fallback.py --audio "$RUNNER_TEMP/$VID.m4a" \
+                  --video "$VID" --out "sovereign/data/captures/$VID.transcript.json" \
+                  >> "$REPORT" 2>&1
+                echo "whisper exit=$?" >> "$REPORT"
+              else
+                echo "whisper: skipped — no audio track either" >> "$REPORT"
+              fi
             fi
             if [ "$MODE" = "meta" ] || [ "$MODE" = "all" ]; then
               python3 sovereign/fetch.py meta --video "$VID" \
@@ -178,6 +194,8 @@ jobs:
       - name: Live proof (OpenAlex + Crossref, from the runner)
         if: github.event.inputs.proof_path != ''
         continue-on-error: true
+        env:
+          SOVEREIGN_OPENALEX_KEY: ${{ secrets.SOVEREIGN_OPENALEX_KEY }}
         run: |
           set +e
           P="${{ github.event.inputs.proof_path }}"
@@ -197,6 +215,8 @@ jobs:
             skips)   python3 sovereign/signals.py skips  --video $ARGS   --out sovereign/data/signals-skips-$(date -u +%Y%m%d).json --json > /dev/null ;;
             rss)     python3 sovereign/signals.py rss    --channel $ARGS --out sovereign/data/signals-rss-$(date -u +%Y%m%d).json   --json > /dev/null ;;
             suggest) python3 sovereign/signals.py suggest --seed "$ARGS" --alphabet --out sovereign/data/signals-suggest-$(date -u +%Y%m%d).json --json > /dev/null ;;
+            social)  pip install --quiet agent-reach && agent-reach install rss
+                     python3 sovereign/social.py scan --topic "$ARGS" --out sovereign/data/signals-social-$(date -u +%Y%m%d).json ;;
             *) echo "unknown signals_mode: $MODE"; exit 1 ;;
           esac
           python3 - <<'PYEOF'
@@ -211,6 +231,8 @@ jobs:
                             f"skippable={v.get('skippable_share')}")
               elif d["kind"] == "suggest":
                   print(f"  {d['unique_terms']} demand phrases")
+              elif d["kind"] == "social":
+                  print(f"  {len(d.get('rows', []))} social rows · {len(d.get('failures', []))} fetch failure(s)")
               else:
                   print(f"  {len(d['channels'])} channels")
           PYEOF

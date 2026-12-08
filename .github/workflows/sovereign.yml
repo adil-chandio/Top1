@@ -34,6 +34,12 @@ jobs:
       - name: Judge — the scorer must still hold its properties
         run: python3 sovereign/judge.py --verbose
 
+      - name: Script gates — short/long/claims properties must hold
+        run: python3 sovereign/tests/test_gates.py
+
+      - name: Proof fixture regression — the ledger verdicts may not drift
+        run: python3 sovereign/tests/test_proof_regression.py
+
       - name: Proof — resolvers must work from cache with no network
         run: |
           python3 sovereign/proof.py sovereign/data/claims-wolf-demo.json \
@@ -85,6 +91,8 @@ jobs:
           python-version: '3.11'
 
       - name: Verify every claim against OpenAlex + Crossref
+        env:
+          SOVEREIGN_OPENALEX_KEY: ${{ secrets.SOVEREIGN_OPENALEX_KEY }}
         run: |
           python3 sovereign/proof.py "${{ github.event.inputs.claims_path }}" \
             --cache sovereign/data/proof-cache --json > proof-result.json || true
