@@ -132,3 +132,40 @@
 - Look: threejs.org (FilmPass/VignettePass/LUTPass), CloudAI-X/threejs-skills (★5K!), mysimulator.uk (post chain), neuralpixelgames guide, polyhaven.com/hdris, threejs-journey.com
 - Captions: remocn.dev, ela123/remotion-intro-captioner, aicreatorlibrary.com, skills-hub.ai (Studio Kinetic Captions)
 - Headless Blender: terminalskills.io (blender-render-automation), voyager.so (bench), dev.to/onlytalk (5-script pipeline + 4 traps), RubenDarioMena/Drafty3D#5 (bpy feasibility!)
+
+---
+
+# 🌊 WAVE 4 ADDENDUM — "SAB KUCH MAIN, AAP ZERO" + FLASH SPEED (2026-12-08)
+### User mandate: agent-side EVERYTHING + benchmark quality + flash speed!
+
+## 💣 BOMB #1 — ZACK D FILMS KA POORA FORMULA (MIT SKILLS!)
+- **`Arcaeyn/zack-explainer`** = Claude Code skill: Zack D-style 3D shorts in HEADLESS BLENDER —
+  word-timed camera + captions + SFX + end card + **`style_bible.md` (frame-by-frame style study!)** + `lessons.md` (pitfalls/flicker/crash fixes!) = QUALITY BENCHMARK KA BLUEPRINT!
+- **`tahseen-javed/zack-d-films-blender`** = same genre, **PolyHaven + Kokoro-82M LOCAL TTS + faster-whisper + ffmpeg**, runs on GitHub Actions FREE!
+- **TEARDOWN (autoclips + Chris Reilly portfolio):** Zack D = **Blender + Cascadeur + BlenderKit + AE + EmberGen**, **TEMPLATES-FIRST workflow**, <1 day/short, stylized SSS clay look + **fast cuts every 2-4s + zoom-ins on impact beats** + curiosity-loop script! (4 pillars in Anil-matcha skill)
+- = HAMARA STACK UNKA FORMULA MIRROR KARTA HAI — ab SKILL-LEVEL guidance ke sath!
+
+## 💣 BOMB #2 — 60+ CC0 RIGGED+ANIMATED GLBs (AAJ HI DOWNLOAD HO GAYE! LIVE!)
+- **gobkit (Ariescar/gobkit-free-assets)** = 60 GLBs: animals (Bat, Corgi, Duck, Hippo, Shark, Rhino...) with **idle/attack/dead/walk clips** + nature props (Cliff, Mountain, Cloud, Grass, Bush!) — **`assets/gobkit/`** ✓
+- **three.js Horse.glb** (gallop animation!) — **`assets/animals/Horse.glb`** ✓
+- More (user-free, agent-fetchable): Quaternius Animated Animal Pack (12 animals × 12+ clips: Attack/Gallop/Kicks!), Gamideo Cozy Animals (**PolarBear.glb + Wolf.glb + Lion.glb** idle/walk/gesture!), gobkit Forge API (generate-on-demand!)
+- **= "garbage SDF blobs" KA POORA END!** Real rigged + REAL attack/walk animations, zero hand work!
+
+## 💣 BOMB #3 — SOUND + VOICE 100% AGENT-SIDE!
+- **CC0 SFX on GitHub:** `Barty-Bart/motion-graphics` sound-skill (bundled whoosh/impact/click .ogg!) + `itpartypattaya/reels-montage` release **260 SFX pack** + Kenney CC0 audio packs + Mixkit runtime URLs + FreePD public-domain music!
+- **Kokoro-82M (pypi `kokoro`)** = LOCAL TTS (CPU!) = VOICE agent-side (voice-00 backup / multi-language!)
+- Sound-design LAW (The-Studio pattern): **voice-dominant mix, music -15 to -18 LU under VO, SFX on impact beats, tone-matched mood** = eargasm automation!
+
+## ⚡ FLASH SPEED PLAYBOOK
+1. **Templates-first** (Zack D's own secret!) — ek baar scene/HUD/grade/audio templates → har video 30-40% fast
+2. **Stills-first LAW** — 5 beats render → approve → ONE full render (no waste!)
+3. **Real models = LESS work** — 60 rigged GLBs ready (vs hours of sculpting!)
+4. **Chunk parallel + workers** render + PNG-seq crash-safe + background machine time
+5. **Kokoro TTS local** = instant VO drafts for timing (word-timed cameras!)
+
+## ✅ FINAL "ALL-AGENT-SIDE" PIPELINE (user touches NOTHING!)
+```
+script (my packs) → animals (assets/gobkit + Horse + more GLBs!) → scene (HDRI+grade+small HUD)
+→ motion (attack/walk clips + procedural gaits) → render (chunks) → VO (Kokoro draft / voice-00 final)
+→ sound (CC0 SFX + music bed) → captions (HUD v2 / remocn) → master + QA → DRIVE link!
+```
