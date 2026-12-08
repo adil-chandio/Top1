@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Monarch Cam — Could a Polar Bear Beat Every Ice Age Predator? (TABAHI NEXT 3D Pilot)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #07121e; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/examples/jsm/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { loadVerifiedCinemaFonts, assertSafeLatinGlyphs } from '/tools/monarch-v6-imax-sdk/index.js';
+import { FPS, TOTAL_FRAMES, createPolarBearWorld } from '/projects/polar-bear-3d/film_polar_world.js';
+import { CAPTIONS, createPolarBearDirector, drawPolarHUD, VL } from '/projects/polar-bear-3d/film_polar.js';
+
+assertSafeLatinGlyphs(CAPTIONS.flatMap((c) => [c.l1, c.l2, c.hi || '']), 'Polar-Bear-Pilot-Captions');
+await loadVerifiedCinemaFonts();
+for (const sp of [
+  { family: 'Montserrat', url: '/@fs/tmp/v6_runtime/node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2', desc: { style: 'normal', weight: '100 900' } },
+]) {
+  const resp = await fetch(sp.url);
+  if (resp.ok) {
+    const ff = new FontFace(sp.family, await resp.arrayBuffer(), sp.desc);
+    await ff.load();
+    document.fonts.add(ff);
+  }
+}
+await document.fonts.ready;
+
+const params = new URLSearchParams(window.location.search);
+const RENDER_W = parseInt(params.get('w') || '1920', 10);
+const RENDER_H = parseInt(params.get('h') || '1080', 10);
+
+const webglCanvas = document.createElement('canvas');
+webglCanvas.width = RENDER_W;
+webglCanvas.height = RENDER_H;
+document.body.appendChild(webglCanvas);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: webglCanvas, antialias: true, alpha: false,
+  powerPreference: 'high-performance', preserveDrawingBuffer: true,
+});
+renderer.setSize(RENDER_W, RENDER_H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const camera = new THREE.PerspectiveCamera(46, RENDER_W / RENDER_H, 0.1, 120);
+const world = await createPolarBearWorld(renderer);
+const director = createPolarBearDirector(world, camera);
+
+// HUD overlay (2D canvas -> texture -> ortho quad, composited INSIDE webgl canvas)
+const cap2d = document.createElement('canvas');
+cap2d.width = RENDER_W; cap2d.height = RENDER_H;
+const capCtx = cap2d.getContext('2d');
+const capTex = new THREE.CanvasTexture(cap2d);
+capTex.colorSpace = THREE.SRGBColorSpace;
+const capScene = new THREE.Scene();
+const capCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+capScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: capTex, transparent: true })));
+
+function renderCompleteFrame(frame, hudOpts = { showCaptions: true }) {
+  const state = director.evaluateFrame(frame);
+  drawPolarHUD(capCtx, state, VL, hudOpts);
+  capTex.needsUpdate = true;
+  renderer.autoClear = true;
+  renderer.render(world.scene, camera);
+  renderer.autoClear = false;
+  renderer.render(capScene, capCam);
+  renderer.autoClear = true;
+  return state;
+}
+
+window.renderFramePNG = (frame, hudOpts = { showCaptions: true }) => {
+  renderCompleteFrame(frame, hudOpts);
+  return webglCanvas.toDataURL('image/png');
+};
+window.renderFrame = (frame, hudOpts = { showCaptions: true }) => { renderCompleteFrame(frame, hudOpts); };
+window.renderCoverPNG = () => {
+  renderCompleteFrame(360, { showCaptions: false, coverMode: true });
+  return webglCanvas.toDataURL('image/png');
+};
+
+const gl = renderer.getContext();
+const pixelBuf = new Uint8Array(RENDER_W * RENDER_H * 4);
+let activeWS = null;
+let wsWaitResolve = null;
+
+window.connectRawWS = (wsPort, workerId) => new Promise((resolve, reject) => {
+  const ws = new WebSocket(`ws://127.0.0.1:${wsPort}/?w=${workerId}`);
+  ws.binaryType = 'arraybuffer';
+  ws.onmessage = () => {
+    if (wsWaitResolve) {
+      const r = wsWaitResolve;
+      wsWaitResolve = null;
+      r();
+    }
+  };
+  ws.onopen = () => { activeWS = ws; resolve(true); };
+  ws.onerror = (e) => reject(e);
+});
+
+window.streamFramesWS = async (fStart, fEnd) => {
+  if (fStart > 0) {
+    director.evaluateFrame(fStart - 1);
+  }
+  for (let f = fStart; f < fEnd; f++) {
+    renderCompleteFrame(f, { showCaptions: true });
+    gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, pixelBuf);
+    await new Promise((res) => {
+      wsWaitResolve = res;
+      activeWS.send(pixelBuf);
+    });
+  }
+  return fEnd - fStart;
+};
+
+window.__duration = TOTAL_FRAMES / FPS;
+window.__totalFrames = TOTAL_FRAMES;
+window.__IMAX_READY__ = true;
+window.__SHORT_V6_READY__ = true;
+window.MONARCH_READY = true;
+</script>
+</body>
+</html>

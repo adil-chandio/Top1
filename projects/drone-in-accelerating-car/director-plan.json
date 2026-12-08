@@ -1,0 +1,712 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "drone-in-accelerating-car",
+  "channel": "monarch-cam",
+  "format": "9:16_short",
+  "fps": 30,
+  "duration_s": 78.0,
+  "producer_brief": {
+    "one_sentence_premise": "A drone hovering inside a car survives a sudden launch because the cabin air itself builds a pressure wall that shoves it forward - and the same invisible wall explains why a neutrally-balanced balloon refuses to move at all while a helium balloon surges ahead when you brake.",
+    "target_audience_persona": "Hindi/Urdu mobile Shorts viewers (13-30) addicted to physics-mystery content who think they know what inertia does - and are wrong about the air.",
+    "core_viewer_feeling_at_end": "Mind-blown clarity: invisible air has weight and structure, and one clean density formula - (rho_air/rho_obj - 1) x a - quietly rules every moving vehicle they have ever sat in.",
+    "central_curiosity_paradox": "If the drone touches nothing and holds no handrail, why does it NOT slam into the back wall when the car launches - and why does a balloon sit PERFECTLY still while the drone drifts?",
+    "opening_hook_goal": "Sub-1.8s scroll paralysis: drone frozen mid-cabin with rotor glow, cabin lights streaking, and the question 'CAR BHAGEGA - DRONE KAHAN JAYEGA?' burned in before the first blink.",
+    "epistemic_ledger": {
+      "on_screen_disclosure": "MODELLED chips on all EV1 visualisations; source strap lines on EV0 beats; no EV2 moment presented as a measurement.",
+      "observed_evidence": [
+        "c1 drone drifts back slightly then the dragged air catches it (The Action Lab 2024, DroneXL report)",
+        "c2 neutrally buoyant balloon does not move relative to the vehicle (same experiment)",
+        "c5 micro drone without position sensors slammed the back wall in a Tesla test (CarBuzz 2017)"
+      ],
+      "scientific_inferences": [
+        "c3 linear pressure gradient front-to-back in the accelerating cabin air (Physics Stack Exchange derivation 2013; shown as MODELLED 3D layers)",
+        "c4 closed-form relative acceleration (rho_air/rho_object - 1) x a (same derivation; kinetic typography)"
+      ],
+      "illustrative_abstractions": [
+        "c6 helium balloon moves opposite to passengers when braking (WIRED 2014 - real, but staged here as illustration)",
+        "c7 fish in a moving bowl move with the water (analogy stated in the experiment coverage)"
+      ]
+    },
+    "hook_lands_within_s": 1.6,
+    "seamless_loop": true,
+    "opening_hook_grammar": "side_by_side_paradox_question"
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W24_DUAL_STRAND_OPPENHEIMER_CONTRAST",
+    "staging_topology": "industrial_test_bay",
+    "primary_prop_anchor": "quadcopter_drone_neutral_balloon_colour_pressure_gradient_layers_density_lineup_feather_hammer_fishbowl",
+    "palette_family": "objective_monochrome_archive_vs_subjective_cyan_amber_motion",
+    "dominant_sequence_pattern": "subjective_guess_amber_to_objective_test_monochrome_to_pressure_wall_schlieren_reveal_to_frozen_balloon_wtf_to_gold_formula_kinetic_type_to_brake_payoff",
+    "hud_philosophy": "H0_PURE_CINEMA",
+    "divergence_vs_registry_pct": 72,
+    "why_not_previous_template": "Replaces W22 terracotta chhat (log-kya-kahenge-godv2), W07 glacial paleontology (yukon-wolf-pup) and W15 smoke-filament wind tunnel (cockroach) with a dual-strand treatment: subjective guess strand in warm amber motion, objective test/formula strand in clean monochrome archive, and the pressure gradient as the single saturated physics layer that breaks both strands. No previous monarch-cam production uses W24 or a sectioned-cabin topology."
+  },
+  "dramaturgy": {
+    "narrative_mode": "mystery",
+    "beats": [
+      {
+        "beat_id": "B1_HOOK_QUESTION",
+        "t0": 0.0,
+        "t1": 5.0,
+        "anchor_line": "Ye drone car ke andar hover kar raha hai. Ab main accelerator dabaunga... socho - drone KAHAN jayega?",
+        "dominant_emotion": "curiosity spike",
+        "intensity_0_to_100": 72,
+        "viewer_knows": "the drone floats free, nothing touches it",
+        "viewer_must_not_know_yet": "that the air itself is a character in this film",
+        "visual_route": "LITERAL_SPECIMEN"
+      },
+      {
+        "beat_id": "B2_NAIVE_GUESS",
+        "t0": 5.0,
+        "t1": 13.0,
+        "anchor_line": "Zyadatar log kehte hain - peeche! Kyunki drone ko koi seatbelt to baandhi nahi!",
+        "dominant_emotion": "confident wrong answer",
+        "intensity_0_to_100": 55,
+        "viewer_knows": "the intuitive inertia answer",
+        "viewer_must_not_know_yet": "that the guess is only half right",
+        "visual_route": "PHYSICAL_ANALOGY"
+      },
+      {
+        "beat_id": "B3_REAL_EXPERIMENT",
+        "t0": 13.0,
+        "t1": 26.0,
+        "anchor_line": "2024 mein asli experiment hua. Drone THODA sa peeche gaya... par peeche ki deewar se takraya NAHI! Hawa ne rok liya!",
+        "dominant_emotion": "surprise at the near-miss",
+        "intensity_0_to_100": 78,
+        "viewer_knows": "the drone did NOT crash",
+        "viewer_must_not_know_yet": "how air can stop a moving object",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B4_PRESSURE_WALL_MECHANISM",
+        "t0": 26.0,
+        "t1": 40.0,
+        "anchor_line": "Car ke andar ki hawa bhi car ke saath chalti hai. Car tez hoti hai to hawa peeche ikathi hoti hai - pressure ki deewar ban jaati hai - aur wo deewar drone ko aage dhakelti hai!",
+        "dominant_emotion": "mechanism delight",
+        "intensity_0_to_100": 82,
+        "viewer_knows": "the pressure wall exists and pushes forward",
+        "viewer_must_not_know_yet": "the density rule that predicts direction",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B5_WTF_BALLOON_FROZEN",
+        "t0": 40.0,
+        "t1": 52.0,
+        "anchor_line": "Par asli twist ye hai. Ek helium balloon jo na upar uthe na doobe - car ke saath accelerate karo... wo HILTA HI NAHI! Literally zero!",
+        "dominant_emotion": "WTF shock",
+        "intensity_0_to_100": 100,
+        "viewer_knows": "the balloon defies the drone's behaviour",
+        "viewer_must_not_know_yet": "why density decides everything",
+        "visual_route": "LITERAL_SPECIMEN"
+      },
+      {
+        "beat_id": "B6_FORMULA_GOLD",
+        "t0": 52.0,
+        "t1": 63.0,
+        "anchor_line": "Raaz formula mein hai: cheez hawa se bhari to peeche. Halki to aage. Barabar bilkul WAHIN! Sirf density ka khel hai!",
+        "dominant_emotion": "empowered clarity",
+        "intensity_0_to_100": 85,
+        "viewer_knows": "the rule in words",
+        "viewer_must_not_know_yet": "how everyday it makes the world",
+        "visual_route": "PROCESS_MECHANISM"
+      },
+      {
+        "beat_id": "B7_PAYOFF_EVERYDAY",
+        "t0": 63.0,
+        "t1": 73.0,
+        "anchor_line": "Isliye machhli gadi mein bowl mein safe rehti hai - paani ke saath chalti hai. Aur helium balloon? Brake lagao - wo AAGE, aap PEECHE!",
+        "dominant_emotion": "joy of transfer",
+        "intensity_0_to_100": 80,
+        "viewer_knows": "the rule now runs their own car rides",
+        "viewer_must_not_know_yet": "nothing - release",
+        "visual_route": "PHYSICAL_ANALOGY"
+      },
+      {
+        "beat_id": "B8_CTA_LOOP",
+        "t0": 73.0,
+        "t1": 78.0,
+        "anchor_line": "Physics har roz ke maze mein chhupi hai - aur yahan milti hai. Subscribe!",
+        "dominant_emotion": "warm closure",
+        "intensity_0_to_100": 60,
+        "viewer_knows": "the film opens back into their world",
+        "viewer_must_not_know_yet": "n/a",
+        "visual_route": "CONSEQUENCE_AFTERMATH"
+      }
+    ],
+    "wtf_moment_engineering": {
+      "target_beat": "B5_WTF_BALLOON_FROZEN",
+      "device": "stateful prop whose physical state contradicts the film's own established law (balloon zero-drift vs drone drift) inside a protected HUD-free 4s window, pre-loaded by a 160ms Villeneuve vacuum",
+      "setup_payoff_distance_s": 33.0
+    },
+    "see_hide_pairs": [
+      {
+        "hidden_element": "what sudden acceleration will do to a free-floating drone",
+        "hide_shot_id": "S01",
+        "hide_method": "frame_edge_crop",
+        "reveal_shot_id": "S03",
+        "reveal_method": "cut_to_reverse_or_wide"
+      },
+      {
+        "hidden_element": "the colour pressure wall living inside the cabin air",
+        "hide_shot_id": "S03",
+        "hide_method": "opaque_exterior_before_cutaway",
+        "reveal_shot_id": "S04",
+        "reveal_method": "sagittal_or_xray_section"
+      },
+      {
+        "hidden_element": "the balloon's true role as the film's law-breaker",
+        "hide_shot_id": "S04",
+        "hide_method": "foreground_occlusion",
+        "reveal_shot_id": "S05",
+        "reveal_method": "subject_enters_frame"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "pressure wall made of air",
+        "planted_shot_id": "S01",
+        "callback_shot_id": "S04",
+        "meaning_shift": "from invisible background air to the film's active saviour"
+      },
+      {
+        "motif_name": "stateful frozen balloon",
+        "planted_shot_id": "S04",
+        "callback_shot_id": "S07",
+        "meaning_shift": "from decorative prop to the stillness that breaks the rule"
+      },
+      {
+        "motif_name": "density scale as ruler of motion",
+        "planted_shot_id": "S03",
+        "callback_shot_id": "S06",
+        "meaning_shift": "from a drifting drone anecdote to a universal axis"
+      },
+      {
+        "motif_name": "gold formula as the key",
+        "planted_shot_id": "S06",
+        "callback_shot_id": "S07",
+        "meaning_shift": "from abstract law to the everyday brake-beat superpower"
+      }
+    ]
+  },
+  "production_design": {
+    "color_script": {
+      "base_hex": [
+        "#101418",
+        "#2B2E33",
+        "#C9CDD6"
+      ],
+      "reserved_accent_hex": "#FFD400",
+      "reserved_accent_purpose": "24K gold kinetic typography for the formula moment and the density scale only - never elsewhere",
+      "motif_hex": "#35D6FF",
+      "accent_meaning": "24K gold = the moment understanding locks: formula typography and the density scale ruler only; never decoration.",
+      "act_progression": "Act 1 (0-26s) subjective amber guess warmth -> Act 2 (26-52s) objective monochrome archive invaded by the single saturated cyan-to-red pressure gradient -> Act 3 (52-78s) gold formula flood resolving into naturalistic daylight payoff."
+    },
+    "lighting_motivation": {
+      "primary_key_source": "4300K cabin dome + dashboard practicals vs 6800K daylight streaking through side windows during acceleration; test strand strips to 5600K neutral monochrome archive; formula beat warms to 3200K gold spill.",
+      "kelvin_key": 4300,
+      "kelvin_fill": 6800,
+      "contrast_ratio": "4:1",
+      "atmospheric_medium": "Curl-noise dust and air-molecule motes that visibly pile toward the rear during acceleration (the pressure wall made of particles), calm in the frozen-balloon window."
+    },
+    "bruce_block_visual_arc": {
+      "climax_beat_id": "B5_WTF_BALLOON_FROZEN",
+      "climax_visual_contrast_0_to_100": 95,
+      "arc_summary": "Amber subjective warmth (guess) -> neutral monochrome archive (test) -> saturated cyan/red gradient intrusion (mechanism) -> absolute stillness + vacuum (WTF) -> gold formula flood (clarity) -> naturalistic daylight (payoff).",
+      "space_progression": "Intimate MS cabin intimacy -> wide gradient volume reveal -> frozen mid-space paralysis -> tunnel axis slide -> everyday close proofs -> wide loop closure.",
+      "line_motif_progression": "Rotor ring circles -> backward ghost arrow -> straight acceleration axis -> horizontal gradient layers -> balloon string vertical stillness -> gold formula underline -> brake streak lines.",
+      "shape_silhouette_code": "X-cross quadcopter arms as the recurring silhouette, echoed by the cross of the acceleration axis and the vertical balloon string; hammer T-shape answers the drone X at the payoff.",
+      "tone_contrast_progression": "Warm 4:1 amber guess -> flat 2:1 monochrome archive -> 5:1 gradient-lit mechanism -> near-zero contrast stillness window -> 6:1 gold flood -> soft 3:1 daylight resolution.",
+      "resolution_visual_affinity_0_to_100": 82
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "SET_CABIN_SECTION",
+      "environment_summary": "Sectioned vehicle cabin on a dynamometer bay: three-quarter cutaway interior with dashboard, two seats, side windows streaming daylight streaks, and a visible air volume between the drone and the rear deck.",
+      "bounds_xyz_m": [
+        9.0,
+        4.6,
+        16.0
+      ],
+      "key_light_direction_xyz": [
+        0.38,
+        0.82,
+        0.42
+      ],
+      "line_of_action_xz": [
+        0.0,
+        -8.0,
+        0.0,
+        8.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "0.42 m quadcopter drone hovering at seat headrest height, 0.52 m neutral balloon",
+      "world_unit_scale": "1.0 unit = 1 metre (drone 0.42 m across)",
+      "screen_direction_rule": "Acceleration axis is +z; screen-left-to-right always maps to front-to-rear; the drone may only drift toward screen-rear during launch beats.",
+      "key_light_source_and_direction": "4300K cabin dome key from upper-front-right [0.38, 0.82, 0.42] against 6800K window daylight from the +x side."
+    },
+    {
+      "scene_id": "SET_DENSITY_TUNNEL",
+      "environment_summary": "Objective monochrome archive tunnel: feather, neutral balloon, drone and hammer suspended on the acceleration axis inside the same air-gradient volume, lit like an evidence shelf.",
+      "bounds_xyz_m": [
+        10.0,
+        4.0,
+        6.0
+      ],
+      "key_light_direction_xyz": [
+        0.0,
+        0.9,
+        0.35
+      ],
+      "line_of_action_xz": [
+        -4.0,
+        0.0,
+        4.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "scale_reference_object": "1.15 m feather, 0.55 m hammer on the same axis",
+      "world_unit_scale": "1.0 unit = 1 metre (lineup spans 6.0 m of axis)",
+      "screen_direction_rule": "Density axis reads screen-left (light objects, forward drift) to screen-right (heavy objects, backward drift) and never flips.",
+      "key_light_source_and_direction": "5600K neutral archive top light straight down with 3200K gold spill reserved for the formula moment [0.0, 0.9, 0.35]."
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "beat_id": "B1_HOOK_QUESTION",
+      "scene_id": "SET_CABIN_SECTION",
+      "t0": 0.0,
+      "t1": 5.0,
+      "dramatic_purpose": "Sub-1.8s push-in on the hovering drone with rotor glow; cabin lights streak; question burned in.",
+      "subject_id": "hovering_quadcopter",
+      "subject_width_m": 0.42,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 35,
+      "camera_pos_xyz": [
+        0.6,
+        2.2,
+        3.2
+      ],
+      "cut_separation_note": "opens on axis +z; no cut",
+      "pov_mode": "objective",
+      "look_at_xyz": [
+        0,
+        1.9,
+        -1.2
+      ],
+      "dof_mode": "medium",
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "reason": "Sub-1.8s scroll paralysis demands immediate approach motion onto the free-floating drone.",
+      "start_frame_desc": "Drone frozen mid-cabin, rotor glow low, window light streaking.",
+      "end_frame_desc": "Tight MS on drone body, question burned, rotors brightened.",
+      "layers_fg_mg_bg": {
+        "fg": "rotor glow arcs + dust motes",
+        "mg": "quadcopter drone at headrest height",
+        "bg": "dashboard, two seats, streaking side windows"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.35
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.47
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Slow orbit reveal of the whole cabin - rejected: too calm for sub-1.8s scroll paralysis."
+    },
+    {
+      "id": "S02",
+      "beat_id": "B2_NAIVE_GUESS",
+      "scene_id": "SET_CABIN_SECTION",
+      "t0": 5.0,
+      "t1": 13.0,
+      "dramatic_purpose": "Driver-seat POV reverse; amber subjective strand; ghost arrow suggests backward crash.",
+      "subject_id": "drone_from_driver_pov",
+      "subject_width_m": 0.42,
+      "shot_size": "MWS",
+      "camera_angle": "pov_first_person",
+      "lens_mm_equiv": 40,
+      "camera_pos_xyz": [
+        -1.9,
+        2.5,
+        -3.4
+      ],
+      "cut_separation_note": "45 deg reverse from S01 - legal axis, >30 deg",
+      "pov_mode": "subjective",
+      "look_at_xyz": [
+        0,
+        1.9,
+        -1.0
+      ],
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "SUBJECTIVE",
+      "reason": "Driver-seat POV makes the naive guess the viewer body-feels before the test breaks it.",
+      "start_frame_desc": "Over-shoulder driver POV, drone ahead, amber warmth of the guess strand.",
+      "end_frame_desc": "Ghost arrow suggests backward crash; frame holds the wrong-confidence.",
+      "layers_fg_mg_bg": {
+        "fg": "seat headrest edge",
+        "mg": "drone silhouette",
+        "bg": "windshield daylight wash"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.35,
+        0.6
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "eye_trace_7",
+      "rejected_alternative": "Direct crash animation of the guess - rejected: shows the answer instead of letting the viewer commit to the wrong one."
+    },
+    {
+      "id": "S03",
+      "beat_id": "B3_REAL_EXPERIMENT",
+      "scene_id": "SET_CABIN_SECTION",
+      "t0": 13.0,
+      "t1": 26.0,
+      "dramatic_purpose": "Monochrome archive strand: side track of the launch; slow-mo drift back, no wall impact; source strap.",
+      "subject_id": "drone_drift_profile",
+      "subject_width_m": 0.42,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 35,
+      "camera_pos_xyz": [
+        3.9,
+        2.1,
+        0.6
+      ],
+      "cut_separation_note": "crosses to +x side on the axis line - allowed side 1",
+      "pov_mode": "objective",
+      "look_at_xyz": [
+        0,
+        1.9,
+        -1.1
+      ],
+      "dof_mode": "medium",
+      "move": "truck_lateral",
+      "motivation": "FOLLOW",
+      "reason": "Side track follows the drift profile exactly as the real 2024 test documented it.",
+      "start_frame_desc": "Launch instant: cabin streaks, drone tilts back, monochrome archive grade.",
+      "end_frame_desc": "Drone recovers toward centre; source strap The Action Lab 2024 on screen.",
+      "layers_fg_mg_bg": {
+        "fg": "speed streak particles",
+        "mg": "drone drift profile",
+        "bg": "rear deck + rear window"
+      },
+      "eye_trace_start_xy": [
+        0.55,
+        0.45
+      ],
+      "eye_trace_end_xy": [
+        0.45,
+        0.5
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Real footage reuse of the 2024 test - rejected: rights law + no-fake-footage rule keep everything modelled with EV0 straps."
+    },
+    {
+      "id": "S04",
+      "beat_id": "B4_PRESSURE_WALL_MECHANISM",
+      "scene_id": "SET_CABIN_SECTION",
+      "t0": 26.0,
+      "t1": 40.0,
+      "dramatic_purpose": "Schlieren-style gradient dolly: cyan front to red rear layers materialise; particle motes pile rearward; callout arrows on the drone body.",
+      "subject_id": "pressure_gradient_volume",
+      "subject_width_m": 3.0,
+      "shot_size": "MWS",
+      "camera_angle": "high_angle_vulnerable",
+      "lens_mm_equiv": 50,
+      "camera_pos_xyz": [
+        0.2,
+        2.3,
+        4.4
+      ],
+      "cut_separation_note": "33 deg from S03 - legal",
+      "pov_mode": "objective",
+      "look_at_xyz": [
+        0,
+        2.0,
+        -3.4
+      ],
+      "dof_mode": "deep",
+      "move": "push_in",
+      "motivation": "REVEAL",
+      "reason": "Gradient dolly reveals the pressure wall as a spatial volume, not a diagram.",
+      "start_frame_desc": "Air volume almost invisible; first cyan layer ignites at the front.",
+      "end_frame_desc": "Full cyan-to-red wall, particle motes piled rearward, callout arrows on drone.",
+      "layers_fg_mg_bg": {
+        "fg": "air-molecule motes piling rearward",
+        "mg": "colour pressure gradient layers",
+        "bg": "cabin shell in section"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.6
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.4
+      ],
+      "cut_in_type": "match_cut_motion",
+      "murch_cut_driver": "spatial_3d_4",
+      "rejected_alternative": "2D whiteboard arrow explainer - rejected: breaks the 3D-only mechanism-proof law."
+    },
+    {
+      "id": "S05",
+      "beat_id": "B5_WTF_BALLOON_FROZEN",
+      "scene_id": "SET_CABIN_SECTION",
+      "t0": 40.0,
+      "t1": 52.0,
+      "dramatic_purpose": "WTF: balloon enters frame and does not move while the drone drifts; HUD-free protected window 40-44s; 160ms vacuum pre-load at 39.6s.",
+      "subject_id": "balloon_vs_drone_split",
+      "subject_width_m": 2.2,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 35,
+      "camera_pos_xyz": [
+        -0.2,
+        2.35,
+        3.4
+      ],
+      "cut_separation_note": "36 deg from S04 - legal",
+      "pov_mode": "objective",
+      "look_at_xyz": [
+        -1.1,
+        2.05,
+        -0.7
+      ],
+      "dof_mode": "shallow",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Absolute camera stillness mirrors the balloon zero-drift; the WTF is the absence of motion.",
+      "start_frame_desc": "Balloon enters frame beside the drifting drone after the 160ms vacuum.",
+      "end_frame_desc": "Balloon pixel-frozen while drone drifts; HUD-free window protected.",
+      "layers_fg_mg_bg": {
+        "fg": "balloon string in air",
+        "mg": "neutral balloon + drifting drone pair",
+        "bg": "cabin gradient residue fading to calm"
+      },
+      "eye_trace_start_xy": [
+        0.38,
+        0.45
+      ],
+      "eye_trace_end_xy": [
+        0.55,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Side-by-side split comparison graphic - rejected: coexistence in one continuous frame is stranger and more believable."
+    },
+    {
+      "id": "S06",
+      "beat_id": "B6_FORMULA_GOLD",
+      "scene_id": "SET_DENSITY_TUNNEL",
+      "t0": 52.0,
+      "t1": 63.0,
+      "dramatic_purpose": "Density lineup slide (feather-balloon-drone-hammer) on the gradient axis; gold kinetic formula wipe; spatial callout ticks.",
+      "subject_id": "density_lineup",
+      "subject_width_m": 6.0,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 45,
+      "camera_pos_xyz": [
+        -3.4,
+        1.6,
+        5.2
+      ],
+      "cut_separation_note": "set change to tunnel - motivated insert",
+      "pov_mode": "objective",
+      "look_at_xyz": [
+        0,
+        1.2,
+        -0.6
+      ],
+      "dof_mode": "deep",
+      "move": "truck_lateral",
+      "motivation": "ORIENT",
+      "reason": "Lateral slide along the density axis orders feather-balloon-drone-hammer as one physical ruler.",
+      "start_frame_desc": "Monochrome archive tunnel; feather enters left on the gradient axis.",
+      "end_frame_desc": "Hammer exits right; gold kinetic formula wipes in over the axis.",
+      "layers_fg_mg_bg": {
+        "fg": "gold kinetic typography wipe",
+        "mg": "feather, balloon, drone, hammer lineup",
+        "bg": "gradient tunnel ribs"
+      },
+      "eye_trace_start_xy": [
+        0.15,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.85,
+        0.5
+      ],
+      "cut_in_type": "foreground_wipe",
+      "murch_cut_driver": "spatial_3d_4",
+      "rejected_alternative": "2D bar chart of densities - rejected: V14 grammar requires the formula as a 3D gold sculpture in the same space."
+    },
+    {
+      "id": "S07",
+      "beat_id": "B7_PAYOFF_EVERYDAY",
+      "scene_id": "SET_CABIN_SECTION",
+      "t0": 63.0,
+      "t1": 73.0,
+      "dramatic_purpose": "Fish bowl calm on the seat; brake beat: balloon surges forward past camera while hammer slides back; everyday transfer.",
+      "subject_id": "fishbowl_then_brake_balloon",
+      "subject_width_m": 1.4,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "lens_mm_equiv": 35,
+      "camera_pos_xyz": [
+        1.35,
+        1.9,
+        -1.2
+      ],
+      "cut_separation_note": "returns to cabin; 40 deg from S05 - legal",
+      "pov_mode": "objective",
+      "look_at_xyz": [
+        1.9,
+        1.15,
+        -4.4
+      ],
+      "dof_mode": "medium",
+      "move": "whip_pan",
+      "motivation": "RELATE",
+      "reason": "Whip from the calm fish bowl to the brake surge ties the two everyday proofs in one motion.",
+      "start_frame_desc": "Fish bowl on the seat, fish drifting with the water, calm grade.",
+      "end_frame_desc": "Brake: balloon surges past the listener left-to-right, hammer slides back.",
+      "layers_fg_mg_bg": {
+        "fg": "seat belt strap edge",
+        "mg": "fish bowl then surging balloon",
+        "bg": "windshield brake-light red spill"
+      },
+      "eye_trace_start_xy": [
+        0.65,
+        0.55
+      ],
+      "eye_trace_end_xy": [
+        0.3,
+        0.45
+      ],
+      "cut_in_type": "match_cut_motion",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Separate brake insert shot - rejected: continuous space makes the balloon surge physically legible."
+    },
+    {
+      "id": "S08",
+      "beat_id": "B8_CTA_LOOP",
+      "scene_id": "SET_CABIN_SECTION",
+      "t0": 73.0,
+      "t1": 78.0,
+      "dramatic_purpose": "Slow pull-out to the full cabin section; subscribe ring in H0 pure cinema; loop-friendly last frame near first frame.",
+      "subject_id": "cabin_section_wide",
+      "subject_width_m": 4.0,
+      "shot_size": "WS",
+      "camera_angle": "high_angle_vulnerable",
+      "lens_mm_equiv": 40,
+      "camera_pos_xyz": [
+        0.4,
+        2.2,
+        2.2
+      ],
+      "cut_separation_note": "pull-out on +z - axis held",
+      "pov_mode": "objective",
+      "look_at_xyz": [
+        0,
+        1.8,
+        -1.6
+      ],
+      "dof_mode": "deep",
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "reason": "Pull-out returns the cabin to the world and makes the last frame loop toward the first.",
+      "start_frame_desc": "Cabin section medium-wide, subscribe ring appearing in H0 pure cinema.",
+      "end_frame_desc": "Full section view matching the opening composition for seamless loop.",
+      "layers_fg_mg_bg": {
+        "fg": "fading dust motes",
+        "mg": "cabin section interior",
+        "bg": "dynamometer bay darkness"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.55
+      ],
+      "cut_in_type": "l_cut_audio_trail",
+      "murch_cut_driver": "rhythm_10",
+      "rejected_alternative": "Bare graphic end card - rejected: kills the loop and the world the viewer now lives in."
+    }
+  ],
+  "sound_dramaturgy": {
+    "acoustic_world_signature": "Dynamometer-bay cabin: tight dry interior with felt headliner, rotor hum as the only living sound; archive strand strips reverb to near-anechoic so the vacuum and the balloon ping feel surgically isolated.",
+    "pre_twist_silence_window_s": [
+      39.44,
+      39.6
+    ],
+    "ticking_clock_or_pulse": "40 Hz sub-bass pressure pulse accelerating with the car from 13.0s, doubling rate at 26.0s, gated to absolute zero at the vacuum",
+    "j_l_cut_bridges": [
+      "S02->S03: rotor hum crossfades into launch whoosh (J-cut 0.25s)",
+      "S05->S06: balloon ping tail extends over the tunnel set change (L-cut 0.4s)",
+      "S06->S07: gold sweep decays under the brake squeal entry (J-cut 0.2s)"
+    ],
+    "silence_drop_timestamp_s": 39.6,
+    "silence_drop_duration_ms": 160,
+    "silence_drop_target_dbfs": -140,
+    "silence_dramatic_reason": "Villeneuve vacuum right before 'wo HILTA HI NAHI! Literally zero!' so the frozen-balloon WTF lands in absolute silence; second micro-drop 48.2s (120ms) before the formula wipe.",
+    "protected_hud_free_climax_windows_s": [
+      [
+        40.0,
+        44.0
+      ]
+    ],
+    "foley_anchors": [
+      {
+        "t_s": 0.0,
+        "sound": "3D binaural quad-rotor hum orbiting listener at head height",
+        "motivates_visual": "hovering drone, rotor glow"
+      },
+      {
+        "t_s": 13.0,
+        "sound": "cabin launch whoosh + tyre slap, then air-mass settling noise",
+        "motivates_visual": "S03 acceleration test"
+      },
+      {
+        "t_s": 26.0,
+        "sound": "rising air-column pressure drone (sub-bass 40Hz swell) under the gradient reveal",
+        "motivates_visual": "S04 pressure wall building"
+      },
+      {
+        "t_s": 39.6,
+        "sound": "-140 dBFS vacuum (all stems gated)",
+        "motivates_visual": "pre-WTF paralysis"
+      },
+      {
+        "t_s": 40.0,
+        "sound": "single glassy balloon-string ping, then near-silence with faint interior tone",
+        "motivates_visual": "balloon frozen stillness"
+      },
+      {
+        "t_s": 52.0,
+        "sound": "gold-toned ASMR chalk/calligraphy sweep synced to formula wipe",
+        "motivates_visual": "S06 kinetic typography"
+      },
+      {
+        "t_s": 65.0,
+        "sound": "brake squeal + balloon surge whoosh passing the listener left-to-right",
+        "motivates_visual": "S07 brake payoff"
+      }
+    ]
+  }
+}

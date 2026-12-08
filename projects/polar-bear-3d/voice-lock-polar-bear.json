@@ -1,0 +1,40 @@
+{
+  "slug": "polar-bear-3d",
+  "title": "Could a Polar Bear Beat Every Ice Age Predator?",
+  "fps": 24,
+  "duration_s": 60,
+  "total_frames": 1440,
+  "shots": [
+    { "id": "S01", "f0": 0, "f1": 192, "label": "HOOK_BLIZZARD_FACE" },
+    { "id": "S02", "f0": 192, "f1": 480, "label": "HERO_REVEAL_STATS" },
+    { "id": "S03", "f0": 480, "f1": 768, "label": "GAUNTLET_SILHOUETTES" },
+    { "id": "S04", "f0": 768, "f1": 1080, "label": "ROUND1_VS_CARD" },
+    { "id": "S05", "f0": 1080, "f1": 1440, "label": "FACEOFF_CLIFFHANGER" }
+  ],
+  "captions": [
+    { "t0": 0.4, "t1": 4.6, "l1": "30,000 YEARS AGO", "l2": "THE ICE AGE HAS A CHAMPION", "hi": "", "accent": "#7FE7FF" },
+    { "t0": 4.6, "t1": 8.0, "l1": "13 PREDATORS · 1 CHAMPION", "l2": "COULD HE BEAT THEM ALL?", "hi": "", "accent": "#FFD400" },
+    { "t0": 8.5, "t1": 14.0, "l1": "MEET THE HEAVYWEIGHT", "l2": "KING OF THE ARCTIC", "hi": "700 KG OF MUSCLE, FAT AND FUR", "accent": "#FFD400" },
+    { "t0": 14.0, "t1": 20.0, "l1": "THE ULTIMATE ICE BREAKER", "l2": "BUILT FOR ONE THING: WINNING", "hi": "BITE FORCE MEASURED IN BONES", "accent": "#FFD400" },
+    { "t0": 20.5, "t1": 26.5, "l1": "THE GAUNTLET", "l2": "EVERY ICE AGE KILLER", "hi": "SABER TEETH · GIANT CLAWS · PACK TACTICS", "accent": "#FF5A3C" },
+    { "t0": 26.5, "t1": 32.0, "l1": "ONE BY ONE", "l2": "HE FACES THEM ALL", "hi": "WIN OR LOSE - EVERY ROUND COUNTS", "accent": "#FF5A3C" },
+    { "t0": 32.5, "t1": 38.5, "l1": "ROUND 1", "l2": "POLAR BEAR vs DIRE WOLF", "hi": "CHAMPION vs PACK HUNTER", "accent": "#FFD400" },
+    { "t0": 38.5, "t1": 45.0, "l1": "THE ODDS", "l2": "MASS 700 vs 35 KG", "hi": "BUT THE WOLF PACK BITES HARDER", "accent": "#FFD400" },
+    { "t0": 45.5, "t1": 53.0, "l1": "THE BLIZZARD CLOSES IN", "l2": "HOW WOULD THIS ACTUALLY GO DOWN?", "hi": "TOO CLOSE TO CALL...", "accent": "#7FE7FF" },
+    { "t0": 53.0, "t1": 60.0, "l1": "FULL BATTLE", "l2": "THIS WEEK", "hi": "SUBSCRIBE - MONARCH CAM", "accent": "#FFD400" }
+  ],
+  "stat_cards": {
+    "t0": 8.5, "t1": 20.0,
+    "rows": [
+      { "k": "MASS", "v": "700 KG", "bar": 1.0 },
+      { "k": "BITE", "v": "1,200 PSI", "bar": 0.82 },
+      { "k": "SPEED", "v": "42 KM/H", "bar": 0.66 },
+      { "k": "CLAWS", "v": "10 CM", "bar": 0.55 }
+    ]
+  },
+  "vs_card": {
+    "t0": 32.5, "t1": 45.0,
+    "left":  { "name": "POLAR BEAR", "accent": "#FFD400", "rows": [["MASS", 1.0], ["POWER", 0.95], ["SPEED", 0.72], ["WEAPON", 0.88]] },
+    "right": { "name": "DIRE WOLF", "accent": "#FF5A3C", "rows": [["MASS", 0.28], ["POWER", 0.45], ["SPEED", 0.85], ["WEAPON", 0.62]] }
+  }
+}
