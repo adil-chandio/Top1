@@ -307,9 +307,9 @@ export function drawGrade8(ctx, t) {
   ctx.save();
   ctx.globalCompositeOperation = 'multiply';
   const deep = ctx.createLinearGradient(0, 0, 0, H);
-  deep.addColorStop(0, 'rgb(214,222,236)');
-  deep.addColorStop(0.55, 'rgb(182,196,218)');
-  deep.addColorStop(1, 'rgb(142,160,192)');
+  deep.addColorStop(0, 'rgb(234,240,248)');
+  deep.addColorStop(0.55, 'rgb(186,199,219)');
+  deep.addColorStop(1, 'rgb(118,137,172)');
   ctx.fillStyle = deep;
   ctx.fillRect(0, 0, W, H);
   ctx.restore();

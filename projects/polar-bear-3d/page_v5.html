@@ -65,8 +65,8 @@ world.scene.traverse((o) => { if (o.isLight) lights.push(o); });
 for (const l of lights) {
   if (l.isHemisphereLight) { l.intensity = 0.30; }
   else if (l.isDirectionalLight) {
-    if (l.position.x > 0) { l.intensity = 2.15; l.color.setHex(0xffe2ba); }   // key warm
-    else { l.intensity = 1.75; l.color.setHex(0x4a86ff); }                    // rim cold
+    if (l.position.x > 0) { l.intensity = 2.45; l.color.setHex(0xffe4b8); }   // key warm
+    else { l.intensity = 2.10; l.color.setHex(0x5a92ff); }                    // rim cold
   }
 }
 
@@ -79,6 +79,14 @@ function loadTex(url, rep) {
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
+function loadTexN(url, rep) {
+  const t = texLoader.load(url);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  if (rep) t.repeat.set(rep, rep);
+  return t;
+}
+const furNorm = loadTexN('/assets/tex/fur_norm.jpg', 3);
+const snowNorm = loadTexN('/assets/tex/snow_norm.jpg', 10);
 const furTex = loadTex('/assets/tex/fur_soft.jpg', 3);
 const snowTex = loadTex('/assets/tex/snow_ground.jpg', 10);
 const iceTex = loadTex('/assets/tex/ice_rock.jpg', 2);
@@ -87,10 +95,14 @@ world.scene.traverse((o) => {
   if (!o.isMesh || !o.material) return;
   const n = o.name || '';
   if (n.startsWith('Wolf')) { o.visible = false; return; }
+  if (n.includes('GlacierRidge')) { o.visible = false; return; }
   if (n.startsWith('Bear') && n !== 'BearEyesNose') {
     o.material.map = furTex;
     o.material.roughnessMap = furTex;
-    o.material.roughness = 0.78;
+    o.material.normalMap = furNorm;
+    o.material.normalScale.set(0.65, 0.65);
+    o.material.roughness = 0.74;
+    if (n.includes('Leg') || n.includes('Tail')) o.material.color.setHex(0xe9edf4);
     o.material.needsUpdate = true;
   } else if (n === 'BearEyesNose') {
     o.material.color.setHex(0x0c0c10); o.material.roughness = 0.28; o.material.metalness = 0.18;
@@ -101,10 +113,12 @@ world.scene.traverse((o) => {
 // ground = snow texture
 for (const c of world.scene.children) {
   if (c.isMesh && c.geometry && c.geometry.type === 'BoxGeometry') {
-    c.material.map = snowTex; c.material.roughness = 0.95; c.material.needsUpdate = true;
+    c.material.map = snowTex; c.material.normalMap = snowNorm; c.material.normalScale.set(0.9, 0.9);
+    c.material.roughness = 0.92; c.material.needsUpdate = true;
   }
   if (c.isMesh && c.geometry && c.geometry.type === 'SphereGeometry') {
-    c.material.map = snowTex; c.material.roughness = 0.95; c.material.needsUpdate = true;
+    c.material.map = snowTex; c.material.normalMap = snowNorm; c.material.normalScale.set(0.9, 0.9);
+    c.material.roughness = 0.92; c.material.needsUpdate = true;
   }
 }
 
@@ -128,9 +142,9 @@ fox.traverse((o) => {
     const m = o.material.clone();
     if (m.color) m.color.setHex(0xdde2e8);     // BRIGHT winter white (like bear!)
     m.map = furTex; m.roughnessMap = furTex;   // fur texture!
-    m.roughness = 0.82; m.metalness = 0.02;
-    m.flatShading = false;
-    m.metalness = 0.0; m.roughness = 0.8;   // NO METAL (metal+no-envmap = BLACK!)
+    m.normalMap = null;
+    m.flatShading = true;   // readable stylized facets!
+    m.metalness = 0.0; m.roughness = 0.8;
     if (m.emissive) { m.emissive.setHex(0x232b35); m.emissiveIntensity = 1.0; }
     o.material = m;
   }
@@ -148,9 +162,9 @@ world.scene.traverse((o) => {
 const foxMixer = new THREE.AnimationMixer(fox);
 const foxClips = {};
 for (const c of foxGLTF.animations) foxClips[c.name.toLowerCase()] = c;
-const foxAct = foxMixer.clipAction(foxClips['survey'] || foxGLTF.animations[0]);
+const foxAct = foxMixer.clipAction(foxClips['walk'] || foxGLTF.animations[0]);  // WALK = standing wolf!
 foxAct.play();
-const foxDur = (foxClips['survey'] || foxGLTF.animations[0]).duration;
+const foxDur = (foxClips['walk'] || foxGLTF.animations[0]).duration;
 
 // wolf-area fill light (kills the black-silhouette problem!)
 const wolfFill = new THREE.PointLight(0xbfd4ff, 14, 22, 1.6);
@@ -173,6 +187,32 @@ world.scene.traverse((o) => {
   else if (n === 'WolfHeadSDF') cast.wolf.head = o;
   else if (n === 'WolfTail') cast.wolf.tail = o;
 });
+
+// ==================== FACE DETAILS (eyes + mouth = readability!) ====================
+function darkMat(hex, rough) {
+  return new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: 0.06, emissive: 0x06080b, emissiveIntensity: 1.0 });
+}
+if (cast.bear.head) {
+  const hp = new THREE.Vector3();
+  cast.bear.head.getWorldPosition(hp);
+  const face = new THREE.Group();
+  const eyeGeo = new THREE.SphereGeometry(0.047, 18, 14);
+  const glintGeo = new THREE.SphereGeometry(0.018, 10, 8);
+  const mouthGeo = new THREE.BoxGeometry(0.235, 0.013, 0.022);
+  for (const s of [-1, 1]) {
+    const eye = new THREE.Mesh(eyeGeo, darkMat(0x0d1115, 0.3));
+    eye.position.set(1.150 - hp.x, 2.402 - hp.y, s * 0.112 - hp.z);
+    face.add(eye);
+    const glint = new THREE.Mesh(glintGeo, new THREE.MeshStandardMaterial({ color: 0xe2ecf6, roughness: 0.18, emissive: 0x9db6d2, emissiveIntensity: 0.7 }));
+    glint.position.set(1.168 - hp.x, 2.426 - hp.y, s * 0.132 - hp.z);
+    face.add(glint);
+    const mouth = new THREE.Mesh(mouthGeo, darkMat(0x12171d, 0.5));
+    mouth.position.set(1.372 - hp.x, 2.182 - hp.y, s * 0.086 - hp.z);
+    mouth.rotation.z = -0.33;
+    face.add(mouth);
+  }
+  cast.bear.head.add(face);
+}
 
 function animateCast(t) {
   const b = cast.bear;
@@ -230,10 +270,13 @@ const breathVec = new THREE.Vector3(1.52, 2.30, 0.12); // muzzle front (world)
 function renderCompleteFrame(frame, hudOpts = { showCaptions: true }) {
   const state = director.evaluateFrame(frame);
   animateCast(state.t);
-  foxMixer.setTime((state.t % foxDur));
+  foxMixer.setTime((state.t % foxDur));   // deterministic scrub
   // silhouettes ONLY during S4 gauntlet tease (6.25-8.58s)
   const showSil = state.t >= 6.15 && state.t < 8.62;
-  for (const s of silhouettes) s.visible = showSil;
+  for (const s of silhouettes) {
+    s.visible = showSil;
+    if (s.material && s.material.color) s.material.color.setHex(0x14202a);
+  }
 
   renderer.autoClear = true;
   renderer.render(world.scene, camera);
@@ -302,7 +345,7 @@ window.streamFramesWS = async (fStart, fEnd) => {
   }
 };
 
-window.__M = { world };
+window.__M = { world, get foxMixer(){ return foxMixer; }, get foxClips(){ return foxClips; }, get fox(){ return fox; } };
 window.__IMAX_READY__ = true;
 window.__TOTAL_FRAMES__ = TOTAL20;
 window.__FPS__ = FPS24;
