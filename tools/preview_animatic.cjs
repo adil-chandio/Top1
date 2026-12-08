@@ -9,7 +9,7 @@ const STEP = Number(process.argv[4] || 12);             // every Nth frame
 const DUR = Number(process.argv[5] || 20.0);            // seconds of final animatic
 const OUT = process.argv[6] || "exports/preview-animatic.mp4";
 const W = 640, H = 360;
-const mime = { ".html": "text/html", ".js": "application/javascript", ".mjs": "application/javascript", ".json": "application/json", ".png": "image/png", ".woff2": "font/woff2", ".glb": "model/gltf-binary" };
+const mime = { ".html": "text/html", ".js": "application/javascript", ".mjs": "application/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".woff2": "font/woff2", ".glb": "model/gltf-binary" };
 (async () => {
   const server = http.createServer((req, res) => {
     const cleanUrl = req.url.split("?")[0].replace(/^\/@fs/, "");

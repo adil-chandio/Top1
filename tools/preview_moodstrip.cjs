@@ -5,7 +5,7 @@ const sparticuz = require("@sparticuz/chromium");
 const PAGE = process.argv[2] || "/projects/polar-bear-3d/page_v4.html";
 const FRAMES = (process.argv[3] || "24,75,125,170,240,297,357,430").split(",").map(Number);
 const W = 960, H = 540, OUT = process.argv[4] || "exports/preview-moodstrip.jpg";
-const mime = { ".html": "text/html", ".js": "application/javascript", ".mjs": "application/javascript", ".json": "application/json", ".png": "image/png", ".woff2": "font/woff2", ".glb": "model/gltf-binary" };
+const mime = { ".html": "text/html", ".js": "application/javascript", ".mjs": "application/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".woff2": "font/woff2", ".glb": "model/gltf-binary" };
 (async () => {
   const server = http.createServer((req, res) => {
     const cleanUrl = req.url.split("?")[0].replace(/^\/@fs/, "");

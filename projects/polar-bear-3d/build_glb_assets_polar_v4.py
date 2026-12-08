@@ -36,8 +36,8 @@ def build_polar_bear():
     # ---- HEAD v4: READABLE POLAR BEAR — long muzzle, BIG ears, small cranium ----
     def head_field(X, Y, Z):
         d = sdf_ellipsoid(X, Y, Z, 0.0, 0.02, 0.0, 0.20, 0.19, 0.175)                       # cranium SMALLER
-        d = smin(d, sdf_capsule(X, Y, Z, 0.13, -0.02, 0.0, 0.58, -0.135, 0.0, 0.118, 0.082), 0.10)  # LONG muzzle
-        d = smin(d, sdf_ellipsoid(X, Y, Z, 0.42, -0.10, 0.0, 0.15, 0.078, 0.078), 0.07)     # nose bridge
+        d = smin(d, sdf_capsule(X, Y, Z, 0.14, -0.03, 0.0, 0.50, -0.155, 0.0, 0.115, 0.068), 0.11)  # tapered muzzle
+        d = smin(d, sdf_ellipsoid(X, Y, Z, 0.38, -0.115, 0.0, 0.13, 0.072, 0.072), 0.07)    # nose bridge
         d = smin(d, sdf_ellipsoid(X, Y, Z, 0.05, -0.07, 0.105, 0.115, 0.105, 0.095), 0.09)  # cheek L
         d = smin(d, sdf_ellipsoid(X, Y, Z, 0.05, -0.07, -0.105, 0.115, 0.105, 0.095), 0.09) # cheek R
         d = smin(d, sdf_ellipsoid(X, Y, Z, 0.09, 0.105, 0.0, 0.135, 0.062, 0.165), 0.08)    # brow
@@ -62,7 +62,7 @@ def build_polar_bear():
     for sz in (-0.128, 0.128):
         ve, fe, _, uve = kit.make_beveled_box(0.056, 0.050, 0.046, bevel=0.020, center=(0.155, 0.055, sz))
         eye_parts.append((ve, fe, uve))
-    vn2, fn2, _, uvn2 = kit.make_beveled_box(0.105, 0.082, 0.118, bevel=0.034, center=(0.655, -0.155, 0.0))
+    vn2, fn2, _, uvn2 = kit.make_beveled_box(0.095, 0.075, 0.105, bevel=0.032, center=(0.565, -0.185, 0.0))
     eye_parts.append((vn2, fn2, uvn2))
     v_eye, f_eye, n_eye, uv_eye = kit.combine_meshes(eye_parts)
 
