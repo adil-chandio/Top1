@@ -76,7 +76,7 @@ export async function createPolarBearWorld(renderer) {
   const rim = new THREE.DirectionalLight(0x3fc1ff, 2.6);
   rim.position.set(-7, 8, -11);
   scene.add(rim);
-  const fill = new THREE.DirectionalLight(0x88aaff, 0.55);
+  const fill = new THREE.DirectionalLight(0x88aaff, 0.85);   // v9d: chest cave fix!
   fill.position.set(-2, 4, 12);
   scene.add(fill);
   const auroraGlow = new THREE.PointLight(0x59ffc0, 220, 60, 1.8);

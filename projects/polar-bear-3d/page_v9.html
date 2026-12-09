@@ -276,12 +276,33 @@ const auroraMats = [];
   moon.scale.setScalar(13);
   moon.position.set(-24, 20, -40);
   world.scene.add(moon);
-  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: moonTex, transparent: true, depthWrite: false, opacity: 0.4, blending: THREE.AdditiveBlending }));
-  glow.scale.setScalar(30);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: moonTex, transparent: true, depthWrite: false, opacity: 0.26, blending: THREE.AdditiveBlending }));
+  glow.scale.setScalar(24);   // v9d: tame the wash!!!
   glow.position.copy(moon.position);
   world.scene.add(glow);
 }
-  // (god-ray planes REMOVED v9 — glass-streak artifacts!)
+  // v9d: ground detail — snow mounds + ice cracks (kills the empty-ground feel!)
+  { const mm = new THREE.MeshStandardMaterial({ color: 0xcdd9ea, roughness: 0.92, flatShading: true });
+    const mg = new THREE.PlaneGeometry(1, 1); mg.rotateX(-Math.PI / 2);
+    const RNG3 = (() => { let s = 51; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+    for (let i = 0; i < 22; i++) {
+      const m = new THREE.Mesh(mg, mm);
+      const x = -14 + RNG3() * 30, z = -3 + RNG3() * 14;
+      if (Math.abs(x - 1.2) < 4.5 && z < 4.5) continue;
+      m.position.set(x, 0.03 + RNG3() * 0.06, z);
+      m.scale.setScalar(1.2 + RNG3() * 3.4);
+      world.scene.add(m);
+    }
+    const cm = new THREE.MeshStandardMaterial({ color: 0x16294a, roughness: 0.4, flatShading: true });
+    const cg = new THREE.BoxGeometry(1, 0.02, 0.1);
+    for (let i = 0; i < 8; i++) {
+      const c = new THREE.Mesh(cg, cm);
+      c.position.set(-10 + RNG3() * 22, 0.02, 1 + RNG3() * 9);
+      c.rotation.y = RNG3() * Math.PI;
+      c.scale.x = 1.6 + RNG3() * 3.2;
+      world.scene.add(c);
+    }
+  }
 {
   const mkRidge = (w, h, z, col, seed) => {
     const n = 16, pts = [];
@@ -412,12 +433,8 @@ function renderCompleteFrame(frame, hudOpts = { showCaptions: true }) {
   foxMixer.setTime((state.t % foxDur));   // deterministic scrub
   setBearMode((state.t < 2.6 || (state.t > 12.8 && state.t < 15.6)) ? 'walk' : 'idle');
   bearMixer.setTime(state.t % ((bearClips[bearMode] || bearGLTF.animations[0]).duration));
-  // silhouettes ONLY during S4 gauntlet tease (6.25-8.58s)
-  const showSil = state.t >= 6.15 && state.t < 8.62;
-  for (const s of silhouettes) {
-    s.visible = showSil;
-    if (s.material && s.material.color) s.material.color.setHex(0x14202a);
-  }
+  // (sky-ghost silhouettes REMOVED v9d — they read as floating animals!!!)
+  for (const s of silhouettes) s.visible = false;
 
   renderer.autoClear = true;
   renderer.render(world.scene, camera);

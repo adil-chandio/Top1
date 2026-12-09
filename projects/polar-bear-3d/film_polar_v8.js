@@ -403,31 +403,40 @@ export function drawKinetic8(ctx, state) {
     ctx.globalAlpha = fade;
     ctx.globalAlpha = fade;
     const nLines = cap.lines.length;
-    const baseY = H - 128 - (nLines - 1) * 82;
+    const baseY = H - 112 - (nLines - 1) * 52;
     cap.lines.forEach((line, li) => {
-      const yLine = baseY + li * 108;
+      const lastW = line.words[line.words.length - 1];
+      let exitAt = lastW.t + lastW.dur + 1.8;
+      if (li === 0 && nLines >= 3) exitAt = Math.min(exitAt, cap.lines[2].words[0].t + 1.1);   // kicker retires when hero line lands!!!
+      const exitK = clamp01((exitAt + 0.35 - t) / 0.35);
+      const lineFade = fade * exitK;
+      const exitDy = (1 - exitK) * -34;   // slide up on exit!
+      if (lineFade <= 0) return;
+      const yLine = baseY + li * 52 + exitDy;
       const isHero = li === nLines - 1 && nLines >= 2 ? false : false;
       const l1Style = li === 0 && nLines > 1;
       // layout: measure all words at their sizes first (stable — no reflow mid-anim!)
-      const sizes = line.words.map((wd) => (l1Style ? 34 : 54) * (wd.key ? 1.28 : 1));
+      const baseSize = l1Style ? 20 : 32;   // v9d: doc-subtitle scale!!!
+      const sizes = line.words.map((wd) => baseSize * (wd.key ? 1.28 : 1));
       const widths = line.words.map((wd, i) => {
         ctx.font = `800 ${sizes[i]}px "Montserrat Variable", "Montserrat", sans-serif`;
         return ctx.measureText(wd.w).width;
       });
       const gaps = line.words.map((_, i) => (i < line.words.length - 1 ? Math.max(sizes[i], sizes[i+1]) * 0.30 : 0));   // v9c: gap AFTER word i!!!
       let totalW = widths.reduce((a, b) => a + b, 0) + gaps.reduce((a, b) => a + b, 0);
-      const shiftX = (t > 8.85 && t < 15.35) ? -225 : 0;   // v9: card is RIGHT now!
+      const shiftX = (t > 8.85 && t < 15.35) ? -120 : 0;   // v9d: smaller captions!
       const fitK = Math.min(1, (W - 380 - shiftX) / totalW) * (nLines >= 3 && li === nLines - 1 ? 0.94 : 1);   // v8f: hero line extra margin!
       if (fitK < 1) { for (let i = 0; i < sizes.length; i++) { sizes[i] *= fitK; widths[i] *= fitK; gaps[i] *= fitK; } totalW *= fitK; }
       let x = (W - totalW) / 2 + shiftX;
       // thin accent underline under the kicker line (classy, not a slab!)
       if (l1Style) {
         const bk = EASE_EXPO(clamp01((t - cap.t0 - 0.1) / 0.5));
-        ctx.globalAlpha = fade * 0.85;
+        ctx.globalAlpha = fade * lineFade * 0.85;
         const ug = ctx.createLinearGradient(x, 0, x + 240, 0);
         ug.addColorStop(0, cap.accent); ug.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = ug;
-        ctx.fillRect(x, yLine + 18, 240 * bk, 3);
+        ctx.globalAlpha = lineFade * 0.55;
+        ctx.fillRect(x, yLine + 26, 120 * bk, 2);   // v9d: subtle small accent!
         ctx.globalAlpha = fade;
       }
       line.words.forEach((wd, i) => {
@@ -441,22 +450,22 @@ export function drawKinetic8(ctx, state) {
         ctx.save();
         ctx.translate(x + widths[i] / 2, yLine + dy);
         ctx.scale(sc, sc);
-        ctx.globalAlpha = fade * (isActive ? 1 : 0.94);
+        ctx.globalAlpha = fade * lineFade * (isActive ? 1 : 0.94);
         const size = sizes[i];
         ctx.font = `800 ${size}px "Montserrat Variable", "Montserrat", sans-serif`;
         ctx.textAlign = 'center';
         // premium: layered shadow + stroke + gradient fill!
         ctx.shadowColor = 'rgba(4,10,18,0.75)';
-        ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+        ctx.shadowBlur = 12; ctx.shadowOffsetY = 4;
         if (wd.key) {
-          ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(6,12,20,0.85)';
+          ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(6,12,20,0.85)';
           ctx.strokeText(wd.w, 0, 0);
           const g = ctx.createLinearGradient(0, -size * 0.55, 0, size * 0.42);
           if (isActive) { g.addColorStop(0, '#fff7d0'); g.addColorStop(0.55, '#ffd400'); g.addColorStop(1, '#ff9d00'); }
           else { g.addColorStop(0, '#ffffff'); g.addColorStop(1, cap.accent); }
           ctx.fillStyle = g;
         } else {
-          ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(6,12,20,0.8)';
+          ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(6,12,20,0.8)';
           ctx.strokeText(wd.w, 0, 0);
           const g = ctx.createLinearGradient(0, -size * 0.55, 0, size * 0.42);
           g.addColorStop(0, '#ffffff'); g.addColorStop(1, isActive ? cap.accent : '#c8d6e4');
@@ -481,7 +490,7 @@ export function drawTitleCard8(ctx, state) {
   const CW = ctx.canvas.width, CH = ctx.canvas.height;
   ctx.save(); ctx.scale(CW / W, CH / H);
   const words = ['THE', 'ULTIMATE', 'ICE', 'BREAKER'];
-  const sizes = [64, 64, 112, 112];
+  const sizes = [52, 52, 88, 88];   // v9d: title smaller!
   const keys = [false, false, true, true];
   const fade = Math.min(1, clamp01((t - t0) / 0.24), clamp01((t1 + 0.18 - t) / 0.3));
   ctx.save();
@@ -531,7 +540,7 @@ export function drawTitleCard8(ctx, state) {
     const ug = ctx.createLinearGradient((W - 760) / 2, 0, (W + 760) / 2, 0);
     ug.addColorStop(0, '#7FE7FF'); ug.addColorStop(1, '#FFD400');
     ctx.fillStyle = ug;
-    ctx.fillRect((W - 760) / 2, 308 + 118, 760 * uk, 8);
+    ctx.fillRect((W - 560) / 2, 308 + 58, 560 * uk, 5);   // v9d3: tucked under title (was floating stray line!!!)
   }
   ctx.restore();
   ctx.restore();
@@ -541,7 +550,7 @@ export function drawTitleCard8(ctx, state) {
 export function drawSpecCard8(ctx, state) {
   const { t } = state;
   const W = 1920, H = 1080;
-  const t0 = 8.85, t1 = 15.35;
+  const t0 = 8.85, t1 = 14.3;   // v9d: exits earlier (makes room!)
   const a = Math.min(clamp01((t - t0) / 0.45), clamp01((t1 - t) / 0.45));
   if (a <= 0) return;
   const rows = [
