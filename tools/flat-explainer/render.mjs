@@ -25,7 +25,7 @@ import {
   registerFonts, sky, drawVignette, text, chip, measure, rr,
   PALETTE as P, clamp, lerp, easeOutCubic, easeOutQuint, mulberry32,
 } from './lib/style.js';
-import { lerpKeys, applyCamera, resetTransform, shake, layer } from './lib/world.js';
+import { lerpKeys, applyCamera, resetTransform, shake, traumaShake, layer, project } from './lib/world.js';
 import { renderScore } from './lib/score.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -47,6 +47,15 @@ const { width: W, height: H, fps } = episode.format;
 // Fonts are shared across the series so every episode is voiced in one typeface.
 registerFonts(join(HERE, 'cloud/assets/fonts/'));
 const scenes = buildScenes();
+
+/**
+ * The sound shakes the camera. Every impact in the score is also an impact on the frame —
+ * so what the audience hears and what the camera does are the same event, which is what
+ * makes a hit feel like it happened to the picture instead of next to it.
+ */
+const IMPACTS = (scoreSheet?.events ?? [])
+  .filter((e) => e.kind === 'boom' || e.kind === 'heartbeat')
+  .map((e) => ({ t: e.at, amp: Math.min(1, (e.gain ?? 1) * 0.95) }));
 const slug = episode.id ?? EPISODE;
 
 // ---------------------------------------------------------------- timing
@@ -109,14 +118,40 @@ function handhold(t, amount = 1) {
 function cameraAt(t) {
   const { beat, index, local, duration } = beatAt(t);
   const cam = { ...lerpKeys(cameraTrack(beat, duration), local) };
-  // an impact on this beat's first frame gets a shake that dies out inside 0.9 s
+  // trauma shake, driven by the score; a beat can still add its own kick on frame one
+  const tr = traumaShake(t, IMPACTS, { px: 15, deg: 0.55 });
   const sh = beat.shake ? shake(local, { amp: beat.shake.amp ?? 10, decay: beat.shake.decay ?? 7 }) : { x: 0, y: 0 };
   const hh = handhold(t, beat.handhold ?? 1);
-  cam.shakeX = sh.x + hh.x;
-  cam.shakeY = sh.y + hh.y;
-  cam.shake = Math.abs(sh.x) + Math.abs(hh.x);
-  if (beat.roll) cam.roll = beat.roll * Math.sin(local * 0.9) * 0.0016;
-  return { cam, beat, index, local, duration };
+  cam.shakeX = tr.x + sh.x + hh.x;
+  cam.shakeY = tr.y + sh.y + hh.y;
+  cam.shake = Math.abs(tr.x) + Math.abs(sh.x) + Math.abs(hh.x);
+  cam.roll = (cam.roll ?? 0) + tr.roll;
+  if (beat.roll) cam.roll += beat.roll * Math.sin(local * 0.9) * 0.0016;
+  cam.trauma = tr.trauma;
+  // the punch: an impact kicks the lens in a fraction of a percent and recovers. It is the
+  // difference between a camera that was hit and a camera that noticed it was hit.
+  if (tr.trauma > 0.02) cam.span *= 1 - 0.028 * tr.trauma;
+  let reveal = null;
+  if (beat.reveal) {
+    const cfg = { ...beat.reveal, x: 0, y: 0, r: 0 };
+    // resolve the wipe to a screen position once the camera is known: it opens on the
+    // animal's head and grows across the frame
+    const [sx, sy] = project(cam, W, H, beat.reveal.x ?? 0, beat.reveal.y ?? 1.2);
+    cfg.x = sx;
+    cfg.y = sy;
+    cfg.r = Math.hypot(W, H) * 1.02 * (beat.reveal.scale ?? 1);
+    cfg.feather = beat.reveal.feather ?? 160;
+    cfg.angle = beat.reveal.angle ?? 0;
+    const state = revealState(cfg, cam, t, beat, local);
+    const prevBeat = beats[Math.max(0, index - 1)];
+    state.prevScene = scenes[prevBeat.scene];
+    // the outgoing world holds its last composed pose while it is wiped away: letting its
+    // clock run past the beat made its card fade out mid-wipe, which read as a glitch
+    state.prevLocal = index > 0 ? starts[index] - starts[index - 1] : duration;
+    state.prevDuration = state.prevLocal;
+    reveal = state;
+  }
+  return { cam, beat, index, local, duration, t, reveal };
 }
 
 // ---------------------------------------------------------------- overlay
@@ -202,22 +237,154 @@ function drawRail(ctx, index) {
   ctx.restore();
 }
 
+/**
+ * Draw one frame. A cut can be given two layers (`cutLayers`): the outgoing scene is drawn
+ * under a masking whipe while the incoming scene sits on top, so a beat change happens
+ * inside the movement instead of on a hard splice. Both layers share the clock, the camera
+ * and the overlays, so the audience reads one continuous shot.
+ */
+const REVEAL_SCRATCH = { canvas: null, ctx: null };
+
+let inRevealDraw = false;
+
 function drawFrame(ctx, t, camOverride = null) {
   const at = cameraAt(t);
   const cam = camOverride ?? at.cam;
   const { beat, index, local, duration } = at;
+
+  // a beat may hide its arrival inside a camera move: draw the previous world, then wipe
+  // this one in over it (see drawRevealFrame)
+  if (at.reveal && at.reveal.active && at.reveal.prevScene && !inRevealDraw) {
+    if (!REVEAL_SCRATCH.canvas) {
+      REVEAL_SCRATCH.canvas = createCanvas(W, H);
+      REVEAL_SCRATCH.ctx = REVEAL_SCRATCH.canvas.getContext('2d');
+    }
+    // the scratch pass must not re-enter the wipe: it draws the incoming world only
+    inRevealDraw = true;
+    try {
+      drawFrame(REVEAL_SCRATCH.ctx, t, cam);
+    } finally {
+      inRevealDraw = false;
+    }
+    return drawRevealFrame(ctx, t, at, REVEAL_SCRATCH.canvas);
+  }
   resetTransform(ctx);
   sky(ctx, W, H, t, mulberry32(episode.format.stars ?? 11), episode.sky);
   applyCamera(ctx, cam, W, H);
   const out = scenes[beat.scene]?.draw(ctx, {
     t, cam, local, duration, W, H, T: total, beat, index, WORLD,
   }) ?? {};
+  return finishFrame(ctx, cam, at, out);
+}
+
+/** Overlays, exposure and grade — everything that is not the world. */
+function finishFrame(ctx, cam, at, out = {}) {
+  const { beat, index, local, duration, t } = at;
   resetTransform(ctx);
+  // an impact stops the exposure down for a few frames: the cheapest, oldest trick for
+  // making a hit land, and the one thing a physically-correct render always forgets
+  if (cam.trauma > 0.05) {
+    ctx.globalAlpha = clamp(cam.trauma * 0.22, 0, 0.24);
+    ctx.fillStyle = '#000000';
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 1;
+  }
   drawVignette(ctx, W, H, 0.5);
   drawCaption(ctx, t, beat, local, duration);
   if (out.title) drawTitle(ctx, local, out.title);
   drawBadge(ctx, beat);
   drawRail(ctx, index);
+  return out;
+}
+
+// ---------------------------------------------------------------- masked reveal
+
+/**
+ * A reveal, not a cut. The outgoing scene keeps running underneath while the incoming one
+ * is wiped in behind a soft, moving edge — an arc that sweeps with the camera instead of a
+ * flat line. Nothing ever stops, so the eye never gets a frame to rest on: this is the
+ * "pattern interrupt" that costs no dead time.
+ */
+function revealState(reveal, cam, t, beat, local) {
+  const prox = t - (beat.start + (reveal.at ?? 0));
+  // `reveal` here is the resolved config; `beat` is the derived beat (carries `start`)
+  // anticipation: the wipe pulls back a hair before it commits, so it reads as intent
+  const u = clamp(prox / (reveal.dur ?? 1.6));
+  const wind = 1 - (1 - Math.min(1, u * 4)) ** 2;
+  const angle = reveal.angle ?? 0;
+  const arc = (reveal.arc ?? 0.8) * Math.sin(Math.PI * u);
+  const cx = reveal.x + Math.cos(angle) * (1 - wind) * -90 + Math.cos(angle) * arc * 34;
+  const cy = reveal.y + Math.sin(angle) * (1 - wind) * -90 + Math.sin(angle) * arc * 34;
+  // the wipe has to cross a 1920-wide frame: from a head-sized hole to the full diagonal
+  const minR = 60;
+  const r = minR + (reveal.r - minR) * u ** 0.72 + arc * 40;
+  // the rim is brightest mid-wipe and gone at the ends, so it never sits still on screen
+  const rimAlpha = Math.sin(Math.PI * Math.min(1, Math.max(0, u))) ** 0.6;
+  return { x: cx, y: cy, r: Math.max(2, r), feather: reveal.feather ?? 160, rimAlpha, active: u > 0 && u < 1 };
+}
+
+function maskCanvas(dst, state) {
+  const { x, y, r, feather } = state;
+  const ctx = dst.ctx;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  ctx.drawImage(dst.src, 0, 0);
+  ctx.globalCompositeOperation = 'destination-in';
+  const g = ctx.createRadialGradient(x, y, Math.max(0, r - feather), x, y, Math.max(1, r));
+  g.addColorStop(0, 'rgba(255,255,255,1)');
+  g.addColorStop(0.7, 'rgba(255,255,255,0.9)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+/**
+ * One frame with a reveal running: the outgoing scene (the one before this beat) is drawn
+ * first, the incoming scene on a scratch canvas, then the scratch is masked to a soft,
+ * growing arc and laid over the top. Two draws per frame for 1.9 s, and a beat change that
+ * happens inside a camera move instead of on a splice.
+ */
+function drawRevealFrame(ctx, t, at, scrCanvas) {
+  const { beat, index, local, duration } = at;
+  const { x, y, r, feather } = at.reveal;
+  // the outgoing world keeps its own clock: it was already on screen when this beat started
+  const prev = at.reveal.prevScene;
+  resetTransform(ctx);
+  sky(ctx, W, H, t, mulberry32(episode.format.stars ?? 11), episode.sky);
+  applyCamera(ctx, at.cam, W, H);
+  prev.draw(ctx, {
+    t, cam: at.cam, local: at.reveal.prevLocal ?? duration, duration, W, H, T: total, beat, index, WORLD,
+  });
+  // and the incoming world is masked to a soft, growing arc, laid over the top
+  const xs = REVEAL_SCRATCH.ctx;
+  xs.setTransform(1, 0, 0, 1, 0, 0);
+  xs.globalCompositeOperation = 'destination-in';
+  xs.clearRect(0, 0, W, H);
+  xs.drawImage(scrCanvas, 0, 0);
+  const g = xs.createRadialGradient(x, y, Math.max(0, r - feather), x, y, Math.max(1, r));
+  g.addColorStop(0, 'rgba(255,255,255,1)');
+  g.addColorStop(0.68, 'rgba(255,255,255,0.92)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  xs.fillStyle = g;
+  xs.fillRect(0, 0, W, H);
+  xs.globalCompositeOperation = 'source-over';
+  resetTransform(ctx);
+  ctx.drawImage(scrCanvas, 0, 0);
+  // a rim on the travelling edge: the wipe reads as a wave crossing the frame instead of a
+  // stencil, and the eye follows the edge into the new shot
+  const rimAlpha = at.reveal.rimAlpha ?? 0;
+  if (rimAlpha > 0.01) {
+    const ring = ctx.createRadialGradient(x, y, Math.max(0, r * 0.82), x, y, r * 1.16);
+    ring.addColorStop(0, 'rgba(150,255,235,0)');
+    ring.addColorStop(0.55, `rgba(150,255,235,${0.16 * rimAlpha})`);
+    ring.addColorStop(1, 'rgba(150,255,235,0)');
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = ring;
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  return finishFrame(ctx, at.cam, at, {});
 }
 
 // ---------------------------------------------------------------- export

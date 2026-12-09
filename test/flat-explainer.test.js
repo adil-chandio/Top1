@@ -294,9 +294,26 @@ for (const { slug, beats, sheet } of scored) {
     }
   });
 
+  test(`[${slug}] every impact is layered, not single-layered`, () => {
+    // one sound per hit is the sound of a placeholder. A real impact is a stack: a low end,
+    // a body and an attack, all within a few frames of each other.
+    const hits = sheet.events.filter((e) => e.kind === 'boom');
+    assert.ok(hits.length >= 4, 'a film this size needs real impacts');
+    for (const h of hits) {
+      const stack = sheet.events.filter((e) => Math.abs(e.at - h.at) <= 0.08 && e !== h);
+      assert.ok(stack.length >= 1, `impact at ${h.at}s has nothing layered on it`);
+    }
+    assert.ok(sheet.events.some((e) => e.kind === 'sub'), 'no sub layer anywhere in the mix');
+  });
+
+  test(`[${slug}] the mix ducks under its impacts`, () => {
+    // a drop that fights the music is a drop nobody feels; the sheet must opt into the pump
+    assert.notStrictEqual(sheet.pump, false, 'harmony is not sidechained to the impacts');
+  });
+
   test(`[${slug}] the cue sheet is well formed`, () => {
     const kinds = new Set(['boom', 'tick', 'pluck', 'whoosh', 'riser', 'shimmer', 'air', 'buzz',
-      'bell', 'swellpad', 'heartbeat', 'drone']);
+      'bell', 'swellpad', 'heartbeat', 'drone', 'suck', 'sub', 'metal', 'stutter']);
     for (const ev of sheet.events) {
       assert.ok(kinds.has(ev.kind), `unknown instrument "${ev.kind}"`);
       assert.ok((ev.gain ?? 1) > 0 && (ev.gain ?? 1) <= 1.5, `cue "${ev.kind}" gain out of range`);

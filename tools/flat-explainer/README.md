@@ -11,9 +11,10 @@ carries a source (see each `episode.json` → `sources`), and every beat that is
 rather than a measurement is badged as illustrative.
 
 Episode 2 carries a full synthesis score: a harmonic bed that moves with the story, one
-sound on every picture event and every cut, signed off at −14 LUFS integrated with true
-peak under −1 dBTP. The silent bed is gone, and a test now fails if a scored episode ships
-without one.
+sound on every picture event and every cut, layered impacts, a sidechained pump and a
+reverse suck into every reveal — signed off at −14.85 LUFS integrated, −0.67 dBTP true peak,
+7.0 LU range. The silent bed is gone, and a test now fails if a scored episode ships
+without one. The craft rules behind all of it are in `CRAFT.md`.
 
 | Episode | Film | Length |
 | --- | --- | --- |

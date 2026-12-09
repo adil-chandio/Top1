@@ -86,6 +86,53 @@ export function layer(ctx, cam, W, H, par, fn) {
 }
 
 /**
+ * Smooth value noise, seeded and deterministic. One dimension, so a shake can be sampled at
+ * any time and re-rendered frame-exactly. Random per-frame offsets read as a fault; noise
+ * reads as a hand on a mount (Eiserloh, GDC 2016).
+ */
+export function noise1(seed) {
+  const hash = (i) => {
+    let h = Math.imul(i ^ seed, 0x27d4eb2d);
+    h ^= h >>> 15;
+    h = Math.imul(h, 0x85ebca6b);
+    h ^= h >>> 13;
+    return ((h >>> 0) / 0xffffffff) * 2 - 1;
+  };
+  return (x) => {
+    const i = Math.floor(x);
+    const f = x - i;
+    const u = f * f * (3 - 2 * f); // smoothstep, so the curve has no corners
+    return hash(i) * (1 - u) + hash(i + 1) * u;
+  };
+}
+
+/**
+ * Trauma-based camera shake. Each impact adds trauma; trauma decays and the shake is
+ * trauma squared, so a small hit is almost invisible and a big one really moves. Two
+ * noise seeds per axis keep translation and rotation from moving in lockstep.
+ *
+ * `impacts` is [{ t, amp }] in film time. Sampling is stateless, so a frame can be
+ * re-rendered on its own and match the film.
+ */
+export function traumaShake(t, impacts = [], { decay = 1.9, px = 16, deg = 0.5 } = {}) {
+  if (!impacts.length) return { x: 0, y: 0, roll: 0, trauma: 0 };
+  let trauma = 0;
+  for (const hit of impacts) {
+    const age = t - hit.t;
+    if (age < 0) continue;
+    // nonlinear decay: snaps down after a big hit, eases out near zero
+    const e = Math.exp(-decay * age) * (1 / (1 + age * 1.6));
+    trauma += (hit.amp ?? 1) * e;
+  }
+  trauma = Math.min(1, trauma);
+  const shake = trauma * trauma;
+  const nx = noise1(101)(t * 6.2);
+  const ny = noise1(202)(t * 5.4);
+  const nr = noise1(303)(t * 3.1);
+  return { x: nx * px * shake, y: ny * px * 0.8 * shake, roll: nr * deg * shake * 0.0175, trauma };
+}
+
+/**
  * Impact shake: a decaying, deterministic wobble. Called with the time since the impact,
  * it returns a small offset — enough to be felt, never enough to read as a camera error.
  */

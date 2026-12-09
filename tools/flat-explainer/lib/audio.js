@@ -317,6 +317,89 @@ export function buzz(dur = 4, { hz = 3, base = 150, seed = 6, level = 0.3, glide
  * with g = 0.82 rings for only ~0.16 s — a short, resonant "zzz" rather than a tail. Long
  * delays with a high gain are what a room actually is: 30–60 ms per comb, g ≈ 0.7.
  */
+/**
+ * Reverse suck: the reverb of a hit, played backwards, ending exactly on the hit. It is the
+ * oldest trick in trailer sound and it still works because the ear hears the room arriving
+ * before the event — tension with no dead time (production-expert, "5 tasty ear candy tips").
+ */
+export function reverseSuck(dur = 1.2, { seed = 41, level = 0.5, from = 400, to = 4200 } = {}) {
+  const n = Math.round(dur * SR);
+  const out = new Float32Array(n);
+  const r = rng(seed);
+  // a band of noise sweeping upward, with an exponential amplitude ramp into the hit
+  const src = new Float32Array(n);
+  for (let i = 0; i < n; i += 1) src[i] = r() * 2 - 1;
+  const lp = lowpass(src, to);
+  const hp = lowpass(src, from);
+  for (let i = 0; i < n; i += 1) {
+    const u = i / n;
+    const ramp = (1 - u) ** 2.4; // silence at the front, full at the end
+    const band = lp[i] - hp[i] * 0.85;
+    out[i] = band * ramp * level * (0.5 + 0.5 * Math.sin(Math.PI * u));
+  }
+  return out;
+}
+
+/** Sub drop: a sine that falls an octave or two and dies. Weight without mud. */
+export function subDrop(dur = 1.4, { f0 = 120, f1 = 34, level = 0.9, seed = 5 } = {}) {
+  const n = Math.round(dur * SR);
+  const out = new Float32Array(n);
+  let ph = 0;
+  for (let i = 0; i < n; i += 1) {
+    const u = i / n;
+    const f = f1 + (f0 - f1) * (1 - u) ** 2.2;
+    ph += (2 * Math.PI * f) / SR;
+    const env = Math.exp(-2.6 * u) * (1 - Math.exp(-70 * u));
+    out[i] = Math.sin(ph) * env * level;
+  }
+  return out;
+}
+
+/** Metal hit: inharmonic partials with a short, bright attack. Trailer armour. */
+export function metalHit(dur = 1.1, { note = 'D3', level = 0.4, seed = 9 } = {}) {
+  const n = Math.round(dur * SR);
+  const out = new Float32Array(n);
+  const f0 = hzOf(note);
+  const parts = [1, 2.76, 5.4, 8.93, 13.34];
+  const gains = [1, 0.6, 0.42, 0.26, 0.16];
+  const decays = [3.0, 4.2, 5.4, 7.0, 9.0];
+  const r = rng(seed);
+  const nz = new Float32Array(n);
+  for (let i = 0; i < n; i += 1) nz[i] = (r() * 2 - 1) * Math.exp(-26 * (i / n));
+  const bright = lowpass(nz, 9000);
+  for (let k = 0; k < parts.length; k += 1) {
+    const f = f0 * parts[k];
+    const dec = decays[k];
+    for (let i = 0; i < n; i += 1) {
+      const u = i / n;
+      out[i] += Math.sin((2 * Math.PI * f * i) / SR) * gains[k] * Math.exp(-dec * u);
+    }
+  }
+  for (let i = 0; i < n; i += 1) out[i] = (out[i] * 0.3 + bright[i] * 0.55) * level;
+  return out;
+}
+
+/** A rhythmic gate: chops a bed into 16ths for a beat. Used once, for a pattern interrupt. */
+export function stutter(dur = 0.5, { seed = 3, level = 0.5, rate = 16 } = {}) {
+  const n = Math.round(dur * SR);
+  const out = new Float32Array(n);
+  const r = rng(seed);
+  const step = SR / rate;
+  for (let i = 0; i < n; i += 1) {
+    const u = i / n;
+    const gate = Math.floor(i / step) % 2 === 0 ? 1 : 0.12;
+    const env = Math.sin(Math.PI * u) ** 0.7;
+    out[i] = (r() * 2 - 1) * gate * env * level;
+  }
+  return lowpass(out, 5200);
+}
+
+function hzOf(note) {
+  const NOTE = { C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11 };
+  const m = /^([A-G][#b]?)(-?\d)$/.exec(note);
+  return 440 * 2 ** ((NOTE[m[1]] - 9) / 12 + (Number(m[2]) - 4));
+}
+
 export function reverb(L, R, { wet = 0.3, size = 1, damp = 0.35, room = 26 } = {}) {
   const ms = (v) => Math.max(8, Math.round((v / 1000) * SR * size));
   const combsL = [29, 33, 37, 41, 47, 53].map((v) => ms(v * (room / 26)));

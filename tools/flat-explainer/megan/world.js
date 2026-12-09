@@ -44,12 +44,18 @@ export const FRAMINGS = {
   'diagram-out': { space: 'sky', span: 3.9, x: 0.05, y: 3.1 },
 
   // the closing wide: the animal still in its swamp, small against the forest it ruled
-  'hold-in': { space: 'sky', span: 22, x: 0, y: 6.2 },
-  'hold-out': { space: 'sky', span: 20, x: -0.2, y: 6.5 },
+  // the closing wide: the animal sits in the upper third, clear of the line, so the last
+  // shot is a silhouette against the moon instead of a caption with a drawing behind it
+  'hold-in': { space: 'sky', span: 15.5, x: -1.1, y: 3.75 },
+  'hold-out': { space: 'sky', span: 13.8, x: -0.9, y: 3.95 },
+
+  // the reveal: a slow push that starts wide and finishes almost on the wings
+  'reveal-up': { space: 'sky', span: 17, x: -0.3, y: 3.2 },
+  'reveal-in': { space: 'sky', span: 6.2, x: 0.1, y: 1.7 },
 
   // close on the fly: tight enough that 70 cm fills a third of the frame
   'fly-in': { space: 'sky', span: 5.4, x: 0, y: 1.45 },
   'fly-out': { space: 'sky', span: 4.7, x: -0.06, y: 1.5 },
 };
 
-export { lerpKeys, project, applyCamera, resetTransform, screen, layer, shake, ease } from '../lib/world.js';
+export { lerpKeys, project, applyCamera, resetTransform, screen, layer, shake, ease, noise1, traumaShake } from '../lib/world.js';

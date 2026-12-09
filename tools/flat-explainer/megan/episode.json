@@ -154,7 +154,8 @@
       "duration": 8.0,
       "camera": [
         "diagram-out",
-        "diagram-in"
+        "reveal-up",
+        "reveal-in"
       ],
       "caption": "1,320 microscope images  ·  44 species",
       "narration": "Then in 2026, researchers measured those tubes inside flight muscle across forty-four species. About one per cent of the tissue, and barely changing with size.",
@@ -164,9 +165,18 @@
       ],
       "eases": [
         "weight",
+        "settle",
         "settle"
       ],
-      "handhold": 0.6
+      "handhold": 0.7,
+      "reveal": {
+        "at": 1.2,
+        "dur": 1.9,
+        "from": "eye",
+        "feather": 170,
+        "angle": -0.55,
+        "arc": 1.0
+      }
     },
     {
       "id": "rewrite",
@@ -196,8 +206,8 @@
       "id": "hold",
       "duration": 5.5,
       "camera": [
-        "fly-in",
-        "fly-out"
+        "hold-in",
+        "hold-out"
       ],
       "caption": "",
       "narration": "No predators. No ceiling.",

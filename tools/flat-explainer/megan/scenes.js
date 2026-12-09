@@ -327,7 +327,7 @@ function moon(ctx, t, W, H, alpha = 1) {
 function fly(ctx, t, opts = {}) {
   const {
     x = WORLD.fly.x, y = WORLD.fly.y, span = WORLD.fly.wingspan,
-    alpha = 1, shadow = 0, tilt = 0, hover = 0, wingAlpha = 1,
+    alpha = 1, shadow = 0, tilt = 0, hover = 0, wingAlpha = 1, flip = false,
   } = opts;
   const L = span;
   const beat = Math.sin(t * Math.PI * 2 * 3); // ~3 Hz, the reconstructed rate for this animal
@@ -335,6 +335,9 @@ function fly(ctx, t, opts = {}) {
   ctx.globalAlpha = alpha;
   ctx.translate(x, y + Math.sin(t * 0.9) * L * 0.06 + hover);
   ctx.rotate(tilt);
+  // flying the other way: mirroring the whole animal keeps the wing shading pointing at the
+  // moon instead of drawing a second, differently-lit insect
+  if (flip) ctx.scale(-1, 1);
 
   // --- four wings held in a shallow X: forewings swept forward, hindwings back
   // (a meganisopteran kept its wings spread, unlike the folded rest of a modern dragonfly)
@@ -543,6 +546,25 @@ function compoundEye(ctx, x, y, r, t, opts = {}) {
   g.addColorStop(1, 'rgba(8,38,36,0.98)');
   ctx.fillStyle = g;
   dot(ctx, x, y, r);
+  // specular: two highlights, one hard and small, one broad and soft — the cheap trick that
+  // turns a shaded circle into a wet sphere
+  ctx.save();
+  circle(ctx, x, y, r);
+  ctx.clip();
+  const spec = ctx.createRadialGradient(x - r * 0.42, y - r * 0.46, 0, x - r * 0.42, y - r * 0.46, r * 0.5);
+  spec.addColorStop(0, `rgba(232,255,248,${0.5 * alpha})`);
+  spec.addColorStop(0.28, `rgba(200,255,240,${0.16 * alpha})`);
+  spec.addColorStop(1, 'rgba(200,255,240,0)');
+  ctx.fillStyle = spec;
+  ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  // a rim of moonlight on the lower right, so the globe is lit from two directions
+  const rim = ctx.createRadialGradient(x + r * 0.5, y + r * 0.55, r * 0.1, x + r * 0.5, y + r * 0.55, r * 1.05);
+  rim.addColorStop(0, 'rgba(120,220,200,0)');
+  rim.addColorStop(0.78, 'rgba(120,220,200,0)');
+  rim.addColorStop(1, `rgba(150,245,220,${0.22 * alpha})`);
+  ctx.fillStyle = rim;
+  ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  ctx.restore();
   // facets, clipped to the globe, densest at the centre and shrinking to the rim
   ctx.save();
   circle(ctx, x, y, r * 0.99);
@@ -765,6 +787,19 @@ export function buildScenes() {
         tilt: -0.04 + Math.sin(t * 0.7) * 0.03,
         span: WORLD.fly.wingspan * 2.1,
       });
+      // a second animal cuts across the far water, lower and faster, so the last second of
+      // the hook is never a static frame to rest on
+      if (local > 3.1) {
+        const cross2 = easeOutCubic(clamp((local - 3.1) / 2.9));
+        fly(ctx, t + 3.7, {
+          x: lerp(6.2, -4.2, cross2),
+          y: lerp(2.6, 5.4, cross2),
+          alpha: clamp((local - 3.1) / 0.5) * 0.85,
+          tilt: 0.18 - Math.sin(t * 0.9) * 0.06,
+          span: WORLD.fly.wingspan * 1.55,
+          flip: true,
+        });
+      }
       screen(ctx, cam, W, H, (w, h) => bank(ctx, t, W, H, 0.95, 9));
       return { title: { text: 'Why were', sub: 'insects huge?', outAt: 4.6, y: 0.62 } };
     },
@@ -860,72 +895,123 @@ export function buildScenes() {
       water(ctx, t, cam, W, H);
       screen(ctx, cam, W, H, (w, h) => {
         // a sheet of micrograph tiles, resolving into one measurement
-        const cols = 12;
-        const rows = 6;
-        const cell = 44;
+        // a wall of evidence, not a thumbnail: bigger tiles with their own plate and a
+        // bright micrograph squiggle, so the sheet reads at a glance instead of shimmering
+        const cols = 10;
+        const rows = 5;
+        const cell = Math.min(w * 0.082, h * 0.115);
         const gx = w * 0.5 - (cols * cell) / 2;
-        const gy = h * 0.30 - (rows * cell) / 2;
+        const gy = h * 0.52 - (rows * cell) / 2;
+        // when one slice is chosen the sheet steps back, like a focus pull
+        const pull = 1 - 0.72 * clamp((local - 0.45) / 0.55);
+        const MW = Math.min(760, w * 0.5);
+        const MH = MW * 0.62;
+        const MX = w * 0.5 - MW / 2;
+        const MY = h * 0.50 - MH / 2;
+        const zoomK = clamp((local - 0.45) / 0.55);
         ctx.save();
         for (let i = 0; i < cols; i += 1) {
           for (let j = 0; j < rows; j += 1) {
-            const k = clamp((local - (i + j) * 0.04) / 0.6);
+            const k = clamp((local - (i * 0.5 + j * 0.7) * 0.045) / 0.45);
             if (k <= 0) continue;
+
             const rnd = mulberry32(i * 97 + j * 31);
-            ctx.globalAlpha = 0.45 * k;
-            ctx.strokeStyle = 'rgba(79,214,189,0.5)';
-            ctx.lineWidth = 1.5;
-            rr(ctx, gx + i * cell + 2, gy + j * cell + 2, cell - 4, cell - 4, 6);
+            const x0 = gx + i * cell + 3;
+            const y0 = gy + j * cell + 3;
+            const cw = cell - 6;
+            const chh = cell - 6;
+            ctx.globalAlpha = 0.9 * k * pull;
+            ctx.fillStyle = 'rgba(9,42,40,0.85)';
+            rr(ctx, x0, y0, cw, chh, 9);
+            ctx.fill();
+            ctx.strokeStyle = `rgba(120,236,208,${0.5 * k * pull})`;
+            ctx.lineWidth = 2;
+            rr(ctx, x0, y0, cw, chh, 9);
             ctx.stroke();
-            ctx.strokeStyle = 'rgba(223,243,232,0.32)';
-            ctx.lineWidth = 1.1;
-            for (let s = 0; s < 3; s += 1) {
+            // the micrograph inside: a cell wall and a couple of stained fibres
+            ctx.strokeStyle = `rgba(214,252,240,${0.55 * k * pull})`;
+            ctx.lineWidth = 1.8;
+            for (let f = 0; f < 3; f += 1) {
+              const fy = y0 + chh * (0.28 + f * 0.22);
               ctx.beginPath();
-              ctx.moveTo(gx + i * cell + 8, gy + j * cell + 11 + s * 10);
+              ctx.moveTo(x0 + cw * 0.12, fy);
               ctx.bezierCurveTo(
-                gx + i * cell + 16, gy + j * cell + 5 + s * 11,
-                gx + i * cell + 28, gy + j * cell + 18 + s * 9,
-                gx + i * cell + 36, gy + j * cell + 11 + s * 10,
+                x0 + cw * (0.32 + rnd() * 0.1), fy - chh * 0.16,
+                x0 + cw * (0.58 + rnd() * 0.1), fy + chh * 0.16,
+                x0 + cw * 0.88, fy - chh * 0.02,
               );
               ctx.stroke();
+            }
+            // a third of the slices happen to show a tube: the sample is not a story
+            if ((i * 7 + j * 13) % 3 === 0) {
+              ctx.fillStyle = `rgba(255,214,120,${0.75 * k * pull})`;
+              dot(ctx, x0 + cw * (0.2 + (rnd() * 0.6)), y0 + chh * (0.25 + rnd() * 0.5), cw * 0.055);
             }
           }
         }
         ctx.restore();
         // a single micrograph, blown up: the muscle tissue and the few tubes in it
-        const mgK = clamp((local - 0.8) / 0.6);
+        const mgK = clamp((local - 0.45) / 0.55);
         if (mgK > 0) {
-          const mw = 470;
-          const mh = 290;
-          const mx = w * 0.5 - mw / 2;
-          const my = h * 0.34 - mh / 2;
+          const mw = MW;
+          const mh = MH;
+          const mx = MX;
+          const my = MY;
           ctx.save();
-          ctx.globalAlpha = mgK * 0.95;
-          ctx.fillStyle = 'rgba(10,34,32,0.92)';
+          ctx.globalAlpha = clamp(mgK * 1.2);
+          // lifted: a soft drop shadow, then an opaque plate, so the sheet behind disappears
+          ctx.shadowColor = 'rgba(0,0,0,0.65)';
+          ctx.shadowBlur = 46;
+          ctx.shadowOffsetY = 18;
+          ctx.fillStyle = '#08201e';
           rr(ctx, mx, my, mw, mh, 16);
           ctx.fill();
+          ctx.shadowColor = 'transparent';
+          ctx.shadowBlur = 0;
+          ctx.shadowOffsetY = 0;
+          ctx.strokeStyle = 'rgba(120,236,208,0.55)';
+          ctx.lineWidth = 2.5;
+          rr(ctx, mx, my, mw, mh, 16);
+          ctx.stroke();
           ctx.save();
           rr(ctx, mx, my, mw, mh, 16);
           ctx.clip();
-          // muscle fibres, a field of striated blocks
-          for (let i = 0; i < 9; i += 1) {
-            for (let j = 0; j < 5; j += 1) {
-              ctx.globalAlpha = mgK * (0.25 + 0.2 * ((i + j) % 2));
-              ctx.fillStyle = 'rgba(58,126,110,0.7)';
-              rr(ctx, mx + 8 + i * 45, my + 8 + j * 48, 38, 40, 8);
-              ctx.fill();
+          // a stained section, not a keyboard: fibres run the long way in bundles, and the
+          // tracheal tubes are the only bright thing on the plate
+          for (let b = 0; b < 5; b += 1) {
+            const by = my + 14 + b * ((mh - 28) / 5);
+            const bh = (mh - 28) / 5 - 8;
+            ctx.globalAlpha = mgK * (0.55 + 0.18 * (b % 2));
+            ctx.fillStyle = b % 2 ? 'rgba(66,140,122,0.55)' : 'rgba(44,104,92,0.55)';
+            rr(ctx, mx + 10, by, mw - 20, bh, 10);
+            ctx.fill();
+            ctx.strokeStyle = `rgba(150,232,210,${0.18 * mgK})`;
+            ctx.lineWidth = 1.4;
+            for (let f = 1; f < 5; f += 1) {
+              const fy = by + (bh * f) / 5;
+              ctx.beginPath();
+              ctx.moveTo(mx + 12, fy);
+              ctx.lineTo(mx + mw - 12, fy + Math.sin(f * 1.7 + b) * 3);
+              ctx.stroke();
             }
           }
-          // the tubes: thin bright filaments, sparse
+          // the tubes: thin bright filaments, sparse, each with a soft bloom
           ctx.globalAlpha = mgK;
-          ctx.strokeStyle = 'rgba(190,255,238,0.85)';
-          ctx.lineWidth = 3.4;
           ctx.lineCap = 'round';
-          const pts = [[0.12, 0.22], [0.34, 0.66], [0.58, 0.3], [0.78, 0.72], [0.9, 0.38]];
+          const pts = [[0.14, 0.24], [0.33, 0.62], [0.52, 0.34], [0.71, 0.70], [0.87, 0.42]];
           for (const [px, py] of pts) {
-            ctx.beginPath();
-            ctx.moveTo(mx + px * mw - 30, my + py * mh);
-            ctx.quadraticCurveTo(mx + px * mw, my + py * mh - 34, mx + px * mw + 34, my + py * mh + 6);
-            ctx.stroke();
+            const tx = mx + px * mw;
+            const ty = my + py * mh;
+            ctx.strokeStyle = 'rgba(190,255,238,0.16)';
+            ctx.lineWidth = 13;
+            for (const w2 of [13, 6, 3]) {
+              ctx.lineWidth = w2;
+              ctx.globalAlpha = mgK * (w2 === 3 ? 0.95 : 0.18);
+              ctx.beginPath();
+              ctx.moveTo(tx - 58, ty + Math.sin(px * 9) * 6);
+              ctx.bezierCurveTo(tx - 20, ty - 26, tx + 18, ty + 22, tx + 58, ty - 4);
+              ctx.stroke();
+            }
           }
           ctx.restore();
           ctx.strokeStyle = 'rgba(79,214,189,0.4)';
@@ -1038,109 +1124,125 @@ export function buildScenes() {
           // an equals-sign worth of arrow between them: the swap
           ctx.restore();
         }
-        // the two things that were not there yet: real silhouettes, drifting, then crossed
+        // the two things that were not there yet. Drawn as real silhouettes: a bird from
+        // below with swept wings, a bat with a scalloped membrane and ears — read in a
+        // glance, gone in four seconds.
         const ghostK = clamp((local - 1.5) / 0.7);
         if (ghostK > 0) {
           const items = [
-            { x: w * 0.17, y: h * 0.75, label: 'birds: not yet', bird: true },
-            { x: w * 0.83, y: h * 0.75, label: 'bats: not yet', bird: false },
+            { x: w * 0.19, y: h * 0.735, label: 'birds: not yet', bird: true },
+            { x: w * 0.81, y: h * 0.735, label: 'bats: not yet', bird: false },
           ];
           for (const [n, it] of items.entries()) {
-            const kk = clamp((local - 1.5 - n * 0.2) / 0.55);
+            const kk = clamp((local - 1.5 - n * 0.22) / 0.55);
             if (kk <= 0) continue;
-            const flapping = Math.sin(t * 2.2 + n * 1.7) * 0.16;
+            const flapping = Math.sin(t * 2.2 + n * 1.7) * 0.14;
+            const S2 = 1.0;
             ctx.save();
-            ctx.globalAlpha = kk;
+            ctx.globalAlpha = kk * 0.95;
             ctx.translate(it.x, it.y);
-            ctx.rotate(Math.sin(t * 0.5 + n) * 0.05);
-            // a soft halo so the ghost reads against the water
+            ctx.rotate(Math.sin(t * 0.5 + n) * 0.04);
+            ctx.scale(S2, S2);
             ctx.save();
-            ctx.globalAlpha = kk * 0.5;
-            glow(ctx, 0, 0, 210, 'rgba(79,214,189,0.10)');
+            ctx.globalAlpha = kk * 0.45;
+            glow(ctx, 0, 0, 190, 'rgba(79,214,189,0.12)');
             ctx.restore();
-            ctx.fillStyle = 'rgba(10,40,38,0.72)';
-            ctx.strokeStyle = 'rgba(206,250,238,0.75)';
+            // a ghost, not a bird in a box: on a dark sky a dark silhouette is invisible, so
+            // these are lit from the front — pale fill, bright edge, faint halo
+            const ink = 'rgba(150,232,212,0.30)';
+            const line = 'rgba(214,252,240,0.92)';
+            ctx.fillStyle = ink;
+            ctx.strokeStyle = line;
             ctx.lineWidth = 2.6;
-            // wings: a bird sweeps them back to a point, a bat spreads a scalloped membrane
+            ctx.lineJoin = 'round';
             for (const side of [-1, 1]) {
               ctx.save();
               ctx.scale(side, 1);
-              ctx.rotate(flapping * (it.bird ? 1 : 0.5));
+              ctx.rotate(flapping * (it.bird ? 1 : 0.6));
               ctx.beginPath();
               if (it.bird) {
-                // one swept wing: shoulder at the body, tip high and behind
-                ctx.moveTo(0, -4);
-                ctx.bezierCurveTo(44, -34, 118, -54, 168, -26);
-                ctx.bezierCurveTo(120, -12, 66, 4, 30, 14);
-                ctx.bezierCurveTo(16, 16, 4, 8, 0, -4);
+                // one wing: a broad root, a swept leading edge, a pointed tip, a short trail
+                ctx.moveTo(3, -3);
+                ctx.quadraticCurveTo(52, -20, 104, -20);
+                ctx.quadraticCurveTo(140, -20, 166, -13);
+                // trailing edge pulled in toward the body: a swept, tapered wing, not a petal
+                ctx.quadraticCurveTo(132, -2, 96, 2);
+                ctx.quadraticCurveTo(52, 8, 16, 9);
+                ctx.quadraticCurveTo(4, 6, 3, -3);
               } else {
-                // a membrane with three finger points along the trailing edge
-                ctx.moveTo(0, -4);
-                ctx.bezierCurveTo(46, -30, 104, -34, 152, -10);
-                ctx.quadraticCurveTo(136, 4, 122, 10);
-                ctx.quadraticCurveTo(112, 2, 100, 8);
-                ctx.quadraticCurveTo(86, 18, 72, 10);
-                ctx.quadraticCurveTo(54, 4, 34, 10);
-                ctx.quadraticCurveTo(16, 12, 0, -4);
+                // a membrane: leading edge, then three finger points along the trailing edge
+                ctx.moveTo(3, -3);
+                ctx.quadraticCurveTo(50, -16, 104, -14);
+                ctx.quadraticCurveTo(140, -13, 160, -6);
+                // the membrane's trailing edge: three points, the fingers of a bat's wing
+                ctx.quadraticCurveTo(140, 0, 128, -2);
+                ctx.quadraticCurveTo(124, 8, 112, 8);
+                ctx.quadraticCurveTo(104, 0, 92, 2);
+                ctx.quadraticCurveTo(84, 12, 70, 11);
+                ctx.quadraticCurveTo(58, 3, 44, 6);
+                ctx.quadraticCurveTo(20, 7, 3, -3);
               }
               ctx.closePath();
               ctx.fill();
               ctx.stroke();
               ctx.restore();
             }
-            // body, head, and (for the bird) a fan tail
+            // body and head, small: the wings carry the read
             ctx.beginPath();
-            ctx.ellipse(0, 6, it.bird ? 40 : 30, it.bird ? 13 : 12, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, 2, 20, 8, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
             ctx.beginPath();
-            ctx.arc(it.bird ? 40 : 28, it.bird ? -2 : 2, it.bird ? 12 : 10, 0, Math.PI * 2);
+            ctx.arc(it.bird ? 19 : 16, it.bird ? -2 : -1, 7, 0, Math.PI * 2);
             ctx.fill();
             ctx.stroke();
             if (it.bird) {
+              // a forked tail, the one detail that says "swallow" instead of "blob"
               ctx.beginPath();
-              ctx.moveTo(-34, 4);
-              ctx.lineTo(-72, -2);
-              ctx.lineTo(-70, 12);
-              ctx.lineTo(-34, 14);
-              ctx.closePath();
-              ctx.fill();
-              ctx.stroke();
-              ctx.beginPath();
-              ctx.moveTo(50, -2);
-              ctx.lineTo(66, 2);
-              ctx.lineTo(50, 7);
+              ctx.moveTo(-17, 1);
+              ctx.lineTo(-44, -7);
+              ctx.lineTo(-31, 3);
+              ctx.lineTo(-44, 12);
               ctx.closePath();
               ctx.fill();
               ctx.stroke();
             } else {
-              // ears, so the bat is not mistaken for a bird
               for (const side of [-1, 1]) {
                 ctx.beginPath();
-                ctx.moveTo(28 + side * 4, -6);
-                ctx.lineTo(30 + side * 9, -20);
-                ctx.lineTo(34 + side * 3, -8);
+                ctx.moveTo(15 + side * 2, -6);
+                ctx.lineTo(17 + side * 7, -19);
+                ctx.lineTo(22 + side * 2, -7);
                 ctx.closePath();
                 ctx.fill();
                 ctx.stroke();
               }
             }
             ctx.restore();
-            // the label, then the strike through the animal itself
-            text(ctx, it.label, it.x, it.y + 62, {
-              size: 30, font: 'NunitoSemi', color: 'rgba(196,240,226,0.9)',
+            text(ctx, it.label, it.x, it.y + 66, {
+              size: 28, font: 'NunitoSemi', color: 'rgba(196,240,226,0.86)',
             });
-            const cx = easeOutCubic(clamp((local - 2.8 - n * 0.25) / 0.5));
+            // the strike goes through the label, not the animal: the drawing stays readable
+            // and the sentence is the thing being cancelled
+            const cx = easeOutCubic(clamp((local - 2.85 - n * 0.3) / 0.45));
             if (cx > 0) {
+              const halfW = 92 * cx;
               ctx.save();
               ctx.globalAlpha = 0.95;
               ctx.strokeStyle = S.amber;
-              ctx.lineWidth = 8;
+              ctx.lineWidth = 6;
               ctx.lineCap = 'round';
               ctx.beginPath();
-              ctx.moveTo(it.x - 120, it.y - 46);
-              ctx.lineTo(it.x - 120 + 240 * cx, it.y + 34);
+              ctx.moveTo(it.x - halfW, it.y + 58);
+              ctx.lineTo(it.x + halfW, it.y + 58);
               ctx.stroke();
+              // a small tick at each end, so the line reads as deliberate, not as a smear
+              ctx.lineWidth = 4;
+              for (const d of [-1, 1]) {
+                ctx.beginPath();
+                ctx.moveTo(it.x + d * halfW, it.y + 58);
+                ctx.lineTo(it.x + d * (halfW - 9), it.y + 48);
+                ctx.stroke();
+              }
               ctx.restore();
             }
           }
@@ -1162,10 +1264,24 @@ export function buildScenes() {
       water(ctx, t, cam, W, H);
       stems(ctx, t);
       mist(ctx, t, W, H, 0.8);
+      // the last four seconds are not a still: a second animal arrives from the far treeline
+      // while the first holds its hover, so the closing beat keeps moving under the line
+      if (t > 35.6) {
+        const inb = clamp((t - 35.6) / 2.6);
+        fly(ctx, t + 1.9, {
+          x: lerp(9.6, 3.2, easeOutCubic(inb)),
+          y: lerp(7.2, 5.3, easeOutCubic(inb)),
+          alpha: 0.5 * clamp(inb * 2.2),
+          tilt: -0.1 + Math.sin(t * 0.7) * 0.04,
+          span: WORLD.fly.wingspan * 0.85,
+          flip: true,
+          wingAlpha: 0.8,
+        });
+      }
       const drift = easeOutCubic(clamp((t - 34.5) / 5.5));
       fly(ctx, t, {
         x: lerp(-0.75, 0.45, drift) + Math.sin(t * 0.4) * 0.07,
-        y: 1.62 + Math.sin(t * 0.8) * 0.04,
+        y: 2.05 + Math.sin(t * 0.8) * 0.04,
         alpha: 1,
         tilt: -0.05 + Math.sin(t * 0.55) * 0.05,
         shadow: 0.35,
@@ -1199,7 +1315,7 @@ export function buildScenes() {
         ctx.fill();
         ctx.restore();
         text(ctx, a, -total / 2, 0, {
-          size: 76, font: 'NunitoBlack', color: S.moon, align: 'left', glow: 22,
+          size: 76, font: 'NunitoBlack', color: S.moon, align: 'left', glow: 14,
           glowColor: 'rgba(79,214,189,0.4)',
         });
         text(ctx, b, -total / 2 + wa + 38, 0, {

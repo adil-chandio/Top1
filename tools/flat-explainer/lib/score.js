@@ -8,6 +8,7 @@
 import {
   SR, Bus, rng, tone, noise, boom, tick, pluck, whoosh, riser, shimmer, air, buzz,
   reverb, master, writeWav, analyse, decay, swell, lowpass,
+  reverseSuck, subDrop, metalHit, stutter,
 } from './audio.js';
 
 const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
@@ -76,6 +77,7 @@ function heartbeat(dur = 0.55, { f = 58, level = 0.5 } = {}) {
 
 const INSTRUMENTS = {
   drone, heartbeat, boom, tick, pluck, whoosh, riser, shimmer, air, buzz,
+  suck: reverseSuck, sub: subDrop, metal: metalHit, stutter,
   // a soft struck bell, for reveals
   bell(dur = 1.6, { note = 'A4', level = 0.4 } = {}) {
     const len = Math.round(dur * SR);
@@ -133,6 +135,26 @@ export function renderScore(sheet, outPath) {
       pulse: bed.pulse ?? 0,
     });
     bus.add(buf, bed.at, { gain: 1, pan: bed.pan ?? 0 });
+  }
+
+  // sidechain: the beds duck under the impacts. Without this a drop fights the music and the
+  // hit sounds weaker than it is; with it the same hit reads twice as heavy.
+  if (sheet.pump !== false) {
+    const kicks = (sheet.events ?? []).filter((e) => e.kind === 'boom' || e.kind === 'sub');
+    for (const k of kicks) {
+      const start = Math.round(k.at * SR);
+      const len = Math.round(0.24 * SR);
+      const depth = (k.gain ?? 1) * (k.duck ?? 0.5);
+      for (let i = 0; i < len; i += 1) {
+        const at = start + i;
+        if (at < 0 || at >= bus.n) continue;
+        // attack is instant, release is exponential: a pump, not a wobble
+        const env = Math.exp(-i / (len * 0.34));
+        const g = 1 - depth * env;
+        bus.L[at] *= g;
+        bus.R[at] *= g;
+      }
+    }
   }
 
   for (const ev of sheet.events ?? []) {
