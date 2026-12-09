@@ -1,0 +1,187 @@
+{
+  "id": "cloud-weigh",
+  "title": "How Much Does a Cloud Weigh?",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "aspect": "16:9"
+  },
+  "language": "english",
+  "targetSeconds": 70,
+  "style": {
+    "note": "Described ONCE and reused for every scene and every future episode. Flat vector, no outlines, rounded corners, soft gradients, gentle glow.",
+    "background": {
+      "top": "#0a1533",
+      "mid": "#101c46",
+      "bottom": "#070e24"
+    },
+    "palette": {
+      "ink": "#050b1c",
+      "deep": "#0c1a3f",
+      "teal": "#3ddcd1",
+      "cyan": "#7fe9ff",
+      "violet": "#8a6cf0",
+      "pink": "#ff77bf",
+      "coral": "#ff8a5c",
+      "sun": "#ffd166",
+      "white": "#f4f8ff",
+      "mist": "#c9d8ff"
+    },
+    "corner": "fully rounded caps and corners on every shape",
+    "outlines": "none",
+    "text": "Nunito 800 / 900, sentence case, never more than seven words"
+  },
+  "claimRules": {
+    "everyNumberNeedsSource": true,
+    "illustrativeScenes": [
+      "drops-per-breath",
+      "weighing-errand",
+      "hand-catch"
+    ],
+    "badge": "ILLUSTRATIVE DIAGRAM — NOT TO SCALE"
+  },
+  "sources": [
+    {
+      "id": "usgs",
+      "short": "USGS Water Science School",
+      "what": "A 1 km³ cumulus holds ~500,000 kg of water at 0.5 g/m³. Used for: 500 tonnes, bathtub comparison.",
+      "url": "https://www.usgs.gov/special-topics/water-science-school/science/how-much-does-cloud-weigh"
+    },
+    {
+      "id": "ncar",
+      "short": "NCAR (via IFLScience)",
+      "what": "Independent statement of the same ~0.5 g/m³ liquid water content figure.",
+      "url": "https://www.iflscience.com/how-much-does-a-cloud-weigh-67107"
+    },
+    {
+      "id": "wmo",
+      "short": "WMO International Cloud Atlas",
+      "what": "Cumulonimbus base below 2 km; top often above 10 km; vertical extent 3 km to rarely more than 15 km.",
+      "url": "https://cloudatlas.wmo.int/en/observation-of-clouds-from-aircraft-descriptions-cumulonimbus.html"
+    },
+    {
+      "id": "nasa",
+      "short": "NASA Glenn — cumuliform clouds",
+      "what": "Large tropical cumulonimbus can reach 6–8 g/m³ liquid water content.",
+      "url": "https://www.grc.nasa.gov/WWW/k-12/Aero2000/studweb/glossary/cumulus.html"
+    }
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "duration": 7.0,
+      "camera": [
+        "hook-wide",
+        "hook-push"
+      ],
+      "question": "How much does a cloud weigh?",
+      "narration": "That harmless white puff above your head. How much does it actually weigh?",
+      "caption": "",
+      "scene": "hook"
+    },
+    {
+      "id": "volume",
+      "duration": 8.0,
+      "camera": [
+        "grid-in",
+        "grid-out"
+      ],
+      "narration": "Start with an everyday cumulus, about a kilometre on each side. That is one cubic kilometre of air.",
+      "caption": "1 km per side  ·  100 m cells",
+      "scene": "volume",
+      "sources": [
+        "usgs"
+      ]
+    },
+    {
+      "id": "count",
+      "duration": 10.0,
+      "camera": [
+        "grid-in",
+        "grid-out"
+      ],
+      "narration": "Meteorologists measure the water in it: around half a gram in every cubic metre. Pour in half a gram per cell, and the total comes to 500,000 kilograms.",
+      "caption": "0.5 g per m³",
+      "scene": "count",
+      "sources": [
+        "usgs",
+        "ncar"
+      ]
+    },
+    {
+      "id": "scale",
+      "duration": 7.0,
+      "camera": [
+        "tub-push",
+        "tub-close",
+        "tub-hold"
+      ],
+      "narration": "The same 500 tonnes as one bathtub, three and a half metres down every side.",
+      "caption": "500 m³  ·  one cube of water",
+      "scene": "scale",
+      "sources": [
+        "usgs"
+      ]
+    },
+    {
+      "id": "float",
+      "duration": 8.5,
+      "camera": [
+        "micro-in",
+        "micro-out"
+      ],
+      "narration": "So why is it floating? Because each droplet is about twenty micrometres wide, far too small to fall against the air rising underneath it.",
+      "caption": "≈20 µm droplets",
+      "scene": "float",
+      "sources": [
+        "usgs"
+      ]
+    },
+    {
+      "id": "twist",
+      "duration": 9.5,
+      "camera": [
+        "storm-in",
+        "storm-out"
+      ],
+      "narration": "And that is the small one, the fair-weather puff. A storm cloud can carry water at ten to sixteen times that concentration, stacked sixteen kilometres high.",
+      "caption": "6–8 g/m³  ·  up to 16 km",
+      "scene": "twist",
+      "sources": [
+        "nasa",
+        "wmo"
+      ]
+    },
+    {
+      "id": "return",
+      "duration": 7.0,
+      "camera": [
+        "return-in",
+        "return-out"
+      ],
+      "narration": "You could breathe it straight into your lungs. A breath holds a few hundred million of those droplets.",
+      "caption": "",
+      "scene": "return"
+    },
+    {
+      "id": "hold",
+      "duration": 6.0,
+      "camera": [
+        "return-in",
+        "return-out"
+      ],
+      "narration": "Weightless to hold. Half a million kilos overhead.",
+      "caption": "",
+      "scene": "hold",
+      "sources": [
+        "usgs"
+      ]
+    }
+  ],
+  "delivery": {
+    "mp4": "film/cloud-weigh-16x9.mp4",
+    "poster": "film/cloud-weigh-poster.png",
+    "contactSheet": "film/cloud-weigh-contact-sheet.png"
+  }
+}

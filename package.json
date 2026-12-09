@@ -8,13 +8,15 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test",
-    "render:demos": "node tools/render-demos.mjs"
+    "render:demos": "node tools/render-demos.mjs",
+    "render:explainer": "node tools/flat-explainer/render.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",
     "@fontsource-variable/space-grotesk": "^5.3.0"
   },
   "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
     "playwright-core": "^1.65.1",
     "three": "^0.183.2",
     "vite": "^7.3.8"

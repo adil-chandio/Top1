@@ -45,6 +45,12 @@ Both rendered scenes are **illustrative models, not test results**: the melt dif
 
 Each pilot renders through the same compositor and harness — select it with the `pilot` query param (compositor) or `TOP1_DESI3D_PILOT=p1|e1` (render harness). Stills write to `.cache/monarch-desi-3d-explainer/`; MP4s are named `desi-3d-explainer-p1.mp4` / `desi-3d-explainer-e1.mp4`.
 
+## Flat explainer — *How Much Does a Cloud Weigh?*
+
+A finished **63-second, 16:9 flat-vector explainer** in the Kurzgesagt grammar: one big question, eight beats, and a single camera that travels across scale instead of cutting. It lives at [`tools/flat-explainer/`](tools/flat-explainer/) with its own 2D Skia renderer — it shares no code with the 3D pipeline and does not use it. The film is [`cloud/film/cloud-weigh-16x9.mp4`](tools/flat-explainer/cloud/film/cloud-weigh-16x9.mp4) (H.264, bt709, ~11 MB), regenerated with `npm run render:explainer`.
+
+Every number on screen carries a source in the spec (USGS, NCAR, NASA, WMO International Cloud Atlas); diagrams that are not measurements are badged as such. It ships **picture-only with a silent audio bed** — the narration script is written and timed in the [project README](tools/flat-explainer/README.md) but no voice track is rendered, and nothing is published or uploaded. The grammar, the rules taken from the references, and what remains undecided are recorded in [`docs/reference-forensics/flat-explainer-grammar-2026-12-09.md`](docs/reference-forensics/flat-explainer-grammar-2026-12-09.md).
+
 ## Extinct Studio OS — production foundation
 
 The architecture behind every Monarch video (per the 2026-11-21 strategic review — A–Z / closed-loop): a shared, zero-dependency production substrate. It is **build source — not a published pipeline**: no publish, upload, or silent publication.
