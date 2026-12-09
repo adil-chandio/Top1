@@ -25,7 +25,7 @@ import {
   registerFonts, sky, drawVignette, text, chip, measure, rr,
   PALETTE as P, clamp, lerp, easeOutCubic, easeOutQuint, mulberry32,
 } from './lib/style.js';
-import { lerpKeys, applyCamera, resetTransform, shake, traumaShake, layer, project } from './lib/world.js';
+import { lerpKeys, applyCamera, resetTransform, shake, traumaShake, layer, project, dollyZoom } from './lib/world.js';
 import { renderScore } from './lib/score.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -131,6 +131,15 @@ function cameraAt(t) {
   // the punch: an impact kicks the lens in a fraction of a percent and recovers. It is the
   // difference between a camera that was hit and a camera that noticed it was hit.
   if (tr.trauma > 0.02) cam.span *= 1 - 0.028 * tr.trauma;
+  // a beat can ask for a dolly-zoom across its whole length: the subject holds, the swamp
+  // falls away. Used twice in the film, so it still means something when it happens.
+  if (beat.dolly) {
+    const u = Math.min(1, local / duration);
+    Object.assign(cam, dollyZoom(cam, u));
+  }
+  // a beat can hold a slight Dutch angle: half a degree reads as intent, one degree reads
+  // as a mistake
+  if (beat.dutch) cam.roll = (cam.roll ?? 0) + beat.dutch * 0.0175;
   let reveal = null;
   if (beat.reveal) {
     const cfg = { ...beat.reveal, x: 0, y: 0, r: 0 };

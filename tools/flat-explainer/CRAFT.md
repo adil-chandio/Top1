@@ -50,23 +50,62 @@ Juicing Your Cameras With Math`, Squirrel Eiserloh, GDC 2016):
 - **Focus pulls.** When one micrograph is chosen out of the sheet, the sheet dims and the
   plate lifts on a shadow. Depth is contrast, not blur.
 
-## 4. Sound: layer, duck, and then get out of the way
+## 4. Sound: mix like a desk, then warm it up
 
-- **Every impact is a stack.** A low end (`sub`), a body (`boom`), and an attack
-  (`metal`) within 80 ms of each other — tested. A single sample per hit is the sound of a
-  placeholder.
+**The lesson that cost a version:** the v3 mix measured 60% of its energy below 120 Hz and
+16% above 2 kHz, with almost nothing between 800 Hz and 2 kHz. That is mud plus hiss, and
+the ear reads it as *robotic*. Three causes, all now fixed:
+
+- **Peak-normalising instruments.** A low boom puts all its energy in one slow wave, so
+  matching peaks made it ~20 dB louder on average than a mallet. Cues are now trimmed by RMS
+  to a per-family target (`RMS_TARGET` in `lib/score.js`) — a mixing desk, not a pile of
+  samples. This one change moved the spectrum from 62% sub / 0.2% presence to a balanced mix.
+- **Impact-first writing.** Metal clangs, a stutter and 3 kHz ticks are machinery. The palette
+  is now marimba, singing bowl, harp, warm pad and filtered breath. Impacts are 8 in 40 s,
+  on argument changes only.
+- **A pump on every hit.** Sidechaining the beds under every boom is what made it breathe
+  like a compressor. The pump is now opt-in and gentle; the score does not use it.
+
+**The warm toolbox** (`lib/audio.js`): a hall reverb built from a synthesised impulse
+(convolution, not comb filters — combs ring metallically), soft tape saturation that only
+touches the top 6 dB, a mid/side widener that keeps everything below 140 Hz mono, and pads
+whose spectral tilt stops the lowest note from owning the chord.
+
+**Verified every render:** 2–20 kHz under 2% of energy, 120–800 Hz carrying the body,
+envelope roughness under 15%, −14 LUFS, true peak under −1 dBTP. The spectrum is rendered to
+a PNG (`.cache/renderspectrum.mjs` pattern) so a mix can be judged with the eyes too.
+
+## 4b. Sound: layer, and then get out of the way
+
+- **Every impact is a stack.** A low end (`sub`) and a body (`boom`) within 80 ms — tested.
+  A single sample per hit is the sound of a placeholder; an attack layer made of metal is
+  the sound of a machine.
 - **Reverse suck before the hit.** The room arrives before the event; tension with no dead
   time (production-expert, *5 tasty ear candy tips*).
 - **Sidechain the beds under every impact.** Without the duck a drop fights the music and
   sounds weaker than it is. With it, the same hit reads twice as heavy.
-- **One pattern interrupt, used once.** A rhythmic chop at 4.75 s. Used twice it becomes a
-  tic; used once it resets attention.
+- **One pattern interrupt, used once.** And it is a breath, not a chop: rhythmic gating
+  reads as a fault in a film with no beat.
 - **Mix for a phone, not for headphones.** The beds are sub-heavy by nature, so the master
   chain is a tilt: highpass 45 Hz, low shelf −5.5 dB, presence +3.5 dB at 2.6 kHz, then
-  two limiters around a linear two-pass loudnorm. Target −14 LUFS, true peak under −1 dBTP.
-  Octave balance is checked every render (31 Hz…8 kHz inside 12 dB).
+  limiters around a linear two-pass loudnorm. Target −14 LUFS, true peak under −1 dBTP.
 
-## 5. Attention is a loop, not a montage
+## 5. Animation: the animal, not the sprite
+
+- **Overlapping action.** The wings beat at 2.7 Hz; the body rides the lift of the *previous*
+  stroke, and the abdomen swings a further 190 ms behind the heading. Three phases, one
+  animal. Without the lag it is a sticker being moved.
+- **Dolly-zoom.** `dollyZoom()` widens the projection while compressing every parallax layer.
+  On the eye beat the animal holds while the swamp falls away — the most cinematic move
+  available without a 3D camera, used twice so it still means something.
+- **A far plane.** The moon drifts against the camera at ~3% of its speed. That single offset
+  is why a pan reads as a pan.
+- **A near plane.** The closing shot is built in planes — far trunks behind haze, the animal
+  on the moon's side of it, near stems, ferns at the edge of frame.
+- **Titles come forward.** The closing line arrives out of focus and a touch small, then
+  settles. Nothing simply appears.
+
+## 6. Attention is a loop, not a montage
 
 From the retention literature (Loewenstein's information-gap theory; MrBeast's own
 production notes as reported: re-engagement beats at roughly the one-third and two-thirds

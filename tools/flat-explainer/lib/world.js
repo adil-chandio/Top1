@@ -49,6 +49,16 @@ export function lerpKeys(keys, t) {
   return keys[keys.length - 1];
 }
 
+/**
+ * Dolly-zoom (vertigo): the subject stays put while the background breathes. Implemented as
+ * a camera whose projection widens while every parallax layer compresses, which is what a
+ * focal-length change does to depth. `u` is 0..1 across the move.
+ */
+export function dollyZoom(cam, u = 0) {
+  const k = Math.sin(Math.PI * Math.min(1, Math.max(0, u)) * 0.5);
+  return { ...cam, span: cam.span * (1 + 0.42 * k), par: (cam.par ?? 1) * (1 - 0.3 * k) };
+}
+
 export function project(cam, W, H, x, y) {
   const ppu = W / cam.span;
   return [W / 2 + (x - cam.x) * ppu, H / 2 - (y - cam.y) * ppu];

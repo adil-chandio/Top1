@@ -1,13 +1,19 @@
-// The score for "Why Were Insects Huge?" — a cue sheet, not a loop.
+// The score for "Why Were Insects Huge?" — warm, slow, hypnotic. Not a sound-design demo.
 //
-// Rules this sheet follows, learned from how the reference films are built:
-//  - harmony never rests: the drone moves with the story (D minor home, the old answer
-//    sits on a suspended fourth, the refutation drops to a minor sixth, the rewrite
-//    resolves, the hold is a bare open fifth);
-//  - every visual event gets a sound on the same frame, and nothing else does;
-//  - quiet is part of the design: the refutation's number lands in near-silence, which is
-//    what makes it feel like evidence rather than a claim;
-//  - everything is generated, so the film stays deterministic and licence-free.
+// The v3 sheet was all impact and no music: metal clangs, a stutter, ticks up at 3 kHz, and
+// a pump on every hit. Measured, it was 60% below 120 Hz and 16% above 2 kHz with almost
+// nothing between 800 Hz and 2 kHz — mud plus hiss, which is exactly what "robotic" sounds
+// like. This sheet is the opposite, and it is deliberate:
+//
+//  - MUSIC FIRST. Every beat is a chord, played on soft mallet, bowl and harp over a pad.
+//    The melody is four notes (D4 F4 A4 D5); it opens the film, returns in the rewrite, and
+//    resolves on the bowl under the last line. That is the thing an audience hums.
+//  - NO INHARMONIC METAL, NO STUTTER. Both read as machinery. The "armour" is a bowl.
+//  - IMPACTS ARE FEW. Eight, at the frames that change the argument, each one a low boom
+//    plus a sub. Everything else is a soft attack, so the ears never brace.
+//  - ASMR LAYER. Filtered breath, wing flutter, water. Present, never loud: the sound of a
+//    room rather than a sound effect.
+//  - D MINOR, resolving to a bare open fifth, so the ending stays open.
 
 const B = {
   hook: 0,
@@ -19,134 +25,185 @@ const B = {
 };
 const END = 40;
 
-/** A hit, timed to the frame the thing appears. */
-const hit = (at, gain = 0.9, opts = {}) => ({ at, kind: 'boom', dur: 1.5, gain, opts });
-const tick = (at, pan = 0, gain = 0.5) => ({ at, kind: 'tick', dur: 0.05, gain, pan });
-const wsh = (at, gain = 0.55, up = true, dur = 0.9, pan = 0) => ({ at, kind: 'whoosh', dur, gain, pan, opts: { up } });
-/** A sub drop lands under a hit: weight the ear feels more than it hears. */
-const sub = (at, gain = 0.75, opts = {}) => ({ at, kind: 'sub', dur: 1.5, gain, opts });
-/** Trailer armour: an inharmonic metal ring on a beat that matters. */
-const metal = (at, note = 'D3', gain = 0.3) => ({ at, kind: 'metal', dur: 1.2, gain, opts: { note } });
-/** A reverse suck that lands exactly on the hit it precedes — tension with no dead time. */
-const suck = (at, gain = 0.4, dur = 1.1) => ({ at: at - dur, kind: 'suck', dur, gain });
-/** Rhythmic chop: one pattern interrupt, used once, so it never becomes a tic. */
-const chop = (at, gain = 0.35, dur = 0.55) => ({ at, kind: 'stutter', dur, gain });
+const hit = (at, gain = 0.5, opts = {}) => ({ at, kind: 'boom', dur: 1.6, gain, opts });
+const sub = (at, gain = 0.26, opts = {}) => ({ at, kind: 'sub', dur: 1.5, gain, opts });
+const mallet = (at, note, gain = 0.52, soft = 0.6) => ({ at, kind: 'marimba', dur: 1.3, gain, opts: { note, soft } });
+const ring = (at, note, gain = 0.46, dur = 4.2) => ({ at, kind: 'bowl', dur, gain, opts: { note } });
+const pluck = (at, note, gain = 0.42, dur = 1.7, pan = 0) => ({ at, kind: 'harp', dur, gain, pan, opts: { note } });
+const air = (at, dur = 4, gain = 0.3, opts = {}) => ({ at, kind: 'breath', dur, gain, opts });
+const wing = (at, dur = 3.2, gain = 0.22, pan = 0) => ({
+  at, kind: 'buzz', dur, gain, pan, opts: { hz: 2.4, base: 120, level: 0.13, glide: 0.03 },
+});
+const suck = (at, gain = 0.3, dur = 1.2) => ({ at: at - dur, kind: 'suck', dur, gain, opts: { from: 300, to: 2600 } });
+
+/** The motif: D4 F4 A4 D5. Soft, even, no accent — it is a memory, not a fanfare. */
+const MOTIF = ['D5', 'F5', 'A5', 'D6'];
+const motif = (at, step = 0.62, gain = 0.26, octave = 0) => MOTIF.map((n, i) => (
+  mallet(at + i * step, n.replace(/\d/, (d) => String(Number(d) + octave)), gain - i * 0.02)
+));
 
 export const meganScore = {
   duration: END,
   seed: 26,
-  master: { peak: 0.9, drive: 1.18, wet: 0.3 },
+
+  // tape, then a hall, then a gentle stereo lift. No hard pumping anywhere.
+  master: { peak: 0.9, drive: 0.34, width: 1.22, wet: 0.34, tail: 3.4, damp: 0.42, targetRmsDb: -14.5 },
 
   harmony: [
-    // the swamp: D minor, dark and wide, pulsing at a resting heartbeat
-    { at: B.hook, dur: 6.6, note: 'D1', fifth: 1.5, level: 0.42, cutoff: 380, pulse: 0.9 },
-    // the animal: a fifth opens up, brighter
-    { at: B.eye, dur: 6.4, note: 'D1', fifth: 1.5, level: 0.36, cutoff: 520, pulse: 0.7 },
-    { at: B.eye + 0.1, dur: 6.0, note: 'A3', fifth: 1.5, level: 0.2, cutoff: 1400 },
-    // the old answer: a suspended fourth that refuses to resolve, because the answer is wrong
-    { at: B.breath, dur: 7.0, note: 'G1', fifth: 1.5, level: 0.4, cutoff: 440, pulse: 0.9 },
-    { at: B.breath + 0.2, dur: 6.6, note: 'C4', fifth: 1.25, level: 0.18, cutoff: 1200 },
-    // the measurement: almost nothing. The number has to land alone.
-    { at: B.refute, dur: 8.2, note: 'Bb1', fifth: 1.5, level: 0.3, cutoff: 300 },
-    // the rewrite: D minor with a raised sixth, the sound of a door opening
-    { at: B.rewrite, dur: 8.4, note: 'D1', fifth: 1.5, level: 0.38, cutoff: 620, pulse: 0.85 },
-    { at: B.rewrite + 0.4, dur: 7.6, note: 'B3', fifth: 1.33, level: 0.16, cutoff: 1600 },
-    // the hold: a bare open fifth, no third, so it never closes
-    { at: B.hold, dur: 5.6, note: 'D1', fifth: 1.5, level: 0.4, cutoff: 520 },
+    // --- HOOK: the swamp at night. A low open fifth under a D minor add9, breathing.
+    { at: B.hook, dur: 6.4, notes: ['A1', 'E2'], level: 0.12, cutoff: 900, breathe: 0.3 },
+    { at: B.hook, dur: 6.2, notes: ['D3', 'A3', 'F4'], level: 0.62, cutoff: 2400, breathe: 0.34 },
+
+    // --- EYE: the chord opens upward as the animal fills the frame. No new notes, more air.
+    { at: B.eye, dur: 6.3, notes: ['D3', 'A3', 'E4'], level: 0.64, cutoff: 2800, breathe: 0.3 },
+    { at: B.eye + 0.1, dur: 5.9, notes: ['D3', 'A3'], level: 0.16, cutoff: 900, breathe: 0.24 },
+
+    // --- BREATH: the old answer. A suspended fourth that refuses to resolve (G over C).
+    { at: B.breath, dur: 6.6, notes: ['G2', 'D3', 'F3'], level: 0.6, cutoff: 2100, breathe: 0.36 },
+    { at: B.breath + 0.3, dur: 6.0, notes: ['G2', 'D3'], level: 0.14, cutoff: 700, breathe: 0.2 },
+
+    // --- REFUTE: almost nothing. The measurement has to land on its own.
+    { at: B.refute, dur: 8.0, notes: ['Bb2', 'F3'], level: 0.3, cutoff: 1400, breathe: 0.4 },
+    // and then warmth returns under the number, very quietly
+    { at: 23.0, dur: 3.4, notes: ['D3', 'A3', 'F4'], level: 0.34, cutoff: 2200, breathe: 0.3 },
+
+    // --- REWRITE: D minor with a raised sixth — dorian, the sound of a door opening.
+    { at: B.rewrite, dur: 8.2, notes: ['D3', 'A3', 'B3', 'F4'], level: 0.66, cutoff: 3000, breathe: 0.3 },
+    { at: B.rewrite + 0.2, dur: 7.6, notes: ['D3', 'A3'], level: 0.16, cutoff: 800, breathe: 0.22 },
+
+    // --- HOLD: a bare open fifth, no third, thinning out to nothing at the last frame.
+    { at: B.hold, dur: 5.6, notes: ['D3', 'A3', 'D4'], level: 0.66, cutoff: 2600, breathe: 0.38 },
+    { at: B.hold, dur: 5.4, notes: ['D2', 'A2'], level: 0.1, cutoff: 600, breathe: 0.18 },
   ],
 
   events: [
-    // --- HOOK: the world appears, then the question lands
-    { at: 0.05, kind: 'air', dur: 6.2, gain: 0.85, opts: { level: 0.16, cutoff: 460 } },
-    hit(0.35, 0.55, { f0: 70, f1: 38 }),                    // the swamp settles into frame
-    sub(0.35, 0.45), metal(0.36, 'D2', 0.16),               // ...and settles with weight
-    wsh(0.2, 0.35, true, 2.2, -0.4),
-    { at: 0.85, kind: 'shimmer', dur: 2.6, gain: 0.5, opts: { root: 660, level: 0.2 } },
-    // a wingbeat crosses high above, left to right, exactly as the shape crosses the moon
-    { at: 1.15, kind: 'buzz', dur: 4.6, gain: 0.34, pan: 0.1, opts: { hz: 3, base: 165, level: 0.22, glide: 0.06 } },
-    tick(1.5, -0.5), tick(1.62, 0.1), tick(1.74, 0.45),     // the title's underline unrolls
-    suck(1.55, 0.5, 0.9),                                     // the room arrives before the question
-    hit(1.55, 1.0, { f0: 96, f1: 40 }),                      // the question lands
-    sub(1.55, 0.7), metal(1.56, 'D3', 0.26),
-    { at: 1.55, kind: 'bell', dur: 2.4, gain: 0.55, pan: 0.2, opts: { note: 'A4', level: 0.4 } },
-    { at: 3.4, kind: 'riser', dur: 2.4, gain: 0.4, opts: { f0: 150, f1: 720, level: 0.4 } },
-    /* the wingbeat stutters: one chop, on the frame the title leaves, as a pattern interrupt */
-    chop(4.75, 0.3, 0.45),
+    // ============================================================ HOOK (0 - 6)
+    // the room arrives before the picture does: a breath, then the opening chord
+    air(0.0, 6.4, 0.3, { cutoff: 1200, up: 1 }),
+    hit(0.35, 0.5, { f0: 74, f1: 40 }),
+    sub(0.35, 0.4),
+    ...motif(0.9, 0.66, 0.28),
+    ring(0.4, 'D3', 0.3, 5.0),
+    wing(1.2, 4.6, 0.2, 0.15),
+    // the question lands: a soft low bloom, no clang
+    suck(1.55, 0.34, 0.9),
+    hit(1.55, 0.62, { f0: 92, f1: 42 }),
+    sub(1.55, 0.55),
+    ring(1.56, 'A3', 0.26, 4.6),
+    mallet(1.62, 'D4', 0.2),
+    pluck(2.4, 'A3', 0.2, 2.0, -0.25),
+    // a water drip, far off and to the right
+    mallet(3.15, 'A5', 0.08, 0.9),
+    pluck(3.4, 'F4', 0.16, 1.8, 0.3),
+    air(3.6, 2.4, 0.16, { cutoff: 1800, up: 0 }),
+    // the second animal crosses low and fast: a wingbeat, not an event
+    wing(3.3, 2.6, 0.14, -0.3),
 
-    // --- EYE: the animal, in close-up
-    suck(6.0, 0.55, 1.2),
-    hit(6.0, 0.7, { f0: 120, f1: 46 }),
-    sub(6.0, 0.6),
-    wsh(6.0, 0.5, true, 1.0),
-    { at: 6.15, kind: 'buzz', dur: 5.6, gain: 0.22, pan: -0.15, opts: { hz: 3, base: 210, level: 0.14 } },
-    /* the facets resolve, one soft tick per ring */ ...Array.from({ length: 7 }, (_, i) => (
-      tick(6.55 + i * 0.16, -0.6 + i * 0.2, 0.28 + i * 0.02)
-    )),
-    { at: 7.9, kind: 'shimmer', dur: 3.2, gain: 0.55, opts: { root: 990, level: 0.16 } },
-    { at: 9.6, kind: 'bell', dur: 2.6, gain: 0.5, opts: { note: 'D5', level: 0.35 } },
-    { at: 10.4, kind: 'swellpad', dur: 1.8, gain: 0.5, opts: { note: 'A3', level: 0.24 } },
+    // ============================================================ EYE (6 - 12)
+    suck(6.0, 0.4, 1.2),
+    hit(6.0, 0.6, { f0: 108, f1: 46 }),
+    sub(6.0, 0.5),
+    ring(6.02, 'D4', 0.3, 5.2),
+    // the facets resolve: three soft notes, not seven ticks
+    mallet(6.55, 'A4', 0.2),
+    mallet(7.25, 'D5', 0.18),
+    mallet(7.95, 'F5', 0.14),
+    wing(6.2, 5.4, 0.13, -0.2),
+    air(6.6, 4.6, 0.18, { cutoff: 2100, up: 1 }),
+    pluck(8.6, 'D4', 0.2, 2.2, -0.2),
+    pluck(9.1, 'A4', 0.19, 2.2, 0.2),
+    mallet(9.6, 'F5', 0.13),
+    // "70 cm across" — one clean bell, then the chord holds
+    ring(9.7, 'A4', 0.22, 4.0),
+    air(10.2, 2.2, 0.14, { cutoff: 2600, up: 0 }),
 
-    // --- BREATH: the tube, air moving, the old answer
-    suck(12.0, 0.45, 1.0),
-    hit(12.0, 0.6, { f0: 84, f1: 40 }),
-    metal(12.0, 'G2', 0.22),
-    /* air drawn in, five pulses, exactly on the droplets */ ...Array.from({ length: 5 }, (_, i) => ({
-      at: 12.6 + i * 0.42, kind: 'whoosh', dur: 0.55, gain: 0.26, pan: -0.3 + i * 0.15, opts: { up: true },
-    })),
-    { at: 13.1, kind: 'tick', dur: 0.05, gain: 0.4, pan: -0.2 },
-    /* the claim card: struck, and it sounds struck */
-    suck(13.9, 0.5, 1.0),
-    hit(13.9, 0.95, { f0: 104, f1: 42, click: 0.4 }),
-    sub(13.9, 0.65), metal(13.92, 'G2', 0.24),
-    { at: 13.9, kind: 'bell', dur: 1.8, gain: 0.35, opts: { note: 'G4', level: 0.3 } },
-    tick(14.1, -0.4, 0.45), tick(14.28, 0.4, 0.45),
-    { at: 15.6, kind: 'riser', dur: 2.4, gain: 0.36, opts: { f0: 140, f1: 600 } },
+    // ============================================================ BREATH (12 - 18.5)
+    suck(12.0, 0.34, 1.0),
+    hit(12.0, 0.55, { f0: 82, f1: 40 }),
+    sub(12.0, 0.5),
+    ring(12.02, 'G3', 0.24, 4.4),
+    // air drawn in: five breaths, one per pulse, on the beat grid
+    ...[0, 1, 2, 3, 4].map((i) => air(12.55 + i * 0.44, 0.8, 0.16, { cutoff: 1500 + i * 120, up: 1 })),
+    mallet(13.1, 'D4', 0.16),
+    // the claim card lands: warm, not struck
+    suck(13.9, 0.36, 1.0),
+    hit(13.9, 0.6, { f0: 100, f1: 42 }),
+    sub(13.9, 0.56),
+    ring(13.92, 'F3', 0.26, 4.2),
+    mallet(14.0, 'C4', 0.18),
+    mallet(14.2, 'F4', 0.16),
+    air(14.4, 2.6, 0.16, { cutoff: 1300, up: 1 }),
+    pluck(15.0, 'D4', 0.16, 2.0, -0.3),
+    pluck(15.5, 'G4', 0.14, 2.0, 0.25),
+    air(15.6, 2.4, 0.14, { cutoff: 1000, up: 0 }),
+    wing(16.0, 2.4, 0.11, 0.1),
 
-    // --- REFUTE: the micrograph sheet, then near-silence, then the number
-    /* the reveal: a deep suck under the wipe, so the arc arrives on sound, not on nothing */
-    { at: 18.2, kind: 'suck', dur: 2.2, gain: 0.42, opts: { from: 220, to: 3800 } },
-    wsh(18.5, 0.55, false, 1.2, 0),
-    /* the tiles arriving, thinning out as the argument tightens */ ...Array.from({ length: 22 }, (_, i) => (
-      tick(18.55 + i * 0.055, -0.7 + (i % 7) * 0.22, 0.16)
-    )),
-    /* the number lands: a sub drop, a bell, and a pump of silence underneath */
-    sub(20.6, 0.85),
-    hit(20.6, 0.85, { f0: 88, f1: 36 }),
-    metal(20.62, 'Bb2', 0.2),
-    { at: 20.6, kind: 'bell', dur: 3.0, gain: 0.6, opts: { note: 'Bb4', level: 0.34 } },
-    // a held, thinning tone under the flat line: the sound of a claim losing its footing
-    { at: 22.6, kind: 'swellpad', dur: 3.6, gain: 0.42, opts: { note: 'F3', level: 0.2 } },
-    hit(23.6, 0.5, { f0: 62, f1: 34 }),
-    /* the lowest point in the film: the floor drops out, then nothing */
-    sub(23.6, 0.5, { f0: 90, f1: 28 }), metal(23.62, 'F1', 0.14),
+    // ============================================================ REFUTE (18.5 - 26.5)
+    // the reveal: a breath that rises into the sheet of images, no clang
+    { at: 18.05, kind: 'suck', dur: 2.4, gain: 0.34, opts: { from: 260, to: 2200 } },
+    air(18.5, 3.0, 0.2, { cutoff: 2400, up: 1 }),
+    // a page of evidence, one soft strike per row of tiles — the sheet breathing, not ticking
+    ...[0.0, 0.16, 0.32, 0.5, 0.7].map((d, i) => mallet(18.5 + d, ['D4', 'F4', 'A4', 'C5', 'D5'][i], 0.1, 0.8)),
+    ring(18.55, 'Bb3', 0.2, 5.0),
+    // near-silence: only the room, and a heartbeat under it
+    air(20.0, 1.4, 0.12, { cutoff: 800, up: 0 }),
+    // THE NUMBER: a sub bloom, a bowl, and nothing else for a beat
+    suck(20.6, 0.42, 1.2),
+    sub(20.6, 0.7),
+    hit(20.6, 0.62, { f0: 86, f1: 38 }),
+    ring(20.62, 'Bb3', 0.34, 6.0),
+    mallet(20.62, 'D5', 0.16, 0.5),
+    // the flat line: a single low note held, thinning
+    ring(22.6, 'F2', 0.2, 4.2),
+    air(23.4, 2.6, 0.14, { cutoff: 900, up: 1 }),
+    // the lowest point in the film, then the floor drops out
+    hit(23.6, 0.42, { f0: 62, f1: 34 }),
+    sub(23.6, 0.5, { f0: 84, f1: 28 }),
 
-    // --- REWRITE: the card swaps, the ghosts arrive, the strike
-    suck(26.5, 0.55, 1.3),
-    hit(26.5, 0.9, { f0: 110, f1: 44 }),
-    sub(26.5, 0.75), metal(26.52, 'D3', 0.26),
-    wsh(26.9, 0.5, true, 0.8),
-    { at: 27.2, kind: 'bell', dur: 2.2, gain: 0.45, pan: 0.25, opts: { note: 'D5', level: 0.3 } },
-    hit(27.2, 0.55, { f0: 132, f1: 50 }),
-    /* the two absences arrive, each with its own body */
-    hit(28.0, 0.45, { f0: 150, f1: 60 }), metal(28.0, 'A2', 0.12),
-    hit(28.35, 0.45, { f0: 140, f1: 58 }), metal(28.36, 'F2', 0.12),
-    { at: 28.0, kind: 'air', dur: 4.0, gain: 0.5, opts: { level: 0.12, cutoff: 900 } },
-    /* the strikes: two, hard, on the frame the cross lands */ hit(29.3, 0.8, { f0: 74, f1: 40, click: 0.5 }),
-    hit(29.55, 0.8, { f0: 70, f1: 38, click: 0.5 }),
-    { at: 29.3, kind: 'tick', dur: 0.05, gain: 0.5, pan: -0.6 },
-    { at: 29.55, kind: 'tick', dur: 0.05, gain: 0.5, pan: 0.6 },
-    { at: 31.0, kind: 'riser', dur: 3.4, gain: 0.5, opts: { f0: 130, f1: 780, level: 0.42 } },
+    // ============================================================ REWRITE (26.5 - 34.5)
+    suck(26.5, 0.44, 1.3),
+    hit(26.5, 0.62, { f0: 104, f1: 44 }),
+    sub(26.5, 0.6),
+    ring(26.52, 'D4', 0.28, 5.0),
+    // the motif comes back, a fifth higher: the same tune, a different answer
+    ...motif(27.0, 0.5, 0.24, -1),
+    pluck(27.4, 'A3', 0.18, 2.2, -0.28),
+    // the two absences arrive, softly
+    mallet(28.0, 'F4', 0.12, 0.8),
+    mallet(28.35, 'C5', 0.11, 0.8),
+    air(28.0, 3.6, 0.16, { cutoff: 1600, up: 1 }),
+    // the strike: two low blooms and a bowl, not two clangs
+    suck(29.3, 0.3, 0.8),
+    hit(29.3, 0.5, { f0: 74, f1: 40 }),
+    sub(29.3, 0.5),
+    ring(29.32, 'A3', 0.22, 4.0),
+    hit(29.55, 0.44, { f0: 70, f1: 38 }),
+    sub(29.55, 0.42),
+    ring(29.57, 'D4', 0.2, 4.0),
+    // the build to the last line: air, not a riser sweep
+    air(31.0, 3.2, 0.24, { cutoff: 2600, up: 1 }),
+    mallet(31.2, 'D5', 0.14),
+    mallet(31.9, 'F5', 0.12),
+    pluck(32.6, 'A4', 0.2, 2.4, 0.2),
+    wing(32.4, 2.0, 0.1, -0.15),
 
-    // --- HOLD: the line, the fly, and a landing
-    suck(34.5, 0.7, 1.6),
-    hit(34.5, 1.0, { f0: 98, f1: 38, click: 0.4 }),
-    sub(34.5, 0.9), metal(34.52, 'D3', 0.3),
-    { at: 34.5, kind: 'bell', dur: 3.2, gain: 0.55, opts: { note: 'D4', level: 0.34 } },
-    { at: 34.5, kind: 'shimmer', dur: 4.2, gain: 0.5, opts: { root: 880, level: 0.14 } },
-    { at: 34.6, kind: 'buzz', dur: 5.2, gain: 0.26, pan: 0.15, opts: { hz: 3, base: 175, level: 0.15, glide: -0.04 } },
-    { at: 36.0, kind: 'swellpad', dur: 3.8, gain: 0.4, opts: { note: 'D3', level: 0.2 } },
-    /* the last heartbeat, then nothing */ { at: 38.0, kind: 'heartbeat', dur: 0.8, gain: 0.55, opts: { f: 54 } },
-    { at: 38.75, kind: 'heartbeat', dur: 0.7, gain: 0.4, opts: { f: 51 } },
+    // ============================================================ HOLD (34.5 - 40)
+    suck(34.5, 0.5, 1.6),
+    hit(34.5, 0.66, { f0: 96, f1: 38 }),
+    sub(34.5, 0.68),
+    ring(34.52, 'D3', 0.34, 5.4),
+    // the resolution: the motif's last note, once, and the chord it belongs to
+    mallet(34.56, 'D5', 0.2, 0.4),
+    ring(35.2, 'A3', 0.2, 4.4),
+    air(34.6, 5.2, 0.22, { cutoff: 1900, up: 0 }),
+    wing(35.0, 4.6, 0.12, 0.15),
+    pluck(36.2, 'D4', 0.18, 3.0, -0.15),
+    pluck(37.0, 'A4', 0.16, 3.0, 0.15),
+    // the last two heartbeats, spaced wide, then nothing at all
+    { at: 37.9, kind: 'heartbeat', dur: 0.85, gain: 0.34, opts: { f: 52 } },
+    { at: 38.9, kind: 'heartbeat', dur: 0.8, gain: 0.26, opts: { f: 49 } },
+    // the room lets go
+    air(38.6, 1.6, 0.1, { cutoff: 700, up: 0 }),
   ],
 };
 

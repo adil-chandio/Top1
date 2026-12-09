@@ -190,7 +190,7 @@ export function boom(dur = 1.2, { f0 = 92, f1 = 42, click = 0.25, seed = 3, driv
 }
 
 /** A vinyl-ish tick / typewriter click, panned by the caller. */
-export function tick({ seed = 11, hz = 3200, dur = 0.045 } = {}) {
+export function tick({ seed = 11, hz = 1400, dur = 0.05 } = {}) {
   const len = Math.round(dur * SR);
   const raw = new Float32Array(len);
   const r = rng(seed);
@@ -349,7 +349,8 @@ export function subDrop(dur = 1.4, { f0 = 120, f1 = 34, level = 0.9, seed = 5 } 
     const u = i / n;
     const f = f1 + (f0 - f1) * (1 - u) ** 2.2;
     ph += (2 * Math.PI * f) / SR;
-    const env = Math.exp(-2.6 * u) * (1 - Math.exp(-70 * u));
+    // a sub that lasts is a sub that eats the headroom: this one is gone in a quarter second
+    const env = Math.exp(-7.5 * u) * (1 - Math.exp(-90 * u));
     out[i] = Math.sin(ph) * env * level;
   }
   return out;
@@ -399,6 +400,283 @@ function hzOf(note) {
   const m = /^([A-G][#b]?)(-?\d)$/.exec(note);
   return 440 * 2 ** ((NOTE[m[1]] - 9) / 12 + (Number(m[2]) - 4));
 }
+
+// ---------------------------------------------------------------- warmth
+
+/**
+ * Soft saturation with a gentle knee: tanh only in the top 6 dB, so transients round off and
+ * nothing below -6 dBFS is touched at all. This is "tape", and it is the difference between
+ * a stack of sine waves and something that sounds recorded.
+ */
+export function warm(bus, drive = 0.35) {
+  const k = drive;
+  for (let i = 0; i < bus.n; i += 1) {
+    for (const ch of ['L', 'R']) {
+      const x = bus[ch][i];
+      const ax = Math.abs(x);
+      // linear below the knee, soft above it
+      const knee = 0.5;
+      if (ax <= knee) continue;
+      const over = (ax - knee) / (1 - knee);
+      const shaped = knee + (1 - knee) * Math.tanh(over * (1 + k)) / Math.tanh(1 + k);
+      bus[ch][i] = Math.sign(x) * shaped;
+    }
+  }
+}
+
+/**
+ * Stereo width: mid/side with the side lifted slightly and the low end kept mono, which is
+ * what makes a mix feel wide AND solid at the same time instead of phasey.
+ */
+export function widen(bus, amount = 1.25) {
+  // a one-pole mono-maker below 140 Hz
+  let lpL = 0;
+  let lpR = 0;
+  const a = 1 - Math.exp((-2 * Math.PI * 140) / SR);
+  for (let i = 0; i < bus.n; i += 1) {
+    const l = bus.L[i];
+    const r = bus.R[i];
+    lpL += (l - lpL) * a;
+    lpR += (r - lpR) * a;
+    const lowMono = (lpL + lpR) * 0.5;
+    const lowL = lpL - lowMono;
+    const lowR = lpR - lowMono;
+    const mid = (l - lpL + (r - lpR)) * 0.5;
+    const side = (l - lpL - (r - lpR)) * 0.5 * amount;
+    bus.L[i] = lowMono + lowL + mid + side;
+    bus.R[i] = lowMono + lowR + mid - side;
+  }
+}
+
+/**
+ * Convolution reverb with a synthesised impulse: a smooth exponential tail, high
+ * frequencies dying faster than lows (air absorption), and a few early reflections. The
+ * comb-filter reverb smeared and rang; this one blooms.
+ */
+export function hallReverb(L, R, { wet = 0.42, seconds = 3.2, damp = 0.55, predelay = 0.022, seed = 31 } = {}) {
+  const nIrr = Math.round(seconds * SR);
+  const r = rng(seed);
+  const irL = new Float32Array(nIrr);
+  const irR = new Float32Array(nIrr);
+  let lpL = 0;
+  let lpR = 0;
+  for (let i = 0; i < nIrr; i += 1) {
+    const u = i / nIrr;
+    // high frequencies decay faster: a per-sample one-pole whose coefficient grows with time
+    const d = 0.15 + 0.75 * u * damp;
+    lpL = lpL * d + (r() * 2 - 1) * (1 - d);
+    lpR = lpR * d + (r() * 2 - 1) * (1 - d);
+    const tail = Math.exp(-4.6 * u) * (1 - Math.exp(-90 * u));
+    irL[i] = lpL * tail;
+    irR[i] = lpR * tail;
+  }
+  // early reflections: a handful of discrete taps, first 40 ms, gives the room a size
+  const taps = [[0.007, 0.55], [0.011, 0.4], [0.017, 0.32], [0.023, 0.26], [0.031, 0.2], [0.039, 0.16]];
+  for (const [t, g] of taps) {
+    const idx = Math.round(t * SR);
+    if (idx < nIrr) { irL[idx] += g; irR[idx] += g * 0.92; }
+  }
+  let norm = 0;
+  for (let i = 0; i < nIrr; i += 1) norm += irL[i] * irL[i];
+  norm = 1 / Math.sqrt(norm || 1);
+  for (let i = 0; i < nIrr; i += 1) { irL[i] *= norm; irR[i] *= norm; }
+
+  const pre = Math.round(predelay * SR);
+  const wetL = new Float32Array(L.length + pre);
+  // direct convolution is O(n*m); the IR is a few hundred thousand samples, so do it on a
+  // decimated grid: 4x downsample, convolve, 4x linear upsample. The tail is smooth, so the
+  // interpolation is inaudible and the render stays under a second.
+  const F = 4;
+  const dL = new Float32Array(Math.ceil(L.length / F));
+  const dR = new Float32Array(Math.ceil(R.length / F));
+  for (let i = 0; i < dL.length; i += 1) {
+    // a cheap 4-tap box before decimating, so nothing above 6 kHz aliases back down
+    let sL = 0;
+    let sR = 0;
+    for (let k = 0; k < F; k += 1) {
+      const j = i * F + k;
+      if (j < L.length) { sL += L[j]; sR += R[j]; }
+    }
+    dL[i] = sL / F;
+    dR[i] = sR / F;
+  }
+  const irLen = Math.ceil(nIrr / F);
+  const idL = new Float32Array(irLen);
+  const idR = new Float32Array(irLen);
+  for (let i = 0; i < irLen; i += 1) { idL[i] = irL[i * F]; idR[i] = irR[i * F]; }
+  // scale: decimating the input and the IR changes the gain by 1/F in each, so restore it
+  const convL = new Float32Array(dL.length + idL.length);
+  const convR = new Float32Array(dR.length + idR.length);
+  for (let i = 0; i < dL.length; i += 1) {
+    const x = dL[i];
+    const y = dR[i];
+    if (x === 0 && y === 0) continue;
+    for (let k = 0; k < idL.length; k += 1) {
+      convL[i + k] += x * idL[k];
+      convR[i + k] += y * idR[k];
+    }
+  }
+  const outL = new Float32Array(L.length);
+  const outR = new Float32Array(R.length);
+  for (let i = 0; i < L.length; i += 1) {
+    const di = (i - pre) / F;
+    if (di < 0) continue;
+    const i0 = Math.floor(di);
+    const fr = di - i0;
+    const a0 = convL[i0] ?? 0;
+    const a1 = convL[i0 + 1] ?? 0;
+    const b0 = convR[i0] ?? 0;
+    const b1 = convR[i0 + 1] ?? 0;
+    // makeup: the IR is normalised for shape, not level; this puts a hit's tail at a
+    // sensible distance behind it instead of a whisper
+    outL[i] = (a0 + (a1 - a0) * fr) * F * 5.5;
+    outR[i] = (b0 + (b1 - b0) * fr) * F * 5.5;
+  }
+  for (let i = 0; i < L.length; i += 1) {
+    L[i] = L[i] * (1 - wet) + outL[i] * wet;
+    R[i] = R[i] * (1 - wet) + outR[i] * wet;
+  }
+  return { L, R };
+}
+
+// ---------------------------------------------------------------- warm palette
+// Everything below is tuned for the ear, not for impact: long attacks, no inharmonic
+// partials above the third, and enough detune that nothing ever sits perfectly still.
+
+/**
+ * A warm pad: a stack of detuned saw-ish voices through a slowly moving filter, swelling in
+ * and out. This is the "music" the film was missing — a chord, not a drone.
+ */
+export function pad(dur, { notes = ['D2', 'A2', 'D3'], level = 0.2, cutoff = 900, breathe = 0.28 } = {}) {
+  const n = Math.round(dur * SR);
+  const out = new Float32Array(n);
+  const voices = [];
+  notes.forEach((note, k) => {
+    const f = hzOf(note);
+    // spectral tilt: a sine stack normalised by peak lets the lowest note own the whole
+    // chord, which is how a pad turns into rumble. Lift the upper notes instead.
+    const tilt = Math.min(1.5, Math.max(0.35, (f / 260) ** 0.42));
+    for (const d of [-0.09, 0, 0.11]) voices.push({ f: f * (1 + d / 100), a: tilt / (1 + k * 0.35), ph: k * 1.9 + d });
+    // one octave-up sine at low level for air, not brightness
+    voices.push({ f: f * 2, a: 0.12 / (1 + k), ph: k * 3.1 });
+  });
+  const r = rng(Math.round(cutoff + notes.length * 17));
+  const raw = new Float32Array(n);
+  for (const v of voices) {
+    for (let i = 0; i < n; i += 1) {
+      const u = i / n;
+      // slow chorus, so no voice is ever static
+      const drift = 1 + 0.0012 * Math.sin(Math.PI * 2 * 0.09 * (i / SR) + v.ph);
+      raw[i] += Math.sin(Math.PI * 2 * v.f * drift * (i / SR) + v.ph) * v.a;
+    }
+  }
+  // a moving lowpass: two sweeps per cue, phase-offset per cue so the bed never "breathes" in sync
+  const cut = new Float32Array(n);
+  for (let i = 0; i < n; i += 1) {
+    const u = i / n;
+    cut[i] = raw[i];
+  }
+  // a tilt, not a lowpass: the body a lowpass removes is exactly the music
+  // above the rumble: the pad carries music, the beds carry weight
+  const hp = svf(cut, { cutoff: 170, q: 0.7, mode: 'high' });
+  const low1 = svf(hp, { cutoff: cutoff * 0.85, q: 0.6, mode: 'low' });
+  const low2 = svf(hp, { cutoff: cutoff * 2.0, q: 0.45, mode: 'low' });
+  let rms = 0;
+  for (let i = 0; i < n; i += 1) rms += low2[i] * low2[i];
+  rms = Math.sqrt(rms / n);
+  const norm = rms > 0 ? 0.25 / rms : 1;
+  for (let i = 0; i < n; i += 1) {
+    const u = i / n;
+    const env = Math.min(1, u / 0.18) * Math.min(1, (1 - u) / 0.22);
+    const sw = 1 - breathe + breathe * (0.5 + 0.5 * Math.sin(Math.PI * 2 * 0.11 * (i / SR) + r() * 0.001));
+    out[i] = low2[i] * norm * env * sw * level;
+  }
+  return out;
+}
+
+/** A soft wooden mallet. Second partial falls in pitch as it decays — that is what makes it wood. */
+export function marimba(dur = 0.9, { note = 'D4', level = 0.34, soft = 0.5 } = {}) {
+  const n = Math.round(dur * SR);
+  const out = new Float32Array(n);
+  const f = hzOf(note);
+  for (let i = 0; i < n; i += 1) {
+    const u = i / n;
+    const t = i / SR;
+    const body = Math.sin(Math.PI * 2 * f * t) * Math.exp(-3.2 * u);
+    // the "wood": a partial a twelfth up that sags slightly as it rings
+    const sag = f * 3 * (1 - 0.012 * u);
+    const wood = Math.sin(Math.PI * 2 * sag * t) * 0.22 * Math.exp(-7.5 * u);
+    // attack: a short bright burst, the part the ear uses to find a note inside a chord
+    const mallet = Math.exp(-45 * t) * 0.34 * (1 - soft * 0.6);
+    const shine = Math.exp(-22 * t) * 0.1;
+    out[i] = (body + wood) * (1 - (1 - soft) * 0.15)
+      + mallet * Math.sin(Math.PI * 2 * f * 4 * t)
+      + shine * Math.sin(Math.PI * 2 * f * 6.1 * t);
+  }
+  return out.map((v) => v * level);
+}
+
+/** A singing bowl: two close partials that beat against each other. Hypnotic by construction. */
+export function bowl(dur = 4.5, { note = 'D3', level = 0.22 } = {}) {
+  const n = Math.round(dur * SR);
+  const out = new Float32Array(n);
+  const f = hzOf(note);
+  const parts = [
+    { m: 1, a: 1, d: 1.6 },
+    { m: 1.004, a: 0.8, d: 1.5 },   // the beat: a quarter of a Hz of shimmer
+    { m: 2.71, a: 0.18, d: 3.4 },
+    { m: 5.15, a: 0.06, d: 6.0 },
+  ];
+  for (let i = 0; i < n; i += 1) {
+    const u = i / n;
+    const t = i / SR;
+    let s = 0;
+    for (const p of parts) s += Math.sin(Math.PI * 2 * f * p.m * t) * p.a * Math.exp(-p.d * u);
+    out[i] = s * level * Math.min(1, u / 0.06) * (1 - Math.max(0, u - 0.85) / 0.15);
+  }
+  return out;
+}
+
+/** A soft pluck with a long, quiet tail: harp rather than synth. */
+export function harp(dur = 1.6, { note = 'D4', level = 0.3 } = {}) {
+  const n = Math.round(dur * SR);
+  const out = new Float32Array(n);
+  const f = hzOf(note);
+  for (let i = 0; i < n; i += 1) {
+    const t = i / SR;
+    const u = i / n;
+    const env = Math.exp(-2.1 * u) * Math.min(1, u / 0.02);
+    out[i] = (
+      Math.sin(Math.PI * 2 * f * t) * 0.62
+      + Math.sin(Math.PI * 2 * f * 2 * t) * 0.2 * Math.exp(-1.4 * u)
+      + Math.sin(Math.PI * 2 * f * 3 * t) * 0.07 * Math.exp(-2.2 * u)
+    ) * env * level;
+  }
+  return out;
+}
+
+/**
+ * Air / breath: slow-swelling filtered noise with no attack. This is the ASMR layer — the
+ * sound of a room, of hair moving, of something very large breathing somewhere off-frame.
+ */
+export function breath(dur = 3, { seed = 12, level = 0.16, cutoff = 1400, up = 0.5 } = {}) {
+  const n = Math.round(dur * SR);
+  const r = rng(seed);
+  const src = new Float32Array(n);
+  for (let i = 0; i < n; i += 1) src[i] = r() * 2 - 1;
+  const lo = svf(src, { cutoff: cutoff * 0.5, q: 0.6, mode: 'low' });
+  const mid = svf(src, { cutoff, q: 0.8, mode: 'band' });
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i += 1) {
+    const u = i / n;
+    // a hairpin: swell in, swell out, never a click
+    const env = Math.sin(Math.PI * u) ** (up > 0 ? 1.6 : 2.4);
+    out[i] = (lo[i] * 0.7 + mid[i] * 0.5) * env * level;
+  }
+  return out;
+}
+
+function hzOf2(note) { return hzOf(note); }
 
 export function reverb(L, R, { wet = 0.3, size = 1, damp = 0.35, room = 26 } = {}) {
   const ms = (v) => Math.max(8, Math.round((v / 1000) * SR * size));

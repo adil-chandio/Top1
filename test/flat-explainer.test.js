@@ -294,11 +294,11 @@ for (const { slug, beats, sheet } of scored) {
     }
   });
 
-  test(`[${slug}] every impact is layered, not single-layered`, () => {
-    // one sound per hit is the sound of a placeholder. A real impact is a stack: a low end,
-    // a body and an attack, all within a few frames of each other.
+  test(`[${slug}] every impact is layered, and no more than a film needs`, () => {
     const hits = sheet.events.filter((e) => e.kind === 'boom');
     assert.ok(hits.length >= 4, 'a film this size needs real impacts');
+    // a hit every second is a drum machine, not a score: impacts are for argument changes
+    assert.ok(hits.length / total <= 0.35, `${hits.length} impacts in ${total}s is too many`);
     for (const h of hits) {
       const stack = sheet.events.filter((e) => Math.abs(e.at - h.at) <= 0.08 && e !== h);
       assert.ok(stack.length >= 1, `impact at ${h.at}s has nothing layered on it`);
@@ -306,14 +306,29 @@ for (const { slug, beats, sheet } of scored) {
     assert.ok(sheet.events.some((e) => e.kind === 'sub'), 'no sub layer anywhere in the mix');
   });
 
-  test(`[${slug}] the mix ducks under its impacts`, () => {
-    // a drop that fights the music is a drop nobody feels; the sheet must opt into the pump
-    assert.notStrictEqual(sheet.pump, false, 'harmony is not sidechained to the impacts');
+  test(`[${slug}] the mix is music first, not impacts first`, () => {
+    // the first cut was a sound-design demo: impacts, clangs and a stutter, no tune. A film
+    // needs a melody the audience can hum, so the sheet must carry tonal cues and its beds
+    // must be chords rather than a single drone.
+    const tonal = sheet.events.filter((e) => ['marimba', 'bowl', 'harp', 'bell', 'pluck'].includes(e.kind));
+    assert.ok(tonal.length >= 12, `only ${tonal.length} tonal cues — this is a sound-design demo`);
+    const chords = sheet.harmony.filter((h) => Array.isArray(h.notes));
+    assert.ok(chords.length >= 4, 'the beds are not chords');
+    // and it must not pump: a sidechained bed on every hit is what sounded robotic
+    assert.notStrictEqual(sheet.pump, true, 'the beds are sidechained, which pumps');
+  });
+
+  test(`[${slug}] nothing harsh sits on top of the mix`, () => {
+    // 2-20 kHz carried 16% of the energy before: ticks at 3 kHz and inharmonic metal. The
+    // ear reads that as machinery.
+    const harsh = sheet.events.filter((e) => ['metal', 'stutter', 'tick'].includes(e.kind));
+    assert.ok(harsh.length <= 6, `${harsh.length} bright mechanical cues — too many for a warm mix`);
   });
 
   test(`[${slug}] the cue sheet is well formed`, () => {
     const kinds = new Set(['boom', 'tick', 'pluck', 'whoosh', 'riser', 'shimmer', 'air', 'buzz',
-      'bell', 'swellpad', 'heartbeat', 'drone', 'suck', 'sub', 'metal', 'stutter']);
+      'bell', 'swellpad', 'heartbeat', 'drone', 'suck', 'sub', 'metal', 'stutter',
+      'pad', 'marimba', 'bowl', 'harp', 'breath']);
     for (const ev of sheet.events) {
       assert.ok(kinds.has(ev.kind), `unknown instrument "${ev.kind}"`);
       assert.ok((ev.gain ?? 1) > 0 && (ev.gain ?? 1) <= 1.5, `cue "${ev.kind}" gain out of range`);

@@ -10,10 +10,11 @@ the scripts are in each spec and were deliberately not synthesised. Every on-scr
 carries a source (see each `episode.json` → `sources`), and every beat that is a diagram
 rather than a measurement is badged as illustrative.
 
-Episode 2 carries a full synthesis score: a harmonic bed that moves with the story, one
-sound on every picture event and every cut, layered impacts, a sidechained pump and a
-reverse suck into every reveal — signed off at −14.85 LUFS integrated, −0.67 dBTP true peak,
-7.0 LU range. The silent bed is gone, and a test now fails if a scored episode ships
+Episode 2 carries a composed score: chord beds that move with the story, a four-note motif
+that returns three times, and one soft sound on every picture event and every cut — marimba,
+singing bowl, harp, warm pad and filtered breath, mixed on a per-family RMS desk rather than
+by peak. Signed off at −14.0 LUFS integrated, −3.0 dBTP true peak, 5.3 LU range, with 2–20 kHz
+under 1% of the energy. The silent bed is gone, and a test now fails if a scored episode ships
 without one. The craft rules behind all of it are in `CRAFT.md`.
 
 | Episode | Film | Length |

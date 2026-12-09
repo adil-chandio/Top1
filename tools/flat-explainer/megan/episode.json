@@ -128,7 +128,8 @@
       "eases": [
         "weight",
         "settle"
-      ]
+      ],
+      "dolly": true
     },
     {
       "id": "breath",
@@ -176,7 +177,8 @@
         "feather": 170,
         "angle": -0.55,
         "arc": 1.0
-      }
+      },
+      "dutch": 0.5
     },
     {
       "id": "rewrite",

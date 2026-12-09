@@ -299,12 +299,14 @@ function mist(ctx, t, W, H, alpha = 1) {
 }
 
 /** Moon, high and soft, with a halo. Screen space so it never drifts with the camera. */
-function moon(ctx, t, W, H, alpha = 1) {
+function moon(ctx, t, W, H, alpha = 1, cam = null) {
   resetTransform(ctx);
   ctx.save();
   ctx.globalAlpha = alpha;
-  const mx = W * 0.76;
-  const my = H * 0.17;
+  // the moon is the far plane: it drifts a few pixels against the camera, so a pan reads as
+  // a pan and not as a moving backdrop
+  const mx = W * (0.76 - 0.028 * ((cam?.x ?? 0) / 10));
+  const my = H * (0.17 + 0.012 * ((cam?.y ?? 5) - 5));
   ctx.globalCompositeOperation = 'lighter';
   glow(ctx, mx, my, 300, 'rgba(180,224,208,0.10)');
   glow(ctx, mx, my, 150, 'rgba(214,244,232,0.14)');
@@ -330,11 +332,19 @@ function fly(ctx, t, opts = {}) {
     alpha = 1, shadow = 0, tilt = 0, hover = 0, wingAlpha = 1, flip = false,
   } = opts;
   const L = span;
-  const beat = Math.sin(t * Math.PI * 2 * 3); // ~3 Hz, the reconstructed rate for this animal
+  // Two clocks: the wings beat, the body answers a moment later. That lag — overlapping
+  // action, the fifth principle — is the whole difference between a sprite moving and an
+  // animal flying.
+  const WING_HZ = 2.7;
+  const beat = Math.sin(t * Math.PI * 2 * WING_HZ);
+  const lag = Math.sin((t - 0.055) * Math.PI * 2 * WING_HZ);
+  // the body rides the average lift of the last stroke, not the stroke itself
+  const lift = lag * L * 0.022;
+  const bank = Math.sin(t * 0.62) * 0.05 + lag * 0.012;
   ctx.save();
   ctx.globalAlpha = alpha;
-  ctx.translate(x, y + Math.sin(t * 0.9) * L * 0.06 + hover);
-  ctx.rotate(tilt);
+  ctx.translate(x, y + lift + Math.sin(t * 0.9) * L * 0.045 + hover);
+  ctx.rotate(tilt + bank);
   // flying the other way: mirroring the whole animal keeps the wing shading pointing at the
   // moon instead of drawing a second, differently-lit insect
   if (flip) ctx.scale(-1, 1);
@@ -395,6 +405,9 @@ function fly(ctx, t, opts = {}) {
 
   // --- abdomen: long, segmented, tapering, nearly as thick as the thorax at the root
   const bodyL = L * 0.60;
+  // the tail arrives late: rotate the abdomen about the thorax by its own small phase
+  ctx.save();
+  ctx.rotate(Math.sin((t - 0.19) * 1.5) * 0.035 - bank * 0.6);
   const ab = ctx.createLinearGradient(0, -L * 0.05, 0, L * 0.05);
   ab.addColorStop(0, '#79cdb2');
   ab.addColorStop(0.5, '#2d7a66');
@@ -440,6 +453,8 @@ function fly(ctx, t, opts = {}) {
     dot(ctx, L * 0.14, sy * L * 0.026, L * 0.032);
   }
   ctx.restore();
+
+  ctx.restore(); // abdomen sway
 
   if (shadow > 0) {
     ctx.save();
@@ -771,7 +786,7 @@ export function buildScenes() {
     draw(ctx, { t, cam, local, W, H }) {
       const intro = easeOutCubic(clamp(local / 1.1));
       // parallax: the near bank moves faster than the swamp, so the frame has depth
-      moon(ctx, t, W, H, intro);
+      moon(ctx, t, W, H, intro, cam);
       layer(ctx, cam, W, H, 0.82, () => treeWall(ctx, t, 0.34 * intro, 21, 16));
       bigTrees(ctx, t);
       canopyHaze(ctx, t, cam, W, H, 0.85 * intro);
@@ -808,7 +823,7 @@ export function buildScenes() {
   // 2. EYE — the animal itself, in close-up. Twelve facets for twelve facts.
   scenes.eye = {
     draw(ctx, { t, cam, local, W, H }) {
-      moon(ctx, t, W, H, 0.55);
+      moon(ctx, t, W, H, 0.55, cam);
       treeWall(ctx, t, 0.3, 33, 12);
       canopyHaze(ctx, t, cam, W, H, 0.4);
       const k = easeOutQuint(clamp(local / 1.2));
@@ -847,7 +862,7 @@ export function buildScenes() {
   // 3. BREATH — insects breathe through tubes. This is the fact the old answer leaned on.
   scenes.breath = {
     draw(ctx, { t, cam, local, W, H }) {
-      moon(ctx, t, W, H, 0.35);
+      moon(ctx, t, W, H, 0.35, cam);
       treeWall(ctx, t, 0.22, 27, 12);
       canopyHaze(ctx, t, cam, W, H, 0.32);
       water(ctx, t, cam, W, H);
@@ -890,7 +905,7 @@ export function buildScenes() {
   // 4. EVIDENCE — 1,320 micrographs: the tubes never grew. The old answer breaks.
   scenes.refute = {
     draw(ctx, { t, cam, local, W, H }) {
-      moon(ctx, t, W, H, 0.28);
+      moon(ctx, t, W, H, 0.28, cam);
       treeWall(ctx, t, 0.16, 39, 10);
       water(ctx, t, cam, W, H);
       screen(ctx, cam, W, H, (w, h) => {
@@ -1083,7 +1098,7 @@ export function buildScenes() {
   // 5. REWRITE — the old answer crossed out, the new one written under it.
   scenes.rewrite = {
     draw(ctx, { t, cam, local, W, H }) {
-      moon(ctx, t, W, H, 0.6);
+      moon(ctx, t, W, H, 0.6, cam);
       treeWall(ctx, t, 0.28, 61, 12);
       canopyHaze(ctx, t, cam, W, H, 0.34);
       water(ctx, t, cam, W, H);
@@ -1257,13 +1272,13 @@ export function buildScenes() {
   // 6. HOLD — the fly, still flying, and the line that lands it.
   scenes.hold = {
     draw(ctx, { t, cam, local, W, H }) {
-      moon(ctx, t, W, H, 0.9);
-      treeWall(ctx, t, 0.55, 61, 16);
+      moon(ctx, t, W, H, 0.9, cam);
+      // the closing shot is composed in planes: far trunks behind a haze, the animal on the
+      // moon's side of it, near stems in front, ferns in the very front. That stack is what
+      // makes a flat frame read as a place.
+      layer(ctx, cam, W, H, 0.55, () => treeWall(ctx, t, 0.26, 61, 13));
+      canopyHaze(ctx, t, cam, W, H, 0.62);
       bigTrees(ctx, t);
-      canopyHaze(ctx, t, cam, W, H, 0.5);
-      water(ctx, t, cam, W, H);
-      stems(ctx, t);
-      mist(ctx, t, W, H, 0.8);
       // the last four seconds are not a still: a second animal arrives from the far treeline
       // while the first holds its hover, so the closing beat keeps moving under the line
       if (t > 35.6) {
@@ -1278,6 +1293,9 @@ export function buildScenes() {
           wingAlpha: 0.8,
         });
       }
+      water(ctx, t, cam, W, H);
+      stems(ctx, t);
+      mist(ctx, t, W, H, 0.8);
       const drift = easeOutCubic(clamp((t - 34.5) / 5.5));
       fly(ctx, t, {
         x: lerp(-0.75, 0.45, drift) + Math.sin(t * 0.4) * 0.07,
@@ -1294,7 +1312,10 @@ export function buildScenes() {
         ctx.save();
         ctx.globalAlpha = clamp(k * 1.3);
         ctx.translate(w * 0.5, h * 0.855);
-        ctx.scale(pop, pop);
+        // the title comes forward: it starts a touch small and blurred in size, and settles
+        const push = 0.94 + 0.06 * easeOutCubic(k);
+        ctx.scale(pop * push, pop * push);
+        ctx.filter = `blur(${(1 - easeOutCubic(k)) * 6}px)`;
         const a = 'No predators.';
         const b = 'No ceiling.';
         ctx.font = '76px NunitoBlack';
@@ -1321,8 +1342,10 @@ export function buildScenes() {
         text(ctx, b, -total / 2 + wa + 38, 0, {
           size: 76, font: 'NunitoSemi', color: S.teal, align: 'left',
         });
+        ctx.filter = 'none';
         ctx.restore();
         bank(ctx, t, W, H, 0.95, 43);
+
       });
     },
   };

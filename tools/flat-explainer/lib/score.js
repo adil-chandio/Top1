@@ -9,6 +9,7 @@ import {
   SR, Bus, rng, tone, noise, boom, tick, pluck, whoosh, riser, shimmer, air, buzz,
   reverb, master, writeWav, analyse, decay, swell, lowpass,
   reverseSuck, subDrop, metalHit, stutter,
+  pad, marimba, bowl, harp, breath, hallReverb, warm, widen,
 } from './audio.js';
 
 const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
@@ -78,6 +79,7 @@ function heartbeat(dur = 0.55, { f = 58, level = 0.5 } = {}) {
 const INSTRUMENTS = {
   drone, heartbeat, boom, tick, pluck, whoosh, riser, shimmer, air, buzz,
   suck: reverseSuck, sub: subDrop, metal: metalHit, stutter,
+  pad, marimba, bowl, harp, breath,
   // a soft struck bell, for reveals
   bell(dur = 1.6, { note = 'A4', level = 0.4 } = {}) {
     const len = Math.round(dur * SR);
@@ -113,6 +115,35 @@ const INSTRUMENTS = {
 };
 
 /**
+ * A mixing desk, not a pile of samples. Each cue is trimmed by its own RMS to a target per
+ * family, then its authored gain is applied. Peak-normalising instruments is what made the
+ * first mixes 60% sub: a low boom has all its energy in one slow wave, so matching peaks
+ * makes it 20 dB louder on average than a mallet. This is the single change that turns a
+ * demo into a mix.
+ */
+const RMS_TARGET = {
+  // percussive
+  boom: -29, sub: -33, heartbeat: -30, tick: -32, stutter: -32, metal: -32,
+  // tonal: the music. These are what should be loudest.
+  marimba: -15, bowl: -17, harp: -18, bell: -19, pluck: -19, swellpad: -23,
+  pad: -25, shimmer: -22,
+  // textural: present, never in front
+  air: -26, breath: -26, buzz: -28, whoosh: -24, suck: -26, riser: -26, drone: -30,
+};
+
+function trimToTarget(buf, kind, gain) {
+  let sum = 0;
+  for (let i = 0; i < buf.length; i += 1) sum += buf[i] * buf[i];
+  const rms = Math.sqrt(sum / Math.max(1, buf.length));
+  const target = RMS_TARGET[kind] ?? -26;
+  const db = 20 * Math.log10(rms + 1e-12);
+  const scale = 10 ** ((target - db) / 20);
+  const out = new Float32Array(buf.length);
+  for (let i = 0; i < buf.length; i += 1) out[i] = buf[i] * scale * gain;
+  return out;
+}
+
+/**
  * Render a cue sheet to a WAV.
  * @param {object} sheet
  * @param {number} sheet.duration  film length in seconds
@@ -125,6 +156,17 @@ export function renderScore(sheet, outPath) {
   const r = rng(sheet.seed ?? 19);
 
   for (const bed of sheet.harmony ?? []) {
+    if (Array.isArray(bed.notes)) {
+      // a chord, not a drone: the thing the film was missing
+      const buf = pad(bed.dur, {
+        notes: bed.notes,
+        level: bed.level ?? 0.24,
+        cutoff: bed.cutoff ?? 900,
+        breathe: bed.breathe ?? 0.28,
+      });
+      bus.add(buf, bed.at, { gain: 1, pan: bed.pan ?? 0 });
+      continue;
+    }
     const root = hz(bed.note);
     const buf = drone(bed.dur, {
       root,
@@ -139,17 +181,17 @@ export function renderScore(sheet, outPath) {
 
   // sidechain: the beds duck under the impacts. Without this a drop fights the music and the
   // hit sounds weaker than it is; with it the same hit reads twice as heavy.
-  if (sheet.pump !== false) {
+  if (sheet.pump === true) {
     const kicks = (sheet.events ?? []).filter((e) => e.kind === 'boom' || e.kind === 'sub');
     for (const k of kicks) {
       const start = Math.round(k.at * SR);
-      const len = Math.round(0.24 * SR);
-      const depth = (k.gain ?? 1) * (k.duck ?? 0.5);
+      const len = Math.round(0.34 * SR);
+      const depth = (k.gain ?? 1) * (k.duck ?? 0.3);
       for (let i = 0; i < len; i += 1) {
         const at = start + i;
         if (at < 0 || at >= bus.n) continue;
         // attack is instant, release is exponential: a pump, not a wobble
-        const env = Math.exp(-i / (len * 0.34));
+        const env = Math.exp(-i / (len * 0.5));
         const g = 1 - depth * env;
         bus.L[at] *= g;
         bus.R[at] *= g;
@@ -161,27 +203,35 @@ export function renderScore(sheet, outPath) {
     const make = INSTRUMENTS[ev.kind];
     if (!make) throw new Error(`unknown instrument "${ev.kind}"`);
     const gain = ev.gain ?? 1;
-    if (ev.kind === 'boom' || ev.kind === 'heartbeat') {
+    if (ev.kind === 'boom' || ev.kind === 'heartbeat' || ev.kind === 'sub') {
       // lows sit centre and mono, so they survive a phone speaker
-      bus.add(make(ev.dur, { ...ev.opts, seed: Math.floor(r() * 9999) }), ev.at, { gain, pan: 0 });
-    } else if (ev.kind === 'shimmer' || ev.kind === 'swellpad' || ev.kind === 'air') {
+      const buf = trimToTarget(make(ev.dur, { ...ev.opts, seed: Math.floor(r() * 9999) }), ev.kind, gain);
+      bus.add(buf, ev.at, { gain: 1, pan: 0 });
+    } else if (ev.kind === 'shimmer' || ev.kind === 'swellpad' || ev.kind === 'air'
+      || ev.kind === 'breath' || ev.kind === 'pad' || ev.kind === 'bowl') {
       // wide sounds: one voice per side, slightly detuned, for a stereo image
-      const a = make(ev.dur, { ...ev.opts, seed: Math.floor(r() * 9999) });
-      const b = make(ev.dur, { ...ev.opts, seed: Math.floor(r() * 9999) + 1 });
-      bus.add(a, ev.at, { gain, pan: ev.pan ?? -0.35 });
-      bus.add(b, ev.at, { gain, pan: ev.pan ?? 0.35 });
+      const a = trimToTarget(make(ev.dur, { ...ev.opts, seed: Math.floor(r() * 9999) }), ev.kind, gain);
+      const b = trimToTarget(make(ev.dur, { ...ev.opts, seed: Math.floor(r() * 9999) + 1 }), ev.kind, gain);
+      bus.add(a, ev.at, { gain: 1, pan: ev.pan ?? -0.32 });
+      bus.add(b, ev.at, { gain: 1, pan: ev.pan ?? 0.32 });
     } else {
-      bus.add(make(ev.dur, { ...ev.opts, seed: Math.floor(r() * 9999) }), ev.at, { gain, pan: ev.pan ?? 0 });
+      const buf = trimToTarget(make(ev.dur, { ...ev.opts, seed: Math.floor(r() * 9999) }), ev.kind, gain);
+      bus.add(buf, ev.at, { gain: 1, pan: ev.pan ?? 0 });
     }
   }
 
-  const wet = sheet.master?.wet ?? 0.28;
-  const rev = reverb(Float32Array.from(bus.L), Float32Array.from(bus.R), { wet: 1, damp: 0.35 });
-  // keep the dry signal's punch: mix the tail in, never replace the transient
-  for (let i = 0; i < bus.n; i += 1) {
-    bus.L[i] = bus.L[i] * (1 - wet) + rev.L[i] * wet;
-    bus.R[i] = bus.R[i] * (1 - wet) + rev.R[i] * wet;
-  }
+  // tape first, then space: saturation into a reverb is how a room sounds, saturation after
+  // a reverb is how a plug-in sounds
+  warm(bus, sheet.master?.drive ?? 0.3);
+  widen(bus, sheet.master?.width ?? 1.2);
+  const wet = sheet.master?.wet ?? 0.42;
+  const rev = hallReverb(Float32Array.from(bus.L), Float32Array.from(bus.R), {
+    wet,
+    seconds: sheet.master?.tail ?? 3.0,
+    damp: sheet.master?.damp ?? 0.55,
+  });
+  bus.L.set(rev.L.subarray(0, bus.n));
+  bus.R.set(rev.R.subarray(0, bus.n));
   const report = master(bus, {
     peak: sheet.master?.peak ?? 0.89,
     targetRmsDb: sheet.master?.targetRmsDb ?? -14.5,
