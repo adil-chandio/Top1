@@ -1,7 +1,7 @@
 // MONARCH PREVIEW T1: mood strip — N key frames at low-res, FAST! (~40s total)
 const { chromium } = require("playwright-core");
 const http = require("http"); const fs = require("fs"); const path = require("path");
-const sparticuz = require("@sparticuz/chromium");
+const sparticuz = (m => m.default || m)(require("@sparticuz/chromium"));
 const PAGE = process.argv[2] || "/projects/polar-bear-3d/page_v4.html";
 const FRAMES = (process.argv[3] || "24,75,125,170,240,297,357,430").split(",").map(Number);
 const W = 960, H = 540, OUT = process.argv[4] || "exports/preview-moodstrip.jpg";

@@ -2,7 +2,7 @@
 const { chromium } = require("playwright-core");
 const http = require("http"); const fs = require("fs"); const path = require("path");
 const { execSync } = require("child_process");
-const sparticuz = require("@sparticuz/chromium");
+const sparticuz = (m => m.default || m)(require("@sparticuz/chromium"));
 const PAGE = process.argv[2] || "/projects/polar-bear-3d/page_v4.html";
 const TOTAL = Number(process.argv[3] || 480);           // design frames
 const STEP = Number(process.argv[4] || 12);             // every Nth frame
