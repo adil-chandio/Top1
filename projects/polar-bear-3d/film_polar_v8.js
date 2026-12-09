@@ -403,30 +403,31 @@ export function drawKinetic8(ctx, state) {
     ctx.globalAlpha = fade;
     ctx.globalAlpha = fade;
     const nLines = cap.lines.length;
-    const baseY = H - 168 - (nLines - 1) * 112;
+    const baseY = H - 128 - (nLines - 1) * 82;
     cap.lines.forEach((line, li) => {
       const yLine = baseY + li * 108;
       const isHero = li === nLines - 1 && nLines >= 2 ? false : false;
       const l1Style = li === 0 && nLines > 1;
       // layout: measure all words at their sizes first (stable — no reflow mid-anim!)
-      const sizes = line.words.map((wd) => (l1Style ? 52 : 76) * (wd.key ? 1.62 : 1));
-      const gaps = line.words.map((_, i) => (i ? (l1Style ? 22 : 30) : 0));
+      const sizes = line.words.map((wd) => (l1Style ? 34 : 54) * (wd.key ? 1.28 : 1));
       const widths = line.words.map((wd, i) => {
         ctx.font = `800 ${sizes[i]}px "Montserrat Variable", "Montserrat", sans-serif`;
-        return ctx.measureText(wd.w).width + (wd.key ? 26 : 0);
+        return ctx.measureText(wd.w).width;
       });
+      const gaps = line.words.map((_, i) => (i < line.words.length - 1 ? Math.max(sizes[i], sizes[i+1]) * 0.30 : 0));   // v9c: gap AFTER word i!!!
       let totalW = widths.reduce((a, b) => a + b, 0) + gaps.reduce((a, b) => a + b, 0);
-      const shiftX = (t > 8.85 && t < 15.35) ? 345 : 0;   // v8e: clear the spec card!
+      const shiftX = (t > 8.85 && t < 15.35) ? -225 : 0;   // v9: card is RIGHT now!
       const fitK = Math.min(1, (W - 380 - shiftX) / totalW) * (nLines >= 3 && li === nLines - 1 ? 0.94 : 1);   // v8f: hero line extra margin!
-      if (fitK < 1) { for (let i = 0; i < sizes.length; i++) { sizes[i] *= fitK; widths[i] *= fitK; } totalW *= fitK; }
+      if (fitK < 1) { for (let i = 0; i < sizes.length; i++) { sizes[i] *= fitK; widths[i] *= fitK; gaps[i] *= fitK; } totalW *= fitK; }
       let x = (W - totalW) / 2 + shiftX;
-      // accent bar behind hero line
-      if (!l1Style) {
+      // thin accent underline under the kicker line (classy, not a slab!)
+      if (l1Style) {
         const bk = EASE_EXPO(clamp01((t - cap.t0 - 0.1) / 0.5));
-        ctx.globalAlpha = fade * 0.13;
-        ctx.fillStyle = cap.accent;
-        const bh = 52 + (nLines > 2 && li === 2 ? 12 : 0);
-        ctx.fillRect(x - 34, yLine - bh + 14, (totalW + 68) * bk, bh);
+        ctx.globalAlpha = fade * 0.85;
+        const ug = ctx.createLinearGradient(x, 0, x + 240, 0);
+        ug.addColorStop(0, cap.accent); ug.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = ug;
+        ctx.fillRect(x, yLine + 18, 240 * bk, 3);
         ctx.globalAlpha = fade;
       }
       line.words.forEach((wd, i) => {
@@ -434,28 +435,28 @@ export function drawKinetic8(ctx, state) {
         if (k <= 0) { x += widths[i] + gaps[i]; return; }
         const isActive = (t >= wd.t && t < wd.t + Math.max(wd.dur, 0.34));
         // entrance: fade + rise + scale 0.88->1 (research spec!) + active pop 1.13!
-        const pop = isActive ? 1 + 0.13 * Math.sin(Math.min(1, (t - wd.t) / 0.16) * Math.PI) : 1;
-        const sc = (0.88 + 0.12 * k) * pop;
-        const dy = (1 - k) * 30;
+        const pop = isActive ? 1 + 0.07 * Math.sin(Math.min(1, (t - wd.t) / 0.14) * Math.PI) : 1;
+        const sc = (0.92 + 0.08 * k) * pop;
+        const dy = (1 - k) * 22;
         ctx.save();
         ctx.translate(x + widths[i] / 2, yLine + dy);
         ctx.scale(sc, sc);
-        ctx.globalAlpha = fade * (wd.key ? 1 : (isActive ? 1 : 0.66));
+        ctx.globalAlpha = fade * (isActive ? 1 : 0.94);
         const size = sizes[i];
         ctx.font = `800 ${size}px "Montserrat Variable", "Montserrat", sans-serif`;
         ctx.textAlign = 'center';
         // premium: layered shadow + stroke + gradient fill!
-        ctx.shadowColor = 'rgba(4,10,18,0.85)';
-        ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
+        ctx.shadowColor = 'rgba(4,10,18,0.75)';
+        ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
         if (wd.key) {
-          ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(6,12,20,0.92)';
+          ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(6,12,20,0.85)';
           ctx.strokeText(wd.w, 0, 0);
           const g = ctx.createLinearGradient(0, -size * 0.55, 0, size * 0.42);
           if (isActive) { g.addColorStop(0, '#fff7d0'); g.addColorStop(0.55, '#ffd400'); g.addColorStop(1, '#ff9d00'); }
           else { g.addColorStop(0, '#ffffff'); g.addColorStop(1, cap.accent); }
           ctx.fillStyle = g;
         } else {
-          ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(6,12,20,0.88)';
+          ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(6,12,20,0.8)';
           ctx.strokeText(wd.w, 0, 0);
           const g = ctx.createLinearGradient(0, -size * 0.55, 0, size * 0.42);
           g.addColorStop(0, '#ffffff'); g.addColorStop(1, isActive ? cap.accent : '#c8d6e4');
@@ -480,16 +481,16 @@ export function drawTitleCard8(ctx, state) {
   const CW = ctx.canvas.width, CH = ctx.canvas.height;
   ctx.save(); ctx.scale(CW / W, CH / H);
   const words = ['THE', 'ULTIMATE', 'ICE', 'BREAKER'];
-  const sizes = [86, 86, 150, 150];
+  const sizes = [64, 64, 112, 112];
   const keys = [false, false, true, true];
   const fade = Math.min(1, clamp01((t - t0) / 0.24), clamp01((t1 + 0.18 - t) / 0.3));
   ctx.save();
   ctx.globalAlpha = fade;
   // measure
-  ctx.font = `900 150px "Montserrat Variable", "Montserrat", sans-serif`;
+  ctx.font = `900 112px "Montserrat Variable", "Montserrat", sans-serif`;
   const widths = words.map((w, i) => { ctx.font = `900 ${sizes[i]}px "Montserrat Variable", "Montserrat", sans-serif`; return ctx.measureText(w).width; });
   // (fitK applied below shrinks widths; font sizes scaled at draw time)
-  let gap = 36;
+  let gap = 30;
   let totalW = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
   const fitK = Math.min(1, (W - 240) / totalW);   // fit in frame!
   if (fitK < 1) { for (let i = 0; i < words.length; i++) { widths[i] *= fitK; sizes[i] *= fitK; } totalW *= fitK; gap *= fitK; }
@@ -505,8 +506,8 @@ export function drawTitleCard8(ctx, state) {
     ctx.translate(x + widths[i] / 2, 250 + dy);
     ctx.rotate(rot);
     // 3D LAYERED SHADOW STACK (fake extrude — 14 layers!)
-    for (let d = 14; d >= 1; d--) {
-      ctx.fillStyle = `rgba(8,16,28,${0.38})`;
+    for (let d = 10; d >= 1; d--) {
+      ctx.fillStyle = `rgba(8,16,28,${0.32})`;
       ctx.font = `900 ${sizes[i]}px "Montserrat Variable", "Montserrat", sans-serif`;
       ctx.textAlign = 'center';
       ctx.fillText(w, d * 1.9, d * 1.9);
@@ -549,7 +550,7 @@ export function drawSpecCard8(ctx, state) {
     { k: 'SPEED', v: 42, unit: ' KM/H', bar: 0.66 },
     { k: 'CLAWS', v: 10, unit: ' CM', bar: 0.55 },
   ];
-  const x = 120, y = H - 470, w = 560;
+  const x = W - 640, y = H - 440, w = 500;
   ctx.save();
   ctx.scale(ctx.canvas.width / W, ctx.canvas.height / H);
   ctx.globalAlpha = a;
@@ -557,7 +558,7 @@ export function drawSpecCard8(ctx, state) {
   const pg = ctx.createLinearGradient(x, y, x, y + 396);
   pg.addColorStop(0, 'rgba(10,20,32,0.88)'); pg.addColorStop(1, 'rgba(8,16,26,0.72)');
   ctx.fillStyle = pg;
-  ctx.beginPath(); ctx.roundRect(x, y, w, 396, 18); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(x, y, w, 372, 16); ctx.fill();
   ctx.strokeStyle = 'rgba(255,212,0,0.35)'; ctx.lineWidth = 2; ctx.stroke();
   // header
   const hk = EASE_EXPO(clamp01((t - t0) / 0.4));
@@ -571,7 +572,7 @@ export function drawSpecCard8(ctx, state) {
     const rt = t0 + 0.22 + i * 0.14;
     const k = EASE_EXPO(clamp01((t - rt) / 0.55));
     if (k <= 0) return;
-    const ry = y + 118 + i * 76;
+    const ry = y + 112 + i * 70;
     ctx.globalAlpha = a * k;
     ctx.font = `700 25px "IBM Plex Mono", monospace`;
     ctx.fillStyle = 'rgba(190,214,235,0.9)';
