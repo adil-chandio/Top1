@@ -3,10 +3,31 @@
 // An episode supplies its own world (metres) and its own named framings; this module
 // only knows how to glide between framings and how to project world points to a frame.
 
+// ---------------------------------------------------------------- easing
+
+export const ease = {
+  linear: (u) => u,
+  /** Smooth at both ends: the default glide. */
+  smooth: (u) => u * u * (3 - 2 * u),
+  /** Slow in, fast out: a move that is already under way when we cut to it. */
+  drift: (u) => u ** 1.55,
+  /** Fast in, long settle: a punch that lands and then holds. */
+  settle: (u) => 1 - (1 - u) ** 3.2,
+  /** Overshoot and come back: a camera with weight on the end of it. */
+  weight: (u) => {
+    const s = 1.28;
+    const v = u - 1;
+    return v * v * ((s + 1) * v + s) + 1;
+  },
+  /** Hold, then commit: tension before a reveal. */
+  hold: (u) => (u < 0.35 ? 0.06 * (u / 0.35) : 0.06 + 0.94 * ((u - 0.35) / 0.65) ** 1.8),
+};
+
 /**
  * Interpolate camera keys. `span` is the world width visible in frame, interpolated
  * geometrically so a zoom reads as a steady glide instead of accelerating into the end.
- * Each key carries its own `t` (seconds into the beat).
+ * Each key carries its own `t` (seconds into the beat) and an optional `ease` name, so a
+ * move can land with weight instead of arriving politely.
  */
 export function lerpKeys(keys, t) {
   if (t <= keys[0].t) return keys[0];
@@ -16,7 +37,7 @@ export function lerpKeys(keys, t) {
     const b = keys[i + 1];
     if (t >= a.t && t <= b.t) {
       let u = (t - a.t) / (b.t - a.t || 1);
-      u = u * u * (3 - 2 * u); // smoothstep, so neither end snaps
+      u = (ease[b.ease] ?? ease.smooth)(Math.min(1, Math.max(0, u)));
       return {
         space: b.space ?? a.space,
         span: Math.exp(Math.log(a.span) + (Math.log(b.span) - Math.log(a.span)) * u),
@@ -33,10 +54,48 @@ export function project(cam, W, H, x, y) {
   return [W / 2 + (x - cam.x) * ppu, H / 2 - (y - cam.y) * ppu];
 }
 
+/**
+ * Apply a camera. Beyond position and zoom a camera may carry `roll` (radians), `shake`
+ * (pixels, already ramped down) and `par` (a parallax factor: 1 is the plane the camera
+ * lives on, 0.5 reads as half as far away, 1.4 as closer than the action).
+ *
+ * Parallax is done by scaling the projection about the frame centre: a layer at 0.5 moves
+ * at half the camera's speed and is half as magnified, which is what depth looks like when
+ * you only have two dimensions to spend.
+ */
 export function applyCamera(ctx, cam, W, H) {
-  const ppu = W / cam.span;
+  const ppu = (W / cam.span) * (cam.par ?? 1);
   ctx.setTransform(ppu, 0, 0, -ppu, W / 2 - cam.x * ppu, H / 2 + cam.y * ppu);
+  // roll and shake are screen-space effects, so they are applied after the world transform
+  if (cam.roll || cam.shake) {
+    resetTransform(ctx);
+    ctx.translate(W / 2 + (cam.shakeX ?? 0), H / 2 + (cam.shakeY ?? 0));
+    ctx.rotate(cam.roll ?? 0);
+    ctx.translate(-W / 2, -H / 2);
+    ctx.transform(ppu, 0, 0, -ppu, W / 2 - cam.x * ppu, H / 2 + cam.y * ppu);
+  }
   return ppu;
+}
+
+/** Depth helper: draw a layer at a parallax factor without leaking the transform. */
+export function layer(ctx, cam, W, H, par, fn) {
+  const before = { ...cam, par: (cam.par ?? 1) * par };
+  applyCamera(ctx, before, W, H);
+  fn(before);
+  applyCamera(ctx, cam, W, H);
+}
+
+/**
+ * Impact shake: a decaying, deterministic wobble. Called with the time since the impact,
+ * it returns a small offset — enough to be felt, never enough to read as a camera error.
+ */
+export function shake(age, { amp = 9, freq = 26, decay = 7 } = {}) {
+  if (age < 0 || age > 1.2) return { x: 0, y: 0 };
+  const e = Math.exp(-decay * age);
+  return {
+    x: Math.sin(age * freq) * amp * e,
+    y: Math.cos(age * freq * 0.83) * amp * 0.7 * e,
+  };
 }
 
 export function resetTransform(ctx) {

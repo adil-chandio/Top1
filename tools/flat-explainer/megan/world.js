@@ -52,4 +52,4 @@ export const FRAMINGS = {
   'fly-out': { space: 'sky', span: 4.7, x: -0.06, y: 1.5 },
 };
 
-export { lerpKeys, project, applyCamera, resetTransform, screen } from '../lib/world.js';
+export { lerpKeys, project, applyCamera, resetTransform, screen, layer, shake, ease } from '../lib/world.js';

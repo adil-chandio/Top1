@@ -25,7 +25,8 @@ import {
   registerFonts, sky, drawVignette, text, chip, measure, rr,
   PALETTE as P, clamp, lerp, easeOutCubic, easeOutQuint, mulberry32,
 } from './lib/style.js';
-import { lerpKeys, applyCamera, resetTransform } from './lib/world.js';
+import { lerpKeys, applyCamera, resetTransform, shake, layer } from './lib/world.js';
+import { renderScore } from './lib/score.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const EPISODE = process.argv[2] || 'cloud';
@@ -37,6 +38,11 @@ const FFMPEG = process.env.FFMPEG || 'ffmpeg';
 const episode = JSON.parse(await readFile(join(EP_DIR, 'episode.json'), 'utf8'));
 const { WORLD, FRAMINGS } = await import(pathToFileURL(join(EP_DIR, 'world.js')).href);
 const { buildScenes } = await import(pathToFileURL(join(EP_DIR, 'scenes.js')).href);
+// An episode may bring its own cue sheet (score.js, default export). Without one the film
+// still renders, with a silent bed, so a picture-only draft is never blocked on sound.
+const scoreSheet = await import(pathToFileURL(join(EP_DIR, 'score.js')).href)
+  .then((m) => m.default ?? null)
+  .catch(() => null);
 const { width: W, height: H, fps } = episode.format;
 // Fonts are shared across the series so every episode is voiced in one typeface.
 registerFonts(join(HERE, 'cloud/assets/fonts/'));
@@ -82,15 +88,34 @@ function cameraTrack(beat, duration) {
     return framing;
   });
   const last = Math.max(duration - 0.35, 1);
+  const eases = beat.eases ?? [];
   return keys.map((f, i) => ({
     ...f,
+    ease: eases[i] ?? FRAMINGS[names[i]]?.ease ?? 'smooth',
     t: keys.length === 1 ? 0 : (i / (keys.length - 1)) * last,
   }));
 }
 
+/**
+ * The camera is never perfectly still. A tiny, slow drift on two incommensurate sines reads
+ * as a camera operator breathing; it is the difference between "a render" and "a shot".
+ */
+function handhold(t, amount = 1) {
+  const x = (Math.sin(t * 0.61) * 0.55 + Math.sin(t * 1.37 + 1.1) * 0.3) * 3.2 * amount;
+  const y = (Math.sin(t * 0.53 + 2.2) * 0.5 + Math.sin(t * 1.13) * 0.28) * 2.4 * amount;
+  return { x, y };
+}
+
 function cameraAt(t) {
   const { beat, index, local, duration } = beatAt(t);
-  const cam = lerpKeys(cameraTrack(beat, duration), local);
+  const cam = { ...lerpKeys(cameraTrack(beat, duration), local) };
+  // an impact on this beat's first frame gets a shake that dies out inside 0.9 s
+  const sh = beat.shake ? shake(local, { amp: beat.shake.amp ?? 10, decay: beat.shake.decay ?? 7 }) : { x: 0, y: 0 };
+  const hh = handhold(t, beat.handhold ?? 1);
+  cam.shakeX = sh.x + hh.x;
+  cam.shakeY = sh.y + hh.y;
+  cam.shake = Math.abs(sh.x) + Math.abs(hh.x);
+  if (beat.roll) cam.roll = beat.roll * Math.sin(local * 0.9) * 0.0016;
   return { cam, beat, index, local, duration };
 }
 
@@ -150,8 +175,9 @@ function drawBadge(ctx, beat) {
   ctx.globalAlpha = 0.6;
   // right-align by measuring: chip() aligns left unless centred, and an unmeasured
   // right-aligned chip runs off the edge of the frame (it did, on episode 2)
-  // bottom-left, above the chapter rail: the badge must never sit on the rail
-  ctx.translate(44, H - 96);
+  // top-left: the bottom of the frame belongs to the chapter rail and, in a closing beat,
+  // to the line itself — a badge there collided with both
+  ctx.translate(44, 58);
   chip(ctx, label, 0, 0, {
     size: 22, font: 'NunitoSemi', fg: 'rgba(201,216,255,0.9)',
     bg: 'rgba(6,12,30,0.6)', border: 'rgba(201,216,255,0.25)', align: 'left',
@@ -176,8 +202,10 @@ function drawRail(ctx, index) {
   ctx.restore();
 }
 
-function drawFrame(ctx, t) {
-  const { cam, beat, index, local, duration } = cameraAt(t);
+function drawFrame(ctx, t, camOverride = null) {
+  const at = cameraAt(t);
+  const cam = camOverride ?? at.cam;
+  const { beat, index, local, duration } = at;
   resetTransform(ctx);
   sky(ctx, W, H, t, mulberry32(episode.format.stars ?? 11), episode.sky);
   applyCamera(ctx, cam, W, H);
@@ -222,9 +250,37 @@ async function renderFilm(outFile) {
   const closed = once(child, 'close');
   child.stdin.on('error', () => {});
   const frames = Math.round(total * fps);
+  // 180-degree shutter: a frame is the mean of N sub-frames across half a frame interval.
+  // Only the camera moves between sub-frames, so the blur lands on camera motion — pans and
+  // zooms — and leaves the flat art crisp. This is the single biggest "cinema" cue available
+  // without a 3D pipeline.
+  const samples = Number(process.env.FLAT_MBLUR ?? episode.format.mblur ?? 1);
+  const shutter = 0.5;
+  const acc = createCanvas(W, H);
+  const accCtx = acc.getContext('2d');
   const t0 = Date.now();
   for (let f = 0; f < frames; f += 1) {
-    drawFrame(ctx, f / fps);
+    if (samples > 1) {
+      accCtx.clearRect(0, 0, W, H);
+      accCtx.globalAlpha = 1 / samples;
+      for (let k = 0; k < samples; k += 1) {
+        const sub = f / fps + ((k / (samples - 1 || 1)) - 0.5) * shutter / fps;
+        drawFrame(ctx, Math.max(0, Math.min(total - 1e-4, sub)));
+        accCtx.drawImage(canvas, 0, 0);
+      }
+      accCtx.globalAlpha = 1;
+      // drawFrame can leave a world transform on the context; compositing inside it would
+      // smear the accumulated frame (it did — corner ghosts on the first pass)
+      resetTransform(ctx);
+      // reset alpha too: clearRect respects globalAlpha on this build, so at 1/3 alpha the
+      // clear only removed a third of the previous frame and left corner ghosts behind
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(acc, 0, 0);
+    } else {
+      drawFrame(ctx, f / fps);
+    }
     const { data } = ctx.getImageData(0, 0, W, H);
     const ok = child.stdin.write(Buffer.from(data.buffer, data.byteOffset, data.byteLength));
     if (!ok) await once(child.stdin, 'drain');
@@ -235,24 +291,80 @@ async function renderFilm(outFile) {
   child.stdin.end();
   const [code] = await closed;
   if (code !== 0) throw new Error(`ffmpeg exited ${code}`);
-  await muxSilenceBed(video, outFile);
+  await buildAudio(video, outFile);
   await rm(video, { force: true });
   console.log(`  wrote ${outFile} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 }
 
-async function muxSilenceBed(video, outFile) {
-  const args = [
+/**
+ * Mix the score to a master WAV, then two-pass loudness-normalise it to -14 LUFS / -1.5 dBTP
+ * and mux it under the picture. Two-pass because a one-pass loudnorm drifts on a 40 s cut,
+ * and because a film that lands at -11 LUFS reads as "cheap loud" next to anything else on
+ * the platform, while -21 reads as "broken quiet".
+ */
+async function buildAudio(video, outFile) {
+  if (!scoreSheet) {
+    const args = [
+      '-hide_banner', '-loglevel', 'error', '-y', '-i', video,
+      '-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=48000',
+      '-shortest', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '96k',
+      '-map', '0:v:0', '-map', '1:a:0', '-movflags', '+faststart', outFile,
+    ];
+    const child = spawn(FFMPEG, args, { stdio: ['ignore', 'inherit', 'inherit'] });
+    const [code] = await once(child, 'close');
+    if (code !== 0) throw new Error(`ffmpeg mux exited ${code}`);
+    console.log('  audio: no score.js for this episode — silent bed');
+    return;
+  }
+  const scoreWav = join(OUT, `${slug}-score.wav`);
+  const preWav = join(tmpdir(), `flat-pre-${Date.now()}.wav`);
+  const masterWav = join(OUT, `${slug}-master.wav`);
+  const stats = renderScore(scoreSheet, scoreWav);
+  console.log(`  score: ${scoreSheet.events.length} cues, ${stats.events} fired, ${stats.seconds.toFixed(1)} s`);
+
+  const run = (args) => new Promise((resolve, reject) => {
+    const child = spawn(FFMPEG, args, { stdio: ['ignore', 'pipe', 'pipe'] });
+    let err = '';
+    child.stdout.on('data', (d) => { err += d; });
+    child.stderr.on('data', (d) => { err += d; });
+    child.on('close', (code) => (code === 0 ? resolve(err) : reject(new Error(`ffmpeg exited ${code}\n${err.slice(-800)}`))));
+  });
+
+  // a rumble filter and a limiter first, so the measurement pass sees the real programme
+  await run([
+    '-hide_banner', '-loglevel', 'error', '-y', '-i', scoreWav,
+    // tilt the mix for speakers, not headphones: the beds are sub-heavy by nature, so the
+    // low shelf comes down and presence goes up. Limiting happens in two places — cheap here,
+    // fine after the loudness gain — because the two-pass loudnorm is linear and will
+    // happily overshoot true peak on a transient.
+    '-af', 'highpass=f=45,bass=g=-5.5:f=130:w=0.65,treble=g=3.5:f=2600:w=0.7,alimiter=limit=0.74:attack=8:release=90:level=false,aresample=48000',
+    '-c:a', 'pcm_s24le', preWav,
+  ]);
+
+  // pass 1: measure
+  const measured = await run([
+    '-hide_banner', '-i', preWav,
+    '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json',
+    '-f', 'null', '-',
+  ]);
+  const j = JSON.parse(measured.slice(measured.lastIndexOf('{')));
+  // pass 2: apply, then mux
+  const ln = `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset}:linear=true`;
+  await run([
+    '-hide_banner', '-loglevel', 'error', '-y', '-i', preWav,
+    '-af', `${ln},aformat=sample_fmts=s32:channel_layouts=stereo,aresample=48000,alimiter=limit=0.85:attack=3:release=40:level=false`,
+    '-c:a', 'pcm_s24le', masterWav,
+  ]);
+  await run([
     '-hide_banner', '-loglevel', 'error', '-y',
-    '-i', video,
-    '-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=48000',
-    '-shortest', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '96k',
-    '-map', '0:v:0', '-map', '1:a:0',
+    '-i', video, '-i', masterWav,
+    '-map', '0:v:0', '-map', '1:a:0', '-shortest',
+    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2',
     '-movflags', '+faststart',
     outFile,
-  ];
-  const child = spawn(FFMPEG, args, { stdio: ['ignore', 'inherit', 'inherit'] });
-  const [code] = await once(child, 'close');
-  if (code !== 0) throw new Error(`ffmpeg mux exited ${code}`);
+  ]);
+  await rm(preWav, { force: true });
+  console.log(`  audio: peak ${stats.peak.toFixed(1)} dBFS before normalise → -14 LUFS master`);
 }
 
 async function contactSheet(path) {

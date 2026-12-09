@@ -19,3 +19,7 @@ __pycache__/
 
 # Consented voice samples never enter git
 /voice/
+
+# flat-explainer render stems (regenerate with render.mjs; 11 MB each)
+tools/flat-explainer/*/film/*-score.wav
+tools/flat-explainer/*/film/*-master.wav

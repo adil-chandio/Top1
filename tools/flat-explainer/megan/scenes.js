@@ -2,7 +2,7 @@ import {
   PALETTE as P, rr, circle, mulberry32, clamp, lerp,
   easeOutCubic, easeOutBack, easeOutQuint, smoothstep, withGlow, text, chip, measure,
 } from '../lib/style.js';
-import { WORLD, project, applyCamera, resetTransform } from './world.js';
+import { WORLD, project, applyCamera, resetTransform, layer } from './world.js';
 
 // ---------------------------------------------------------------- helpers
 
@@ -219,7 +219,8 @@ function bigTrees(ctx, t) {
 }
 
 /** Standing water: dark, with a moon path and slow rings. */
-function water(ctx, t, cam, W, H) {
+function water(ctx, t, cam, W, H, opts = {}) {
+  const reflect = opts.reflect !== false;
   const [, wy] = project(cam, W, H, 0, WORLD.water);
   resetTransform(ctx);
   ctx.save();
@@ -254,7 +255,7 @@ function water(ctx, t, cam, W, H) {
     ...WORLD.stems.map((st) => ({ x: st.x, w: st.r * 5.5, h: st.h * 0.6 })),
     ...WORLD.trees.map((tr) => ({ x: tr.x, w: tr.r * 6.0, h: tr.h * 0.55 })),
   ];
-  for (const c of columns) {
+  for (const c of (reflect ? columns : [])) {
     const [sx] = project(cam, W, H, c.x, WORLD.water);
     const rw = Math.max(10, c.w * ppu);
     const rh = Math.min((H - wy) * 0.95, c.h * ppu * 0.6);
@@ -556,8 +557,8 @@ function compoundEye(ctx, x, y, r, t, opts = {}) {
       const cx = x + Math.cos(a) * rr2;
       const cy = y + Math.sin(a) * rr2 * 0.96;
       const size = r * 0.115 * (1 - ring * 0.045);
-      const lit = 0.18 + 0.5 * clamp(1 - Math.hypot(Math.cos(a) * rr2 / r + 0.45, Math.sin(a) * rr2 / r + 0.4));
-      ctx.globalAlpha = alpha * lit * rise;
+      const lit = 0.3 + 0.5 * clamp(1 - Math.hypot(Math.cos(a) * rr2 / r + 0.45, Math.sin(a) * rr2 / r + 0.4));
+      ctx.globalAlpha = alpha * lit * (0.35 + 0.65 * rise);
       ctx.fillStyle = '#0b2f2c';
       ctx.beginPath();
       for (let k = 0; k < 6; k += 1) {
@@ -570,7 +571,7 @@ function compoundEye(ctx, x, y, r, t, opts = {}) {
       ctx.fill();
       // a specular pip so the eye looks wet
       if (n % 3 === 0) {
-        ctx.globalAlpha = alpha * lit * 0.9 * rise;
+        ctx.globalAlpha = alpha * lit * 0.9 * (0.35 + 0.65 * rise);
         ctx.fillStyle = 'rgba(206,255,240,0.8)';
         dot(ctx, cx - size * 0.18, cy - size * 0.2, size * 0.28);
       }
@@ -578,7 +579,7 @@ function compoundEye(ctx, x, y, r, t, opts = {}) {
     }
   }
   // the central facet, brightest
-  ctx.globalAlpha = alpha * 0.9 * rise;
+  ctx.globalAlpha = alpha * 0.9 * (0.4 + 0.6 * rise);
   ctx.fillStyle = 'rgba(226,255,246,0.75)';
   dot(ctx, x, y, r * 0.1);
   ctx.restore();
@@ -747,20 +748,16 @@ export function buildScenes() {
   scenes.hook = {
     draw(ctx, { t, cam, local, W, H }) {
       const intro = easeOutCubic(clamp(local / 1.1));
+      // parallax: the near bank moves faster than the swamp, so the frame has depth
       moon(ctx, t, W, H, intro);
-      treeWall(ctx, t, 0.9 * intro, 21, 20);
+      layer(ctx, cam, W, H, 0.82, () => treeWall(ctx, t, 0.34 * intro, 21, 16));
       bigTrees(ctx, t);
       canopyHaze(ctx, t, cam, W, H, 0.85 * intro);
       water(ctx, t, cam, W, H);
       stems(ctx, t);
       mist(ctx, t, W, H, 0.9);
-      // something crosses the far water: seen, not measured
+      // the animal crosses high, above the type, silhouetted on the moon path
       const cross = easeOutCubic(clamp((local - 0.5) / 5.0));
-      screen(ctx, cam, W, H, (w, h) => {
-        ctx.globalAlpha = clamp((local - 0.9) / 0.8) * 0.95;
-        glow(ctx, w * 0.5, h * 0.62, 260, 'rgba(79,214,189,0.10)');
-        ctx.globalAlpha = 1;
-      });
       fly(ctx, t, {
         x: lerp(-8.5, 2.4, cross),
         y: lerp(9.4, 8.3, cross) + Math.sin(t * 0.8) * 0.1,
@@ -768,7 +765,7 @@ export function buildScenes() {
         tilt: -0.04 + Math.sin(t * 0.7) * 0.03,
         span: WORLD.fly.wingspan * 2.1,
       });
-      bank(ctx, t, W, H, 0.95, 9);
+      screen(ctx, cam, W, H, (w, h) => bank(ctx, t, W, H, 0.95, 9));
       return { title: { text: 'Why were', sub: 'insects huge?', outAt: 4.6, y: 0.62 } };
     },
   };

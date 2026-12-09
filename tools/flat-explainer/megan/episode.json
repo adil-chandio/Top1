@@ -6,7 +6,9 @@
     "height": 1080,
     "fps": 24,
     "aspect": "16:9",
-    "stars": 7
+    "stars": 7,
+    "mblur": 3,
+    "shutter": 0.5
   },
   "language": "english",
   "targetSeconds": 40,
@@ -100,28 +102,40 @@
       "sources": [
         "wiki",
         "guinness"
-      ]
+      ],
+      "eases": [
+        "settle",
+        "drift"
+      ],
+      "shake": {
+        "amp": 9,
+        "decay": 6.5
+      }
     },
     {
       "id": "eye",
       "duration": 6.0,
       "camera": [
-        "fly-in",
-        "fly-out"
+        "forest-wide",
+        "fly-in"
       ],
       "caption": "the largest insect that ever lived",
       "narration": "Meganeura monyi. Its eyes were enlarged, built to catch the smallest movement.",
       "scene": "eye",
       "sources": [
         "wiki"
+      ],
+      "eases": [
+        "weight",
+        "settle"
       ]
     },
     {
       "id": "breath",
       "duration": 6.5,
       "camera": [
-        "sky-high",
-        "sky-out"
+        "diagram-in",
+        "diagram-out"
       ],
       "caption": "the old answer: 35% oxygen",
       "narration": "For a century the answer was oxygen. Insects breathe through tubes, so richer air meant bigger bodies.",
@@ -129,28 +143,37 @@
       "sources": [
         "wiki",
         "ucmp"
+      ],
+      "eases": [
+        "settle",
+        "drift"
       ]
     },
     {
       "id": "refute",
       "duration": 8.0,
       "camera": [
-        "diagram-in",
-        "diagram-out"
+        "diagram-out",
+        "diagram-in"
       ],
       "caption": "1,320 microscope images  ·  44 species",
       "narration": "Then in 2026, researchers measured those tubes inside flight muscle across forty-four species. About one per cent of the tissue, and barely changing with size.",
       "scene": "refute",
       "sources": [
         "nature2026"
-      ]
+      ],
+      "eases": [
+        "weight",
+        "settle"
+      ],
+      "handhold": 0.6
     },
     {
       "id": "rewrite",
       "duration": 8.0,
       "camera": [
-        "fly-in",
-        "fly-out"
+        "fly-out",
+        "fly-in"
       ],
       "caption": "no birds  ·  no bats",
       "narration": "So oxygen was never the ceiling. What was missing was hunters. No birds, no bats, nothing built to catch a fly that size.",
@@ -159,7 +182,15 @@
         "bbc",
         "nature2026",
         "ucmp"
-      ]
+      ],
+      "eases": [
+        "settle",
+        "weight"
+      ],
+      "shake": {
+        "amp": 7,
+        "decay": 8
+      }
     },
     {
       "id": "hold",
@@ -173,6 +204,10 @@
       "scene": "hold",
       "sources": [
         "bbc"
+      ],
+      "eases": [
+        "settle",
+        "drift"
       ]
     }
   ],

@@ -5,10 +5,15 @@ question, a handful of beats, one continuous camera, a small palette per episode
 outlines anywhere. They share the type, the primitives and the frame loop; they do not
 share a palette, because the second one happens at night, 300 million years ago.
 
-**Status: finished films, picture + silent audio bed. No narration track is included** —
+**Status: finished films with composed sound design. No narration track is included** —
 the scripts are in each spec and were deliberately not synthesised. Every on-screen number
 carries a source (see each `episode.json` → `sources`), and every beat that is a diagram
 rather than a measurement is badged as illustrative.
+
+Episode 2 carries a full synthesis score: a harmonic bed that moves with the story, one
+sound on every picture event and every cut, signed off at −14 LUFS integrated with true
+peak under −1 dBTP. The silent bed is gone, and a test now fails if a scored episode ships
+without one.
 
 | Episode | Film | Length |
 | --- | --- | --- |
@@ -22,8 +27,11 @@ rather than a measurement is badged as illustrative.
 | `<episode>/scenes.js` | The scenes, all drawn from the shared style layer |
 | `<episode>/film/` | Deliverables: mp4, poster, contact sheet |
 | `lib/style.js` | Palette, primitives, easing, sky, vignette, type |
-| `lib/world.js` | Camera maths shared by every episode (`lerpKeys`, `applyCamera`, `screen`) |
-| `../render.mjs` | Frame loop → x264, poster, contact sheet, silent audio bed |
+| `lib/world.js` | Camera maths shared by every episode (`lerpKeys`, `applyCamera`, `screen`, `layer`, `shake`) |
+| `<episode>/score.js` | The cue sheet: harmony beds + one event per picture event (`lib/score.js` renders it) |
+| `lib/audio.js` | Synthesis: oscillators, noise, reverb, master bus, 24-bit WAV writer, analysis |
+| `lib/score.js` | Renders a cue sheet to a WAV, with total gain trim and peak protection |
+| `../render.mjs` | Frame loop → x264, poster, contact sheet, per-beat camera, motion blur, score → mux |
 
 Adding an episode is a folder: `episode.json` + `world.js` + `scenes.js`. The harness takes
 the folder name as its argument, the tests discover it from disk, and it inherits every
@@ -100,6 +108,29 @@ ffmpeg -i cloud-weigh-16x9.mp4 -i narration.wav \
   -c:v copy -c:a aac -b:a 160k -movflags +faststart out.mp4
 ```
 
+## Sound design
+
+The score is data, next to the spec. `megan/score.js` declares a harmonic bed per beat (the
+story sits in D minor: a suspended fourth for the old answer, a minor sixth for the
+refutation, an open fifth under the hold) and 82 events, each pinned to the second its
+picture event happens. `lib/score.js` renders it, and `render.mjs` masters it:
+
+```
+score.wav → highpass 45 Hz → low shelf −5.5 dB → presence +3.5 dB @ 2.6 kHz
+          → limiter 0.74 → two-pass loudnorm (I=−14, TP=−1.5, linear) → limiter 0.85
+          → AAC 192k, 48 kHz stereo, muxed under the picture
+```
+
+Two rules keep it honest, and both are tested:
+
+- **The score is exactly as long as the film.** A cue outside the runtime fails the build.
+- **Every cut lands on a sound.** Each beat's first frame must have a cue within 120 ms —
+  a cut with no sound is the most conspicuous flaw a mix can have.
+
+Measured on the delivered file: −14.94 LUFS integrated, −0.64 dBTP, 7.3 LU range, crest
+13.5 dB, and an octave balance that reads on a phone speaker (31 Hz to 8 kHz within 12 dB)
+instead of the sub-only mud the first master had.
+
 ## What the engine guarantees (and the bugs that forced it)
 
 `test/flat-explainer.test.js` locks these in. Each one is a failure that actually happened
@@ -120,6 +151,14 @@ while making this film, and each is invisible until you decode the MP4:
    rect had its top clipped by rasteriser limits, so the water cube, person and tub are
    projected first and drawn in screen pixels.
 6. **Numbers need sources.** A test fails if a beat quotes a figure without citing one.
+7. **Sound is part of the picture contract.** A scored episode's sheet must cover the film
+   exactly, every cue must be inside the runtime, every beat must start on a sound, and the
+   rendered mix must land in −24…−8 dBFS RMS without clipping. The first cut of episode 2
+   shipped silent and every picture test passed, which is why this is now a test.
+8. **Screen-space furniture stays out of world transforms.** The chapter rail and the
+   corner badge are drawn after `resetTransform()`; drawing them inside a camera transform
+   smeared a ghost block into the corner of the frame. A same-frame parallax layer uses
+   `layer()`, which restores the transform itself.
 
 ## Honesty boundary
 

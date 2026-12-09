@@ -244,3 +244,96 @@ function lerpFraming(keys, t) {
   }
   return keys[keys.length - 1];
 }
+
+// ---------------------------------------------------------------- sound design
+
+// A film can pass every picture test and still ship silent — that is exactly what happened
+// to the first cut. These tests make a score part of the contract: an episode with a
+// score.js must cover its own runtime, and every beat must land on a sound.
+import { writeFileSync, readFileSync, mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { renderScore } from '../tools/flat-explainer/lib/score.js';
+import { writeWav } from '../tools/flat-explainer/lib/audio.js';
+
+const scored = [];
+for (const ep of episodes) {
+  const url = new URL(`${ep.slug}/score.js`, ROOT);
+  if (!(await exists(url))) continue;
+  const mod = await import(pathToFileURL(url.pathname).href);
+  assert.ok(mod.default, `${ep.slug}/score.js must default-export a cue sheet`);
+  scored.push({ ...ep, sheet: mod.default });
+}
+
+test('the shipped episodes that have sound are discoverable', () => {
+  assert.ok(scored.some((e) => e.slug === 'megan'), 'episode 2 must ship a score');
+});
+
+for (const { slug, beats, sheet } of scored) {
+  const total = beats.reduce((sum, b) => sum + b.duration, 0);
+
+  test(`[${slug}] the score covers the whole film and nothing beyond it`, () => {
+    assert.ok(Math.abs(sheet.duration - total) < 0.05,
+      `score is ${sheet.duration}s, film is ${total.toFixed(2)}s`);
+    for (const ev of sheet.events) {
+      assert.ok(ev.at >= 0 && ev.at <= total, `cue "${ev.kind}" at ${ev.at}s is outside the film`);
+    }
+    for (const bed of sheet.harmony) {
+      assert.ok(bed.at >= 0 && bed.at + bed.dur <= total + 0.6,
+        `harmony "${bed.note}" overruns the film`);
+    }
+  });
+
+  test(`[${slug}] every beat starts on a sound`, () => {
+    // the first frame of a beat is a cut; a cut with no sound is the loudest thing in a film
+    let start = 0;
+    for (const beat of beats) {
+      const near = sheet.events.some((ev) => Math.abs(ev.at - start) <= 0.12);
+      assert.ok(near, `beat "${beat.id}" at ${start.toFixed(2)}s has no cue within 0.12s`);
+      start += beat.duration;
+    }
+  });
+
+  test(`[${slug}] the cue sheet is well formed`, () => {
+    const kinds = new Set(['boom', 'tick', 'pluck', 'whoosh', 'riser', 'shimmer', 'air', 'buzz',
+      'bell', 'swellpad', 'heartbeat', 'drone']);
+    for (const ev of sheet.events) {
+      assert.ok(kinds.has(ev.kind), `unknown instrument "${ev.kind}"`);
+      assert.ok((ev.gain ?? 1) > 0 && (ev.gain ?? 1) <= 1.5, `cue "${ev.kind}" gain out of range`);
+    }
+  });
+
+  test(`[${slug}] the score renders, is not silent, and does not clip`, () => {
+    const dir = mkdtempSync(join(tmpdir(), 'flat-score-'));
+    const stats = renderScore(sheet, join(dir, 'score.wav'));
+    assert.ok(stats.rms > -24 && stats.rms < -8, `mix is ${stats.rms.toFixed(1)} dBFS RMS, expected -24..-8`);
+    assert.ok(stats.peak <= -0.2, `mix peaks at ${stats.peak.toFixed(2)} dBFS — too hot to encode`);
+    assert.ok(stats.events === sheet.events.length, 'not every cue fired');
+  });
+}
+
+test('the WAV writer keeps samples signed', () => {
+  // a half-scale sine must land at -6 dBFS, not shifted a half-scale up (it was, and the
+  // film shipped as a clipped square wave that measured "loud")
+  const SR = 48000;
+  const n = SR;
+  const L = new Float32Array(n);
+  const R = new Float32Array(n);
+  for (let i = 0; i < n; i += 1) L[i] = R[i] = 0.5 * Math.sin((2 * Math.PI * 220 * i) / SR);
+  const dir = mkdtempSync(join(tmpdir(), 'flat-wav-'));
+  const path = join(dir, 'tone.wav');
+  writeWav(path, L, R);
+  const buf = readFileSync(path);
+  let peak = 0;
+  let sum = 0;
+  for (let o = 44; o < buf.length; o += 3) {
+    let v = buf[o] | (buf[o + 1] << 8) | (buf[o + 2] << 16);
+    if (v & 0x800000) v -= 0x1000000;
+    const s = v / 8388607;
+    peak = Math.max(peak, Math.abs(s));
+    sum += s;
+  }
+  assert.ok(Math.abs(peak - 0.5) < 0.01, `peak ${peak.toFixed(3)}, expected 0.5`);
+  const samples = (buf.length - 44) / 3;
+  assert.ok(Math.abs(sum / samples) < 0.002, 'the file carries a DC offset');
+});
