@@ -1,9 +1,15 @@
 #!/usr/bin/env node
-// Flat-explainer render harness.
+// Flat-explainer render harness. One harness, many episodes.
 //
-//   node tools/flat-explainer/render.mjs                # film + poster + contact sheet
-//   FLAT_STILLS=1 node tools/flat-explainer/render.mjs  # stills only, no ffmpeg
-//   FLAT_OUT=/tmp/flat node tools/flat-explainer/render.mjs
+//   node tools/flat-explainer/render.mjs                     # default episode: cloud
+//   node tools/flat-explainer/render.mjs meganeura          # another episode
+//   FLAT_STILLS=1 node tools/flat-explainer/render.mjs meganeura   # stills only, no ffmpeg
+//   FLAT_OUT=/tmp/flat node tools/flat-explainer/render.mjs meganeura
+//
+// An episode is a directory under tools/flat-explainer/ with:
+//   episode.json   the spec (format, palette, beats with duration + camera names, sources)
+//   world.js       exports { WORLD, FRAMINGS } for that episode
+//   scenes.js      exports buildScenes()
 //
 // Rendering is deterministic: every frame is a pure function of (episode, time), so
 // any single frame can be re-rendered and will match the film byte for byte.
@@ -13,25 +19,29 @@ import { spawn } from 'node:child_process';
 import { mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { once } from 'node:events';
 import {
   registerFonts, sky, drawVignette, text, chip, measure, rr,
   PALETTE as P, clamp, lerp, easeOutCubic, easeOutQuint, mulberry32,
 } from './lib/style.js';
-import { FRAMINGS, lerpKeys, applyCamera, resetTransform } from './cloud/world.js';
-import { buildScenes } from './cloud/scenes.js';
+import { lerpKeys, applyCamera, resetTransform } from './lib/world.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const FILM_DIR = join(HERE, 'cloud/film');
-const OUT = resolve(process.env.FLAT_OUT ?? FILM_DIR);
+const EPISODE = process.argv[2] || 'cloud';
+const EP_DIR = join(HERE, EPISODE);
+const OUT = resolve(process.env.FLAT_OUT ?? join(EP_DIR, 'film'));
 const STILLS_ONLY = process.env.FLAT_STILLS === '1';
 const FFMPEG = process.env.FFMPEG || 'ffmpeg';
 
-const episode = JSON.parse(await readFile(join(HERE, 'cloud/episode.json'), 'utf8'));
+const episode = JSON.parse(await readFile(join(EP_DIR, 'episode.json'), 'utf8'));
+const { WORLD, FRAMINGS } = await import(pathToFileURL(join(EP_DIR, 'world.js')).href);
+const { buildScenes } = await import(pathToFileURL(join(EP_DIR, 'scenes.js')).href);
 const { width: W, height: H, fps } = episode.format;
+// Fonts are shared across the series so every episode is voiced in one typeface.
+registerFonts(join(HERE, 'cloud/assets/fonts/'));
 const scenes = buildScenes();
-registerFonts();
+const slug = episode.id ?? EPISODE;
 
 // ---------------------------------------------------------------- timing
 
@@ -87,37 +97,37 @@ function cameraAt(t) {
 // ---------------------------------------------------------------- overlay
 
 /**
- * The opening question. Kept low in the frame so the sky and the cloud own the top
- * two thirds; the reference's own rule is that the hook is an image first.
+ * The opening question. Kept low in the frame so the subject owns the top two thirds;
+ * the reference's own rule is that the hook is an image first.
  */
 function drawTitle(ctx, t, spec) {
   if (!spec) return;
   const k = clamp((t - 0.35) / 1.0);
   if (k <= 0) return;
   const e = easeOutQuint(k);
-  const out = clamp((t - 5.4) / 0.9); // gets out of the way before the grid beat
+  const out = clamp((t - (spec.outAt ?? 4.6)) / 0.9); // gets out of the way before the next beat
   ctx.save();
   ctx.globalAlpha = clamp(k * 1.2) * (1 - out);
-  ctx.translate(W * 0.5, H * 0.60 - (1 - e) * 34 - out * 26);
+  ctx.translate(W * 0.5, H * (spec.y ?? 0.60) - (1 - e) * 34 - out * 26);
   text(ctx, spec.text, 0, 0, {
-    size: 92, font: 'NunitoBlack', color: P.white, glow: 30,
+    size: spec.size ?? 92, font: 'NunitoBlack', color: P.white, glow: 30,
     glowColor: 'rgba(127,233,255,0.5)',
   });
-  text(ctx, spec.sub, 0, 92, {
-    size: 60, font: 'NunitoSemi', color: P.cyan,
+  text(ctx, spec.sub, 0, spec.size ? spec.size * 0.78 : 92, {
+    size: spec.subSize ?? 60, font: 'NunitoSemi', color: P.cyan,
   });
-  const w = measure(ctx, spec.sub, 60, 'NunitoSemi');
+  const w = measure(ctx, spec.sub, spec.subSize ?? 60, 'NunitoSemi');
   ctx.strokeStyle = P.sun;
   ctx.lineWidth = 6;
   ctx.lineCap = 'round';
   ctx.beginPath();
-  ctx.moveTo(-w / 2, 142);
-  ctx.lineTo(lerp(-w / 2, w / 2, e), 142);
+  ctx.moveTo(-w / 2, spec.size ? spec.size * 1.2 : 142);
+  ctx.lineTo(lerp(-w / 2, w / 2, e), spec.size ? spec.size * 1.2 : 142);
   ctx.stroke();
   ctx.restore();
 }
 
-/** Caption: one line, small, high in the safe area, never over the horizon. */
+/** Caption: one line, small, high in the safe area, never over the subject. */
 function drawCaption(ctx, t, beat, local, duration) {
   if (!beat.caption) return;
   const k = clamp(local / 0.5) * clamp((duration - local) / 0.5);
@@ -138,10 +148,13 @@ function drawBadge(ctx, beat) {
   const label = episode.claimRules.badge;
   ctx.save();
   ctx.globalAlpha = 0.6;
-  ctx.translate(W - 44, H - 40);
+  // right-align by measuring: chip() aligns left unless centred, and an unmeasured
+  // right-aligned chip runs off the edge of the frame (it did, on episode 2)
+  // bottom-left, above the chapter rail: the badge must never sit on the rail
+  ctx.translate(44, H - 96);
   chip(ctx, label, 0, 0, {
-    size: 24, font: 'NunitoSemi', fg: 'rgba(201,216,255,0.95)',
-    bg: 'rgba(6,12,30,0.6)', border: 'rgba(201,216,255,0.25)', align: 'right',
+    size: 22, font: 'NunitoSemi', fg: 'rgba(201,216,255,0.9)',
+    bg: 'rgba(6,12,30,0.6)', border: 'rgba(201,216,255,0.25)', align: 'left',
   });
   ctx.restore();
 }
@@ -166,15 +179,15 @@ function drawRail(ctx, index) {
 function drawFrame(ctx, t) {
   const { cam, beat, index, local, duration } = cameraAt(t);
   resetTransform(ctx);
-  sky(ctx, W, H, t, mulberry32(11));
+  sky(ctx, W, H, t, mulberry32(episode.format.stars ?? 11), episode.sky);
   applyCamera(ctx, cam, W, H);
   const out = scenes[beat.scene]?.draw(ctx, {
-    t, cam, local, duration, W, H, T: total, beat, index,
+    t, cam, local, duration, W, H, T: total, beat, index, WORLD,
   }) ?? {};
   resetTransform(ctx);
   drawVignette(ctx, W, H, 0.5);
   drawCaption(ctx, t, beat, local, duration);
-  if (beat.scene === 'hook') drawTitle(ctx, local, out.title);
+  if (out.title) drawTitle(ctx, local, out.title);
   drawBadge(ctx, beat);
   drawRail(ctx, index);
 }
@@ -188,11 +201,10 @@ async function still(path, t) {
   return path;
 }
 
-function ffmpegArgs(outFile, extra = []) {
+function ffmpegArgs(outFile) {
   return [
     '-hide_banner', '-loglevel', 'error', '-y',
     '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(fps), '-i', 'pipe:0',
-    ...extra,
     '-vf', 'scale=in_range=full:in_color_matrix=bt601:out_range=tv:out_color_matrix=bt709,format=yuv420p',
     '-c:v', 'libx264', '-profile:v', 'high', '-level:v', '4.2', '-crf', '19',
     '-preset', 'medium', '-tune', 'animation', '-threads', '0', '-g', String(fps * 2),
@@ -203,7 +215,6 @@ function ffmpegArgs(outFile, extra = []) {
 }
 
 async function renderFilm(outFile) {
-  // picture-only master; add the silent bed in a second pass so this file stays reusable
   const video = join(tmpdir(), `flat-${Date.now()}.mp4`);
   const canvas = createCanvas(W, H);
   const ctx = canvas.getContext('2d');
@@ -218,14 +229,12 @@ async function renderFilm(outFile) {
     const ok = child.stdin.write(Buffer.from(data.buffer, data.byteOffset, data.byteLength));
     if (!ok) await once(child.stdin, 'drain');
     if (f % 120 === 0) {
-      const pct = Math.round((f / frames) * 100);
-      process.stdout.write(`  frame ${f}/${frames} ${pct}%\n`);
+      process.stdout.write(`  frame ${f}/${frames} ${Math.round((f / frames) * 100)}%\n`);
     }
   }
   child.stdin.end();
   const [code] = await closed;
   if (code !== 0) throw new Error(`ffmpeg exited ${code}`);
-  // silent 48 kHz stereo bed at -91 dBFS: honest placeholders, never audible
   await muxSilenceBed(video, outFile);
   await rm(video, { force: true });
   console.log(`  wrote ${outFile} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
@@ -248,7 +257,7 @@ async function muxSilenceBed(video, outFile) {
 
 async function contactSheet(path) {
   const cols = 3;
-  const rows = 3;
+  const rows = Math.ceil(Math.min(beats.length, 9) / cols);
   const tw = 620;
   const th = Math.round((tw * H) / W);
   const pad = 22;
@@ -256,7 +265,7 @@ async function contactSheet(path) {
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#070d1f';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  const times = beats.slice(0, 9).map((b) => b.start + 3.0);
+  const times = beats.slice(0, 9).map((b) => b.start + Math.min(3.0, b.duration * 0.55));
   for (const [i, t] of times.entries()) {
     const c = createCanvas(W, H);
     drawFrame(c.getContext('2d'), Math.min(t, total - 0.2));
@@ -267,7 +276,7 @@ async function contactSheet(path) {
     ctx.lineWidth = 2;
     ctx.strokeRect(x, y, tw, th);
   }
-  text(ctx, 'How Much Does a Cloud Weigh?  ·  beat sheet  ·  one still per beat', 30, 40, {
+  text(ctx, `${episode.title}  ·  beat sheet  ·  one still per beat`, 30, 40, {
     size: 30, font: 'NunitoHeavy', color: '#c9d8ff', align: 'left',
   });
   await writeFile(path, await canvas.encode('png'));
@@ -276,15 +285,22 @@ async function contactSheet(path) {
 await mkdir(OUT, { recursive: true });
 
 if (STILLS_ONLY) {
+  // FLAT_STILL_AT=12.5,14,16 renders extra frames, so a buildup can be proofed at 1:1
+  for (const at of (process.env.FLAT_STILL_AT || '').split(',').filter(Boolean)) {
+    const p = await still(join(OUT, `at-${Number(at).toFixed(2)}.png`), Number(at));
+    console.log(`  ${p}`);
+  }
   for (const [i, b] of beats.entries()) {
-    const p = await still(join(OUT, `beat-${String(i).padStart(2, '0')}-${b.id}.png`), Math.min(b.start + 3.0, total - 0.2));
+    const at = Math.min(b.start + Math.min(3.0, b.duration * 0.55), total - 0.2);
+    const p = await still(join(OUT, `beat-${String(i).padStart(2, '0')}-${b.id}.png`), at);
     console.log(`  ${p}`);
   }
   process.exit(0);
 }
 
-console.log(`rendering ${episode.title} — ${total.toFixed(1)}s @ ${fps}fps ${W}x${H}`);
-await renderFilm(join(OUT, 'cloud-weigh-16x9.mp4'));
-await still(join(OUT, 'cloud-weigh-poster.png'), 2.9);
-await contactSheet(join(OUT, 'cloud-weigh-contact-sheet.png'));
+console.log(`rendering ${episode.title} (${EPISODE}) — ${total.toFixed(1)}s @ ${fps}fps ${W}x${H}`);
+const film = episode.delivery?.mp4 ? join(OUT, episode.delivery.mp4.split('/').pop()) : join(OUT, `${slug}-film.mp4`);
+await renderFilm(film);
+await still(join(OUT, `${slug}-poster.png`), Number(episode.delivery?.posterAt ?? 2.9));
+await contactSheet(join(OUT, `${slug}-contact-sheet.png`));
 console.log('done');

@@ -1,56 +1,48 @@
-// Flat explainer — spec and engine invariants.
+// Flat explainer — spec and engine invariants, applied to every episode on disk.
 //
-// These are the checks that would have caught the failures met while building the film:
+// These are the checks that would have caught the failures met while building the films:
 // a spec whose clock never resolves, a beat naming a camera that does not exist, a
 // primitive that silently draws nothing, and claims that arrive without a source.
+// Episodes are discovered, so adding a folder with episode.json + world.js + scenes.js is
+// enough for it to inherit every check below.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir, access } from 'node:fs/promises';
 import { createCanvas } from '@napi-rs/canvas';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { rr, registerFonts } from '../tools/flat-explainer/lib/style.js';
-import { FRAMINGS, WORLD, project, applyCamera } from '../tools/flat-explainer/cloud/world.js';
-import { buildScenes } from '../tools/flat-explainer/cloud/scenes.js';
 
-const spec = JSON.parse(
-  await readFile(fileURLToPath(new URL('../tools/flat-explainer/cloud/episode.json', import.meta.url)), 'utf8'),
-);
-const beats = spec.beats;
+const ROOT = new URL('../tools/flat-explainer/', import.meta.url);
 
-test('every beat has a positive duration and the clock adds up', () => {
-  for (const beat of beats) {
-    assert.equal(typeof beat.duration, 'number', `${beat.id} needs a numeric duration`);
-    assert.ok(beat.duration > 0, `${beat.id} duration must be positive`);
+// Shared type: the engine's fonts live with episode 1 and every episode renders from them.
+registerFonts(fileURLToPath(new URL('cloud/assets/fonts/', ROOT)));
+
+async function exists(url) {
+  try {
+    await access(url);
+    return true;
+  } catch {
+    return false;
   }
-  const total = beats.reduce((sum, b) => sum + b.duration, 0);
-  assert.ok(total > 45 && total < 90, `expected a 45-90 s film, got ${total.toFixed(1)} s`);
-});
+}
 
-test('every beat names cameras that exist, in one continuous space', () => {
-  for (const beat of beats) {
-    assert.ok(Array.isArray(beat.camera) && beat.camera.length > 0, `${beat.id} needs a camera array`);
-    for (const name of beat.camera) {
-      assert.ok(FRAMINGS[name], `${beat.id} names unknown framing "${name}"`);
-      assert.ok(FRAMINGS[name].span > 0, `${name} needs a positive span`);
-    }
-    const spaces = new Set(beat.camera.map((n) => FRAMINGS[n].space));
-    assert.equal(spaces.size, 1, `${beat.id} crosses between camera spaces mid-beat`);
-  }
-});
+const episodes = [];
+for (const entry of await readdir(ROOT, { withFileTypes: true })) {
+  if (!entry.isDirectory() || entry.name.startsWith('.') || entry.name === 'lib') continue;
+  const specUrl = new URL(`${entry.name}/episode.json`, ROOT);
+  if (!(await exists(specUrl))) continue;
+  const spec = JSON.parse(await readFile(specUrl, 'utf8'));
+  const load = (file) => import(pathToFileURL(new URL(`${entry.name}/${file}`, ROOT).pathname).href);
+  const world = await load('world.js');
+  const scenes = await load('scenes.js');
+  episodes.push({
+    slug: entry.name, spec, beats: spec.beats, world, buildScenes: scenes.buildScenes,
+  });
+}
 
-test('a spec beat cannot be left without a scene', () => {
-  const scenes = buildScenes();
-  for (const beat of beats) {
-    assert.equal(typeof scenes[beat.scene]?.draw, 'function', `${beat.id} points at missing scene "${beat.scene}"`);
-  }
-});
-
-test('the whole film stays in the sky world, near the origin', () => {
-  // Skia silently culls draws behind a very large canvas translation, so props must
-  // stay near the origin; this guards the constraint the render depends on.
-  assert.ok(Math.abs(WORLD.tub.x) < 5000, 'props must stay near the world origin');
-  const skyBeats = beats.filter((b) => b.camera.every((n) => FRAMINGS[n].space === 'sky'));
-  assert.ok(skyBeats.length >= beats.length - 2, 'at most two beats may leave the sky world');
+test('the shipped episodes are discoverable', () => {
+  const slugs = episodes.map((e) => e.slug);
+  for (const slug of ['cloud', 'megan']) assert.ok(slugs.includes(slug), `episode "${slug}" is missing`);
 });
 
 test('rr() draws at any position and orientation, including negative y', () => {
@@ -74,7 +66,7 @@ test('rr() draws at any position and orientation, including negative y', () => {
   }
 });
 
-test('rr() survives the y-flipped frame the clouds are drawn in', () => {
+test('rr() survives a y-flipped frame', () => {
   const canvas = createCanvas(120, 120);
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#000';
@@ -90,63 +82,145 @@ test('rr() survives the y-flipped frame the clouds are drawn in', () => {
   assert.ok(px[1] > 150, 'flipped rounded rect drew nothing');
 });
 
-test('every scene renders across its whole beat without throwing or going blank', () => {
-  registerFonts();
-  const W = 480;
-  const H = 270;
-  const scenes = buildScenes();
-  for (const beat of beats) {
-    for (const share of [0.2, 0.55, 0.9]) {
-      const local = beat.duration * share;
-      const names = beat.camera;
-      const keys = names.map((n, i) => ({
-        ...FRAMINGS[n],
-        t: keysTotal(beat.duration, i, names.length),
-      }));
-      const cam = lerpFraming(keys, local);
-      const canvas = createCanvas(W, H);
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#0a1533';
-      ctx.fillRect(0, 0, W, H);
-      applyCamera(ctx, cam, W, H);
-      scenes[beat.scene].draw(ctx, {
-        t: local, cam, local, duration: beat.duration, W, H, T: 63, beat, index: 0,
-      });
-      const expected = project(cam, W, H, cam.x, cam.y);
-      assert.ok(Number.isFinite(expected[0]) && Number.isFinite(expected[1]), `${beat.id} produced a non-finite camera`);
-      const data = ctx.getImageData(0, 0, W, H).data;
-      let lit = 0;
-      for (let i = 0; i < data.length; i += 4) if (data[i] + data[i + 1] + data[i + 2] > 120) lit += 1;
-      assert.ok(lit > 20, `${beat.id} at ${Math.round(share * 100)}% rendered an almost empty frame`);
+for (const { slug, spec, beats, world, buildScenes } of episodes) {
+  const { FRAMINGS, WORLD, applyCamera, project } = world;
+
+  test(`[${slug}] every beat has a positive duration and the clock adds up`, () => {
+    for (const beat of beats) {
+      assert.equal(typeof beat.duration, 'number', `${beat.id} needs a numeric duration`);
+      assert.ok(beat.duration > 0, `${beat.id} duration must be positive`);
+      assert.equal(beat.start, undefined, `${beat.id} must carry duration only — the harness computes start`);
     }
-  }
-});
+    const total = beats.reduce((sum, b) => sum + b.duration, 0);
+    const target = spec.targetSeconds;
+    if (typeof target === 'number') {
+      assert.ok(
+        total >= target - 3 && total <= target * 1.12,
+        `expected about ${target} s, got ${total.toFixed(1)} s`,
+      );
+    } else {
+      assert.ok(total > 45 && total < 90, `expected a 45-90 s film, got ${total.toFixed(1)} s`);
+    }
+  });
 
-test('every number quoted on screen has a source', () => {
-  const sourceIds = new Set(spec.sources.map((s) => s.id));
-  const numberish = /(\d[\d,.]*)/;
-  for (const beat of beats) {
-    const onScreen = [beat.caption, beat.narration].filter(Boolean).join(' ');
-    if (!numberish.test(onScreen)) continue;
-    const cited = beat.sources ?? [];
-    assert.ok(cited.length > 0, `${beat.id} quotes a number with no source`);
-    for (const id of cited) assert.ok(sourceIds.has(id), `${beat.id} cites unknown source "${id}"`);
-  }
-  for (const source of spec.sources) {
-    assert.match(source.url, /^https:\/\//, `${source.id} needs a real https source`);
-  }
-});
+  test(`[${slug}] every beat names cameras that exist, in one continuous space`, () => {
+    for (const beat of beats) {
+      assert.ok(Array.isArray(beat.camera) && beat.camera.length > 0, `${beat.id} needs a camera array`);
+      for (const name of beat.camera) {
+        assert.ok(FRAMINGS[name], `${beat.id} names unknown framing "${name}"`);
+        assert.ok(FRAMINGS[name].span > 0, `${name} needs a positive span`);
+      }
+      const spaces = new Set(beat.camera.map((n) => FRAMINGS[n].space));
+      assert.equal(spaces.size, 1, `${beat.id} crosses between camera spaces mid-beat`);
+    }
+  });
 
-test('the film states its honesty boundary and never claims a measurement', () => {
-  assert.ok(spec.claimRules.everyNumberNeedsSource);
-  assert.ok(spec.claimRules.illustrativeScenes.length > 0);
-  assert.ok(spec.claimRules.badge.length > 10);
-  const text = JSON.stringify(beats);
-  assert.doesNotMatch(text, /we measured|our test|proven by|exactly \d/i, 'the film must not claim an experiment');
-});
+  test(`[${slug}] a spec beat cannot be left without a scene`, () => {
+    const scenes = buildScenes();
+    for (const beat of beats) {
+      assert.equal(
+        typeof scenes[beat.scene]?.draw,
+        'function',
+        `${beat.id} points at missing scene "${beat.scene}"`,
+      );
+    }
+  });
+
+  test(`[${slug}] the world stays near the origin`, () => {
+    // Skia silently culls draws behind a very large canvas translation, so props must stay
+    // near the origin; this guards the constraint the render depends on.
+    const walk = (node, path) => {
+      if (!node || typeof node !== 'object') return;
+      for (const [key, value] of Object.entries(node)) {
+        if (typeof value === 'number' && (key === 'x' || key === 'h')) {
+          assert.ok(Math.abs(value) < 5000, `${path}.${key} is too far from the origin (${value})`);
+        } else if (value && typeof value === 'object') {
+          walk(value, `${path}.${key}`);
+        }
+      }
+    };
+    walk(WORLD, 'WORLD');
+    const skyBeats = beats.filter((b) => b.camera.every((n) => FRAMINGS[n].space === 'sky'));
+    assert.ok(skyBeats.length >= beats.length - 2, 'at most two beats may leave the sky world');
+  });
+
+  test(`[${slug}] on-screen text stays inside the seven-word rule`, () => {
+    for (const beat of beats) {
+      if (!beat.caption) continue;
+      // separators and units are not words; the rule is about how much of a sentence
+      // the viewer has to read while the picture moves
+      const words = beat.caption
+        .split(/\s+/)
+        .filter((token) => token && !/^[·—–\-|/]+$/.test(token)).length;
+      assert.ok(words <= 7, `${beat.id} caption is ${words} words: "${beat.caption}"`);
+    }
+  });
+
+  test(`[${slug}] every scene renders across its whole beat without throwing or going blank`, () => {
+    const W = 480;
+    const H = 270;
+    const scenes = buildScenes();
+    const total = beats.reduce((sum, b) => sum + b.duration, 0);
+    for (const beat of beats) {
+      for (const share of [0.2, 0.55, 0.9]) {
+        const local = beat.duration * share;
+        const names = beat.camera;
+        const keys = names.map((n, i) => ({
+          ...FRAMINGS[n],
+          t: keyTime(beat.duration, i, names.length),
+        }));
+        const cam = lerpFraming(keys, local);
+        const canvas = createCanvas(W, H);
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#0a1533';
+        ctx.fillRect(0, 0, W, H);
+        applyCamera(ctx, cam, W, H);
+        scenes[beat.scene].draw(ctx, {
+          t: local, cam, local, duration: beat.duration, W, H, T: total, beat, index: 0,
+        });
+        const expected = project(cam, W, H, cam.x, cam.y);
+        assert.ok(
+          Number.isFinite(expected[0]) && Number.isFinite(expected[1]),
+          `${beat.id} produced a non-finite camera`,
+        );
+        const data = ctx.getImageData(0, 0, W, H).data;
+        let lit = 0;
+        for (let i = 0; i < data.length; i += 4) if (data[i] + data[i + 1] + data[i + 2] > 120) lit += 1;
+        assert.ok(lit > 20, `${beat.id} at ${Math.round(share * 100)}% rendered an almost empty frame`);
+      }
+    }
+  });
+
+  test(`[${slug}] every number quoted on screen has a source`, () => {
+    const sourceIds = new Set(spec.sources.map((s) => s.id));
+    const numberish = /(\d[\d,.]*)/;
+    for (const beat of beats) {
+      const onScreen = [beat.caption, beat.narration].filter(Boolean).join(' ');
+      if (!numberish.test(onScreen)) continue;
+      const cited = beat.sources ?? [];
+      assert.ok(cited.length > 0, `${beat.id} quotes a number with no source`);
+      for (const id of cited) assert.ok(sourceIds.has(id), `${beat.id} cites unknown source "${id}"`);
+    }
+    for (const source of spec.sources) {
+      assert.match(source.url, /^https:\/\//, `${source.id} needs a real https source`);
+    }
+  });
+
+  test(`[${slug}] the film states its honesty boundary and never claims a measurement`, () => {
+    assert.ok(spec.claimRules.everyNumberNeedsSource);
+    assert.ok(spec.claimRules.illustrativeScenes.length > 0);
+    assert.ok(spec.claimRules.badge.length > 10);
+    const text = JSON.stringify(beats);
+    assert.doesNotMatch(
+      text,
+      /we measured|our test|proven by|exactly \d/i,
+      'the film must not claim an experiment',
+    );
+  });
+}
 
 // local copies of the harness clock maths, so the test does not import render side effects
-function keysTotal(duration, i, count) {
+function keyTime(duration, i, count) {
   const last = Math.max(duration - 0.35, 1);
   return count === 1 ? 0 : (i / (count - 1)) * last;
 }

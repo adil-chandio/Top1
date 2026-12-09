@@ -46,37 +46,6 @@ export const FRAMINGS = {
   'return-out': { space: 'sky', span: 3900, x: 0, y: 780 },
 };
 
-export function lerpKeys(keys, t) {
-  if (t <= keys[0].t) return keys[0];
-  if (t >= keys[keys.length - 1].t) return keys[keys.length - 1];
-  for (let i = 0; i < keys.length - 1; i += 1) {
-    const a = keys[i];
-    const b = keys[i + 1];
-    if (t >= a.t && t <= b.t) {
-      let u = (t - a.t) / (b.t - a.t || 1);
-      u = u * u * (3 - 2 * u); // smoothstep, so neither end snaps
-      return {
-        space: b.space,
-        span: Math.exp(Math.log(a.span) + (Math.log(b.span) - Math.log(a.span)) * u),
-        x: a.x + (b.x - a.x) * u,
-        y: a.y + (b.y - a.y) * u,
-      };
-    }
-  }
-  return keys[keys.length - 1];
-}
-
-export function project(cam, W, H, x, y) {
-  const ppu = W / cam.span;
-  return [W / 2 + (x - cam.x) * ppu, H / 2 - (y - cam.y) * ppu];
-}
-
-export function applyCamera(ctx, cam, W, H) {
-  const ppu = W / cam.span;
-  ctx.setTransform(ppu, 0, 0, -ppu, W / 2 - cam.x * ppu, H / 2 + cam.y * ppu);
-  return ppu;
-}
-
-export function resetTransform(ctx) {
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-}
+// Camera maths lives in ../lib/world.js and is shared by every episode; this file
+// re-exports it so episode scene code keeps a single import.
+export { lerpKeys, project, applyCamera, resetTransform, screen } from '../lib/world.js';

@@ -333,7 +333,8 @@ export function buildScenes() {
           ctx.restore();
         });
       }
-      return { title: { text: 'How much', sub: 'does a cloud weigh?' } };
+      // timed out of the frame by the next beat, which starts at 7.0 s
+      return { title: { text: 'How much', sub: 'does a cloud weigh?', outAt: 5.4 } };
     },
   };
 

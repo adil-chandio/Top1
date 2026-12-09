@@ -1,33 +1,46 @@
-# Flat Explainer — *How Much Does a Cloud Weigh?*
+# Flat Explainer — a series
 
-A finished 63-second, 1920×1080, 24 fps flat-vector explainer in the Kurzgesagt grammar:
-one big question, eight beats, one continuous camera that travels across scale, a
-five-colour palette on deep navy, and no outlines anywhere.
+Two finished 1920×1080, 24 fps flat-vector explainers in the Kurzgesagt grammar: one big
+question, a handful of beats, one continuous camera, a small palette per episode, and no
+outlines anywhere. They share the type, the primitives and the frame loop; they do not
+share a palette, because the second one happens at night, 300 million years ago.
 
-**Status: finished film, picture + silent audio bed. No narration track is included** —
-the script is below and was deliberately not synthesised. Every on-screen number carries
-a source (see `../cloud/episode.json` → `sources`), and every beat that is a diagram
-rather than a measurement is badged `ILLUSTRATIVE DIAGRAM — NOT TO SCALE`.
+**Status: finished films, picture + silent audio bed. No narration track is included** —
+the scripts are in each spec and were deliberately not synthesised. Every on-screen number
+carries a source (see each `episode.json` → `sources`), and every beat that is a diagram
+rather than a measurement is badged as illustrative.
+
+| Episode | Film | Length |
+| --- | --- | --- |
+| 1. *How Much Does a Cloud Weigh?* | `cloud/film/cloud-weigh-16x9.mp4` | 63.0 s |
+| 2. *Why Were Insects Huge?* | `megan/film/megan-fly-16x9.mp4` | 40.0 s |
 
 | File | Role |
 | --- | --- |
-| `cloud/film/cloud-weigh-16x9.mp4` | The film: 63.0 s, H.264 High, bt709, AAC stereo, ~11 MB |
-| `cloud/film/cloud-weigh-poster.png` | Poster frame (t = 2.9 s) |
-| `cloud/film/cloud-weigh-contact-sheet.png` | One still per beat, for review |
-| `cloud/episode.json` | The spec: beats, durations, captions, camera names, sources, claim rules |
-| `cloud/world.js` | One world in metres + camera framings; the camera glides between them |
-| `cloud/scenes.js` | The eight scenes, all drawn from the shared style layer |
-| `lib/style.js` | Palette, primitives, easing, the cumulus shape, sky, ground |
+| `<episode>/episode.json` | The spec: beats, durations, captions, camera names, sources, claim rules |
+| `<episode>/world.js` | One world in metres + camera framings; the camera glides between them |
+| `<episode>/scenes.js` | The scenes, all drawn from the shared style layer |
+| `<episode>/film/` | Deliverables: mp4, poster, contact sheet |
+| `lib/style.js` | Palette, primitives, easing, sky, vignette, type |
+| `lib/world.js` | Camera maths shared by every episode (`lerpKeys`, `applyCamera`, `screen`) |
 | `../render.mjs` | Frame loop → x264, poster, contact sheet, silent audio bed |
+
+Adding an episode is a folder: `episode.json` + `world.js` + `scenes.js`. The harness takes
+the folder name as its argument, the tests discover it from disk, and it inherits every
+invariant below without being named anywhere.
 
 ## Run it
 
 ```sh
 npm ci
-npm run render:explainer              # film + poster + contact sheet
+node tools/flat-explainer/render.mjs cloud     # episode 1: film + poster + contact sheet
+node tools/flat-explainer/render.mjs megan     # episode 2
 
 # stills only (no ffmpeg needed)
-FLAT_STILLS=1 FLAT_OUT=.cache/stills node tools/flat-explainer/render.mjs
+FLAT_STILLS=1 FLAT_OUT=.cache/stills node tools/flat-explainer/render.mjs megan
+
+# extra stills at exact seconds, for proofing a buildup at 1:1
+FLAT_STILLS=1 FLAT_STILL_AT=9.6,29,39.5 node tools/flat-explainer/render.mjs megan
 
 # a different encoder, or a different output folder
 FFMPEG=/path/to/ffmpeg FLAT_OUT=/tmp/flat node tools/flat-explainer/render.mjs
@@ -122,5 +135,25 @@ illustrative diagrams should stay labelled.
 - It is deliberately **not** a 3D Three.js piece, so it does not use `tools/monarch-v6-imax-sdk/`
   or `tools/director-producer-os/` — the repository deprecation ban covers copying legacy
   3D folders, and this shares no code with them. It is a separate 2D grammar.
-- One episode is built. A second episode should reuse `lib/style.js` and the `style` block
-  in `episode.json` unchanged, so the series looks like one world.
+- Two episodes are built and they reuse `lib/style.js`, the type and the frame loop, so the
+  series reads as one channel. Each episode owns its palette, because the stories happen in
+  different light — a daylit troposphere and a moonlit coal swamp.
+
+## Episode 2 — *Why Were Insects Huge?* (40 s)
+
+Six beats: the swamp and the question; *Meganeura monyi* in close-up, eyes and all;
+insects breathe through tubes, which is why oxygen was the obvious answer for a century;
+the 2026 measurement of those tubes across 44 species, which found ~1 % of flight muscle and
+no rise with body size; the rewrite — nothing was hunting; and the hold.
+
+The twist is the point. The famous explanation (more oxygen, bigger bugs) is presented
+fairly, then knocked down with evidence, and the film ends on the better explanation:
+300 million years ago there were no birds and no bats. Sources are in
+`megan/episode.json`; the 2026 measurement is Snelling et al., *Nature* 653, 439–443.
+
+Two things this episode taught the engine, both now guarded:
+
+- a rounded chip aligned right without being measured runs off the frame — `chip()` aligns
+  left unless it is centred, so the badge is placed from a measured origin;
+- world-space mirroring for water reflections is invisible on a night palette, so
+  reflections are drawn as soft screen-space smears instead.

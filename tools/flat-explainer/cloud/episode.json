@@ -8,7 +8,7 @@
     "aspect": "16:9"
   },
   "language": "english",
-  "targetSeconds": 70,
+  "targetSeconds": 63,
   "style": {
     "note": "Described ONCE and reused for every scene and every future episode. Flat vector, no outlines, rounded corners, soft gradients, gentle glow.",
     "background": {
@@ -182,6 +182,7 @@
   "delivery": {
     "mp4": "film/cloud-weigh-16x9.mp4",
     "poster": "film/cloud-weigh-poster.png",
-    "contactSheet": "film/cloud-weigh-contact-sheet.png"
+    "contactSheet": "film/cloud-weigh-contact-sheet.png",
+    "posterAt": 2.9
   }
 }

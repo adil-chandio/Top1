@@ -1,0 +1,183 @@
+{
+  "id": "megan-fly",
+  "title": "Why Were Insects Huge?",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "aspect": "16:9",
+    "stars": 7
+  },
+  "language": "english",
+  "targetSeconds": 40,
+  "sky": {
+    "top": "#06121c",
+    "mid": "#0a2030",
+    "bottom": "#030d14",
+    "blooms": [
+      [
+        0.22,
+        0.3,
+        0.5,
+        "rgba(40,110,90,0.20)"
+      ],
+      [
+        0.78,
+        0.22,
+        0.42,
+        "rgba(70,130,120,0.16)"
+      ],
+      [
+        0.55,
+        0.88,
+        0.55,
+        "rgba(20,80,80,0.18)"
+      ]
+    ]
+  },
+  "style": {
+    "note": "Same series style as the cloud film: flat vector, no outlines, rounded corners, one palette per episode. This episode is a moonlit coal swamp (teal, moss, moon white) rather than a navy sky.",
+    "outlines": "none",
+    "text": "Nunito 800 / 900, sentence case, never more than seven words"
+  },
+  "claimRules": {
+    "everyNumberNeedsSource": true,
+    "illustrativeScenes": [
+      "hook",
+      "hold"
+    ],
+    "badge": "ILLUSTRATIVE RECONSTRUCTION — NOT TO SCALE"
+  },
+  "sources": [
+    {
+      "id": "wiki",
+      "short": "Meganeura (Wikipedia, citing Brongniart 1885 and Cannell 2018)",
+      "what": "Meganeura monyi: single wing 32 cm, wingspan 65-75 cm, Late Carboniferous about 300 million years ago. Used for: 70 cm wingspan, 300 Ma.",
+      "url": "https://en.wikipedia.org/wiki/Meganeura"
+    },
+    {
+      "id": "guinness",
+      "short": "Guinness World Records — largest prehistoric insect",
+      "what": "Fossil wing impressions from Commentry, France give a wing expanse of up to 70 cm.",
+      "url": "https://www.guinnessworldrecords.com/world-records/76051-largest-prehistoric-insect"
+    },
+    {
+      "id": "nature2026",
+      "short": "Snelling et al., Nature 653, 439-443 (2026)",
+      "what": "Tracheolar volume density in flight muscle rises only 1.8-fold across a 10,000-fold body mass range (1,320 micrographs, 44 species, 10 orders), typically 1% or less: diffusive oxygen supply does not constrain insect body size. Used for: 1,320 images, 44 species, 1%, 'oxygen was never the limit'.",
+      "url": "https://www.nature.com/articles/s41586-026-10291-3"
+    },
+    {
+      "id": "bbc",
+      "short": "BBC Science Focus, reporting the 2026 Nature study",
+      "what": "Quotes lead author Edward Snelling: oxygen was thought to be the constraint; instead the leading alternative is predators — birds and bats had not evolved 300 million years ago.",
+      "url": "https://www.sciencefocus.com/nature/giant-prehistoric-insects-return"
+    },
+    {
+      "id": "ucmp",
+      "short": "UC Berkeley Museum of Paleontology — The Carboniferous Period",
+      "what": "Carboniferous swamp forests of lycopsids and ferns; winged insects such as dragonflies and mayflies flourished.",
+      "url": "https://ucmp.berkeley.edu/carboniferous/carboniferous.php"
+    },
+    {
+      "id": "bgs",
+      "short": "British Geological Survey — plants through geological time",
+      "what": "Flowering plants (angiosperms) diversified in the Cretaceous; the first grasses are Cretaceous at the earliest. The coal-swamp forests of 300 Ma had neither.",
+      "url": "https://www.bgs.ac.uk/discovering-geology/fossils-and-geological-time/plants-2/"
+    }
+  ],
+  "beats": [
+    {
+      "id": "hook",
+      "duration": 6.0,
+      "camera": [
+        "forest-wide",
+        "forest-push"
+      ],
+      "caption": "",
+      "narration": "Three hundred million years ago, something with a seventy-centimetre wingspan flew through these swamps.",
+      "scene": "hook",
+      "sources": [
+        "wiki",
+        "guinness"
+      ]
+    },
+    {
+      "id": "eye",
+      "duration": 6.0,
+      "camera": [
+        "fly-in",
+        "fly-out"
+      ],
+      "caption": "the largest insect that ever lived",
+      "narration": "Meganeura monyi. Its eyes were enlarged, built to catch the smallest movement.",
+      "scene": "eye",
+      "sources": [
+        "wiki"
+      ]
+    },
+    {
+      "id": "breath",
+      "duration": 6.5,
+      "camera": [
+        "sky-high",
+        "sky-out"
+      ],
+      "caption": "the old answer: 35% oxygen",
+      "narration": "For a century the answer was oxygen. Insects breathe through tubes, so richer air meant bigger bodies.",
+      "scene": "breath",
+      "sources": [
+        "wiki",
+        "ucmp"
+      ]
+    },
+    {
+      "id": "refute",
+      "duration": 8.0,
+      "camera": [
+        "diagram-in",
+        "diagram-out"
+      ],
+      "caption": "1,320 microscope images  ·  44 species",
+      "narration": "Then in 2026, researchers measured those tubes inside flight muscle across forty-four species. About one per cent of the tissue, and barely changing with size.",
+      "scene": "refute",
+      "sources": [
+        "nature2026"
+      ]
+    },
+    {
+      "id": "rewrite",
+      "duration": 8.0,
+      "camera": [
+        "fly-in",
+        "fly-out"
+      ],
+      "caption": "no birds  ·  no bats",
+      "narration": "So oxygen was never the ceiling. What was missing was hunters. No birds, no bats, nothing built to catch a fly that size.",
+      "scene": "rewrite",
+      "sources": [
+        "bbc",
+        "nature2026",
+        "ucmp"
+      ]
+    },
+    {
+      "id": "hold",
+      "duration": 5.5,
+      "camera": [
+        "fly-in",
+        "fly-out"
+      ],
+      "caption": "",
+      "narration": "No predators. No ceiling.",
+      "scene": "hold",
+      "sources": [
+        "bbc"
+      ]
+    }
+  ],
+  "delivery": {
+    "mp4": "film/megan-fly-16x9.mp4",
+    "posterAt": 9.7
+  }
+}

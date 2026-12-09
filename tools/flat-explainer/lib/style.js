@@ -19,10 +19,13 @@ export const PALETTE = {
   mist: '#c9d8ff',
 };
 
-const FONT_DIR = fileURLToPath(new URL('../cloud/assets/fonts/', import.meta.url));
+const DEFAULT_FONT_DIR = fileURLToPath(new URL('../cloud/assets/fonts/', import.meta.url));
 
-/** Register the OFL Nunito faces once. Rounded terminals, close to the flat-explainer look. */
-export function registerFonts() {
+/**
+ * Register the OFL Nunito faces once. Rounded terminals, close to the flat-explainer look.
+ * Episodes share one font set so a series keeps a single voice.
+ */
+export function registerFonts(fontDir = DEFAULT_FONT_DIR) {
   const faces = [
     ['Nunito_400Regular.ttf', 'Nunito'],
     ['Nunito_600SemiBold.ttf', 'NunitoSemi'],
@@ -30,7 +33,7 @@ export function registerFonts() {
     ['Nunito_900Black.ttf', 'NunitoBlack'],
   ];
   for (const [file, alias] of faces) {
-    const path = FONT_DIR + file;
+    const path = fontDir + file;
     if (!existsSync(path)) throw new Error(`Missing font ${path}`);
     GlobalFonts.registerFromPath(path, alias);
   }
@@ -226,18 +229,22 @@ export function cloudShape(ctx, opts) {
   };
 }
 
-/** Vertical sky gradient + slow nebula blooms + stars. Drawn under every scene. */
-export function sky(ctx, W, H, t, rand) {
+/**
+ * Vertical sky gradient + slow nebula blooms + stars. Drawn under every scene.
+ * `palette` lets an episode own its sky while the rest of the style stays shared.
+ */
+export function sky(ctx, W, H, t, rand, palette) {
+  const pal = palette ?? {};
   const g = ctx.createLinearGradient(0, 0, W * 0.35, H);
-  g.addColorStop(0, '#0a1533');
-  g.addColorStop(0.55, '#101c46');
-  g.addColorStop(1, '#070e24');
+  g.addColorStop(0, pal.top ?? '#0a1533');
+  g.addColorStop(0.55, pal.mid ?? '#101c46');
+  g.addColorStop(1, pal.bottom ?? '#070e24');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
 
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  const blooms = [
+  const blooms = pal.blooms ?? [
     [0.18, 0.22, 0.55, 'rgba(80,90,220,0.30)'],
     [0.82, 0.16, 0.42, 'rgba(150,70,190,0.22)'],
     [0.62, 0.86, 0.5, 'rgba(40,140,190,0.16)'],
