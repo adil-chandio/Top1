@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; background: #05080f; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// ===== COLD30 SHINKAI = Script cold open 30s in ONE style: Shinkai night mood! =====
+const cvs = document.getElementById('c'), ctx = cvs.getContext('2d');
+const W = 1920, H = 1080;
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function poly(pts){ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath();ctx.fill();}
+function star(x,y,r,inner,n){ctx.beginPath();for(let i=0;i<n*2;i++){const ang=-Math.PI/2+i*Math.PI/n,rad=i%2?inner:r;ctx.lineTo(x+Math.cos(ang)*rad,y+Math.sin(ang)*rad);}ctx.closePath();ctx.fill();}
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const easeOut = k => 1-Math.pow(1-clamp01(k),3);
+const easeBack = k => {k=clamp01(k);return 1+2.7*Math.pow(k-1,3)+1.7*Math.pow(k-1,2);};
+const win = (t,a,b)=>t>=a&&t<b;
+const T = k => clamp01((tNow-k)/0.45);
+const snap = k => clamp01((tNow-k)/0.12);
+let tNow = 0;
+
+// ===== SHINKAI SKY (signature: deep indigo -> violet -> glowing teal horizon!) =====
+function drawSky(){
+  const g = ctx.createLinearGradient(0,0,0,H*0.72);
+  g.addColorStop(0, '#070c22');
+  g.addColorStop(0.35, '#12204d');
+  g.addColorStop(0.62, '#2a3f7d');
+  g.addColorStop(0.82, '#4a6db0');
+  g.addColorStop(1, '#7ec8d8');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  // horizon glow (warm-teal band!)!
+  const hz = ctx.createRadialGradient(W*0.62, H*0.66, 20, W*0.62, H*0.66, 760);
+  hz.addColorStop(0, 'rgba(160,235,235,0.5)');
+  hz.addColorStop(0.35, 'rgba(120,190,225,0.22)');
+  hz.addColorStop(1, 'rgba(120,190,225,0)');
+  ctx.fillStyle = hz; ctx.fillRect(0,0,W,H);
+  // stars (twinkle!)!
+  for (let i=0;i<110;i++){
+    const x=(i*173.3)%W, y=((i*97.7)%(H*0.62));
+    const tw = 0.35 + 0.3*Math.sin(tNow*1.5 + i*1.9);
+    ctx.fillStyle = `rgba(255,255,255,${tw})`;
+    ctx.fillRect(x, y, 2.2, 2.2);
+  }
+  // shooting star (0-3s only)!
+  const st = clamp01((tNow-1.2)/1.2);
+  if (st>0 && st<1){
+    const sx = W*0.2 + st*W*0.5, sy = H*0.12 + st*H*0.22;
+    const g2 = ctx.createLinearGradient(sx-190, sy-88, sx, sy);
+    g2.addColorStop(0,'rgba(255,255,255,0)'); g2.addColorStop(1,'rgba(255,255,255,0.9)');
+    ctx.strokeStyle = g2; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(sx-190, sy-88); ctx.lineTo(sx, sy); ctx.stroke();
+  }
+}
+
+// ===== RIM-LIGHT CLOUDS (puffy cumulus silhouette + top-only cyan rim = Shinkai!) =====
+function drawCloud(x, y, s, dark, glow){
+  ctx.fillStyle = dark;
+  const bumps = [[-180,8,72],[-110,-22,88],[-20,-34,104],[72,-18,86],[150,6,70],[30,12,96],[-70,10,80]];
+  for (const [bx,by,br] of bumps){
+    ctx.beginPath(); ctx.arc(x+bx*s, y+by*s, br*s, 0, 2*Math.PI); ctx.fill();
+  }
+  // flat bottom (fits bump cluster exactly — no slivers!)!
+  ctx.fillRect(x-248*s, y+4*s, 462*s, 22*s);
+  // top-only rim light (each arc its own path = no connecting strings!)!
+  const rimBumps = [[-180,8,72],[-110,-22,88],[-20,-34,104],[72,-18,86],[150,6,70]];
+  ctx.strokeStyle = glow; ctx.lineWidth = 3.5*s;
+  for (const [bx,by,br] of rimBumps){
+    ctx.beginPath();
+    ctx.arc(x+bx*s, y+by*s, br*s, Math.PI*1.16, Math.PI*1.84);
+    ctx.stroke();
+  }
+}
+
+// ===== ICE RIDGE GROUND (dark reflective + sky-glow reflection!) =====
+function drawRidge(camX){
+  const base = H*0.72;
+  // far ridge!
+  ctx.fillStyle = '#101c38';
+  poly([[0,base+26],[W*0.22,base-34],[W*0.46,base+18],[W*0.72,base-26],[W,base+22],[W,H],[0,H]]);
+  // glow reflection on ice!
+  const rg = ctx.createLinearGradient(0, base, 0, H);
+  rg.addColorStop(0, 'rgba(126,200,216,0.34)');
+  rg.addColorStop(0.4, 'rgba(126,200,216,0.10)');
+  rg.addColorStop(1, 'rgba(20,32,58,0.85)');
+  ctx.fillStyle = rg;
+  poly([[0,base+30],[W*0.22,base-30],[W*0.46,base+22],[W*0.72,base-22],[W,base+26],[W,H],[0,H]]);
+  // near ridge (foreground silhouette)!
+  ctx.fillStyle = '#070c1c';
+  poly([[0,H*0.88],[W*0.3,H*0.82],[W*0.62,H*0.9],[W,H*0.84],[W,H],[0,H]]);
+}
+
+// ===== GLOW SNOW (parallax + bokeh!) =====
+const SNOW = Array.from({length: 190}, (_,i)=>({
+  x:(i*71.3)%W, y:(i*131.7)%H, r:2+((i*7)%6), sp:120+((i*13)%220), drift:((i*17)%70)-35, glow:(i%3===0)
+}));
+function drawSnowGlow(intensity){
+  for (const s of SNOW){
+    const x = (s.x + Math.sin(tNow*0.9+s.y*0.012)*s.drift + tNow*s.drift*0.5) % W;
+    const y = (s.y + tNow*s.sp) % H;
+    const a = intensity * (0.3 + s.r*0.1);
+    if (s.glow){
+      const g = ctx.createRadialGradient(x,y,0,x,y,s.r*4);
+      g.addColorStop(0, `rgba(190,230,255,${a})`); g.addColorStop(1, 'rgba(190,230,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(x-s.r*4, y-s.r*4, s.r*8, s.r*8);
+    } else {
+      ctx.fillStyle = `rgba(235,245,255,${a})`;
+      ctx.fillRect(x, y, s.r, s.r);
+    }
+  }
+}
+
+// ===== POLAR BEAR SILHOUETTE (walk cycle! Shinkai-dramatic!) =====
+function drawBear(x, y, s, color, howl, walkPhase){
+  ctx.fillStyle = color;
+  // neck first (connects head at howl!)!
+  const hy = howl ? y-98*s : y-84*s;
+  if (howl){ ctx.beginPath(); ctx.ellipse(x+82*s, (y-60*s+hy)/2, 30*s, 42*s, 0.5, 0, 2*Math.PI); ctx.fill(); }
+  ctx.beginPath(); ctx.ellipse(x, y-26*s, 112*s, 54*s, -0.05, 0, 2*Math.PI); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x+24*s, y-60*s, 66*s, 42*s, -0.1, 0, 2*Math.PI); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x+104*s, hy, 37*s, 28*s, howl?-0.55:-0.1, 0, 2*Math.PI); ctx.fill();
+  // rounded muzzle (NOT beak!)!
+  ctx.beginPath(); ctx.ellipse(x+136*s, hy+(howl?2:8)*s, 20*s, 13*s, howl?-0.5:-0.1, 0, 2*Math.PI); ctx.fill();
+  ctx.beginPath(); ctx.arc(x+90*s, hy-22*s, 10*s, 0, 2*Math.PI); ctx.fill();
+  ctx.beginPath(); ctx.arc(x+114*s, hy-25*s, 10*s, 0, 2*Math.PI); ctx.fill();
+  const ph = walkPhase || 0;
+  rr(x-76*s, y-8*s, 27*s, 60*s, 11*s);
+  rr(x-24*s + Math.sin(ph)*6*s, y-4*s, 27*s, 58*s, 11*s);
+  rr(x+40*s, y-8*s, 27*s, 60*s, 11*s);
+  rr(x+86*s + Math.sin(ph+Math.PI)*6*s, y-4*s, 27*s, 58*s, 11*s);
+}
+
+// ===== MONSTER SILHOUETTE SHAPES =====
+function drawClaw(cx, cy, s, a){ ctx.globalAlpha=a; ctx.fillStyle='#0a1224';
+  poly([[cx-90*s,cy+80*s],[cx-40*s,cy-40*s],[cx+10*s,cy-110*s],[cx+40*s,cy-60*s],[cx+10*s,cy+20*s],[cx-20*s,cy+80*s]]);
+  poly([[cx+10*s,cy+80*s],[cx+40*s,cy-30*s],[cx+70*s,cy-90*s],[cx+96*s,cy-40*s],[cx+70*s,cy+30*s],[cx+50*s,cy+80*s]]);
+  poly([[cx+70*s,cy+80*s],[cx+96*s,cy-10*s],[cx+126*s,cy-60*s],[cx+146*s,cy-10*s],[cx+120*s,cy+50*s],[cx+100*s,cy+80*s]]);
+  ctx.globalAlpha=1; }
+function drawClub(cx, cy, s, a){ ctx.globalAlpha=a; ctx.fillStyle='#0a1224';
+  ctx.beginPath(); ctx.ellipse(cx-60*s,cy+40*s,30*s,14*s,-0.5,0,2*Math.PI); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx,cy,62*s,0,2*Math.PI); ctx.fill();
+  for(let i=0;i<10;i++){const ang=i/10*Math.PI*2;poly([[cx+Math.cos(ang)*48*s,cy+Math.sin(ang)*48*s],[cx+Math.cos(ang+0.16)*98*s,cy+Math.sin(ang+0.16)*98*s],[cx+Math.cos(ang+0.32)*48*s,cy+Math.sin(ang+0.32)*48*s]]);}
+  ctx.globalAlpha=1; }
+function drawSpear(cx, cy, s, a, glint){ ctx.globalAlpha=a; ctx.fillStyle='#0a1224';
+  ctx.save(); ctx.translate(cx,cy); ctx.rotate(-0.55);
+  rr(-250*s,-7*s,410*s,14*s,6*s); poly([[195*s,-30*s],[285*s,0],[195*s,30*s]]); ctx.restore();
+  if (glint>0){ ctx.globalAlpha=a*glint; ctx.fillStyle='#fff'; star(cx+178*s,cy-100*s,26*s*glint,8*s,4); }
+  ctx.globalAlpha=1; }
+
+// ===== CAPTION (VO = small 2-line chips! 34px law!) =====
+function caption(l1, l2, alpha){
+  ctx.textAlign = 'center';
+  ctx.globalAlpha = alpha;
+  ctx.font = `bold 34px 'Open Sans', Arial, sans-serif`;
+  const w1 = ctx.measureText(l1).width;
+  ctx.fillStyle = 'rgba(8,14,28,0.6)';
+  rr(W/2-w1/2-22, H-142, w1+44, l2?116:62, 10); ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.fillText(l1, W/2, H-102);
+  if (l2) ctx.fillText(l2, W/2, H-58);
+  ctx.globalAlpha = 1;
+}
+
+function drawFrame(t){
+  tNow = t;
+  // slow Shinkai camera push!
+  const camZoom = 1 + t*0.0045;
+  ctx.save();
+  ctx.translate(W/2, H/2); ctx.scale(camZoom, camZoom); ctx.translate(-W/2, -H/2 + t*1.2);
+
+  drawSky();
+  drawCloud(W*0.28 - t*14, H*0.30, 1.35, 'rgba(16,26,52,0.92)', 'rgba(150,215,235,0.5)');
+  drawCloud(W*0.72 - t*22, H*0.20, 1.1, 'rgba(13,22,46,0.9)', 'rgba(150,215,235,0.45)');
+  drawCloud(W*0.52 - t*9, H*0.45, 1.6, 'rgba(18,30,58,0.85)', 'rgba(140,205,230,0.4)');
+  drawRidge(t*6);
+
+  // ============ BEAT 1-2 (0-10s): mystery bear walk! ============
+  const bearX = W*0.20 + t*22;
+  if (win(t, 0, 10.6)){
+    const bT = easeOut(T(0.4));
+    ctx.globalAlpha = 0.92*bT;
+    drawBear(bearX, H*0.78, 1.62, '#060b18', t>6.4 && t<8.8, t*3.4);
+    ctx.globalAlpha = 1;
+    // rim light on bear back!
+    ctx.strokeStyle = 'rgba(160,225,240,0.5)';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.ellipse(bearX+24*1.62, H*0.78-60*1.62, 66*1.62, 42*1.62, -0.1, Math.PI*1.05, Math.PI*1.75); ctx.stroke();
+    if (win(t,0.8,3.2)) caption('There is one animal with no weakness.', null, T(0.8)*clamp01((3.2-t)/0.5+1));
+    if (win(t,3.2,5.6)) caption("We'll get to him.", null, T(3.2)*clamp01((5.55-t)/0.4+1));
+    if (win(t,5.8,10.6)) caption('First — the question that broke', 'the comment section of a 3-million-view video.', T(5.8)*clamp01((10.55-t)/0.4+1));
+  }
+
+  // ============ BEAT 3 (10-15s): the QUESTION (bear howls at sky!) ============
+  if (win(t, 10, 15.4)){
+    if (win(t,10.4,15.4)){
+      ctx.globalAlpha = 0.94;
+      drawBear(W*0.62, H*0.80, 1.68, '#060b18', true, 0);
+      ctx.globalAlpha = 1;
+    }
+    if (win(t,10.4,13.0)) caption('Could a polar bear beat', 'EVERY ice age predator?', T(10.4)*clamp01((13.0-t)/0.5+1));
+    if (win(t,13.0,15.4)) caption('Could a polar bear beat', 'EVERY ice age predator?', clamp01((15.35-t)/0.4+1));
+    // question-mark sky glow!
+    const qT = easeOut(T(11.2));
+    ctx.textAlign = 'center';
+    ctx.globalAlpha = 0.28*qT;
+    ctx.font = `bold 460px 'Open Sans', Arial, sans-serif`;
+    ctx.fillStyle = '#bfe8ff';
+    ctx.fillText('?', W*0.62, H*0.42);
+    ctx.globalAlpha = 1;
+  }
+
+  // ============ BEAT 4 (15-20s): monster silhouettes against the glow! ============
+  if (win(t, 15, 20.4)){
+    drawClaw(W*0.30, H*0.52, 1.35, easeOut(snap(15.3)));
+    drawClub(W*0.68, H*0.50, 1.28, easeOut(snap(17.4)));
+    if (win(t,15.5,17.8)) caption('Twelve-foot sloths.', null, T(15.5)*clamp01((17.8-t)/0.5+1));
+    if (win(t,17.8,20.4)) caption('Four-thousand-pound tanks.', null, T(17.8)*clamp01((20.35-t)/0.4+1));
+  }
+
+  // ============ BEAT 5 (20-25s): six spears + glints! ============
+  if (win(t, 20, 25.4)){
+    const glint = Math.max(0, Math.sin((t-21)*2.2))*easeOut(T(21.2));
+    drawSpear(W*0.32, H*0.52, 1.3, easeOut(T(20.3)), glint);
+    drawSpear(W*0.50, H*0.58, 1.2, easeOut(T(20.6)), glint*0.7);
+    drawSpear(W*0.70, H*0.48, 1.34, easeOut(T(20.9)), glint);
+    drawSpear(W*0.86, H*0.56, 1.14, easeOut(T(21.1)), glint*0.6);
+    if (win(t,20.5,23.0)) caption('Six hunters with spears.', null, T(20.5)*clamp01((23.0-t)/0.5+1));
+    if (win(t,23.0,25.4)) caption('The answer is not what you think.', null, T(23.0)*clamp01((25.35-t)/0.4+1));
+  }
+
+  // ============ BEAT 6 (25-30s): ICE-CRACK TITLE SLAM over the sky! ============
+  if (win(t, 25, 30.4)){
+    const burst = easeOut(snap(26.0));
+    if (burst>0){
+      ctx.fillStyle = `rgba(190,235,255,${0.16*burst})`;
+      for (let i=0;i<14;i++){ const a=i/14*Math.PI*2; poly([[W/2,H*0.40],[W/2+Math.cos(a)*1150,H*0.40+Math.sin(a)*720],[W/2+Math.cos(a+0.08)*1150,H*0.40+Math.sin(a+0.08)*720]]); }
+    }
+    const shake = Math.max(0, 1-(t-26)/0.5)*9;
+    ctx.save();
+    ctx.translate((Math.random()-0.5)*shake, (Math.random()-0.5)*shake);
+    const k = easeBack(snap(26.0));
+    ctx.textAlign = 'center';
+    ctx.save();
+    ctx.translate(W/2, H*0.40);
+    ctx.scale(0.82+0.18*k, 0.82+0.18*k);
+    ctx.font = `bold 132px 'Open Sans', Arial, sans-serif`;
+    ctx.fillStyle = 'rgba(8,16,34,0.65)'; ctx.fillText('POLAR BEAR', 7, 9);
+    ctx.fillStyle = '#fff'; ctx.fillText('POLAR BEAR', 0, 0);
+    ctx.font = `bold 58px 'Open Sans', Arial, sans-serif`;
+    ctx.fillStyle = '#aee6ff'; ctx.fillText('vs THE ICE AGE', 0, 76);
+    ctx.restore();
+    ctx.restore();
+    if (win(t,27.2,30.4)) caption('The answer is not what you think.', null, clamp01((t-27.2)/0.4)*clamp01((30.35-t)/0.5+1));
+  }
+
+  drawSnowGlow(0.7);
+  ctx.restore();
+  // vignette (cinematic!)!
+  const vg = ctx.createRadialGradient(W/2,H/2,H*0.36,W/2,H/2,H*0.86);
+  vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(4,8,18,0.55)');
+  ctx.fillStyle = vg; ctx.fillRect(0,0,W,H);
+}
+
+window.drawFrame = drawFrame;
+window.renderFramePNG = function(t){ drawFrame(t/24); return cvs.toDataURL('image/png'); };
+window.__IMAX_READY__ = true;
+</script>
+</body>
+</html>
