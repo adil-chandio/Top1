@@ -1,0 +1,16 @@
+{
+  "grammar": "y1_kurzgesagt",
+  "duration": 8,
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "theme": "navy",
+  "data": { "center": "MEGALANIA'S SECRET" },
+  "cues": [
+    { "at": 0.3, "kind": "enter", "text": "venom glands", "data": { "index": 0 } },
+    { "at": 1.8, "kind": "enter", "text": "serrated teeth", "data": { "index": 1 } },
+    { "at": 3.4, "kind": "point", "text": "anticoagulant" },
+    { "at": 4.8, "kind": "point", "text": "the wound never closes" },
+    { "at": 6.2, "kind": "highlight", "data": { "index": 1 } }
+  ]
+}
