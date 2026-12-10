@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>STIX v3 — code character (skill grammar!)</title>
+<style>html,body{margin:0;background:#0D121A}canvas{display:block}</style></head>
+<body>
+<canvas id="cv" width="1280" height="720"></canvas>
+<!-- skill libs (huashu-art-motion engine!) -->
+<script src="../../../.agents/skills/huashu-art-motion/scripts/engine/lib/util.js"></script>
+<script src="../../../.agents/skills/huashu-art-motion/scripts/engine/lib/paint.js"></script>
+<script src="../../../.agents/skills/huashu-art-motion/scripts/engine/lib/motion.js"></script>
+<script src="../../../.agents/skills/huashu-art-motion/scripts/engine/lib/typo.js"></script>
+<script src="../../../.agents/skills/huashu-art-motion/scripts/engine/lib/toon.js"></script>
+<script src="stix_character.js"></script>
+<script>
+window.renderFramePNG = async function (frame) {
+  drawSTIXShowcase(frame / 24);
+  return document.getElementById('cv').toDataURL('image/png');
+};
+window.__IMAX_READY__ = true;
+</script>
+</body></html>
