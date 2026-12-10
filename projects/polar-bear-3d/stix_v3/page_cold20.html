@@ -16,7 +16,7 @@ const W = 1280, H = 720;
 
 // ---- beats: [t0, t1, lines[[text,size,color,y]], stix pose, phrase] ----
 const SLAMS = [
-  { at: 2.55, dur: 2.55, lines: [['COULD ONE POLAR BEAR', 70, '#EEF3FA', 0.38], ['BEAT EVERY ICE AGE PREDATOR?', 54, '#EEF3FA', 0.52]], pose: 'point' },
+  { at: 2.55, dur: 2.55, lines: [['COULD ONE POLAR BEAR', 64, '#EEF3FA', 0.38], ['BEAT EVERY ICE AGE PREDATOR?', 48, '#EEF3FA', 0.51]], pose: 'point' },
   { at: 5.35, dur: 2.35, lines: [['ONE BEAR.', 92, '#F7C35F', 0.44]], pose: 'point' },
   { at: 8.05, dur: 1.55, lines: [['SEVEN FIGHTS.', 78, '#3AD4BE', 0.44]], pose: 'talk' },
   { at: 9.85, dur: 1.55, lines: [['SEVEN LEGENDS.', 78, '#E86452', 0.44]], pose: 'talk' },
@@ -111,7 +111,7 @@ window.drawCold20 = function (t) {
     c.globalAlpha = a;
     for (const [txt, size, col, yy] of s.lines) {
       c.save();
-      c.translate(W * 0.69, H * yy);
+      c.translate(W * 0.645, H * yy);
       c.scale(sc, sc);
       c.font = `800 ${size}px system-ui, sans-serif`;
       c.fillStyle = 'rgba(0,0,0,0.5)';
