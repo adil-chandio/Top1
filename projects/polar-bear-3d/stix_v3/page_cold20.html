@@ -1,0 +1,164 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>POLAR BEAR vs ICE AGE — COLD OPEN 20s (STIX host!)</title>
+<style>html,body{margin:0;background:#0D121A}canvas{display:block}</style></head>
+<body>
+<canvas id="cv" width="1280" height="720"></canvas>
+<script src="../../../.agents/skills/huashu-art-motion/scripts/engine/lib/util.js"></script>
+<script src="../../../.agents/skills/huashu-art-motion/scripts/engine/lib/paint.js"></script>
+<script src="../../../.agents/skills/huashu-art-motion/scripts/engine/lib/motion.js"></script>
+<script src="../../../.agents/skills/huashu-art-motion/scripts/engine/lib/typo.js"></script>
+<script src="../../../.agents/skills/huashu-art-motion/scripts/engine/lib/toon.js"></script>
+<script src="stix_character.js"></script>
+<script>
+(() => {
+const { clamp, lerp } = U;
+const W = 1280, H = 720;
+
+// ---- beats: [t0, t1, lines[[text,size,color,y]], stix pose, phrase] ----
+const SLAMS = [
+  { at: 2.55, dur: 2.55, lines: [['COULD ONE POLAR BEAR', 70, '#EEF3FA', 0.38], ['BEAT EVERY ICE AGE PREDATOR?', 54, '#EEF3FA', 0.52]], pose: 'point' },
+  { at: 5.35, dur: 2.35, lines: [['ONE BEAR.', 92, '#F7C35F', 0.44]], pose: 'point' },
+  { at: 8.05, dur: 1.55, lines: [['SEVEN FIGHTS.', 78, '#3AD4BE', 0.44]], pose: 'talk' },
+  { at: 9.85, dur: 1.55, lines: [['SEVEN LEGENDS.', 78, '#E86452', 0.44]], pose: 'talk' },
+  { at: 11.65, dur: 1.15, lines: [['1,100 LB', 104, '#EEF3FA', 0.44]], pose: 'rest' },
+  { at: 12.95, dur: 1.15, lines: [['4-INCH CLAWS', 88, '#EEF3FA', 0.44]], pose: 'point' },
+  { at: 14.25, dur: 1.75, lines: [['1,200 PSI BITE', 92, '#F7C35F', 0.44]], pose: 'shock' },
+  { at: 16.25, dur: 2.05, lines: [['We simulated every fight.', 58, '#EEF3FA', 0.44]], pose: 'grin' },
+];
+const TITLE = { at: 18.45, l1: 'POLAR BEAR', l2: 'vs THE ICE AGE' };
+const CAPS = [
+  [0.45, 2.35, 'OK. One question.'],
+];
+const STIXKEYS = [
+  [0.0, 'rest', 'smirk'], [0.5, 'talk', 'talk'], [2.55, 'point', 'talk'], [8.05, 'talk', 'talk'],
+  [11.65, 'rest', 'smirk'], [12.95, 'point', 'talk'], [14.25, 'shock', 'shock'], [16.25, 'grin', 'laugh'], [18.45, 'cross', 'smirk'],
+];
+const BLINKS = [1.6, 4.2, 7.1, 10.9, 13.8, 17.2, 19.4];
+
+window.drawCold20 = function (t) {
+  const c = document.getElementById('cv').getContext('2d');
+  // ---- bg: obsidian night + aurora arc + snow specks + floor glow ----
+  c.fillStyle = '#0D121A'; c.fillRect(0, 0, W, H);
+  const g = c.createRadialGradient(W * 0.5, H * 0.30, 40, W * 0.5, H * 0.30, 780);
+  g.addColorStop(0, 'rgba(20,29,43,0.95)'); g.addColorStop(1, 'rgba(13,18,26,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  // aurora!
+  const au = 0.32 + 0.10 * Math.sin(t * 0.9);
+  c.save(); c.globalAlpha = au;
+  for (let i = 0; i < 3; i++) {
+    c.strokeStyle = ['#2E8F7C', '#3AD4BE', '#4F7FD9'][i];
+    c.lineWidth = 34 - i * 8;
+    c.beginPath();
+    for (let x = -80; x <= W + 80; x += 40) {
+      const y = H * 0.12 + i * 30 + Math.sin(x * 0.006 + t * 0.5 + i) * 26;
+      x === -80 ? c.moveTo(x, y) : c.lineTo(x, y);
+    }
+    c.stroke();
+  }
+  c.restore();
+  // snow specks (drift!)!
+  c.fillStyle = 'rgba(238,243,250,0.55)';
+  for (let i = 0; i < 42; i++) {
+    const x = (i * 137.5 + t * (14 + i % 5) * 3.2) % (W + 40) - 20;
+    const y = (i * 91.3 + t * (26 + i % 7) * 2.1) % (H + 40) - 20;
+    c.beginPath(); c.arc(x, y, 1.4 + (i % 3), 0, U.TAU); c.fill();
+  }
+  // floor glow line (not a card!)!
+  const fg = c.createLinearGradient(0, H * 0.86, 0, H);
+  fg.addColorStop(0, 'rgba(247,195,95,0.16)'); fg.addColorStop(1, 'rgba(247,195,95,0)');
+  c.fillStyle = fg; c.fillRect(0, H * 0.86, W, H * 0.14);
+
+  const ts = MO.step(t, 24);
+  const st = TOON.poseAt(STIXKEYS, ts, STIX_POSES);
+  const cur = STIXKEYS.filter(k => ts >= k[0]).pop();
+  const phrase = cur ? cur[2] : 'smirk';
+  const flap = [0, 1, 2, 1, 0, 1][Math.floor(MO.step(ts, 12) * 12) % 6];
+  const mouth = phrase === 'smirk' ? 0 : phrase === 'shock' ? 2 : phrase === 'laugh' ? 3 : flap;
+  const eyes = phrase === 'shock' ? 'wide' : phrase === 'laugh' ? 'closed' : 'sharp';
+  const blink = TOON.blinkAt(ts, BLINKS) && eyes === 'sharp';
+  // shock zoom-beat at 14.25!
+  const shT = ts - 14.25;
+  const z = shT >= 0 && shT < 1.4 ? 1 + 0.20 * (1 - MO.springHz(shT, 3, 11)) : 1;
+
+  // STIX (left-third normally, center on shock/title!)!
+  const onTitle = t >= TITLE.at;
+  const stxX = W * 0.185;
+  const arrive = clamp(t / 0.55);
+  const pop = arrive < 1 ? MO.expoOut(arrive) : 1 + 0.03 * Math.sin((arrive - 1) * 9) * Math.exp(-(arrive - 1) * 4);
+  c.save();
+  c.translate(stxX, H * 0.80); c.scale(pop * z, pop * z); c.translate(-stxX, -H * 0.80);
+  drawStix(c, {
+    x: stxX, y: H * 0.80, s: 100, pose: st.pose, squash: st.squash, mouth, eyes, blink,
+    bob: Math.sin(ts * 2.1) * 3, tilt: Math.sin(ts * 1.3) * 0.02, browUp: phrase === 'shock',
+  });
+  if (shT >= 0.3 && shT < 1.4) {
+    const p = clamp((shT - 0.3) / 0.8);
+    const sx = stxX + 158, sy = H * 0.34 - p * 22;
+    c.fillStyle = '#9ADCF0'; c.strokeStyle = '#141414'; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(sx, sy - 24); c.quadraticCurveTo(sx + 15, sy, sx, sy + 11); c.quadraticCurveTo(sx - 15, sy, sx, sy - 24); c.closePath(); c.fill(); c.stroke();
+  }
+  c.restore();
+
+  // ---- kinetic slams (y5 grammar: expoOut scale + settle!) ----
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  for (const s of SLAMS) {
+    const l = t - s.at, out = s.at + s.dur - t;
+    if (l < 0 || out <= 0) continue;
+    const a = clamp(l / 0.16) * clamp(out / 0.18);
+    const k = MO.expoOut(clamp(l / 0.30));
+    const sc = lerp(1.22, 1, k) + 0.012 * Math.sin(clamp(l / 0.5) * Math.PI * 2) * (1 - k);
+    c.save();
+    c.globalAlpha = a;
+    for (const [txt, size, col, yy] of s.lines) {
+      c.save();
+      c.translate(W * 0.69, H * yy);
+      c.scale(sc, sc);
+      c.font = `800 ${size}px system-ui, sans-serif`;
+      c.fillStyle = 'rgba(0,0,0,0.5)';
+      c.fillText(txt, 4, 5);
+      c.fillStyle = col;
+      c.fillText(txt, 0, 0);
+      c.restore();
+    }
+    c.restore();
+  }
+  // ---- title card (18.45+) ----
+  if (t >= TITLE.at) {
+    const l = t - TITLE.at;
+    const k = MO.expoOut(clamp(l / 0.5));
+    const a = clamp(l / 0.2);
+    c.save(); c.globalAlpha = a;
+    c.textAlign = 'center';
+    c.font = '900 110px system-ui, sans-serif';
+    c.fillStyle = 'rgba(0,0,0,0.55)'; c.fillText(TITLE.l1, W * 0.67 + 5, H * 0.40 + 7);
+    c.fillStyle = '#EEF3FA';
+    c.fillText(TITLE.l1, W * 0.67, H * 0.40);
+    c.font = '800 74px system-ui, sans-serif';
+    c.fillStyle = 'rgba(0,0,0,0.55)'; c.fillText(TITLE.l2, W * 0.67 + 4, H * 0.56 + 6);
+    c.fillStyle = '#F7C35F';
+    c.fillText(TITLE.l2, W * 0.67, H * 0.56);
+    // gold rule (thin, not a card!)!
+    c.fillStyle = '#F7C35F';
+    c.fillRect(W * 0.67 - 160 * k, H * 0.635, 320 * k, 5);
+    c.restore();
+  }
+  // ---- small captions (26px law!) ----
+  const cap = CAPS.find(k => t >= k[0] && t < k[1]);
+  if (cap) {
+    const l = t - cap[0], out = cap[1] - t;
+    const a = clamp(l / 0.22) * clamp(out / 0.22);
+    c.globalAlpha = a;
+    c.font = '700 26px system-ui, sans-serif'; c.textAlign = 'center';
+    c.fillStyle = '#F7C35F';
+    c.fillText(cap[2], W * 0.185, H * 0.955);
+    c.globalAlpha = 1;
+  }
+};
+})();
+window.renderFramePNG = async function (frame) {
+  drawCold20(frame / 24);
+  return document.getElementById('cv').toDataURL('image/png');
+};
+window.__IMAX_READY__ = true;
+</script>
+</body></html>
