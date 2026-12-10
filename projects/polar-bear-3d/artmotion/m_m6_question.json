@@ -1,0 +1,35 @@
+{
+ "grammar": "t1_3b1b",
+ "duration": 7.5,
+ "fps": 24,
+ "width": 1920,
+ "height": 1080,
+ "theme": "ink",
+ "cues": [
+  {
+   "at": 0.3,
+   "kind": "title",
+   "text": "COULD A POLAR BEAR BEAT",
+   "data": {
+    "col": "#EEF3FA"
+   }
+  },
+  {
+   "at": 2.6,
+   "kind": "title",
+   "text": "EVERY ICE AGE PREDATOR?",
+   "data": {
+    "col": "#FC6255"
+   }
+  },
+  {
+   "at": 5.2,
+   "kind": "point",
+   "text": "The question that broke the comments of a 3M-view video.",
+   "data": {
+    "gap": 0.6
+   }
+  }
+ ],
+ "finish": "punch"
+}

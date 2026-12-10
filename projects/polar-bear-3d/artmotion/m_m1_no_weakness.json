@@ -1,0 +1,35 @@
+{
+ "grammar": "t1_3b1b",
+ "duration": 7.5,
+ "fps": 24,
+ "width": 1920,
+ "height": 1080,
+ "theme": "ink",
+ "cues": [
+  {
+   "at": 0.3,
+   "kind": "title",
+   "text": "ONE ANIMAL.",
+   "data": {
+    "col": "#F7C35F"
+   }
+  },
+  {
+   "at": 2.2,
+   "kind": "title",
+   "text": "NO WEAKNESS.",
+   "data": {
+    "col": "#FC6255"
+   }
+  },
+  {
+   "at": 4.6,
+   "kind": "point",
+   "text": "We'll get to him.",
+   "data": {
+    "gap": 0.7
+   }
+  }
+ ],
+ "finish": "punch"
+}

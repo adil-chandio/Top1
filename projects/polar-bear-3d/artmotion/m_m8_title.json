@@ -1,0 +1,36 @@
+{
+ "grammar": "t1_3b1b",
+ "duration": 7.5,
+ "fps": 24,
+ "width": 1920,
+ "height": 1080,
+ "theme": "ink",
+ "cues": [
+  {
+   "at": 0.3,
+   "kind": "title",
+   "text": "POLAR BEAR",
+   "data": {
+    "col": "#EEF3FA"
+   }
+  },
+  {
+   "at": 1.6,
+   "kind": "title",
+   "text": "vs THE ICE AGE",
+   "data": {
+    "col": "#F7C35F"
+   }
+  },
+  {
+   "at": 3.8,
+   "kind": "point",
+   "text": "The answer is not what you think.",
+   "data": {
+    "col": "#FC6255",
+    "gap": 0.7
+   }
+  }
+ ],
+ "finish": "punch"
+}

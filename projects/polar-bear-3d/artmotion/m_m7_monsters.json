@@ -1,0 +1,46 @@
+{
+ "grammar": "y5_kinetic_type",
+ "duration": 7.5,
+ "fps": 24,
+ "width": 1920,
+ "height": 1080,
+ "theme": "ink",
+ "data": {
+  "palette": [
+   "#0d0906",
+   "#FC6255",
+   "#F7C35F",
+   "#EEF3FA"
+  ]
+ },
+ "cues": [
+  {
+   "at": 0.2,
+   "kind": "number",
+   "text": "12",
+   "data": {
+    "suffix": "-FT",
+    "label": "ground sloths"
+   }
+  },
+  {
+   "at": 2.6,
+   "kind": "number",
+   "text": "4,000",
+   "data": {
+    "suffix": " LB",
+    "label": "armored tanks"
+   }
+  },
+  {
+   "at": 5.0,
+   "kind": "number",
+   "text": "6",
+   "data": {
+    "suffix": " SPEARS",
+    "label": "hunters with a plan"
+   }
+  }
+ ],
+ "finish": "punch"
+}
