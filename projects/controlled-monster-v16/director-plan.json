@@ -1,0 +1,933 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "controlled-monster-v16",
+  "channel": "top1-cinema",
+  "format": "16:9_long",
+  "fps": 30,
+  "duration_s": 36.0,
+  "producer_brief": {
+    "topic_summary": "A man who mistakes harmlessness for goodness meets the barricade he built out of that mistake, and has to break it to find out whether he is good or only useless.",
+    "core_dramatic_question": "Is a man good because he never hurts anyone, or is he just a dangerous thing that never learned to be used?",
+    "target_emotion_arc": "Cold recognition -> rising unease at his own stillness -> awe when the shadow stands up -> the cost of choosing to be dangerous -> a flat, personal verdict.",
+    "audience_takeaway": "Goodness is a capacity under control, not an absence of capacity; a harmless man has simply never paid for his own strength.",
+    "one_sentence_premise": "A man who has never used his own power breaks the wall he built to hold it, and finds the monster behind it is the only part of him that was ever honest.",
+    "target_audience_persona": "Adults 20-40 who grew up being praised for not fighting back and have started to suspect that praise cost them something.",
+    "core_viewer_feeling_at_end": "Uncomfortably seen, and slightly braver about their own anger.",
+    "central_curiosity_paradox": "The safest man in the room is also the most dangerous one, because he has never tested what he can survive.",
+    "opening_hook_grammar": "hidden_danger_suspense_establish",
+    "hook_lands_within_s": 2.2,
+    "seamless_loop": false,
+    "epistemic_ledger": {
+      "observed_evidence": [
+        "The script states six lines about harmlessness, fighting, anger, rabbits, control of power and being useless.",
+        "The script's own metaphor chain moves rabbit -> monster -> control -> usefulness."
+      ],
+      "scientific_inferences": [
+        "Restraint that has never been tested is indistinguishable from incapacity; only a demonstrated capacity can be voluntarily withheld.",
+        "A barrier held up to contain an urge becomes the mechanism by which the urge is never integrated."
+      ],
+      "illustrative_abstractions": [
+        "The glass barrier is a physical object standing in for self-imposed harmlessness.",
+        "The weight in Act V is the accumulated cost of never having been dangerous."
+      ]
+    }
+  },
+  "anti_clone_declaration": {
+    "selected_archetype_id": "W09_MONSOON_ASPHALT_NIGHT_STREET",
+    "staging_topology": "lived_in_human_interior",
+    "primary_prop_anchor": "rain_streaked_black_glass_barrier_that_returns_a_reversed_reflection",
+    "palette_family": "wet_black_glass_sodium_amber_deep_blood_ember_bone",
+    "dominant_sequence_pattern": "barrier_test_to_shadow_reveal_to_deliberate_break_to_street_verdict",
+    "hud_philosophy": "H0_PURE_CINEMA",
+    "why_not_previous_template": "Every prior Top1 film staged a lived-in desi interior or a natural specimen world with warm practical light; this one is a two-set night exterior built around a mirrored glass barrier, so the character is lit by his own reversed reflection rather than by a lamp.",
+    "user_explicit_template_override": false
+  },
+  "dramaturgy": {
+    "narrative_mode": "suspense",
+    "beats": [
+      {
+        "beat_id": "B1_HARMLESS_INTERROGATION",
+        "t0": 0.0,
+        "t1": 5.6,
+        "anchor_line": "You think you're a good man because you're harmless?",
+        "dominant_emotion": "cold accusation",
+        "intensity_0_to_100": 62,
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS",
+        "viewer_knows": "A long-coated man is watched through rain-streaked glass; he still believes the glass protects him.",
+        "viewer_must_not_know_yet": "That the watcher standing outside the glass is his own reflection."
+      },
+      {
+        "beat_id": "B2_SAFE_IS_NOT_GOOD",
+        "t0": 5.6,
+        "t1": 11.6,
+        "anchor_line": "Because you're harmless? Because you never fight? Because you never get angry?",
+        "dominant_emotion": "escalating contempt",
+        "intensity_0_to_100": 75,
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS",
+        "viewer_knows": "Every blow he throws at the barrier dies inside it without leaving a crack.",
+        "viewer_must_not_know_yet": "That the barrier exists only because he is afraid of his own hands."
+      },
+      {
+        "beat_id": "B3_RABBIT_SHADOW_WOLF",
+        "t0": 11.6,
+        "t1": 17.0,
+        "anchor_line": "A rabbit is harmless. We don't call it good.",
+        "dominant_emotion": "revelation",
+        "intensity_0_to_100": 83,
+        "visual_route": "PHYSICAL_ANALOGY",
+        "viewer_knows": "A white rabbit sits in a hard spotlight while a horned wolf shadow moves on the wall behind it.",
+        "viewer_must_not_know_yet": "That the wolf shadow is cast by the man, never by the rabbit."
+      },
+      {
+        "beat_id": "B4_MONSTER_STEPS_OUT",
+        "t0": 17.0,
+        "t1": 23.6,
+        "anchor_line": "A true good man is a monster who learned to control his power.",
+        "dominant_emotion": "dread and awe",
+        "intensity_0_to_100": 92,
+        "visual_route": "CONSEQUENCE_AFTERMATH",
+        "viewer_knows": "The reflection peels off the glass and stands inside the room at full scale, breathing embers.",
+        "viewer_must_not_know_yet": "How much of the room the monster will eat the moment the glass stops holding."
+      },
+      {
+        "beat_id": "B5_SACRIFICIAL_GLASS",
+        "t0": 23.6,
+        "t1": 30.6,
+        "anchor_line": "If you cannot be dangerous, you cannot be good.",
+        "dominant_emotion": "cost and commitment",
+        "intensity_0_to_100": 96,
+        "visual_route": "PROCESS_MECHANISM",
+        "viewer_knows": "He picks up the weight he has carried for years and drives it into the barrier on purpose.",
+        "viewer_must_not_know_yet": "That the break will free the monster rather than the man."
+      },
+      {
+        "beat_id": "B6_VERDICT_USELESS",
+        "t0": 30.6,
+        "t1": 36.0,
+        "anchor_line": "You're just useless.",
+        "dominant_emotion": "merciless verdict",
+        "intensity_0_to_100": 95,
+        "visual_route": "HUMAN_OR_CREATURE_WITNESS",
+        "viewer_knows": "He stands whole on the wet street, the barrier gone, the monster behind him like a trained animal.",
+        "viewer_must_not_know_yet": "That the last word was spoken by the monster, not by him."
+      }
+    ],
+    "see_hide_pairs": [
+      {
+        "hidden_element": "the reversed face inside the glass",
+        "hide_shot_id": "S02_SHOULDER_BEHIND_GLASS",
+        "hide_method": "reverse_camera_angle",
+        "reveal_shot_id": "S05_KNUCKLES_AND_REFLECTION",
+        "reveal_method": "rack_focus_shift"
+      },
+      {
+        "hidden_element": "the horned shadow that belongs to the man, not the rabbit",
+        "hide_shot_id": "S07_RABBIT_SPOTLIGHT_DOLLY",
+        "hide_method": "frame_edge_crop",
+        "reveal_shot_id": "S08_SHADOW_IS_A_WOLF",
+        "reveal_method": "camera_pan_or_tilt"
+      },
+      {
+        "hidden_element": "the empty room corner the monster will occupy",
+        "hide_shot_id": "S06_ANGER_HAS_NO_EXIT",
+        "hide_method": "shallow_dof_blur",
+        "reveal_shot_id": "S09_MONSTER_STEPS_OUT",
+        "reveal_method": "camera_pull_out_scale_reveal"
+      }
+    ],
+    "motifs": [
+      {
+        "motif_name": "the barrier that returns a wrong reflection",
+        "planted_shot_id": "S01_GLASS_ROOM_COLD_OPEN",
+        "callback_shot_id": "S12_BREAK_THE_BARRIER",
+        "meaning_shift": "The same glass that kept him safe in the opening is the thing he must destroy to become useful."
+      },
+      {
+        "motif_name": "a small harmless thing under one hard light",
+        "planted_shot_id": "S07_RABBIT_SPOTLIGHT_DOLLY",
+        "callback_shot_id": "S14_CLOSE_ON_THE_VERDICT",
+        "meaning_shift": "The rabbit under the cone becomes his own face under the same light: harmless by design, useless by result."
+      },
+      {
+        "motif_name": "a weight carried and finally put to work",
+        "planted_shot_id": "S11_PICK_UP_THE_WEIGHT",
+        "callback_shot_id": "S12_BREAK_THE_BARRIER",
+        "meaning_shift": "What he carried as proof of his restraint becomes the instrument that ends it."
+      }
+    ]
+  },
+  "production_design": {
+    "color_script": {
+      "base_hex": [
+        "#050709",
+        "#0E141B",
+        "#1B2430"
+      ],
+      "reserved_accent_hex": "#FF4A1F",
+      "accent_meaning": "Molten ember only appears where the monster's own power is leaking through: chest cracks, eyes, the shatter flash.",
+      "motif_hex": "#8FD3E8",
+      "act_progression": "Acts I-II are almost monochrome wet black with one sodium bar; Act III cools to a single white cone; Act IV floods the room with ember and blood; Act V drops back to cold rain with one warm eye light."
+    },
+    "bruce_block_visual_arc": {
+      "space_progression": "Tight glass close-ups -> cramped room -> a huge shadow on an open street -> room at full monster scale -> wide empty street -> final eye close-up.",
+      "line_motif_progression": "Vertical rain streaks and glass seams dominate early, then horns and cracks introduce curves, then the shatter breaks every line into shards.",
+      "shape_silhouette_code": "The man is a closed vertical rectangle until Act V, where his silhouette merges with the monster's horned circle.",
+      "tone_contrast_progression": "Starts at 2:1 flat sodium wash, narrows to a single hard cone, then explodes into 12:1 ember rim against black before resolving cold.",
+      "climax_beat_id": "B5_SACRIFICIAL_GLASS",
+      "climax_visual_contrast_0_to_100": 92.0,
+      "resolution_visual_affinity_0_to_100": 74.0
+    }
+  },
+  "scene_geography": [
+    {
+      "scene_id": "SC1_GLASS_BOX_INTERROGATION_ROOM",
+      "world_unit_scale": "1 unit = 1 metre, room 6.0m x 4.2m x 3.1m",
+      "line_of_action_xz": [
+        -3.0,
+        0.0,
+        3.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "He looks screen-right across the barrier; the monster always enters from screen-right so the barrier sits between them.",
+      "key_light_source_and_direction": "One hanging 2400K practical above and slightly camera-left, plus cold cyan spill through the glass from the street side.",
+      "scale_reference_object": "a 1.9m doorframe at the back wall"
+    },
+    {
+      "scene_id": "SC2_RAIN_STREET_OUTSIDE_THE_GLASS",
+      "world_unit_scale": "1 unit = 1 metre, street 24m x 9m with 7m warehouse wall",
+      "line_of_action_xz": [
+        -6.0,
+        0.0,
+        6.0,
+        0.0
+      ],
+      "allowed_camera_side": 1,
+      "screen_direction_rule": "Rain-lit street reads left to right; the wall shadow always falls screen-left of the rabbit.",
+      "key_light_source_and_direction": "A single sodium lamp 5.2m up and camera-right, with a second weak cold street light behind the camera for shape.",
+      "scale_reference_object": "a 1.85m man at the kerb plus a 1.1m bollard"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01_GLASS_ROOM_COLD_OPEN",
+      "beat_id": "B1_HARMLESS_INTERROGATION",
+      "scene_id": "SC1_GLASS_BOX_INTERROGATION_ROOM",
+      "t0": 0.0,
+      "t1": 3.4,
+      "dramatic_purpose": "Cold open on rain crawling down a black glass wall with the man's coat reflected in it, establishing that he stands inside a barrier.",
+      "subject_id": "ACTOR_MONSTER",
+      "subject_width_m": 0.6,
+      "shot_size": "MCU",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.0,
+        1.62,
+        2.62
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "medium",
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "reason": "The push-in forces the viewer through the raindrops and makes the glass itself the subject of the first sentence.",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "Frame opens on wet glass only: a coat reflection and one sodium bar bleeding from the left.",
+      "end_frame_desc": "Camera has closed to 1.62m from the coat seam; his shoulder edge fills the right third and the reflection now has a face.",
+      "layers_fg_mg_bg": {
+        "fg": "out-of-focus coat seam at frame-left catching sodium spill",
+        "mg": "wet black glass wall with the man's reflection",
+        "bg": "sodium bar and rain haze far behind the glass"
+      },
+      "eye_trace_start_xy": [
+        0.42,
+        0.52
+      ],
+      "eye_trace_end_xy": [
+        0.4,
+        0.48
+      ],
+      "cut_in_type": "opening_frame",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "A wide establishing shot of the room would spend the hook explaining architecture instead of trapping the viewer behind the glass.",
+      "hold_for_text": [
+        [
+          0.0,
+          3.4
+        ]
+      ]
+    },
+    {
+      "id": "S02_SHOULDER_BEHIND_GLASS",
+      "beat_id": "B1_HARMLESS_INTERROGATION",
+      "scene_id": "SC1_GLASS_BOX_INTERROGATION_ROOM",
+      "t0": 3.4,
+      "t1": 6.6,
+      "dramatic_purpose": "Reveal the man behind the glass in a three-quarter back view so the viewer reads his stillness as a decision rather than as calm.",
+      "subject_id": "ACTOR_MONSTER",
+      "subject_width_m": 0.72,
+      "shot_size": "MWS",
+      "camera_angle": "ots_relational",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -1.34,
+        1.66,
+        1.94
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.42,
+        0.0
+      ],
+      "lens_mm_equiv": 35,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A dead-locked frame off his spine lets the glass seam do the work, so the only motion on screen is rain crossing his shoulders.",
+      "ease": "holdLocked",
+      "start_frame_desc": "Camera is left of his spine; the glass seam cuts the frame at two thirds and rain crosses his shoulders.",
+      "end_frame_desc": "Same frame later: his head has settled a degree lower and the seam now passes exactly through his ear.",
+      "layers_fg_mg_bg": {
+        "fg": "glass seam catching a hard white highlight, close enough to blur",
+        "mg": "the man's coat back, stand collar and still head",
+        "bg": "empty interrogation room wall and one hanging practical lamp"
+      },
+      "eye_trace_start_xy": [
+        0.36,
+        0.44
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.42
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "eye_trace_7",
+      "rejected_alternative": "Cutting to his face immediately would spend the accusation before the viewer has felt how still he is.",
+      "held_stillness_beat": true
+    },
+    {
+      "id": "S03_TURN_TO_CAMERA",
+      "beat_id": "B1_HARMLESS_INTERROGATION",
+      "scene_id": "SC1_GLASS_BOX_INTERROGATION_ROOM",
+      "t0": 6.6,
+      "t1": 9.2,
+      "dramatic_purpose": "He turns; his face arrives with the second line so the accusation lands on eye contact instead of on a back.",
+      "subject_id": "ACTOR_MONSTER",
+      "subject_width_m": 0.58,
+      "shot_size": "MCU",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "subjective",
+      "camera_pos_xyz": [
+        0.34,
+        1.55,
+        1.72
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.56,
+        0.0
+      ],
+      "lens_mm_equiv": 50,
+      "dof_mode": "shallow",
+      "move": "push_in",
+      "motivation": "SUBJECTIVE",
+      "reason": "A slow creep from chest height puts the viewer under his chin as he rotates, so the room seems to shrink around him.",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "Camera sits just under his chin, three-quarter front, his eyes still down.",
+      "end_frame_desc": "Camera has crept to 1.30m with his eyes on the lens and the barrier's reflection across his cheekbone.",
+      "layers_fg_mg_bg": {
+        "fg": "his own reflected shoulder ghosting over the lens at frame-right",
+        "mg": "his jaw, throat tendons and stand collar",
+        "bg": "the black glass behind him doubling his silhouette"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.42
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.46
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "A hard whip to the face would read as a jump scare; the slow creep keeps the contempt in his own tempo."
+    },
+    {
+      "id": "S04_GLASS_SWALLOWS_STRIKES",
+      "beat_id": "B2_SAFE_IS_NOT_GOOD",
+      "scene_id": "SC1_GLASS_BOX_INTERROGATION_ROOM",
+      "t0": 9.2,
+      "t1": 12.0,
+      "dramatic_purpose": "First contact: he slams a fist into the barrier and the barrier eats it silently, proving his anger has nowhere to go.",
+      "subject_id": "ACTOR_MONSTER",
+      "subject_width_m": 1.3,
+      "shot_size": "MS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        1.28,
+        1.46,
+        2.05
+      ],
+      "look_at_xyz": [
+        0.16,
+        1.3,
+        0.0
+      ],
+      "lens_mm_equiv": 30,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A locked frame lets the impact and the total lack of a crack happen inside one rectangle, so the viewer sees the wall win.",
+      "ease": "holdLocked",
+      "start_frame_desc": "His fist is cocked at shoulder height, the glass clean and unbothered.",
+      "end_frame_desc": "His knuckles rest flat on the undamaged surface; the only things still moving are rain and his breath.",
+      "layers_fg_mg_bg": {
+        "fg": "a wet coat sleeve crossing the lower third of the lens",
+        "mg": "his fist, forearm and the glass face swallowing the impact",
+        "bg": "the cold room wall and a dead practical lamp"
+      },
+      "eye_trace_start_xy": [
+        0.58,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.58,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "A shaky handheld blow would make the wall look weak, and the point is that the wall never breaks.",
+      "held_stillness_beat": true,
+      "hold_for_text": [
+        [
+          9.2,
+          10.6
+        ]
+      ]
+    },
+    {
+      "id": "S05_KNUCKLES_AND_REFLECTION",
+      "beat_id": "B2_SAFE_IS_NOT_GOOD",
+      "scene_id": "SC1_GLASS_BOX_INTERROGATION_ROOM",
+      "t0": 12.0,
+      "t1": 14.6,
+      "dramatic_purpose": "Extreme close-up on his knuckles against the glass while his reflection inverts inside it, hinting that what he hits is himself.",
+      "subject_id": "ACTOR_MONSTER",
+      "subject_width_m": 0.24,
+      "shot_size": "ECU",
+      "camera_angle": "dutch_unease",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.3,
+        1.22,
+        0.62
+      ],
+      "look_at_xyz": [
+        0.02,
+        1.22,
+        0.0
+      ],
+      "lens_mm_equiv": 90,
+      "dof_mode": "shallow",
+      "move": "probe_macro_glide",
+      "motivation": "EXPRESSIVE",
+      "reason": "A tiny macro glide along the knuckles rolls the frame a few degrees so the reflection stops lining up with the hand that made it.",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "Only skin and glass light; a knuckle fills the left half and the seam runs off the top right corner.",
+      "end_frame_desc": "The glide has passed the second knuckle; inside the glass a reversed jaw is now visible behind his hand.",
+      "layers_fg_mg_bg": {
+        "fg": "a single bead of water sliding down the glass in front of the lens",
+        "mg": "knuckles, tendons and a reversed jaw reflection inside the glass",
+        "bg": "black room depth with one ember of sodium light"
+      },
+      "eye_trace_start_xy": [
+        0.3,
+        0.6
+      ],
+      "eye_trace_end_xy": [
+        0.36,
+        0.52
+      ],
+      "cut_in_type": "match_cut_shape",
+      "murch_cut_driver": "rhythm_10",
+      "rejected_alternative": "A clean profile close-up would look handsome; the rolled macro makes the reflection wrong, which is the subject."
+    },
+    {
+      "id": "S06_ANGER_HAS_NO_EXIT",
+      "beat_id": "B2_SAFE_IS_NOT_GOOD",
+      "scene_id": "SC1_GLASS_BOX_INTERROGATION_ROOM",
+      "t0": 14.6,
+      "t1": 17.0,
+      "dramatic_purpose": "He turns away from the glass and the camera whips with him, throwing the frustration across the room instead of stating it.",
+      "subject_id": "ACTOR_MONSTER",
+      "subject_width_m": 0.8,
+      "shot_size": "MS",
+      "camera_angle": "dutch_unease",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        1.05,
+        1.52,
+        1.35
+      ],
+      "look_at_xyz": [
+        -0.55,
+        1.34,
+        0.2
+      ],
+      "lens_mm_equiv": 32,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A static tilted frame plants the empty corner while he walks out of it, so the space is registered before the monster ever stands there.",
+      "ease": "holdLocked",
+      "start_frame_desc": "Lens is on his shoulder as his weight shifts to walk away, the empty corner already visible behind him.",
+      "end_frame_desc": "He has left frame entirely; the tilted empty corner holds alone with his coat-tail still smearing the right edge.",
+      "layers_fg_mg_bg": {
+        "fg": "his coat-tail streaking across the near plane",
+        "mg": "the empty corner where the monster will appear in Act IV",
+        "bg": "the tall glass wall holding the room's only bright edge"
+      },
+      "eye_trace_start_xy": [
+        0.4,
+        0.5
+      ],
+      "eye_trace_end_xy": [
+        0.62,
+        0.44
+      ],
+      "cut_in_type": "whip",
+      "murch_cut_driver": "rhythm_10",
+      "rejected_alternative": "A static shot of him turning would leave the empty corner unplanted, and that corner has to pay off later.",
+      "held_stillness_beat": true
+    },
+    {
+      "id": "S07_RABBIT_SPOTLIGHT_DOLLY",
+      "beat_id": "B3_RABBIT_SHADOW_WOLF",
+      "scene_id": "SC2_RAIN_STREET_OUTSIDE_THE_GLASS",
+      "t0": 17.0,
+      "t1": 20.0,
+      "dramatic_purpose": "The rabbit: a hard overhead cone pins a white rabbit on wet asphalt while its wall-shadow already has horns.",
+      "subject_id": "RABBIT",
+      "subject_width_m": 0.3,
+      "shot_size": "WS",
+      "camera_angle": "high_angle_vulnerable",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        2.35,
+        2.55,
+        2.95
+      ],
+      "look_at_xyz": [
+        0.1,
+        0.12,
+        0.0
+      ],
+      "lens_mm_equiv": 28,
+      "dof_mode": "medium",
+      "move": "push_in",
+      "motivation": "APPROACH",
+      "reason": "A descending push from above keeps the rabbit small in a large empty street, so its harmlessness reads as a measurement rather than a claim.",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "Wide and high: the cone is a hard circle and the rabbit a white dot inside it.",
+      "end_frame_desc": "The push has filled the lower third with the cone and the horned shadow on the wet wall is now unmistakable.",
+      "layers_fg_mg_bg": {
+        "fg": "rain streaks crossing the cone, blurred by the near lens",
+        "mg": "the rabbit and its hard shadow rim",
+        "bg": "wet asphalt street and the flat black warehouse wall behind"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.66
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.58
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "A low-angle rabbit shot invites affection; the point is that harmless is small and powerless under a light."
+    },
+    {
+      "id": "S08_SHADOW_IS_A_WOLF",
+      "beat_id": "B3_RABBIT_SHADOW_WOLF",
+      "scene_id": "SC2_RAIN_STREET_OUTSIDE_THE_GLASS",
+      "t0": 20.0,
+      "t1": 22.4,
+      "dramatic_purpose": "Tilt up the wall: the shadow has horns, teeth and a chest, so the viewer stops watching the rabbit and starts watching what casts it.",
+      "subject_id": "SHADOW_WOLF",
+      "subject_width_m": 2.6,
+      "shot_size": "MS",
+      "camera_angle": "ground_worm_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        1.05,
+        0.42,
+        1.85
+      ],
+      "look_at_xyz": [
+        1.25,
+        1.95,
+        0.0
+      ],
+      "lens_mm_equiv": 24,
+      "dof_mode": "deep",
+      "move": "tilt",
+      "motivation": "REVEAL",
+      "reason": "A worm-level tilt makes the shadow tower over the lens while the rabbit disappears out of frame beneath it.",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "The lens is on the asphalt with only the rabbit's paws at the top edge.",
+      "end_frame_desc": "The lens is pointed up the wet wall: the horned shadow fills it and the rabbit is gone from frame.",
+      "layers_fg_mg_bg": {
+        "fg": "wet asphalt texture filling the bottom fifth",
+        "mg": "a huge horned shadow drawn in dripping water on the wall",
+        "bg": "night street depth with a single sodium bar"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.7
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.3
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "A rack focus would keep the rabbit in frame and dilute the reveal that the shadow never belonged to it."
+    },
+    {
+      "id": "S09_MONSTER_STEPS_OUT",
+      "beat_id": "B4_MONSTER_STEPS_OUT",
+      "scene_id": "SC1_GLASS_BOX_INTERROGATION_ROOM",
+      "t0": 22.4,
+      "t1": 26.4,
+      "dramatic_purpose": "Payoff of the planted corner: the reflection steps out of the glass and stands in the room at full height, breathing embers.",
+      "subject_id": "MONSTER",
+      "subject_width_m": 2.4,
+      "shot_size": "WS",
+      "camera_angle": "low_angle_hero",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -2.55,
+        1.28,
+        2.85
+      ],
+      "look_at_xyz": [
+        0.3,
+        1.45,
+        0.1
+      ],
+      "lens_mm_equiv": 22,
+      "dof_mode": "medium",
+      "move": "pull_out",
+      "motivation": "WITHDRAW",
+      "reason": "A pull-out from a low angle keeps the monster growing against the ceiling as the camera retreats, so scale is felt in the body before it is understood.",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "Camera starts close on the glass where an ember-lit shoulder is pushing through the surface.",
+      "end_frame_desc": "Camera has retreated to reveal the whole monster filling the room, head near the ceiling, the man small at its feet.",
+      "layers_fg_mg_bg": {
+        "fg": "a foreground ember haze band drifting across the lower frame",
+        "mg": "the monster emerging from the glass with molten chest cracks",
+        "bg": "the interrogation room ceiling and the only practical lamp"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.56
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.4
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "A slow tilt up the monster would hide how it enters; the pull-out proves it came through the barrier the man built."
+    },
+    {
+      "id": "S10_FACE_TO_FACE_SILENCE",
+      "beat_id": "B4_MONSTER_STEPS_OUT",
+      "scene_id": "SC1_GLASS_BOX_INTERROGATION_ROOM",
+      "t0": 26.4,
+      "t1": 30.0,
+      "dramatic_purpose": "Hold: the man and the monster face each other in silence with no score, and the frame refuses to say who is in charge.",
+      "subject_id": "ACTOR_MONSTER",
+      "subject_width_m": 1.1,
+      "shot_size": "MWS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.05,
+        1.45,
+        2.55
+      ],
+      "look_at_xyz": [
+        0.05,
+        1.52,
+        0.0
+      ],
+      "lens_mm_equiv": 40,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A dead-locked frame with both figures centred makes the audience do the reading; any camera move would answer the question for them.",
+      "ease": "holdLocked",
+      "start_frame_desc": "Both figures are centred, breathing only, embers drifting between them.",
+      "end_frame_desc": "Identical composition four seconds of breath later: the monster's head has tilted a few degrees toward the man.",
+      "layers_fg_mg_bg": {
+        "fg": "an ember drifting past the lens, sharply out of focus",
+        "mg": "the man in front of the monster, both held in silhouette",
+        "bg": "the black glass wall and the room's single lamp"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.52,
+        0.46
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "An orbit would turn it into spectacle; stillness makes it a decision the viewer has to make themselves.",
+      "held_stillness_beat": true,
+      "hold_for_text": [
+        [
+          26.6,
+          29.6
+        ]
+      ]
+    },
+    {
+      "id": "S11_PICK_UP_THE_WEIGHT",
+      "beat_id": "B5_SACRIFICIAL_GLASS",
+      "scene_id": "SC1_GLASS_BOX_INTERROGATION_ROOM",
+      "t0": 30.0,
+      "t1": 32.2,
+      "dramatic_purpose": "He lifts the weight he has carried for years and turns it toward the barrier, turning a metaphor into an object in his hands.",
+      "subject_id": "ACTOR_MONSTER",
+      "subject_width_m": 0.9,
+      "shot_size": "MCU",
+      "camera_angle": "high_angle_vulnerable",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        -0.62,
+        2.1,
+        1.05
+      ],
+      "look_at_xyz": [
+        -0.2,
+        1.05,
+        0.05
+      ],
+      "lens_mm_equiv": 45,
+      "dof_mode": "shallow",
+      "move": "pedestal_vertical",
+      "motivation": "ORIENT",
+      "reason": "A descending pedestal from above his head frames the weight as something taken up rather than thrown.",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "Top-down on his shoulders and the floor where the weight rests.",
+      "end_frame_desc": "The camera has dropped to his hands: the weight is off the floor and his knuckles have gone white.",
+      "layers_fg_mg_bg": {
+        "fg": "his coat hem swinging across the near frame",
+        "mg": "both hands closing on the chain-wrapped weight",
+        "bg": "the cracked concrete floor of the interrogation room"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.62
+      ],
+      "eye_trace_end_xy": [
+        0.46,
+        0.58
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "A close-up on his face would play the decision as emotion; the hands make it a contract."
+    },
+    {
+      "id": "S12_BREAK_THE_BARRIER",
+      "beat_id": "B5_SACRIFICIAL_GLASS",
+      "scene_id": "SC1_GLASS_BOX_INTERROGATION_ROOM",
+      "t0": 32.2,
+      "t1": 34.0,
+      "dramatic_purpose": "Impact: the weight meets the glass and the barrier finally breaks, so the wall that defined him stops existing.",
+      "subject_id": "GLASS_WALL",
+      "subject_width_m": 2.1,
+      "shot_size": "WS",
+      "camera_angle": "dutch_unease",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        1.85,
+        1.3,
+        3.05
+      ],
+      "look_at_xyz": [
+        0.1,
+        1.35,
+        0.0
+      ],
+      "lens_mm_equiv": 26,
+      "dof_mode": "medium",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "Locking the frame means the shatter happens inside one held rectangle, and the fragments read as the only motion he ever caused.",
+      "ease": "holdLocked",
+      "start_frame_desc": "His arm is already back, the weight at its highest point, the glass still unbroken.",
+      "end_frame_desc": "The wall is gone; a hole of cold street light and a thousand shards hang where the barrier used to be.",
+      "layers_fg_mg_bg": {
+        "fg": "a foreground shard tumbling across the lens",
+        "mg": "the shattered barrier and his arm following through",
+        "bg": "cold street light pouring through the breach"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.54
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.48
+      ],
+      "cut_in_type": "cut_on_action",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "A slow-motion shatter with the camera inside it would be beautiful but would hide his hands, and his hands are the argument.",
+      "held_stillness_beat": true,
+      "hold_for_text": [
+        [
+          33.0,
+          34.0
+        ]
+      ]
+    },
+    {
+      "id": "S13_STREET_VERDICT_WIDE",
+      "beat_id": "B6_VERDICT_USELESS",
+      "scene_id": "SC2_RAIN_STREET_OUTSIDE_THE_GLASS",
+      "t0": 34.0,
+      "t1": 35.0,
+      "dramatic_purpose": "He steps onto the wet street whole, the monster behind him like a trained animal, and the frame gives the verdict room to land.",
+      "subject_id": "ACTOR_MONSTER",
+      "subject_width_m": 1.8,
+      "shot_size": "WS",
+      "camera_angle": "eye_level",
+      "pov_mode": "objective",
+      "camera_pos_xyz": [
+        0.05,
+        1.35,
+        3.35
+      ],
+      "look_at_xyz": [
+        0.05,
+        1.3,
+        0.0
+      ],
+      "lens_mm_equiv": 32,
+      "dof_mode": "deep",
+      "move": "static",
+      "motivation": "HOLD_STILLNESS",
+      "reason": "A wide, locked, symmetrical frame lets the two figures merge into one silhouette so the last line has nothing to compete with.",
+      "ease": "holdLocked",
+      "start_frame_desc": "He is centred on wet asphalt with the monster behind him and the street otherwise empty.",
+      "end_frame_desc": "Same frame a second later: only rain and his breath have moved, and the monster's eyes have opened.",
+      "layers_fg_mg_bg": {
+        "fg": "rain sheeting past the lens",
+        "mg": "the man and the monster as one merged silhouette",
+        "bg": "the empty rain street receding into black"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.6
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.58
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "story_23",
+      "rejected_alternative": "Ending on a close-up would make the verdict personal; the wide makes it a judgement on the whole street.",
+      "held_stillness_beat": true,
+      "hold_for_text": [
+        [
+          34.0,
+          35.0
+        ]
+      ]
+    },
+    {
+      "id": "S14_CLOSE_ON_THE_VERDICT",
+      "beat_id": "B6_VERDICT_USELESS",
+      "scene_id": "SC2_RAIN_STREET_OUTSIDE_THE_GLASS",
+      "t0": 35.0,
+      "t1": 36.0,
+      "dramatic_purpose": "Final second: push to his eyes as the word useless dies, ending on the calm of a man who has stopped pretending.",
+      "subject_id": "ACTOR_MONSTER",
+      "subject_width_m": 0.42,
+      "shot_size": "CU",
+      "camera_angle": "eye_level",
+      "pov_mode": "subjective",
+      "camera_pos_xyz": [
+        0.0,
+        1.62,
+        0.98
+      ],
+      "look_at_xyz": [
+        0.0,
+        1.62,
+        0.0
+      ],
+      "lens_mm_equiv": 85,
+      "dof_mode": "shallow",
+      "move": "push_in",
+      "motivation": "SUBJECTIVE",
+      "reason": "A last one-second push to the eyes lands the verdict on him rather than on the narrator and closes the loop back to the glass.",
+      "ease": "easeInOutCubic",
+      "start_frame_desc": "Chest-up, eyes level, rain between the lens and his face.",
+      "end_frame_desc": "Eyes fill the frame, rain still falling, the last word already over.",
+      "layers_fg_mg_bg": {
+        "fg": "rain falling between the lens and his face",
+        "mg": "his eyes and the rain on his cheekbones",
+        "bg": "the wet street collapsing into black behind his head"
+      },
+      "eye_trace_start_xy": [
+        0.5,
+        0.46
+      ],
+      "eye_trace_end_xy": [
+        0.5,
+        0.5
+      ],
+      "cut_in_type": "hard_cut",
+      "murch_cut_driver": "emotion_51",
+      "rejected_alternative": "Holding the wide would end on spectacle; the push ends on a person who now knows the price of being safe."
+    }
+  ],
+  "sound_dramaturgy": {
+    "acoustic_world_signature": "Rain on asphalt and on glass recorded close and dry, a low 41Hz room rumble, one sodium lamp hum, and a sub-bass swell that only appears when the monster breathes.",
+    "pre_twist_silence_window_s": [
+      28.6,
+      30.4
+    ],
+    "protected_hud_free_climax_windows_s": [
+      [
+        12.6,
+        14.6
+      ],
+      [
+        28.6,
+        30.4
+      ],
+      [
+        34.0,
+        36.0
+      ]
+    ],
+    "ticking_clock_or_pulse": "A 62 BPM sub pulse under Act I-II that slows to 40 BPM during the shatter, then stops entirely for the verdict.",
+    "j_l_cut_bridges": [
+      "His breath runs two frames over the cut into the rabbit spotlight so the street feels like the same lung.",
+      "The shatter's glass tail rings over the cut to the street wide, pulling Act VI in before the picture arrives."
+    ]
+  }
+}
