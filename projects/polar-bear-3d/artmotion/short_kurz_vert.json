@@ -1,0 +1,15 @@
+{
+  "grammar": "y1_kurzgesagt",
+  "duration": 5.5,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "theme": "navy",
+  "data": { "center": "10 cm FAT vs 11-in SABER" },
+  "cues": [
+    { "at": 0.2, "kind": "enter", "text": "saber teeth", "data": { "index": 0 } },
+    { "at": 1.4, "kind": "enter", "text": "fat layer", "data": { "index": 1 } },
+    { "at": 2.8, "kind": "point", "text": "teeth stop at 4 cm" },
+    { "at": 4.2, "kind": "highlight", "data": { "index": 1 } }
+  ]
+}
