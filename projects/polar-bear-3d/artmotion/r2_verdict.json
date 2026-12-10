@@ -1,0 +1,43 @@
+{
+ "grammar": "y5_kinetic_type",
+ "duration": 7.5,
+ "fps": 24,
+ "width": 1920,
+ "height": 1080,
+ "theme": "poster",
+ "data": {
+  "palette": [
+   [
+    "#0d1b3e",
+    "#ffd32a"
+   ],
+   [
+    "#0d1b3e",
+    "#ff6b6b"
+   ],
+   [
+    "#0d1b3e",
+    "#eef3fa"
+   ]
+  ]
+ },
+ "cues": [
+  {
+   "at": 0.2,
+   "kind": "title",
+   "text": "TWELVE IS THE NUMBER"
+  },
+  {
+   "at": 2.2,
+   "kind": "title",
+   "text": "WHERE KINGS FALL."
+  },
+  {
+   "at": 4.6,
+   "kind": "point",
+   "text": "A few get cooked \u2014 the pack eats tonight.",
+   "sub": "NEXT: the twelve-foot sloth."
+  }
+ ],
+ "finish": "punch"
+}

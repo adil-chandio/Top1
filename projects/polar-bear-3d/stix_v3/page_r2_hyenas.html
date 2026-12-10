@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; background: #0d1b3e; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// ===== R2 HYENAS x12 = KURZGESAGT STYLE! Navy + flat vectors + pack circle! =====
+const cvs = document.getElementById('c'), ctx = cvs.getContext('2d');
+const W = 1920, H = 1080;
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function poly(pts){ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.closePath();ctx.fill();}
+function star(x,y,r,inner,n){ctx.beginPath();for(let i=0;i<n*2;i++){const ang=-Math.PI/2+i*Math.PI/n,rad=i%2?inner:r;ctx.lineTo(x+Math.cos(ang)*rad,y+Math.sin(ang)*rad);}ctx.closePath();ctx.fill();}
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const easeOut = k => 1-Math.pow(1-clamp01(k),3);
+const easeBack = k => {k=clamp01(k);return Math.max(0.0001, 1+2.7*Math.pow(k-1,3)+1.7*Math.pow(k-1,2));};
+const win = (t,a,b)=>t>=a&&t<b;
+const T = k => clamp01((tNow-k)/0.45);
+let tNow = 0;
+
+// Kurzgesagt palette!
+const NAVY='#0d1b3e', NAVY2='#122452', WHITE='#eef3fa', TEAL='#3ad4be', CORAL='#ff6b6b', GOLD='#ffd32a', PURPLE='#8e7dff', HYENA='#1c2c52';
+
+// ===== KURZGESAGT BG (navy + subtle grid circles + stars!) =====
+function drawBG(){
+  const g = ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#0b1734'); g.addColorStop(0.6,'#122452'); g.addColorStop(1,'#16305f');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  // soft big circles (kurzgesagt bg motif!)!
+  ctx.fillStyle = 'rgba(255,255,255,0.03)';
+  ctx.beginPath(); ctx.arc(W*0.16, H*0.24, 300, 0, 2*Math.PI); ctx.fill();
+  ctx.beginPath(); ctx.arc(W*0.85, H*0.72, 380, 0, 2*Math.PI); ctx.fill();
+  ctx.beginPath(); ctx.arc(W*0.7, H*0.16, 180, 0, 2*Math.PI); ctx.fill();
+  // twinkles!
+  for (let i=0;i<40;i++){
+    const x=(i*331.7)%W, y=(i*173.3)%(H*0.9);
+    const tw = 0.25+0.2*Math.sin(tNow*1.7+i*1.3);
+    ctx.fillStyle = `rgba(255,255,255,${tw})`;
+    ctx.fillRect(x, y, 3, 3);
+  }
+}
+
+// ===== KURZGESAGT FLAT BEAR (white vector + navy outline!) =====
+function drawBearK(x, y, s, roar, walkPh){
+  const O = '#0a1228', B = '#e8eef7', BD = '#c9d6e8';
+  // shadow!
+  ctx.fillStyle = 'rgba(6,12,28,0.35)';
+  ctx.beginPath(); ctx.ellipse(x, y+16*s, 118*s, 22*s, 0, 0, 2*Math.PI); ctx.fill();
+  // legs!
+  ctx.fillStyle = BD;
+  rr(x-72*s, y-6*s, 30*s, 42*s, 12*s); rr(x-20*s, y-2*s, 30*s, 40*s, 12*s);
+  rr(x+38*s, y-6*s, 30*s, 42*s, 12*s); rr(x+86*s, y-2*s, 30*s, 40*s, 12*s);
+  // body!
+  ctx.fillStyle = B;
+  ctx.beginPath(); ctx.ellipse(x, y-38*s, 112*s, 56*s, -0.04, 0, 2*Math.PI); ctx.fill();
+  ctx.strokeStyle = O; ctx.lineWidth = 6*s;
+  ctx.beginPath(); ctx.ellipse(x, y-38*s, 112*s, 56*s, -0.04, 0, 2*Math.PI); ctx.stroke();
+  // head!
+  const hy = roar ? y-132*s : y-88*s;
+  const hx = roar ? x+6*s : x+104*s;
+  ctx.fillStyle = B;
+  ctx.beginPath(); ctx.arc(hx, hy, 42*s, 0, 2*Math.PI); ctx.fill();
+  ctx.beginPath(); ctx.arc(hx, hy, 42*s, 0, 2*Math.PI); ctx.stroke();
+  // ears!
+  ctx.beginPath(); ctx.arc(hx-28*s, hy-32*s, 14*s, 0, 2*Math.PI); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(hx+28*s, hy-32*s, 14*s, 0, 2*Math.PI); ctx.fill(); ctx.stroke();
+  // muzzle!
+  ctx.fillStyle = BD;
+  ctx.beginPath(); ctx.ellipse(hx + (roar?0:22*s), hy+(roar?26*s:14*s), 22*s, 16*s, 0, 0, 2*Math.PI); ctx.fill();
+  ctx.fillStyle = O;
+  ctx.beginPath(); ctx.arc(hx + (roar?0:36*s), hy+(roar?18*s:10*s), 7*s, 0, 2*Math.PI); ctx.fill();
+  if (roar){
+    // open mouth!
+    ctx.fillStyle = '#8e2f2f';
+    ctx.beginPath(); ctx.ellipse(hx, hy+34*s, 17*s, 22*s, 0, 0, 2*Math.PI); ctx.fill();
+    ctx.fillStyle = '#fff';
+    poly([[hx-12*s,hy+18*s],[hx-4*s,hy+32*s],[hx+2*s,hy+18*s]]);
+    poly([[hx+4*s,hy+18*s],[hx+12*s,hy+32*s],[hx+18*s,hy+18*s]]);
+  }
+  // eyes!
+  ctx.fillStyle = O;
+  ctx.beginPath(); ctx.arc(hx-12*s, hy-6*s, 6.5*s, 0, 2*Math.PI); ctx.fill();
+  ctx.beginPath(); ctx.arc(hx+18*s, hy-6*s, 6.5*s, 0, 2*Math.PI); ctx.fill();
+  if (roar){ // roar brows!
+    ctx.strokeStyle = O; ctx.lineWidth = 5*s;
+    ctx.beginPath(); ctx.moveTo(hx-24*s,hy-24*s); ctx.lineTo(hx-2*s,hy-16*s); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(hx+30*s,hy-24*s); ctx.lineTo(hx+10*s,hy-16*s); ctx.stroke();
+  }
+}
+
+// ===== KURZGESAGT FLAT HYENA (hunched + red eyes!) =====
+function drawHyenaK(x, y, s, ang, runPh){
+  const O = '#0a1228';
+  ctx.save();
+  ctx.translate(x, y); ctx.rotate(ang);
+  // shadow!
+  ctx.fillStyle = 'rgba(6,12,28,0.3)';
+  ctx.beginPath(); ctx.ellipse(0, 12*s, 62*s, 13*s, 0, 0, 2*Math.PI); ctx.fill();
+  // legs!
+  ctx.fillStyle = '#16244a';
+  rr(-42*s, -2*s, 13*s, 26*s, 6*s); rr(-16*s, 2*s, 13*s, 24*s, 6*s);
+  rr(22*s, -2*s, 13*s, 26*s, 6*s); rr(46*s, 2*s, 13*s, 24*s, 6*s);
+  // hunched body!
+  ctx.fillStyle = HYENA;
+  ctx.beginPath(); ctx.ellipse(-2*s, -18*s, 58*s, 26*s, -0.14, 0, 2*Math.PI); ctx.fill();
+  ctx.strokeStyle = O; ctx.lineWidth = 5*s;
+  ctx.beginPath(); ctx.ellipse(-2*s, -18*s, 58*s, 26*s, -0.14, 0, 2*Math.PI); ctx.stroke();
+  // head (low, charging!)!
+  ctx.fillStyle = HYENA;
+  ctx.beginPath(); ctx.arc(58*s, -22*s, 19*s, 0, 2*Math.PI); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = HYENA;
+  ctx.beginPath(); ctx.ellipse(78*s, -14*s, 13*s, 9*s, 0.2, 0, 2*Math.PI); ctx.fill();
+  // ears!
+  poly([[46*s,-38*s],[40*s,-54*s],[58*s,-42*s]]);
+  poly([[62*s,-38*s],[62*s,-54*s],[76*s,-42*s]]);
+  // RED EYES!
+  ctx.fillStyle = '#ff4757';
+  ctx.beginPath(); ctx.arc(56*s, -26*s, 4.6*s, 0, 2*Math.PI); ctx.fill();
+  ctx.beginPath(); ctx.arc(70*s, -25*s, 4.6*s, 0, 2*Math.PI); ctx.fill();
+  // teeth!
+  ctx.fillStyle = '#fff';
+  poly([[82*s,-10*s],[86*s,-2*s],[88*s,-10*s]]);
+  // tail!
+  ctx.strokeStyle = HYENA; ctx.lineWidth = 8*s;
+  ctx.beginPath(); ctx.moveTo(-56*s,-20*s); ctx.quadraticCurveTo(-78*s,-10*s,-82*s,4*s); ctx.stroke();
+  ctx.restore();
+}
+
+// ===== ATTACK VECTOR (kurzgesagt arrow!) =====
+function drawVector(x1,y1,x2,y2,k,color){
+  if (k<=0) return;
+  const xe = x1+(x2-x1)*k, ye = y1+(y2-y1)*k;
+  const a = Math.atan2(y2-y1, x2-x1);
+  ctx.strokeStyle = color; ctx.lineWidth = 11;
+  ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(xe,ye); ctx.stroke();
+  // arrowhead!
+  ctx.fillStyle = color;
+  poly([[xe,ye],[xe-Math.cos(a-0.42)*30,ye-Math.sin(a-0.42)*30],[xe-Math.cos(a+0.42)*30,ye-Math.sin(a+0.42)*30]]);
+  ctx.lineCap = 'butt';
+}
+
+// ===== CAPTION (kurzgesagt = bold white + colored chip!) =====
+function caption(l1, l2, alpha, accent){
+  ctx.textAlign = 'center';
+  ctx.globalAlpha = alpha;
+  ctx.font = `bold 40px 'Open Sans', Arial, sans-serif`;
+  const w1 = Math.max(ctx.measureText(l1).width, l2?ctx.measureText(l2).width:0);
+  ctx.fillStyle = 'rgba(10,18,40,0.82)';
+  rr(W/2-w1/2-30, H-158, w1+60, l2?128:70, 18); ctx.fill();
+  ctx.strokeStyle = accent||TEAL; ctx.lineWidth = 3.5;
+  rr(W/2-w1/2-30, H-158, w1+60, l2?128:70, 18); ctx.stroke();
+  ctx.fillStyle = accent||'#fff';
+  ctx.fillText(l1, W/2, H-114);
+  if (l2){ ctx.fillStyle='#fff'; ctx.fillText(l2, W/2, H-66); }
+  ctx.globalAlpha = 1;
+}
+
+function drawFrame(t){
+  tNow = t;
+  drawBG();
+
+  // ============ BEAT 1 (0-9s): CAVE HYENA intro! ============
+  if (win(t, 0, 9.2)){
+    const hT = easeOut(T(0.4));
+    drawHyenaK(W*0.36, H*0.56, 2.6*hT, 0, t*4);
+    // stat bubbles!
+    const b1 = easeBack(T(2.2)), b2 = easeBack(T(4.6));
+    ctx.fillStyle = CORAL;
+    ctx.beginPath(); ctx.arc(W*0.66, H*0.38, 130*b1, 0, 2*Math.PI); ctx.fill();
+    ctx.fillStyle = NAVY;
+    ctx.font = `bold 62px 'Open Sans', Arial, sans-serif`; ctx.textAlign='center';
+    ctx.fillText('195', W*0.66, H*0.38-2); ctx.fillText('LB', W*0.66, H*0.38+52);
+    ctx.fillStyle = GOLD;
+    ctx.beginPath(); ctx.arc(W*0.79, H*0.62, 130*b2, 0, 2*Math.PI); ctx.fill();
+    ctx.fillStyle = NAVY;
+    ctx.fillText('2 IN', W*0.79, H*0.62-2); ctx.fillText('JAW', W*0.79, H*0.62+52);
+    if (win(t,0.5,4.2)) caption('CAVE HYENA.', '195 lb of bone-cracking jaw.', T(0.5)*clamp01((4.15-t)/0.5+1), CORAL);
+    if (win(t,4.4,9.2)) caption('One-on-one? Child’s play.', "So let's make this interesting.", T(4.4)*clamp01((9.15-t)/0.5+1), TEAL);
+  }
+
+  // ============ BEAT 2 (9-18s): TWELVE!!! ============
+  if (win(t, 9, 18.2)){
+    // counter slam 1..12!
+    const n = Math.min(12, Math.floor((t-9.4)/0.5)+1);
+    const shown = t>9.4 ? n : 0;
+    ctx.textAlign='center';
+    if (shown>0){
+      const pop = easeBack(clamp01(((t-9.4)%0.5)/0.22));
+      ctx.font = `bold 300px 'Open Sans', Arial, sans-serif`;
+      ctx.fillStyle = CORAL;
+      ctx.fillText(String(shown), W/2, H*0.52+ (1-pop)*40);
+    }
+    ctx.font = `bold 66px 'Open Sans', Arial, sans-serif`;
+    ctx.fillStyle = WHITE;
+    ctx.fillText('TWELVE HUNTERS.', W/2, H*0.72);
+    if (win(t,15.6,18.2)) caption('Hyenas don’t attack like cats.', 'They come from behind. From the sides.', T(15.6)*clamp01((18.15-t)/0.5+1), GOLD);
+    if (win(t,9.2,15.5)) caption('One-on-one? Child’s play.', 'So let’s make this interesting.', clamp01((15.45-t)/0.5+1)*1, TEAL);
+  }
+
+  // ============ BEAT 3 (18-28s): THE CIRCLE (top-down pack!) ============
+  if (win(t, 18, 28.2)){
+    const cx = W*0.5, cy = H*0.52;
+    // circle guide!
+    ctx.strokeStyle = 'rgba(58,212,190,0.35)'; ctx.lineWidth=4; ctx.setLineDash([14,14]);
+    ctx.beginPath(); ctx.arc(cx, cy, 330, 0, 2*Math.PI); ctx.stroke();
+    ctx.setLineDash([]);
+    // bear top-down (white disc + ears!)!
+    ctx.fillStyle = '#e8eef7'; ctx.strokeStyle='#0a1228'; ctx.lineWidth=7;
+    ctx.beginPath(); ctx.arc(cx, cy, 74, 0, 2*Math.PI); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx-44, cy-44, 22, 0, 2*Math.PI); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx+44, cy-44, 22, 0, 2*Math.PI); ctx.fill(); ctx.stroke();
+    // 12 hyena eye-pairs ignite one by one around!
+    for (let i=0;i<12;i++){
+      const ignite = clamp01((t-18.6-i*0.55)/0.35);
+      if (ignite<=0) continue;
+      const a = i/12*Math.PI*2 + 0.26;
+      const hx = cx+Math.cos(a)*330, hy = cy+Math.sin(a)*330;
+      // hyena mini!
+      drawHyenaK(hx, hy, 1.05, a+Math.PI/2, t*4);
+      // red glow!
+      const rg = ctx.createRadialGradient(hx,hy,0,hx,hy,70*ignite);
+      rg.addColorStop(0,`rgba(255,71,87,${0.5*ignite})`); rg.addColorStop(1,'rgba(255,71,87,0)');
+      ctx.fillStyle = rg; ctx.fillRect(hx-80,hy-80,160,160);
+    }
+    if (win(t,18.4,23.2)) caption('Twelve red eye-pairs ignite in the dark.', 'The circle closes.', T(18.4)*clamp01((23.15-t)/0.5+1), CORAL);
+    if (win(t,23.4,28.2)) caption('They bite and HOLD.', 'The bear can only face one way at a time.', T(23.4)*clamp01((28.15-t)/0.5+1), GOLD);
+  }
+
+  // ============ BEAT 4 (28-38s): ATTACK VECTORS converge! ============
+  if (win(t, 28, 38.2)){
+    const cx = W*0.5, cy = H*0.52;
+    ctx.fillStyle = '#e8eef7'; ctx.strokeStyle='#0a1228'; ctx.lineWidth=7;
+    const roar = Math.sin(t*2.4)>0.2;
+    drawBearK(cx-160, cy+220, 1.35, roar, t*3);
+    // vectors ignite + converge!
+    for (let i=0;i<12;i++){
+      const a = i/12*Math.PI*2 + 0.26;
+      const hx = cx+Math.cos(a)*470, hy = cy+Math.sin(a)*470;
+      const k = clamp01((t-28.6-i*0.32)/0.85);
+      drawVector(hx, hy, cx+Math.cos(a)*140, cy+Math.sin(a)*140, k, i%2?CORAL:'#ff8f5e');
+    }
+    if (win(t,28.4,33.2)) caption('The bear kills one with every swipe.', 'A few get cooked.', T(28.4)*clamp01((33.15-t)/0.5+1), TEAL);
+    if (win(t,33.4,38.2)) caption('But he can only face one way at a time.', 'And the pack knows it.', T(33.4)*clamp01((38.15-t)/0.5+1), CORAL);
+  }
+
+  // ============ BEAT 5 (38-45s): THE PACK EATS TONIGHT (setup!) ============
+  if (win(t, 38, 45.2)){
+    // hyena silhouettes closing (flat dark + red eyes!)!
+    for (let i=0;i<8;i++){
+      const k = easeOut(clamp01((t-38.4-i*0.14)/1.1));
+      const a = i/8*Math.PI*2+0.4;
+      const hx = W*0.5+Math.cos(a)*(760-320*k), hy = H*0.54+Math.sin(a)*(430-190*k);
+      drawHyenaK(hx, hy, 1.15+k*0.4, a+Math.PI/2, t*4);
+    }
+    if (win(t,38.4,41.8)) caption('A FEW GET COOKED —', 'but the math is the math.', T(38.4)*clamp01((41.75-t)/0.5+1), GOLD);
+    if (win(t,42.0,45.2)) caption('THE PACK EATS TONIGHT.', 'Verdict next.', T(42.0)*clamp01((45.15-t)/0.5+1), CORAL);
+  }
+}
+
+window.drawFrame = drawFrame;
+window.renderFramePNG = function(t){ drawFrame(t/24); return cvs.toDataURL('image/png'); };
+window.__IMAX_READY__ = true;
+</script>
+</body>
+</html>
