@@ -4,21 +4,29 @@
  "fps": 24,
  "width": 1920,
  "height": 1080,
- "theme": "ink",
+ "theme": "poster",
  "data": {
   "palette": [
-   "#0d0906",
-   "#FC6255",
-   "#F7C35F",
-   "#EEF3FA"
+   [
+    "#141008",
+    "#FC6255"
+   ],
+   [
+    "#141008",
+    "#F7C35F"
+   ],
+   [
+    "#141008",
+    "#EEF3FA"
+   ]
   ]
  },
  "cues": [
   {
    "at": 0.2,
    "kind": "number",
-   "text": "12",
    "data": {
+    "value": 12,
     "suffix": "-FT",
     "label": "ground sloths"
    }
@@ -26,8 +34,8 @@
   {
    "at": 2.6,
    "kind": "number",
-   "text": "4,000",
    "data": {
+    "value": 4000,
     "suffix": " LB",
     "label": "armored tanks"
    }
@@ -35,8 +43,8 @@
   {
    "at": 5.0,
    "kind": "number",
-   "text": "6",
    "data": {
+    "value": 6,
     "suffix": " SPEARS",
     "label": "hunters with a plan"
    }

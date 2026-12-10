@@ -4,21 +4,29 @@
  "fps": 24,
  "width": 1920,
  "height": 1080,
- "theme": "ink",
+ "theme": "poster",
  "data": {
   "palette": [
-   "#0d0906",
-   "#F7C35F",
-   "#5CD0B3",
-   "#EEF3FA"
+   [
+    "#141008",
+    "#F7C35F"
+   ],
+   [
+    "#141008",
+    "#5CD0B3"
+   ],
+   [
+    "#141008",
+    "#F7C35F"
+   ]
   ]
  },
  "cues": [
   {
    "at": 0.2,
    "kind": "number",
-   "text": "400",
    "data": {
+    "value": 400,
     "suffix": " MI",
     "label": "swim without rest"
    }
@@ -26,8 +34,8 @@
   {
    "at": 2.6,
    "kind": "number",
-   "text": "500",
    "data": {
+    "value": 500,
     "suffix": " LB",
     "label": "whales dragged onto ice"
    }
@@ -35,9 +43,8 @@
   {
    "at": 5.0,
    "kind": "highlight",
-   "text": "the biggest land predator ALIVE",
    "data": {
-    "index": 0
+    "word": "ALIVE"
    }
   }
  ],

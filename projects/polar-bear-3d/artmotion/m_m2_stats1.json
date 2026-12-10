@@ -4,21 +4,29 @@
  "fps": 24,
  "width": 1920,
  "height": 1080,
- "theme": "ink",
+ "theme": "poster",
  "data": {
   "palette": [
-   "#0d0906",
-   "#F7C35F",
-   "#FC6255",
-   "#EEF3FA"
+   [
+    "#141008",
+    "#F7C35F"
+   ],
+   [
+    "#141008",
+    "#F7C35F"
+   ],
+   [
+    "#141008",
+    "#EEF3FA"
+   ]
   ]
  },
  "cues": [
   {
    "at": 0.2,
    "kind": "number",
-   "text": "1,100",
    "data": {
+    "value": 1100,
     "suffix": " LB",
     "label": "fighting weight"
    }
@@ -26,8 +34,8 @@
   {
    "at": 2.6,
    "kind": "number",
-   "text": "10",
    "data": {
+    "value": 10,
     "suffix": " FT",
     "label": "standing height"
    }
@@ -35,8 +43,8 @@
   {
    "at": 5.0,
    "kind": "number",
-   "text": "2",
    "data": {
+    "value": 2,
     "suffix": " IN",
     "label": "claw length"
    }
