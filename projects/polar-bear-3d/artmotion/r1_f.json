@@ -1,0 +1,26 @@
+{
+ "grammar": "y2_vox",
+ "duration": 7.5,
+ "fps": 24,
+ "width": 1920,
+ "height": 1080,
+ "theme": "wood",
+ "cues": [
+  {
+   "at": 0.3,
+   "kind": "title",
+   "text": "DAMAGE CHECK."
+  },
+  {
+   "at": 2.4,
+   "kind": "point",
+   "text": "Torn hide. Deep punctures."
+  },
+  {
+   "at": 5.0,
+   "kind": "highlight",
+   "text": "The shield holds: 10 cm of fat under the hide."
+  }
+ ],
+ "finish": "punch"
+}

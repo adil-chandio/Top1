@@ -1,0 +1,38 @@
+{
+ "grammar": "y5_kinetic_type",
+ "duration": 7.5,
+ "fps": 24,
+ "width": 1920,
+ "height": 1080,
+ "theme": "poster",
+ "data": {
+  "palette": [
+   [
+    "#141008",
+    "#F7C35F"
+   ],
+   [
+    "#141008",
+    "#EEF3FA"
+   ],
+   [
+    "#141008",
+    "#FC6255"
+   ]
+  ]
+ },
+ "cues": [
+  {
+   "at": 0.2,
+   "kind": "title",
+   "text": "SMILODON POPULATOR."
+  },
+  {
+   "at": 2.8,
+   "kind": "point",
+   "text": "The biggest saber-tooth that ever lived.",
+   "sub": "700 lb of ambush muscle."
+  }
+ ],
+ "finish": "punch"
+}

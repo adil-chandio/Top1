@@ -1,0 +1,52 @@
+{
+ "grammar": "y5_kinetic_type",
+ "duration": 7.5,
+ "fps": 24,
+ "width": 1920,
+ "height": 1080,
+ "theme": "poster",
+ "data": {
+  "palette": [
+   [
+    "#141008",
+    "#F7C35F"
+   ],
+   [
+    "#141008",
+    "#FC6255"
+   ],
+   [
+    "#141008",
+    "#EEF3FA"
+   ]
+  ]
+ },
+ "cues": [
+  {
+   "at": 0.2,
+   "kind": "number",
+   "data": {
+    "value": 700,
+    "suffix": " LB",
+    "label": "ambush muscle"
+   }
+  },
+  {
+   "at": 2.6,
+   "kind": "number",
+   "data": {
+    "value": 11,
+    "suffix": " INCH",
+    "label": "canines built to pin prey"
+   }
+  },
+  {
+   "at": 5.2,
+   "kind": "highlight",
+   "data": {
+    "word": "the final bite"
+   }
+  }
+ ],
+ "finish": "punch"
+}
