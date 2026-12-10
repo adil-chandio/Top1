@@ -1,25 +1,54 @@
 {
-  "grammar": "y4_storytime",
-  "duration": 8,
-  "fps": 30,
-  "width": 1920,
-  "height": 1080,
-  "theme": "snow",
-  "data": {
-    "character": {
-      "frames": {
-        "rest": "/home/user/Top1/exports/character/drstone/poses/rest.png",
-        "talk": "/home/user/Top1/exports/character/drstone/poses/talk.png",
-        "point": "/home/user/Top1/exports/character/drstone/poses/point.png",
-        "shrug": "/home/user/Top1/exports/character/drstone/poses/shrug.png"
-      }
-    }
+ "grammar": "y4_storytime",
+ "duration": 8,
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "theme": "snow",
+ "data": {
+  "character": {
+   "frames": {
+    "rest": "/home/user/Top1/exports/character/drstone/frames_final/rest.png",
+    "talk": "/home/user/Top1/exports/character/drstone/frames_final/talk.png",
+    "point": "/home/user/Top1/exports/character/drstone/frames_final/point.png",
+    "shrug": "/home/user/Top1/exports/character/drstone/frames_final/shrug.png"
+   }
+  }
+ },
+ "cues": [
+  {
+   "at": 0.1,
+   "kind": "insert",
+   "text": "1,100 POUNDS",
+   "sub": "The polar bear's resume:",
+   "data": {
+    "hit": 1.4,
+    "count": 1100,
+    "unit": "lb"
+   }
   },
-  "cues": [
-    { "at": 0.1, "kind": "insert", "text": "1,100 POUNDS", "sub": "The polar bear's resume:", "data": { "hit": 1.4, "count": 1100, "unit": "lb" } },
-    { "at": 2.6, "kind": "react" },
-    { "at": 3.9, "kind": "point", "text": "He drags 500-lb whales onto the ice.", "sub": "For fun.", "data": { "pose": "point" } },
-    { "at": 6.2, "kind": "point", "text": "And the Ice Age wants to fight him?", "sub": "", "data": { "pose": "shrug" } }
-  ],
-  "finish": "punch"
+  {
+   "at": 2.6,
+   "kind": "react"
+  },
+  {
+   "at": 3.9,
+   "kind": "point",
+   "text": "He drags 500-lb whales onto the ice.",
+   "sub": "For fun.",
+   "data": {
+    "pose": "point"
+   }
+  },
+  {
+   "at": 6.2,
+   "kind": "point",
+   "text": "And the Ice Age wants to fight him?",
+   "sub": "",
+   "data": {
+    "pose": "shrug"
+   }
+  }
+ ],
+ "finish": "punch"
 }
