@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 
 function redirectStudioDirectory(server) {
   server.middlewares.use((request, response, next) => {
-    const match = request.url?.match(/^(\/monarch-studio(?:\/reflector)?)(\?.*)?$/);
+    const match = request.url?.match(/^(\/monarch-studio(?:\/reflector)?|\/stickman)(\?.*)?$/);
     if (!match) return next();
     response.writeHead(308, { Location: `${match[1]}/${match[2] ?? ''}` });
     response.end();
@@ -26,6 +26,7 @@ export default defineConfig({
         kit: fileURLToPath(new URL('./kit.html', import.meta.url)),
         monarch: fileURLToPath(new URL('./monarch-studio/index.html', import.meta.url)),
         reflector: fileURLToPath(new URL('./monarch-studio/reflector/index.html', import.meta.url)),
+        stickman: fileURLToPath(new URL('./stickman/index.html', import.meta.url)),
       },
     },
   },

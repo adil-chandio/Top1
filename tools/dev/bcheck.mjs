@@ -1,0 +1,14 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox'] }).catch(e => { console.log('launch-fail', e.message.split('\n')[0]); process.exit(0); });
+const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
+const errs = [];
+p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+p.on('pageerror', e => errs.push('PAGEERR ' + e.message));
+await p.goto('http://127.0.0.1:5173/stickman/', { waitUntil: 'load' });
+await p.click('#tab-canvas').catch(()=>{});
+await p.waitForTimeout(3500);
+await p.evaluate(() => window.seek && window.seek(20.6));
+await p.waitForTimeout(1200);
+await p.locator('#live-canvas').screenshot({ path: '.cache/monster-stills/browser-canvas.png' });
+console.log('errors:', JSON.stringify(errs.slice(0,6)));
+await b.close();
