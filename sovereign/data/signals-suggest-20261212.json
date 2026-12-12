@@ -1,0 +1,289 @@
+{
+ "kind": "suggest",
+ "fetched_at": "2026-12-12T20:42:46Z",
+ "seeds": [
+  {
+   "seed": "mummified prehistoric animal",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animals",
+    "mummified extinct animals"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal a",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animal alive"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal b",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animal brigade",
+    "mummified prehistoric animal bigger than blue whale",
+    "mummified prehistoric animal books"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal c",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animal coloring pages",
+    "mummified prehistoric animal cloning",
+    "mummified prehistoric animal cave paintings"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal d",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animal documentaries"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal e",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animal ever"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal f",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animals",
+    "mummified extinct animals"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal g",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animal generator"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal h",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animal has the strongest bite"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal i",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animal images"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal j",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animal jam"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal k",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animal kingdom",
+    "mummified prehistoric animal kingdom cast",
+    "mummified prehistoric animal kingdom lodge"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal l",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animal list"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal m",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animal movies",
+    "mummified prehistoric animal museum",
+    "mummified prehistoric animal mastodon"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal n",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animal names"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal o",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animals",
+    "mummified extinct animals"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal p",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animal pictures",
+    "mummified prehistoric animal plushies"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal q",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animal quiz"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal r",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animals",
+    "mummified extinct animals"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal s",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animals",
+    "mummified extinct animals"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal t",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animal toys",
+    "mummified prehistoric animal teeth",
+    "mummified prehistoric animal that ever lived"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal u",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animals",
+    "mummified extinct animals"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal v",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animal videos"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal w",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animals",
+    "mummified extinct animals"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal x",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animals",
+    "mummified extinct animals",
+    "mummified animal"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal y",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animals",
+    "mummified extinct animals"
+   ]
+  },
+  {
+   "seed": "mummified prehistoric animal z",
+   "source": "live",
+   "terms": [
+    "mummified prehistoric animals",
+    "mummified extinct animals",
+    "mummified dinosaurs"
+   ]
+  }
+ ],
+ "unique_terms": 32,
+ "intents": {
+  "general": [
+   "mummified animal",
+   "mummified dinosaurs",
+   "mummified extinct animals",
+   "mummified prehistoric animal alive",
+   "mummified prehistoric animal bigger than blue whale",
+   "mummified prehistoric animal books",
+   "mummified prehistoric animal brigade",
+   "mummified prehistoric animal cave paintings",
+   "mummified prehistoric animal cloning",
+   "mummified prehistoric animal coloring pages",
+   "mummified prehistoric animal documentaries",
+   "mummified prehistoric animal ever",
+   "mummified prehistoric animal generator",
+   "mummified prehistoric animal has the strongest bite",
+   "mummified prehistoric animal images",
+   "mummified prehistoric animal jam",
+   "mummified prehistoric animal kingdom",
+   "mummified prehistoric animal kingdom cast",
+   "mummified prehistoric animal kingdom lodge",
+   "mummified prehistoric animal list",
+   "mummified prehistoric animal mastodon",
+   "mummified prehistoric animal movies",
+   "mummified prehistoric animal museum",
+   "mummified prehistoric animal names",
+   "mummified prehistoric animal pictures",
+   "mummified prehistoric animal plushies",
+   "mummified prehistoric animal quiz",
+   "mummified prehistoric animal teeth",
+   "mummified prehistoric animal that ever lived",
+   "mummified prehistoric animal toys",
+   "mummified prehistoric animal videos",
+   "mummified prehistoric animals"
+  ]
+ },
+ "terms": [
+  "mummified animal",
+  "mummified dinosaurs",
+  "mummified extinct animals",
+  "mummified prehistoric animal alive",
+  "mummified prehistoric animal bigger than blue whale",
+  "mummified prehistoric animal books",
+  "mummified prehistoric animal brigade",
+  "mummified prehistoric animal cave paintings",
+  "mummified prehistoric animal cloning",
+  "mummified prehistoric animal coloring pages",
+  "mummified prehistoric animal documentaries",
+  "mummified prehistoric animal ever",
+  "mummified prehistoric animal generator",
+  "mummified prehistoric animal has the strongest bite",
+  "mummified prehistoric animal images",
+  "mummified prehistoric animal jam",
+  "mummified prehistoric animal kingdom",
+  "mummified prehistoric animal kingdom cast",
+  "mummified prehistoric animal kingdom lodge",
+  "mummified prehistoric animal list",
+  "mummified prehistoric animal mastodon",
+  "mummified prehistoric animal movies",
+  "mummified prehistoric animal museum",
+  "mummified prehistoric animal names",
+  "mummified prehistoric animal pictures",
+  "mummified prehistoric animal plushies",
+  "mummified prehistoric animal quiz",
+  "mummified prehistoric animal teeth",
+  "mummified prehistoric animal that ever lived",
+  "mummified prehistoric animal toys",
+  "mummified prehistoric animal videos",
+  "mummified prehistoric animals"
+ ]
+}
