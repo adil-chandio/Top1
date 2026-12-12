@@ -1,19 +1,21 @@
 {
  "kind": "social",
  "topic": "permafrost wolf",
- "fetched_at": "2026-12-12T20:24:37Z",
+ "fetched_at": "2026-12-12T20:26:19Z",
  "summary": {
-  "row_count": 11,
+  "row_count": 16,
   "sources_hit": [
    "hackernews",
-   "openalex"
+   "openalex",
+   "wikipedia"
   ],
   "counts_by_source": {
    "hackernews": 3,
+   "wikipedia": 5,
    "openalex": 8
   },
-  "wikipedia_30d_views": 0,
-  "max_wikipedia_velocity_x": null,
+  "wikipedia_30d_views": 9473,
+  "max_wikipedia_velocity_x": 1.14,
   "social_engagement_sum": 9
  },
  "rows": [
@@ -28,7 +30,7 @@
     "points": 3,
     "comments": 0
    },
-   "fetched_at": "2026-12-12T20:24:36Z"
+   "fetched_at": "2026-12-12T20:26:17Z"
   },
   {
    "topic": "permafrost wolf",
@@ -41,7 +43,7 @@
     "points": 3,
     "comments": 1
    },
-   "fetched_at": "2026-12-12T20:24:36Z"
+   "fetched_at": "2026-12-12T20:26:17Z"
   },
   {
    "topic": "permafrost wolf",
@@ -54,109 +56,174 @@
     "points": 2,
     "comments": 0
    },
-   "fetched_at": "2026-12-12T20:24:36Z"
+   "fetched_at": "2026-12-12T20:26:17Z"
   },
   {
    "topic": "permafrost wolf",
-   "source": "openalex",
-   "url": "https://openalex.org/W7250439787",
-   "title": "Seasonal Detections of Muskox (Yutthéjëré; Ovibos moschatus) at the Southern Edge of Their Range",
-   "author": "Christine N Dunbar",
-   "published_at": "2027-01-01",
-   "engagement": {
-    "cited_by_count": 0
-   },
-   "fetched_at": "2026-12-12T20:24:37Z"
-  },
-  {
-   "topic": "permafrost wolf",
-   "source": "openalex",
-   "url": "https://doi.org/10.5194/bg-23-9003-2026",
-   "title": "Reassessing the permafrost carbon feedback: the decisive role of dynamic vegetation",
-   "author": "T. Kleinen",
+   "source": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pleistocene_wolf",
+   "title": "Pleistocene wolf",
+   "author": "wikipedia",
    "published_at": "2026-12-11",
    "engagement": {
-    "cited_by_count": 0
+    "views_30d": 2252,
+    "velocity_x": 0.85
    },
-   "fetched_at": "2026-12-12T20:24:37Z"
+   "fetched_at": "2026-12-12T20:26:18Z"
   },
   {
    "topic": "permafrost wolf",
-   "source": "openalex",
-   "url": "https://doi.org/10.5194/essd-18-9553-2026",
-   "title": "Updating the ESA Earth System Model for future gravity mission simulation studies: ESA ESM 3.0",
-   "author": "Linus Shihora",
+   "source": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Ice_Age_species_preserved_as_permafrost_mummies",
+   "title": "List of Ice Age species preserved as permafrost mummies",
+   "author": "wikipedia",
    "published_at": "2026-12-11",
    "engagement": {
-    "cited_by_count": 1
+    "views_30d": 1037,
+    "velocity_x": 1.05
    },
-   "fetched_at": "2026-12-12T20:24:37Z"
+   "fetched_at": "2026-12-12T20:26:18Z"
+  },
+  {
+   "topic": "permafrost wolf",
+   "source": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pleistocene_Park",
+   "title": "Pleistocene Park",
+   "author": "wikipedia",
+   "published_at": "2026-12-11",
+   "engagement": {
+    "views_30d": 2448,
+    "velocity_x": 0.6
+   },
+   "fetched_at": "2026-12-12T20:26:18Z"
+  },
+  {
+   "topic": "permafrost wolf",
+   "source": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Evolution_of_the_wolf",
+   "title": "Evolution of the wolf",
+   "author": "wikipedia",
+   "published_at": "2026-12-11",
+   "engagement": {
+    "views_30d": 3463,
+    "velocity_x": 1.14
+   },
+   "fetched_at": "2026-12-12T20:26:18Z"
+  },
+  {
+   "topic": "permafrost wolf",
+   "source": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Sergey_Zimov",
+   "title": "Sergey Zimov",
+   "author": "wikipedia",
+   "published_at": "2026-12-11",
+   "engagement": {
+    "views_30d": 273,
+    "velocity_x": 0.96
+   },
+   "fetched_at": "2026-12-12T20:26:18Z"
   },
   {
    "topic": "permafrost wolf",
    "source": "openalex",
-   "url": "https://doi.org/10.53055/icimod.1163",
-   "title": "The Yarlung Zangbo–Brahmaputra–Jamuna: A Source-to-Sea System in Transition",
-   "author": "Purna Bahadur Chhetri",
-   "published_at": "2026-12-10",
+   "url": "https://openalex.org/W7204676868",
+   "title": "Permafrost-preserved Late Pleistocene wolf from Yakutia: palaeogenomic and metagenomic perspectives",
+   "author": "Alina Guliaeva",
+   "published_at": "2026-01-01",
    "engagement": {
     "cited_by_count": 0
    },
-   "fetched_at": "2026-12-12T20:24:37Z"
+   "fetched_at": "2026-12-12T20:26:19Z"
   },
   {
    "topic": "permafrost wolf",
    "source": "openalex",
-   "url": "https://doi.org/10.53055/icimod.1165",
-   "title": "Multi-Hazard Risks, Vulnerability, and Resilience",
-   "author": "Faisal Mueen Qamer",
-   "published_at": "2026-12-10",
+   "url": "https://doi.org/10.64898/2026.09.17.746571",
+   "title": "AI-Powered Discovery of Novel RNA Viruses from the Permafrost of a 14,300-Year-Old Pleistocene Wolf",
+   "author": "Syed Zaheer ud-Din",
+   "published_at": "2026-09-18",
    "engagement": {
     "cited_by_count": 0
    },
-   "fetched_at": "2026-12-12T20:24:37Z"
+   "fetched_at": "2026-12-12T20:26:19Z"
   },
   {
    "topic": "permafrost wolf",
    "source": "openalex",
-   "url": "https://doi.org/10.53055/icimod.1172",
-   "title": "Ch3 - Water Extremes and Shared Risk: Hazards, Exposure, Vulnerability, and Responses in the Ganges Basin",
-   "author": "Saswata Sanyal",
-   "published_at": "2026-12-09",
+   "url": "https://openalex.org/W7225289362",
+   "title": "Eukaryotic “zombie” viruses revived from ancient permafrost",
+   "author": "Elena Gutiérrez Velasco",
+   "published_at": "2026-05-29",
    "engagement": {
     "cited_by_count": 0
    },
-   "fetched_at": "2026-12-12T20:24:37Z"
+   "fetched_at": "2026-12-12T20:26:19Z"
   },
   {
    "topic": "permafrost wolf",
    "source": "openalex",
-   "url": "https://doi.org/10.1038/s41597-026-08946-x",
-   "title": "A causal knowledge network of interactions in the Arctic Marine Socio-Ecosystem: a dataset",
-   "author": "Johnna M. Holding",
-   "published_at": "2026-12-09",
+   "url": "https://doi.org/10.5194/essd-18-7515-2026",
+   "title": "A standardized permafrost ground temperature collection for Canada 2025",
+   "author": "Olivia Meier-Legault",
+   "published_at": "2026-10-15",
    "engagement": {
     "cited_by_count": 0
    },
-   "fetched_at": "2026-12-12T20:24:37Z"
+   "fetched_at": "2026-12-12T20:26:19Z"
   },
   {
    "topic": "permafrost wolf",
    "source": "openalex",
-   "url": "https://doi.org/10.48550/arxiv.2612.14578",
-   "title": "Rapid hierarchical Bayesian estimates of high-Arctic methane hotspots by inverting sparse drone-based atmospheric measurements",
-   "author": "Johan Fredrik Agerup",
-   "published_at": "2026-12-09",
+   "url": "https://doi.org/10.71548/24425",
+   "title": "The influence of permafrost extent on rainfall-runoff response across a range of catchments",
+   "author": "Calvin Newbery",
+   "published_at": "2026-01-01",
    "engagement": {
     "cited_by_count": 0
    },
-   "fetched_at": "2026-12-12T20:24:37Z"
+   "fetched_at": "2026-12-12T20:26:19Z"
+  },
+  {
+   "topic": "permafrost wolf",
+   "source": "openalex",
+   "url": "https://doi.org/10.5194/tc-20-4681-2026",
+   "title": "Modeling the Distribution of Mountain Permafrost in Chile",
+   "author": "Alexander Brenning",
+   "published_at": "2026-08-24",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-12T20:26:19Z"
+  },
+  {
+   "topic": "permafrost wolf",
+   "source": "openalex",
+   "url": "https://doi.org/10.1016/j.accre.2026.09.003",
+   "title": "Plant dominated ecosystem respiration of alpine meadow in permafrost region under experimental warming",
+   "author": "Yu Qin",
+   "published_at": "2026-09-01",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-12T20:26:19Z"
+  },
+  {
+   "topic": "permafrost wolf",
+   "source": "openalex",
+   "url": "https://doi.org/10.1038/s41598-026-37305-4",
+   "title": "Microbial communities and biomineralization potential within mountain permafrost of the Devaux ice cave in the Central Pyrenees",
+   "author": "Víctor Muñoz-Hisado",
+   "published_at": "2026-01-26",
+   "engagement": {
+    "cited_by_count": 3
+   },
+   "fetched_at": "2026-12-12T20:26:19Z"
   }
  ],
  "failures": [
   {
-   "source": "bsky",
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "source": "gnews",
+   "error": "HTTPError: HTTP Error 503: Service Unavailable"
   }
  ],
  "honesty": "every row is a fetched response; failures are listed, never fabricated"
