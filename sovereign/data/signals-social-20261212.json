@@ -1,9 +1,9 @@
 {
  "kind": "social",
- "topic": "permafrost worm revived",
- "fetched_at": "2026-12-12T20:50:41Z",
+ "topic": "mantis shrimp",
+ "fetched_at": "2026-12-12T23:17:42Z",
  "summary": {
-  "row_count": 29,
+  "row_count": 26,
   "sources_hit": [
    "gnews",
    "hackernews",
@@ -13,358 +13,319 @@
   "counts_by_source": {
    "gnews": 8,
    "hackernews": 8,
-   "wikipedia": 5,
+   "wikipedia": 2,
    "openalex": 8
   },
-  "wikipedia_30d_views": 52314,
-  "max_wikipedia_velocity_x": 2.04,
-  "social_engagement_sum": 68
+  "wikipedia_30d_views": 28208,
+  "max_wikipedia_velocity_x": 0.31,
+  "social_engagement_sum": 405
  },
  "rows": [
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "gnews",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPbG91T3ZVME5oTXE3cElZd3FPazNQcW9scUF0YTN6T3c1NEFscVRlek1mSTQtTGtzZ0JFTVpSc3hNb1l2a0hGb3dXTEFnaFZWY0p1U3VKWHJLYU9zQ0NXWDljUGFDM3oyQ0ZPV29fd1Zzd0JlMlJuQUdkZFFtdm52QXFkWmYtaEpnVUcyN0s5QXBpZWVGOTFaUUltVm91SjFjNDJRRTk4bUZpb3dJU0ZndNIBtgFBVV95cUxNalhmSzFnZXItd1R3VmtZeWMxcllZZGhTaG5od0dnOGs4bndUTlJKNGZDWjY5SFZhcl80ZTJKNWloTXAwZ0wzTW1HamRFdHN2Ri02UHg0Mm5kekp0dnNfSGRYaWNRMDhuck90LWJzRGd2MldjQXFneFlhR1l1TmlFNkUyMmJVX0RpcklZazBGOEZ0ci0tbldEQVlreXJ4ZnJDR19iOFRoTzQ3aFp3c0FiczNOMDlJQQ?oc=5",
-   "title": "Scientists revive ancient 24,000-year-old ‘zombie worm’ from Arctic ice — then it reproduced - Fox News",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE44UW5NVUI2ZjA1ODJWaXF6UHBvZG9XRUc5MGRfSUJXc0tiSmtLazUtenVfeEJlb1JLRFpFZVk0ZkNrQ3lLUVNqM0JQU3JZTWR4VF9qVEpfVEE3WVFYX0M4T21rVUpwVVRDYzVkLVVkZmdLamhsdldlU1AxZw?oc=5",
+   "title": "Red-sensitive pigments in mantis shrimp eyes act as reversible light switches - Phys.org",
    "author": "",
-   "published_at": "Fri, 24 Apr 2026 07:00:00 GMT",
+   "published_at": "Sat, 17 Oct 2026 07:00:00 GMT",
    "engagement": {},
-   "fetched_at": "2026-12-12T20:50:39Z"
+   "fetched_at": "2026-12-12T23:17:41Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "gnews",
-   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMWt0RTR3NGg0LXo2VGRINERHT3R6LWhNempwNXdKUXRVdXNUcGIyNnZ5N3k2YlQwWHU4cmhfUVBsOWlCbm11OGJTTHJBYU9WWW43VHRXM0wyejRyeEoxS01OTG9mM1dfdEdDa1FBVDlZekc5emR1aE9yTGlEUXpPbDY5cDBGSkViUE1V?oc=5",
-   "title": "A worm that survived 46,000 years in permafrost wows scientists - NPR",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNamNyeVE2Mm9QNWhsM29ORFk2OTU4WGZDMWpLUmFLX0VYVWlxbmczZk0wUWdzRkk1ZkhyT2pQS0JIREh3VkdGWGhTUUZic2poWUFzeWhPeVJXU0NROFlGUzMydW1URFRMZ1d1X0ZLOU9HMXBNWkhtc3hFUjVzMmdKSzJnZDQ1aTktRzYyUzdvU1JlbzdubndCQQ?oc=5",
+   "title": "How the Mantis Shrimp Eye Senses Color - Optics & Photonics News",
    "author": "",
-   "published_at": "Sun, 30 Jul 2023 07:00:00 GMT",
+   "published_at": "Thu, 22 Oct 2026 07:00:00 GMT",
    "engagement": {},
-   "fetched_at": "2026-12-12T20:50:39Z"
+   "fetched_at": "2026-12-12T23:17:41Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "gnews",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOdzlrZXJkTE9rNlA0RFhoS05sOTlGb3I1Y2lZdzFGVmFJaGhHbFlsejAyUXZPejJJZEpMRllKeUh0NXlVNHNGSzByV3daZjQ2cEpwaFc3U3Jhd3JMdVotNkpoNW9TTXdZeUkxV08tdE11S3lObWpaNWJ6Nmc2TnRGMEVZR0tJdElmRHowVFpSWFFNQUZqdWF1eTVVYmtqREo2V0VLY0ZBcF9yZzlwSV9QTmR1ZUJYb0lUazRhS1I3MHQ0dTBreVpvLU5uSEI?oc=5",
-   "title": "24,000-year-old frozen ‘zombie worm’ thawed by scientists — then it shockingly started reproducing - New York Post",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOSFJiUEFqVUxUQThHcW82UXQyeWZuZkVnT3pGM1h5bnhkbnpCQURibnROX2pHVjBJckRUSl9XWFVKRjFVYnBsd1psNHVXd1RoN0w2WmN1Sm84c0dQNUhLY2RWMHpKakNDTnF2eWMtaFR0dDFYS2hSckpMRDdWWU4zc2Nn?oc=5",
+   "title": "Unlocking secrets: Mantis shrimp vision captures unseen - University of Hawaii System",
    "author": "",
-   "published_at": "Sat, 25 Apr 2026 07:00:00 GMT",
+   "published_at": "Wed, 28 Oct 2026 07:00:00 GMT",
    "engagement": {},
-   "fetched_at": "2026-12-12T20:50:39Z"
+   "fetched_at": "2026-12-12T23:17:41Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "gnews",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPY0h1RzQxemRNYUExT1VOUk9KN2xWSzhaYUhmb093NW14RE9CV3g5LXp4M0tweG9FZ1piajB2dlI2WnJ5YUVMWnNxVkhIeUtYODB0UEtMeXkybHJpZkRjc00xQ1B2Z3BpRlk5S19wbjd2NHJMMVdhTmlucURVc3EtSEtDVGdDaW1ueGtaMVZYb0x6MDZIbFpFMXlXbnNjQ194N1ZnbC14N0t3QQ?oc=5",
-   "title": "46,000-Year-Old Worm Possibly Revived from Siberian Permafrost - Scientific American",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBlZkZFMFBXREYzeFhXTURHY3UwOU5RQ3h0X0JHeThnS3RCS1kxMTNhLW5pa1ZyTVo0ZWw4VkN2SUVybVkwY0tiWDAtTFJXX0JXN2hGN3V0UkpwaHU4cktza1YxQnVHbHdUcXBSOTR0eGQ?oc=5",
+   "title": "Spearer Mantis Shrimp - Nautilus Live | Ocean Exploration Trust",
    "author": "",
-   "published_at": "Thu, 27 Jul 2023 07:00:00 GMT",
+   "published_at": "Wed, 07 Oct 2026 07:00:00 GMT",
    "engagement": {},
-   "fetched_at": "2026-12-12T20:50:39Z"
+   "fetched_at": "2026-12-12T23:17:41Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "gnews",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNT2pMdEFwV0U3OERJLW1fanN6d01PZ1ZSd2Z1WUNOOG5odjRpOGNDd25pSlhWYzdsc3h6U2JJV3JURVFaTTdDX0I3Nl9SZHZuODNFd3NaU2VXSjJHREh6T1FqaTF2WHIxWGx4X0F0UEc5YjJlYjRxY0RrNXF2TlpicEc3M0R5NkZUQVJVVXVXMTdfU2pqM0NWejhpNlhPOHQxZWJMVURtSzRqSWPSAbMBQVVfeXFMUDZtRjhKMjUyQ1NhS2tXd1dSVXVWVFV3MFNaVjM2b2dOZjRmUXJiUUhhNFQ4djh5MVkzUGcxSkFHNV9DTnFEUnFDZ1Z5UURZNmVzWFdWTEtNVUJlaXN1UzZBeXQtNFlmWmhLYTE1cEhJN1FTSzhZbDdGNlotanJwNHM2MG5JdW9sdkxqeldyS3dtSDhzVVE2VVBHRE5rNlpNTVFRM0JrZXQ2SzNGdnVfd01IcVE?oc=5",
-   "title": "Ice Age \"Zombie Worm\" Revived After 24,000 Years, Then Began Reproducing - NDTV",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQTlLZER6MWJqNEs2bTFBQTlUUXJHUmNZa1VIbTFNelF6NlE3amRSR1RxSVdrWDN0V1JNZndGd0M5a1g0ZnVVNnRPc3h0WFVQYk13WUo1aFJ2WWREVnBOX01tMlVNdExEN3F4TUFjN2U5Y2hNem5MaGp1R21RakJmSDhIQzdHTHllY1BYVVJCUlRGVFZicGFEZmtYQUNvNjU2X1lWR3VCTldNUHlxYmNDOWt2d2YzQTE1b2dsaw?oc=5",
+   "title": "UH Mānoa researcher helps unlock the secrets of how mantis shrimp see what humans cannot - Maui Now",
    "author": "",
-   "published_at": "Sun, 26 Apr 2026 07:00:00 GMT",
+   "published_at": "Sat, 07 Nov 2026 08:00:00 GMT",
    "engagement": {},
-   "fetched_at": "2026-12-12T20:50:39Z"
+   "fetched_at": "2026-12-12T23:17:41Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "gnews",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNY0hOZlpCZV91V0s1VUY2V3pNRkxwZUxwTDdKSXNyQy02VWg3dkZwQ3BWT0xTRGMzeXVZYlFOazRjMU93MmlBXzhVcFZsQ1ZMSFBZZWtWLVdVd09WRnZGX3BORGpEMkRENU9yZHlXdUJCeWE0OElIWnNBMDRZal92cU9PVDlfUlN0NWlVLWdLZnFIdVNGa2NORHp3?oc=5",
-   "title": "A worm has been revived after 46,000 years in the Siberian permafrost - CNN",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBnRWV0M3gxMVRCQkVrblNkY0ZRZGVza0swdzNiYXlJdFhwSm1wNnJEVWk0MUdZTlRnWkpPSFl0VnR2NnFUYXpSeFpIOXV6ZzBwa181WGl1UXlSQy1uOS1n?oc=5",
+   "title": "Mantis shrimp: The crustacean that packs a punch - Natural History Museum",
    "author": "",
-   "published_at": "Fri, 28 Jul 2023 07:00:00 GMT",
+   "published_at": "Mon, 12 Jan 2026 15:18:06 GMT",
    "engagement": {},
-   "fetched_at": "2026-12-12T20:50:39Z"
+   "fetched_at": "2026-12-12T23:17:41Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "gnews",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNSDNXeWQ5c3R4TWlWTjRDOTh1N2ZxbGNrdl9wNkhFd21MaHN5MVdoVmltVGZlaWxxdmI3NDN0T1RGclpPNUlaZld2bTN4NzlXY3dqUVVlRFJoM2tFaW9sZGFld1NlNnBwY3BWVWp6Z1JsaDF1R1hnUDFZX0diblZFQzhUY2hwUURiZVNnVUhTUDNxTi1wVDFVZnlUY2thbHo0dDVuR1BpQUhqWDhwejFaQjhCeEFkMnJCWk1nOWdB?oc=5",
-   "title": "Scientists Revive 46,000-Year-Old Roundworms From Siberian Permafrost - Smithsonian Magazine",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRDQ2T195R25uRjByaTd6TGlIbVp3bF9ZSzdRbHAzOEdfN3JZSFVSWEh1Skg5VEUtYnlPQnNFbjhfVmpLdXVSLWsyOEdWVmpCR3lXemNDLTItQms0WmpjMVdYT0N3V3c3SXdPaEo2NDN6WXVISFdDMnVPM0QtM3pWNkNiOFJvWklyUHBnT2t3WFY4Y0xoaUR5emJqV0tzVmN4RlRRSmtGeWx6OU5kY1HSAcIBQVVfeXFMTnd4SXVZNXIwWVNnSlprZUk3SDlDbFVucUhMVDVSWUh1c0Jfd2hpRjZNWVJBLThVdXBybzBvMW04N0JIMi1yRHpLUkdNYXJ4QkZ1NV91bmhhbXo3blRURWoxRGZtcmFvejJRT1o4bzEycGlGVmlJNFgyOWVRMi16NzliY3pLTDA5X2lUcDMtT2RCN2s3WG9QbG1XRjNlRUk2RGY0QmNEZkxIT2g3cGR5WVBpSkRzU2FWS2o3SkJsUzFoM3c?oc=5",
+   "title": "UH researchers look to mantis shrimp vision for clues on how eyes sense light - Hawaii News Now",
    "author": "",
-   "published_at": "Fri, 28 Jul 2023 07:00:00 GMT",
+   "published_at": "Wed, 28 Oct 2026 07:00:00 GMT",
    "engagement": {},
-   "fetched_at": "2026-12-12T20:50:39Z"
+   "fetched_at": "2026-12-12T23:17:41Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "gnews",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNR01rYTJ4TGVqeVdYaFhyMnkweTlUTXV6bHhpTVVJWEJPckJtY1F6eXR1ZF93cllVNzF5cFRJeXdqOTd2cTduUExlRUl5QVRGVFNVd0xwM01Ib2k1YV9MSG93bXlWWTRZZ0NZM3ZFUVAwaXcwdVZFa3FWUlFtR0dBTDB3VlhMTlkyTWV4SjBQNkRSbGNaVmlxajF1UC1sWHh1WmhXVjlpOHBoQmpiRjFLaElB?oc=5",
-   "title": "Scientists ‘reanimate’ a worm that was frozen in Siberian permafrost for over 46,000 years - Earth.com",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxORkJreVE3eWdpNU1PWEpiX1pjLWZsYURjYklyak11eVU5bGFoTXZNdjFSTFpOSk1oMlhSZm1RTHJVa09xUHJxMHpTbi1wcFRDc0xTMnhHM2dTMENteFlzaG9LLVVUNlpWb0c5WWo2cm5sa2doZU9oR0JsYWl4OVNwa0tNM2ZzOXpURVlyUjc4a1J6cVRnbDgxTG91RmFPRy1Oc3hLeXhZajNNQzNoYjU4TFhtNjRfbDdTcjZCQjZ1TUV0YzRGZkJ0Sm5Wc09wUkJ1ejl3SFptV0pKUQ?oc=5",
+   "title": "A twisted pattern inside the club of a mantis shrimp stops the animal from breaking its own arm when it punches - Earth.com",
    "author": "",
-   "published_at": "Sat, 18 Oct 2025 07:00:00 GMT",
+   "published_at": "Sat, 14 Nov 2026 08:00:00 GMT",
    "engagement": {},
-   "fetched_at": "2026-12-12T20:50:39Z"
+   "fetched_at": "2026-12-12T23:17:41Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "hackernews",
-   "url": "https://www.scientificamerican.com/article/46-000-year-old-worm-possibly-revived-from-siberian-permafrost/",
-   "title": "46,000-Year-Old Worm Possibly Revived from Siberian Permafrost",
-   "author": "thunderbong",
-   "published_at": "2026-10-02T16:16:27Z",
+   "url": "https://ryanblakeley.net/p/mantis-shrimp-eyes",
+   "title": "Mantis shrimp eyes",
+   "author": "rojobuffalo",
+   "published_at": "2023-02-04T16:51:03Z",
    "engagement": {
-    "points": 3,
-    "comments": 0
+    "points": 90,
+    "comments": 20
    },
-   "fetched_at": "2026-12-12T20:50:39Z"
+   "fetched_at": "2026-12-12T23:17:42Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "hackernews",
-   "url": "https://www.scientificamerican.com/article/46-000-year-old-worm-possibly-revived-from-siberian-permafrost/",
-   "title": "46,000-Year-Old Worm Possibly Revived from Siberian Permafrost",
-   "author": "clouddrover",
-   "published_at": "2023-07-29T05:26:20Z",
+   "url": "https://news.ncsu.edu/2021/03/shrimp-light-tech/",
+   "title": "Mantis shrimp inspires new breed of light sensors",
+   "author": "rbanffy",
+   "published_at": "2021-03-09T16:13:10Z",
    "engagement": {
-    "points": 3,
-    "comments": 0
+    "points": 68,
+    "comments": 13
    },
-   "fetched_at": "2026-12-12T20:50:39Z"
+   "fetched_at": "2026-12-12T23:17:42Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "hackernews",
-   "url": "https://kriorus.ru/news/V-Rossii-ozhivili-42-tysyacheletnih-rovesnikov-sherstistyh-mamontov",
-   "title": "42,000-year old nematode worms, frozen in permafrost, revived",
-   "author": "fortran77",
-   "published_at": "2020-10-22T14:36:29Z",
+   "url": "https://www.wired.com/story/funky-materials-give-the-mantis-shrimp-its-powerful-punch/",
+   "title": "Funky Materials Give the Mantis Shrimp Its Powerful Punch",
+   "author": "wglb",
+   "published_at": "2018-10-18T21:41:22Z",
    "engagement": {
-    "points": 2,
-    "comments": 0
+    "points": 49,
+    "comments": 6
    },
-   "fetched_at": "2026-12-12T20:50:39Z"
+   "fetched_at": "2026-12-12T23:17:42Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "hackernews",
-   "url": "https://www.wsj.com/articles/its-alive-worms-revived-after-46-000-years-in-siberian-permafrost-96ea3922",
-   "title": "Worms Revived After 46,000 Years in Siberian Permafrost",
-   "author": "cs702",
-   "published_at": "2023-07-27T20:02:24Z",
+   "url": "https://phys.org/news/2019-11-mantis-shrimp-world.html",
+   "title": "How mantis shrimp make sense of the world",
+   "author": "dnetesn",
+   "published_at": "2019-11-26T11:13:02Z",
    "engagement": {
-    "points": 4,
-    "comments": 2
+    "points": 37,
+    "comments": 5
    },
-   "fetched_at": "2026-12-12T20:50:39Z"
+   "fetched_at": "2026-12-12T23:17:42Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "hackernews",
-   "url": "https://www.nytimes.com/2023/07/29/science/roundworm-nematodes-siberia-permafrost.html",
-   "title": "Worms Revived After 46,000 Years Frozen in Siberian Permafrost",
-   "author": "Brajeshwar",
-   "published_at": "2023-07-30T14:45:30Z",
+   "url": "https://phys.org/news/2018-05-extreme-mobility-mantis-shrimp-eyes.html",
+   "title": "Extreme mobility of mantis shrimp eyes",
+   "author": "dnetesn",
+   "published_at": "2018-05-02T00:33:23Z",
    "engagement": {
-    "points": 4,
-    "comments": 0
-   },
-   "fetched_at": "2026-12-12T20:50:39Z"
-  },
-  {
-   "topic": "permafrost worm revived",
-   "source": "hackernews",
-   "url": "https://www.livescience.com/63187-siberian-permafrost-worms-revive.html",
-   "title": "Worms Frozen for 42,000 Years Revived",
-   "author": "henryjones",
-   "published_at": "2018-07-27T19:30:34Z",
-   "engagement": {
-    "points": 1,
-    "comments": 1
-   },
-   "fetched_at": "2026-12-12T20:50:39Z"
-  },
-  {
-   "topic": "permafrost worm revived",
-   "source": "hackernews",
-   "url": "https://www.cnn.com/2023/07/28/world/worm-resurrected-frozen-siberian-permafrost-intl-scli-scn/index.html",
-   "title": "A worm has been revived after 46,000 years in the Siberian permafrost",
-   "author": "jb1991",
-   "published_at": "2023-07-28T17:50:52Z",
-   "engagement": {
-    "points": 33,
+    "points": 28,
     "comments": 12
    },
-   "fetched_at": "2026-12-12T20:50:39Z"
+   "fetched_at": "2026-12-12T23:17:42Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "hackernews",
-   "url": "https://www.livescience.com/63187-siberian-permafrost-worms-revive.html",
-   "title": "Worms Frozen for 42,000 Years in Siberian Permafrost Wriggle to Life (2018)",
-   "author": "Elof",
-   "published_at": "2020-02-19T17:34:18Z",
+   "url": "https://www.theatlantic.com/science/archive/2018/04/mantis-shrimp-eye-camera/557195/?single_page=true",
+   "title": "A Camera That Sees Like Mantis Shrimp",
+   "author": "janemanos",
+   "published_at": "2018-04-05T11:51:08Z",
    "engagement": {
-    "points": 3,
-    "comments": 0
+    "points": 24,
+    "comments": 2
    },
-   "fetched_at": "2026-12-12T20:50:39Z"
+   "fetched_at": "2026-12-12T23:17:42Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
+   "source": "hackernews",
+   "url": "http://scienceblogs.com/notrocketscience/2009/10/mantis_shrimp_eyes_outclass_dvd_players_inspire_new_technolo.php",
+   "title": "Mantis shrimp eyes outclass DVD players, inspire new technology",
+   "author": "alexandros",
+   "published_at": "2009-10-27T06:25:44Z",
+   "engagement": {
+    "points": 21,
+    "comments": 4
+   },
+   "fetched_at": "2026-12-12T23:17:42Z"
+  },
+  {
+   "topic": "mantis shrimp",
+   "source": "hackernews",
+   "url": "https://news.ucsb.edu/2024/021466/rolling-punches-how-mantis-shrimp-defend-against-high-speed-strikes",
+   "title": "Rolling with the punches: How mantis shrimp defend against high-speed strikes",
+   "author": "peutetre",
+   "published_at": "2024-05-14T12:17:04Z",
+   "engagement": {
+    "points": 20,
+    "comments": 6
+   },
+   "fetched_at": "2026-12-12T23:17:42Z"
+  },
+  {
+   "topic": "mantis shrimp",
    "source": "wikipedia",
-   "url": "https://en.wikipedia.org/wiki/Panagrolaimus_kolymaensis",
-   "title": "Panagrolaimus kolymaensis",
+   "url": "https://en.wikipedia.org/wiki/Mantis_shrimp",
+   "title": "Mantis shrimp",
    "author": "wikipedia",
    "published_at": "2026-12-11",
    "engagement": {
-    "views_30d": 658,
-    "velocity_x": 1.08
+    "views_30d": 28195,
+    "velocity_x": 0.31
    },
-   "fetched_at": "2026-12-12T20:50:40Z"
+   "fetched_at": "2026-12-12T23:17:42Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "wikipedia",
-   "url": "https://en.wikipedia.org/wiki/Nematode",
-   "title": "Nematode",
+   "url": "https://en.wikipedia.org/wiki/Mr._Mantis_Shrimp",
+   "title": "Mr. Mantis Shrimp",
    "author": "wikipedia",
    "published_at": "2026-12-11",
    "engagement": {
-    "views_30d": 25522,
-    "velocity_x": 1.01
+    "views_30d": 13,
+    "velocity_x": null
    },
-   "fetched_at": "2026-12-12T20:50:40Z"
+   "fetched_at": "2026-12-12T23:17:42Z"
   },
   {
-   "topic": "permafrost worm revived",
-   "source": "wikipedia",
-   "url": "https://en.wikipedia.org/wiki/Retrogressive_thaw_slump",
-   "title": "Retrogressive thaw slump",
-   "author": "wikipedia",
-   "published_at": "2026-12-11",
-   "engagement": {
-    "views_30d": 402,
-    "velocity_x": 2.04
-   },
-   "fetched_at": "2026-12-12T20:50:40Z"
-  },
-  {
-   "topic": "permafrost worm revived",
-   "source": "wikipedia",
-   "url": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
-   "title": "List of longest-living organisms",
-   "author": "wikipedia",
-   "published_at": "2026-12-11",
-   "engagement": {
-    "views_30d": 24341,
-    "velocity_x": 1.16
-   },
-   "fetched_at": "2026-12-12T20:50:41Z"
-  },
-  {
-   "topic": "permafrost worm revived",
-   "source": "wikipedia",
-   "url": "https://en.wikipedia.org/wiki/Psychrophile",
-   "title": "Psychrophile",
-   "author": "wikipedia",
-   "published_at": "2026-12-11",
-   "engagement": {
-    "views_30d": 1391,
-    "velocity_x": 0.96
-   },
-   "fetched_at": "2026-12-12T20:50:41Z"
-  },
-  {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "openalex",
-   "url": "https://doi.org/10.5281/zenodo.18809803",
-   "title": "Extinction, Climate and Food Security, or Simply Soil and Worms: Heart of the Issue, Source of the Problem… and the Solution (albeit Land is no Longer a Carbon Sink)",
-   "author": "Robert John Blakemore",
-   "published_at": "2026-02-28",
+   "url": "https://doi.org/10.5281/zenodo.20570710",
+   "title": "Acceptability of Mantis Shrimp (Stomatopods) as Seasoning Cube",
+   "author": "Jeniffer San Diego-Bosito",
+   "published_at": "2026-06-06",
+   "engagement": {
+    "cited_by_count": 1
+   },
+   "fetched_at": "2026-12-12T23:17:42Z"
+  },
+  {
+   "topic": "mantis shrimp",
+   "source": "openalex",
+   "url": "https://openalex.org/W7130485866",
+   "title": "A brief analysis of progress in mantis shrimp bioacoustics",
+   "author": "John A. Fornshell",
+   "published_at": "2026-03-01",
    "engagement": {
     "cited_by_count": 0
    },
-   "fetched_at": "2026-12-12T20:50:41Z"
+   "fetched_at": "2026-12-12T23:17:42Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "openalex",
-   "url": "https://doi.org/10.55905/edicon.978-65-83115-45-4_2",
-   "title": "CRYOSPHERE COLLAPSE: ANTARCTIC CLIMATE CHANGE AND THWAITES GLACIER INSTABILITY",
-   "author": "Janevane Silva de Castro",
-   "published_at": "2026-01-01",
+   "url": "https://doi.org/10.19227/3a0zz086",
+   "title": "Mantis shrimp target training for coexistence in a multi-species habitat",
+   "author": "Erin Maroon",
+   "published_at": "2026-10-31",
    "engagement": {
     "cited_by_count": 0
    },
-   "fetched_at": "2026-12-12T20:50:41Z"
+   "fetched_at": "2026-12-12T23:17:42Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "openalex",
-   "url": "https://doi.org/10.55905/edicon.978-65-83115-45-4_1",
-   "title": "DEVELOPMENT AND CHARACTERIZATION OF MEAL FROM GIANT MEALWORM (ZOPHOBAS MORIO) LARVAE AIMING FOR ITS USE IN THE FOOD INDUSTRY",
-   "author": "Ícaro Gonçalves Azevedo Vinhal Borges",
-   "published_at": "2026-01-01",
+   "url": "https://doi.org/10.1080/17451000.2026.2670331",
+   "title": "Understanding the capture dynamics of mantis shrimp, Squilla mantis, in Mediterranean small-scale fisheries",
+   "author": "Konstantinos Ganias",
+   "published_at": "2026-06-04",
+   "engagement": {
+    "cited_by_count": 1
+   },
+   "fetched_at": "2026-12-12T23:17:42Z"
+  },
+  {
+   "topic": "mantis shrimp",
+   "source": "openalex",
+   "url": "https://doi.org/10.1002/rar2.70248",
+   "title": "Biomimetic composites inspired by mantis shrimp for aerospace applications",
+   "author": "Shuai Tong",
+   "published_at": "2026-02-01",
    "engagement": {
     "cited_by_count": 0
    },
-   "fetched_at": "2026-12-12T20:50:41Z"
+   "fetched_at": "2026-12-12T23:17:42Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "openalex",
-   "url": "https://doi.org/10.55905/edicon.978-65-83115-45-4",
-   "title": "Ecology: A Study of Urban and Rural Environments",
-   "author": "Dariane Cristina Catapan",
-   "published_at": "2026-01-01",
+   "url": "https://doi.org/10.21608/scvmj.2025.416936.1210",
+   "title": "Heavy Metal Residues Depuration in Mantis Shrimp by Cumin Extract",
+   "author": "samaa Mahmoud Elghayati",
+   "published_at": "2025-12-30",
    "engagement": {
     "cited_by_count": 0
    },
-   "fetched_at": "2026-12-12T20:50:41Z"
+   "fetched_at": "2026-12-12T23:17:42Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "openalex",
-   "url": "https://doi.org/10.55905/edicon.978-65-83115-45-4_3",
-   "title": "IN VITRO PRE-CONDITIONING IN SUGARCANE (SACCHARUM OFFICINARUM L.) WITH SALICYLIC ACID FOR SALT STRESS TOLERANCE",
-   "author": "Letícia Yuri Matsunaga",
-   "published_at": "2026-01-01",
+   "url": "https://doi.org/10.1016/j.cbpa.2026.112000",
+   "title": "Effect of temperature on the swimming ability of mantis shrimp, Oratosquilla oratoria",
+   "author": "Weidi Wang",
+   "published_at": "2026-04-15",
    "engagement": {
     "cited_by_count": 0
    },
-   "fetched_at": "2026-12-12T20:50:41Z"
+   "fetched_at": "2026-12-12T23:17:42Z"
   },
   {
-   "topic": "permafrost worm revived",
+   "topic": "mantis shrimp",
    "source": "openalex",
-   "url": "https://doi.org/10.5281/zenodo.19504923",
-   "title": "L2. Vijay's Law: Everything in the Universe Is Alive and Conscious: Life and Consciousness as Fundamental Properties of Matter",
-   "author": "Vijay Shankar Sharma",
-   "published_at": "2026-04-11",
+   "url": "https://doi.org/10.29303/jbt.v26i2.11522",
+   "title": "Zinc (Zn) Accumulation in Mantis Shrimp (Harpiosquilla raphidea) from Sungsang, Banyuasin",
+   "author": "Ryan Syekhan",
+   "published_at": "2026-05-07",
    "engagement": {
     "cited_by_count": 0
    },
-   "fetched_at": "2026-12-12T20:50:41Z"
-  },
-  {
-   "topic": "permafrost worm revived",
-   "source": "openalex",
-   "url": "https://doi.org/10.3390/life16101718",
-   "title": "The Unresolved Paradox of Viable Microorganisms in Ancient Halite",
-   "author": "Colby Renshaw",
-   "published_at": "2026-10-14",
-   "engagement": {
-    "cited_by_count": 0
-   },
-   "fetched_at": "2026-12-12T20:50:41Z"
-  },
-  {
-   "topic": "permafrost worm revived",
-   "source": "openalex",
-   "url": "https://doi.org/10.1093/ismejo/wrag023",
-   "title": "Phage infection fronts trigger early sporulation and viral entrapment in bacterial populations",
-   "author": "Andreea Măgălie",
-   "published_at": "2026-01-01",
-   "engagement": {
-    "cited_by_count": 8
-   },
-   "fetched_at": "2026-12-12T20:50:41Z"
+   "fetched_at": "2026-12-12T23:17:42Z"
   }
  ],
  "failures": [],
