@@ -39,7 +39,7 @@ CACHE = os.path.join(DATA, "social-cache")
 UA = "SOVEREIGN-radar/2.0 (research; mailto:sovereign@example.invalid)"
 TIMEOUT = 15
 
-ALL_SOURCES = ("bsky", "hn", "wiki", "openalex", "rss")
+ALL_SOURCES = ("gnews", "hn", "wiki", "openalex", "bsky", "rss")
 
 
 def now():
@@ -163,19 +163,42 @@ def fetch_hn(topic, limit=10, offline=False):
 
 def fetch_wiki_velocity(topic, limit=5, offline=False):
     """Find matching Wikipedia page & compute 30d vs prior-30d daily view velocity."""
+    q_enc = urllib.parse.quote(topic)
     s_url = (
         "https://en.wikipedia.org/w/api.php?action=opensearch"
-        f"&search={urllib.parse.quote(topic)}&limit={min(max(limit, 1), 5)}&format=json"
+        f"&search={q_enc}&limit={min(max(limit, 1), 5)}&format=json"
     )
     body, meta = _http_get(s_url, f"wiki_search_{topic}", offline=offline)
-    if not body:
-        return [], meta.get("error") or "no response"
-    try:
-        data = json.loads(body.decode("utf-8", "replace"))
-        titles = data[1] if len(data) > 1 else []
-        urls = data[3] if len(data) > 3 else []
-    except Exception as exc:  # noqa: BLE001
-        return [], f"parse: {exc}"
+    titles, urls = [], []
+    if body:
+        try:
+            data = json.loads(body.decode("utf-8", "replace"))
+            titles = data[1] if len(data) > 1 else []
+            urls = data[3] if len(data) > 3 else []
+        except Exception:  # noqa: BLE001
+            pass
+
+    if not titles:
+        ft_url = (
+            "https://en.wikipedia.org/w/api.php?action=query&list=search"
+            f"&srsearch={q_enc}&srlimit={min(max(limit, 1), 5)}&format=json"
+        )
+        ft_body, ft_meta = _http_get(ft_url, f"wiki_ft_{topic}", offline=offline)
+        if ft_body:
+            try:
+                hits = (json.loads(ft_body.decode("utf-8", "replace")).get("query") or {}).get("search") or []
+                for h in hits:
+                    t = (h.get("title") or "").strip()
+                    if t:
+                        titles.append(t)
+                        urls.append("https://en.wikipedia.org/wiki/" + urllib.parse.quote(t.replace(" ", "_")))
+            except Exception:  # noqa: BLE001
+                pass
+        elif not body:
+            return [], ft_meta.get("error") or meta.get("error") or "no response"
+
+    if not titles:
+        return [], None
 
     end_d = datetime.now(timezone.utc).date() - timedelta(days=1)
     start_d = end_d - timedelta(days=59)
@@ -222,7 +245,11 @@ def fetch_wiki_velocity(topic, limit=5, offline=False):
 def fetch_openalex_velocity(topic, limit=8, offline=False):
     key = (os.environ.get("SOVEREIGN_OPENALEX_KEY")
            or os.environ.get("OPENALEX_API_KEY") or "").strip()
-    qs = f"search={urllib.parse.quote(topic)}&sort=publication_date:desc&per-page={min(max(limit, 1), 15)}&mailto=sovereign@example.invalid"
+    since = (datetime.now(timezone.utc).date() - timedelta(days=365)).isoformat()
+    qs = (
+        f"search={urllib.parse.quote(topic)}&filter=from_publication_date:{since}"
+        f"&per-page={min(max(limit, 1), 15)}&mailto=sovereign@example.invalid"
+    )
     hdrs = {}
     if key:
         qs += f"&api_key={urllib.parse.quote(key)}"
@@ -284,6 +311,14 @@ def parse_rss_xml(xml_bytes, topic, feed_url, limit=5):
             "fetched_at": now(),
         })
     return rows
+
+
+def fetch_gnews_rss(topic, limit=8, offline=False):
+    url = f"https://news.google.com/rss/search?q={urllib.parse.quote(topic)}&hl=en-US&gl=US&ceid=US:en"
+    rows, err = fetch_rss_feed(url, topic, limit=limit, offline=offline)
+    for r in rows:
+        r["source"] = "gnews"
+    return rows, err
 
 
 def fetch_rss_feed(url, topic, limit=5, offline=False):
@@ -355,13 +390,15 @@ def cmd_check(_a):
 def cmd_scan(a):
     topic = a.topic
     limit = a.limit
-    srcs = [s.strip().lower() for s in (a.sources or "bsky,hn,wiki,openalex").split(",") if s.strip()]
+    srcs = [s.strip().lower() for s in (a.sources or "gnews,hn,wiki,openalex").split(",") if s.strip()]
     if "all" in srcs:
         srcs = list(ALL_SOURCES)
     rows, failures = [], []
 
     for s in srcs:
-        if s in ("bsky", "bluesky"):
+        if s == "gnews":
+            got, err = fetch_gnews_rss(topic, limit=limit, offline=a.offline)
+        elif s in ("bsky", "bluesky"):
             got, err = fetch_bsky(topic, limit=limit, offline=a.offline)
         elif s in ("hn", "hackernews"):
             got, err = fetch_hn(topic, limit=limit, offline=a.offline)
@@ -440,7 +477,7 @@ def main(argv=None):
     sub.add_parser("check", help="inspect configured cross-platform radar instruments")
     sc = sub.add_parser("scan", help="pull cross-platform demand signals for a topic")
     sc.add_argument("--topic", required=True)
-    sc.add_argument("--sources", default="bsky,hn,wiki,openalex", help="comma-separated sources or all")
+    sc.add_argument("--sources", default="gnews,hn,wiki,openalex", help="comma-separated sources or all")
     sc.add_argument("--feeds", nargs="*", default=[], help="RSS/Atom feed URLs")
     sc.add_argument("--youtube", nargs="*", default=[], help="video ids (agent-reach fallback)")
     sc.add_argument("--limit", type=int, default=8)

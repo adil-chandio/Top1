@@ -302,7 +302,7 @@ jobs:
             skips)   python3 sovereign/signals.py skips  --video $ARGS   --out sovereign/data/signals-skips-$(date -u +%Y%m%d).json --json > /dev/null ;;
             rss)     python3 sovereign/signals.py rss    --channel $ARGS --out sovereign/data/signals-rss-$(date -u +%Y%m%d).json   --json > /dev/null ;;
             suggest) python3 sovereign/signals.py suggest --seed "$ARGS" --alphabet --out sovereign/data/signals-suggest-$(date -u +%Y%m%d).json --json > /dev/null ;;
-            social)  python3 sovereign/social.py scan --topic "$ARGS" --sources bsky,hn,wiki,openalex --out sovereign/data/signals-social-$(date -u +%Y%m%d).json ;;
+            social)  python3 sovereign/social.py scan --topic "$ARGS" --sources gnews,hn,wiki,openalex --out sovereign/data/signals-social-$(date -u +%Y%m%d).json ;;
             *) echo "unknown signals_mode: $MODE"; exit 1 ;;
           esac
 
