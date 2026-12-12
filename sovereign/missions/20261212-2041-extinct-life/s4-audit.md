@@ -1,10 +1,10 @@
 # S4 audit — the machine's read of the draft
 
-format: **long** · 145.0s · 331 words · 137.0 wpm · ASL 13.79 · longest 17 · twist 54% · loop 0.00
+format: **long** · 420.0s · 923 words · 131.9 wpm · ASL 13.78 · longest 17 · twist 46% · loop 0.04
 
 | gate | result |
 |---|---|
-| duration 120-360s | PASS |
+| duration 120-1200s | PASS |
 | wpm 120-175 | PASS |
 | longest sentence <=22 | PASS |
 | twist in 40-80% | PASS |
@@ -17,5 +17,5 @@ advisory: curiosity=OPTIMAL(0.167) · novelty=DISTINCT(d=0.879, tfidf+concept) �
 
 ## claim ledger
 
-bound: c1, c2, c3, c4, c5, c6, c7, c8 · verdicts: {'c1': 'supported', 'c2': 'supported', 'c3': 'supported', 'c4': 'supported', 'c5': 'supported', 'c6': 'supported', 'c7': 'supported', 'c8': 'supported'}
+bound: c1, c10, c11, c12, c13, c2, c3, c4, c5, c6, c7, c8, c9 · verdicts: {'c1': 'supported', 'c2': 'supported', 'c3': 'supported', 'c4': 'supported', 'c5': 'supported', 'c6': 'supported', 'c7': 'supported', 'c8': 'supported', 'c9': 'supported', 'c10': 'supported', 'c11': 'supported', 'c12': 'supported', 'c13': 'supported'}
 

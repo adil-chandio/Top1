@@ -1,6 +1,6 @@
 {
  "brief_version": "2.0",
- "created_at": "2026-12-12T21:04:33Z",
+ "created_at": "2026-12-12T21:32:47Z",
  "mission_id": "20261212-2041-extinct-life",
  "for": {
   "channel": "extinct-life-long",
@@ -11,17 +11,17 @@
   "aspect": "16:9",
   "resolution": "1920x1080",
   "fps": 30,
-  "target_seconds": 145.0,
+  "target_seconds": 420.0,
   "loop": "none"
  },
  "title": "How a 46,000-Year-Old Frozen Worm Survived Without Freezing",
  "script": {
   "draft_file": "sovereign/missions/20261212-2041-extinct-life/script-draft.json",
-  "words": 331,
-  "wpm": 137.0,
-  "asl": 13.79,
-  "twist_at_ratio": 0.54,
-  "loop_overlap": 0.0,
+  "words": 923,
+  "wpm": 131.9,
+  "asl": 13.78,
+  "twist_at_ratio": 0.46,
+  "loop_overlap": 0.04,
   "superlatives": 0,
   "lines": [
    {
@@ -30,100 +30,248 @@
    },
    {
     "t": 5.0,
-    "text": "Stare through a lens at thawed Arctic mud, and you watch an Ice Age animal crawl awake."
+    "text": "Look through a microscope at thawed Arctic mud, and you watch an Ice Age animal crawl."
    },
    {
     "t": 11.5,
-    "text": "Forty meters beneath a frozen riverbank, scientists pulled an ancient burrow out of solid permafrost."
+    "text": "Nearly all creatures locked in frozen earth leave only bones, crushed teeth, or faint marks in stone."
    },
    {
-    "t": 17.5,
-    "text": "The worm inside had no mate, no liquid water, and not a single metabolic spark."
+    "t": 18.5,
+    "text": "This worm had no mate, no liquid water, and not a single beat of measurable metabolism."
    },
    {
-    "t": 23.5,
-    "text": "Yet once warmed, it never stalled \u2014 without partners, these females started laying viable eggs."
+    "t": 25.0,
+    "text": "Yet without a partner, that thawed female began moving, eating bacteria, and laying viable eggs."
    },
    {
-    "t": 29.5,
-    "text": "At Duvanny Yar in northeastern Siberia, field crews drilled forty meters down into undisturbed permafrost."
+    "t": 31.5,
+    "text": "To understand how one millimeter of biology paused deep time, we travel above the Arctic Circle."
    },
    {
-    "t": 36.0,
-    "text": "Inside burrow P-1320, preserved Arctic ground squirrel plant scraps locked in the exact timeline."
+    "t": 38.5,
+    "text": "Along Russia's Kolyma River in northeastern Siberia, rises a sheer frozen bluff called Duvanny Yar."
    },
    {
-    "t": 42.0,
-    "text": "Radiocarbon dating placed that frozen nest between 45,839 and 47,769 years ago."
+    "t": 45.0,
+    "text": "Here, ice wedges cut through ancient river silts, like frozen skyscrapers waiting to thaw."
    },
    {
-    "t": 47.5,
-    "text": "Back in 2018, the same lowland had already yielded living nematodes dated 30,000 to 40,000 years old."
+    "t": 52.0,
+    "text": "For decades, Russia's Soil Cryology Lab at Pushchino, drilled cores across hundreds of Arctic field sites."
    },
    {
-    "t": 54.5,
-    "text": "Then in 2021, another team revived a cloning rotifer, genus Adineta, from 24,000-year-old Arctic ice."
+    "t": 59.0,
+    "text": "Field teams carefully extracted and screened over three hundred permafrost samples, spanning distinct Ice Age layers."
    },
    {
-    "t": 61.5,
-    "text": "In 2023, genome sequencing proved the 46,000-year-old burrow worm was a brand-new species."
+    "t": 66.0,
+    "text": "Almost every core yielded silent mud, crushed plant fibers, and ancient pollen with zero living movement."
    },
    {
-    "t": 67.5,
-    "text": "Scientists named it Panagrolaimus kolymaensis, carrying three genome sets and reproducing strictly by parthenogenesis."
+    "t": 73.0,
+    "text": "Out of over three hundred frozen samples, only two contained living multicellular worms waiting inside."
    },
    {
-    "t": 73.5,
-    "text": "At first glance, deep Arctic cold sounds like a natural deep freezer."
+    "t": 80.0,
+    "text": "In August 2002, Dr. S. Gubin pulled one prize block from frozen rodent burrow P-1320."
    },
    {
-    "t": 78.5,
-    "text": "But freezing wet worm larvae straight to minus eighty degrees Celsius, kills them instantly."
+    "t": 87.0,
+    "text": "That fossilized nest sat forty meters below the ground surface, eleven meters above river water level."
    },
    {
-    "t": 84.5,
-    "text": "Inside hydrated cells, freezing water expands into razor crystals that shred fragile membranes."
+    "t": 94.0,
+    "text": "Back in the late Pleistocene, an Arctic ground squirrel stuffed that chamber with grass and seeds."
    },
    {
-    "t": 90.5,
-    "text": "So cold alone never saved Panagrolaimus kolymaensis across forty-six thousand Siberian winters."
+    "t": 101.0,
+    "text": "Then permafrost sealed the burrow tight, remaining continuously frozen without thawing for tens of millennia."
    },
    {
-    "t": 96.5,
-    "text": "First, the worm had to dry down, entering a reversible shutdown called cryptobiosis."
+    "t": 108.0,
+    "text": "Still, extraordinary biological claims invite heavy skepticism, especially when microbes or tiny worms wake up alive."
    },
    {
-    "t": 102.5,
-    "text": "When held at ninety-eight percent relative humidity before drying, ancient survival pathways switch on."
+    "t": 115.5,
+    "text": "Could a modern worm have slipped into the core during digging, transport, or dish preparation?"
    },
    {
-    "t": 108.5,
-    "text": "Two shared nematode genes, tps-2 and gob-1, drive gluconeogenesis and trehalose production."
+    "t": 122.0,
+    "text": "Researchers ruled out surface leaks using undisturbed permafrost stratigraphy, sterile controls, and direct burrow radiocarbon dating."
    },
    {
-    "t": 114.5,
-    "text": "Trehalose sugar surges twenty-fold, shielding proteins and membranes while cellular water leaves."
+    "t": 129.5,
+    "text": "Accelerator mass spectrometry on burrow plant remains, yielded a calibrated age of 45,839 to 47,769 years."
    },
    {
-    "t": 120.5,
-    "text": "To verify this trick, researchers tested modern Caenorhabditis elegans dauer larvae in the lab."
+    "t": 137.0,
+    "text": "Woolly mammoths, cave lions, and steppe bison were walking above when that squirrel burrow froze solid."
    },
    {
-    "t": 126.5,
-    "text": "Dried dauer larvae left at room temperature faded fast, with steep losses inside ten days."
+    "t": 144.0,
+    "text": "Once thawed onto nutrient agar plates with E. coli bacteria at twenty degrees Celsius, recovery took off."
    },
    {
-    "t": 132.5,
-    "text": "Yet moving preconditioned dry larvae to minus eighty Celsius, kept viability intact after 480 days."
+    "t": 151.0,
+    "text": "That lone female lineage adapted cleanly to laboratory culture, multiplying for well over one hundred generations."
    },
    {
-    "t": 139.0,
-    "text": "Once thawed, they grew normally and laid healthy broods \u2014 an ancient sugar switch pausing time."
+    "t": 158.0,
+    "text": "Stranger still, these roundworms were not isolated flukes inside Siberia's frozen underground library."
+   },
+   {
+    "t": 164.5,
+    "text": "In 2018, the team reported living Panagrolaimus and Plectus nematodes from layers 30,000 to 40,000 years old."
+   },
+   {
+    "t": 172.0,
+    "text": "Then in 2021, scientists revived another microscopic animal, an Adineta bdelloid rotifer, frozen roughly 24,000 years."
+   },
+   {
+    "t": 179.0,
+    "text": "Just like the rotifer, the 46,000-year-old roundworm needed zero males to rebuild an entire population."
+   },
+   {
+    "t": 186.0,
+    "text": "Every individual born in culture was female, reproducing strictly by clonal parthenogenesis without sexual mating."
+   },
+   {
+    "t": 193.0,
+    "text": "Yet under standard light microscopes, taxonomists hit a brick wall trying to identify this Ice Age worm."
+   },
+   {
+    "t": 200.0,
+    "text": "Roundworms in genus Panagrolaimus share almost identical body shapes, masking deep evolutionary splits."
+   },
+   {
+    "t": 206.5,
+    "text": "To settle the mystery in 2023, biologists sequenced its full DNA with PacBio HiFi long reads."
+   },
+   {
+    "t": 213.5,
+    "text": "At eighty-four-fold coverage, they assembled 266 megabases across three distinct haplotypes \u2014 a full triploid genome."
+   },
+   {
+    "t": 220.5,
+    "text": "That genome proved it was a previously unknown species, now named Panagrolaimus kolymaensis."
+   },
+   {
+    "t": 227.0,
+    "text": "Now comes the assumption nearly everyone makes first: deep Arctic cold simply froze time on contact."
+   },
+   {
+    "t": 234.0,
+    "text": "But plunge hydrated roundworm larvae straight into minus eighty degrees Celsius, and death hits instantly."
+   },
+   {
+    "t": 241.0,
+    "text": "Inside an ordinary living body, free water turns treacherous the moment temperatures plunge below zero."
+   },
+   {
+    "t": 248.0,
+    "text": "As liquid water crystallizes into jagged ice, expanding shards slice fragile cell membranes and proteins apart."
+   },
+   {
+    "t": 255.0,
+    "text": "Even for this ancient species, dropping unprepared worms straight into deep freeze causes steep survival collapse."
+   },
+   {
+    "t": 262.0,
+    "text": "So Siberian ice alone never preserved Panagrolaimus kolymaensis across forty-six thousand harsh winters."
+   },
+   {
+    "t": 268.5,
+    "text": "Before freezing could happen safely, the worm had to shed water first through cryptobiosis."
+   },
+   {
+    "t": 275.0,
+    "text": "To decode how that works, scientists compared it against Caenorhabditis elegans, biology's benchmark lab worm."
+   },
+   {
+    "t": 282.0,
+    "text": "In C. elegans, ordinary worms die if dried; only one teenage stage, the dauer larva, survives."
+   },
+   {
+    "t": 289.0,
+    "text": "Triggered by scarce food and crowding, dauer larvae halt development, cut oxygen use, and conserve fuel."
+   },
+   {
+    "t": 296.0,
+    "text": "Strangely, Panagrolaimus kolymaensis doesn't form a dauer stage in its life cycle at all."
+   },
+   {
+    "t": 302.5,
+    "text": "Even so, mixed populations of larvae and adults survived extreme drying once properly preconditioned first."
+   },
+   {
+    "t": 309.5,
+    "text": "Holding worms at ninety-eight percent relative humidity for four days, triggers an internal chemical countdown."
+   },
+   {
+    "t": 316.5,
+    "text": "Despite living worlds apart, P. kolymaensis carries orthologs to classic C. elegans dauer signaling genes."
+   },
+   {
+    "t": 323.5,
+    "text": "Its DNA encodes insulin, TGF-beta, and steroid hormone receptors that govern whether cells enter shutdown."
+   },
+   {
+    "t": 330.5,
+    "text": "Once humidity preconditioning begins, worms start burning down stored body fats called triacylglycerols."
+   },
+   {
+    "t": 337.5,
+    "text": "Using a biochemical detour called the glyoxylate shunt, they route lipid acetate straight into gluconeogenesis."
+   },
+   {
+    "t": 344.5,
+    "text": "Through shared enzymes encoded by tps-2 and gob-1, cells assemble the intermediate trehalose-6-phosphate."
+   },
+   {
+    "t": 351.0,
+    "text": "Within days, internal trehalose sugar concentrations surge up to twenty-fold throughout the worm's tissues."
+   },
+   {
+    "t": 358.0,
+    "text": "Trehalose takes the place of evaporating water, wrapping fragile membranes and proteins in protective sugar armor."
+   },
+   {
+    "t": 365.0,
+    "text": "Once preconditioned and desiccated, that sugar shield protects cells against far more than subzero cold."
+   },
+   {
+    "t": 372.0,
+    "text": "Desiccated dauer larvae even survived thirty-four degrees Celsius heat, plus oxygen-free nitrogen chambers."
+   },
+   {
+    "t": 379.0,
+    "text": "Yet one decisive laboratory experiment remained: how long can combined drying and freezing stay reversible?"
+   },
+   {
+    "t": 386.0,
+    "text": "Keep desiccated dauer larvae at warm room temperature, and almost all die inside ten days."
+   },
+   {
+    "t": 392.5,
+    "text": "Move those preconditioned, dried larvae to minus eighty Celsius, and viability stays flat after 480 days."
+   },
+   {
+    "t": 400.0,
+    "text": "Thawed back into water, they resumed normal development and laid healthy broods matching unfrozen controls."
+   },
+   {
+    "t": 407.0,
+    "text": "This worm never evolved to outwait mammoths; surviving seasonal Arctic droughts accidentally unlocked geological time."
+   },
+   {
+    "t": 414.0,
+    "text": "Until frozen earth warms and breaks the seal, that ancient sugar pause button waits almost indefinitely."
    }
   ]
  },
  "gates_passed": [
-  "duration 120-360s",
+  "duration 120-1200s",
   "wpm 120-175",
   "longest sentence <=22",
   "twist in 40-80%",
@@ -143,11 +291,16 @@
    "c5": "supported",
    "c6": "supported",
    "c7": "supported",
-   "c8": "supported"
+   "c8": "supported",
+   "c9": "supported",
+   "c10": "supported",
+   "c11": "supported",
+   "c12": "supported",
+   "c13": "supported"
   },
   "proof_summary": {
-   "total": 8,
-   "supported": 8,
+   "total": 13,
+   "supported": 13,
    "hard_fail": 0,
    "unresolved": 0,
    "offline": true

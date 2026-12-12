@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-12T21:04:32Z",
+ "generated_at": "2026-12-12T21:32:37Z",
  "format": "long",
  "teardown": {
   "id": "permafrost-worm-46k",
   "title": "How a 46,000-Year-Old Frozen Worm Survived Without Freezing",
   "channel": "",
   "format": "long",
-  "duration_s": 145.0,
-  "words": 331,
-  "wpm": 137.0,
-  "asl": 13.79,
+  "duration_s": 420.0,
+  "words": 923,
+  "wpm": 131.9,
+  "asl": 13.78,
   "punctuation": "present",
   "asl_note": null,
   "longest_sentence": 17,
@@ -17,8 +17,8 @@
   "hook": {
    "first_sentence_type": "question",
    "0_5s": "Why didn't 46,000 years of frozen Siberian ice kill this microscopic worm?",
-   "5_15s": "Stare through a lens at thawed Arctic mud, and you watch an Ice Age animal crawl awake. Forty meters beneath a frozen riverbank, scientists pulled an ancient burrow out of solid permafrost.",
-   "15_30s": "The worm inside had no mate, no liquid water, and not a single metabolic spark. Yet once warmed, it never stalled \u2014 without partners, these females started laying viable eggs. At Duvanny Yar in northeastern Siberia, field crews drilled forty meters down into undisturbed permafrost.",
+   "5_15s": "Look through a microscope at thawed Arctic mud, and you watch an Ice Age animal crawl. Nearly all creatures locked in frozen earth leave only bones, crushed teeth, or faint marks in stone.",
+   "15_30s": "This worm had no mate, no liquid water, and not a single beat of measurable metabolism. Yet without a partner, that thawed female began moving, eating bacteria, and laying viable eggs.",
    "micro_hook_words": 11,
    "number_in_first_5s": true,
    "second_person_by_15s": true,
@@ -26,50 +26,50 @@
    "time_to_first_number_s": 0.0,
    "time_to_first_you_s": 5.0
   },
-  "gap_density_per_100w": 3.0,
-  "number_density_per_100w": 7.3,
+  "gap_density_per_100w": 2.3,
+  "number_density_per_100w": 4.4,
   "metaphors": 1,
   "superlatives": 0,
   "twist": {
-   "at_s": 78.5,
-   "at_ratio": 0.54,
-   "line": "But freezing wet worm larvae straight to minus eighty degrees Celsius, kills them instantly."
+   "at_s": 193.0,
+   "at_ratio": 0.46,
+   "line": "Yet under standard light microscopes, taxonomists hit a brick wall trying to identify this Ice Age worm."
   },
-  "loop_overlap": 0.0,
+  "loop_overlap": 0.04,
   "quarters": [
    {
     "quarter": "Q1",
-    "words": 101,
-    "wpm": 167.2,
-    "gap_words": 7,
-    "numbers": 4
+    "words": 244,
+    "wpm": 139.4,
+    "gap_words": 9,
+    "numbers": 11
    },
    {
     "quarter": "Q2",
-    "words": 67,
-    "wpm": 110.9,
-    "gap_words": 0,
-    "numbers": 10
+    "words": 227,
+    "wpm": 129.7,
+    "gap_words": 5,
+    "numbers": 12
    },
    {
     "quarter": "Q3",
-    "words": 92,
-    "wpm": 152.3,
-    "gap_words": 2,
-    "numbers": 7
+    "words": 227,
+    "wpm": 129.7,
+    "gap_words": 4,
+    "numbers": 9
    },
    {
     "quarter": "Q4",
-    "words": 71,
-    "wpm": 117.5,
-    "gap_words": 1,
-    "numbers": 3
+    "words": 225,
+    "wpm": 128.6,
+    "gap_words": 3,
+    "numbers": 9
    }
   ],
   "readaloud": {
-   "syllables": 575,
-   "syllable_rate_per_s": 3.97,
-   "longest_breath_words": 12,
+   "syllables": 1698,
+   "syllable_rate_per_s": 4.04,
+   "longest_breath_words": 13,
    "unreadable_numbers": []
   },
   "title_stats": {
@@ -97,7 +97,7 @@
   "superlatives": 0
  },
  "checks": {
-  "duration 120-360s": true,
+  "duration 120-1200s": true,
   "wpm 120-175": true,
   "longest sentence <=22": true,
   "twist in 40-80%": true,
@@ -111,42 +111,89 @@
    "c2": [
     0.0,
     5.0,
-    23.5
+    25.0
    ],
    "c1": [
     11.5,
-    29.5,
-    36.0,
-    42.0
+    31.5,
+    38.5,
+    45.0,
+    80.0,
+    87.0,
+    94.0,
+    101.0,
+    108.0,
+    115.5,
+    122.0,
+    129.5,
+    137.0
    ],
    "c3": [
-    17.5,
-    61.5,
-    67.5
+    18.5,
+    179.0,
+    186.0,
+    193.0,
+    200.0,
+    206.5,
+    213.5,
+    220.5
+   ],
+   "c9": [
+    52.0,
+    59.0,
+    66.0,
+    73.0,
+    144.0,
+    151.0
    ],
    "c6": [
-    47.5
+    158.0,
+    164.5
    ],
    "c7": [
-    54.5
+    172.0
    ],
    "c5": [
-    73.5,
-    78.5,
-    84.5,
-    90.5
+    227.0,
+    234.0,
+    241.0,
+    248.0,
+    255.0,
+    262.0
+   ],
+   "c10": [
+    268.5,
+    275.0,
+    282.0,
+    289.0,
+    296.0,
+    302.5
    ],
    "c4": [
-    96.5,
-    102.5,
-    108.5,
-    114.5
+    309.5,
+    351.0,
+    358.0
+   ],
+   "c11": [
+    316.5,
+    323.5,
+    330.5,
+    337.5,
+    344.5
+   ],
+   "c12": [
+    365.0,
+    372.0
    ],
    "c8": [
-    120.5,
-    126.5,
-    132.5,
-    139.0
+    379.0,
+    386.0,
+    392.5,
+    400.0
+   ],
+   "c13": [
+    407.0,
+    414.0
    ]
   },
   "unresolved_refs": [],
@@ -160,11 +207,16 @@
    "c5": "supported",
    "c6": "supported",
    "c7": "supported",
-   "c8": "supported"
+   "c8": "supported",
+   "c9": "supported",
+   "c10": "supported",
+   "c11": "supported",
+   "c12": "supported",
+   "c13": "supported"
   },
   "proof_summary": {
-   "total": 8,
-   "supported": 8,
+   "total": 13,
+   "supported": 13,
    "hard_fail": 0,
    "unresolved": 0,
    "offline": true

@@ -1,7 +1,7 @@
 {
  "id": "20261212-2041-extinct-life",
  "created_at": "2026-12-12T20:41:09Z",
- "updated_at": "2026-12-12T21:04:33Z",
+ "updated_at": "2026-12-12T21:32:47Z",
  "niche": "extinct-life",
  "channel": "extinct-life-long",
  "format": "long",
@@ -71,9 +71,9 @@
     "/home/user/Top1/sovereign/missions/20261212-2041-extinct-life/s4-audit.json"
    ],
    "blockers": [],
-   "started_at": "2026-12-12T21:04:32Z",
-   "finished_at": "2026-12-12T21:04:32Z",
-   "approved_at": "2026-12-12T21:04:33Z"
+   "started_at": "2026-12-12T21:32:37Z",
+   "finished_at": "2026-12-12T21:32:37Z",
+   "approved_at": "2026-12-12T21:32:46Z"
   },
   "S5": {
    "title": "compose the plan",
@@ -84,9 +84,9 @@
     "/home/user/Top1/sovereign/out/2026-12-12-permafrost-worm-46k.brief.json"
    ],
    "blockers": [],
-   "started_at": "2026-12-12T21:04:33Z",
-   "finished_at": "2026-12-12T21:04:33Z",
-   "approved_at": "2026-12-12T21:04:33Z"
+   "started_at": "2026-12-12T21:32:47Z",
+   "finished_at": "2026-12-12T21:32:47Z",
+   "approved_at": "2026-12-12T21:32:47Z"
   }
  }
 }

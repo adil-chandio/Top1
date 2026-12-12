@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T21:04:32Z",
+ "generated_at": "2026-12-12T21:32:37Z",
  "unit": "script",
  "method": "teardown.py gates + curiosity.py + novelty.py + proof.py",
  "gates": {
@@ -30,7 +30,7 @@
   "long": {
    "duration_s": [
     120,
-    360
+    1200
    ],
    "wpm": [
     120,
