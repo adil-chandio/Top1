@@ -1,7 +1,12 @@
-PROOF LIVE · 5 claims · supported=5 · hard_fail=0 · unresolved=0
+PROOF LIVE · 5 claims · supported=3 · hard_fail=1 · unresolved=1
 
-[supported] c1 (abstract_present_nli_skipped · ev=europepmc_abstract)  She is about 57,000 years old.
-[supported] c2 (abstract_present_nli_skipped · ev=europepmc_abstract)  A miner found her melting out of permafrost near Dawson City in 2016.
-[supported] c3 (abstract_present_nli_skipped · ev=europepmc_abstract)  Isotopes in her tissue show a diet of aquatic resources, including fis
-[supported] c4 (abstract_present_nli_skipped · ev=europepmc_abstract)  Her stomach still held the remains of her last meal — she died shortly
-[supported] c5 (abstract_present_nli_skipped · ev=europepmc_abstract)  Soft tissue was preserved intact: fur, lips and internal organs surviv
+[supported] c1 (nli_supported · ev=europepmc_abstract)  She is about 57,000 years old.
+   NLI=SUPPORT: The abstract explicitly states that Zhùr lived approximately 57,000 years ago, which matches the claim.
+[supported] c2 (nli_supported · ev=europepmc_abstract)  A miner found her melting out of permafrost near Dawson City in 2016.
+   NLI=SUPPORT: The abstract explicitly confirms that the mummified wolf pup was found in permafrost near Dawson City in 2016.
+[supported] c3 (nli_supported · ev=europepmc_abstract)  Isotopes in her tissue show a diet of aquatic resources, including fis
+   NLI=SUPPORT: The abstract explicitly states that analysis of the wolf pup revealed she ate aquatic resources during her short life.
+[contradicted] c4 (nli_contradicted · ev=europepmc_abstract)  Her stomach still held the remains of her last meal — she died shortly
+   NLI=CONTRADICT: The paper states the wolf pup died during a den collapse, contradicting the claim that she died shortly after eating based on the remains of her last meal.
+[weak] c5 (nli_not_mentioned · ev=europepmc_abstract)  Soft tissue was preserved intact: fur, lips and internal organs surviv
+   NLI=NOT_MENTION: The abstract mentions the wolf pup is a mummified and complete mummy, but does not explicitly state that fur, lips, and internal organs survive intact.

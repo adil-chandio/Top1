@@ -1,11 +1,11 @@
 provider gemini  (https://generativelanguage.googleapis.com/v1beta/openai)
   gemini-3.5-flash-lite              OK       ready
-  gemini-3.8-flash                   OK       ready
-  gemini-3.6-flash                   OK       ready
-  gemini-4-hydrogen                  OK       ready
+  gemini-3.8-flash                   REFUSED  TimeoutError: The read operation timed out
+  gemini-3.6-flash                   REFUSED  TimeoutError: The read operation timed out
+  gemini-4-hydrogen                  REFUSED  TimeoutError: The read operation timed out
 provider groq  (https://api.groq.com/openai/v1)
   qwen/qwen3.8-27b                   OK       ready
   openai/gpt-oss-120b                OK       ready
   openai/gpt-oss-20b                 OK       ready
 
-usable (7): gemini/gemini-3.5-flash-lite, gemini/gemini-3.8-flash, gemini/gemini-3.6-flash, gemini/gemini-4-hydrogen, groq/qwen/qwen3.8-27b, groq/openai/gpt-oss-120b, groq/openai/gpt-oss-20b
+usable (4): gemini/gemini-3.5-flash-lite, groq/qwen/qwen3.8-27b, groq/openai/gpt-oss-120b, groq/openai/gpt-oss-20b

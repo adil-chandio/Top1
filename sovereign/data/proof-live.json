@@ -1,9 +1,9 @@
 {
  "summary": {
   "total": 5,
-  "supported": 5,
-  "hard_fail": 0,
-  "unresolved": 0,
+  "supported": 3,
+  "hard_fail": 1,
+  "unresolved": 1,
   "offline": false
  },
  "claims": [
@@ -11,7 +11,7 @@
    "id": "c1",
    "text": "She is about 57,000 years old.",
    "verdict": "supported",
-   "reason": "abstract_present_nli_skipped",
+   "reason": "nli_supported",
    "resolved": {
     "title": "A mummified Pleistocene gray wolf pup",
     "year": 2020,
@@ -23,19 +23,23 @@
     "type": null
    },
    "evidence_source": "europepmc_abstract",
-   "nli": null,
-   "checked_at": "2026-12-12T19:36:27Z",
+   "nli": {
+    "verdict": "SUPPORT",
+    "quote": "She lived approximately 57,000 years ago",
+    "reason": "The abstract explicitly states that Zh\u00f9r lived approximately 57,000 years ago, which matches the claim."
+   },
+   "checked_at": "2026-12-12T19:38:59Z",
    "source": "openalex",
    "notes": [
-    "checked 2026-12-12T19:36:27Z \u2014 retraction status is a snapshot, not a guarantee"
-   ],
-   "nli_error": "name '_GOOD_MODEL' is not defined"
+    "NLI supported (europepmc_abstract): The abstract explicitly states that Zh\u00f9r lived approximately 57,000 years ago, which matches the claim.",
+    "checked 2026-12-12T19:38:59Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
   },
   {
    "id": "c2",
    "text": "A miner found her melting out of permafrost near Dawson City in 2016.",
    "verdict": "supported",
-   "reason": "abstract_present_nli_skipped",
+   "reason": "nli_supported",
    "resolved": {
     "title": "A mummified Pleistocene gray wolf pup",
     "year": 2020,
@@ -47,19 +51,23 @@
     "type": null
    },
    "evidence_source": "europepmc_abstract",
-   "nli": null,
-   "checked_at": "2026-12-12T19:36:39Z",
+   "nli": {
+    "verdict": "SUPPORT",
+    "quote": "In July 2016, a mummified carcass of an ancient wolf (Canis lupus) pup... was discovered in thawing permafrost in the Klondike goldfields, near Dawson City, Yukon, Canada",
+    "reason": "The abstract explicitly confirms that the mummified wolf pup was found in permafrost near Dawson City in 2016."
+   },
+   "checked_at": "2026-12-12T19:39:03Z",
    "source": "openalex",
    "notes": [
-    "checked 2026-12-12T19:36:39Z \u2014 retraction status is a snapshot, not a guarantee"
-   ],
-   "nli_error": "name '_GOOD_MODEL' is not defined"
+    "NLI supported (europepmc_abstract): The abstract explicitly confirms that the mummified wolf pup was found in permafrost near Dawson City in 2016.",
+    "checked 2026-12-12T19:39:03Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
   },
   {
    "id": "c3",
    "text": "Isotopes in her tissue show a diet of aquatic resources, including fish.",
    "verdict": "supported",
-   "reason": "abstract_present_nli_skipped",
+   "reason": "nli_supported",
    "resolved": {
     "title": "A mummified Pleistocene gray wolf pup",
     "year": 2020,
@@ -71,19 +79,23 @@
     "type": null
    },
    "evidence_source": "europepmc_abstract",
-   "nli": null,
-   "checked_at": "2026-12-12T19:36:39Z",
+   "nli": {
+    "verdict": "SUPPORT",
+    "quote": "During her short life, she ate aquatic resources",
+    "reason": "The abstract explicitly states that analysis of the wolf pup revealed she ate aquatic resources during her short life."
+   },
+   "checked_at": "2026-12-12T19:39:04Z",
    "source": "openalex",
    "notes": [
-    "checked 2026-12-12T19:36:39Z \u2014 retraction status is a snapshot, not a guarantee"
-   ],
-   "nli_error": "name '_GOOD_MODEL' is not defined"
+    "NLI supported (europepmc_abstract): The abstract explicitly states that analysis of the wolf pup revealed she ate aquatic resources during her short life.",
+    "checked 2026-12-12T19:39:04Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
   },
   {
    "id": "c4",
    "text": "Her stomach still held the remains of her last meal \u2014 she died shortly after eating.",
-   "verdict": "supported",
-   "reason": "abstract_present_nli_skipped",
+   "verdict": "contradicted",
+   "reason": "nli_contradicted",
    "resolved": {
     "title": "A mummified Pleistocene gray wolf pup",
     "year": 2020,
@@ -95,19 +107,23 @@
     "type": null
    },
    "evidence_source": "europepmc_abstract",
-   "nli": null,
-   "checked_at": "2026-12-12T19:36:39Z",
+   "nli": {
+    "verdict": "CONTRADICT",
+    "quote": "she died in her den during a collapse of the sediments",
+    "reason": "The paper states the wolf pup died during a den collapse, contradicting the claim that she died shortly after eating based on the remains of her last meal."
+   },
+   "checked_at": "2026-12-12T19:39:04Z",
    "source": "openalex",
    "notes": [
-    "checked 2026-12-12T19:36:39Z \u2014 retraction status is a snapshot, not a guarantee"
-   ],
-   "nli_error": "name '_GOOD_MODEL' is not defined"
+    "NLI contradicted by europepmc_abstract: The paper states the wolf pup died during a den collapse, contradicting the claim that she died shortly after eating based on the remains of her last meal.",
+    "checked 2026-12-12T19:39:04Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
   },
   {
    "id": "c5",
    "text": "Soft tissue was preserved intact: fur, lips and internal organs survive.",
-   "verdict": "supported",
-   "reason": "abstract_present_nli_skipped",
+   "verdict": "weak",
+   "reason": "nli_not_mentioned",
    "resolved": {
     "title": "A mummified Pleistocene gray wolf pup",
     "year": 2020,
@@ -119,13 +135,17 @@
     "type": null
    },
    "evidence_source": "europepmc_abstract",
-   "nli": null,
-   "checked_at": "2026-12-12T19:36:39Z",
+   "nli": {
+    "verdict": "NOT_MENTION",
+    "quote": "",
+    "reason": "The abstract mentions the wolf pup is a mummified and complete mummy, but does not explicitly state that fur, lips, and internal organs survive intact."
+   },
+   "checked_at": "2026-12-12T19:39:05Z",
    "source": "openalex",
    "notes": [
-    "checked 2026-12-12T19:36:39Z \u2014 retraction status is a snapshot, not a guarantee"
-   ],
-   "nli_error": "name '_GOOD_MODEL' is not defined"
+    "NLI unmentioned in europepmc_abstract: The abstract mentions the wolf pup is a mummified and complete mummy, but does not explicitly state that fur, lips, and internal organs survive intact.",
+    "checked 2026-12-12T19:39:05Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
   }
  ]
 }
