@@ -44,18 +44,16 @@ PROVIDERS = {
         "key_envs": ("GEMINI_API_KEY", "GOOGLE_API_KEY"),
         "model_env": "GEMINI_MODEL",
         "models": [
-            "gemini-3.8-flash",
-            "gemini-4-hydrogen",
             "gemini-3.5-flash-lite",
+            "gemini-3.8-flash",
             "gemini-3.6-flash",
-            "gemini-2.5-flash-lite",
+            "gemini-4-hydrogen",
         ],
         "vision_models": {
-            "gemini-3.8-flash",
-            "gemini-4-hydrogen",
             "gemini-3.5-flash-lite",
+            "gemini-3.8-flash",
             "gemini-3.6-flash",
-            "gemini-2.5-flash-lite",
+            "gemini-4-hydrogen",
         },
         "extra_headers": {},
     },
@@ -64,8 +62,8 @@ PROVIDERS = {
         "key_envs": ("GROQ_API_KEY",),
         "model_env": "GROQ_MODEL",
         "models": [
-            "openai/gpt-oss-120b",
             "qwen/qwen3.8-27b",
+            "openai/gpt-oss-120b",
             "openai/gpt-oss-20b",
         ],
         "vision_models": {
@@ -280,8 +278,9 @@ def complete(prompt, system=None, json_mode=False, images=None, max_tokens=1200,
 
 
 def parse_json_reply(text):
-    """Extract JSON object/array from raw model reply, stripping markdown fences."""
+    """Extract JSON object/array from raw model reply, stripping <think> & fences."""
     s = (text or "").strip()
+    s = re.sub(r"<think>.*?</think>", "", s, flags=re.S).strip()
     if s.startswith("```"):
         s = re.sub(r"^```[a-zA-Z0-9_-]*\s*", "", s)
         s = re.sub(r"\s*```$", "", s)
@@ -408,14 +407,15 @@ def cmd_probe(a):
             text, usage, err = _post_chat(
                 p, m,
                 [{"role": "user", "content": "reply with the single word: ready"}],
-                max_tokens=16, temperature=0,
+                max_tokens=512, temperature=0,
             )
             ok = err is None and bool((text or "").strip())
+            clean_reply = re.sub(r"<think>.*?</think>", "", text or "", flags=re.S).strip()
             row = {
                 "provider": p["name"],
                 "model": m,
                 "ok": ok,
-                "reply": (text or "").strip()[:40] if ok else None,
+                "reply": clean_reply[:40] if ok else None,
                 "error": err,
                 "usage": usage,
             }

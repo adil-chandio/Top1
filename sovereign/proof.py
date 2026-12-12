@@ -317,8 +317,8 @@ def entailment_check(claim_text, paper_title, abstract_text, llm_fn=None):
     try:
         ans = llm_fn(
             prompt,
-            system="You are a strict scientific fact-checking NLI judge. Never extrapolate beyond the text.",
-            max_tokens=220,
+            system="You are a strict scientific fact-checking NLI judge. Reply valid JSON only.",
+            max_tokens=600,
             temperature=0.0,
         )
         v = str(ans.get("verdict") or "").upper().strip()
@@ -328,9 +328,9 @@ def entailment_check(claim_text, paper_title, abstract_text, llm_fn=None):
                 "quote": str(ans.get("quote") or "")[:200],
                 "reason": str(ans.get("reason") or "")[:240],
             }
-    except Exception:  # noqa: BLE001
-        return None
-    return None
+        return {"verdict": "SKIPPED", "error": f"invalid verdict field: {ans}"}
+    except Exception as exc:  # noqa: BLE001
+        return {"verdict": "SKIPPED", "error": str(exc)[:200]}
 
 
 # ---------------------------------------------------------------------- verdict
@@ -486,8 +486,8 @@ def check_claim(claim, cache, offline, rw_dois=None, use_nli=True, llm_fn=None):
             out["reason"] = "metadata_only_no_abstract"
         elif use_nli and out["text"]:
             nli = entailment_check(out["text"], resolved_title, abstract_text, llm_fn=llm_fn)
-            out["nli"] = nli
-            if nli:
+            if nli and nli.get("verdict") in ("SUPPORT", "CONTRADICT", "NOT_MENTION"):
+                out["nli"] = nli
                 if nli["verdict"] == "CONTRADICT":
                     out["verdict"] = "contradicted"
                     out["reason"] = "nli_contradicted"
@@ -501,6 +501,8 @@ def check_claim(claim, cache, offline, rw_dois=None, use_nli=True, llm_fn=None):
                     out["notes"].append(f"NLI supported ({ev_src}): {nli['reason']}")
             else:
                 out["reason"] = "abstract_present_nli_skipped"
+                if nli and nli.get("error"):
+                    out["nli_error"] = nli["error"]
         else:
             out["reason"] = "abstract_present_nli_disabled"
 

@@ -51,7 +51,7 @@ class TestLLMRouter(unittest.TestCase):
             )
 
     def test_parse_json_reply_strips_fences(self):
-        raw = '```json\n{"verdict": "SUPPORT", "reason": "ok"}\n```'
+        raw = '<think>checking {braces} inside thought</think>\n```json\n{"verdict": "SUPPORT", "reason": "ok"}\n```'
         parsed, err = llm.parse_json_reply(raw)
         self.assertIsNone(err)
         self.assertEqual(parsed["verdict"], "SUPPORT")
