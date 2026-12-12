@@ -1,31 +1,22 @@
 #!/usr/bin/env python3
 """
-clickmodel.py — thumbnail/title click model v0.5, trained on OUR OWN cohort.
+clickmodel.py — thumbnail/title click model (v0.6 calibrated ridge + ranker).
 
     python3 sovereign/clickmodel.py train \
         --metrics sovereign/missions/<id>/s3-thumb-metrics.json \
         --ingest "sovereign/data/ingest-*.json" \
-        --out sovereign/data/clickmodel.json
+        --tune-lam --out sovereign/data/clickmodel.json
     python3 sovereign/clickmodel.py score --model sovereign/data/clickmodel.json \
         --image thumb.png --title "FISH?"
+    python3 sovereign/clickmodel.py rank --model sovereign/data/clickmodel.json \
+        --titles "57,000-Year-Old Meal Inside Her|Her Last Meal Stayed Frozen" \
+        --images thumb-B-final.png,thumb-B-clean.png
 
-Two models, because the data comes in two shapes:
-  title_model  every ingest row with a measured outlier — titles are cheap,
-               so this one can reach n≈90 and gets stronger with every pull
-  thumb_model  the rows that also have measured thumbnail metrics (n=8 today)
-Score averages whatever is available and reports each part separately.
+Two calibrated ridge models trained on OUR OWN cohort:
+  title_model  every ingest row with measured outlier (title shape + curiosity concreteness/gap)
+  thumb_model  rows with measured thumbnail forensics (full-res + 168x94 mobile saliency)
 
-Method (the Cengineer00/thumbnail-scorer recipe, MIT, verified 2026-12-01):
-label = log2(outlier = views / channel-median), ridge regression in closed
-form — numpy only, runs anywhere sovereign runs. CLIP+LightGBM is the CI/Kaggle
-v2 and is deliberately NOT here.
-
-Honesty rules:
-  * each model reports its own n and its own LOOCV. Tiny n means descriptive,
-    not predictive, and the model file says so.
-  * rows without a measured outlier are dropped and counted, never imputed.
-  * a score is a packaging input, NOT a decision: it must still clear
-    curiosity.py and the safety vetoes before it touches a live thumbnail.
+Exit: 0 ok · 2 bad input.
 """
 from __future__ import annotations
 
@@ -41,23 +32,37 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
 sys.path.insert(0, HERE)
-from thumbs import measure  # noqa: E402  sibling instrument, same folder
+from curiosity import concreteness as cur_concreteness, gap_present as cur_gap  # noqa: E402
+from thumbs import measure  # noqa: E402
 
 TITLE_FEATURES = ["t_words", "t_chars", "t_question", "t_digit", "t_caps"]
-THUMB_FEATURES = ["contrast", "bright", "saturation", "colour", "edges",
-                  "near_white", "aspect"] + TITLE_FEATURES
+TITLE_FEATURES_V2 = TITLE_FEATURES + ["t_conc", "t_gap"]
+
+THUMB_BASE_FEATURES = [
+    "contrast", "bright", "saturation", "colour", "edges", "near_white", "aspect",
+]
+THUMB_V2_EXTRAS = [
+    "contrast_168x94", "focal_isolation", "hue_contrast_bg_fg", "legibility_ratio",
+]
+THUMB_FEATURES = THUMB_BASE_FEATURES + TITLE_FEATURES
+THUMB_FEATURES_V2 = THUMB_BASE_FEATURES + THUMB_V2_EXTRAS + TITLE_FEATURES_V2
+
+LAM_GRID = (0.3, 1.0, 3.0, 10.0, 30.0)
 
 
 def title_feats(t):
     t = t or ""
     words = [w for w in t.split() if w]
     letters = [c for c in t if c.isalpha()]
+    conc, _hits, _raw = cur_concreteness(t)
     return {
         "t_words": float(len(words)),
         "t_chars": float(len(t)),
         "t_question": 1.0 if "?" in t else 0.0,
         "t_digit": 1.0 if any(c.isdigit() for c in t) else 0.0,
         "t_caps": round(sum(1 for c in letters if c.isupper()) / max(len(letters), 1), 3),
+        "t_conc": float(conc),
+        "t_gap": 1.0 if cur_gap(t) else 0.0,
     }
 
 
@@ -74,27 +79,34 @@ def _row_xy(r, feats):
 
 
 def load_thumb_xy(path):
-    with open(path) as fh:
+    with open(path, encoding="utf-8") as fh:
         d = json.load(fh)
     rows = d.get("rows") if isinstance(d, dict) else d
     if not isinstance(rows, list):
         raise ValueError("expected {rows: [...]} or a bare list")
+
+    # Use enriched V2 features if all valid outlier rows carry them
+    labelled = [r for r in rows if r.get("outlier") and float(r["outlier"]) > 0]
+    use_v2 = bool(labelled) and all(all(r.get(k) is not None for k in THUMB_V2_EXTRAS) for r in labelled)
+    feats = THUMB_FEATURES_V2 if use_v2 else THUMB_FEATURES
+
     X, y, used, dropped = [], [], 0, 0
     for r in rows:
         try:
-            xi, yi = _row_xy(r, THUMB_FEATURES)
+            xi, yi = _row_xy(r, feats)
             X.append(xi)
             y.append(yi)
             used += 1
         except ValueError:
             dropped += 1
-    return np.array(X, dtype=np.float64), np.array(y, dtype=np.float64), used, dropped
+    return np.array(X, dtype=np.float64), np.array(y, dtype=np.float64), used, dropped, feats
 
 
-def load_title_xy(ingest_glob):
+def load_title_xy(ingest_glob, use_v2=True):
+    feats = TITLE_FEATURES_V2 if use_v2 else TITLE_FEATURES
     X, y, seen, dropped = [], [], set(), 0
     for p in sorted(glob.glob(ingest_glob)):
-        with open(p) as fh:
+        with open(p, encoding="utf-8") as fh:
             d = json.load(fh)
         for r in d.get("videos", []):
             vid = r.get("video_id")
@@ -102,21 +114,18 @@ def load_title_xy(ingest_glob):
                 continue
             seen.add(vid)
             try:
-                xi, yi = _row_xy(r, TITLE_FEATURES)
+                xi, yi = _row_xy(r, feats)
                 X.append(xi)
                 y.append(yi)
             except ValueError:
                 dropped += 1
-    return np.array(X, dtype=np.float64), np.array(y, dtype=np.float64), len(y), dropped
+    return np.array(X, dtype=np.float64), np.array(y, dtype=np.float64), len(y), dropped, feats
 
 
 def fit_ridge(X, y, lam=1.0):
     mu, sd = X.mean(0), np.where(X.std(0) < 1e-9, 1.0, X.std(0))
     Z = (X - mu) / sd
     Zb = np.hstack([np.ones((len(Z), 1)), Z])
-    # penalise feature weights only — never the intercept. (Zeroing A[0,0] after
-    # adding lam*I leaves the intercept column near-singular: standardised Z has
-    # ~zero column sums, so the intercept decouples from everything.)
     pen = lam * np.eye(Zb.shape[1])
     pen[0, 0] = 0.0
     w = np.linalg.solve(Zb.T @ Zb + pen, Zb.T @ y)
@@ -134,47 +143,84 @@ def loocv(X, y, lam=1.0):
     preds = np.array(preds)
     ss_res = float(((y - preds) ** 2).sum())
     ss_tot = float(((y - y.mean()) ** 2).sum()) or 1.0
-    r = float(np.corrcoef(y, preds)[0, 1]) if len(y) > 2 else 0.0
-    return {"r_loocv": round(r, 3), "rmse_loocv": round(float(np.sqrt(ss_res / len(y))), 3),
-            "r2_loocv": round(1.0 - ss_res / ss_tot, 3)}
+    if len(y) > 2 and preds.std() > 1e-9 and y.std() > 1e-9:
+        r = float(np.corrcoef(y, preds)[0, 1])
+    else:
+        r = 0.0
+    return {
+        "r_loocv": round(r, 3),
+        "rmse_loocv": round(float(np.sqrt(ss_res / len(y))), 3),
+        "r2_loocv": round(1.0 - ss_res / ss_tot, 3),
+    }
 
 
-def train_part(X, y, feats, lam, used, dropped, label):
+def tune_lambda(X, y, grid=LAM_GRID):
+    best_lam = 1.0
+    best_cv = None
+    for lam in grid:
+        cv = loocv(X, y, lam=lam)
+        if best_cv is None or cv["rmse_loocv"] < best_cv["rmse_loocv"]:
+            best_cv = cv
+            best_lam = lam
+    return best_lam, best_cv
+
+
+def train_part(X, y, feats, lam, used, dropped, label, tune=False):
     if used < 4:
         raise SystemExit(f"error: {label}: only {used} labelled row(s) — under 4 points is astrology")
+    if tune:
+        lam, cv = tune_lambda(X, y)
+    else:
+        cv = loocv(X, y, lam)
     w, mu, sd = fit_ridge(X, y, lam)
-    return {"features": feats, "label": label,
-            "weights": [round(float(v), 5) for v in w],
-            "mean": [round(float(v), 5) for v in mu],
-            "std": [round(float(v), 5) for v in sd],
-            "n_train": used, "n_dropped": dropped, "loocv": loocv(X, y, lam)}
+    return {
+        "features": feats,
+        "label": label,
+        "lam": lam,
+        "weights": [round(float(v), 5) for v in w],
+        "mean": [round(float(v), 5) for v in mu],
+        "std": [round(float(v), 5) for v in sd],
+        "n_train": used,
+        "n_dropped": dropped,
+        "loocv": cv,
+    }
 
 
 def cmd_train(a):
     model = {
-        "kind": "clickmodel-v0.5-ridge",
+        "kind": "clickmodel-v0.6-ridge",
         "trained_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "label": "log2(outlier = views / channel_median)",
         "warning": "cohort models — descriptive rankings of OUR options, not general CTR predictors. "
-                   "Every score must still clear curiosity.py + safety vetoes.",
+                   "Every score must still clear curiosity.py + 168x94 mobile checks + safety vetoes.",
     }
-    try:
-        X, y, used, dropped = load_thumb_xy(a.metrics)
-        model["thumb_model"] = train_part(X, y, THUMB_FEATURES, a.lam, used, dropped, model["label"])
-        print(f"thumb_model : {used} rows ({dropped} dropped) · "
-              f"LOOCV {model['thumb_model']['loocv']}")
-    except FileNotFoundError:
-        print("thumb_model : skipped (no --metrics file)")
+    if a.metrics:
+        try:
+            X, y, used, dropped, tfeats = load_thumb_xy(a.metrics)
+            model["thumb_model"] = train_part(
+                X, y, tfeats, a.lam, used, dropped, model["label"], tune=a.tune_lam
+            )
+            print(
+                f"thumb_model : {used} rows ({dropped} dropped, lam={model['thumb_model']['lam']}) · "
+                f"LOOCV {model['thumb_model']['loocv']}"
+            )
+        except FileNotFoundError:
+            print("thumb_model : skipped (no --metrics file)")
     if a.ingest:
-        X, y, used, dropped = load_title_xy(a.ingest)
-        model["title_model"] = train_part(X, y, TITLE_FEATURES, a.lam, used, dropped, model["label"])
-        print(f"title_model : {used} rows ({dropped} dropped, all ingest files) · "
-              f"LOOCV {model['title_model']['loocv']}")
+        X, y, used, dropped, qfeats = load_title_xy(a.ingest, use_v2=True)
+        model["title_model"] = train_part(
+            X, y, qfeats, a.lam, used, dropped, model["label"], tune=a.tune_lam
+        )
+        print(
+            f"title_model : {used} rows ({dropped} dropped, lam={model['title_model']['lam']}) · "
+            f"LOOCV {model['title_model']['loocv']}"
+        )
     if "thumb_model" not in model and "title_model" not in model:
         print("error: nothing trained", file=sys.stderr)
         return 2
     out = a.out or os.path.join(DATA, "clickmodel.json")
-    with open(out, "w") as fh:
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    with open(out, "w", encoding="utf-8") as fh:
         json.dump(model, fh, indent=1)
     print(f"model -> {out}")
     return 0
@@ -186,41 +232,91 @@ def _predict(part, x):
     return float(w[0] + w[1:] @ z)
 
 
-def cmd_score(a):
-    try:
-        with open(a.model) as fh:
-            m = json.load(fh)
-    except Exception as e:
-        print(f"error: cannot read model: {e}", file=sys.stderr)
-        return 2
-    tf = title_feats(a.title)
+def score_pair(model, title="", image_path=""):
+    tf = title_feats(title)
     preds = {}
-    if "title_model" in m:
-        p = m["title_model"]
+    if "title_model" in model and title:
+        p = model["title_model"]
         preds["title"] = round(_predict(p, np.array([tf[k] for k in p["features"]])), 3)
-    if a.image:
-        if not os.path.exists(a.image):
-            print(f"error: no such image: {a.image}", file=sys.stderr)
-            return 2
-        if "thumb_model" in m:
-            p = m["thumb_model"]
-            met = measure(a.image)
+    thumb_info = None
+    if image_path:
+        if not os.path.exists(image_path):
+            raise FileNotFoundError(image_path)
+        thumb_info = measure(image_path)
+        if "thumb_model" in model:
+            p = model["thumb_model"]
+            met = dict(thumb_info)
             met.update(tf)
             preds["thumb"] = round(_predict(p, np.array([met[k] for k in p["features"]])), 3)
     if not preds:
-        print("error: no model part can score this input", file=sys.stderr)
-        return 2
+        raise ValueError("no model part can score this input")
     yhat = sum(preds.values()) / len(preds)
-    out = {
-        "image": a.image or None,
-        "title": a.title,
+    return {
+        "image": image_path or None,
+        "title": title,
         "parts": preds,
         "predicted_log2_outlier": round(yhat, 3),
         "predicted_outlier_x": round(2.0 ** yhat, 2),
-        "gate": "INPUT ONLY — must still clear curiosity.py and the safety vetoes "
-                "before it goes near a live thumbnail",
+        "curiosity": {"concreteness": tf["t_conc"], "gap_present": bool(tf["t_gap"])},
+        "mobile_168x94": (
+            {
+                "pass": thumb_info["mobile_pass"],
+                "contrast_168": thumb_info["contrast_168x94"],
+                "issues": thumb_info["issues"],
+            }
+            if thumb_info
+            else None
+        ),
+        "gate": "INPUT ONLY — must clear curiosity.py, mobile 168x94, and safety vetoes",
     }
+
+
+def cmd_score(a):
+    try:
+        with open(a.model, encoding="utf-8") as fh:
+            m = json.load(fh)
+        out = score_pair(m, title=a.title, image_path=a.image)
+    except Exception as e:  # noqa: BLE001
+        print(f"error: {e}", file=sys.stderr)
+        return 2
     print(json.dumps(out, indent=1))
+    return 0
+
+
+def cmd_rank(a):
+    try:
+        with open(a.model, encoding="utf-8") as fh:
+            m = json.load(fh)
+    except Exception as e:  # noqa: BLE001
+        print(f"error: cannot read model: {e}", file=sys.stderr)
+        return 2
+    titles = [t.strip() for t in (a.titles or "").split("|") if t.strip()] or [""]
+    images = [i.strip() for i in (a.images or "").split(",") if i.strip()] or [""]
+    ranked = []
+    for title in titles:
+        for img in images:
+            try:
+                res = score_pair(m, title=title, image_path=img)
+                ranked.append(res)
+            except Exception as e:  # noqa: BLE001
+                print(f"error scoring ({title}, {img}): {e}", file=sys.stderr)
+                return 2
+    ranked.sort(key=lambda r: (
+        1 if (r.get("mobile_168x94") is None or r["mobile_168x94"]["pass"]) else 0,
+        r["predicted_log2_outlier"],
+    ), reverse=True)
+    if a.json:
+        print(json.dumps({"ranked": ranked}, indent=1))
+    else:
+        print("\nCLICKMODEL RANKING\n")
+        for i, r in enumerate(ranked, 1):
+            mob = "pass" if not r["mobile_168x94"] else ("PASS" if r["mobile_168x94"]["pass"] else "FAIL")
+            print(
+                f"  #{i}  {r['predicted_outlier_x']:>6.2f}x (log2={r['predicted_log2_outlier']:+.2f})  "
+                f"mob={mob}  conc={r['curiosity']['concreteness']:.2f}  "
+                f"| {r['title'][:42]}  {os.path.basename(r['image'] or '')}"
+            )
+        print()
     return 0
 
 
@@ -232,12 +328,25 @@ def main(argv=None):
     t.add_argument("--ingest", default="", help="glob of ingest files — trains the title model")
     t.add_argument("--out", default="")
     t.add_argument("--lam", type=float, default=1.0)
+    t.add_argument("--tune-lam", action="store_true", help="auto-tune ridge lambda by LOOCV")
+
     s = sub.add_parser("score")
     s.add_argument("--model", required=True)
     s.add_argument("--image", default="")
     s.add_argument("--title", default="")
+
+    r = sub.add_parser("rank")
+    r.add_argument("--model", required=True)
+    r.add_argument("--titles", default="", help="pipe-separated candidate titles")
+    r.add_argument("--images", default="", help="comma-separated image paths")
+    r.add_argument("--json", action="store_true")
+
     a = ap.parse_args(argv)
-    return cmd_train(a) if a.cmd == "train" else cmd_score(a)
+    if a.cmd == "train":
+        return cmd_train(a)
+    if a.cmd == "rank":
+        return cmd_rank(a)
+    return cmd_score(a)
 
 
 if __name__ == "__main__":

@@ -15,11 +15,16 @@ Exit codes: 0 = at least one LAUNCH, 1 = no launch (watch/kill only), 2 = input 
 import argparse
 import json
 import math
+import os
 import sys
 
 # ---------------------------------------------------------------- configuration
 
-NEWTON = 2.9  # calibration constant, see DESIGN.md §2 anchors
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_CALIBRATION = os.path.join(HERE, "data", "calibration.json")
+NEWTON = 2.9  # baseline calibration constant, see DESIGN.md §2 anchors
+NEWTON_MIN = 2.4
+NEWTON_MAX = 3.4
 
 DURABLE = {"curiosity", "recognition", "awe", "justice"}
 DURABLE_WEIGHT = 1.25
@@ -104,14 +109,28 @@ def durability(c):
     return 1.0 if total <= 0 else durable / total
 
 
-def arbitrage(c):
+def effective_newton(cal_path=DEFAULT_CALIBRATION):
+    """Read optional calibrated Newton multiplier, clamped safely to [2.4, 3.4]."""
+    if cal_path and os.path.exists(cal_path):
+        try:
+            with open(cal_path, encoding="utf-8") as fh:
+                d = json.load(fh)
+            val = float(d.get("newton", NEWTON))
+            return max(NEWTON_MIN, min(NEWTON_MAX, val))
+        except Exception:  # noqa: BLE001
+            pass
+    return NEWTON
+
+
+def arbitrage(c, newton=None):
     P = proof_score(c)
     N = novelty_score(c)
     Y = psyche_score(c)
     C = clamp(1.0 - float(c.get("clone_distance", 0) or 0))
     K = max(float(c.get("production_days", 5) or 5), 0.1)
     raw = (P ** 0.9) * (N ** 1.1) * Y / ((1.0 + C) * (1.0 + K / 5.0))
-    return clamp(raw * NEWTON), {"P": P, "N": N, "Y": Y, "C": C, "K": K}
+    k_new = effective_newton() if newton is None else max(NEWTON_MIN, min(NEWTON_MAX, float(newton)))
+    return clamp(raw * k_new), {"P": P, "N": N, "Y": Y, "C": C, "K": K, "newton": k_new}
 
 
 # ----------------------------------------------------------------------- gates
@@ -163,8 +182,8 @@ def verdict_for(a, gates):
     return "KILL", ["A_below_watch"]
 
 
-def score_one(c):
-    a, parts = arbitrage(c)
+def score_one(c, newton=None):
+    a, parts = arbitrage(c, newton=newton)
     gates = run_gates(c, parts)
     verdict, blockers = verdict_for(a, gates)
     return {
@@ -194,6 +213,7 @@ def load(path):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="MONARCH SOVEREIGN arbitrage scorer")
     ap.add_argument("path", help="candidates JSON")
+    ap.add_argument("--calibration", default=DEFAULT_CALIBRATION, help="optional calibration JSON")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     ap.add_argument("--explain", action="store_true", help="show component scores")
     args = ap.parse_args(argv)
@@ -204,7 +224,8 @@ def main(argv=None):
         print(f"error: {exc}", file=sys.stderr)
         return 2
 
-    rows = sorted((score_one(c) for c in cands), key=lambda r: -r["arbitrage"])
+    k_new = effective_newton(args.calibration)
+    rows = sorted((score_one(c, newton=k_new) for c in cands), key=lambda r: -r["arbitrage"])
 
     if args.json:
         print(json.dumps({"slate": rows}, indent=1))

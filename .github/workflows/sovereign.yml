@@ -28,6 +28,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Install lightweight vision & ridge dependencies (pillow, numpy)
+        run: pip install --quiet pillow numpy
+
       - name: Boundary — sovereign must stay separable from the studio
         run: python3 sovereign/tests/test_isolation.py
 
@@ -81,6 +84,16 @@ jobs:
 
       - name: Memory — schema must open and report honestly
         run: python3 sovereign/memory.py list
+
+      - name: Phase 3 visual & clickmodel packaging smoke test
+        run: |
+          python3 sovereign/thumbs.py --dir sovereign/data/thumbs \
+            --ingest "sovereign/data/ingest-*.json" --json /tmp/ci-thumbs.json --quiet
+          python3 sovereign/clickmodel.py train --metrics /tmp/ci-thumbs.json \
+            --ingest "sovereign/data/ingest-*.json" --tune-lam --out /tmp/ci-cm.json
+          python3 sovereign/clickmodel.py rank --model /tmp/ci-cm.json \
+            --titles "57,000-Year-Old Meal Inside Her|The Craziest Thing Ever Found" \
+            --images sovereign/missions/20261201-1024-extinct-life/thumb-B-final.png
 
   proof-live:
     name: live proof (dispatch only)

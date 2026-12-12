@@ -454,6 +454,7 @@ def stage3(st, mdir):
             sys.executable, os.path.join(HERE, "clickmodel.py"), "train",
             "--metrics", jpath,
             "--ingest", os.path.join(DATA, "ingest-*.json"),
+            "--tune-lam",
             "--out", cm_out,
         ],
         capture_output=True, text=True,
@@ -461,6 +462,46 @@ def stage3(st, mdir):
     arts = [mpath, directions]
     if cm_res.returncode == 0 and os.path.exists(cm_out):
         arts.append(cm_out)
+
+    # Pre-flight mobile 168x94 audit for any candidate thumbnails inside mission dir
+    cand_imgs = sorted(
+        glob.glob(os.path.join(mdir, "thumb-*.png"))
+        + glob.glob(os.path.join(mdir, "thumb-*.jpg"))
+    )
+    if cand_imgs:
+        cand_json = os.path.join(mdir, "s3-candidate-thumbs.json")
+        subprocess.run(
+            [sys.executable, os.path.join(HERE, "thumbs.py"), "--check", *cand_imgs,
+             "--json", cand_json, "--quiet"],
+            capture_output=True, text=True,
+        )
+        if os.path.exists(cand_json):
+            arts.append(cand_json)
+
+    # Rank s3-ideas candidates against clickmodel + curiosity when both exist
+    ideas_json = os.path.join(mdir, "s3-ideas.json")
+    if os.path.exists(ideas_json) and os.path.exists(cm_out):
+        with open(ideas_json, encoding="utf-8") as fh:
+            ideas_doc = json.load(fh)
+        titles = "|".join(
+            str(x.get("title", "")).strip()
+            for x in (ideas_doc.get("ideas") or [])
+            if str(x.get("title", "")).strip()
+        )
+        if titles:
+            rk_args = [
+                sys.executable, os.path.join(HERE, "clickmodel.py"), "rank",
+                "--model", cm_out, "--titles", titles, "--json",
+            ]
+            if cand_imgs:
+                rk_args += ["--images", cand_imgs[0]]
+            rk = subprocess.run(rk_args, capture_output=True, text=True)
+            if rk.returncode == 0 and rk.stdout.strip():
+                rk_path = os.path.join(mdir, "s3-packaging-rank.json")
+                with open(rk_path, "w", encoding="utf-8") as fh:
+                    fh.write(rk.stdout)
+                arts.append(rk_path)
+
     if os.path.exists(ideas_md):
         arts.append(ideas_md)
     return 0, [], arts
