@@ -1,0 +1,111 @@
+{
+ "generated_at": "2026-12-12T22:11:56Z",
+ "tier_split": {
+  "our_niche": 0.6,
+  "adjacent": 0.3,
+  "overall": 0.1
+ },
+ "queries": [
+  {
+   "tier": "our_niche",
+   "query": "metal vs wood ice melt",
+   "why": "core demand: metal-wood-thermal"
+  },
+  {
+   "tier": "our_niche",
+   "query": "why does metal feel colder",
+   "why": "core demand: metal-wood-thermal"
+  },
+  {
+   "tier": "our_niche",
+   "query": "thermal conductivity experiment",
+   "why": "core demand: metal-wood-thermal"
+  },
+  {
+   "tier": "our_niche",
+   "query": "metal vs wood ice melt",
+   "why": "core demand: metal-wood-thermal"
+  },
+  {
+   "tier": "our_niche",
+   "query": "why does metal feel colder",
+   "why": "core demand: metal-wood-thermal"
+  },
+  {
+   "tier": "our_niche",
+   "query": "thermal conductivity experiment",
+   "why": "core demand: metal-wood-thermal"
+  },
+  {
+   "tier": "our_niche",
+   "query": "metal vs wood ice melt",
+   "why": "core demand: metal-wood-thermal"
+  },
+  {
+   "tier": "our_niche",
+   "query": "why does metal feel colder",
+   "why": "core demand: metal-wood-thermal"
+  },
+  {
+   "tier": "our_niche",
+   "query": "thermal conductivity experiment",
+   "why": "core demand: metal-wood-thermal"
+  },
+  {
+   "tier": "our_niche",
+   "query": "metal vs wood ice melt",
+   "why": "core demand: metal-wood-thermal"
+  },
+  {
+   "tier": "our_niche",
+   "query": "why does metal feel colder",
+   "why": "core demand: metal-wood-thermal"
+  },
+  {
+   "tier": "our_niche",
+   "query": "thermal conductivity experiment",
+   "why": "core demand: metal-wood-thermal"
+  },
+  {
+   "tier": "adjacent",
+   "query": "science experiment explainer",
+   "why": "adjacent niche: science experiment explainer \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "everyday physics",
+   "why": "adjacent niche: everyday physics \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "science experiment explainer",
+   "why": "adjacent niche: science experiment explainer \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "everyday physics",
+   "why": "adjacent niche: everyday physics \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "science experiment explainer",
+   "why": "adjacent niche: science experiment explainer \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "everyday physics",
+   "why": "adjacent niche: everyday physics \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "overall",
+   "query": "most viewed science shorts",
+   "why": "overall market: most viewed science shorts"
+  },
+  {
+   "tier": "overall",
+   "query": "most viewed science shorts",
+   "why": "overall market: most viewed science shorts"
+  }
+ ],
+ "source": "deterministic"
+}
