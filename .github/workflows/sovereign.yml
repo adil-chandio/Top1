@@ -95,6 +95,11 @@ jobs:
             --titles "57,000-Year-Old Meal Inside Her|The Craziest Thing Ever Found" \
             --images sovereign/missions/20261201-1024-extinct-life/thumb-B-final.png
 
+      - name: Phase 4 radar & multimodal readiness smoke test
+        run: |
+          python3 sovereign/social.py check
+          python3 sovereign/mission.py doctor
+
   proof-live:
     name: live proof (dispatch only)
     if: github.event_name == 'workflow_dispatch'

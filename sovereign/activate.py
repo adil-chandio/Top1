@@ -1,29 +1,23 @@
 #!/usr/bin/env python3
 """
-activate.py — the only way SOVEREIGN ever starts.
+activate.py — on-demand entry point for SOVEREIGN.
 
-Nothing in this folder runs on a timer. There is no cron. The agent works when
-the owner says so, on the mission the owner describes, and stops when the brief
-is written.
+Nothing runs on a timer. The agent executes when the owner invokes it, runs
+available offline/live instruments (curiosity, novelty, clickmodel, social radar),
+optionally dispatches GitHub Actions `sovereign-radar.yml` on the current branch,
+writes `sovereign/out/<date>-<slug>.brief.json`, and stops.
 
     python3 sovereign/activate.py --niche extinct-life \
         --keywords "frozen animal found,ice age animal" \
         --question "what was the last thing this animal ate" \
-        --format short
+        --format short [--run-social] [--dispatch]
 
-What it does, in order:
-  1. records the mission            sovereign/missions/<date>-<slug>.json
-  2. checks what data we already have (no data -> it says so, it does not guess)
-  3. runs the local instruments     teardown / curiosity / recon_score
-  4. with --dispatch, launches the  CI job that has network + API key
-  5. writes the brief               sovereign/out/<date>-<slug>.brief.json
-  6. stops. No background process, no scheduled follow-up.
-
-Exit: 0 activated · 1 activated but blocked (missing data) · 2 bad input.
+Exit: 0 activated · 1 missing market data · 2 bad input.
 """
 
 import argparse
 import datetime as dt
+import glob
 import json
 import os
 import re
@@ -41,58 +35,105 @@ def slugify(text):
     return s[:48] or "mission"
 
 
+def current_branch():
+    try:
+        r = subprocess.run(
+            ["git", "rev-parse", "--abbrev-ref", "HEAD"],
+            capture_output=True, text=True, timeout=10,
+        )
+        b = r.stdout.strip()
+        return b if (r.returncode == 0 and b and b != "HEAD") else "main"
+    except Exception:  # noqa: BLE001
+        return "main"
+
+
 def latest_ingest():
     if not os.path.isdir(DATA):
         return None
-    files = sorted(f for f in os.listdir(DATA) if f.startswith("ingest-"))
+    files = sorted(f for f in os.listdir(DATA) if f.startswith("ingest-") and f.endswith(".json"))
     return os.path.join(DATA, files[-1]) if files else None
 
 
-def dispatch(niche, keywords):
-    """launch the CI job that can actually see the internet"""
-    cmd = ["gh", "workflow", "run", "sovereign-radar.yml",
-           "-f", f"niche={niche}", "-f", f"keywords={keywords}"]
+def latest_social():
+    files = sorted(glob.glob(os.path.join(DATA, "signals-social-*.json")))
+    return files[-1] if files else None
+
+
+def dispatch(niche, keywords, ref=None):
+    """Launch the CI job that can actually reach YouTube/external internet."""
+    branch = ref or current_branch()
+    cmd = [
+        "gh", "workflow", "run", "sovereign-radar.yml",
+        "--ref", branch,
+        "-f", f"niche={niche}",
+        "-f", f"keywords={keywords}",
+    ]
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
     except Exception as exc:  # noqa: BLE001
         return False, f"could not dispatch: {exc}"
     if r.returncode != 0:
         return False, (r.stderr or r.stdout).strip()[:300]
-    return True, "dispatched sovereign-radar.yml"
+    return True, f"dispatched sovereign-radar.yml on ref={branch}"
 
 
 def local_report(niche, question, format_):
-    """run the instruments we already have, on the data we already have"""
-    import importlib.util
-
-    def load(name):
-        path = os.path.join(HERE, name)
-        spec = importlib.util.spec_from_file_location(name[:-3], path)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        return mod
-
+    """Run all available local instruments against local market & radar files."""
     findings = {}
 
-    cur = load("curiosity.py")
     if question:
-        findings["curiosity"] = cur.judge(question)
+        p = subprocess.run(
+            [sys.executable, os.path.join(HERE, "curiosity.py"), question, "--json"],
+            capture_output=True, text=True,
+        )
+        if p.stdout.strip():
+            try:
+                cd = json.loads(p.stdout)
+                findings["curiosity"] = (cd.get("lines") or [{}])[0]
+            except json.JSONDecodeError:
+                pass
 
     ing = latest_ingest()
     if ing:
-        attempts = []
-        for name in ("teardown.py", "recon_score.py"):
-            if os.path.exists(os.path.join(HERE, name)):
-                attempts.append(name)
-        findings["available_instruments"] = attempts
+        findings["available_instruments"] = [
+            n for n in ("teardown.py", "recon_score.py", "novelty.py", "clickmodel.py")
+            if os.path.exists(os.path.join(HERE, n))
+        ]
         findings["data_file"] = os.path.relpath(ing, HERE)
         with open(ing, encoding="utf-8") as fh:
             payload = json.load(fh)
         vids = payload.get("videos", [])
         findings["videos_in_data"] = len(vids)
         findings["breakouts"] = [v["title"][:60] for v in vids if (v.get("outlier") or 0) >= 10][:5]
+
+        if question:
+            np_res = subprocess.run(
+                [sys.executable, os.path.join(HERE, "novelty.py"),
+                 "--corpus", ing, "--text", question, "--semantic", "tfidf", "--json"],
+                capture_output=True, text=True,
+            )
+            if np_res.stdout.strip():
+                try:
+                    nd = json.loads(np_res.stdout)
+                    row0 = (nd.get("results") or [nd])[0]
+                    findings["novelty"] = {
+                        "verdict": row0.get("verdict"),
+                        "distance": row0.get("distance"),
+                        "method": row0.get("method"),
+                    }
+                except json.JSONDecodeError:
+                    pass
     else:
         findings["data_file"] = None
+
+    soc = latest_social()
+    if soc:
+        try:
+            with open(soc, encoding="utf-8") as fh:
+                sd = json.load(fh)
+            findings["social_radar"] = sd.get("summary")
+        except Exception:  # noqa: BLE001
+            pass
 
     return findings
 
@@ -103,8 +144,10 @@ def main(argv=None):
     ap.add_argument("--keywords", default="")
     ap.add_argument("--question", default="", help="the question the film must answer")
     ap.add_argument("--format", default="short", choices=["short", "long"])
+    ap.add_argument("--run-social", action="store_true",
+                    help="pull cross-platform radar (Bluesky, HN, Wikipedia, OpenAlex) before writing brief")
     ap.add_argument("--dispatch", action="store_true",
-                    help="also launch the CI job that can reach the live internet")
+                    help="also launch the CI job that can reach YouTube API")
     args = ap.parse_args(argv)
 
     if not args.niche.strip():
@@ -114,10 +157,18 @@ def main(argv=None):
     os.makedirs(MISSIONS, exist_ok=True)
     os.makedirs(OUT, exist_ok=True)
 
-    today = dt.datetime.utcnow().strftime("%Y-%m-%d")
+    if args.run_social:
+        topic = (args.keywords.split(",")[0].strip() if args.keywords else "") or args.niche
+        subprocess.run(
+            [sys.executable, os.path.join(HERE, "social.py"), "scan", "--topic", topic],
+            capture_output=True, text=True, timeout=45,
+        )
+
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    today = now_utc.strftime("%Y-%m-%d")
     slug = slugify(args.niche + "-" + (args.question or "mission"))
     mission = {
-        "activated_at": dt.datetime.utcnow().isoformat(timespec="seconds") + "Z",
+        "activated_at": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "activated_by": "owner",
         "niche": args.niche,
         "keywords": [k.strip() for k in args.keywords.split(",") if k.strip()],
@@ -144,13 +195,23 @@ def main(argv=None):
     print("  local instruments")
     if findings.get("curiosity"):
         c = findings["curiosity"]
-        print(f"    curiosity   {c['concreteness']:.2f} {c['verdict']} -> {c['correction']}"
-              f"  gap={'y' if c['gap_present'] else 'n'}")
+        print(
+            f"    curiosity   {c['concreteness']:.2f} {c['verdict']} -> {c['correction']}  "
+            f"gap={'y' if c['gap_present'] else 'n'}"
+        )
+    if findings.get("novelty"):
+        nv = findings["novelty"]
+        print(f"    novelty     {nv['verdict']} (d={nv['distance']}, {nv['method']})")
+    if findings.get("social_radar"):
+        sr = findings["social_radar"]
+        print(
+            f"    radar       {sr.get('row_count', 0)} hits across {sr.get('sources_hit')}  "
+            f"wiki_30d={sr.get('wikipedia_30d_views', 0):,}"
+        )
     if findings.get("data_file"):
         print(f"    market data {findings['data_file']} ({findings['videos_in_data']} videos)")
-        if findings.get("breakouts"):
-            for b in findings["breakouts"]:
-                print(f"    breakout    {b}")
+        for b in findings.get("breakouts") or []:
+            print(f"    breakout    {b}")
     else:
         print("    market data none — this mission needs a live pull before it can be honest")
 
@@ -161,7 +222,6 @@ def main(argv=None):
     elif not findings.get("data_file"):
         print()
         print("  next        re-run with --dispatch to pull live data on the CI runner")
-        print("              (this sandbox has no YouTube access and no API key)")
 
     brief = {
         "mission": mission,

@@ -248,6 +248,23 @@ def stage1(st, mdir):
             f"{v.get('channel_subs') or '—'} | {v['channel_title']} | "
             f"{v.get('age_days') or '—'} | {v['title'][:58]} |"
         )
+    soc_files = sorted(glob.glob(os.path.join(DATA, "signals-social-*.json")))
+    if soc_files:
+        try:
+            with open(soc_files[-1], encoding="utf-8") as fh:
+                sd = json.load(fh)
+            sm = sd.get("summary") or {}
+            lines += [
+                "",
+                "## Cross-platform radar snapshot",
+                "",
+                f"topic: **{sd.get('topic', '?')}** · {sm.get('row_count', 0)} signals across "
+                f"{', '.join(sm.get('sources_hit') or []) or 'none'} · "
+                f"Wikipedia 30d views {sm.get('wikipedia_30d_views', 0):,} "
+                f"(velocity {sm.get('max_wikipedia_velocity_x') or '—'}x)",
+            ]
+        except Exception:  # noqa: BLE001
+            pass
     path = os.path.join(mdir, "s1-market.md")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
@@ -611,9 +628,10 @@ def stage4(st, mdir):
         if nr.returncode in (0, 1) and nr.stdout.strip():
             try:
                 nd = json.loads(nr.stdout)
-                novelty_verdict = nd.get("verdict")
-                novelty_distance = nd.get("distance")
-                novelty_method = nd.get("method")
+                row0 = (nd.get("results") or [nd])[0]
+                novelty_verdict = row0.get("verdict")
+                novelty_distance = row0.get("distance")
+                novelty_method = row0.get("method")
             except json.JSONDecodeError:
                 pass
 
@@ -1131,6 +1149,18 @@ def main(argv=None):
     bt.add_argument("--glob", default=os.path.join(DATA, "captures", "*.transcript.json"))
     bt.add_argument("--out", default=os.path.join(DATA, "batch-teardown.md"))
 
+    rd = sub.add_parser("radar", help="cross-platform demand scan (Bluesky, HN, Wikipedia, OpenAlex)")
+    rd.add_argument("--topic", required=True)
+    rd.add_argument("--sources", default="bsky,hn,wiki,openalex")
+    rd.add_argument("--offline", action="store_true")
+
+    ey = sub.add_parser("eyes", help="audit video/frames visual cut pacing")
+    ey.add_argument("--video", default="")
+    ey.add_argument("--frames", nargs="*", default=None)
+
+    ea = sub.add_parser("ears", help="audit audio loudness, dead-air & speech onset rate")
+    ea.add_argument("--audio", required=True)
+
     a = ap.parse_args(argv)
     if a.cmd == "sync-memory":
         return subprocess.run([sys.executable, os.path.join(HERE, "memory.py"), "sync"]).returncode
@@ -1140,6 +1170,20 @@ def main(argv=None):
         return subprocess.run(
             [sys.executable, os.path.join(HERE, "teardown.py"), "--batch", a.glob, "--out", a.out]
         ).returncode
+    if a.cmd == "radar":
+        cmd = [sys.executable, os.path.join(HERE, "social.py"), "scan", "--topic", a.topic, "--sources", a.sources]
+        if a.offline:
+            cmd.append("--offline")
+        return subprocess.run(cmd).returncode
+    if a.cmd == "eyes":
+        cmd = [sys.executable, os.path.join(HERE, "eyes.py")]
+        if a.video:
+            cmd += ["--video", a.video]
+        if a.frames:
+            cmd += ["--frames", *a.frames]
+        return subprocess.run(cmd).returncode
+    if a.cmd == "ears":
+        return subprocess.run([sys.executable, os.path.join(HERE, "ears.py"), "--audio", a.audio]).returncode
     return {
         "start": cmd_start,
         "run": cmd_run,

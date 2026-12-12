@@ -1,27 +1,23 @@
 #!/usr/bin/env python3
 """
-signals.py — three free signals nobody in this niche is reading.
+signals.py — free YouTube-adjacent demand & hook signals (no API quota).
 
-No API key, no quota, no OAuth, no Analytics. Everything below is public.
-
-  1. rss      what a channel published, in the last 15 uploads, as a feed
-  2. suggest  what people actually type — YouTube's own autocomplete
-  3. skips    where the audience flagged the video as skippable (SponsorBlock)
-
-The third one is the interesting one. SponsorBlock is crowd-sourced, and its
-'categories' are the audience telling you which parts they skipped. An 'intro'
-segment covering 0-15 s means the crowd decided the opening was cuttable. That
-is a hook measurement we cannot get from views.
+  1. rss       last 15 uploads of a channel via public Atom feed
+  2. suggest   YouTube autocomplete demand expansion + intent classification
+  3. skips     SponsorBlock crowd skip segments (identifies cuttable 0-15s hooks)
+  4. comments  mine captured `.comments.json` for unanswered questions & topic requests
 
     python3 sovereign/signals.py rss --channel UCxxxxxxxx
     python3 sovereign/signals.py suggest --seed "frozen animal" --alphabet
     python3 sovereign/signals.py skips --video dQw4w9WgXcQ
+    python3 sovereign/signals.py comments --glob "sovereign/data/captures/*.comments.json"
 
-All three cache to sovereign/data/signals-cache/ and never invent a value.
+All live endpoints cache to sovereign/data/signals-cache/ and never fabricate data.
 Exit: 0 ok · 1 partial (some inputs failed) · 2 bad input.
 """
 
 import argparse
+import glob
 import hashlib
 import json
 import os
@@ -34,7 +30,7 @@ from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.environ.get("SOVEREIGN_SIGNALS_CACHE") or os.path.join(HERE, "data", "signals-cache")
-UA = "Mozilla/5.0 (compatible; SOVEREIGN-signals/1.0)"
+UA = "Mozilla/5.0 (compatible; SOVEREIGN-signals/2.0)"
 TIMEOUT = 20
 
 RSS = "https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
@@ -44,8 +40,17 @@ SPONSOR = ("https://sponsor.ajay.app/api/skipSegments/{prefix}"
            "?categories=%5B%22intro%22%2C%22filler%22%2C%22selfpromo%22"
            "%2C%22sponsor%22%2C%22interaction%22%2C%22preview%22%5D")
 
-# a segment covering the opening seconds means the crowd found the hook cuttable
 HOOK_WINDOW = 15.0
+
+INTENT_BUCKETS = {
+    "mechanism_how_why": re.compile(r"\b(how|why|works|mechanism|inside|explained)\b", re.I),
+    "mystery_secret": re.compile(r"\b(secret|hidden|real|truth|actually|never|mystery|weird)\b", re.I),
+    "comparison_vs": re.compile(r"\b(vs|versus|compared|difference|better|worse)\b", re.I),
+    "discovery_news": re.compile(r"\b(found|discovered|202\d|new|revealed|unbelievable)\b", re.I),
+}
+QUESTION_PAT = re.compile(r"(\?|\b(why|how|what if|can you|someone explain|wait)\b)", re.I)
+REQUEST_PAT = re.compile(r"\b(please make|do a video|next video|cover|part 2|explain)\b", re.I)
+TIMESTAMP_PAT = re.compile(r"\b(\d{1,2}:\d{2})\b")
 
 
 def now():
@@ -62,7 +67,8 @@ def get(url, cache_name, offline=False):
     p = cache_path(cache_name)
     if offline:
         if os.path.exists(p):
-            return open(p, "rb").read(), {"from": "cache"}
+            with open(p, "rb") as fh:
+                return fh.read(), {"from": "cache"}
         return None, {"from": "none", "error": "offline, no cache"}
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     try:
@@ -73,14 +79,14 @@ def get(url, cache_name, offline=False):
         return body, {"from": "live"}
     except Exception as e:  # noqa: BLE001
         if os.path.exists(p):
-            return open(p, "rb").read(), {"from": "cache", "error": type(e).__name__}
+            with open(p, "rb") as fh:
+                return fh.read(), {"from": "cache", "error": type(e).__name__}
         return None, {"from": "none", "error": type(e).__name__}
 
 
 # ---------------------------------------------------------------------- rss
 
 def parse_rss(xml_bytes):
-    """Atom feed -> uploads. Fields YouTube actually provides, nothing invented."""
     ns = {"a": "http://www.w3.org/2005/Atom",
           "yt": "http://www.youtube.com/xml/schemas/2015",
           "media": "http://search.yahoo.com/mrss/"}
@@ -123,7 +129,6 @@ def cmd_rss(a):
 # ------------------------------------------------------------------ suggest
 
 def parse_suggest(body):
-    """Google's endpoint answers with a JSONP wrapper, sometimes as JSON already."""
     text = body.decode("utf-8", "replace").strip()
     if text.startswith("window.google"):
         start, end = text.find("("), text.rfind(")")
@@ -133,6 +138,20 @@ def parse_suggest(body):
     for item in (data[1] if len(data) > 1 else []):
         terms.append(item[0] if isinstance(item, list) else str(item))
     return terms
+
+
+def classify_suggest_intents(terms):
+    buckets = {k: [] for k in INTENT_BUCKETS}
+    buckets["general"] = []
+    for t in terms:
+        matched = False
+        for k, pat in INTENT_BUCKETS.items():
+            if pat.search(t):
+                buckets[k].append(t)
+                matched = True
+        if not matched:
+            buckets["general"].append(t)
+    return {k: v for k, v in buckets.items() if v}
 
 
 def cmd_suggest(a):
@@ -153,19 +172,26 @@ def cmd_suggest(a):
             continue
         try:
             terms = parse_suggest(body)
-        except Exception:
+        except Exception:  # noqa: BLE001
             failed += 1
             continue
         rows.append({"seed": s, "source": meta["from"], "terms": terms})
 
-    all_terms = [t for r in rows for t in r["terms"]]
-    payload = {"kind": "suggest", "fetched_at": now(), "seeds": rows,
-               "unique_terms": len(set(all_terms)), "terms": sorted(set(all_terms))}
+    all_terms = sorted(set(t for r in rows for t in r["terms"]))
+    intents = classify_suggest_intents(all_terms)
+    payload = {
+        "kind": "suggest",
+        "fetched_at": now(),
+        "seeds": rows,
+        "unique_terms": len(all_terms),
+        "intents": intents,
+        "terms": all_terms,
+    }
     emit(payload, a)
     if not a.json:
         print(f"  {payload['unique_terms']} unique demand phrases from {len(rows)} seeds")
-        for t in payload["terms"][:40]:
-            print(f"    {t}")
+        for k, vals in intents.items():
+            print(f"    [{k}] {len(vals)}: {', '.join(vals[:4])}")
     return 1 if failed else 0
 
 
@@ -176,7 +202,6 @@ def sponsor_prefix(video_id):
 
 
 def analyse_segments(segments, duration=None):
-    """Turn raw crowd segments into a picture of the video's opening."""
     intro = [s for s in segments if s.get("category") == "intro"]
     filler = [s for s in segments if s.get("category") == "filler"]
     promo = [s for s in segments if s.get("category") == "selfpromo"]
@@ -232,6 +257,74 @@ def cmd_skips(a):
     return 1 if failed else 0
 
 
+# ----------------------------------------------------------------- comments
+
+def mine_comments_data(docs):
+    """Extract top viewer questions, topic requests, and cited timestamps."""
+    questions, requests, timestamps = [], [], []
+    total_scanned = 0
+    for doc in docs:
+        vid = doc.get("video_id") or doc.get("id") or "?"
+        for c in doc.get("comments") or []:
+            txt = (c.get("text") or "").strip()
+            if not txt:
+                continue
+            total_scanned += 1
+            likes = int(c.get("likes") or 0)
+            row = {"video_id": vid, "likes": likes, "text": txt[:200]}
+            if REQUEST_PAT.search(txt):
+                requests.append(row)
+            elif QUESTION_PAT.search(txt):
+                questions.append(row)
+            ts = TIMESTAMP_PAT.findall(txt)
+            if ts:
+                timestamps.append({"video_id": vid, "timestamp": ts[0], "likes": likes, "text": txt[:140]})
+
+    questions.sort(key=lambda r: -r["likes"])
+    requests.sort(key=lambda r: -r["likes"])
+    timestamps.sort(key=lambda r: -r["likes"])
+    return {
+        "comments_scanned": total_scanned,
+        "question_count": len(questions),
+        "request_count": len(requests),
+        "top_questions": questions[:15],
+        "top_requests": requests[:10],
+        "cited_timestamps": timestamps[:10],
+    }
+
+
+def cmd_comments(a):
+    files = []
+    if a.input:
+        files.extend(a.input)
+    if a.glob:
+        files.extend(sorted(glob.glob(a.glob)))
+    files = sorted(dict.fromkeys(files))
+    if not files:
+        print("error: no comments files matched", file=sys.stderr)
+        return 2
+    docs = []
+    for f in files:
+        try:
+            with open(f, encoding="utf-8") as fh:
+                d = json.load(fh)
+            if isinstance(d, dict):
+                docs.append(d)
+        except Exception:  # noqa: BLE001
+            continue
+    mined = mine_comments_data(docs)
+    payload = {"kind": "comments_mined", "files": len(files), **mined}
+    emit(payload, a)
+    if not a.json:
+        print(
+            f"  mined {mined['comments_scanned']} comments across {len(files)} file(s): "
+            f"{mined['question_count']} questions · {mined['request_count']} requests"
+        )
+        for q in mined["top_questions"][:5]:
+            print(f"    [{q['likes']:>4}❤ {q['video_id']}] {q['text'][:84]}")
+    return 0
+
+
 # --------------------------------------------------------------------- emit
 
 def emit(payload, a):
@@ -240,9 +333,8 @@ def emit(payload, a):
         os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
         with open(a.out, "w", encoding="utf-8") as fh:
             fh.write(text)
-    if a.json or a.out:
-        if a.json:
-            print(text)
+    if a.json:
+        print(text)
     elif payload["kind"] == "rss":
         for ch in payload["channels"]:
             print(f"\n{ch['channel_id']}  ({ch.get('source', ch.get('error'))})")
@@ -252,7 +344,7 @@ def emit(payload, a):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="free signals: rss, autocomplete, crowd skips")
+    ap = argparse.ArgumentParser(description="free signals: rss, autocomplete, crowd skips, comments")
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--json", action="store_true")
     common.add_argument("--offline", action="store_true", help="cache only")
@@ -270,11 +362,20 @@ def main(argv=None):
     k = sub.add_parser("skips", parents=[common])
     k.add_argument("--video", nargs="+", required=True)
 
+    c = sub.add_parser("comments", parents=[common])
+    c.add_argument("--input", nargs="*", default=[])
+    c.add_argument("--glob", default="")
+
     a = ap.parse_args(argv)
-    if a.offline and not os.path.isdir(CACHE):
+    if a.offline and a.cmd != "comments" and not os.path.isdir(CACHE):
         print(f"error: no cache at {CACHE} to read offline", file=sys.stderr)
         return 2
-    return {"rss": cmd_rss, "suggest": cmd_suggest, "skips": cmd_skips}[a.cmd](a)
+    return {
+        "rss": cmd_rss,
+        "suggest": cmd_suggest,
+        "skips": cmd_skips,
+        "comments": cmd_comments,
+    }[a.cmd](a)
 
 
 if __name__ == "__main__":
