@@ -234,7 +234,7 @@ class TestMission(unittest.TestCase):
         self.assertIn("short", mission.SCRIPT_GATES)
         self.assertIn("long", mission.SCRIPT_GATES)
         self.assertEqual(mission.SCRIPT_GATES["short"]["words"], [70, 85])
-        self.assertEqual(mission.SCRIPT_GATES["long"]["duration_s"], [120, 360])
+        self.assertEqual(mission.SCRIPT_GATES["long"]["duration_s"], [120, 1200])
 
     def test_doctor_runs(self):
         buf = io.StringIO()

@@ -51,7 +51,7 @@ SCRIPT_GATES = {
         "claims": "bound, none hard-failed",
     },
     "long": {
-        "duration_s": [120, 360],
+        "duration_s": [120, 1200],
         "wpm": [120, 175],
         "longest_sentence": [0, 22],
         "twist_at_ratio": [0.40, 0.80],

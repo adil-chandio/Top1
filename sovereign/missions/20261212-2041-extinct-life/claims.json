@@ -1,7 +1,7 @@
 [
  {
   "id": "c1",
-  "text": "Panagrolaimus kolymaensis nematodes were recovered from frozen burrow P-1320 in the Duvanny Yar outcrop wall about 40 m below the surface, where AMS radiocarbon dating of plant material gave a calibrated age range of 45,839 to 47,769 cal BP (~46,000 years).",
+  "text": "Panagrolaimus kolymaensis nematodes were recovered from frozen rodent burrow P-1320 in the Duvanny Yar outcrop wall about 40 m below the surface, where AMS radiocarbon dating of plant material gave a calibrated age range of 45,839 to 47,769 cal BP (~46,000 years).",
   "doi": "10.1371/journal.pgen.1010798",
   "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
   "year": 2023
@@ -15,7 +15,7 @@
  },
  {
   "id": "c3",
-  "text": "Genome and phylogenetic analyses showed that the revived nematode is a novel triploid, parthenogenetic species named Panagrolaimus kolymaensis.",
+  "text": "Genome and phylogenetic analyses using PacBio HiFi sequencing showed a roughly 266 Mb triploid genome assembly and established the revived nematode as a novel parthenogenetic species named Panagrolaimus kolymaensis.",
   "doi": "10.1371/journal.pgen.1010798",
   "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
   "year": 2023
@@ -51,6 +51,34 @@
  {
   "id": "c8",
   "text": "While desiccated C. elegans dauer larvae kept at room temperature die rapidly with most dead after almost 10 days, transferring desiccated larvae to -80 degrees C maintained viability after 480 days with normal progeny counts after thawing.",
+  "doi": "10.1371/journal.pgen.1010798",
+  "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
+  "year": 2023
+ },
+ {
+  "id": "c9",
+  "text": "Viable nematode individuals were found in two of more than 300 permafrost samples studied by researchers of the Soil Cryology Lab in Pushchino, and the revived P. kolymaensis animal was cultivated on E. coli NA22 agar at 20 degrees C for over 100 generations.",
+  "doi": "10.1371/journal.pgen.1010798",
+  "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
+  "year": 2023
+ },
+ {
+  "id": "c10",
+  "text": "Unlike C. elegans, where only the dauer larva stage enters cryptobiosis during low nutrients and high population density, Panagrolaimus lacks a dauer stage, yet mixed larval and adult populations of P. kolymaensis survive harsh desiccation and freezing after 98% relative humidity preconditioning.",
+  "doi": "10.1371/journal.pgen.1010798",
+  "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
+  "year": 2023
+ },
+ {
+  "id": "c11",
+  "text": "Upon preconditioning at 98% relative humidity, P. kolymaensis reduces triacylglycerols (TAGs), accumulates trehalose-6-phosphate, uses the glyoxylate shunt and gluconeogenesis, and encodes orthologs of C. elegans dauer signaling components including insulin (DAF-2, DAF-16), TGF-beta (DAF-7), and steroid (DAF-9, DAF-12) pathways.",
+  "doi": "10.1371/journal.pgen.1010798",
+  "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
+  "year": 2023
+ },
+ {
+  "id": "c12",
+  "text": "Desiccated C. elegans dauer larvae also show enhanced survival against 34 degrees C heat stress and anoxia, indicating that adapting to short-term cryptobiosis gave some nematodes the potential to survive for geological timeframes unless the surrounding environment changes drastically.",
   "doi": "10.1371/journal.pgen.1010798",
   "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
   "year": 2023

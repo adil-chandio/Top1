@@ -1,6 +1,6 @@
 # S3 packaging direction (owner locked)
 
-- **Format**: Long-form (`16:9`, `1920x1080`, `30 fps`, target `~175s` / ~3 min precision science mini-documentary).
+- **Format**: Long-form (`16:9`, `1920x1080`, `30 fps`, target `420s` / 7-minute precision science mini-documentary).
 - **Primary Title**: `How a 46,000-Year-Old Frozen Worm Survived Without Freezing` (`curiosity=OPTIMAL 0.167`, `novelty=DISTINCT 0.698`).
 - **A/B Test Title Variant**: `How a 46,000-Year-Old Ice Age Worm Woke Up Alive` (`curiosity=OPTIMAL 0.250`, `novelty=DISTINCT 0.706`).
 - **Primary Thumbnail (`thumb-a.png`)**: Pitch-black dark-field cryo-microscopy background (`fg/bg=32.7`, `c_168=56.4`, `ts_risk=0.05`, `mobile_pass=True`), glowing coiled translucent golden nematode suspended inside fractured cyan Siberian permafrost crystal on the right, clean white sans-serif `STILL ALIVE` with thin red accent line upper-left, bottom-right quadrant pitch black for YouTube `MM:SS` badge.
