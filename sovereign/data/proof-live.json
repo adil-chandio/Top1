@@ -1,77 +1,189 @@
 {
  "summary": {
-  "total": 5,
-  "supported": 3,
-  "hard_fail": 1,
-  "unresolved": 1,
+  "total": 8,
+  "supported": 5,
+  "hard_fail": 0,
+  "unresolved": 3,
   "offline": false
  },
  "claims": [
   {
    "id": "c1",
-   "text": "She is about 57,000 years old.",
+   "text": "Panagrolaimus kolymaensis nematodes were recovered from frozen burrow P-1320 in the Duvanny Yar outcrop wall about 40 m below the surface, where AMS radiocarbon dating of plant material gave a calibrated age range of 45,839 to 47,769 cal BP (~46,000 years).",
    "verdict": "supported",
    "reason": "nli_supported",
    "resolved": {
-    "title": "A mummified Pleistocene gray wolf pup",
-    "year": 2020,
-    "doi": "10.1016/j.cub.2020.11.011"
+    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
+    "year": 2023,
+    "doi": "10.1371/journal.pgen.1010798"
    },
    "retraction": {
     "retracted": false,
     "by": null,
     "type": null
    },
-   "evidence_source": "europepmc_abstract",
+   "evidence_source": "openalex_abstract",
    "nli": {
     "verdict": "SUPPORT",
-    "quote": "She lived approximately 57,000 years ago",
-    "reason": "The evidence explicitly states that the wolf pup lived approximately 57,000 years ago, which matches the claim."
+    "quote": "precise radiocarbon dating indicating that the Panagrolaimus individuals have remained in cryptobiosis since the late Pleistocene (~46,000 years).",
+    "reason": "The evidence confirms that Panagrolaimus individuals were dated to approximately 46,000 years old from the late Pleistocene permafrost."
    },
-   "checked_at": "2026-12-12T20:12:20Z",
+   "checked_at": "2026-12-12T20:56:31Z",
    "source": "openalex",
    "notes": [
-    "NLI supported (europepmc_abstract): The evidence explicitly states that the wolf pup lived approximately 57,000 years ago, which matches the claim.",
-    "checked 2026-12-12T20:12:20Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI supported (openalex_abstract): The evidence confirms that Panagrolaimus individuals were dated to approximately 46,000 years old from the late Pleistocene permafrost.",
+    "checked 2026-12-12T20:56:31Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
    "id": "c2",
-   "text": "A miner found her melting out of permafrost near Dawson City in 2016.",
+   "text": "A soil nematode species from late Pleistocene Siberian permafrost remained in cryptobiosis for approximately 46,000 years and resumed reproduction after thawing.",
    "verdict": "supported",
    "reason": "nli_supported",
    "resolved": {
-    "title": "A mummified Pleistocene gray wolf pup",
-    "year": 2020,
-    "doi": "10.1016/j.cub.2020.11.011"
+    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
+    "year": 2023,
+    "doi": "10.1371/journal.pgen.1010798"
    },
    "retraction": {
     "retracted": false,
     "by": null,
     "type": null
    },
-   "evidence_source": "europepmc_abstract",
+   "evidence_source": "openalex_abstract",
    "nli": {
     "verdict": "SUPPORT",
-    "quote": "In July 2016, a mummified carcass of an ancient wolf (Canis lupus) pup (specimen YG 648.1) was discovered in thawing permafrost in the Klondike goldfields, near Dawson City, Yukon, Canada",
-    "reason": "The evidence confirms that a mummified female wolf pup was found in thawing permafrost near Dawson City in July 2016."
+    "quote": "precise radiocarbon dating indicating that the Panagrolaimus individuals have remained in cryptobiosis since the late Pleistocene (~46,000 years).",
+    "reason": "The evidence explicitly confirms that the nematodes are from the late Pleistocene (~46,000 years) and were reanimated from cryptobiosis."
    },
-   "checked_at": "2026-12-12T20:12:28Z",
+   "checked_at": "2026-12-12T20:56:32Z",
    "source": "openalex",
    "notes": [
-    "NLI supported (europepmc_abstract): The evidence confirms that a mummified female wolf pup was found in thawing permafrost near Dawson City in July 2016.",
-    "checked 2026-12-12T20:12:28Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI supported (openalex_abstract): The evidence explicitly confirms that the nematodes are from the late Pleistocene (~46,000 years) and were reanimated from cryptobiosis.",
+    "checked 2026-12-12T20:56:32Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
    "id": "c3",
-   "text": "Isotopes in her tissue show a diet of aquatic resources, including fish.",
+   "text": "Genome and phylogenetic analyses showed that the revived nematode is a novel triploid, parthenogenetic species named Panagrolaimus kolymaensis.",
    "verdict": "supported",
    "reason": "nli_supported",
    "resolved": {
-    "title": "A mummified Pleistocene gray wolf pup",
-    "year": 2020,
-    "doi": "10.1016/j.cub.2020.11.011"
+    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
+    "year": 2023,
+    "doi": "10.1371/journal.pgen.1010798"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "openalex_abstract",
+   "nli": {
+    "verdict": "SUPPORT",
+    "quote": "Phylogenetic inference based on our genome assembly and a detailed morphological analysis demonstrate that they belong to an undescribed species, which we named Panagrolaimus kolymaensis.",
+    "reason": "The evidence confirms that genome and phylogenetic analyses identified the revived nematode as a new species named Panagrolaimus kolymaensis."
+   },
+   "checked_at": "2026-12-12T20:56:33Z",
+   "source": "openalex",
+   "notes": [
+    "NLI supported (openalex_abstract): The evidence confirms that genome and phylogenetic analyses identified the revived nematode as a new species named Panagrolaimus kolymaensis.",
+    "checked 2026-12-12T20:56:33Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Preconditioning at 98% relative humidity causes both C. elegans dauer larvae and Panagrolaimus kolymaensis to upregulate trehalose biosynthesis up to 20-fold, with P. kolymaensis encoding orthologs of tps-2 and gob-1.",
+   "verdict": "weak",
+   "reason": "nli_not_mentioned",
+   "resolved": {
+    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
+    "year": 2023,
+    "doi": "10.1371/journal.pgen.1010798"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "openalex_abstract",
+   "nli": {
+    "verdict": "NOT_MENTION",
+    "quote": "",
+    "reason": "The evidence excerpt does not mention preconditioning at 98% relative humidity, specific upregulation of trehalose biosynthesis up to 20-fold, or the specific encoding of tps-2 and gob-1 orthologs."
+   },
+   "checked_at": "2026-12-12T20:56:34Z",
+   "source": "openalex",
+   "notes": [
+    "NLI unmentioned in openalex_abstract: The evidence excerpt does not mention preconditioning at 98% relative humidity, specific upregulation of trehalose biosynthesis up to 20-fold, or the specific encoding of tps-2 and gob-1 orthologs.",
+    "checked 2026-12-12T20:56:34Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "Direct freezing at -80 degrees C without cryoprotectants or preconditioning leads to instant death of C. elegans dauer larvae, whereas preconditioning and desiccation enhance freezing survival at -80 degrees C.",
+   "verdict": "weak",
+   "reason": "nli_not_mentioned",
+   "resolved": {
+    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
+    "year": 2023,
+    "doi": "10.1371/journal.pgen.1010798"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "openalex_abstract",
+   "nli": {
+    "verdict": "NOT_MENTION",
+    "quote": "",
+    "reason": "The evidence excerpt does not mention the specific details regarding direct freezing at -80 degrees C without cryoprotectants or the effects of preconditioning and desiccation on C. elegans dauer larvae survival."
+   },
+   "checked_at": "2026-12-12T20:56:47Z",
+   "source": "openalex",
+   "notes": [
+    "NLI unmentioned in openalex_abstract: The evidence excerpt does not mention the specific details regarding direct freezing at -80 degrees C without cryoprotectants or the effects of preconditioning and desiccation on C. elegans dauer larvae survival.",
+    "checked 2026-12-12T20:56:47Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "In 2018, viable soil nematodes identified as Panagrolaimus aff. detritophagus and Plectus aff. parvus were isolated from Late Pleistocene permafrost deposits of the Kolyma River Lowland aged 30,000 to 40,000 years.",
+   "verdict": "supported",
+   "reason": "nli_supported",
+   "resolved": {
+    "title": "Viable Nematodes from Late Pleistocene Permafrost of the Kolyma River Lowland",
+    "year": 2018,
+    "doi": "10.1134/s0012496618030079"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "openalex_abstract",
+   "nli": {
+    "verdict": "SUPPORT",
+    "quote": "The viable soil nematodes Panagrolaimus aff. detritophagus (Rhabditida) and Plectus aff. parvus (Plectida) were isolated from the samples of Pleistocene permafrost deposits of the Kolyma River Lowland",
+    "reason": "The evidence excerpt explicitly confirms the isolation of the specified nematode species from Late Pleistocene permafrost deposits of the Kolyma River Lowland aged 30,000 to 40,000 years."
+   },
+   "checked_at": "2026-12-12T20:56:48Z",
+   "source": "openalex",
+   "notes": [
+    "NLI supported (openalex_abstract): The evidence excerpt explicitly confirms the isolation of the specified nematode species from Late Pleistocene permafrost deposits of the Kolyma River Lowland aged 30,000 to 40,000 years.",
+    "checked 2026-12-12T20:56:48Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "In 2021, an obligate parthenogenetic bdelloid rotifer of the genus Adineta was recovered from northeastern Siberian permafrost radiocarbon-dated to approximately 24,000 years BP (23,960 to 24,485 years old).",
+   "verdict": "supported",
+   "reason": "nli_supported",
+   "resolved": {
+    "title": "A living bdelloid rotifer from 24,000-year-old Arctic permafrost",
+    "year": 2021,
+    "doi": "10.1016/j.cub.2021.04.077"
    },
    "retraction": {
     "retracted": false,
@@ -81,70 +193,42 @@
    "evidence_source": "europepmc_abstract",
    "nli": {
     "verdict": "SUPPORT",
-    "quote": "During her short life, she ate aquatic resources",
-    "reason": "The evidence explicitly states that isotopes and analyses revealed she ate aquatic resources during her short life."
+    "quote": "Here, we report the survival of an obligate parthenogenetic bdelloid rotifer, recovered from northeastern Siberian permafrost radiocarbon-dated to \u223c24,000 years BP.",
+    "reason": "The evidence excerpt explicitly supports all the specific details provided in the claim regarding the organism, genus, age, and location of the permafrost sample."
    },
-   "checked_at": "2026-12-12T20:12:29Z",
+   "checked_at": "2026-12-12T20:56:50Z",
    "source": "openalex",
    "notes": [
-    "NLI supported (europepmc_abstract): The evidence explicitly states that isotopes and analyses revealed she ate aquatic resources during her short life.",
-    "checked 2026-12-12T20:12:29Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI supported (europepmc_abstract): The evidence excerpt explicitly supports all the specific details provided in the claim regarding the organism, genus, age, and location of the permafrost sample.",
+    "checked 2026-12-12T20:56:50Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
-   "id": "c4",
-   "text": "Her stomach still held the remains of her last meal \u2014 she died shortly after eating.",
-   "verdict": "contradicted",
-   "reason": "nli_contradicted",
-   "resolved": {
-    "title": "A mummified Pleistocene gray wolf pup",
-    "year": 2020,
-    "doi": "10.1016/j.cub.2020.11.011"
-   },
-   "retraction": {
-    "retracted": false,
-    "by": null,
-    "type": null
-   },
-   "evidence_source": "europepmc_abstract",
-   "nli": {
-    "verdict": "CONTRADICT",
-    "quote": "she died in her den during a collapse of the sediments",
-    "reason": "The evidence states the wolf pup died during a sediment collapse in her den, whereas the claim asserts she died shortly after eating with her last meal still in her stomach."
-   },
-   "checked_at": "2026-12-12T20:12:29Z",
-   "source": "openalex",
-   "notes": [
-    "NLI contradicted by europepmc_abstract: The evidence states the wolf pup died during a sediment collapse in her den, whereas the claim asserts she died shortly after eating with her last meal still in her stomach.",
-    "checked 2026-12-12T20:12:29Z \u2014 retraction status is a snapshot, not a guarantee"
-   ]
-  },
-  {
-   "id": "c5",
-   "text": "Soft tissue was preserved intact: fur, lips and internal organs survive.",
+   "id": "c8",
+   "text": "While desiccated C. elegans dauer larvae kept at room temperature die rapidly with most dead after almost 10 days, transferring desiccated larvae to -80 degrees C maintained viability after 480 days with normal progeny counts after thawing.",
    "verdict": "weak",
    "reason": "nli_not_mentioned",
    "resolved": {
-    "title": "A mummified Pleistocene gray wolf pup",
-    "year": 2020,
-    "doi": "10.1016/j.cub.2020.11.011"
+    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
+    "year": 2023,
+    "doi": "10.1371/journal.pgen.1010798"
    },
    "retraction": {
     "retracted": false,
     "by": null,
     "type": null
    },
-   "evidence_source": "europepmc_abstract",
+   "evidence_source": "openalex_abstract",
    "nli": {
     "verdict": "NOT_MENTION",
     "quote": "",
-    "reason": "The evidence does not mention whether soft tissue such as fur, lips, and internal organs survived."
+    "reason": "The evidence excerpt does not mention specific survival timelines, temperatures like -80 degrees C, or progeny counts for desiccated C. elegans dauer larvae."
    },
-   "checked_at": "2026-12-12T20:12:30Z",
+   "checked_at": "2026-12-12T20:57:01Z",
    "source": "openalex",
    "notes": [
-    "NLI unmentioned in europepmc_abstract: The evidence does not mention whether soft tissue such as fur, lips, and internal organs survived.",
-    "checked 2026-12-12T20:12:30Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI unmentioned in openalex_abstract: The evidence excerpt does not mention specific survival timelines, temperatures like -80 degrees C, or progeny counts for desiccated C. elegans dauer larvae.",
+    "checked 2026-12-12T20:57:01Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   }
  ]

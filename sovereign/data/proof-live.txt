@@ -1,12 +1,18 @@
-PROOF LIVE · 5 claims · supported=3 · hard_fail=1 · unresolved=1
+PROOF LIVE · 8 claims · supported=5 · hard_fail=0 · unresolved=3
 
-[supported] c1 (nli_supported · ev=europepmc_abstract)  She is about 57,000 years old.
-   NLI=SUPPORT: The evidence explicitly states that the wolf pup lived approximately 57,000 years ago, which matches the claim.
-[supported] c2 (nli_supported · ev=europepmc_abstract)  A miner found her melting out of permafrost near Dawson City in 2016.
-   NLI=SUPPORT: The evidence confirms that a mummified female wolf pup was found in thawing permafrost near Dawson City in July 2016.
-[supported] c3 (nli_supported · ev=europepmc_abstract)  Isotopes in her tissue show a diet of aquatic resources, including fis
-   NLI=SUPPORT: The evidence explicitly states that isotopes and analyses revealed she ate aquatic resources during her short life.
-[contradicted] c4 (nli_contradicted · ev=europepmc_abstract)  Her stomach still held the remains of her last meal — she died shortly
-   NLI=CONTRADICT: The evidence states the wolf pup died during a sediment collapse in her den, whereas the claim asserts she died shortly after eating with her last meal still in her stomach.
-[weak] c5 (nli_not_mentioned · ev=europepmc_abstract)  Soft tissue was preserved intact: fur, lips and internal organs surviv
-   NLI=NOT_MENTION: The evidence does not mention whether soft tissue such as fur, lips, and internal organs survived.
+[supported] c1 (nli_supported · ev=openalex_abstract)  Panagrolaimus kolymaensis nematodes were recovered from frozen burrow 
+   NLI=SUPPORT: The evidence confirms that Panagrolaimus individuals were dated to approximately 46,000 years old from the late Pleistocene permafrost.
+[supported] c2 (nli_supported · ev=openalex_abstract)  A soil nematode species from late Pleistocene Siberian permafrost rema
+   NLI=SUPPORT: The evidence explicitly confirms that the nematodes are from the late Pleistocene (~46,000 years) and were reanimated from cryptobiosis.
+[supported] c3 (nli_supported · ev=openalex_abstract)  Genome and phylogenetic analyses showed that the revived nematode is a
+   NLI=SUPPORT: The evidence confirms that genome and phylogenetic analyses identified the revived nematode as a new species named Panagrolaimus kolymaensis.
+[weak] c4 (nli_not_mentioned · ev=openalex_abstract)  Preconditioning at 98% relative humidity causes both C. elegans dauer 
+   NLI=NOT_MENTION: The evidence excerpt does not mention preconditioning at 98% relative humidity, specific upregulation of trehalose biosynthesis up to 20-fold, or the specific encoding of tps-2 and gob-1 orthologs.
+[weak] c5 (nli_not_mentioned · ev=openalex_abstract)  Direct freezing at -80 degrees C without cryoprotectants or preconditi
+   NLI=NOT_MENTION: The evidence excerpt does not mention the specific details regarding direct freezing at -80 degrees C without cryoprotectants or the effects of preconditioning and desiccation on C. elegans dauer larvae survival.
+[supported] c6 (nli_supported · ev=openalex_abstract)  In 2018, viable soil nematodes identified as Panagrolaimus aff. detrit
+   NLI=SUPPORT: The evidence excerpt explicitly confirms the isolation of the specified nematode species from Late Pleistocene permafrost deposits of the Kolyma River Lowland aged 30,000 to 40,000 years.
+[supported] c7 (nli_supported · ev=europepmc_abstract)  In 2021, an obligate parthenogenetic bdelloid rotifer of the genus Adi
+   NLI=SUPPORT: The evidence excerpt explicitly supports all the specific details provided in the claim regarding the organism, genus, age, and location of the permafrost sample.
+[weak] c8 (nli_not_mentioned · ev=openalex_abstract)  While desiccated C. elegans dauer larvae kept at room temperature die 
+   NLI=NOT_MENTION: The evidence excerpt does not mention specific survival timelines, temperatures like -80 degrees C, or progeny counts for desiccated C. elegans dauer larvae.
