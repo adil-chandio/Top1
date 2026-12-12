@@ -1,0 +1,64 @@
+{
+ "niche": "api-youtube-readiness",
+ "mode": "standard",
+ "keywords": [
+  "science"
+ ],
+ "langs": "any",
+ "order": "viewCount",
+ "window_days": 90,
+ "fetched_at": "2026-12-12T23:16:26+00:00Z",
+ "source": "youtube-data-api-v3",
+ "quota_units_used": 104,
+ "quota_calls": {
+  "search": 1,
+  "videos": 2,
+  "channels": 1,
+  "playlistItems": 1
+ },
+ "channel_baselines": {
+  "UCnmJNfKy9wzoVkKQGXuv8Pw": {
+   "subs": 996000,
+   "total_videos": 118,
+   "median_views": 5235,
+   "median_views_short": 5235,
+   "median_views_long": null,
+   "sampled": 30,
+   "sampled_short": 30,
+   "sampled_long": 0
+  }
+ },
+ "videos": [
+  {
+   "video_id": "cUSgXSr2nGA",
+   "keyword": "science",
+   "tier": "our_niche",
+   "search_order": "viewCount",
+   "search_lang": "any",
+   "title": "5 Places Science Still Can&#39;t Explain",
+   "channel_id": "UCnmJNfKy9wzoVkKQGXuv8Pw",
+   "channel_title": "TheCurioQueue",
+   "published": "2026-09-21T19:00:18Z",
+   "age_days": 82,
+   "views": 34281983,
+   "like_count": 1532261,
+   "comment_count": 39949,
+   "engagement_rate": 0.04586,
+   "views_per_day": 418073.0,
+   "duration_s": 58,
+   "format_bucket": "short",
+   "duration_tier": "short_60",
+   "view_epoch": "post_2025_03_shorts_start",
+   "language": "en",
+   "description": "These 5 places look too strange to be real - but they are.\nFrom the Eye of the Sahara to a river that runs in five colors, which one shocked you most? \ud83d\udc47",
+   "channel_subs": 996000,
+   "channel_median_views": 5235,
+   "channel_median_views_overall": 5235,
+   "baseline_scope": "format_matched_short",
+   "outlier": 6548.61,
+   "outlier_overall": 6548.61,
+   "source": "youtube-data-api-v3",
+   "fetched_at": "2026-12-12T23:16:26+00:00Z"
+  }
+ ]
+}
