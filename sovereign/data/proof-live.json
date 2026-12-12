@@ -1,69 +1,126 @@
 {
-  "claims": [
-    {
-      "id": "c1",
-      "text": "She is about 57,000 years old.",
-      "verdict": "supported",
-      "resolved": {
-        "title": "A mummified Pleistocene gray wolf pup",
-        "year": 2020,
-        "doi": "10.1016/j.cub.2020.11.011"
-      },
-      "retraction": {
-        "retracted": false,
-        "by": null,
-        "type": null
-      },
-      "checked_at": "2026-12-01T13:18:43Z",
-      "source": "openalex",
-      "notes": [
-        "checked 2026-12-01T13:18:43Z \u2014 retraction status is a snapshot, not a guarantee"
-      ]
-    },
-    {
-      "id": "c2",
-      "text": "A miner found her melting out of permafrost near Dawson City in 2016.",
-      "verdict": "supported",
-      "resolved": {
-        "title": "A mummified Pleistocene gray wolf pup",
-        "year": 2020,
-        "doi": "10.1016/j.cub.2020.11.011"
-      },
-      "retraction": {
-        "retracted": false,
-        "by": null,
-        "type": null
-      },
-      "checked_at": "2026-12-01T13:18:44Z",
-      "source": "openalex",
-      "notes": [
-        "checked 2026-12-01T13:18:44Z \u2014 retraction status is a snapshot, not a guarantee"
-      ]
-    },
-    {
-      "id": "c3",
-      "text": "Isotopes in her tissue show a diet of aquatic resources, including fish.",
-      "verdict": "supported",
-      "resolved": {
-        "title": "A mummified Pleistocene gray wolf pup",
-        "year": 2020,
-        "doi": "10.1016/j.cub.2020.11.011"
-      },
-      "retraction": {
-        "retracted": false,
-        "by": null,
-        "type": null
-      },
-      "checked_at": "2026-12-01T13:18:44Z",
-      "source": "openalex",
-      "notes": [
-        "checked 2026-12-01T13:18:44Z \u2014 retraction status is a snapshot, not a guarantee"
-      ]
-    }
-  ],
-  "summary": {
-    "total": 3,
-    "hard_fail": 0,
-    "unresolved": 0
+ "summary": {
+  "total": 5,
+  "supported": 5,
+  "hard_fail": 0,
+  "unresolved": 0,
+  "offline": false
+ },
+ "claims": [
+  {
+   "id": "c1",
+   "text": "She is about 57,000 years old.",
+   "verdict": "supported",
+   "reason": "abstract_present_nli_skipped",
+   "resolved": {
+    "title": "A mummified Pleistocene gray wolf pup",
+    "year": 2020,
+    "doi": "10.1016/j.cub.2020.11.011"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "europepmc_abstract",
+   "nli": null,
+   "checked_at": "2026-12-12T19:34:04Z",
+   "source": "openalex",
+   "notes": [
+    "checked 2026-12-12T19:34:04Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "A miner found her melting out of permafrost near Dawson City in 2016.",
+   "verdict": "supported",
+   "reason": "abstract_present_nli_skipped",
+   "resolved": {
+    "title": "A mummified Pleistocene gray wolf pup",
+    "year": 2020,
+    "doi": "10.1016/j.cub.2020.11.011"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "europepmc_abstract",
+   "nli": null,
+   "checked_at": "2026-12-12T19:34:06Z",
+   "source": "openalex",
+   "notes": [
+    "checked 2026-12-12T19:34:06Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "Isotopes in her tissue show a diet of aquatic resources, including fish.",
+   "verdict": "supported",
+   "reason": "abstract_present_nli_skipped",
+   "resolved": {
+    "title": "A mummified Pleistocene gray wolf pup",
+    "year": 2020,
+    "doi": "10.1016/j.cub.2020.11.011"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "europepmc_abstract",
+   "nli": null,
+   "checked_at": "2026-12-12T19:34:06Z",
+   "source": "openalex",
+   "notes": [
+    "checked 2026-12-12T19:34:06Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Her stomach still held the remains of her last meal \u2014 she died shortly after eating.",
+   "verdict": "supported",
+   "reason": "abstract_present_nli_skipped",
+   "resolved": {
+    "title": "A mummified Pleistocene gray wolf pup",
+    "year": 2020,
+    "doi": "10.1016/j.cub.2020.11.011"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "europepmc_abstract",
+   "nli": null,
+   "checked_at": "2026-12-12T19:34:06Z",
+   "source": "openalex",
+   "notes": [
+    "checked 2026-12-12T19:34:06Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "Soft tissue was preserved intact: fur, lips and internal organs survive.",
+   "verdict": "supported",
+   "reason": "abstract_present_nli_skipped",
+   "resolved": {
+    "title": "A mummified Pleistocene gray wolf pup",
+    "year": 2020,
+    "doi": "10.1016/j.cub.2020.11.011"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "europepmc_abstract",
+   "nli": null,
+   "checked_at": "2026-12-12T19:34:06Z",
+   "source": "openalex",
+   "notes": [
+    "checked 2026-12-12T19:34:06Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
   }
+ ]
 }

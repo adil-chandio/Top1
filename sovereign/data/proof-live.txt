@@ -1,18 +1,7 @@
+PROOF LIVE · 5 claims · supported=5 · hard_fail=0 · unresolved=0
 
-PROOF · 3 claims · sovereign/data/proof-cache
-
-  [OK  ] c1  She is about 57,000 years old.
-         2020  A mummified Pleistocene gray wolf pup
-         doi:10.1016/j.cub.2020.11.011
-         - checked 2026-12-01T13:18:45Z — retraction status is a snapshot, not a guarantee
-  [OK  ] c2  A miner found her melting out of permafrost near Dawson City in 2016.
-         2020  A mummified Pleistocene gray wolf pup
-         doi:10.1016/j.cub.2020.11.011
-         - checked 2026-12-01T13:18:45Z — retraction status is a snapshot, not a guarantee
-  [OK  ] c3  Isotopes in her tissue show a diet of aquatic resources, including fis
-         2020  A mummified Pleistocene gray wolf pup
-         doi:10.1016/j.cub.2020.11.011
-         - checked 2026-12-01T13:18:46Z — retraction status is a snapshot, not a guarantee
-
-CLEAR — every claim resolves, no retraction on record.
-
+[supported] c1 (abstract_present_nli_skipped · ev=europepmc_abstract)  She is about 57,000 years old.
+[supported] c2 (abstract_present_nli_skipped · ev=europepmc_abstract)  A miner found her melting out of permafrost near Dawson City in 2016.
+[supported] c3 (abstract_present_nli_skipped · ev=europepmc_abstract)  Isotopes in her tissue show a diet of aquatic resources, including fis
+[supported] c4 (abstract_present_nli_skipped · ev=europepmc_abstract)  Her stomach still held the remains of her last meal — she died shortly
+[supported] c5 (abstract_present_nli_skipped · ev=europepmc_abstract)  Soft tissue was preserved intact: fur, lips and internal organs surviv

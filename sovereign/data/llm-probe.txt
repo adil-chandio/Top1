@@ -1,7 +1,12 @@
-endpoint https://models.github.ai/inference
-  openai/gpt-4o-mini                 REFUSED  not JSON (HTTP 200): OK 
-  openai/gpt-4.1-mini                REFUSED  not JSON (HTTP 200): OK 
-  meta/Llama-3.3-70B-Instruct        REFUSED  not JSON (HTTP 200): OK 
+provider gemini  (https://generativelanguage.googleapis.com/v1beta/openai)
+  gemini-3.8-flash                   REFUSED  null content in reply
+  gemini-4-hydrogen                  REFUSED  null content in reply
+  gemini-3.5-flash-lite              OK       ready
+  gemini-3.6-flash                   REFUSED  null content in reply
+  gemini-2.5-flash-lite              REFUSED  HTTP 404: [{   "error": {     "code": 404,     "message": "This model models/gemini-2.5-flash-lite i
+provider groq  (https://api.groq.com/openai/v1)
+  openai/gpt-oss-120b                REFUSED  
+  qwen/qwen3.8-27b                   OK       ready
+  openai/gpt-oss-20b                 REFUSED  
 
-no model answered — the reasoning layer stays off, and every stage
-that needs it will say so instead of faking it.
+usable (2): gemini/gemini-3.5-flash-lite, groq/qwen/qwen3.8-27b
