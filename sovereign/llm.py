@@ -36,7 +36,9 @@ import urllib.error
 import urllib.request
 import uuid
 
-TIMEOUT = 60
+TIMEOUT = 25
+_DEAD_MODELS = set()
+_GOOD_MODEL = {}
 
 PROVIDERS = {
     "gemini": {

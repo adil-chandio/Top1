@@ -56,6 +56,24 @@ class TestLLMRouter(unittest.TestCase):
         self.assertIsNone(err)
         self.assertEqual(parsed["verdict"], "SUPPORT")
 
+    def test_complete_and_chat_json_routing(self):
+        llm._DEAD_MODELS.clear()
+        llm._GOOD_MODEL.clear()
+        calls = []
+
+        def fake_post(prov, model, _msgs, **_kw):
+            calls.append((prov["name"], model))
+            if model == "gemini-3.5-flash-lite":
+                return '{"verdict": "SUPPORT", "reason": "ok"}', {}, None
+            return None, None, "HTTP 404: missing"
+
+        with mock.patch.dict(os.environ, {"GEMINI_API_KEY": "g-test"}, clear=True):
+            with mock.patch.object(llm, "_post_chat", side_effect=fake_post):
+                ans = llm.chat_json("check")
+        self.assertEqual(ans["verdict"], "SUPPORT")
+        self.assertEqual(calls, [("gemini", "gemini-3.5-flash-lite")])
+        self.assertEqual(llm._GOOD_MODEL.get("gemini"), "gemini-3.5-flash-lite")
+
 
 class TestIngest(unittest.TestCase):
     def test_format_matched_baselines_and_epochs(self):
