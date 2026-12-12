@@ -1,0 +1,163 @@
+{
+ "kind": "social",
+ "topic": "permafrost wolf",
+ "fetched_at": "2026-12-12T20:24:37Z",
+ "summary": {
+  "row_count": 11,
+  "sources_hit": [
+   "hackernews",
+   "openalex"
+  ],
+  "counts_by_source": {
+   "hackernews": 3,
+   "openalex": 8
+  },
+  "wikipedia_30d_views": 0,
+  "max_wikipedia_velocity_x": null,
+  "social_engagement_sum": 9
+ },
+ "rows": [
+  {
+   "topic": "permafrost wolf",
+   "source": "hackernews",
+   "url": "https://www.reuters.com/science/russian-scientists-conduct-autopsy-44000-year-old-permafrost-wolf-carcass-2024-06-28/",
+   "title": "Russian Scientists Conduct Autopsy on 44,000-year-old Permafrost Wolf Carcass",
+   "author": "tithe",
+   "published_at": "2024-06-28T15:32:49Z",
+   "engagement": {
+    "points": 3,
+    "comments": 0
+   },
+   "fetched_at": "2026-12-12T20:24:36Z"
+  },
+  {
+   "topic": "permafrost wolf",
+   "source": "hackernews",
+   "url": "https://www.livescience.com/animals/extinct-species/stunning-photos-show-44000-year-old-mummified-wolf-discovered-in-siberian-permafrost",
+   "title": "Photos show 44,000-year-old mummified wolf discovered in Siberian permafrost (2024)",
+   "author": "binning",
+   "published_at": "2025-09-29T18:04:22Z",
+   "engagement": {
+    "points": 3,
+    "comments": 1
+   },
+   "fetched_at": "2026-12-12T20:24:36Z"
+  },
+  {
+   "topic": "permafrost wolf",
+   "source": "hackernews",
+   "url": "https://www.nationalgeographic.com/science/2020/12/57000-year-old-wolf-puppy-found-frozen-in-yukon-permafrost/",
+   "title": "57,000 year-old wolf puppy found frozen in Yukon permafrost",
+   "author": "CapitalistCartr",
+   "published_at": "2020-12-22T15:25:03Z",
+   "engagement": {
+    "points": 2,
+    "comments": 0
+   },
+   "fetched_at": "2026-12-12T20:24:36Z"
+  },
+  {
+   "topic": "permafrost wolf",
+   "source": "openalex",
+   "url": "https://openalex.org/W7250439787",
+   "title": "Seasonal Detections of Muskox (Yutthéjëré; Ovibos moschatus) at the Southern Edge of Their Range",
+   "author": "Christine N Dunbar",
+   "published_at": "2027-01-01",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-12T20:24:37Z"
+  },
+  {
+   "topic": "permafrost wolf",
+   "source": "openalex",
+   "url": "https://doi.org/10.5194/bg-23-9003-2026",
+   "title": "Reassessing the permafrost carbon feedback: the decisive role of dynamic vegetation",
+   "author": "T. Kleinen",
+   "published_at": "2026-12-11",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-12T20:24:37Z"
+  },
+  {
+   "topic": "permafrost wolf",
+   "source": "openalex",
+   "url": "https://doi.org/10.5194/essd-18-9553-2026",
+   "title": "Updating the ESA Earth System Model for future gravity mission simulation studies: ESA ESM 3.0",
+   "author": "Linus Shihora",
+   "published_at": "2026-12-11",
+   "engagement": {
+    "cited_by_count": 1
+   },
+   "fetched_at": "2026-12-12T20:24:37Z"
+  },
+  {
+   "topic": "permafrost wolf",
+   "source": "openalex",
+   "url": "https://doi.org/10.53055/icimod.1163",
+   "title": "The Yarlung Zangbo–Brahmaputra–Jamuna: A Source-to-Sea System in Transition",
+   "author": "Purna Bahadur Chhetri",
+   "published_at": "2026-12-10",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-12T20:24:37Z"
+  },
+  {
+   "topic": "permafrost wolf",
+   "source": "openalex",
+   "url": "https://doi.org/10.53055/icimod.1165",
+   "title": "Multi-Hazard Risks, Vulnerability, and Resilience",
+   "author": "Faisal Mueen Qamer",
+   "published_at": "2026-12-10",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-12T20:24:37Z"
+  },
+  {
+   "topic": "permafrost wolf",
+   "source": "openalex",
+   "url": "https://doi.org/10.53055/icimod.1172",
+   "title": "Ch3 - Water Extremes and Shared Risk: Hazards, Exposure, Vulnerability, and Responses in the Ganges Basin",
+   "author": "Saswata Sanyal",
+   "published_at": "2026-12-09",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-12T20:24:37Z"
+  },
+  {
+   "topic": "permafrost wolf",
+   "source": "openalex",
+   "url": "https://doi.org/10.1038/s41597-026-08946-x",
+   "title": "A causal knowledge network of interactions in the Arctic Marine Socio-Ecosystem: a dataset",
+   "author": "Johnna M. Holding",
+   "published_at": "2026-12-09",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-12T20:24:37Z"
+  },
+  {
+   "topic": "permafrost wolf",
+   "source": "openalex",
+   "url": "https://doi.org/10.48550/arxiv.2612.14578",
+   "title": "Rapid hierarchical Bayesian estimates of high-Arctic methane hotspots by inverting sparse drone-based atmospheric measurements",
+   "author": "Johan Fredrik Agerup",
+   "published_at": "2026-12-09",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-12T20:24:37Z"
+  }
+ ],
+ "failures": [
+  {
+   "source": "bsky",
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  }
+ ],
+ "honesty": "every row is a fetched response; failures are listed, never fabricated"
+}
