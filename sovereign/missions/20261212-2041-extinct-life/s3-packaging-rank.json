@@ -1,0 +1,64 @@
+{
+ "ranked": [
+  {
+   "image": "/home/user/Top1/sovereign/missions/20261212-2041-extinct-life/thumb-a.png",
+   "title": "Why Freezing Didn't Kill This 46,000-Year-Old Siberian Worm",
+   "parts": {
+    "title": 4.421,
+    "thumb": 5.099
+   },
+   "predicted_log2_outlier": 4.76,
+   "predicted_outlier_x": 27.1,
+   "curiosity": {
+    "concreteness": 0.111,
+    "gap_present": true
+   },
+   "mobile_168x94": {
+    "pass": true,
+    "contrast_168": 56.4,
+    "issues": []
+   },
+   "gate": "INPUT ONLY \u2014 must clear curiosity.py, mobile 168x94, and safety vetoes"
+  },
+  {
+   "image": "/home/user/Top1/sovereign/missions/20261212-2041-extinct-life/thumb-a.png",
+   "title": "How a 46,000-Year-Old Frozen Worm Survived Without Freezing",
+   "parts": {
+    "title": 4.448,
+    "thumb": 4.943
+   },
+   "predicted_log2_outlier": 4.696,
+   "predicted_outlier_x": 25.91,
+   "curiosity": {
+    "concreteness": 0.167,
+    "gap_present": true
+   },
+   "mobile_168x94": {
+    "pass": true,
+    "contrast_168": 56.4,
+    "issues": []
+   },
+   "gate": "INPUT ONLY \u2014 must clear curiosity.py, mobile 168x94, and safety vetoes"
+  },
+  {
+   "image": "/home/user/Top1/sovereign/missions/20261212-2041-extinct-life/thumb-a.png",
+   "title": "How a 46,000-Year-Old Ice Age Worm Woke Up Alive",
+   "parts": {
+    "title": 4.099,
+    "thumb": 4.812
+   },
+   "predicted_log2_outlier": 4.456,
+   "predicted_outlier_x": 21.94,
+   "curiosity": {
+    "concreteness": 0.25,
+    "gap_present": true
+   },
+   "mobile_168x94": {
+    "pass": true,
+    "contrast_168": 56.4,
+    "issues": []
+   },
+   "gate": "INPUT ONLY \u2014 must clear curiosity.py, mobile 168x94, and safety vetoes"
+  }
+ ]
+}
