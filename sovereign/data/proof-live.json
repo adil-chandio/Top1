@@ -26,13 +26,13 @@
    "nli": {
     "verdict": "SUPPORT",
     "quote": "Here, we report the survival of an obligate parthenogenetic bdelloid rotifer, recovered from northeastern Siberian permafrost radiocarbon-dated to \u223c24,000 years BP.",
-    "reason": "The evidence explicitly states that an obligate parthenogenetic bdelloid rotifer belonging to the genus Adineta was recovered from northeastern Siberian permafrost radiocarbon-dated to approximately 24,000 years BP."
+    "reason": "The evidence excerpt explicitly confirms that an obligate parthenogenetic bdelloid rotifer of the genus Adineta was recovered from northeastern Siberian permafrost radiocarbon-dated to approximately 24,000 years BP."
    },
-   "checked_at": "2026-12-12T23:19:52Z",
+   "checked_at": "2026-12-12T23:23:08Z",
    "source": "openalex",
    "notes": [
-    "NLI supported (europepmc_abstract): The evidence explicitly states that an obligate parthenogenetic bdelloid rotifer belonging to the genus Adineta was recovered from northeastern Siberian permafrost radiocarbon-dated to approximately 24,000 years BP.",
-    "checked 2026-12-12T23:19:52Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI supported (europepmc_abstract): The evidence excerpt explicitly confirms that an obligate parthenogenetic bdelloid rotifer of the genus Adineta was recovered from northeastern Siberian permafrost radiocarbon-dated to approximately 24,000 years BP.",
+    "checked 2026-12-12T23:23:08Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   }
  ]
