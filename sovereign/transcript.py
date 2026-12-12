@@ -1,38 +1,45 @@
 #!/usr/bin/env python3
 """
-transcript.py — get a competitor's transcript with no key and no cookies.
+transcript.py — get a competitor's transcript reliably from any runner.
 
-YouTube refuses yt-dlp from a datacenter IP, and a phone cannot export cookies.
-So this tries four independent routes and keeps the first one that returns real
-sentences. Every attempt is recorded, including the failures, so we always know
-which door opened and which stayed shut.
+Routes tried in order (stopping at first clean >=5-line hit unless --probe):
+  1. bridge                  SovereignBridge Web App / Supabase edge proxy
+                             (SOVEREIGN_BRIDGE_URL or sovereign/bridge/bridge-url.txt + SOVEREIGN_BRIDGE_KEY)
+  2. youtube-transcript-api  timedtext endpoint, multilingual
+  3. Invidious instances     community mirrors
+  4. Piped instances         mirror subtitle API
+  5. youtubetranscript.com   plain XML/HTML transcript service
+  6. tactiq / notegpt / kome / y2t  hosted web extractors
+  7. proxy                   direct watch page json3 (fixed tStartMs ms->s)
 
-  1. youtube-transcript-api   timedtext endpoint, no key
-  2. Invidious instances      community mirrors that serve captions openly
-  3. Piped instances          another mirror network with a subtitle API
-  4. youtubetranscript.com    a plain transcript service
+Optional final fallback:
+  --asr   download audio via fetch.py + transcribe with llm.transcribe_audio (Groq Whisper)
 
-    python3 sovereign/transcript.py --video ID
-    python3 sovereign/transcript.py --video ID --out sovereign/data/transcripts/ID.json
-    python3 sovereign/transcript.py --video ID --probe      # report only
+Also supports manual paste:
+  --from-text FILE   parse '0:05 sentence' lines copied out of YouTube app
 
-Output is teardown.py's format, so the next step is teardown, not cleanup.
-Exit: 0 got a transcript · 1 every route refused (report says why) · 2 bad input.
+    python3 sovereign/transcript.py --video ID --langs en,hi,ur,es --asr
+
+Exit: 0 got a transcript · 1 every route refused · 2 bad input.
 """
 
 import argparse
+import html as _html
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
 TIMEOUT = 25
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+      "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
 
 INVIDIOUS = [
     "https://inv.nadeko.net", "https://yewtu.be", "https://invidious.nerdvpn.de",
@@ -62,28 +69,41 @@ def opener():
 
 
 def _err(e):
-    import urllib.error as _u
-    if isinstance(e, _u.HTTPError):
+    if isinstance(e, urllib.error.HTTPError):
         return f"HTTP {e.code}"
     return type(e).__name__
 
 
-def get(url, as_json=False, headers=None, data=None):
+def get(url, as_json=False, headers=None, data=None, timeout=TIMEOUT):
     h = {"User-Agent": UA}
     if headers:
         h.update(headers)
     body = None
     if data is not None:
-        body = json.dumps(data).encode()
+        body = json.dumps(data).encode("utf-8")
         h.setdefault("Content-Type", "application/json")
     req = urllib.request.Request(url, headers=h, data=body)
-    with opener().open(req, timeout=TIMEOUT) as r:
+    with opener().open(req, timeout=timeout) as r:
         raw = r.read().decode("utf-8", "replace")
     return json.loads(raw) if as_json else raw
 
 
+def parse_langs(raw):
+    items = [x.strip() for x in (raw or "en,en-US,en-GB").split(",") if x.strip()]
+    return items or ["en", "en-US", "en-GB"]
+
+
+def _pick_track(tracks, langs, key="language_code"):
+    for lang in langs:
+        prefix = lang.split("-")[0].lower()
+        for t in tracks:
+            code = str(t.get(key) or "").lower()
+            if code == lang.lower() or code.startswith(prefix):
+                return t
+    return tracks[0] if tracks else None
+
+
 def discover_invidious():
-    """The hardcoded list rots. Ask the project which instances are alive today."""
     try:
         rows = get("https://api.invidious.io/instances.json?sort_by=health", as_json=True)
         out = []
@@ -111,7 +131,7 @@ def parse_vtt(text):
         m = VTT_TS.search(line)
         if m:
             if cur_t is not None and cur:
-                t = TAG.sub("", " ".join(cur)).strip()
+                t = _html.unescape(TAG.sub("", " ".join(cur))).strip()
                 k = re.sub(r"\W+", "", t.lower())
                 if t and k not in seen:
                     seen.add(k)
@@ -122,24 +142,102 @@ def parse_vtt(text):
         elif line.strip() and not line.startswith(("WEBVTT", "Kind:", "Language:")):
             cur.append(line.strip())
     if cur_t is not None and cur:
-        t = TAG.sub("", " ".join(cur)).strip()
+        t = _html.unescape(TAG.sub("", " ".join(cur))).strip()
         if t:
             lines.append({"t": round(cur_t, 2), "text": t})
     return lines
 
 
+def parse_json3_events(data):
+    """Parse YouTube fmt=json3 caption payloads cleanly (tStartMs in ms -> s)."""
+    lines = []
+    for ev in (data or {}).get("events", []):
+        segs = ev.get("segs") or []
+        text = _html.unescape(TAG.sub("", "".join(sg.get("utf8", "") for sg in segs))).strip()
+        text = re.sub(r"\s+", " ", text)
+        if not text:
+            continue
+        if "tStartMs" in ev:
+            t_s = round(float(ev["tStartMs"]) / 1000.0, 2)
+        elif "start" in ev:
+            t_s = round(float(ev["start"]), 2)
+        else:
+            continue
+        lines.append({"t": t_s, "text": text})
+    seen, clean = set(), []
+    for ln in lines:
+        k = re.sub(r"\W+", "", ln["text"].lower())[:40]
+        if k and k not in seen:
+            seen.add(k)
+            clean.append(ln)
+    return clean
+
+
 # ------------------------------------------------------------------- routes
 
-def via_ytapi(vid):
+def _bridge_url_and_key():
+    url = (os.environ.get("SOVEREIGN_BRIDGE_URL") or "").strip()
+    if not url:
+        cfg = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           "bridge", "bridge-url.txt")
+        if os.path.exists(cfg):
+            try:
+                with open(cfg, encoding="utf-8") as fh:
+                    url = fh.read().strip()
+            except OSError:
+                url = ""
+    key = (os.environ.get("SOVEREIGN_BRIDGE_KEY") or "").strip()
+    return url, key
+
+
+def build_bridge_request_url(vid, base_url, bridge_key="", lang=""):
+    sep = "&" if "?" in base_url else "?"
+    url = f"{base_url}{sep}action=captions&video={urllib.parse.quote(vid)}"
+    if lang:
+        url += f"&lang={urllib.parse.quote(lang)}"
+    if bridge_key and "key=" not in base_url:
+        url += f"&key={urllib.parse.quote(bridge_key)}"
+    return url
+
+
+def via_bridge(vid, langs=None):
+    """Owner's own bridge (Supabase edge proxy or Apps Script Web App)."""
+    base, key = _bridge_url_and_key()
+    if not base:
+        return None, "bridge — SOVEREIGN_BRIDGE_URL not set and no bridge/bridge-url.txt"
+    langs = langs or ["en"]
+    headers = {"Accept": "application/json"}
+    if key:
+        headers["x-bridge-key"] = key
+    for lang in langs[:2]:
+        try:
+            req_url = build_bridge_request_url(vid, base, key, lang=lang)
+            data = get(req_url, as_json=True, headers=headers, timeout=35)
+            lines = [
+                {"t": round(float(ln["t"]), 2), "text": str(ln["text"]).strip()}
+                for ln in (data.get("lines") or [])
+                if isinstance(ln, dict) and ln.get("text")
+            ]
+            if lines:
+                return lines, f"bridge:{data.get('source') or 'unknown'}"
+            err_msg = data.get("error") or data.get("source") or "no lines"
+        except Exception as e:  # noqa: BLE001
+            err_msg = _err(e)
+    return None, f"bridge — empty ({err_msg})"
+
+
+def via_ytapi(vid, langs=None):
     from youtube_transcript_api import YouTubeTranscriptApi  # noqa: PLC0415
+    langs = langs or ["en", "en-US", "en-GB"]
     api = YouTubeTranscriptApi()
-    fetched = api.fetch(vid, languages=["en", "en-US", "en-GB"])
-    lines = [{"t": round(s.start, 2), "text": TAG.sub("", s.text).strip()}
+    fetched = api.fetch(vid, languages=langs)
+    lines = [{"t": round(s.start, 2), "text": _html.unescape(TAG.sub("", s.text)).strip()}
              for s in fetched if s.text.strip()]
     return lines, "youtube-transcript-api"
 
 
-def via_invidious(vid):
+def via_invidious(vid, langs=None):
+    langs = langs or ["en"]
     errs = []
     for inst in (discover_invidious() or INVIDIOUS):
         try:
@@ -147,7 +245,7 @@ def via_invidious(vid):
             if not caps:
                 errs.append(f"{inst}: no captions")
                 continue
-            pick = next((c for c in caps if str(c.get("language_code", "")).startswith("en")), caps[0])
+            pick = _pick_track(caps, langs, key="language_code")
             url = pick["url"]
             if url.startswith("/"):
                 url = inst + url
@@ -160,17 +258,18 @@ def via_invidious(vid):
     return None, "invidious — " + "; ".join(errs[:6])
 
 
-def via_piped(vid):
+def via_piped(vid, langs=None):
+    langs = langs or ["en"]
     errs = []
     for inst in (discover_piped() or PIPED):
         try:
             data = get(f"{inst}/streams/{vid}", as_json=True)
             subs = data.get("subtitles") or []
-            en = [s for s in subs if str(s.get("code", "")).startswith("en")] or subs
-            if not en:
+            pick = _pick_track(subs, langs, key="code")
+            if not pick:
                 errs.append(f"{inst}: no subtitles")
                 continue
-            lines = parse_vtt(get(en[0]["url"]))
+            lines = parse_vtt(get(pick["url"]))
             if lines:
                 return lines, f"piped:{inst}"
             errs.append(f"{inst}: empty vtt")
@@ -179,41 +278,49 @@ def via_piped(vid):
     return None, "piped — " + "; ".join(errs[:6])
 
 
-def via_ytt(vid):
+def via_ytt(vid, langs=None):
     try:
         xml = get(f"https://youtubetranscript.com/?server_vid2={vid}")
-        lines = [{"t": round(float(t), 2), "text": TAG.sub("", re.sub(r"\s+", " ", txt)).strip()}
-                 for t, txt in XML_TEXT.findall(xml)]
-        lines = [l for l in lines if l["text"]]
+        lines = [
+            {"t": round(float(t), 2),
+             "text": _html.unescape(TAG.sub("", re.sub(r"\s+", " ", txt))).strip()}
+            for t, txt in XML_TEXT.findall(xml)
+        ]
+        lines = [ln for ln in lines if ln["text"]]
         if lines:
             return lines, "youtubetranscript.com"
         return None, "youtubetranscript.com — empty"
     except Exception as e:  # noqa: BLE001
-        return None, f"youtubetranscript.com — {type(e).__name__}"
+        return None, f"youtubetranscript.com — {_err(e)}"
 
 
-def via_tactiq(vid):
-    """Tactiq renders the transcript on their own servers, so their IP is the one
-    YouTube sees. Free, no key, no account."""
+def via_tactiq(vid, langs=None):
+    lang = (langs or ["en"])[0].split("-")[0]
     try:
-        data = get("https://tactiq-apps-prod.tactiq.io/transcript", as_json=True,
-                   headers={"Origin": "https://tactiq.io",
-                            "Referer": "https://tactiq.io/"},
-                   data={"videoUrl": f"https://www.youtube.com/watch?v={vid}",
-                         "langCode": "en"})
+        data = get(
+            "https://tactiq-apps-prod.tactiq.io/transcript",
+            as_json=True,
+            headers={"Origin": "https://tactiq.io", "Referer": "https://tactiq.io/"},
+            data={"videoUrl": f"https://www.youtube.com/watch?v={vid}", "langCode": lang},
+        )
         caps = data.get("captions") or []
-        lines = [{"t": round(float(c.get("start", 0)), 2),
-                  "text": TAG.sub("", str(c.get("text", ""))).strip()} for c in caps]
-        lines = [l for l in lines if l["text"]]
+        lines = [
+            {"t": round(float(c.get("start", 0)), 2),
+             "text": _html.unescape(TAG.sub("", str(c.get("text", "")))).strip()}
+            for c in caps
+        ]
+        lines = [ln for ln in lines if ln["text"]]
         return (lines, "tactiq") if lines else (None, "tactiq — no captions in reply")
     except Exception as e:  # noqa: BLE001
         return None, f"tactiq — {_err(e)}"
 
 
-def via_notegpt(vid):
+def via_notegpt(vid, langs=None):
     try:
-        data = get(f"https://notegpt.io/api/v2/video-transcript?platform=youtube&video_id={vid}",
-                   as_json=True)
+        data = get(
+            f"https://notegpt.io/api/v2/video-transcript?platform=youtube&video_id={vid}",
+            as_json=True,
+        )
         blob = data.get("data") or {}
         caps = blob.get("transcripts") or blob.get("transcript") or []
         if isinstance(caps, dict):
@@ -224,17 +331,20 @@ def via_notegpt(vid):
                 t = c.get("start") or c.get("start_time") or 0
                 txt = c.get("text") or c.get("content") or ""
                 lines.append({"t": round(float(t), 2), "text": str(txt).strip()})
-        lines = [l for l in lines if l["text"]]
+        lines = [ln for ln in lines if ln["text"]]
         return (lines, "notegpt") if lines else (None, "notegpt — no captions in reply")
     except Exception as e:  # noqa: BLE001
         return None, f"notegpt — {_err(e)}"
 
 
-def via_kome(vid):
+def via_kome(vid, langs=None):
     try:
-        data = get("https://api.kome.ai/api/tools/youtube-transcripts", as_json=True,
-                   headers={"Origin": "https://kome.ai", "Referer": "https://kome.ai/"},
-                   data={"video_id": vid, "format": True})
+        data = get(
+            "https://api.kome.ai/api/tools/youtube-transcripts",
+            as_json=True,
+            headers={"Origin": "https://kome.ai", "Referer": "https://kome.ai/"},
+            data={"video_id": vid, "format": True},
+        )
         text = data.get("transcript") or ""
         lines = []
         for row in str(text).splitlines():
@@ -250,16 +360,18 @@ def via_kome(vid):
         return None, f"kome.ai — {type(e).__name__}"
 
 
-def via_y2t(vid):
+def via_y2t(vid, langs=None):
     try:
         html = get(f"https://youtubetotranscript.com/transcript?v={vid}")
         spans = re.findall(r'data-start="([\d.]+)"[^>]*>(.*?)</span>', html, re.S)
-        lines = [{"t": round(float(t), 2), "text": TAG.sub("", re.sub(r"\s+", " ", b)).strip()}
-                 for t, b in spans]
-        lines = [l for l in lines if l["text"]]
+        lines = [
+            {"t": round(float(t), 2),
+             "text": _html.unescape(TAG.sub("", re.sub(r"\s+", " ", b))).strip()}
+            for t, b in spans
+        ]
+        lines = [ln for ln in lines if ln["text"]]
         if lines:
             return lines, "youtubetotranscript.com"
-        plain = re.findall(r'<span[^>]*class="[^"]*transcript-segment[^"]*"[^>]*>(.*?)</span>', html, re.S)
         return None, "youtubetotranscript.com — page had no segments"
     except Exception as e:  # noqa: BLE001
         return None, f"youtubetotranscript.com — {_err(e)}"
@@ -273,7 +385,6 @@ PROXY_SOURCES = [
 
 
 def fetch_proxies(limit=25):
-    """Free proxy lists. Most are dead; the point is that some are not."""
     seen, out = set(), []
     for url in PROXY_SOURCES:
         try:
@@ -304,14 +415,16 @@ PROXY_MEMO = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 def remember_proxy(hostport):
     try:
         os.makedirs(os.path.dirname(PROXY_MEMO), exist_ok=True)
-        json.dump({"proxy": hostport, "at": now()}, open(PROXY_MEMO, "w"))
+        with open(PROXY_MEMO, "w", encoding="utf-8") as fh:
+            json.dump({"proxy": hostport, "at": now()}, fh)
     except Exception:  # noqa: BLE001
         pass
 
 
 def remembered_proxy():
     try:
-        return json.load(open(PROXY_MEMO)).get("proxy")
+        with open(PROXY_MEMO, encoding="utf-8") as fh:
+            return json.load(fh).get("proxy")
     except Exception:  # noqa: BLE001
         return None
 
@@ -319,11 +432,9 @@ def remembered_proxy():
 CAPTRACKS_KEY = '"captionTracks":'
 
 
-def _proxy_watch(vid, hostport, timeout=8):
-    """Fetch the watch page and the json3 captions ourselves, through one proxy.
-
-    Doing it by hand instead of through the library means we own the timeout: a
-    dead proxy costs 8 seconds, not a minute."""
+def _proxy_watch(vid, hostport, langs=None, timeout=8):
+    """Fetch watch page and json3 captions through one proxy."""
+    langs = langs or ["en"]
     proxy = f"http://{hostport}"
     op = urllib.request.build_opener(
         urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
@@ -336,99 +447,63 @@ def _proxy_watch(vid, hostport, timeout=8):
     idx = html.find(CAPTRACKS_KEY)
     if idx < 0:
         raise ValueError("no captionTracks")
-    # a balanced decode, because a non-greedy regex stops at the first ']'
-    # inside nested arrays and silently finds nothing
     tracks, _end = json.JSONDecoder().raw_decode(html[idx + len(CAPTRACKS_KEY):])
     if not tracks:
         raise ValueError("empty captionTracks")
-    track = next((t for t in tracks if str(t.get("languageCode", "")).startswith("en")), tracks[0])
+    track = _pick_track(tracks, langs, key="languageCode")
     url = track["baseUrl"] + "&fmt=json3"
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with op.open(req, timeout=timeout) as r:
         data = json.loads(r.read().decode("utf-8", "replace"))
-    lines = []
-    for ev in data.get("events", []):
-        segs = ev.get("segs") or []
-        text = TAG.sub("", "".join(sg.get("utf8", "") for sg in segs)).strip()
-        if text and "start" in ev:
-            lines.append({"t": round(float(ev["start"]), 2), "text": text.replace("\n", " ")})
-    seen, clean = set(), []
-    for l in lines:
-        k = re.sub(r"\W+", "", l["text"].lower())[:40]
-        if k not in seen:
-            seen.add(k)
-            clean.append(l)
-    return clean
+    return parse_json3_events(data)
 
 
-def lib_once(vid, proxy, timeout=12):
-    """One library call inside a subprocess with the proxy in its environment.
-
-    A subprocess is the only way to hold the proxy per attempt: the library reads
-    the proxy from the process environment, so concurrency needs process
-    isolation. It also means a hung request can be killed rather than waited on."""
-    env = dict(os.environ)
-    env["HTTP_PROXY"] = env["HTTPS_PROXY"] = f"http://{proxy}"
-    env["PYTHONPATH"] = os.path.dirname(os.path.abspath(__file__))
-    try:
-        r = subprocess.run([sys.executable, os.path.abspath(__file__),
-                            "--video", vid, "--lib-once"],
-                           capture_output=True, text=True, timeout=timeout, env=env)
-        if r.returncode != 0 or not r.stdout.strip():
-            return None
-        return json.loads(r.stdout).get("lines") or None
-    except Exception:  # noqa: BLE001
-        return None
-
-
-def via_proxy(vid):
-    """Try the remembered proxy first, then a pool, eight at a time."""
-    from concurrent.futures import ThreadPoolExecutor, as_completed
-    known = remembered_proxy()
-    pool = ([known] if known else []) + [p for p in fetch_proxies(limit=20) if p != known]
+def via_proxy(vid, langs=None):
     tried = 0
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        futs = {ex.submit(lib_once, vid, hp): hp for hp in pool[:20]}
+    memo = remembered_proxy()
+    pool = ([memo] if memo else []) + fetch_proxies(25)
+    if not pool:
+        return None, "proxy — could not pull proxy lists"
+    for hp in pool[:20]:
+        tried += 1
         try:
-            for fu in as_completed(futs, timeout=120):
-                tried += 1
-                lines = fu.result()
-                if lines and len(lines) >= 5:
-                    remember_proxy(futs[fu])
-                    return lines, f"proxy:{futs[fu]}"
+            lines = _proxy_watch(vid, hp, langs=langs, timeout=8)
+            if len(lines) >= 5:
+                remember_proxy(hp)
+                return lines, f"proxy:{hp}"
         except Exception:  # noqa: BLE001
-            pass
+            continue
     return None, f"proxy — {tried}/{min(len(pool), 20)} tried, none returned captions"
 
 
-def via_bridge(vid):
-    """The owner's own bridge (Supabase edge fn or Google Apps Script).
+def via_asr_groq(vid, langs=None):
+    """Download audio via fetch.py and transcribe via Groq Whisper (llm.py)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import llm  # noqa: PLC0415
 
-    Its IP faces YouTube instead of ours — the one route the datacenter
-    bot-wall cannot see. Activated by exporting SOVEREIGN_BRIDGE_URL
-    (the full /exec or /functions URL including ?key=).
-    """
-    base = (os.environ.get("SOVEREIGN_BRIDGE_URL") or "").strip()
-    if not base:
-        cfg = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                           "bridge", "bridge-url.txt")
+    if not os.environ.get("GROQ_API_KEY"):
+        return None, "asr — GROQ_API_KEY not set"
+    if not shutil.which("yt-dlp"):
+        return None, "asr — yt-dlp missing"
+    with tempfile.TemporaryDirectory(prefix="sov-asr-") as tmp:
+        audio_path = os.path.join(tmp, f"{vid}.m4a")
+        fetch_py = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fetch.py")
+        p = subprocess.run(
+            [sys.executable, fetch_py, "audio", "--video", vid, "--out", audio_path],
+            capture_output=True, text=True, timeout=240,
+        )
+        if p.returncode != 0 or not os.path.exists(audio_path):
+            return None, "asr — audio download blocked"
+        if os.path.getsize(audio_path) > 24 * 1024 * 1024:
+            return None, "asr — audio exceeds Groq 25MB free limit"
+        lang_hint = (langs[0].split("-")[0] if langs else "") or ""
         try:
-            with open(cfg) as fh:
-                base = fh.read().strip()
-        except OSError:
-            base = ""
-    if not base:
-        return None, "bridge — SOVEREIGN_BRIDGE_URL not set and no bridge/bridge-url.txt"
-    sep = "&" if "?" in base else "?"
-    try:
-        data = get(f"{base}{sep}action=captions&video={vid}", as_json=True)
-        lines = [{"t": round(float(l["t"]), 2), "text": str(l["text"]).strip()}
-                 for l in (data.get("lines") or []) if l.get("text")]
+            lines, meta, err = llm.transcribe_audio(audio_path, language=lang_hint or None)
+        except Exception as e:  # noqa: BLE001
+            return None, f"asr — Groq Whisper failed ({type(e).__name__})"
         if lines:
-            return lines, f"bridge:{data.get('source') or 'unknown'}"
-        return None, f"bridge — empty ({data.get('error') or data.get('source') or 'no lines'})"
-    except Exception as e:  # noqa: BLE001
-        return None, f"bridge — {_err(e)}"
+            return lines, f"asr:{(meta or {}).get('provider', 'groq')}/{(meta or {}).get('model', 'whisper')}"
+        return None, f"asr — {err or 'Whisper returned empty transcript'}"
 
 
 ROUTES = [
@@ -436,22 +511,17 @@ ROUTES = [
     ("proxy", via_proxy),
     ("tactiq", via_tactiq),
     ("notegpt", via_notegpt),
-    ("youtubetotranscript", via_y2t),
     ("kome", via_kome),
+    ("y2t", via_y2t),
     ("youtube-transcript-api", via_ytapi),
     ("invidious", via_invidious),
     ("piped", via_piped),
-    ("youtubetranscript", via_ytt),
+    ("youtubetranscript.com", via_ytt),
 ]
-
-STAMP = re.compile(r"^\s*(\d{1,2}:)?\d{1,2}:\d{2}\s+")
 
 
 def parse_pasted(text):
-    """A transcript copied out of the YouTube app: '0:02 sentence' per line.
-
-    The stamp is the only timing we accept. If a line has none it inherits the
-    previous one rather than being given a made-up number."""
+    """Parse transcript copied out of the YouTube app ('0:05 sentence' lines)."""
     lines, t = [], 0.0
     for raw in text.splitlines():
         line = raw.strip()
@@ -474,22 +544,24 @@ def parse_pasted(text):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="transcripts with no key and no cookies")
+    ap = argparse.ArgumentParser(description="transcripts across bridge, caption mirrors, proxies, and ASR")
     ap.add_argument("--video", required=True)
+    ap.add_argument("--langs", default="en,en-US,en-GB", help="Comma-separated caption language preferences")
+    ap.add_argument("--asr", action="store_true", help="Enable Groq Whisper ASR fallback if caption routes fail")
     ap.add_argument("--out", default=None)
     ap.add_argument("--probe", action="store_true", help="try every route, report all")
-    ap.add_argument("--lib-once", action="store_true",
-                    help="internal: one library attempt using the proxy in the env")
-    ap.add_argument("--from-text", default=None,
-                    help="a transcript copied out of the YouTube app (timestamps)")
+    ap.add_argument("--lib-once", action="store_true", help="internal: single youtube-transcript-api check")
+    ap.add_argument("--from-text", default=None, help="transcript copied from the YouTube app (timestamps)")
     a = ap.parse_args(argv)
     if not a.video.strip():
         print("error: empty video id", file=sys.stderr)
         return 2
 
+    langs = parse_langs(a.langs)
+
     if a.lib_once:
         try:
-            lines, detail = via_ytapi(a.video)
+            lines, detail = via_ytapi(a.video, langs=langs)
         except Exception as e:  # noqa: BLE001
             print(json.dumps({"ok": False, "detail": _err(e)}))
             return 1
@@ -498,7 +570,8 @@ def main(argv=None):
 
     if a.from_text:
         try:
-            raw = open(a.from_text, encoding="utf-8").read()
+            with open(a.from_text, encoding="utf-8") as fh:
+                raw = fh.read()
         except Exception as e:  # noqa: BLE001
             print(f"error: cannot read {a.from_text}: {e}", file=sys.stderr)
             return 2
@@ -513,26 +586,29 @@ def main(argv=None):
         out = json.dumps(payload, indent=1, ensure_ascii=False)
         if a.out:
             os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
-            open(a.out, "w", encoding="utf-8").write(out)
+            with open(a.out, "w", encoding="utf-8") as fh:
+                fh.write(out)
             print(f"wrote {a.out} · {len(lines)} lines")
         else:
             print(out)
         return 0
 
+    routes = list(ROUTES)
+    if a.asr:
+        routes.append(("asr-groq-whisper", via_asr_groq))
+
     attempts, winner, lines = [], None, None
-    for name, fn in ROUTES:
+    for name, fn in routes:
         try:
-            got, detail = fn(a.video)
+            got, detail = fn(a.video, langs=langs)
         except ImportError:
             attempts.append({"route": name, "ok": False, "detail": "not installed"})
             continue
         except Exception as e:  # noqa: BLE001
             got, detail = None, f"{type(e).__name__}: {e}"
         ok = bool(got and len(got) >= 5)
-        attempts.append({"route": name, "ok": ok, "detail": detail if not ok else detail,
-                         "lines": len(got or [])})
-        print(f"  {'OK  ' if ok else 'fail'} {name:<22} {(detail if not ok else detail)[:90]}",
-              file=sys.stderr)
+        attempts.append({"route": name, "ok": ok, "detail": detail, "lines": len(got or [])})
+        print(f"  {'OK  ' if ok else 'fail'} {name:<22} {detail[:90]}", file=sys.stderr)
         if ok:
             winner, lines = detail, got
             break
@@ -544,13 +620,15 @@ def main(argv=None):
                           "checked_at": now()}, indent=1))
         return 1
 
-    payload = {"id": a.video, "title": "", "duration_s": round(lines[-1]["t"], 1),
-               "lines": lines, "source": winner, "fetched_at": now(),
-               "attempts": attempts}
+    payload = {
+        "id": a.video, "title": "", "duration_s": round(lines[-1]["t"], 1),
+        "lines": lines, "source": winner, "fetched_at": now(), "attempts": attempts,
+    }
     text = json.dumps(payload, indent=1, ensure_ascii=False)
     if a.out:
         os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
-        open(a.out, "w", encoding="utf-8").write(text)
+        with open(a.out, "w", encoding="utf-8") as fh:
+            fh.write(text)
         print(f"wrote {a.out} · {len(lines)} lines · via {winner}")
     else:
         print(text)

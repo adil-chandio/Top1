@@ -1,32 +1,23 @@
 #!/usr/bin/env python3
-"""SOVEREIGN-5 — the five-stage pipeline.
-
-market → forensic → idea → script → brief, one command, a hard stop after each.
 """
-"""
-mission.py — the five-stage protocol, with a hard stop after every stage.
+mission.py — SOVEREIGN-5, the permission-gated research pipeline.
 
-You run one command. It does stage 1, prints what it found, and stops. It will
-not touch stage 2 until you type `approve`. There is no timer, no queue, no
-background run.
+One command runs the next unlocked stage and stops for your `approve`:
 
-    python3 sovereign/mission.py start --niche extinct-life --channel monarch-cam
+    python3 sovereign/mission.py start --niche extinct-life --channel monarch-cam --format short
     python3 sovereign/mission.py status
-    python3 sovereign/mission.py approve          # permission for the next stage
-    python3 sovereign/mission.py run              # executes that stage, then stops
+    python3 sovereign/mission.py doctor
+    python3 sovereign/mission.py approve
+    python3 sovereign/mission.py run
 
-The five stages, in your words:
+Stages:
+    S1  market scan 60/30/10   format-aware outlier cohort (Shorts vs Long)
+    S2  evergreen boom         old videos >365d with >=10x outlier + transcript audit
+    S3  thumbnail + idea       cohort thumb measurement + optional LLM packaging ideas
+    S4  script + proof         teardown gates + curiosity/novelty checks + proof ledger
+    S5  compose the brief      dynamic plan.md + studio handoff out/<date>-<slug>.brief.json
 
-    S1  market scan        who is growing, what is working, small channels and
-                           big ones — 60% our niche, 30% adjacent, 10% overall
-    S2  evergreen boom     old videos that crushed the algorithm, reverse-engineered
-                           into a plan for our channel
-    S3  thumbnail + idea   the same scan, but for packaging only
-    S4  script             the same scan, but for script mechanics
-    S5  compose            everything above, assembled into one plan
-
-Exit: 0 stage ran · 1 stage blocked (data missing, says exactly what) ·
-      2 bad input · 3 stage done, waiting for your permission.
+Exit: 0 stage ran · 1 blocked · 2 bad input · 3 stage done, awaiting approval.
 """
 
 import argparse
@@ -34,23 +25,39 @@ import datetime as dt
 import glob
 import json
 import os
+import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
 def mshell_path():
     return os.path.dirname(os.path.abspath(__file__))
 
 
 MISSIONS = os.path.join(HERE, "missions")
 DATA = os.path.join(HERE, "data")
+OUT_DIR = os.path.join(HERE, "out")
 
 SCRIPT_GATES = {
-    "short": {"duration_s": [25, 35], "words": [70, 85], "wpm": [150, 195],
-              "longest_sentence": [0, 12], "loop_overlap": [0.8, 1.0],
-              "superlatives": 0, "claims": "bound, none hard-failed"},
-    "long": {"duration_s": [120, 360], "wpm": [120, 175],
-             "longest_sentence": [0, 22], "twist_at_ratio": [0.40, 0.80],
-             "superlatives": 0, "claims": "bound, none hard-failed"},
+    "short": {
+        "duration_s": [25, 35],
+        "words": [70, 85],
+        "wpm": [150, 195],
+        "longest_sentence": [0, 12],
+        "loop_overlap": [0.8, 1.0],
+        "superlatives": 0,
+        "claims": "bound, none hard-failed",
+    },
+    "long": {
+        "duration_s": [120, 360],
+        "wpm": [120, 175],
+        "longest_sentence": [0, 22],
+        "twist_at_ratio": [0.40, 0.80],
+        "superlatives": 0,
+        "claims": "bound, none hard-failed",
+    },
 }
 
 TIER_SPLIT = {"our_niche": 0.60, "adjacent": 0.30, "overall": 0.10}
@@ -74,10 +81,12 @@ STAGES = [
 STAGE_INDEX = {sid: i for i, (sid, _, _) in enumerate(STAGES)}
 
 
-# --------------------------------------------------------------------- helpers
-
 def now():
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def today_utc():
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
 
 
 def latest_mission():
@@ -88,14 +97,14 @@ def latest_mission():
 
 
 def load_state(path):
-    with open(path) as fh:
+    with open(path, encoding="utf-8") as fh:
         return json.load(fh)
 
 
 def save_state(path, st):
     st["updated_at"] = now()
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w") as fh:
+    with open(path, "w", encoding="utf-8") as fh:
         json.dump(st, fh, indent=1)
 
 
@@ -107,15 +116,57 @@ def ingest_files():
     return sorted(glob.glob(os.path.join(DATA, "ingest-*.json")))
 
 
+def _slugify(text):
+    s = re.sub(r"[^a-z0-9]+", "-", (text or "brief").lower()).strip("-")
+    return s[:48] or "brief"
+
+
+def _try_llm_json(prompt, system):
+    sys.path.insert(0, HERE)
+    import llm  # noqa: PLC0415
+    if not llm.available():
+        return None
+    try:
+        return llm.chat_json(prompt, system=system, temperature=0.3)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _video_outlier(v, fmt_hint=""):
+    if fmt_hint == "short" and v.get("outlier_by_format"):
+        return v["outlier_by_format"]
+    if fmt_hint == "long" and v.get("outlier_by_format"):
+        return v["outlier_by_format"]
+    return v.get("outlier")
+
+
 # ---------------------------------------------------------------- stage bodies
 
-def build_queries(st):
-    """Tiered search manifest. 12 + 6 + 2 = 20 queries, exactly 60/30/10."""
+def build_queries(st, use_llm=False):
+    """Tiered search manifest. 12 + 6 + 2 = 20 queries, 60/30/10."""
     niche = st["niche"]
-    adj = st["adjacent"] or []
-    overall = st["overall"] or []
-    kw = st["keywords"] or [niche]
-    q = {"generated_at": now(), "tier_split": TIER_SPLIT, "queries": []}
+    adj = st.get("adjacent") or []
+    overall = st.get("overall") or []
+    kw = st.get("keywords") or [niche]
+    q = {"generated_at": now(), "tier_split": TIER_SPLIT, "queries": [], "source": "deterministic"}
+
+    if use_llm:
+        prompt = (
+            f"YouTube niche: {niche}. Format: {st.get('format', 'both')}.\n"
+            f"Seed keywords: {kw}. Adjacent niches: {adj}. Overall triggers: {overall}.\n"
+            "Generate JSON with keys:\n"
+            '  "our_niche": 12 distinct high-demand YouTube search queries,\n'
+            '  "adjacent": 6 adjacent-shelf search queries,\n'
+            '  "overall": 2 broad viral mechanism search queries.'
+        )
+        ans = _try_llm_json(prompt, "You are a YouTube outlier research strategist. JSON only.")
+        if isinstance(ans, dict) and all(isinstance(ans.get(k), list) for k in ("our_niche", "adjacent", "overall")):
+            for tier, count in QUERIES_PER_TIER.items():
+                pool = [str(x).strip() for x in ans[tier] if str(x).strip()] or [niche]
+                for i in range(count):
+                    q["queries"].append({"tier": tier, "query": pool[i % len(pool)], "why": f"llm {tier}"})
+            q["source"] = "llm"
+            return q
 
     def add(tier, text, why):
         q["queries"].append({"tier": tier, "query": text, "why": why})
@@ -133,30 +184,39 @@ def build_queries(st):
 
 
 def stage1(st, mdir):
-    """Market scan. Needs a live pull; builds the manifest even when it has none."""
-    manifest = build_queries(st)
-    with open(os.path.join(mdir, "s1-queries.json"), "w") as fh:
+    manifest = build_queries(st, use_llm=bool(st.get("use_llm")))
+    qpath = os.path.join(mdir, "s1-queries.json")
+    with open(qpath, "w", encoding="utf-8") as fh:
         json.dump(manifest, fh, indent=1)
 
-    files = [f for f in ingest_files() if st["niche"].split("-")[0] in os.path.basename(f)]
+    niche_tok = st["niche"].split("-")[0]
+    files = [f for f in ingest_files() if niche_tok in os.path.basename(f)] or ingest_files()
     if not files:
-        return 1, [f"no live pull for '{st['niche']}' in sovereign/data/",
-                   f"manifest written: {len(manifest['queries'])} queries "
-                   f"(12 our niche / 6 adjacent / 2 overall = 60/30/10)",
-                   "run: python3 sovereign/activate.py --dispatch  (needs YOUTUBE_API_KEY)"], []
+        return 1, [
+            f"no live pull for '{st['niche']}' in sovereign/data/",
+            f"manifest written: {len(manifest['queries'])} queries (12 our niche / 6 adjacent / 2 overall = 60/30/10)",
+            "run: python3 sovereign/activate.py --dispatch  (needs YOUTUBE_API_KEY)",
+        ], []
 
     rows = []
     allow_fixture = os.environ.get("SOVEREIGN_ALLOW_FIXTURES") == "1"
+    fmt_filter = st.get("format", "")
     for f in files:
-        d = json.load(open(f))
+        with open(f, encoding="utf-8") as fh:
+            d = json.load(fh)
         if d.get("_fixture") and not allow_fixture:
-            # a recorded response is never evidence about the market today
             continue
         base = d.get("channel_baselines") or {}
         for v in d.get("videos", []):
-            if not v.get("outlier"):
+            out_score = _video_outlier(v, fmt_filter)
+            if not out_score:
+                continue
+            v_fmt = v.get("format_bucket") or v.get("format")
+            if fmt_filter in ("short", "long") and v_fmt and v_fmt != fmt_filter:
                 continue
             v = dict(v)
+            v["outlier"] = out_score
+            v["format"] = v_fmt or "?"
             b = base.get(v.get("channel_id")) or {}
             if v.get("channel_subs") is None:
                 v["channel_subs"] = b.get("subs")
@@ -164,118 +224,220 @@ def stage1(st, mdir):
                 try:
                     pub = dt.datetime.fromisoformat(v["published"].replace("Z", "+00:00"))
                     v["age_days"] = (dt.datetime.now(dt.timezone.utc) - pub).days
-                except Exception:
+                except Exception:  # noqa: BLE001
                     v["age_days"] = None
             rows.append(v)
+
     if not rows:
         return 1, [f"found {len(files)} pull file(s) but none carried live rows"], []
+
     rows.sort(key=lambda v: -v["outlier"])
     keep = [v for v in rows if v["outlier"] >= 3]
 
-    lines = [f"# S1 market scan — {st['niche']}", "",
-             f"source: {', '.join(os.path.basename(f) for f in files)}", "",
-             "| outlier | views | subs | channel | age days | title |",
-             "|---:|---:|---:|---|---:|---|"]
-    for v in keep[:25]:
-        lines.append(f"| {v['outlier']:.1f}x | {v['views']:,} | "
-                     f"{v.get('channel_subs') or '—'} | {v['channel_title']} | "
-                     f"{v.get('age_days') or '—'} | {v['title'][:58]} |")
+    lines = [
+        f"# S1 market scan — {st['niche']}",
+        "",
+        f"source: {', '.join(os.path.basename(f) for f in files)} · format filter: {fmt_filter or 'all'}",
+        "",
+        "| outlier | format | views | subs | channel | age days | title |",
+        "|---:|---|---:|---:|---|---:|---|",
+    ]
+    for v in keep[:30]:
+        lines.append(
+            f"| {v['outlier']:.1f}x | {v.get('format') or '?'} | {v['views']:,} | "
+            f"{v.get('channel_subs') or '—'} | {v['channel_title']} | "
+            f"{v.get('age_days') or '—'} | {v['title'][:58]} |"
+        )
     path = os.path.join(mdir, "s1-market.md")
-    with open(path, "w") as fh:
+    with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
     return 0, [], [path]
 
 
 def stage2(st, mdir):
-    """Evergreen boom: old videos that still out-view their channel's median.
-
-    Rule, fixed here so it cannot be relaxed later: published more than 365 days
-    ago AND outlier >= 10x. Anything younger belongs to S1, anything weaker is
-    noise."""
-    manifest = {"generated_at": now(),
-                "rule": "published_at older than 365 days AND outlier >= 10x",
-                "sort": "outlier", "queries": [q["query"] for q in build_queries(st)["queries"]]}
-    with open(os.path.join(mdir, "s2-queries.json"), "w") as fh:
+    manifest = {
+        "generated_at": now(),
+        "rule": "published_at older than 365 days AND outlier >= 10x",
+        "sort": "outlier",
+        "queries": [q["query"] for q in build_queries(st)["queries"]],
+    }
+    with open(os.path.join(mdir, "s2-queries.json"), "w", encoding="utf-8") as fh:
         json.dump(manifest, fh, indent=1)
 
     allow_fixture = os.environ.get("SOVEREIGN_ALLOW_FIXTURES") == "1"
+    fmt_filter = st.get("format", "")
     rows = []
     for f in ingest_files():
         try:
-            d = json.load(open(f))
+            with open(f, encoding="utf-8") as fh:
+                d = json.load(fh)
         except Exception:  # noqa: BLE001
             continue
         if d.get("_fixture") and not allow_fixture:
             continue
         base = d.get("channel_baselines") or {}
         for v in d.get("videos", []):
-            if not v.get("outlier") or not v.get("published"):
+            out_score = _video_outlier(v, fmt_filter)
+            if not out_score or not v.get("published"):
+                continue
+            v_fmt = v.get("format_bucket") or v.get("format")
+            if fmt_filter in ("short", "long") and v_fmt and v_fmt != fmt_filter:
                 continue
             try:
                 pub = dt.datetime.fromisoformat(v["published"].replace("Z", "+00:00"))
             except Exception:  # noqa: BLE001
                 continue
             age = (dt.datetime.now(dt.timezone.utc) - pub).days
-            if age > 365 and v["outlier"] >= 10:
+            if age > 365 and out_score >= 10:
                 v = dict(v)
+                v["outlier"] = out_score
+                v["format"] = v_fmt or "?"
                 v["age_days"] = age
                 b = base.get(v.get("channel_id")) or {}
                 v["channel_subs"] = v.get("channel_subs") or b.get("subs")
                 rows.append(v)
 
     if not rows:
-        return 1, ["no video in the pulls is both older than 365 days and above 10x",
-                   "manifest written: s2-queries.json",
-                   "run a long window pull: activate.py --dispatch --days 1095"], []
+        return 1, [
+            "no video in the pulls is both older than 365 days and above 10x",
+            "manifest written: s2-queries.json",
+            "run a long window pull: activate.py --dispatch --days 1095",
+        ], []
 
     rows.sort(key=lambda v: -v["outlier"])
     teardowns = sorted(glob.glob(os.path.join(DATA, "captures", "*.transcript.json")))
-    lines = [f"# S2 evergreen boom — {st['niche']}", "",
-             "Rule: published more than 365 days ago AND at least 10x its channel's own median.", "",
-             f"{len(rows)} videos qualify.", "",
-             "| outlier | age | views | subs | channel | title |",
-             "|---:|---:|---:|---:|---|---|"]
-    for v in rows[:30]:
-        lines.append(f"| {v['outlier']:.1f}x | {v['age_days']}d | {v['views']:,} | "
-                     f"{v.get('channel_subs') or '—'} | {v['channel_title'][:22]} | {v['title'][:56]} |")
+    td_rows = []
+    for tp in teardowns:
+        r = subprocess.run([sys.executable, os.path.join(HERE, "teardown.py"), tp, "--json"],
+                           capture_output=True, text=True)
+        if r.returncode in (0, 1) and r.stdout.strip():
+            try:
+                td_rows.append(json.loads(r.stdout))
+            except json.JSONDecodeError:
+                pass
 
-    lines += ["", "## How many of them we can already read line by line", ""]
+    lines = [
+        f"# S2 evergreen boom — {st['niche']}",
+        "",
+        "Rule: published more than 365 days ago AND at least 10x its channel's own median.",
+        "",
+        f"{len(rows)} videos qualify.",
+        "",
+        "| outlier | format | age | views | subs | channel | title |",
+        "|---:|---|---:|---:|---:|---|---|",
+    ]
+    for v in rows[:30]:
+        lines.append(
+            f"| {v['outlier']:.1f}x | {v.get('format') or '?'} | {v['age_days']}d | "
+            f"{v['views']:,} | {v.get('channel_subs') or '—'} | "
+            f"{v['channel_title'][:22]} | {v['title'][:56]} |"
+        )
+
+    lines += ["", "## Captured transcripts & teardown patterns", ""]
     if teardowns:
-        lines.append(f"{len(teardowns)} transcripts captured and torn down: "
-                     + ", ".join(os.path.basename(t).split(".")[0] for t in teardowns))
-        lines.append("")
-        lines.append("Their shared defect: loop overlap 0.00 on every one. See "
-                     "`s2-competitor-teardowns.md`.")
+        lines.append(
+            f"{len(teardowns)} transcripts on disk: "
+            + ", ".join(os.path.basename(t).split(".")[0] for t in teardowns)
+        )
+        if td_rows:
+            avg_asl = round(sum(x.get("asl") or 0 for x in td_rows if x.get("asl")) / max(1, len(td_rows)), 2)
+            lines.append(f"Average sentence length across parsed captures: {avg_asl} words.")
     else:
         lines.append("none yet — capture with `capture_mode=transcript`.")
 
     path = os.path.join(mdir, "s2-evergreen.md")
-    with open(path, "w") as fh:
+    with open(path, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
-    return 0, [], [path]
+
+    artifacts = [path]
+    if td_rows and st.get("use_llm"):
+        briefs = [
+            {"id": t.get("id"), "wpm": t.get("wpm"), "asl": t.get("asl"),
+             "hook_0_5s": (t.get("hook") or {}).get("0_5s", "")[:180],
+             "twist": (t.get("twist") or {}).get("line", "")}
+            for t in td_rows[:8]
+        ]
+        ans = _try_llm_json(
+            f"Analyze these competitor video transcripts:\n{json.dumps(briefs, indent=1)}\n\n"
+            'Return JSON: {"patterns": [3 concise bullets], "missing_gaps": [2 bullets]}',
+            "You are a forensic documentary script analyst. Cite only observable facts.",
+        )
+        if ans:
+            wpath = os.path.join(mdir, "s2-winner-scripts.md")
+            wlines = ["# S2 winner script patterns (LLM synthesis)", ""]
+            for p in ans.get("patterns") or []:
+                wlines.append(f"- {p}")
+            wlines += ["", "## Gaps we can beat", ""]
+            for g in ans.get("missing_gaps") or []:
+                wlines.append(f"- {g}")
+            with open(wpath, "w", encoding="utf-8") as fh:
+                fh.write("\n".join(wlines) + "\n")
+            artifacts.append(wpath)
+
+    return 0, [], artifacts
 
 
 def stage3(st, mdir):
-    """Thumbnail + idea. The machine measures the cohort's thumbnails; the owner
-    writes the directions. Neither half is allowed to fake the other: no images on
-    disk means no measurement, no directions file means no stage."""
-    import subprocess
     queries = os.path.join(mdir, "s3-queries.json")
-    with open(queries, "w") as fh:
-        json.dump({"generated_at": now(), "unit": "thumbnail", "tiers": list(TIER_SPLIT),
-                   "ages": ["recent boom (<90d)", "old boom (>365d)"]}, fh, indent=1)
+    with open(queries, "w", encoding="utf-8") as fh:
+        json.dump(
+            {
+                "generated_at": now(),
+                "unit": "thumbnail",
+                "tiers": list(TIER_SPLIT),
+                "ages": ["recent boom (<90d)", "old boom (>365d)"],
+            },
+            fh,
+            indent=1,
+        )
 
-    mshell = os.path.dirname(os.path.abspath(__file__))
-    root = os.path.dirname(mshell)
     jpath = os.path.join(mdir, "s3-thumb-metrics.json")
     mpath = os.path.join(mdir, "s3-thumbnails.md")
-    r = subprocess.run([sys.executable, os.path.join(mshell, "thumbs.py"),
-                        "--dir", os.path.join(mshell, "data", "thumbs"),
-                        "--ingest", os.path.join(mshell, "data", "ingest-*.json"),
-                        "--json", jpath, "--md", mpath, "--quiet"],
-                       capture_output=True, text=True)
-    measured = json.load(open(jpath)) if os.path.exists(jpath) else {"rows": []}
+    subprocess.run(
+        [
+            sys.executable,
+            os.path.join(HERE, "thumbs.py"),
+            "--dir", os.path.join(DATA, "thumbs"),
+            "--ingest", os.path.join(DATA, "ingest-*.json"),
+            "--json", jpath,
+            "--md", mpath,
+            "--quiet",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    measured = {"rows": []}
+    if os.path.exists(jpath):
+        with open(jpath, encoding="utf-8") as fh:
+            measured = json.load(fh)
     n = len(measured.get("rows", []))
+
+    ideas_md = os.path.join(mdir, "s3-ideas.md")
+    if st.get("use_llm") and not os.path.exists(ideas_md):
+        s1_path = os.path.join(mdir, "s1-market.md")
+        s1_txt = ""
+        if os.path.exists(s1_path):
+            with open(s1_path, encoding="utf-8") as fh:
+                s1_txt = fh.read()[:2500]
+        ans = _try_llm_json(
+            f"Niche: {st['niche']}. Format: {st.get('format', 'short')}.\n"
+            f"Market winners:\n{s1_txt}\n\n"
+            'Return JSON: {"ideas": [{"title": str, "angle": str, "thumb_concept": str, "thumb_word": str}]} (3 items).',
+            "You are a documentary packaging director. Specific titles <=60 chars, 0 superlatives.",
+        )
+        if isinstance(ans, dict) and ans.get("ideas"):
+            with open(os.path.join(mdir, "s3-ideas.json"), "w", encoding="utf-8") as fh:
+                json.dump(ans, fh, indent=1)
+            ilines = ["# S3 packaging ideas (LLM draft — owner selects)", ""]
+            for idx, idea in enumerate(ans["ideas"], 1):
+                ilines += [
+                    f"## Idea {idx}: {idea.get('title', '')}",
+                    f"- Angle: {idea.get('angle', '')}",
+                    f"- Thumbnail: {idea.get('thumb_concept', '')} · Word: `{idea.get('thumb_word', '')}`",
+                    "",
+                ]
+            with open(ideas_md, "w", encoding="utf-8") as fh:
+                fh.write("\n".join(ilines))
 
     directions = os.path.join(mdir, "s3-directions.md")
     blockers = []
@@ -286,33 +448,60 @@ def stage3(st, mdir):
     if blockers:
         return 1, blockers, []
     print(f"  measured {n} thumbnails")
-    return 0, [], [mpath, directions]
+    arts = [mpath, directions]
+    if os.path.exists(ideas_md):
+        arts.append(ideas_md)
+    return 0, [], arts
 
 
 def stage4(st, mdir):
-    """Script. The draft is written by hand; this stage only refuses to call a
-    draft finished until the machine's own gates agree. Nothing is auto-written
-    into the script — the teardown reports, the owner decides."""
-    import subprocess
-    mshell = os.path.dirname(os.path.abspath(__file__))
+    """Script gates + curiosity + novelty + claim ledger proof."""
     draft = os.path.join(mdir, "script-draft.json")
-    with open(os.path.join(mdir, "s4-queries.json"), "w") as fh:
-        json.dump({"generated_at": now(), "unit": "script",
-                   "method": "teardown.py gates + curiosity.py on the draft",
-                   "gates": SCRIPT_GATES}, fh, indent=1)
+    with open(os.path.join(mdir, "s4-queries.json"), "w", encoding="utf-8") as fh:
+        json.dump(
+            {
+                "generated_at": now(),
+                "unit": "script",
+                "method": "teardown.py gates + curiosity.py + novelty.py + proof.py",
+                "gates": SCRIPT_GATES,
+            },
+            fh,
+            indent=1,
+        )
+
+    if not os.path.exists(draft) and st.get("use_llm"):
+        s3_dir = ""
+        dp = os.path.join(mdir, "s3-directions.md")
+        if os.path.exists(dp):
+            with open(dp, encoding="utf-8") as fh:
+                s3_dir = fh.read()[:1500]
+        fmt_req = st.get("format") or "short"
+        word_target = "72-82 words (28-32s)" if fmt_req == "short" else "320-450 words (150-220s)"
+        ans = _try_llm_json(
+            f"Write a {fmt_req} script draft for {st['niche']} ({word_target}).\n"
+            f"Direction:\n{s3_dir}\n\n"
+            "Rules: number in first 5s, 'you/your' by 15s, zero superlatives, loop final line back to line 0 (for short), "
+            "corrective twist ('But ...'). Return JSON:\n"
+            '{"id": str, "title": str, "duration_s": number, "lines": [{"t": number, "text": str}]}',
+            "You are a precision science script writer. JSON only.",
+        )
+        if isinstance(ans, dict) and ans.get("lines"):
+            with open(draft, "w", encoding="utf-8") as fh:
+                json.dump(ans, fh, indent=1)
+
     if not os.path.exists(draft):
         return 1, ["script-draft.json is missing — there is nothing to audit"], []
 
-    r = subprocess.run([sys.executable, os.path.join(mshell, "teardown.py"), draft, "--json"],
+    r = subprocess.run([sys.executable, os.path.join(HERE, "teardown.py"), draft, "--json"],
                        capture_output=True, text=True)
-    # teardown exits 0 = clean, 1 = weak opening (fixes required — still a full
-    # analysis), 2 = bad input. Only 2 means "could not read".
     if r.returncode == 2 or not r.stdout.strip():
         return 1, ["teardown.py could not read the draft: " + r.stderr.strip()[:160]], []
     td = json.loads(r.stdout)
 
+    fmt_cfg = (st.get("format") or "").strip().lower()
+    fmt = fmt_cfg if fmt_cfg in ("short", "long") else ("long" if td["duration_s"] >= 120 else "short")
+
     checks = {}
-    fmt = "long" if td["duration_s"] >= 120 else "short"
     if fmt == "short":
         checks.update({
             "duration 25-35s": 25 <= td["duration_s"] <= 35,
@@ -334,16 +523,38 @@ def stage4(st, mdir):
         "no fixes": not td["fixes"],
     })
 
-    # claim ledger: every bound claim must resolve and none may hard-fail proof.
-    # Factual-looking lines without a binding are REVIEW, not auto-fail — the
-    # owner either binds a source, softens the line, or accepts it as framing.
-    import re as _re
-    with open(draft) as fh:
+    # Advisory curiosity & novelty diagnostics
+    title = td.get("title") or ""
+    curiosity_band = None
+    if title:
+        cr = subprocess.run([sys.executable, os.path.join(HERE, "curiosity.py"), title],
+                            capture_output=True, text=True)
+        for band in ("OPTIMAL", "TOO_CONCRETE", "TOO_VAGUE"):
+            if band in cr.stdout:
+                curiosity_band = band
+                break
+
+    novelty_verdict = None
+    corpus = sorted(glob.glob(os.path.join(DATA, "ingest-*.json")))
+    if corpus and title:
+        nr = subprocess.run(
+            [sys.executable, os.path.join(HERE, "novelty.py"),
+             "--corpus", corpus[-1], "--text", title, "--json"],
+            capture_output=True, text=True,
+        )
+        if nr.returncode in (0, 1) and nr.stdout.strip():
+            try:
+                novelty_verdict = json.loads(nr.stdout).get("verdict")
+            except json.JSONDecodeError:
+                pass
+
+    # Claim ledger verification
+    with open(draft, encoding="utf-8") as fh:
         doc = json.load(fh)
     claims_info = None
     claims_path = os.path.join(mdir, "claims.json")
     if os.path.exists(claims_path):
-        with open(claims_path) as fh:
+        with open(claims_path, encoding="utf-8") as fh:
             ledger = json.load(fh)
         known = {c.get("id") for c in ledger}
         refs = {}
@@ -353,52 +564,90 @@ def stage4(st, mdir):
         unresolved = sorted(r for r in refs if r not in known)
         checks["claim refs resolve"] = not unresolved
 
-        mshell = os.path.dirname(os.path.abspath(__file__))
-        p = subprocess.run([sys.executable, os.path.join(mshell, "proof.py"), claims_path,
-                            "--offline", "--cache", os.path.join(mshell, "data", "proof-cache"),
-                            "--json"], capture_output=True, text=True)
+        cmd = [sys.executable, os.path.join(HERE, "proof.py"), claims_path,
+               "--cache", os.path.join(DATA, "proof-cache"), "--json"]
+        if os.environ.get("SOVEREIGN_LIVE_PROOF") != "1":
+            cmd.append("--offline")
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
         try:
             proof = json.loads(p.stdout)
-        except Exception:
+        except Exception:  # noqa: BLE001
             proof = None
+        if proof:
+            with open(os.path.join(mdir, "s4-proof.json"), "w", encoding="utf-8") as fh:
+                json.dump(proof, fh, indent=1)
         verdicts = {c["id"]: c["verdict"] for c in (proof or {}).get("claims", [])}
         bad_bound = sorted(r for r in refs if verdicts.get(r) in ("retracted", "contradicted"))
         checks["no hard-failed claim ships"] = not bad_bound
 
-        FACT = _re.compile(r"\b\d[\d,\.]*\b|\b(19|20)\d{2}\b|"
-                           r"\b(was|were|been|found|showed|died|ate|eating|contained)\b", _re.I)
-        unbound = [ln.get("text", "") for ln in (doc.get("lines") or [])
-                   if isinstance(ln, dict) and FACT.search(ln.get("text", "")) and not ln.get("claim")]
-        claims_info = {"bound": {k: v for k, v in refs.items()},
-                       "unresolved_refs": unresolved, "hard_failed_bound": bad_bound,
-                       "unbound_factual": unbound, "verdicts": verdicts,
-                       "proof_summary": (proof or {}).get("summary"),
-                       "note": "offline cache only here — the live proof is the CI's job"}
+        fact_pat = re.compile(
+            r"\b\d[\d,\.]*\b|\b(19|20)\d{2}\b|\b(was|were|been|found|showed|died|ate|eating|contained)\b",
+            re.I,
+        )
+        unbound = [
+            ln.get("text", "")
+            for ln in (doc.get("lines") or [])
+            if isinstance(ln, dict) and fact_pat.search(ln.get("text", "")) and not ln.get("claim")
+        ]
+        claims_info = {
+            "bound": {k: v for k, v in refs.items()},
+            "unresolved_refs": unresolved,
+            "hard_failed_bound": bad_bound,
+            "unbound_factual": unbound,
+            "verdicts": verdicts,
+            "proof_summary": (proof or {}).get("summary"),
+            "note": "offline cache unless SOVEREIGN_LIVE_PROOF=1",
+        }
 
-    report = {"generated_at": now(), "format": fmt, "teardown": td, "checks": checks,
-              "claims": claims_info, "pass": all(checks.values())}
+    report = {
+        "generated_at": now(),
+        "format": fmt,
+        "teardown": td,
+        "curiosity_band": curiosity_band,
+        "novelty_verdict": novelty_verdict,
+        "checks": checks,
+        "claims": claims_info,
+        "pass": all(checks.values()),
+    }
     jpath = os.path.join(mdir, "s4-audit.json")
-    json.dump(report, open(jpath, "w"), indent=1)
+    with open(jpath, "w", encoding="utf-8") as fh:
+        json.dump(report, fh, indent=1)
 
-    twist_str = (f"{td['twist']['at_ratio']*100:.0f}%"
-                 if td['twist'].get('at_ratio') is not None else "none")
-    lines = ["# S4 audit — the machine's read of the draft", "",
-             f"format: **{fmt}** · {td['duration_s']}s · {td['words']} words · {td['wpm']} wpm · "
-             f"ASL {td['asl']} · longest {td['longest_sentence']} · "
-             f"twist {twist_str} · loop {td['loop_overlap']:.2f}", "",
-             "| gate | result |", "|---|---|"]
+    twist_str = (
+        f"{td['twist']['at_ratio']*100:.0f}%"
+        if td["twist"].get("at_ratio") is not None
+        else "none"
+    )
+    lines = [
+        "# S4 audit — the machine's read of the draft",
+        "",
+        f"format: **{fmt}** · {td['duration_s']}s · {td['words']} words · {td['wpm']} wpm · "
+        f"ASL {td['asl']} · longest {td['longest_sentence']} · "
+        f"twist {twist_str} · loop {td['loop_overlap']:.2f}",
+        "",
+        "| gate | result |",
+        "|---|---|",
+    ]
     lines += [f"| {k} | {'PASS' if v else 'FAIL'} |" for k, v in checks.items()]
+    if curiosity_band or novelty_verdict:
+        lines += ["", f"advisory: curiosity={curiosity_band or '—'} · novelty={novelty_verdict or '—'}"]
     if claims_info:
-        lines += ["", "## claim ledger", "",
-                  f"bound: {', '.join(sorted(claims_info['bound'])) or 'none'} · "
-                  f"verdicts: {claims_info['verdicts'] or 'unverified (no cache)'}", ""]
+        lines += [
+            "",
+            "## claim ledger",
+            "",
+            f"bound: {', '.join(sorted(claims_info['bound'])) or 'none'} · "
+            f"verdicts: {claims_info['verdicts'] or 'unverified (no cache)'}",
+            "",
+        ]
         if claims_info["unbound_factual"]:
             lines += ["unbound factual lines — bind a source, soften, or accept as framing:", ""]
             lines += [f"- {t[:72]}" for t in claims_info["unbound_factual"]]
     if td["fixes"]:
         lines += ["", "## fixes the tool wants", ""] + [f"- {f}" for f in td["fixes"]]
     mpath = os.path.join(mdir, "s4-audit.md")
-    open(mpath, "w").write("\n".join(lines) + "\n")
+    with open(mpath, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
 
     bad = [k for k, v in checks.items() if not v]
     if bad:
@@ -406,79 +655,200 @@ def stage4(st, mdir):
     return 0, [], [mpath, jpath]
 
 
+def _extract_s2_qualifying_count(s2_md):
+    m = re.search(r"(\d+)\s+videos?\s+qualify", s2_md)
+    if m:
+        return f"{m.group(1)} videos >=365d & >=10x"
+    return "see s2-evergreen.md"
+
+
+def _extract_thumb_summary(mdir):
+    tf = os.path.join(mdir, "s3-thumbnail-final.md")
+    if os.path.exists(tf):
+        with open(tf, encoding="utf-8") as fh:
+            lines = [ln.strip() for ln in fh.read().splitlines() if ln.strip() and not ln.startswith("#")]
+        if lines:
+            return " ".join(lines[:3])[:260]
+    tm = os.path.join(mdir, "s3-thumb-metrics.json")
+    if os.path.exists(tm):
+        with open(tm, encoding="utf-8") as fh:
+            d = json.load(fh)
+        rows = d.get("rows") or []
+        return f"{len(rows)} cohort thumbnails measured; see s3-directions.md"
+    return "see s3-directions.md"
+
+
 def stage5(st, mdir):
-    """Compose the plan. Every section is pulled from an artifact that already
-    exists; nothing is retyped from memory, so the plan cannot drift from the work."""
+    """Compose plan.md + studio handoff out/<date>-<slug>.brief.json dynamically."""
     need = ["s1-market.md", "s2-evergreen.md", "s3-directions.md",
-            "s3-thumbnail-final.md", "s4-script.md", "s4-audit.json", "script-draft.json"]
+            "s4-audit.json", "script-draft.json"]
     missing = [f for f in need if not os.path.exists(os.path.join(mdir, f))]
     if missing:
         return 1, ["cannot compose without: " + ", ".join(missing)], []
 
-    td = json.loads(open(os.path.join(mdir, "s4-audit.json")).read())
-    draft = json.load(open(os.path.join(mdir, "script-draft.json")))
+    with open(os.path.join(mdir, "script-draft.json"), encoding="utf-8") as fh:
+        draft = json.load(fh)
+    with open(os.path.join(mdir, "s4-audit.json"), encoding="utf-8") as fh:
+        audit = json.load(fh)
+    with open(os.path.join(mdir, "s1-market.md"), encoding="utf-8") as fh:
+        s1_txt = fh.read()
+    with open(os.path.join(mdir, "s2-evergreen.md"), encoding="utf-8") as fh:
+        s2_txt = fh.read()
+
     raw = draft.get("lines") or draft.get("segments") or []
-    def _t(x):
-        return (x.get("text", "") if isinstance(x, dict) else str(x)).strip()
-    def _ts(x):
-        return x.get("t") if isinstance(x, dict) else None
-    lines = [(round(_ts(x), 1) if _ts(x) is not None else None, _t(x)) for x in raw]
-    brief = os.path.join(mshell_path(), "out")
-    briefs = sorted(glob.glob(os.path.join(brief, "*.brief.json")))
+    lines = [
+        (
+            round(x["t"], 1) if isinstance(x, dict) and x.get("t") is not None else None,
+            (x.get("text", "") if isinstance(x, dict) else str(x)).strip(),
+        )
+        for x in raw
+    ]
 
-    s1 = open(os.path.join(mdir, "s1-market.md")).read()
-    top_line = next((l for l in s1.splitlines() if l.startswith("|") and "x" in l), "")
+    td = audit["teardown"]
+    fmt = audit.get("format") or ("long" if td["duration_s"] >= 120 else "short")
+    slug = _slugify(draft.get("id") or draft.get("title") or st.get("niche"))
+    os.makedirs(OUT_DIR, exist_ok=True)
+    brief_path = os.path.join(OUT_DIR, f"{today_utc()}-{slug}.brief.json")
 
-    L = [f"# Plan — {st.get('niche','?')} · {os.path.basename(mdir)}", "",
-         f"composed {now()} from artifacts on disk. nothing here is retyped from memory.", "",
-         "## 1 · the market (S1)", "",
-         "_from s1-market.md_", "",
-         top_line or "(see s1-market.md)", "",
-         "## 2 · what wins and stays winning (S2)", "",
-         "_from s2-evergreen.md — eight videos, 365+ days old, 10x or better_", "",
-         "## 3 · the picture (S3)", "",
-         "_from s3-directions.md and s3-thumbnail-final.md_", "",
-         "**Direction B — THE STOMACH.** `thumb-B-final.png`, 1280x720, "
-         "luminance 50.9, contrast 52.9, near-white 3.3% (cohort median 3.3%). "
-         "AI render, disclosed as such; never presented as footage.", "",
-         "## 4 · the words (S4)", ""]
+    claims_info = audit.get("claims") or {}
+    claims_section = None
+    if claims_info:
+        verdicts = claims_info.get("verdicts") or {}
+        sup_n = sum(1 for v in verdicts.values() if v == "supported")
+        tot_n = max(1, len(verdicts))
+        claims_section = {
+            "ledger": os.path.relpath(os.path.join(mdir, "claims.json"), os.path.dirname(HERE)),
+            "verdicts": verdicts,
+            "proof_summary": claims_info.get("proof_summary"),
+            "claim_confidence": round(sup_n / tot_n, 2) if verdicts else 0.0,
+        }
+
+    brief_doc = {
+        "brief_version": "2.0",
+        "created_at": now(),
+        "mission_id": os.path.basename(mdir),
+        "for": {"channel": st.get("channel", "monarch-cam"), "niche": st.get("niche", "?")},
+        "format": {
+            "kind": fmt,
+            "aspect": "9:16" if fmt == "short" else "16:9",
+            "resolution": "1080x1920" if fmt == "short" else "1920x1080",
+            "fps": 30,
+            "target_seconds": round(td["duration_s"], 1),
+            "loop": "frame 0 == final frame" if fmt == "short" else "none",
+        },
+        "title": draft.get("title") or td.get("title") or "",
+        "script": {
+            "draft_file": os.path.relpath(os.path.join(mdir, "script-draft.json"), os.path.dirname(HERE)),
+            "words": td["words"],
+            "wpm": td["wpm"],
+            "asl": td["asl"],
+            "twist_at_ratio": (td.get("twist") or {}).get("at_ratio"),
+            "loop_overlap": td.get("loop_overlap"),
+            "superlatives": td.get("superlatives"),
+            "lines": [{"t": t0, "text": txt} for t0, txt in lines],
+        },
+        "gates_passed": [k for k, v in (audit.get("checks") or {}).items() if v],
+        "gates_failed": [k for k, v in (audit.get("checks") or {}).items() if not v],
+        "claims": claims_section,
+        "claim_confidence": (claims_section or {}).get("claim_confidence"),
+        "not_in_scope": ["audio", "tts", "dsp", "3d code", "upload"],
+        "handoff": "the studio reads this file; it never writes back",
+    }
+    with open(brief_path, "w", encoding="utf-8") as fh:
+        json.dump(brief_doc, fh, indent=1)
+
+    top_line = next((ln for ln in s1_txt.splitlines() if ln.startswith("|") and "x" in ln), "")
+    thumb_summary = _extract_thumb_summary(mdir)
+    twist_str = (
+        f"{td['twist']['at_ratio']*100:.0f}%"
+        if (td.get("twist") or {}).get("at_ratio") is not None
+        else "none"
+    )
+
+    L = [
+        f"# Plan — {st.get('niche', '?')} · {os.path.basename(mdir)}",
+        "",
+        f"composed {now()} from artifacts on disk. nothing here is retyped from memory.",
+        "",
+        "## 1 · the market (S1)",
+        "",
+        "_from s1-market.md_",
+        "",
+        top_line or "(see s1-market.md)",
+        "",
+        "## 2 · what wins and stays winning (S2)",
+        "",
+        f"_from s2-evergreen.md — {_extract_s2_qualifying_count(s2_txt)}_",
+        "",
+        "## 3 · the picture (S3)",
+        "",
+        "_from s3-directions.md_",
+        "",
+        thumb_summary,
+        "",
+        "## 4 · the words (S4)",
+        "",
+    ]
     for i, (t0, txt) in enumerate(lines, 1):
         L.append(f"{i}. {'' if t0 is None else f'{t0:>5.1f}s  '}{txt}")
-    L += ["", f"_{td['teardown']['duration_s']}s · {td['teardown']['words']} words · "
-              f"ASL {td['teardown']['asl']} · twist "
-              + (f"{td['teardown']['twist']['at_ratio']*100:.0f}%"
-                 if td['teardown']['twist'].get('at_ratio') is not None else "none")
-              + f" · loop {td['teardown']['loop_overlap']:.2f}_", "",
-          "gates: " + ("all pass" if td["pass"] else "FAILING — " +
-                       ", ".join(k for k, v in td["checks"].items() if not v)), "",
-          "## 5 · production (S5)", "",
-          "Handoff brief: " + (os.path.relpath(briefs[-1], os.path.dirname(mshell_path()))
-                               if briefs else "**missing**"), "",
-          "Short 9:16 30-45s loopable · Long 16:9 1920x1080 30 fps · -19 LUFS · -1.5 dBTP.",
-          "Audio and 3D live in the studio, never here. This directory hands off a file and stops.", "",
-          "## open before production", ""]
+    L += [
+        "",
+        f"_{td['duration_s']}s · {td['words']} words · ASL {td['asl']} · twist {twist_str} · loop {td['loop_overlap']:.2f}_",
+        "",
+        "gates: " + (
+            "all pass"
+            if audit["pass"]
+            else "FAILING — " + ", ".join(k for k, v in audit["checks"].items() if not v)
+        ),
+        "",
+        "## 5 · production (S5)",
+        "",
+        "Handoff brief: " + os.path.relpath(brief_path, os.path.dirname(HERE)),
+        "",
+        "Short 9:16 30-45s loopable · Long 16:9 1920x1080 30 fps · -19 LUFS · -1.5 dBTP.",
+        "Audio and 3D live in the studio, never here. This directory hands off a file and stops.",
+        "",
+        "## open before production",
+        "",
+    ]
+
     opens = []
-    if not briefs:
-        opens.append("hand-off brief not written")
-    opens.append("thumbnail is a render — the film must label any reconstruction")
-    # which cohort videos still have no transcript? ask the disk, not memory.
-    caps = {os.path.basename(x).split(".")[0]
-            for x in glob.glob(os.path.join(mshell_path(), "data", "captures", "*.transcript.json"))}
-    want = {"bJaLCK2msK0", "c_nBGCTXHsw", "j-XwFQWZZQo"}
-    left = sorted(want - caps)
-    if left:
-        opens.append("no transcript yet: " + ", ".join(left))
+    caps = {
+        os.path.basename(x).split(".")[0]
+        for x in glob.glob(os.path.join(DATA, "captures", "*.transcript.json"))
+    }
+    evergreen_ids = set()
+    for f in ingest_files():
+        try:
+            with open(f, encoding="utf-8") as fh:
+                d = json.load(fh)
+        except Exception:  # noqa: BLE001
+            continue
+        if d.get("_fixture"):
+            continue
+        for v in d.get("videos", []):
+            vid = v.get("video_id") or v.get("id")
+            if (v.get("outlier") or 0) >= 10 and vid:
+                evergreen_ids.add(vid)
+    uncaptured = sorted(evergreen_ids - caps)[:8]
+    if uncaptured:
+        opens.append(f"uncaptured >=10x cohort videos ({len(evergreen_ids - caps)} total): " + ", ".join(uncaptured))
+    if not os.path.exists(os.path.join(mdir, "claims.json")):
+        opens.append("no claims.json in mission directory — factual lines unverified by proof.py")
+    if not opens:
+        opens.append("none — brief and checks complete")
     L += [f"- {o}" for o in opens] + [""]
 
     path = os.path.join(mdir, "plan.md")
-    open(path, "w").write("\n".join(L))
-    return 0, [], [path]
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(L))
+    return 0, [], [path, brief_path]
 
 
 RUNNERS = {"S1": stage1, "S2": stage2, "S3": stage3, "S4": stage4, "S5": stage5}
 
 
-# ---------------------------------------------------------------------- command
+# ---------------------------------------------------------------------- CLI
 
 def next_stage(st):
     for sid, _, _ in STAGES:
@@ -493,20 +863,29 @@ def cmd_start(a):
     mdir = os.path.join(MISSIONS, mid)
     os.makedirs(mdir, exist_ok=True)
     st = {
-        "id": mid, "created_at": now(), "updated_at": now(),
-        "niche": a.niche, "channel": a.channel,
+        "id": mid,
+        "created_at": now(),
+        "updated_at": now(),
+        "niche": a.niche,
+        "channel": a.channel,
+        "format": a.format,
+        "use_llm": bool(a.use_llm),
         "keywords": [k.strip() for k in (a.keywords or "").split(",") if k.strip()],
         "adjacent": [k.strip() for k in (a.adjacent or "").split(",") if k.strip()],
         "overall": [k.strip() for k in (a.overall or "").split(",") if k.strip()],
         "mode": "on-demand, approval-gated",
-        "stages": {sid: {"title": t, "desc": d, "status": "pending",
-                         "artifacts": [], "blockers": [],
-                         "started_at": None, "finished_at": None, "approved_at": None}
-                   for sid, t, d in STAGES},
+        "stages": {
+            sid: {
+                "title": t, "desc": d, "status": "pending",
+                "artifacts": [], "blockers": [],
+                "started_at": None, "finished_at": None, "approved_at": None,
+            }
+            for sid, t, d in STAGES
+        },
     }
     save_state(os.path.join(mdir, "state.json"), st)
     print(f"\nmission {mid}")
-    print(f"  niche {a.niche} · channel {a.channel} · 60/30/10 split locked\n")
+    print(f"  niche {a.niche} · channel {a.channel} · format {a.format} · 60/30/10 split locked\n")
     return run_next(mid)
 
 
@@ -523,7 +902,7 @@ def run_next(mid):
         prev = STAGES[idx - 1][0]
         if not st["stages"][prev]["approved_at"]:
             print(f"\nSTOPPED — {prev} has no permission yet.")
-            print(f"  run: python3 sovereign/mission.py approve   (then `run`)")
+            print("  run: python3 sovereign/mission.py approve   (then `run`)")
             return 3
 
     s = st["stages"][sid]
@@ -546,8 +925,7 @@ def run_next(mid):
     print(f"\n  {sid} {s['status'].upper()} — stopping here.")
     nxt = STAGES[idx + 1][1] if idx + 1 < len(STAGES) else "nothing left"
     print(f"  next: {nxt}")
-    print(f"  permission: python3 sovereign/mission.py approve   ·   status: mission.py status")
-    print()
+    print("  permission: python3 sovereign/mission.py approve   ·   status: mission.py status\n")
     return rc if rc else 3
 
 
@@ -592,14 +970,39 @@ def cmd_status(a):
         print("no mission yet. run: mission.py start --niche ...")
         return 0
     st = load_state(path)
-    print(f"\n{st['id']}  ·  {st['niche']}  ·  {st['mode']}")
+    print(f"\n{st['id']}  ·  {st['niche']} ({st.get('format', 'auto')})  ·  {st['mode']}")
     print(f"{'':4}{'stage':<24}{'status':<10}{'approved':<22}blockers")
     print("-" * 88)
     for sid, t, _ in STAGES:
         s = st["stages"][sid]
-        print(f"{sid:<4}{t[:23]:<24}{s['status']:<10}"
-              f"{(s['approved_at'] or '—'):<22}{(s['blockers'][0][:30] if s['blockers'] else '')}")
+        print(
+            f"{sid:<4}{t[:23]:<24}{s['status']:<10}"
+            f"{(s['approved_at'] or '—'):<22}{(s['blockers'][0][:30] if s['blockers'] else '')}"
+        )
     print()
+    return 0
+
+
+def cmd_doctor(_a):
+    print("\nSOVEREIGN DOCTOR — readiness & wired secrets\n")
+    env_checks = [
+        ("YOUTUBE_API_KEY", "market ingest"),
+        ("GEMINI_API_KEY", "primary LLM + vision"),
+        ("GROQ_API_KEY", "backup LLM + Whisper ASR"),
+        ("OPENROUTER_API_KEY", "3rd fallback LLM"),
+        ("SOVEREIGN_OPENALEX_KEY", "10x OpenAlex rate limit"),
+        ("SOVEREIGN_BRIDGE_URL", "Apps Script / proxy transcript bridge"),
+        ("SOVEREIGN_POT_URL", "bgutil PO-token server"),
+    ]
+    for key, desc in env_checks:
+        on = bool((os.environ.get(key) or "").strip())
+        print(f"  [{'ON ' if on else 'off'}] {key:<24} {desc}")
+    br_file = os.path.join(HERE, "bridge", "bridge-url.txt")
+    if os.path.exists(br_file):
+        print(f"  [ON ] bridge/bridge-url.txt   checked-in bridge URL")
+    ing = ingest_files()
+    caps = glob.glob(os.path.join(DATA, "captures", "*.transcript.json"))
+    print(f"\n  data: {len(ing)} ingest file(s) · {len(caps)} transcript(s)\n")
     return 0
 
 
@@ -610,6 +1013,8 @@ def main(argv=None):
     s = sub.add_parser("start")
     s.add_argument("--niche", required=True)
     s.add_argument("--channel", default="monarch-cam")
+    s.add_argument("--format", choices=["short", "long", "both"], default="both")
+    s.add_argument("--use-llm", action="store_true", help="enable LLM assistance when keys exist")
     s.add_argument("--keywords", default="")
     s.add_argument("--adjacent", default="")
     s.add_argument("--overall", default="")
@@ -618,9 +1023,16 @@ def main(argv=None):
         p = sub.add_parser(name)
         p.add_argument("--path", default=None, help="state.json (default: newest mission)")
 
+    sub.add_parser("doctor", help="check wired keys and local data")
+
     a = ap.parse_args(argv)
-    return {"start": cmd_start, "run": cmd_run,
-            "approve": cmd_approve, "status": cmd_status}[a.cmd](a)
+    return {
+        "start": cmd_start,
+        "run": cmd_run,
+        "approve": cmd_approve,
+        "status": cmd_status,
+        "doctor": cmd_doctor,
+    }[a.cmd](a)
 
 
 if __name__ == "__main__":

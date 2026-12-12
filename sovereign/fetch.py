@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """
-fetch.py — pull a competitor's transcript and thumbnail with no API key.
+fetch.py — pull a competitor's transcript, metadata, heatmap, comments, audio,
+and thumbnail with no API quota.
 
-yt-dlp reads the auto-captions YouTube already publishes. No key, no quota, no
-download of the video itself. The output feeds teardown.py directly, so S2 and
-S4 stop being a manual step.
+yt-dlp reads captions, chapters, 100-point Most Replayed heatmaps, and top
+comments without downloading the video itself. Supports:
+  - Client rotation across datacenter-friendly YouTube player clients
+  - Optional bgutil PO-token server (SOVEREIGN_POT_URL)
+  - Optional SovereignBridge metadata fallback (SOVEREIGN_BRIDGE_URL + bridge/bridge-url.txt)
 
-    python3 sovereign/fetch.py meta  --video ID
-    python3 sovereign/fetch.py subs  --video ID --out out/ID.transcript.json
-    python3 sovereign/fetch.py thumb --video ID --out out/ID.jpg
+    python3 sovereign/fetch.py meta     --video ID
+    python3 sovereign/fetch.py subs     --video ID --out out/ID.transcript.json
+    python3 sovereign/fetch.py heatmap  --video ID --out out/ID.heatmap.json
+    python3 sovereign/fetch.py comments --video ID --limit 40 --out out/ID.comments.json
+    python3 sovereign/fetch.py thumb    --video ID --out out/ID.jpg
+    python3 sovereign/fetch.py audio    --video ID --out out/ID.m4a
 
-Requires yt-dlp on PATH (pip install yt-dlp). If it is missing this exits 2 and
-says so — it never fabricates a transcript.
-
-Exit: 0 ok · 1 nothing found (no captions on that video) · 2 tooling missing.
+Exit: 0 ok · 1 nothing found · 2 tooling missing.
 """
 
 import argparse
@@ -24,12 +27,16 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.parse
+import urllib.request
 
 # YouTube refuses the default player client from datacenter IPs ("sign in to
 # confirm you're not a bot"). These clients answer far more often; we try them in
 # order and record which one worked, so the fact is in the artifact.
-CLIENTS = ["android", "tv_embedded", "tv", "android_vr", "web_embedded",
-           "ios", "web_safari", "mweb", "android_testsuite", "web"]
+CLIENTS = [
+    "android", "tv_embedded", "tv", "android_vr", "web_embedded",
+    "ios", "web_safari", "mweb", "android_testsuite", "web",
+]
 
 VTT_TS = re.compile(r"(\d{2}):(\d{2}):(\d{2})[.,](\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2})[.,](\d{3})")
 TAG = re.compile(r"<[^>]+>")
@@ -50,6 +57,14 @@ def cookie_args():
     return []
 
 
+def pot_args():
+    """If a bgutil PO-token HTTP server is running, wire it to yt-dlp."""
+    pot_url = (os.environ.get("SOVEREIGN_POT_URL") or "").strip()
+    if not pot_url:
+        return []
+    return ["--extractor-args", f"youtubepot-bgutilhttp:base_url={pot_url}"]
+
+
 def run(args, timeout=180):
     return subprocess.run(args, capture_output=True, text=True, timeout=timeout)
 
@@ -62,8 +77,9 @@ def parse_vtt(path):
     """VTT -> [{t, text}] in teardown.py's format. Cue text is de-duplicated
     because auto-captions repeat the previous line to fake a rolling display."""
     lines, seen = [], set()
-    raw = open(path, encoding="utf-8", errors="replace").read().splitlines()
-    current, collecting = None, False
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        raw = fh.read().splitlines()
+    current, collecting, current_t = None, False, 0.0
     for line in raw:
         m = VTT_TS.search(line)
         if m:
@@ -92,31 +108,133 @@ def parse_vtt(path):
     if current:
         text = TAG.sub("", " ".join(current)).strip()
         key = re.sub(r"\W+", "", text.lower())
-        if text and key not in seen:
+        if text and key and key not in seen:
             lines.append({"t": round(current_t, 2), "text": text})
     return lines
 
 
-def cmd_meta(a):
+def _bridge_url_and_key():
+    url = (os.environ.get("SOVEREIGN_BRIDGE_URL") or "").strip()
+    if not url:
+        cfg = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           "bridge", "bridge-url.txt")
+        if os.path.exists(cfg):
+            try:
+                with open(cfg, encoding="utf-8") as fh:
+                    url = fh.read().strip()
+            except OSError:
+                url = ""
+    key = (os.environ.get("SOVEREIGN_BRIDGE_KEY") or "").strip()
+    return url, key
+
+
+def _bridge_meta(video_id):
+    """Fallback metadata fetch via SovereignBridge when yt-dlp is bot-blocked."""
+    url, key = _bridge_url_and_key()
+    if not url:
+        return None
+    sep = "&" if "?" in url else "?"
+    full = f"{url}{sep}action=meta&video={urllib.parse.quote(video_id)}"
+    if key and "key=" not in url:
+        full += f"&key={urllib.parse.quote(key)}"
+    headers = {"Accept": "application/json"}
+    if key:
+        headers["x-bridge-key"] = key
+    req = urllib.request.Request(full, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            d = json.loads(r.read().decode("utf-8", "replace"))
+        if d.get("ok"):
+            return {
+                "video_id": d.get("video_id") or video_id,
+                "title": d.get("title"),
+                "channel": d.get("channel"),
+                "channel_id": d.get("channel_id"),
+                "upload_date": d.get("upload_date"),
+                "duration_s": d.get("duration_s"),
+                "view_count": d.get("view_count"),
+                "like_count": d.get("like_count"),
+                "comment_count": d.get("comment_count"),
+                "has_auto_captions": d.get("has_auto_captions"),
+                "caption_langs": d.get("caption_langs") or [],
+                "chapters": d.get("chapters") or [],
+                "heatmap": d.get("heatmap") or [],
+                "source": d.get("source") or "bridge",
+            }
+    except Exception:  # noqa: BLE001
+        return None
+    return None
+
+
+def _dump_json(video, client=None, extra_args=None, timeout=180):
     exe = ytdlp()
     if not exe:
-        return 2
-    # meta needs the same player-client rotation as subs: the web client gets
-    # "Sign in to confirm you're not a bot" from datacenter IPs.
-    clients = [a.client] if getattr(a, "client", None) else CLIENTS
-    p = run([exe, "--skip-download", "--dump-single-json", "--no-warnings"]
-            + cookie_args() + [f"https://www.youtube.com/watch?v={a.video}"])
-    if p.returncode != 0:
-        for client in clients:
-            p = run([exe, "--skip-download", "--dump-single-json", "--no-warnings",
-                     "--extractor-args", f"youtube:player_client={client}"]
-                    + cookie_args() + [f"https://www.youtube.com/watch?v={a.video}"])
-            if p.returncode == 0:
-                break
-    if p.returncode != 0:
-        print(f"error: yt-dlp failed: {p.stderr.strip()[-300:]}", file=sys.stderr)
+        return None, "yt-dlp missing"
+    clients = [client] if client else CLIENTS
+    base = [exe, "--skip-download", "--dump-single-json", "--no-warnings"] + cookie_args() + pot_args()
+    if extra_args:
+        base += extra_args
+    p = run(base + [f"https://www.youtube.com/watch?v={video}"], timeout=timeout)
+    if p.returncode == 0 and p.stdout.strip():
+        try:
+            return json.loads(p.stdout), None
+        except json.JSONDecodeError:
+            pass
+    for cl in clients:
+        args = base + ["--extractor-args", f"youtube:player_client={cl}"]
+        if pot_url := (os.environ.get("SOVEREIGN_POT_URL") or "").strip():
+            # Keep both pot and player_client
+            args = [exe, "--skip-download", "--dump-single-json", "--no-warnings"] + cookie_args() + (extra_args or []) + [
+                "--extractor-args", f"youtube:player_client={cl};youtubepot-bgutilhttp:base_url={pot_url}",
+            ]
+        p = run(args + [f"https://www.youtube.com/watch?v={video}"], timeout=timeout)
+        if p.returncode == 0 and p.stdout.strip():
+            try:
+                return json.loads(p.stdout), None
+            except json.JSONDecodeError:
+                pass
+    return None, (p.stderr or "").strip()[-300:]
+
+
+def extract_heatmap_peaks(heatmap, top_n=5):
+    """Turn YouTube's 0..1 Most Replayed curve into ranked retention peaks."""
+    if not heatmap:
+        return []
+    ranked = sorted(
+        [
+            {
+                "start_s": round(float(h.get("start_time", 0)), 1),
+                "end_s": round(float(h.get("end_time", 0)), 1),
+                "value": round(float(h.get("value", 0)), 4),
+            }
+            for h in heatmap
+            if isinstance(h, dict) and h.get("value") is not None
+        ],
+        key=lambda x: -x["value"],
+    )
+    return ranked[:top_n]
+
+
+def cmd_meta(a):
+    exe = ytdlp()
+    d, err = (_dump_json(a.video, client=getattr(a, "client", None)) if exe else (None, "no yt-dlp"))
+    if d is None:
+        br = _bridge_meta(a.video)
+        if br:
+            out_txt = json.dumps(br, indent=1, ensure_ascii=False)
+            if getattr(a, "out", None):
+                os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+                with open(a.out, "w", encoding="utf-8") as fh:
+                    fh.write(out_txt)
+            else:
+                print(out_txt)
+            return 0
+        if not exe:
+            return 2
+        print(f"error: yt-dlp failed: {err}", file=sys.stderr)
         return 1
-    d = json.loads(p.stdout)
+
+    heatmap = d.get("heatmap") or []
     out = {
         "video_id": d.get("id"), "title": d.get("title"),
         "channel": d.get("channel"), "channel_id": d.get("channel_id"),
@@ -127,9 +245,99 @@ def cmd_meta(a):
         "caption_langs": sorted((d.get("automatic_captions") or {}).keys())[:12],
         "chapters": [{"start": c.get("start_time"), "title": c.get("title")}
                      for c in (d.get("chapters") or [])],
+        "heatmap_points": len(heatmap),
+        "heatmap_peaks": extract_heatmap_peaks(heatmap, top_n=5),
         "source": "yt-dlp",
     }
-    print(json.dumps(out, indent=1, ensure_ascii=False))
+    text = json.dumps(out, indent=1, ensure_ascii=False)
+    if getattr(a, "out", None):
+        os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+        with open(a.out, "w", encoding="utf-8") as fh:
+            fh.write(text)
+    else:
+        print(text)
+    return 0
+
+
+def cmd_heatmap(a):
+    exe = ytdlp()
+    if not exe:
+        return 2
+    d, err = _dump_json(a.video, client=getattr(a, "client", None))
+    if d is None:
+        print(f"error: yt-dlp failed: {err}", file=sys.stderr)
+        return 1
+    heatmap = d.get("heatmap") or []
+    if not heatmap:
+        print(f"nothing found: no Most Replayed heatmap for {a.video}", file=sys.stderr)
+        return 1
+    payload = {
+        "video_id": d.get("id") or a.video,
+        "title": d.get("title"),
+        "duration_s": d.get("duration"),
+        "points": len(heatmap),
+        "peaks": extract_heatmap_peaks(heatmap, top_n=8),
+        "heatmap": heatmap,
+        "source": "yt-dlp heatmap",
+    }
+    text = json.dumps(payload, indent=1, ensure_ascii=False)
+    if a.out:
+        os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+        with open(a.out, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        print(f"wrote {a.out} · {len(heatmap)} points · top peak {payload['peaks'][0]['start_s']}s")
+    else:
+        print(text)
+    return 0
+
+
+def cmd_comments(a):
+    exe = ytdlp()
+    if not exe:
+        return 2
+    limit = max(1, min(a.limit, 200))
+    d, err = _dump_json(
+        a.video,
+        client=getattr(a, "client", None),
+        extra_args=[
+            "--write-comments",
+            "--extractor-args", f"youtube:max_comments={limit},all,0,0;comment_sort=top",
+        ],
+        timeout=240,
+    )
+    if d is None:
+        print(f"error: yt-dlp comments failed: {err}", file=sys.stderr)
+        return 1
+    raw = d.get("comments") or []
+    rows = []
+    for c in raw[:limit]:
+        txt = (c.get("text") or "").strip()
+        if txt:
+            rows.append({
+                "id": c.get("id"),
+                "author": c.get("author"),
+                "likes": int(c.get("like_count") or 0),
+                "is_pinned": bool(c.get("is_pinned")),
+                "text": txt,
+            })
+    if not rows:
+        print(f"nothing found: no comments extracted for {a.video}", file=sys.stderr)
+        return 1
+    payload = {
+        "video_id": d.get("id") or a.video,
+        "title": d.get("title"),
+        "count": len(rows),
+        "comments": rows,
+        "source": "yt-dlp comments (top)",
+    }
+    text = json.dumps(payload, indent=1, ensure_ascii=False)
+    if a.out:
+        os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+        with open(a.out, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        print(f"wrote {a.out} · {len(rows)} top comments")
+    else:
+        print(text)
     return 0
 
 
@@ -138,8 +346,14 @@ def subs_once(exe, video, langs, tmp, client):
     args = [exe, "--skip-download", "--write-auto-subs", "--write-subs",
             "--sub-langs", langs, "--sub-format", "vtt", "--no-warnings",
             "-o", os.path.join(tmp, "%(id)s.%(ext)s")] + cookie_args()
+    ex = []
     if client:
-        args += ["--extractor-args", f"youtube:player_client={client}"]
+        ex.append(f"youtube:player_client={client}")
+    pot_url = (os.environ.get("SOVEREIGN_POT_URL") or "").strip()
+    if pot_url:
+        ex.append(f"youtubepot-bgutilhttp:base_url={pot_url}")
+    if ex:
+        args += ["--extractor-args", ";".join(ex)]
     args += [f"https://www.youtube.com/watch?v={video}"]
     return run(args, timeout=240)
 
@@ -159,11 +373,11 @@ def cmd_subs(a):
             break
     vtts = [f for f in os.listdir(tmp) if f.endswith(".vtt")]
     if not vtts:
-        tail = (p.stderr or "").strip().splitlines()
+        tail = (p.stderr or "").strip().splitlines() if p else []
         print(f"nothing found: no captions for {a.video} after {len(clients)} clients"
               + (f" — {tail[-1][:160]}" if tail else ""), file=sys.stderr)
         return 1
-    vtts.sort(key=len)          # shortest name = least locale suffix
+    vtts.sort(key=len)
     lines = parse_vtt(os.path.join(tmp, vtts[0]))
     if not lines:
         print("nothing found: caption file parsed to zero lines", file=sys.stderr)
@@ -181,7 +395,8 @@ def cmd_subs(a):
     text = json.dumps(payload, indent=1, ensure_ascii=False)
     if a.out:
         os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
-        open(a.out, "w", encoding="utf-8").write(text)
+        with open(a.out, "w", encoding="utf-8") as fh:
+            fh.write(text)
         print(f"wrote {a.out} · {len(lines)} lines · last cue {payload['duration_s']}s")
     else:
         print(text)
@@ -189,10 +404,7 @@ def cmd_subs(a):
 
 
 def cmd_audio(a):
-    """Download the audio track only — the input the whisper fallback needs.
-
-    Same player-client rotation as subs; the web client bot-walls datacenter IPs.
-    """
+    """Download the audio track only — the input the whisper fallback needs."""
     exe = ytdlp()
     if not exe:
         return 2
@@ -201,13 +413,19 @@ def cmd_audio(a):
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     clients = [a.client] if a.client else CLIENTS
     base = [exe, "--no-warnings", "-f", "bestaudio[ext=m4a]/bestaudio",
-            "-o", out] + cookie_args()
+            "-o", out] + cookie_args() + pot_args()
     p = run(base + [f"https://www.youtube.com/watch?v={a.video}"], timeout=600)
     if not os.path.exists(out):
         for client in clients:
-            p = run(base + ["--extractor-args", f"youtube:player_client={client}",
-                            f"https://www.youtube.com/watch?v={a.video}"],
-                    timeout=600)
+            args = [exe, "--no-warnings", "-f", "bestaudio[ext=m4a]/bestaudio",
+                    "-o", out] + cookie_args()
+            ex = [f"youtube:player_client={client}"]
+            pot_url = (os.environ.get("SOVEREIGN_POT_URL") or "").strip()
+            if pot_url:
+                ex.append(f"youtubepot-bgutilhttp:base_url={pot_url}")
+            args += ["--extractor-args", ";".join(ex),
+                     f"https://www.youtube.com/watch?v={a.video}"]
+            p = run(args, timeout=600)
             if os.path.exists(out):
                 break
     if not os.path.exists(out):
@@ -238,11 +456,13 @@ def cmd_thumb(a):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="transcripts and thumbnails, no API key")
+    ap = argparse.ArgumentParser(description="transcripts, metadata, heatmaps, comments, and thumbnails")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     m = sub.add_parser("meta")
     m.add_argument("--video", required=True)
+    m.add_argument("--client", default=None)
+    m.add_argument("--out", default=None)
 
     s = sub.add_parser("subs")
     s.add_argument("--video", required=True)
@@ -250,6 +470,17 @@ def main(argv=None):
     s.add_argument("--client", default=None, help="force one player client")
     s.add_argument("--title", default=None)
     s.add_argument("--out", default=None)
+
+    hm = sub.add_parser("heatmap")
+    hm.add_argument("--video", required=True)
+    hm.add_argument("--client", default=None)
+    hm.add_argument("--out", default=None)
+
+    cm = sub.add_parser("comments")
+    cm.add_argument("--video", required=True)
+    cm.add_argument("--client", default=None)
+    cm.add_argument("--limit", type=int, default=40)
+    cm.add_argument("--out", default=None)
 
     t = sub.add_parser("thumb")
     t.add_argument("--video", required=True)
@@ -261,8 +492,14 @@ def main(argv=None):
     au.add_argument("--out", default=None, help="output audio path (.m4a)")
 
     a = ap.parse_args(argv)
-    return {"meta": cmd_meta, "subs": cmd_subs, "thumb": cmd_thumb,
-            "audio": cmd_audio}[a.cmd](a)
+    return {
+        "meta": cmd_meta,
+        "subs": cmd_subs,
+        "heatmap": cmd_heatmap,
+        "comments": cmd_comments,
+        "thumb": cmd_thumb,
+        "audio": cmd_audio,
+    }[a.cmd](a)
 
 
 if __name__ == "__main__":

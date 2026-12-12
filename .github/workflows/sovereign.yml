@@ -40,6 +40,9 @@ jobs:
       - name: Proof fixture regression — the ledger verdicts may not drift
         run: python3 sovereign/tests/test_proof_regression.py
 
+      - name: Phase 1 unit tests (llm, ingest, transcript, fetch, proof, mission)
+        run: python3 -m unittest discover -s sovereign/tests -p "test_*.py" -v
+
       - name: Proof — resolvers must work from cache with no network
         run: |
           python3 sovereign/proof.py sovereign/data/claims-wolf-demo.json \
@@ -90,9 +93,12 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Verify every claim against OpenAlex + Crossref
+      - name: Verify every claim against OpenAlex + Crossref + EuropePMC + NLI
         env:
           SOVEREIGN_OPENALEX_KEY: ${{ secrets.SOVEREIGN_OPENALEX_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           python3 sovereign/proof.py "${{ github.event.inputs.claims_path }}" \
             --cache sovereign/data/proof-cache --json > proof-result.json || true
@@ -103,10 +109,10 @@ jobs:
           print(f"{s['total']} claims · {s['hard_fail']} blocked · {s['unresolved']} unresolved")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
               fh.write(f"## Proof\n\n{s['total']} claims · **{s['hard_fail']} blocked** · {s['unresolved']} unresolved\n\n")
-              fh.write("| id | verdict | resolved |\n|---|---|---|\n")
+              fh.write("| id | verdict | reason | resolved |\n|---|---|---|---|\n")
               for c in d["claims"]:
                   r = c.get("resolved") or {}
-                  fh.write(f"| {c['id']} | {c['verdict']} | {r.get('title','—')[:60]} |\n")
+                  fh.write(f"| {c['id']} | {c['verdict']} | {c.get('reason','—')} | {r.get('title','—')[:60]} |\n")
           PY
 
       - uses: actions/upload-artifact@v4

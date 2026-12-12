@@ -1,70 +1,96 @@
-name: Sovereign radar (on demand)
+name: Sovereign radar
 
-# ON-DEMAND ONLY. There is no schedule and there will not be one.
-# SOVEREIGN starts when the owner activates a mission, and stops after the brief.
+# Activated ONLY on demand by sovereign/activate.py or manual dispatch.
+# Never scheduled, never auto-runs on push.
 
 on:
   workflow_dispatch:
     inputs:
       niche:
-        description: 'Mission niche (e.g. extinct-life, monarch-cam, true-crime)'
+        description: 'Niche slug (matches filename sovereign/data/ingest-<niche>-<date>.json)'
         required: true
         default: 'extinct-life'
       keywords:
-        description: 'Comma-separated search keywords'
+        description: 'Comma-separated keywords (first is primary; max 3 searched)'
         required: true
-        default: 'frozen animal found,ice age animal,mummified animal'
+        default: 'permafrost animal,fossil discovered,ice age creature'
       days:
-        description: 'Look-back window in days'
+        description: 'Lookback window in days (empty=90; 1095 for evergreen)'
         required: false
-        default: '180'
-      per_keyword:
-        description: 'Results per keyword (10 = 100 quota units each)'
+        default: '90'
+      per_query:
+        description: 'Results per keyword (max 25)'
         required: false
         default: '10'
+      ingest_mode:
+        description: 'Ingest mode: standard | evergreen | breakout | skip'
+        required: false
+        default: 'standard'
+      manifest_path:
+        description: 'Optional s1-queries.json manifest path for 60/30/10 multi-tier ingest'
+        required: false
+        default: ''
+      rebaseline_path:
+        description: 'Optional existing ingest JSON to recompute all-channel & Short/Long baselines'
+        required: false
+        default: ''
       signals_mode:
-        description: 'Free signals to collect after the pull: none | skips | rss | suggest | social'
+        description: 'Free signals: none | skips | rss | suggest | social'
         required: false
         default: 'none'
+      signals_args:
+        description: 'Arguments for signals_mode (video IDs, channel IDs, seed phrase, or topic)'
+        required: false
+        default: ''
       capture_mode:
-        description: 'Capture: none | transcript | subs | meta | thumb | all'
+        description: 'No-key capture: none | subs | transcript | meta | thumb | heatmap | comments | all'
         required: false
         default: 'none'
       capture_videos:
-        description: 'space separated video ids for capture_mode'
+        description: 'Space-separated YouTube video IDs to capture'
         required: false
         default: ''
+      langs:
+        description: 'Comma-separated transcript language priority (e.g. en,hi,ur,es)'
+        required: false
+        default: 'en,en-US,en-GB'
+      capture_asr:
+        description: 'Also try Groq Whisper ASR fallback if transcript routes fail (true/false)'
+        required: false
+        default: 'false'
       proof_path:
-        description: 'Claims file to verify LIVE against OpenAlex + Crossref (blank = skip)'
+        description: 'Optional claims.json path to verify live on the runner'
         required: false
         default: ''
       llm_probe:
-        description: 'Probe the free reasoning layer (GitHub Models)'
+        description: 'Probe configured free LLM providers (Gemini/Groq/OpenRouter) and write report'
         required: false
         default: 'false'
-      signals_args:
-        description: 'space separated video ids (skips) or channel ids (rss) or a seed phrase (suggest)'
-        required: false
-        default: ''
 
 permissions:
   contents: write
-  models: read
 
 jobs:
-  radar:
-    name: boundary + live pull
+  pull:
+    name: ${{ github.event.inputs.niche }} (${{ github.event.inputs.ingest_mode }})
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Isolation test — sovereign must stay separable
-        run: python3 sovereign/tests/test_isolation.py
+      - name: Check secrets & environment readiness
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          SOVEREIGN_OPENALEX_KEY: ${{ secrets.SOVEREIGN_OPENALEX_KEY }}
+          SOVEREIGN_BRIDGE_URL: ${{ secrets.SOVEREIGN_BRIDGE_URL }}
+          SOVEREIGN_POT_URL: ${{ secrets.SOVEREIGN_POT_URL }}
+        run: python3 sovereign/mission.py doctor
 
       - name: Record the mission
         run: |
@@ -75,73 +101,93 @@ jobs:
             "activated_by": "${{ github.actor }}",
             "niche": "${{ github.event.inputs.niche }}",
             "keywords": "${{ github.event.inputs.keywords }}",
-            "window_days": ${{ github.event.inputs.days }},
-            "mode": "on-demand",
-            "trigger": "workflow_dispatch"
+            "days": "${{ github.event.inputs.days }}",
+            "ingest_mode": "${{ github.event.inputs.ingest_mode }}",
+            "mode": "on-demand"
           }
           JSON
 
-      - name: Live pull (YouTube Data API v3)
+      - name: Pull market data or rebaseline existing corpus
+        if: github.event.inputs.ingest_mode != 'skip' || github.event.inputs.rebaseline_path != ''
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
-          if [ -z "$YOUTUBE_API_KEY" ]; then
-            echo "::error::YOUTUBE_API_KEY secret is missing. This workflow refuses to fabricate data."
-            exit 1
+          REBASE="${{ github.event.inputs.rebaseline_path }}"
+          if [ -n "$REBASE" ]; then
+            echo "Rebaselining $REBASE..."
+            python3 sovereign/ingest.py --rebaseline "$REBASE" --out "$REBASE"
           fi
-          python3 sovereign/ingest.py \
-            --niche "${{ github.event.inputs.niche }}" \
-            --keywords "${{ github.event.inputs.keywords }}" \
-            --days "${{ github.event.inputs.days }}" \
-            --per-keyword "${{ github.event.inputs.per_keyword }}"
+          MODE_ING="${{ github.event.inputs.ingest_mode }}"
+          if [ "$MODE_ING" != "skip" ]; then
+            if [ -z "$YOUTUBE_API_KEY" ]; then
+              echo "::error::YOUTUBE_API_KEY secret is not set on this repository."
+              exit 2
+            fi
+            if [ "$MODE_ING" = "fresh" ]; then MODE_ING="standard"; fi
+            if [ "$MODE_ING" = "both" ]; then MODE_ING="evergreen"; fi
+            DAYS_VAL="${{ github.event.inputs.days }}"
+            if [ -z "$DAYS_VAL" ]; then DAYS_VAL="90"; fi
+            OUT="sovereign/data/ingest-${{ github.event.inputs.niche }}-$(date -u +%Y%m%d).json"
+            MANIFEST="${{ github.event.inputs.manifest_path }}"
+            if [ -n "$MANIFEST" ] && [ -f "$MANIFEST" ]; then
+              python3 sovereign/ingest.py \
+                --niche "${{ github.event.inputs.niche }}" \
+                --manifest "$MANIFEST" \
+                --days "$DAYS_VAL" \
+                --mode "$MODE_ING" \
+                --per-keyword "${{ github.event.inputs.per_query }}" \
+                --out "$OUT"
+            else
+              python3 sovereign/ingest.py \
+                --niche "${{ github.event.inputs.niche }}" \
+                --keywords "${{ github.event.inputs.keywords }}" \
+                --days "$DAYS_VAL" \
+                --mode "$MODE_ING" \
+                --per-keyword "${{ github.event.inputs.per_query }}" \
+                --out "$OUT"
+            fi
+          fi
 
-      - name: Reasoning layer probe (free or your own key)
-        if: github.event.inputs.llm_probe == 'true'
-        continue-on-error: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SOVEREIGN_LLM_TOKEN: ${{ secrets.SOVEREIGN_LLM_TOKEN }}
-          SOVEREIGN_LLM_BASE: ${{ secrets.SOVEREIGN_LLM_BASE }}
-          SOVEREIGN_LLM_MODEL: ${{ secrets.SOVEREIGN_LLM_MODEL }}
-        run: |
-          python3 sovereign/llm.py probe 2>&1 | tee sovereign/data/llm-probe.txt
-          exit ${PIPESTATUS[0]}
-
-      - name: Capture transcripts and thumbnails (yt-dlp)
+      - name: Capture transcripts / metadata / heatmaps / comments (no API quota)
         if: github.event.inputs.capture_mode != 'none'
         env:
           YT_COOKIES: ${{ secrets.YT_COOKIES }}
           SOVEREIGN_BRIDGE_URL: ${{ secrets.SOVEREIGN_BRIDGE_URL }}
+          SOVEREIGN_BRIDGE_KEY: ${{ secrets.SOVEREIGN_BRIDGE_KEY }}
+          SOVEREIGN_POT_URL: ${{ secrets.SOVEREIGN_POT_URL }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
           set +e
           pip install --quiet yt-dlp youtube-transcript-api
+          mkdir -p sovereign/data/captures
           if [ -n "$YT_COOKIES" ]; then
-            printf '%s\n' "$YT_COOKIES" > "$RUNNER_TEMP/yt-cookies.txt"
-            export YT_COOKIES_FILE="$RUNNER_TEMP/yt-cookies.txt"
-            echo "cookies: present ($(wc -l < "$YT_COOKIES_FILE") lines)"
-          else
-            echo "cookies: absent — YouTube will refuse a datacenter IP"
+            printf '%s\n' "$YT_COOKIES" > "$RUNNER_TEMP/cookies.txt"
+            export YT_COOKIES_FILE="$RUNNER_TEMP/cookies.txt"
           fi
           MODE="${{ github.event.inputs.capture_mode }}"
-          mkdir -p sovereign/data/captures
-          REPORT=sovereign/data/captures/_report.txt
+          LANGS="${{ github.event.inputs.langs }}"
+          ASR_FLAG=""
+          if [ "${{ github.event.inputs.capture_asr }}" = "true" ]; then
+            ASR_FLAG="--asr"
+          fi
+          REPORT="sovereign/data/captures/_report.txt"
           : > "$REPORT"
+          echo "capture $(date -u +%FT%TZ) mode=$MODE langs=$LANGS" >> "$REPORT"
           for VID in ${{ github.event.inputs.capture_videos }}; do
-            echo "== $VID  mode=$MODE  $(date -u +%FT%TZ)" >> "$REPORT"
+            echo "=== $VID" | tee -a "$REPORT"
             if [ "$MODE" = "transcript" ] || [ "$MODE" = "all" ]; then
-              echo "-- transcript routes" >> "$REPORT"
-              python3 sovereign/transcript.py --video "$VID" --probe \
+              python3 sovereign/transcript.py --video "$VID" --langs "$LANGS" $ASR_FLAG \
                 --out "sovereign/data/captures/$VID.transcript.json" >> "$REPORT" 2>&1
               echo "transcript exit=$?" >> "$REPORT"
             fi
-            if [ "$MODE" = "subs" ] || [ "$MODE" = "all" ]; then
+            if [ "$MODE" = "subs" ] || { [ "$MODE" = "all" ] && [ ! -s "sovereign/data/captures/$VID.transcript.json" ]; }; then
               python3 sovereign/fetch.py subs --video "$VID" \
                 --out "sovereign/data/captures/$VID.transcript.json" >> "$REPORT" 2>&1
               echo "subs exit=$?" >> "$REPORT"
             fi
             if { [ "$MODE" = "transcript" ] || [ "$MODE" = "all" ]; } \
                && [ ! -s "sovereign/data/captures/$VID.transcript.json" ]; then
-              echo "-- whisper fallback (audio -> speech recognition)" >> "$REPORT"
+              echo "-- whisper fallback (local faster-whisper)" >> "$REPORT"
               python3 sovereign/fetch.py audio --video "$VID" \
                 --out "$RUNNER_TEMP/$VID.m4a" >> "$REPORT" 2>&1
               if [ -s "$RUNNER_TEMP/$VID.m4a" ]; then
@@ -156,8 +202,18 @@ jobs:
             fi
             if [ "$MODE" = "meta" ] || [ "$MODE" = "all" ]; then
               python3 sovereign/fetch.py meta --video "$VID" \
-                > "sovereign/data/captures/$VID.meta.json" 2>> "$REPORT"
+                --out "sovereign/data/captures/$VID.meta.json" 2>> "$REPORT"
               echo "meta exit=$?" >> "$REPORT"
+            fi
+            if [ "$MODE" = "heatmap" ] || [ "$MODE" = "all" ]; then
+              python3 sovereign/fetch.py heatmap --video "$VID" \
+                --out "sovereign/data/captures/$VID.heatmap.json" >> "$REPORT" 2>&1
+              echo "heatmap exit=$?" >> "$REPORT"
+            fi
+            if [ "$MODE" = "comments" ] || [ "$MODE" = "all" ]; then
+              python3 sovereign/fetch.py comments --video "$VID" --limit 40 \
+                --out "sovereign/data/captures/$VID.comments.json" >> "$REPORT" 2>&1
+              echo "comments exit=$?" >> "$REPORT"
             fi
           done
           cat "$REPORT"
@@ -172,7 +228,6 @@ jobs:
               U="https://i.ytimg.com/vi/$VID/$Q.jpg"
               if curl -fsSL --max-time 25 "$U" -o "sovereign/data/thumbs/$VID.jpg"; then
                 SZ=$(wc -c < "sovereign/data/thumbs/$VID.jpg")
-                # YouTube serves a 120x90 grey placeholder instead of a 404.
                 if [ "$SZ" -gt 8000 ]; then echo "OK   $VID $Q ${SZ}B"; break; fi
                 echo "skip $VID $Q placeholder ${SZ}B"; rm -f "sovereign/data/thumbs/$VID.jpg"
               else
@@ -180,7 +235,6 @@ jobs:
               fi
             done
           done
-          ls -l sovereign/data/thumbs/ | tail -20
 
       - name: Tear down whatever we captured
         if: github.event.inputs.capture_mode == 'subs' || github.event.inputs.capture_mode == 'transcript' || github.event.inputs.capture_mode == 'all'
@@ -191,11 +245,25 @@ jobs:
             python3 sovereign/teardown.py "$f" | head -30 || true
           done
 
-      - name: Live proof (OpenAlex + Crossref, from the runner)
+      - name: Probe free LLM router (Gemini -> Groq -> OpenRouter)
+        if: github.event.inputs.llm_probe == 'true'
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          python3 sovereign/llm.py probe > sovereign/data/llm-probe.txt 2>&1
+          cat sovereign/data/llm-probe.txt
+
+      - name: Live proof (OpenAlex + Crossref + EuropePMC + NLI)
         if: github.event.inputs.proof_path != ''
         continue-on-error: true
         env:
           SOVEREIGN_OPENALEX_KEY: ${{ secrets.SOVEREIGN_OPENALEX_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           set +e
           P="${{ github.event.inputs.proof_path }}"
@@ -203,7 +271,6 @@ jobs:
             --json > sovereign/data/proof-live.json 2> sovereign/data/proof-live.txt
           python3 sovereign/proof.py "$P" --cache sovereign/data/proof-cache \
             > sovereign/data/proof-live.txt 2>&1
-          echo "--- report ---"
           cat sovereign/data/proof-live.txt
 
       - name: Free signals (no key, no quota)
@@ -219,23 +286,6 @@ jobs:
                      python3 sovereign/social.py scan --topic "$ARGS" --out sovereign/data/signals-social-$(date -u +%Y%m%d).json ;;
             *) echo "unknown signals_mode: $MODE"; exit 1 ;;
           esac
-          python3 - <<'PYEOF'
-          import glob, json
-          for f in sorted(glob.glob("sovereign/data/signals-*.json"))[-1:]:
-              d = json.load(open(f))
-              print(f)
-              if d["kind"] == "skips":
-                  for v in d["videos"]:
-                      print(f"  {v['video_id']}  hook_flagged={v.get('hook_flagged')}  "
-                            f"first_skippable={v.get('first_skippable_at_s')}s  "
-                            f"skippable={v.get('skippable_share')}")
-              elif d["kind"] == "suggest":
-                  print(f"  {d['unique_terms']} demand phrases")
-              elif d["kind"] == "social":
-                  print(f"  {len(d.get('rows', []))} social rows · {len(d.get('failures', []))} fetch failure(s)")
-              else:
-                  print(f"  {len(d['channels'])} channels")
-          PYEOF
 
       - name: Keep the pull on the branch that asked for it (never main)
         if: github.ref != 'refs/heads/main'
@@ -256,18 +306,18 @@ jobs:
           import glob, json, os
           files = sorted(glob.glob("sovereign/data/ingest-*.json"))
           if not files:
-              print("no data written")
+              print("no ingest file written")
               raise SystemExit(0)
           d = json.load(open(files[-1]))
           vids = d["videos"]
           out = [v for v in vids if (v.get("outlier") or 0) >= 3]
           print(f"{d['niche']} · {len(vids)} videos · {len(out)} outliers >=3x · fetched {d['fetched_at']}")
           for v in out[:10]:
-              print(f"  {v['outlier']:>6.1f}x  {v['views']:>10,}  {v['title'][:60]}")
+              print(f"  {v['outlier']:>6.1f}x  [{v.get('format','?')}]  {v['views']:>10,}  {v['title'][:60]}")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
               fh.write(f"## {d['niche']}\n\n")
               fh.write(f"{len(vids)} videos · {len(out)} outliers ≥3× · fetched `{d['fetched_at']}`\n\n")
-              fh.write("| outlier | views | channel | title |\n|---:|---:|---|---|\n")
+              fh.write("| outlier | format | views | channel | title |\n|---:|---|---:|---|---|\n")
               for v in out[:15]:
-                  fh.write(f"| {v['outlier']}× | {v['views']:,} | {v['channel_title']} | {v['title'][:70]} |\n")
+                  fh.write(f"| {v['outlier']}× | {v.get('format','?')} | {v['views']:,} | {v['channel_title']} | {v['title'][:70]} |\n")
           PY
