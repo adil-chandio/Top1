@@ -1,4 +1,250 @@
-capture 2026-12-12T22:12:10Z mode=subtitles langs=en,en-US,en-GB
+capture 2026-12-12T22:12:57Z mode=transcript langs=en,en-US,en-GB
 === TR55KdUzgj4
+  fail bridge                 bridge — empty (URLError)
+  fail proxy                  proxy — 20/20 tried, none returned captions
+  fail tactiq                 tactiq — HTTP 401
+  fail notegpt                notegpt — no captions in reply
+  fail kome                   kome.ai — HTTPError
+  fail y2t                    youtubetotranscript.com — HTTP 403
+  fail youtube-transcript-api YouTubeRequestFailed: 
+Could not retrieve a transcript for the video https://www.youtube.c
+  fail invidious              invidious — https://invidious.nerdvpn.de: URLError; https://invidious.tiekoetter.com: HTTP
+  fail piped                  piped — https://pipedapi.kavin.rocks: HTTPError; https://pipedapi.adminforge.de: HTTPError
+  fail youtubetranscript.com  youtubetranscript.com — empty
+{
+ "video": "TR55KdUzgj4",
+ "ok": false,
+ "attempts": [
+  {
+   "route": "bridge",
+   "ok": false,
+   "detail": "bridge \u2014 empty (URLError)",
+   "lines": 0
+  },
+  {
+   "route": "proxy",
+   "ok": false,
+   "detail": "proxy \u2014 20/20 tried, none returned captions",
+   "lines": 0
+  },
+  {
+   "route": "tactiq",
+   "ok": false,
+   "detail": "tactiq \u2014 HTTP 401",
+   "lines": 0
+  },
+  {
+   "route": "notegpt",
+   "ok": false,
+   "detail": "notegpt \u2014 no captions in reply",
+   "lines": 0
+  },
+  {
+   "route": "kome",
+   "ok": false,
+   "detail": "kome.ai \u2014 HTTPError",
+   "lines": 0
+  },
+  {
+   "route": "y2t",
+   "ok": false,
+   "detail": "youtubetotranscript.com \u2014 HTTP 403",
+   "lines": 0
+  },
+  {
+   "route": "youtube-transcript-api",
+   "ok": false,
+   "detail": "YouTubeRequestFailed: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=TR55KdUzgj4! This is most likely caused by:\n\nRequest to YouTube failed: 403 Client Error: Forbidden for url: https://www.youtube.com/youtubei/v1/player?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!",
+   "lines": 0
+  },
+  {
+   "route": "invidious",
+   "ok": false,
+   "detail": "invidious \u2014 https://invidious.nerdvpn.de: URLError; https://invidious.tiekoetter.com: HTTPError; https://inv.nadeko.net: HTTPError; https://yt.chocolatemoo53.com: HTTPError",
+   "lines": 0
+  },
+  {
+   "route": "piped",
+   "ok": false,
+   "detail": "piped \u2014 https://pipedapi.kavin.rocks: HTTPError; https://pipedapi.adminforge.de: HTTPError; https://api.piped.yt: URLError; https://pipedapi.reallyaweso.me: JSONDecodeError",
+   "lines": 0
+  },
+  {
+   "route": "youtubetranscript.com",
+   "ok": false,
+   "detail": "youtubetranscript.com \u2014 empty",
+   "lines": 0
+  }
+ ],
+ "checked_at": "2026-12-12T22:16:25Z"
+}
+transcript exit=1
+-- whisper fallback (local faster-whisper)
+audio: nothing downloaded for TR55KdUzgj4 — ERROR: cannot access local variable 'new_player_ytcfg' where it is not associated with a value
+whisper: skipped — no audio track either
 === zmCFksqUYzM
+  fail bridge                 bridge — empty (URLError)
+  fail proxy                  proxy — 20/20 tried, none returned captions
+  fail tactiq                 tactiq — HTTP 401
+  fail notegpt                notegpt — no captions in reply
+  fail kome                   kome.ai — HTTPError
+  fail y2t                    youtubetotranscript.com — HTTP 403
+  fail youtube-transcript-api YouTubeRequestFailed: 
+Could not retrieve a transcript for the video https://www.youtube.c
+  fail invidious              invidious — https://invidious.nerdvpn.de: URLError; https://invidious.tiekoetter.com: HTTP
+  fail piped                  piped — https://pipedapi.kavin.rocks: HTTPError; https://pipedapi.adminforge.de: HTTPError
+  fail youtubetranscript.com  youtubetranscript.com — empty
+{
+ "video": "zmCFksqUYzM",
+ "ok": false,
+ "attempts": [
+  {
+   "route": "bridge",
+   "ok": false,
+   "detail": "bridge \u2014 empty (URLError)",
+   "lines": 0
+  },
+  {
+   "route": "proxy",
+   "ok": false,
+   "detail": "proxy \u2014 20/20 tried, none returned captions",
+   "lines": 0
+  },
+  {
+   "route": "tactiq",
+   "ok": false,
+   "detail": "tactiq \u2014 HTTP 401",
+   "lines": 0
+  },
+  {
+   "route": "notegpt",
+   "ok": false,
+   "detail": "notegpt \u2014 no captions in reply",
+   "lines": 0
+  },
+  {
+   "route": "kome",
+   "ok": false,
+   "detail": "kome.ai \u2014 HTTPError",
+   "lines": 0
+  },
+  {
+   "route": "y2t",
+   "ok": false,
+   "detail": "youtubetotranscript.com \u2014 HTTP 403",
+   "lines": 0
+  },
+  {
+   "route": "youtube-transcript-api",
+   "ok": false,
+   "detail": "YouTubeRequestFailed: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=zmCFksqUYzM! This is most likely caused by:\n\nRequest to YouTube failed: 403 Client Error: Forbidden for url: https://www.youtube.com/youtubei/v1/player?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!",
+   "lines": 0
+  },
+  {
+   "route": "invidious",
+   "ok": false,
+   "detail": "invidious \u2014 https://invidious.nerdvpn.de: URLError; https://invidious.tiekoetter.com: HTTPError; https://inv.nadeko.net: HTTPError; https://yt.chocolatemoo53.com: HTTPError",
+   "lines": 0
+  },
+  {
+   "route": "piped",
+   "ok": false,
+   "detail": "piped \u2014 https://pipedapi.kavin.rocks: HTTPError; https://pipedapi.adminforge.de: HTTPError; https://api.piped.yt: URLError; https://pipedapi.reallyaweso.me: JSONDecodeError",
+   "lines": 0
+  },
+  {
+   "route": "youtubetranscript.com",
+   "ok": false,
+   "detail": "youtubetranscript.com \u2014 empty",
+   "lines": 0
+  }
+ ],
+ "checked_at": "2026-12-12T22:20:41Z"
+}
+transcript exit=1
+-- whisper fallback (local faster-whisper)
+audio: nothing downloaded for zmCFksqUYzM — ERROR: cannot access local variable 'new_player_ytcfg' where it is not associated with a value
+whisper: skipped — no audio track either
 === DAPJLlYVfRo
+  fail bridge                 bridge — empty (URLError)
+  fail proxy                  proxy — 20/20 tried, none returned captions
+  fail tactiq                 tactiq — HTTP 401
+  fail notegpt                notegpt — no captions in reply
+  fail kome                   kome.ai — HTTPError
+  fail y2t                    youtubetotranscript.com — HTTP 403
+  fail youtube-transcript-api YouTubeRequestFailed: 
+Could not retrieve a transcript for the video https://www.youtube.c
+  fail invidious              invidious — https://invidious.nerdvpn.de: URLError; https://invidious.tiekoetter.com: HTTP
+  fail piped                  piped — https://pipedapi.kavin.rocks: HTTPError; https://pipedapi.adminforge.de: HTTPError
+  fail youtubetranscript.com  youtubetranscript.com — empty
+{
+ "video": "DAPJLlYVfRo",
+ "ok": false,
+ "attempts": [
+  {
+   "route": "bridge",
+   "ok": false,
+   "detail": "bridge \u2014 empty (URLError)",
+   "lines": 0
+  },
+  {
+   "route": "proxy",
+   "ok": false,
+   "detail": "proxy \u2014 20/20 tried, none returned captions",
+   "lines": 0
+  },
+  {
+   "route": "tactiq",
+   "ok": false,
+   "detail": "tactiq \u2014 HTTP 401",
+   "lines": 0
+  },
+  {
+   "route": "notegpt",
+   "ok": false,
+   "detail": "notegpt \u2014 no captions in reply",
+   "lines": 0
+  },
+  {
+   "route": "kome",
+   "ok": false,
+   "detail": "kome.ai \u2014 HTTPError",
+   "lines": 0
+  },
+  {
+   "route": "y2t",
+   "ok": false,
+   "detail": "youtubetotranscript.com \u2014 HTTP 403",
+   "lines": 0
+  },
+  {
+   "route": "youtube-transcript-api",
+   "ok": false,
+   "detail": "YouTubeRequestFailed: \nCould not retrieve a transcript for the video https://www.youtube.com/watch?v=DAPJLlYVfRo! This is most likely caused by:\n\nRequest to YouTube failed: 403 Client Error: Forbidden for url: https://www.youtube.com/youtubei/v1/player?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8\n\nIf you are sure that the described cause is not responsible for this error and that a transcript should be retrievable, please create an issue at https://github.com/jdepoix/youtube-transcript-api/issues. Please add which version of youtube_transcript_api you are using and provide the information needed to replicate the error. Also make sure that there are no open issues which already describe your problem!",
+   "lines": 0
+  },
+  {
+   "route": "invidious",
+   "ok": false,
+   "detail": "invidious \u2014 https://invidious.nerdvpn.de: URLError; https://invidious.tiekoetter.com: HTTPError; https://inv.nadeko.net: HTTPError; https://yt.chocolatemoo53.com: HTTPError",
+   "lines": 0
+  },
+  {
+   "route": "piped",
+   "ok": false,
+   "detail": "piped \u2014 https://pipedapi.kavin.rocks: HTTPError; https://pipedapi.adminforge.de: HTTPError; https://api.piped.yt: URLError; https://pipedapi.reallyaweso.me: JSONDecodeError",
+   "lines": 0
+  },
+  {
+   "route": "youtubetranscript.com",
+   "ok": false,
+   "detail": "youtubetranscript.com \u2014 empty",
+   "lines": 0
+  }
+ ],
+ "checked_at": "2026-12-12T22:25:44Z"
+}
+transcript exit=1
+-- whisper fallback (local faster-whisper)
+audio: nothing downloaded for DAPJLlYVfRo — ERROR: cannot access local variable 'new_player_ytcfg' where it is not associated with a value
+whisper: skipped — no audio track either
