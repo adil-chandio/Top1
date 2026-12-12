@@ -1,18 +1,18 @@
 PROOF LIVE · 8 claims · supported=5 · hard_fail=0 · unresolved=3
 
 [supported] c1 (nli_supported · ev=openalex_abstract)  Panagrolaimus kolymaensis nematodes were recovered from frozen burrow 
-   NLI=SUPPORT: The evidence confirms that Panagrolaimus individuals were dated to approximately 46,000 years old from the late Pleistocene permafrost.
+   NLI=SUPPORT: The evidence confirms that Panagrolaimus nematodes were reanimated from Siberian permafrost and dated to approximately 46,000 years ago from the late Pleistocene.
 [supported] c2 (nli_supported · ev=openalex_abstract)  A soil nematode species from late Pleistocene Siberian permafrost rema
-   NLI=SUPPORT: The evidence explicitly confirms that the nematodes are from the late Pleistocene (~46,000 years) and were reanimated from cryptobiosis.
+   NLI=SUPPORT: The evidence explicitly states that Panagrolaimus individuals remained in cryptobiosis for approximately 46,000 years since the late Pleistocene and were reanimated from the permafrost.
 [supported] c3 (nli_supported · ev=openalex_abstract)  Genome and phylogenetic analyses showed that the revived nematode is a
    NLI=SUPPORT: The evidence confirms that genome and phylogenetic analyses identified the revived nematode as a new species named Panagrolaimus kolymaensis.
 [weak] c4 (nli_not_mentioned · ev=openalex_abstract)  Preconditioning at 98% relative humidity causes both C. elegans dauer 
-   NLI=NOT_MENTION: The evidence excerpt does not mention preconditioning at 98% relative humidity, specific upregulation of trehalose biosynthesis up to 20-fold, or the specific encoding of tps-2 and gob-1 orthologs.
+   NLI=NOT_MENTION: The evidence excerpt does not mention preconditioning at 98% relative humidity, a 20-fold upregulation of trehalose biosynthesis, or specific orthologs like tps-2 and gob-1.
 [weak] c5 (nli_not_mentioned · ev=openalex_abstract)  Direct freezing at -80 degrees C without cryoprotectants or preconditi
-   NLI=NOT_MENTION: The evidence excerpt does not mention the specific details regarding direct freezing at -80 degrees C without cryoprotectants or the effects of preconditioning and desiccation on C. elegans dauer larvae survival.
+   NLI=NOT_MENTION: The evidence excerpt does not mention the specific effects of direct freezing at -80 degrees C without cryoprotectants or preconditioning on C. elegans dauer larvae.
 [supported] c6 (nli_supported · ev=openalex_abstract)  In 2018, viable soil nematodes identified as Panagrolaimus aff. detrit
-   NLI=SUPPORT: The evidence excerpt explicitly confirms the isolation of the specified nematode species from Late Pleistocene permafrost deposits of the Kolyma River Lowland aged 30,000 to 40,000 years.
+   NLI=SUPPORT: The evidence excerpt explicitly confirms the isolation of the specified viable nematode species from Late Pleistocene permafrost deposits in the Kolyma River Lowland aged 30,000 to 40,000 years.
 [supported] c7 (nli_supported · ev=europepmc_abstract)  In 2021, an obligate parthenogenetic bdelloid rotifer of the genus Adi
-   NLI=SUPPORT: The evidence excerpt explicitly supports all the specific details provided in the claim regarding the organism, genus, age, and location of the permafrost sample.
+   NLI=SUPPORT: The evidence explicitly confirms that an obligate parthenogenetic bdelloid rotifer from the genus Adineta (confirmed via molecular markers) was recovered from Siberian permafrost radiocarbon-dated to approximately 24,000 years BP.
 [weak] c8 (nli_not_mentioned · ev=openalex_abstract)  While desiccated C. elegans dauer larvae kept at room temperature die 
-   NLI=NOT_MENTION: The evidence excerpt does not mention specific survival timelines, temperatures like -80 degrees C, or progeny counts for desiccated C. elegans dauer larvae.
+   NLI=NOT_MENTION: The evidence excerpt mentions that C. elegans dauer larvae can remain viable for longer periods, but does not provide specific details about dying after 10 days at room temperature or maintaining viability at -80 degrees C for 480 days.

@@ -25,14 +25,14 @@
    "evidence_source": "openalex_abstract",
    "nli": {
     "verdict": "SUPPORT",
-    "quote": "precise radiocarbon dating indicating that the Panagrolaimus individuals have remained in cryptobiosis since the late Pleistocene (~46,000 years).",
-    "reason": "The evidence confirms that Panagrolaimus individuals were dated to approximately 46,000 years old from the late Pleistocene permafrost."
+    "quote": "precise radiocarbon dating indicating that the Panagrolaimus individuals have remained in cryptobiosis since the late Pleistocene (~46,000 years)",
+    "reason": "The evidence confirms that Panagrolaimus nematodes were reanimated from Siberian permafrost and dated to approximately 46,000 years ago from the late Pleistocene."
    },
-   "checked_at": "2026-12-12T20:56:31Z",
+   "checked_at": "2026-12-12T20:59:32Z",
    "source": "openalex",
    "notes": [
-    "NLI supported (openalex_abstract): The evidence confirms that Panagrolaimus individuals were dated to approximately 46,000 years old from the late Pleistocene permafrost.",
-    "checked 2026-12-12T20:56:31Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI supported (openalex_abstract): The evidence confirms that Panagrolaimus nematodes were reanimated from Siberian permafrost and dated to approximately 46,000 years ago from the late Pleistocene.",
+    "checked 2026-12-12T20:59:32Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
@@ -54,13 +54,13 @@
    "nli": {
     "verdict": "SUPPORT",
     "quote": "precise radiocarbon dating indicating that the Panagrolaimus individuals have remained in cryptobiosis since the late Pleistocene (~46,000 years).",
-    "reason": "The evidence explicitly confirms that the nematodes are from the late Pleistocene (~46,000 years) and were reanimated from cryptobiosis."
+    "reason": "The evidence explicitly states that Panagrolaimus individuals remained in cryptobiosis for approximately 46,000 years since the late Pleistocene and were reanimated from the permafrost."
    },
-   "checked_at": "2026-12-12T20:56:32Z",
+   "checked_at": "2026-12-12T20:59:34Z",
    "source": "openalex",
    "notes": [
-    "NLI supported (openalex_abstract): The evidence explicitly confirms that the nematodes are from the late Pleistocene (~46,000 years) and were reanimated from cryptobiosis.",
-    "checked 2026-12-12T20:56:32Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI supported (openalex_abstract): The evidence explicitly states that Panagrolaimus individuals remained in cryptobiosis for approximately 46,000 years since the late Pleistocene and were reanimated from the permafrost.",
+    "checked 2026-12-12T20:59:34Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
@@ -84,11 +84,11 @@
     "quote": "Phylogenetic inference based on our genome assembly and a detailed morphological analysis demonstrate that they belong to an undescribed species, which we named Panagrolaimus kolymaensis.",
     "reason": "The evidence confirms that genome and phylogenetic analyses identified the revived nematode as a new species named Panagrolaimus kolymaensis."
    },
-   "checked_at": "2026-12-12T20:56:33Z",
+   "checked_at": "2026-12-12T20:59:34Z",
    "source": "openalex",
    "notes": [
     "NLI supported (openalex_abstract): The evidence confirms that genome and phylogenetic analyses identified the revived nematode as a new species named Panagrolaimus kolymaensis.",
-    "checked 2026-12-12T20:56:33Z \u2014 retraction status is a snapshot, not a guarantee"
+    "checked 2026-12-12T20:59:34Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
@@ -110,13 +110,13 @@
    "nli": {
     "verdict": "NOT_MENTION",
     "quote": "",
-    "reason": "The evidence excerpt does not mention preconditioning at 98% relative humidity, specific upregulation of trehalose biosynthesis up to 20-fold, or the specific encoding of tps-2 and gob-1 orthologs."
+    "reason": "The evidence excerpt does not mention preconditioning at 98% relative humidity, a 20-fold upregulation of trehalose biosynthesis, or specific orthologs like tps-2 and gob-1."
    },
-   "checked_at": "2026-12-12T20:56:34Z",
+   "checked_at": "2026-12-12T20:59:35Z",
    "source": "openalex",
    "notes": [
-    "NLI unmentioned in openalex_abstract: The evidence excerpt does not mention preconditioning at 98% relative humidity, specific upregulation of trehalose biosynthesis up to 20-fold, or the specific encoding of tps-2 and gob-1 orthologs.",
-    "checked 2026-12-12T20:56:34Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI unmentioned in openalex_abstract: The evidence excerpt does not mention preconditioning at 98% relative humidity, a 20-fold upregulation of trehalose biosynthesis, or specific orthologs like tps-2 and gob-1.",
+    "checked 2026-12-12T20:59:35Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
@@ -138,13 +138,13 @@
    "nli": {
     "verdict": "NOT_MENTION",
     "quote": "",
-    "reason": "The evidence excerpt does not mention the specific details regarding direct freezing at -80 degrees C without cryoprotectants or the effects of preconditioning and desiccation on C. elegans dauer larvae survival."
+    "reason": "The evidence excerpt does not mention the specific effects of direct freezing at -80 degrees C without cryoprotectants or preconditioning on C. elegans dauer larvae."
    },
-   "checked_at": "2026-12-12T20:56:47Z",
+   "checked_at": "2026-12-12T20:59:48Z",
    "source": "openalex",
    "notes": [
-    "NLI unmentioned in openalex_abstract: The evidence excerpt does not mention the specific details regarding direct freezing at -80 degrees C without cryoprotectants or the effects of preconditioning and desiccation on C. elegans dauer larvae survival.",
-    "checked 2026-12-12T20:56:47Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI unmentioned in openalex_abstract: The evidence excerpt does not mention the specific effects of direct freezing at -80 degrees C without cryoprotectants or preconditioning on C. elegans dauer larvae.",
+    "checked 2026-12-12T20:59:48Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
@@ -166,13 +166,13 @@
    "nli": {
     "verdict": "SUPPORT",
     "quote": "The viable soil nematodes Panagrolaimus aff. detritophagus (Rhabditida) and Plectus aff. parvus (Plectida) were isolated from the samples of Pleistocene permafrost deposits of the Kolyma River Lowland",
-    "reason": "The evidence excerpt explicitly confirms the isolation of the specified nematode species from Late Pleistocene permafrost deposits of the Kolyma River Lowland aged 30,000 to 40,000 years."
+    "reason": "The evidence excerpt explicitly confirms the isolation of the specified viable nematode species from Late Pleistocene permafrost deposits in the Kolyma River Lowland aged 30,000 to 40,000 years."
    },
-   "checked_at": "2026-12-12T20:56:48Z",
+   "checked_at": "2026-12-12T20:59:49Z",
    "source": "openalex",
    "notes": [
-    "NLI supported (openalex_abstract): The evidence excerpt explicitly confirms the isolation of the specified nematode species from Late Pleistocene permafrost deposits of the Kolyma River Lowland aged 30,000 to 40,000 years.",
-    "checked 2026-12-12T20:56:48Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI supported (openalex_abstract): The evidence excerpt explicitly confirms the isolation of the specified viable nematode species from Late Pleistocene permafrost deposits in the Kolyma River Lowland aged 30,000 to 40,000 years.",
+    "checked 2026-12-12T20:59:49Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
@@ -194,13 +194,13 @@
    "nli": {
     "verdict": "SUPPORT",
     "quote": "Here, we report the survival of an obligate parthenogenetic bdelloid rotifer, recovered from northeastern Siberian permafrost radiocarbon-dated to \u223c24,000 years BP.",
-    "reason": "The evidence excerpt explicitly supports all the specific details provided in the claim regarding the organism, genus, age, and location of the permafrost sample."
+    "reason": "The evidence explicitly confirms that an obligate parthenogenetic bdelloid rotifer from the genus Adineta (confirmed via molecular markers) was recovered from Siberian permafrost radiocarbon-dated to approximately 24,000 years BP."
    },
-   "checked_at": "2026-12-12T20:56:50Z",
+   "checked_at": "2026-12-12T20:59:50Z",
    "source": "openalex",
    "notes": [
-    "NLI supported (europepmc_abstract): The evidence excerpt explicitly supports all the specific details provided in the claim regarding the organism, genus, age, and location of the permafrost sample.",
-    "checked 2026-12-12T20:56:50Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI supported (europepmc_abstract): The evidence explicitly confirms that an obligate parthenogenetic bdelloid rotifer from the genus Adineta (confirmed via molecular markers) was recovered from Siberian permafrost radiocarbon-dated to approximately 24,000 years BP.",
+    "checked 2026-12-12T20:59:50Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
@@ -222,13 +222,13 @@
    "nli": {
     "verdict": "NOT_MENTION",
     "quote": "",
-    "reason": "The evidence excerpt does not mention specific survival timelines, temperatures like -80 degrees C, or progeny counts for desiccated C. elegans dauer larvae."
+    "reason": "The evidence excerpt mentions that C. elegans dauer larvae can remain viable for longer periods, but does not provide specific details about dying after 10 days at room temperature or maintaining viability at -80 degrees C for 480 days."
    },
-   "checked_at": "2026-12-12T20:57:01Z",
+   "checked_at": "2026-12-12T21:00:00Z",
    "source": "openalex",
    "notes": [
-    "NLI unmentioned in openalex_abstract: The evidence excerpt does not mention specific survival timelines, temperatures like -80 degrees C, or progeny counts for desiccated C. elegans dauer larvae.",
-    "checked 2026-12-12T20:57:01Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI unmentioned in openalex_abstract: The evidence excerpt mentions that C. elegans dauer larvae can remain viable for longer periods, but does not provide specific details about dying after 10 days at room temperature or maintaining viability at -80 degrees C for 480 days.",
+    "checked 2026-12-12T21:00:00Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   }
  ]
