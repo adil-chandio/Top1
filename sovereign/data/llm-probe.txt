@@ -1,12 +1,11 @@
 provider gemini  (https://generativelanguage.googleapis.com/v1beta/openai)
-  gemini-3.8-flash                   REFUSED  null content in reply
-  gemini-4-hydrogen                  REFUSED  null content in reply
   gemini-3.5-flash-lite              OK       ready
-  gemini-3.6-flash                   REFUSED  null content in reply
-  gemini-2.5-flash-lite              REFUSED  HTTP 404: [{   "error": {     "code": 404,     "message": "This model models/gemini-2.5-flash-lite i
+  gemini-3.8-flash                   OK       ready
+  gemini-3.6-flash                   OK       ready
+  gemini-4-hydrogen                  OK       ready
 provider groq  (https://api.groq.com/openai/v1)
-  openai/gpt-oss-120b                REFUSED  
   qwen/qwen3.8-27b                   OK       ready
-  openai/gpt-oss-20b                 REFUSED  
+  openai/gpt-oss-120b                OK       ready
+  openai/gpt-oss-20b                 OK       ready
 
-usable (2): gemini/gemini-3.5-flash-lite, groq/qwen/qwen3.8-27b
+usable (7): gemini/gemini-3.5-flash-lite, gemini/gemini-3.8-flash, gemini/gemini-3.6-flash, gemini/gemini-4-hydrogen, groq/qwen/qwen3.8-27b, groq/openai/gpt-oss-120b, groq/openai/gpt-oss-20b

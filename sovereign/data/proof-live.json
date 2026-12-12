@@ -24,11 +24,12 @@
    },
    "evidence_source": "europepmc_abstract",
    "nli": null,
-   "checked_at": "2026-12-12T19:34:04Z",
+   "checked_at": "2026-12-12T19:36:27Z",
    "source": "openalex",
    "notes": [
-    "checked 2026-12-12T19:34:04Z \u2014 retraction status is a snapshot, not a guarantee"
-   ]
+    "checked 2026-12-12T19:36:27Z \u2014 retraction status is a snapshot, not a guarantee"
+   ],
+   "nli_error": "name '_GOOD_MODEL' is not defined"
   },
   {
    "id": "c2",
@@ -47,11 +48,12 @@
    },
    "evidence_source": "europepmc_abstract",
    "nli": null,
-   "checked_at": "2026-12-12T19:34:06Z",
+   "checked_at": "2026-12-12T19:36:39Z",
    "source": "openalex",
    "notes": [
-    "checked 2026-12-12T19:34:06Z \u2014 retraction status is a snapshot, not a guarantee"
-   ]
+    "checked 2026-12-12T19:36:39Z \u2014 retraction status is a snapshot, not a guarantee"
+   ],
+   "nli_error": "name '_GOOD_MODEL' is not defined"
   },
   {
    "id": "c3",
@@ -70,11 +72,12 @@
    },
    "evidence_source": "europepmc_abstract",
    "nli": null,
-   "checked_at": "2026-12-12T19:34:06Z",
+   "checked_at": "2026-12-12T19:36:39Z",
    "source": "openalex",
    "notes": [
-    "checked 2026-12-12T19:34:06Z \u2014 retraction status is a snapshot, not a guarantee"
-   ]
+    "checked 2026-12-12T19:36:39Z \u2014 retraction status is a snapshot, not a guarantee"
+   ],
+   "nli_error": "name '_GOOD_MODEL' is not defined"
   },
   {
    "id": "c4",
@@ -93,11 +96,12 @@
    },
    "evidence_source": "europepmc_abstract",
    "nli": null,
-   "checked_at": "2026-12-12T19:34:06Z",
+   "checked_at": "2026-12-12T19:36:39Z",
    "source": "openalex",
    "notes": [
-    "checked 2026-12-12T19:34:06Z \u2014 retraction status is a snapshot, not a guarantee"
-   ]
+    "checked 2026-12-12T19:36:39Z \u2014 retraction status is a snapshot, not a guarantee"
+   ],
+   "nli_error": "name '_GOOD_MODEL' is not defined"
   },
   {
    "id": "c5",
@@ -116,11 +120,12 @@
    },
    "evidence_source": "europepmc_abstract",
    "nli": null,
-   "checked_at": "2026-12-12T19:34:06Z",
+   "checked_at": "2026-12-12T19:36:39Z",
    "source": "openalex",
    "notes": [
-    "checked 2026-12-12T19:34:06Z \u2014 retraction status is a snapshot, not a guarantee"
-   ]
+    "checked 2026-12-12T19:36:39Z \u2014 retraction status is a snapshot, not a guarantee"
+   ],
+   "nli_error": "name '_GOOD_MODEL' is not defined"
   }
  ]
 }
