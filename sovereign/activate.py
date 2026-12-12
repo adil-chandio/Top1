@@ -138,9 +138,38 @@ def local_report(niche, question, format_):
     return findings
 
 
+AGENT_PROMPT = """\
+Activate Monarch Research Agent (SOVEREIGN-5 + Live Proof + Google Drive Handoff Mode).
+
+Before doing anything else, read:
+1. MONARCH-RESEARCH-AGENT.md
+2. sovereign/skills/monarch-research-agent.md
+3. sovereign/skills/live-proof-ledger.md
+4. sovereign/skills/script-longform-7min.md
+
+Operating Contract (Non-Negotiable):
+- Zero invented numbers: every view count, outlier ratio, curiosity score, thumbnail metric, and scientific fact must be measured/fetched by code or live APIs, never guessed.
+- Boundary & honesty laws: keep all research code/data strictly isolated inside sovereign/ (tests/test_isolation.py must pass) and output only sovereign/out/<date>-<slug>.brief.json (+ Google Doc upload if Drive is on).
+- Sandbox-aware execution: run `python3 sovereign/mission.py doctor` first. When local sandbox lacks YOUTUBE_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, or outbound academic APIs, dispatch `.github/workflows/sovereign-radar.yml` on the CURRENT branch, watch it finish, and pull the live commit. Never run `capture_mode=all` blindly on uncaptioned long-form videos (CPU Whisper stalls).
+- Follow S1 -> S5 with hard gates:
+  * S1: 60/30/10 split (12+6+2), ingest --rebaseline + format_bucket, signals.py, social.py scan, recon_score.py (A >= 0.62 LAUNCH).
+  * S2: >=365d & >=10x evergreen winners, capture competitor transcripts ("lines" key), teardown.py hooks/twists/pacing.
+  * S3: cohort thumbs (c_168 >= 32), curiosity.py (OPTIMAL 0.03-0.25), novelty.py (DISTINCT), 2 distinct A/B thumbnails, thumbab.py + clickmodel.py -- let owner pick.
+  * S4: format-aware teardown.py (short 25-35s | long 120-1200s default 420s/7-min, 0 superlatives, breath <=14w, twist 40-80%, 0 fixes, 100% claim binding) + atomic claims.json verified live via sovereign-radar.yml (proof_path) until supported=N/N, hard_fail=0, unresolved=0.
+  * S5: approve S4 & S5, sync-memory, pass test_gates/test_proof_regression/test_isolation/unittest, watch push CI green, present plan.md, and upload a clean readable Google Doc script (pure VO + timestamp/claim table + DOIs) to the Drive channel folder.
+- Communication style: Update the user progressively between stages and explain every technical or scientific point in simple, plain Urdu / Roman-Urdu (unless English is explicitly requested).
+
+Now ask: Which niche/topic, channel, and length (short 30s or long 7-min documentary) should we launch?
+"""
+
+
+def agent_prompt_text():
+    return AGENT_PROMPT
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="activate SOVEREIGN for one mission")
-    ap.add_argument("--niche", required=True)
+    ap.add_argument("--niche", default="")
     ap.add_argument("--keywords", default="")
     ap.add_argument("--question", default="", help="the question the film must answer")
     ap.add_argument("--format", default="short", choices=["short", "long"])
@@ -148,7 +177,13 @@ def main(argv=None):
                     help="pull cross-platform radar (Bluesky, HN, Wikipedia, OpenAlex) before writing brief")
     ap.add_argument("--dispatch", action="store_true",
                     help="also launch the CI job that can reach YouTube API")
+    ap.add_argument("--agent-prompt", action="store_true",
+                    help="print the Monarch Research Agent activation prompt for new chats and exit")
     args = ap.parse_args(argv)
+
+    if args.agent_prompt:
+        print(agent_prompt_text())
+        return 0
 
     if not args.niche.strip():
         print("error: --niche is required", file=sys.stderr)

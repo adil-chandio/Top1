@@ -3,6 +3,9 @@
 Instruction/tool packages for AI coding agents (SKILL.md bundles). Not website features.
 Source: github.com/alchaincyf (huashu-skill ecosystem). Catalog: `catalog.json`. Details: `UPSTREAM.md`.
 
+## custom (Top1)
+- **monarch-research-agent** - End-to-end YouTube market scan (`60/30/10`), evergreen transcript forensics, `168x94` A/B packaging, `30s` Short / `7-min` (`420s`) documentary script engineering, `100%` live peer-reviewed NLI verification, and Drive brief delivery (`MONARCH-RESEARCH-AGENT.md` + `sovereign/skills/`)
+
 ## bundled (22)
 - **huashu-slides** - 从一句话到成品 PPTX：内容结构化→设计选型→AI 插画→组装，18 种设计风格
 - **huashu-data-pro** - Excel 原始数据到专业分析报告：5 种报告风格库，交互式 HTML + PDF

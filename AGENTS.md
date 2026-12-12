@@ -1,4 +1,12 @@
-# Top1 Repository — Autonomous 3D Cinema Studio (`V14.0 SINGULARITY — 5-TITAN ALGORITHMIC CINEMA + SURGICAL CROSS-SECTIONS + BLUEPRINT SCAN WAVES + 3D TRAJECTORY RIBBONS + WORLD-SPACE IK/GARMENTS + RGBA16F HDR/GTAO/SSS + 8 GPU TRANSITIONS + VISCERAL ASMR FOLEY`)
+# Top1 Repository — Autonomous Research & 3D Cinema Studio
+
+> **TWO CLEAN DOMAINS (Separated by `sovereign/tests/test_isolation.py`):**
+> - **1. `Monarch Research Agent` (Research, Outlier Radar, Packaging, Long/Short Script & Live Paper Verification):** Whenever the user says **"Activate Monarch Research Agent"** (or asks for YouTube research, topic/outlier scan, packaging/thumbnails, script writing, or scientific proof), read **[`MONARCH-RESEARCH-AGENT.md`](MONARCH-RESEARCH-AGENT.md)** and **[`sovereign/skills/monarch-research-agent.md`](sovereign/skills/monarch-research-agent.md)** first (`sovereign/` outputs only `sovereign/out/*.brief.json` + optional Google Doc script handoffs).
+> - **2. Production 3D Cinema Studio (`V15.0 PRESTIGE CINEMA`):** Read the rules below before touching any video/3D scene under `tools/` or `projects/`.
+
+---
+
+# 3D Cinema Studio Rules (`V15.0 PRESTIGE CINEMA — 5-TITAN AUTONOMOUS CREATIVE BRAIN + 0% TEMPLATE REUSE + 65-JOINT HIGH-POLY SKINNED ACTORS + DRACO PBR GLB PIPELINE + LINEAR RGBA16F HDR/GTAO + SURGICAL/BLUEPRINT/VORONOI VFX + BINAURAL ASMR + FULL-RES 1080x1920 FORENSIC QA`)
 
 > **MANDATORY REPOSITORY CONSTITUTION FOR ALL CODING AGENTS:** Read and obey every rule in this file BEFORE exploring, planning, or writing code for any 3D video, animation, Short, or documentary task in `Top1`.
 

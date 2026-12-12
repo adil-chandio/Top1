@@ -149,6 +149,23 @@ class TestActivatePhase4(unittest.TestCase):
         self.assertIn(rep["novelty"]["verdict"], ("DISTINCT", "CLOSE", "CLONE"))
         self.assertGreater(rep["videos_in_data"], 10)
 
+    def test_monarch_research_agent_prompt_and_skills_exist(self):
+        skills_dir = os.path.join(SOV_DIR, "skills")
+        for fname in (
+            "README.md",
+            "monarch-research-agent.md",
+            "script-longform-7min.md",
+            "live-proof-ledger.md",
+            "demand-scan.md",
+            "overnight-forensics.md",
+            "memory-journal.md",
+        ):
+            self.assertTrue(os.path.exists(os.path.join(skills_dir, fname)), fname)
+        prompt = activate.agent_prompt_text()
+        self.assertIn("Monarch Research Agent", prompt)
+        self.assertIn("sovereign-radar.yml", prompt)
+        self.assertIn("supported=N/N", prompt)
+
 
 if __name__ == "__main__":
     unittest.main()
