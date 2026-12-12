@@ -1,29 +1,24 @@
 #!/usr/bin/env python3
 """
 proof.py — every claim in a script gets a paper, a date, a retraction check,
-and (when an abstract is available + LLM configured) NLI entailment verification.
+and multi-stage evidence verification (Abstract -> Full-Text OA XML -> NLI).
 
     python3 sovereign/proof.py claims.json                     # live
     python3 sovereign/proof.py claims.json --offline           # cache only, never guesses
     python3 sovereign/proof.py claims.json --json
-    python3 sovereign/proof.py claims.json --retraction-dump rw.csv
-    python3 sovereign/proof.py --template > claims.json
+    python3 sovereign/proof.py claims.json --sync-rw           # sync Crossref Retraction Watch CSV
+    python3 sovereign/proof.py claims.json --nli-backend local # optional local HHEM/DeBERTa NLI
 
-Data sources (waterfall):
-  1. Local Retraction Watch dump (CSV/JSON) if provided via --retraction-dump
-  2. OpenAlex (SOVEREIGN_OPENALEX_KEY or OPENALEX_API_KEY via ?api_key= + Bearer)
+Evidence Waterfall (Phase 2):
+  1. Local Retraction Watch dump (--retraction-dump or --sync-rw 7-day cache)
+  2. OpenAlex (SOVEREIGN_OPENALEX_KEY / OPENALEX_API_KEY via ?api_key= + Bearer)
   3. Crossref (DOI metadata, update-to retraction relations, JATS abstract)
-  4. Europe PMC REST API (abstractText by DOI)
-  5. Semantic Scholar Graph API (abstract / TLDR by DOI)
-  6. LLM NLI entailment check against retrieved abstract (SUPPORT / CONTRADICT / NOT_MENTION)
-
-Verdicts, in order of severity:
-    retracted     the paper has been withdrawn. Hard fail.
-    contradicted  a DOI resolves to an unrelated paper, OR abstract contradicts claim.
-    supported     resolved work matches citation (and NLI confirms if abstract available).
-    weak          year off by >2, partial title match, OR abstract does not mention claim.
-    not_found     nothing matched. Reword as hypothesis or cut.
-    unknown       network failed and no cache entry exists. Never invents.
+  4. Europe PMC REST API (abstractText + pmcid/pmid)
+  5. PubMed NCBI E-utilities efetch (abstract XML by PMID)
+  6. Semantic Scholar Graph API (abstract / TLDR by DOI)
+  7. Deep-dive escalation if abstract gives NOT_MENTION:
+     Unpaywall OA lookup + Europe PMC fullTextXML / NCBI PMC efetch ->
+     top claim-matching passages -> NLI re-verification!
 
 Exit: 0 all clear · 1 hard fail or unresolved claim · 2 bad input.
 """
@@ -36,6 +31,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -44,35 +40,37 @@ from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_CACHE = os.path.join(HERE, "data", "proof-cache")
-UA = "SOVEREIGN-proof/4.0 (research; mailto:sovereign@example.invalid)"
-TIMEOUT = 10
+UA = "SOVEREIGN-proof/4.2 (research; mailto:sovereign@example.invalid)"
+TIMEOUT = 12
 
 HARD_FAIL = {"retracted", "contradicted"}
 RESOLVE = {"not_found", "unknown", "weak"}
 JATS_TAG = re.compile(r"<[^>]+>")
+STOP_TOKENS = set("the a an in on at to for from by with and or but is are was were be been her his its she he they this that".split())
 _MEM_CACHE = {}
+_LOCAL_NLI_MODEL = None
 
 
-def _cache_path(cache_dir, key):
+def _cache_path(cache_dir, key, ext="json"):
     safe = re.sub(r"[^A-Za-z0-9._-]+", "_", key)[:120]
-    return os.path.join(cache_dir, safe + ".json")
+    return os.path.join(cache_dir, f"{safe}.{ext}")
 
 
-def fetch(url, cache_dir, key, offline=False, headers=None, retries=2):
-    """Return (payload, meta). Never writes secret headers/params into cache keys."""
-    mem_key = (cache_dir, key, offline)
+def _fetch_raw(url, cache_dir, key, offline=False, headers=None, retries=2, as_json=True, ext="json"):
+    mem_key = (cache_dir, key, offline, ext)
     if mem_key in _MEM_CACHE:
         return _MEM_CACHE[mem_key]
-    path = _cache_path(cache_dir, key)
+    path = _cache_path(cache_dir, key, ext=ext)
     if offline:
         if os.path.exists(path):
-            with open(path, encoding="utf-8") as fh:
-                res = (json.load(fh), {"from": "cache", "offline": True})
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                payload = json.load(fh) if as_json else fh.read()
+                res = (payload, {"from": "cache", "offline": True})
                 _MEM_CACHE[mem_key] = res
                 return res
         return None, {"from": "none", "offline": True}
 
-    req_headers = {"User-Agent": UA, "Accept": "application/json"}
+    req_headers = {"User-Agent": UA, "Accept": "application/json" if as_json else "application/xml, text/plain"}
     if headers:
         req_headers.update(headers)
     req = urllib.request.Request(url, headers=req_headers)
@@ -80,10 +78,14 @@ def fetch(url, cache_dir, key, offline=False, headers=None, retries=2):
     for attempt in range(max(retries, 1)):
         try:
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-                payload = json.load(r)
+                raw_txt = r.read().decode("utf-8", "replace")
+            payload = json.loads(raw_txt) if as_json else raw_txt
             os.makedirs(cache_dir, exist_ok=True)
             with open(path, "w", encoding="utf-8") as fh:
-                json.dump(payload, fh)
+                if as_json:
+                    json.dump(payload, fh)
+                else:
+                    fh.write(raw_txt)
             res = (payload, {"from": "live", "offline": False})
             _MEM_CACHE[mem_key] = res
             return res
@@ -105,13 +107,18 @@ def fetch(url, cache_dir, key, offline=False, headers=None, retries=2):
                 time.sleep(1)
 
     if os.path.exists(path):
-        with open(path, encoding="utf-8") as fh:
-            res = (json.load(fh), {"from": "cache", "offline": False, "error": last})
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            payload = json.load(fh) if as_json else fh.read()
+            res = (payload, {"from": "cache", "offline": False, "error": last})
             _MEM_CACHE[mem_key] = res
             return res
     res = (None, {"from": "none", "offline": False, "error": last})
     _MEM_CACHE[mem_key] = res
     return res
+
+
+def fetch(url, cache_dir, key, offline=False, headers=None, retries=2):
+    return _fetch_raw(url, cache_dir, key, offline=offline, headers=headers, retries=retries, as_json=True, ext="json")
 
 
 def norm_title(s):
@@ -135,7 +142,6 @@ def norm_doi(doi):
 
 
 def reconstruct_openalex_abstract(inv_idx):
-    """Rebuild plain text from OpenAlex abstract_inverted_index dict."""
     if not isinstance(inv_idx, dict) or not inv_idx:
         return ""
     max_pos = -1
@@ -163,6 +169,48 @@ def clean_abstract(text):
     return " ".join(txt.split())
 
 
+def extract_relevant_passages(claim_text, full_text, max_chars=3600):
+    """Select sentences/paragraphs in full text that carry claim entities."""
+    if not full_text:
+        return ""
+    if len(full_text) <= max_chars:
+        return full_text
+
+    claim_toks = {
+        w for w in re.findall(r"[a-z0-9]{3,}", (claim_text or "").lower())
+        if w not in STOP_TOKENS
+    }
+    chunks = re.split(r"(?<=[.!?])\s+|\n{2,}", full_text)
+    scored = []
+    for i, ch in enumerate(chunks):
+        s = ch.strip()
+        if len(s) < 20:
+            continue
+        toks = set(re.findall(r"[a-z0-9]{3,}", s.lower()))
+        overlap = len(claim_toks & toks)
+        # Keep adjacent sentence context when overlap > 0
+        scored.append((overlap, i, s))
+
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    picked_idx = set()
+    budget = 0
+    for ov, i, s in scored:
+        if ov == 0 and picked_idx:
+            break
+        for j in (i - 1, i, i + 1):
+            if 0 <= j < len(chunks) and j not in picked_idx:
+                cand = chunks[j].strip()
+                if cand and budget + len(cand) + 1 <= max_chars:
+                    picked_idx.add(j)
+                    budget += len(cand) + 1
+        if budget >= max_chars:
+            break
+
+    if not picked_idx:
+        return full_text[:max_chars]
+    return " ".join(chunks[j].strip() for j in sorted(picked_idx) if chunks[j].strip())
+
+
 def load_retraction_dump(path):
     """Local Retraction Watch dump -> {normalized original-paper DOI: detail}."""
     out = {}
@@ -177,8 +225,11 @@ def load_retraction_dump(path):
             elif isinstance(d, dict):
                 nd = norm_doi(d.get("doi") or d.get("original_paper_doi"))
                 if nd:
-                    out[nd] = {"source": "retraction-watch-dump",
-                               "date": d.get("date"), "reason": d.get("reason")}
+                    out[nd] = {
+                        "source": "retraction-watch-dump",
+                        "date": d.get("date"),
+                        "reason": d.get("reason"),
+                    }
         return out
     if not raw.strip():
         return out
@@ -205,6 +256,30 @@ def load_retraction_dump(path):
                 "reason": (row.get(reason_col) if reason_col else None),
             }
     return out
+
+
+def sync_retraction_watch(_cache_dir=None, max_age_days=7):
+    """Download/refresh Crossref-hosted Retraction Watch CSV (cached outside repo)."""
+    tmp_dir = os.environ.get("RUNNER_TEMP") or tempfile.gettempdir()
+    os.makedirs(tmp_dir, exist_ok=True)
+    csv_path = os.path.join(tmp_dir, "sovereign_retraction_watch_live.csv")
+    if os.path.exists(csv_path):
+        age_s = time.time() - os.path.getmtime(csv_path)
+        if age_s < max_age_days * 86400 and os.path.getsize(csv_path) > 1000:
+            return load_retraction_dump(csv_path)
+    url = "https://api.labs.crossref.org/data/retractionwatch?mailto=sovereign@example.invalid"
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = r.read()
+        if len(data) > 1000:
+            with open(csv_path, "wb") as fh:
+                fh.write(data)
+            return load_retraction_dump(csv_path)
+    except Exception:  # noqa: BLE001
+        if os.path.exists(csv_path):
+            return load_retraction_dump(csv_path)
+    return {}
 
 
 # ------------------------------------------------------------------- resolvers
@@ -244,9 +319,38 @@ def europepmc_by_doi(doi, cache, offline):
     return fetch(url, cache, f"epmc_doi_{doi}", offline, retries=1)
 
 
+def europepmc_fulltext(pmcid, cache, offline):
+    if not pmcid:
+        return "", None
+    url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{urllib.parse.quote(pmcid)}/fullTextXML"
+    xml_txt, meta = _fetch_raw(url, cache, f"epmc_full_{pmcid}", offline=offline, retries=1, as_json=False, ext="xml")
+    if xml_txt:
+        return clean_abstract(xml_txt), f"europepmc_fulltext:{pmcid}"
+    return "", None
+
+
+def pubmed_by_pmid(pmid, cache, offline):
+    if not pmid:
+        return "", None
+    url = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id={urllib.parse.quote(str(pmid))}&retmode=xml"
+    xml_txt, _ = _fetch_raw(url, cache, f"pubmed_xml_{pmid}", offline=offline, retries=1, as_json=False, ext="xml")
+    if xml_txt:
+        ab_blocks = re.findall(r"<AbstractText[^>]*>(.*?)</AbstractText>", xml_txt, re.S)
+        if ab_blocks:
+            return clean_abstract(" ".join(ab_blocks)), f"pubmed:{pmid}"
+    return "", None
+
+
+def unpaywall_by_doi(doi, cache, offline):
+    url = f"https://api.unpaywall.org/v2/{urllib.parse.quote(doi)}?email=sovereign@example.invalid"
+    return fetch(url, cache, f"unpaywall_doi_{doi}", offline, retries=1)
+
+
 def semanticscholar_by_doi(doi, cache, offline):
-    url = (f"https://api.semanticscholar.org/graph/v1/paper/DOI:{urllib.parse.quote(doi)}"
-           "?fields=title,year,abstract,tldr")
+    url = (
+        f"https://api.semanticscholar.org/graph/v1/paper/DOI:{urllib.parse.quote(doi)}"
+        "?fields=title,year,abstract,tldr"
+    )
     return fetch(url, cache, f"s2_doi_{doi}", offline, retries=1)
 
 
@@ -263,41 +367,118 @@ def crossref_retraction(doi, cache, offline):
     return {"retracted": False}, meta
 
 
+def _extract_oa_ids(work, epmc_rec):
+    ids = (work or {}).get("ids") or {}
+    pmid = (epmc_rec or {}).get("pmid") or ids.get("pmid") or ""
+    if isinstance(pmid, str) and pmid.startswith("http"):
+        pmid = pmid.rstrip("/").split("/")[-1]
+    pmcid = (epmc_rec or {}).get("pmcid") or ids.get("pmcid") or ""
+    if isinstance(pmcid, str) and pmcid.startswith("http"):
+        pmcid = pmcid.rstrip("/").split("/")[-1]
+    return str(pmid or "").strip(), str(pmcid or "").strip()
+
+
 def gather_evidence_text(work, doi, cache, offline):
-    """Collect abstract/TLDR text across OpenAlex -> Crossref -> EuropePMC -> Semantic Scholar."""
+    """Collect (abstract_text, source, extra_meta) across OpenAlex -> Crossref -> EuropePMC -> PubMed -> S2."""
+    epmc_rec = None
+    net_dead = False
+
     ab = reconstruct_openalex_abstract(work.get("abstract_inverted_index"))
     if ab:
-        return ab, "openalex_abstract"
+        pmid, pmcid = _extract_oa_ids(work, None)
+        return ab, "openalex_abstract", {"pmid": pmid, "pmcid": pmcid}
 
     if doi:
         cr, _ = crossref_by_doi(doi, cache, offline)
         msg = (cr or {}).get("message") or {}
         cr_ab = clean_abstract(msg.get("abstract"))
         if cr_ab:
-            return cr_ab, "crossref_abstract"
+            pmid, pmcid = _extract_oa_ids(work, None)
+            return cr_ab, "crossref_abstract", {"pmid": pmid, "pmcid": pmcid}
 
         epmc, emeta = europepmc_by_doi(doi, cache, offline)
         res = (((epmc or {}).get("resultList") or {}).get("result")) or []
         if res:
-            ep_ab = clean_abstract(res[0].get("abstractText"))
+            epmc_rec = res[0]
+            ep_ab = clean_abstract(epmc_rec.get("abstractText"))
+            pmid, pmcid = _extract_oa_ids(work, epmc_rec)
             if ep_ab:
-                return ep_ab, "europepmc_abstract"
-        if not offline and emeta.get("error"):
-            return "", None
+                return ep_ab, "europepmc_abstract", {"pmid": pmid, "pmcid": pmcid}
+        elif not offline and emeta.get("error"):
+            net_dead = True
 
-        s2, _ = semanticscholar_by_doi(doi, cache, offline)
-        if isinstance(s2, dict):
-            s2_ab = clean_abstract(s2.get("abstract") or (s2.get("tldr") or {}).get("text"))
-            if s2_ab:
-                return s2_ab, "semanticscholar"
+        pmid, pmcid = _extract_oa_ids(work, epmc_rec)
+        if pmid and not net_dead:
+            pm_ab, pm_src = pubmed_by_pmid(pmid, cache, offline)
+            if pm_ab:
+                return pm_ab, pm_src, {"pmid": pmid, "pmcid": pmcid}
 
+        if not net_dead:
+            s2, _ = semanticscholar_by_doi(doi, cache, offline)
+            if isinstance(s2, dict):
+                s2_ab = clean_abstract(s2.get("abstract") or (s2.get("tldr") or {}).get("text"))
+                if s2_ab:
+                    return s2_ab, "semanticscholar", {"pmid": pmid, "pmcid": pmcid}
+
+    pmid, pmcid = _extract_oa_ids(work, epmc_rec)
+    return "", None, {"pmid": pmid, "pmcid": pmcid}
+
+
+def gather_fulltext_deep_dive(doi, extra_meta, cache, offline):
+    """Fetch OA full text via Europe PMC fullTextXML or Unpaywall when abstract says NOT_MENTION."""
+    pmcid = (extra_meta or {}).get("pmcid") or ""
+    if not pmcid and doi and not offline:
+        upw, _ = unpaywall_by_doi(doi, cache, offline)
+        if isinstance(upw, dict):
+            for loc in [upw.get("best_oa_location") or {}] + list(upw.get("oa_locations") or []):
+                url = str(loc.get("url") or loc.get("url_for_landing_page") or "")
+                m = re.search(r"(PMC\d+)", url, re.I)
+                if m:
+                    pmcid = m.group(1).upper()
+                    break
+    if pmcid:
+        ft, src = europepmc_fulltext(pmcid, cache, offline)
+        if ft:
+            return ft, src
     return "", None
 
 
-def entailment_check(claim_text, paper_title, abstract_text, llm_fn=None):
-    """Run LLM NLI entailment against abstract text. Returns dict or None."""
-    if not abstract_text or not claim_text:
+def local_nli_check(claim_text, evidence_text):
+    """Optional offline NLI via locally cached transformers CrossEncoder / HHEM."""
+    global _LOCAL_NLI_MODEL  # noqa: PLW0603
+    try:
+        from sentence_transformers import CrossEncoder  # noqa: PLC0415
+        if _LOCAL_NLI_MODEL is None:
+            _LOCAL_NLI_MODEL = CrossEncoder(
+                "cross-encoder/nli-deberta-v3-small",
+                local_files_only=True,
+            )
+        scores = _LOCAL_NLI_MODEL.predict([(evidence_text[:1800], claim_text)])[0]
+        # Label order for nli-deberta-v3: contradiction=0, entailment=1, neutral=2
+        idx = int(max(range(len(scores)), key=lambda i: scores[i]))
+        label_map = {0: "CONTRADICT", 1: "SUPPORT", 2: "NOT_MENTION"}
+        v = label_map.get(idx, "NOT_MENTION")
+        return {
+            "verdict": v,
+            "quote": "",
+            "reason": f"local nli-deberta-v3-small score={[round(float(x), 3) for x in scores]}",
+        }
+    except Exception:  # noqa: BLE001
         return None
+
+
+def entailment_check(claim_text, paper_title, evidence_text, llm_fn=None, backend="auto"):
+    """Verify claim strictly against evidence text via local NLI or LLM NLI."""
+    if not evidence_text or not claim_text:
+        return None
+
+    if backend in ("local", "auto") and llm_fn is None:
+        loc = local_nli_check(claim_text, evidence_text)
+        if loc:
+            return loc
+        if backend == "local":
+            return {"verdict": "SKIPPED", "error": "local NLI model not installed"}
+
     if llm_fn is None:
         sys.path.insert(0, HERE)
         import llm  # noqa: PLC0415
@@ -308,10 +489,10 @@ def entailment_check(claim_text, paper_title, abstract_text, llm_fn=None):
     prompt = (
         f"CLAIM:\n{claim_text}\n\n"
         f"PAPER TITLE: {paper_title}\n"
-        f"ABSTRACT:\n{abstract_text[:2800]}\n\n"
-        "Compare the CLAIM strictly against the ABSTRACT. Reply JSON only with keys:\n"
+        f"EVIDENCE EXCERPT:\n{evidence_text[:3600]}\n\n"
+        "Compare the CLAIM strictly against the EVIDENCE EXCERPT. Reply JSON only with keys:\n"
         '  "verdict": one of "SUPPORT" | "CONTRADICT" | "NOT_MENTION"\n'
-        '  "quote": short verbatim phrase from abstract (or "")\n'
+        '  "quote": short verbatim phrase from evidence (or "")\n'
         '  "reason": 1 crisp sentence explaining why.'
     )
     try:
@@ -335,7 +516,7 @@ def entailment_check(claim_text, paper_title, abstract_text, llm_fn=None):
 
 # ---------------------------------------------------------------------- verdict
 
-def check_claim(claim, cache, offline, rw_dois=None, use_nli=True, llm_fn=None):
+def check_claim(claim, cache, offline, rw_dois=None, use_nli=True, llm_fn=None, nli_backend="auto"):
     cid = claim.get("id") or "?"
     out = {
         "id": cid,
@@ -478,14 +659,32 @@ def check_claim(claim, cache, offline, rw_dois=None, use_nli=True, llm_fn=None):
         out["reason"] = "partial_title_match"
         out["notes"].append(f"title overlap {ov:.0%} — citation does not match the claim")
 
-    # 5. Abstract + NLI entailment check (non-blocking if abstract/LLM absent, except offline regression stability)
+    # 5. Abstract + Full-Text OA Deep-Dive + NLI entailment
     if out["verdict"] == "supported":
-        abstract_text, ev_src = gather_evidence_text(work, resolved_doi, cache, offline)
+        evidence_text, ev_src, extra_meta = gather_evidence_text(work, resolved_doi, cache, offline)
         out["evidence_source"] = ev_src
-        if not abstract_text:
+        if not evidence_text and use_nli:
+            ft_text, ft_src = gather_fulltext_deep_dive(resolved_doi, extra_meta, cache, offline)
+            if ft_text:
+                evidence_text = extract_relevant_passages(out["text"], ft_text)
+                ev_src = ft_src
+                out["evidence_source"] = ev_src
+
+        if not evidence_text:
             out["reason"] = "metadata_only_no_abstract"
         elif use_nli and out["text"]:
-            nli = entailment_check(out["text"], resolved_title, abstract_text, llm_fn=llm_fn)
+            nli = entailment_check(out["text"], resolved_title, evidence_text, llm_fn=llm_fn, backend=nli_backend)
+            # If abstract gave NOT_MENTION, escalate to OA full-text XML if available!
+            if nli and nli.get("verdict") == "NOT_MENTION" and resolved_doi:
+                ft_text, ft_src = gather_fulltext_deep_dive(resolved_doi, extra_meta, cache, offline)
+                if ft_text:
+                    passages = extract_relevant_passages(out["text"], ft_text)
+                    nli2 = entailment_check(out["text"], resolved_title, passages, llm_fn=llm_fn, backend=nli_backend)
+                    if nli2 and nli2.get("verdict") in ("SUPPORT", "CONTRADICT"):
+                        nli = nli2
+                        ev_src = ft_src
+                        out["evidence_source"] = ft_src
+
             if nli and nli.get("verdict") in ("SUPPORT", "CONTRADICT", "NOT_MENTION"):
                 out["nli"] = nli
                 if nli["verdict"] == "CONTRADICT":
@@ -522,13 +721,14 @@ TEMPLATE = [
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="claim verification against OpenAlex + Crossref + NLI")
+    ap = argparse.ArgumentParser(description="claim verification against OpenAlex + Crossref + EuropePMC + PubMed + OA full-text + NLI")
     ap.add_argument("claims", nargs="?", help="JSON array of claims")
     ap.add_argument("--offline", action="store_true", help="cache only, never touch the network")
-    ap.add_argument("--no-nli", action="store_true", help="skip LLM NLI check even if abstract exists")
+    ap.add_argument("--no-nli", action="store_true", help="skip NLI check even if abstract exists")
+    ap.add_argument("--nli-backend", choices=["auto", "llm", "local"], default="auto")
     ap.add_argument("--cache", default=DEFAULT_CACHE)
-    ap.add_argument("--retraction-dump", default=None,
-                    help="local Retraction Watch CSV/JSON dump for offline retraction checks")
+    ap.add_argument("--retraction-dump", default=None, help="local Retraction Watch CSV/JSON dump")
+    ap.add_argument("--sync-rw", action="store_true", help="sync Crossref Retraction Watch CSV cache (live only)")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--template", action="store_true", help="print a blank claims.json and exit")
     a = ap.parse_args(argv)
@@ -547,16 +747,21 @@ def main(argv=None):
         print(f"error: bad claims file: {e}", file=sys.stderr)
         return 2
 
-    rw_dois = None
+    rw_dois = {}
     if a.retraction_dump:
         try:
-            rw_dois = load_retraction_dump(a.retraction_dump)
+            rw_dois.update(load_retraction_dump(a.retraction_dump))
         except Exception as e:  # noqa: BLE001
             print(f"error: bad retraction dump: {e}", file=sys.stderr)
             return 2
+    if a.sync_rw and not a.offline:
+        rw_dois.update(sync_retraction_watch(a.cache))
 
     results = [
-        check_claim(c, a.cache, a.offline, rw_dois=rw_dois, use_nli=not a.no_nli)
+        check_claim(
+            c, a.cache, a.offline, rw_dois=rw_dois or None,
+            use_nli=not a.no_nli, nli_backend=a.nli_backend,
+        )
         for c in claims
     ]
     hard = [r for r in results if r["verdict"] in HARD_FAIL]

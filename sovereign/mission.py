@@ -448,7 +448,19 @@ def stage3(st, mdir):
     if blockers:
         return 1, blockers, []
     print(f"  measured {n} thumbnails")
+    cm_out = os.path.join(mdir, "s3-clickmodel.json")
+    cm_res = subprocess.run(
+        [
+            sys.executable, os.path.join(HERE, "clickmodel.py"), "train",
+            "--metrics", jpath,
+            "--ingest", os.path.join(DATA, "ingest-*.json"),
+            "--out", cm_out,
+        ],
+        capture_output=True, text=True,
+    )
     arts = [mpath, directions]
+    if cm_res.returncode == 0 and os.path.exists(cm_out):
+        arts.append(cm_out)
     if os.path.exists(ideas_md):
         arts.append(ideas_md)
     return 0, [], arts
@@ -523,28 +535,57 @@ def stage4(st, mdir):
         "no fixes": not td["fixes"],
     })
 
-    # Advisory curiosity & novelty diagnostics
+    # Advisory curiosity, novelty & hooklab diagnostics
     title = td.get("title") or ""
     curiosity_band = None
+    curiosity_score = None
     if title:
-        cr = subprocess.run([sys.executable, os.path.join(HERE, "curiosity.py"), title],
+        cr = subprocess.run([sys.executable, os.path.join(HERE, "curiosity.py"), title, "--json"],
                             capture_output=True, text=True)
-        for band in ("OPTIMAL", "TOO_CONCRETE", "TOO_VAGUE"):
-            if band in cr.stdout:
-                curiosity_band = band
-                break
+        if cr.returncode in (0, 1) and cr.stdout.strip():
+            try:
+                cd = json.loads(cr.stdout)
+                ln0 = (cd.get("lines") or [{}])[0]
+                curiosity_band = ln0.get("verdict")
+                curiosity_score = ln0.get("concreteness")
+            except json.JSONDecodeError:
+                pass
+        if not curiosity_band:
+            for band in ("OPTIMAL", "TOO_CONCRETE", "TOO_VAGUE"):
+                if band in cr.stdout:
+                    curiosity_band = band
+                    break
 
     novelty_verdict = None
+    novelty_distance = None
+    novelty_method = None
     corpus = sorted(glob.glob(os.path.join(DATA, "ingest-*.json")))
     if corpus and title:
+        sem_mode = st.get("semantic") or os.environ.get("SOVEREIGN_SEMANTIC", "auto")
         nr = subprocess.run(
             [sys.executable, os.path.join(HERE, "novelty.py"),
-             "--corpus", corpus[-1], "--text", title, "--json"],
+             "--corpus", corpus[-1], "--text", title, "--semantic", sem_mode, "--json"],
             capture_output=True, text=True,
         )
         if nr.returncode in (0, 1) and nr.stdout.strip():
             try:
-                novelty_verdict = json.loads(nr.stdout).get("verdict")
+                nd = json.loads(nr.stdout)
+                novelty_verdict = nd.get("verdict")
+                novelty_distance = nd.get("distance")
+                novelty_method = nd.get("method")
+            except json.JSONDecodeError:
+                pass
+
+    hook_diag = None
+    hook_0_5 = (td.get("hook") or {}).get("0_5s") or ""
+    if hook_0_5:
+        hr = subprocess.run(
+            [sys.executable, os.path.join(HERE, "hooklab.py"), "score", hook_0_5],
+            capture_output=True, text=True,
+        )
+        if hr.returncode == 0 and hr.stdout.strip():
+            try:
+                hook_diag = json.loads(hr.stdout)
             except json.JSONDecodeError:
                 pass
 
@@ -604,7 +645,11 @@ def stage4(st, mdir):
         "format": fmt,
         "teardown": td,
         "curiosity_band": curiosity_band,
+        "curiosity_score": curiosity_score,
         "novelty_verdict": novelty_verdict,
+        "novelty_distance": novelty_distance,
+        "novelty_method": novelty_method,
+        "hooklab": hook_diag,
         "checks": checks,
         "claims": claims_info,
         "pass": all(checks.values()),
@@ -629,8 +674,15 @@ def stage4(st, mdir):
         "|---|---|",
     ]
     lines += [f"| {k} | {'PASS' if v else 'FAIL'} |" for k, v in checks.items()]
-    if curiosity_band or novelty_verdict:
-        lines += ["", f"advisory: curiosity={curiosity_band or '—'} · novelty={novelty_verdict or '—'}"]
+    if curiosity_band or novelty_verdict or hook_diag:
+        parts = []
+        if curiosity_band:
+            parts.append(f"curiosity={curiosity_band}({curiosity_score})")
+        if novelty_verdict:
+            parts.append(f"novelty={novelty_verdict}(d={novelty_distance}, {novelty_method})")
+        if hook_diag:
+            parts.append(f"hook={hook_diag.get('curiosity')}({hook_diag.get('concreteness')})")
+        lines += ["", "advisory: " + " · ".join(parts)]
     if claims_info:
         lines += [
             "",
@@ -751,6 +803,14 @@ def stage5(st, mdir):
         "gates_failed": [k for k, v in (audit.get("checks") or {}).items() if not v],
         "claims": claims_section,
         "claim_confidence": (claims_section or {}).get("claim_confidence"),
+        "packaging": {
+            "curiosity_band": audit.get("curiosity_band"),
+            "curiosity_score": audit.get("curiosity_score"),
+            "novelty_verdict": audit.get("novelty_verdict"),
+            "novelty_distance": audit.get("novelty_distance"),
+            "novelty_method": audit.get("novelty_method"),
+            "hooklab": audit.get("hooklab"),
+        },
         "not_in_scope": ["audio", "tts", "dsp", "3d code", "upload"],
         "handoff": "the studio reads this file; it never writes back",
     }
@@ -1024,8 +1084,21 @@ def main(argv=None):
         p.add_argument("--path", default=None, help="state.json (default: newest mission)")
 
     sub.add_parser("doctor", help="check wired keys and local data")
+    sub.add_parser("sync-memory", help="sync mission briefs & audits into SQLite memory")
+    sub.add_parser("calibrate", help="run Brier & Newton calibration report from memory.py")
+    bt = sub.add_parser("batch-teardown", help="batch teardown all captured competitor transcripts")
+    bt.add_argument("--glob", default=os.path.join(DATA, "captures", "*.transcript.json"))
+    bt.add_argument("--out", default=os.path.join(DATA, "batch-teardown.md"))
 
     a = ap.parse_args(argv)
+    if a.cmd == "sync-memory":
+        return subprocess.run([sys.executable, os.path.join(HERE, "memory.py"), "sync"]).returncode
+    if a.cmd == "calibrate":
+        return subprocess.run([sys.executable, os.path.join(HERE, "memory.py"), "calibrate"]).returncode
+    if a.cmd == "batch-teardown":
+        return subprocess.run(
+            [sys.executable, os.path.join(HERE, "teardown.py"), "--batch", a.glob, "--out", a.out]
+        ).returncode
     return {
         "start": cmd_start,
         "run": cmd_run,

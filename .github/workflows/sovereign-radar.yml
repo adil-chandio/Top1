@@ -239,6 +239,7 @@ jobs:
       - name: Tear down whatever we captured
         if: github.event.inputs.capture_mode == 'subs' || github.event.inputs.capture_mode == 'transcript' || github.event.inputs.capture_mode == 'all'
         run: |
+          python3 sovereign/teardown.py --batch "sovereign/data/captures/*.transcript.json" --out sovereign/data/batch-teardown.md || true
           for f in sovereign/data/captures/*.transcript.json; do
             [ -e "$f" ] || continue
             echo "=== $f"
@@ -256,7 +257,7 @@ jobs:
           python3 sovereign/llm.py probe > sovereign/data/llm-probe.txt 2>&1
           cat sovereign/data/llm-probe.txt
 
-      - name: Live proof (OpenAlex + Crossref + EuropePMC + NLI)
+      - name: Live proof (OpenAlex + Crossref + EuropePMC + OA FullText + RW + NLI)
         if: github.event.inputs.proof_path != ''
         continue-on-error: true
         env:
@@ -267,7 +268,7 @@ jobs:
         run: |
           set +e
           P="${{ github.event.inputs.proof_path }}"
-          python3 sovereign/proof.py "$P" --cache sovereign/data/proof-cache \
+          python3 sovereign/proof.py "$P" --cache sovereign/data/proof-cache --sync-rw \
             --json > sovereign/data/proof-live.json 2> sovereign/data/proof-live.txt
           python3 - <<'PYEOF'
           import json
