@@ -19,3 +19,6 @@ __pycache__/
 
 # Consented voice samples never enter git
 /voice/
+projects/polar-bear-3d/assets_glb/
+exports/
+sovereign/data/proof-cache/*retraction_watch*.csv

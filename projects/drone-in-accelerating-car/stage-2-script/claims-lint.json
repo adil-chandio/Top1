@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {"source_id": "s1", "title": "The Action Lab drone-in-accelerating-truck experiment (2024), reported by DroneXL 2024-08-21", "url": "https://dronexl.co/2024/08/21/drone-experiment-moving-vehicles/", "kind": "experiment-report"},
+    {"source_id": "s2", "title": "Physics Stack Exchange: closed-form derivation for an object in an accelerating car (2013)", "url": "https://physics.stackexchange.com/questions/53475/a-fly-in-an-accelerating-car", "kind": "modelled-reconstruction"},
+    {"source_id": "s3", "title": "WIRED: Why helium balloons move the wrong way when you brake (2014)", "url": "https://www.wired.com/2014/06/whats-up-balloon-acceleration-physics/", "kind": "published-explainer"},
+    {"source_id": "s4", "title": "CarBuzz/Car Advice: drone inside a Tesla Model X and van (2017)", "url": "https://carbuzz.com/news/have-you-ever-wondered-what-would-happen-to-a-drone-in-a-car", "kind": "experiment-report"}
+  ],
+  "paragraph_claims": [
+    {"paragraph_index": 0, "source_ids": ["s1"], "note": "hook question - framing only"},
+    {"paragraph_index": 1, "source_ids": ["s4"], "note": "naive guess framing; matches the observed micro-drone outcome"},
+    {"paragraph_index": 2, "source_ids": ["s1", "s4"], "note": "2024 experiment result: drone drifts back slightly, air catches it"},
+    {"paragraph_index": 3, "source_ids": ["s1", "s2"], "note": "mechanism: dragged air + pressure gradient wall"},
+    {"paragraph_index": 4, "source_ids": ["s1"], "note": "neutrally buoyant balloon does not move"},
+    {"paragraph_index": 5, "source_ids": ["s2"], "note": "density rule from the closed-form result"},
+    {"paragraph_index": 6, "source_ids": ["s3", "s1"], "note": "balloon-forward-on-brake + fish-bowl analogy"},
+    {"paragraph_index": 7, "source_ids": [], "note": "CTA - no factual claim"}
+  ],
+  "forbidden_phrases": [
+    {"pattern": "100% (proven|guaranteed|confirmed)", "reason": "absolute certainty overstatement"},
+    {"pattern": "scientists (all )?agree", "reason": "false consensus"},
+    {"pattern": "no one (has )?ever", "reason": "unfalsifiable novelty claim"},
+    {"pattern": "proves? (that )?beyond (any )?doubt", "reason": "overstatement of evidence"},
+    {"pattern": "definitely proves", "reason": "overstatement of evidence"}
+  ]
+}

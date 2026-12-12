@@ -1,0 +1,33 @@
+{
+  "project_id": "drone-in-accelerating-car",
+  "channel": "monarch-cam",
+  "title": "Drone Car Ke Andar: Car Bhage To Drone Kahan Jayega?",
+  "format": "9:16_short",
+  "status": "proof-pending",
+  "artifacts": {
+    "claims": "stage-2-script/claims.json",
+    "script": "stage-2-script/script-locked.md",
+    "story": "stage-2-script/story.json",
+    "scorecard": "stage-1-research/idea-scorecard.json",
+    "research": "stage-1-research/research.json",
+    "packaging": "stage-2-packaging/thumb-A-MASTER-1080x1920.jpg",
+    "metadata": "04-metadata/metadata.md",
+    "shot_plan": "voice-lock-drone-car.json",
+    "feature_render": "workflow run 46975795346 (in flight)"
+  },
+  "status_history": [
+    {"state": "idea", "actor": "agent", "at": "2026-12-03T01:00:00Z", "reason": "fresh monarch-cam radar (run 46968466016): 50 candidates; SGevDXqYnXs 7.3x outlier on 23.5K views"},
+    {"state": "researched", "actor": "agent", "at": "2026-12-03T01:20:00Z", "reason": "7/7 claims sourced: The Action Lab 2024 experiment, Physics Stack Exchange derivation 2013, WIRED 2014, CarBuzz 2017; scorecard 81/100 PASS"},
+    {"state": "shortlisted", "actor": "agent", "at": "2026-12-03T01:22:00Z", "reason": "top-3 candidates presented to owner (drone / spaghetti / 8-mysteries)"},
+    {"state": "owner-selected", "actor": "owner", "at": "2026-12-03T01:25:00Z", "reason": "OWNER SIGN-OFF (chat S0 gate): topic 'Drone + Accelerating Car' selected"},
+    {"state": "claim-checked", "actor": "agent", "at": "2026-12-03T01:30:00Z", "reason": "claims.json: 100% narration lines mapped to sourced claims; no overstatement"},
+    {"state": "scripted", "actor": "agent", "at": "2026-12-03T01:33:00Z", "reason": "script-locked.md: 8 beats, 78s, desi voice; OWNER APPROVED same day (S3 gate sign-off in chat)"},
+    {"state": "proof-pending", "actor": "agent", "at": "2026-12-03T01:45:00Z", "reason": "visible-proof mechanism (pressure wall + density scale) rendering now: GH Actions run 46975795346, 2340 frames 1080x1920; VO build queued after picture lock"}
+  ],
+  "owner_signoffs": {
+    "topic": {"at": "2026-12-03T01:25:00Z", "channel": "chat ask_user S0", "value": "drone"},
+    "script": {"at": "2026-12-03T01:34:00Z", "channel": "chat ask_user S3", "value": "approve"},
+    "thumbnail_concept": {"at": "2026-12-03T01:40:00Z", "channel": "chat ask_user S4", "value": "concept-A"}
+  },
+  "notes": "Human-only states (owner-selected / owner-accepted / published) carry actor='owner' per Section V & Z. No automated promotion to owner-accepted or published will ever be recorded without a fresh owner sign-off."
+}

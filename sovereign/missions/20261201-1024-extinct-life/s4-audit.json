@@ -1,5 +1,6 @@
 {
- "generated_at": "2026-12-01T13:39:25Z",
+ "generated_at": "2026-12-01T15:23:08Z",
+ "format": "short",
  "teardown": {
   "id": "zhur-last-meal",
   "title": "Her Last Meal Was Still Inside Her After 57,000 Years",
@@ -33,6 +34,12 @@
    "line": "But the body was never the discovery."
   },
   "loop_overlap": 1.0,
+  "readaloud": {
+   "syllables": 111,
+   "syllable_rate_per_s": 3.7,
+   "longest_breath_words": 10,
+   "unreadable_numbers": []
+  },
   "title_stats": {
    "words": 9,
    "chars": 53,
@@ -44,11 +51,54 @@
  "checks": {
   "duration 25-35s": true,
   "words 70-85": true,
+  "wpm 150-195": true,
   "longest sentence <=12": true,
   "loop overlap >=0.8": true,
   "twist identified": true,
   "zero superlatives": true,
-  "no fixes": true
+  "no fixes": true,
+  "claim refs resolve": true,
+  "no hard-failed claim ships": true
+ },
+ "claims": {
+  "bound": {
+   "c1": [
+    0.0,
+    27.0
+   ],
+   "c4": [
+    3.0
+   ],
+   "c2": [
+    5.5
+   ],
+   "c5": [
+    8.5
+   ],
+   "c3": [
+    11.0,
+    13.5,
+    16.0
+   ]
+  },
+  "unresolved_refs": [],
+  "hard_failed_bound": [],
+  "unbound_factual": [
+   "But the body was never the discovery."
+  ],
+  "verdicts": {
+   "c1": "supported",
+   "c2": "supported",
+   "c3": "supported",
+   "c4": "supported",
+   "c5": "supported"
+  },
+  "proof_summary": {
+   "total": 5,
+   "hard_fail": 0,
+   "unresolved": 0
+  },
+  "note": "offline cache only here \u2014 the live proof is the CI's job"
  },
  "pass": true
 }

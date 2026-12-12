@@ -1,0 +1,18 @@
+{
+  "grammar": "t1_3b1b",
+  "duration": 8,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "theme": "ink",
+  "cues": [
+    { "at": 0.0, "kind": "line", "text": "10 cm FAT: RESISTANCE vs DEPTH", "data": { "values": [0.2, 0.35, 0.55, 1.15, 1.55, 1.7, 1.76, 1.8, 1.84, 1.88, 2.3, 3.6, 6.8, 9.2], "color": "BLUE_C" } },
+    { "at": 2.4, "kind": "equation", "data": { "tokens": [
+      { "s": "F", "it": true, "col": "YELLOW" }, { "s": "saber", "col": "YELLOW" }, { "s": " = ", "gap": 6 },
+      { "s": "700", "col": "YELLOW" }, { "s": " lb", "gap": 6 }, { "s": "\u00d7", "gap": 10 }, { "s": "11", "col": "YELLOW" }, { "s": " in" } ] } },
+    { "at": 4.1, "kind": "point", "text": "FAT COMPRESSES. MUSCLE UNTOUCHED." },
+    { "at": 5.5, "kind": "line", "text": "THIN FAT (2 cm): THE BITE GOES THROUGH", "data": { "values": [0.2, 0.35, 0.55, 1.15, 1.6, 3.4, 6.8, 9.2, 9.3, 9.35, 9.4, 9.42, 9.44, 9.45], "color": "RED_C" } },
+    { "at": 7.1, "kind": "highlight", "data": { "target": "line", "dur": 0.9 } }
+  ],
+  "finish": "punch"
+}

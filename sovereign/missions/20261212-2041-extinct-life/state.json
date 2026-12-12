@@ -1,0 +1,92 @@
+{
+ "id": "20261212-2041-extinct-life",
+ "created_at": "2026-12-12T20:41:09Z",
+ "updated_at": "2026-12-12T21:32:47Z",
+ "niche": "extinct-life",
+ "channel": "extinct-life-long",
+ "format": "long",
+ "use_llm": true,
+ "keywords": [
+  "mummified prehistoric animal",
+  "ice age fossil discovered",
+  "prehistoric creature mystery",
+  "ancient skeleton discovery"
+ ],
+ "adjacent": [
+  "deep sea creature discovered",
+  "ancient cave archaeology"
+ ],
+ "overall": [
+  "science discovery documentary"
+ ],
+ "mode": "on-demand, approval-gated",
+ "stages": {
+  "S1": {
+   "title": "market scan 60/30/10",
+   "desc": "who grew, on what, small channels first, then the big ones",
+   "status": "done",
+   "artifacts": [
+    "/home/user/Top1/sovereign/missions/20261212-2041-extinct-life/s1-market.md"
+   ],
+   "blockers": [],
+   "started_at": "2026-12-12T20:43:13Z",
+   "finished_at": "2026-12-12T20:43:13Z",
+   "approved_at": "2026-12-12T20:43:13Z"
+  },
+  "S2": {
+   "title": "evergreen boom",
+   "desc": "old videos that beat the algorithm years later, reverse-engineered",
+   "status": "done",
+   "artifacts": [
+    "/home/user/Top1/sovereign/missions/20261212-2041-extinct-life/s2-evergreen.md"
+   ],
+   "blockers": [],
+   "started_at": "2026-12-12T20:43:13Z",
+   "finished_at": "2026-12-12T20:43:14Z",
+   "approved_at": "2026-12-12T20:53:47Z"
+  },
+  "S3": {
+   "title": "thumbnail + idea",
+   "desc": "packaging only: what is clicked, across every tier and every age",
+   "status": "done",
+   "artifacts": [
+    "/home/user/Top1/sovereign/missions/20261212-2041-extinct-life/s3-thumbnails.md",
+    "/home/user/Top1/sovereign/missions/20261212-2041-extinct-life/s3-directions.md",
+    "/home/user/Top1/sovereign/missions/20261212-2041-extinct-life/s3-clickmodel.json",
+    "/home/user/Top1/sovereign/missions/20261212-2041-extinct-life/s3-candidate-thumbs.json",
+    "/home/user/Top1/sovereign/missions/20261212-2041-extinct-life/s3-packaging-rank.json",
+    "/home/user/Top1/sovereign/missions/20261212-2041-extinct-life/s3-ideas.md"
+   ],
+   "blockers": [],
+   "started_at": "2026-12-12T20:53:47Z",
+   "finished_at": "2026-12-12T20:53:52Z",
+   "approved_at": "2026-12-12T20:55:57Z"
+  },
+  "S4": {
+   "title": "script",
+   "desc": "script mechanics only: how the first 30 seconds and the twist are built",
+   "status": "done",
+   "artifacts": [
+    "/home/user/Top1/sovereign/missions/20261212-2041-extinct-life/s4-audit.md",
+    "/home/user/Top1/sovereign/missions/20261212-2041-extinct-life/s4-audit.json"
+   ],
+   "blockers": [],
+   "started_at": "2026-12-12T21:32:37Z",
+   "finished_at": "2026-12-12T21:32:37Z",
+   "approved_at": "2026-12-12T21:32:46Z"
+  },
+  "S5": {
+   "title": "compose the plan",
+   "desc": "one plan: idea, title, thumbnail direction, full script, production notes",
+   "status": "done",
+   "artifacts": [
+    "/home/user/Top1/sovereign/missions/20261212-2041-extinct-life/plan.md",
+    "/home/user/Top1/sovereign/out/2026-12-12-permafrost-worm-46k.brief.json"
+   ],
+   "blockers": [],
+   "started_at": "2026-12-12T21:32:47Z",
+   "finished_at": "2026-12-12T21:32:47Z",
+   "approved_at": "2026-12-12T21:32:47Z"
+  }
+ }
+}

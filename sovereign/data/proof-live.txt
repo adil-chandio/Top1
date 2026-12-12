@@ -1,18 +1,28 @@
+PROOF LIVE · 13 claims · supported=13 · hard_fail=0 · unresolved=0
 
-PROOF · 3 claims · sovereign/data/proof-cache
-
-  [OK  ] c1  She is about 57,000 years old.
-         2020  A mummified Pleistocene gray wolf pup
-         doi:10.1016/j.cub.2020.11.011
-         - checked 2026-12-01T13:18:45Z — retraction status is a snapshot, not a guarantee
-  [OK  ] c2  A miner found her melting out of permafrost near Dawson City in 2016.
-         2020  A mummified Pleistocene gray wolf pup
-         doi:10.1016/j.cub.2020.11.011
-         - checked 2026-12-01T13:18:45Z — retraction status is a snapshot, not a guarantee
-  [OK  ] c3  Isotopes in her tissue show a diet of aquatic resources, including fis
-         2020  A mummified Pleistocene gray wolf pup
-         doi:10.1016/j.cub.2020.11.011
-         - checked 2026-12-01T13:18:46Z — retraction status is a snapshot, not a guarantee
-
-CLEAR — every claim resolves, no retraction on record.
-
+[supported] c1 (nli_supported · ev=openalex_abstract)  Panagrolaimus kolymaensis nematodes were recovered from frozen rodent 
+   NLI=SUPPORT: The evidence confirms that Panagrolaimus individuals were dated to approximately 46,000 years ago from Siberian permafrost, matching the claim's details.
+[supported] c2 (nli_supported · ev=openalex_abstract)  A soil nematode species from late Pleistocene Siberian permafrost rema
+   NLI=SUPPORT: The evidence explicitly states that Panagrolaimus nematodes from the Siberian permafrost remained in cryptobiosis for approximately 46,000 years since the late Pleistocene and were successfully reanimated.
+[supported] c3 (nli_supported · ev=openalex_abstract)  Genome and phylogenetic analyses using PacBio HiFi sequencing showed a
+   NLI=SUPPORT: The evidence confirms the phylogenetic analysis of the genome assembly and the naming of the new nematode species Panagrolaimus kolymaensis.
+[supported] c4 (nli_supported · ev=europepmc_fulltext:PMC10374039)  Preconditioning at 98% relative humidity causes both C. elegans dauer 
+   NLI=SUPPORT: The evidence explicitly confirms that both C. elegans dauer larvae and P. kolymaensis upregulate trehalose biosynthesis up to 20-fold upon preconditioning at 98% relative humidity, and that P. kolymaensis encodes orthologs of tps-2 and gob-
+[supported] c5 (nli_supported · ev=europepmc_fulltext:PMC10374039)  Direct freezing without any cryoprotectants at -80 degrees C leads to 
+   NLI=SUPPORT: The evidence explicitly states that direct freezing at -80 degrees C without cryoprotectants leads to instant death of C. elegans dauer larvae, and discusses freezing survival and preconditioning in the context of P. kolymaensis.
+[supported] c6 (nli_supported · ev=openalex_abstract)  In 2018, viable soil nematodes identified as Panagrolaimus aff. detrit
+   NLI=SUPPORT: The evidence excerpt explicitly confirms the isolation of the specified nematode species from Pleistocene permafrost deposits of the Kolyma River Lowland aged 30,000 to 40,000 years.
+[supported] c7 (nli_supported · ev=europepmc_abstract)  In 2021, an obligate parthenogenetic bdelloid rotifer of the genus Adi
+   NLI=SUPPORT: The evidence excerpt explicitly confirms that an obligate parthenogenetic bdelloid rotifer was recovered from northeastern Siberian permafrost dated to approximately 24,000 years BP and belongs to the genus Adineta (via morphological and mo
+[supported] c8 (nli_supported · ev=europepmc_fulltext:PMC10374039)  While desiccated C. elegans dauer larvae kept at room temperature die 
+   NLI=SUPPORT: The evidence explicitly confirms that desiccated C. elegans dauer larvae die rapidly at room temperature (most dead after 10 days) and that transferring them to -80 degrees C maintains viability after 480 days with normal progeny counts upo
+[supported] c9 (nli_supported · ev=europepmc_fulltext:PMC10374039)  Viable nematode individuals were found in two of more than 300 permafr
+   NLI=SUPPORT: The evidence directly supports that viable nematodes were found in two of over 300 permafrost samples by researchers from the Soil Cryology Lab in Pushchino, and that the revived animal was cultivated for over 100 generations.
+[supported] c10 (nli_supported · ev=europepmc_fulltext:PMC10374039)  Unlike C. elegans, where only the dauer larva stage enters cryptobiosi
+   NLI=SUPPORT: The evidence explicitly states that Panagrolaimus lacks a dauer stage, features mixed larval and adult populations surviving desiccation and freezing, and undergoes preconditioning.
+[supported] c11 (nli_supported · ev=europepmc_fulltext:PMC10374039)  Upon preconditioning at 98% relative humidity, P. kolymaensis reduces 
+   NLI=SUPPORT: The evidence explicitly confirms every part of the claim regarding P. kolymaensis reducing TAGs, accumulating trehalose-6-phosphate, using the glyoxylate shunt and gluconeogenesis, and encoding the specified dauer signaling orthologs upon p
+[supported] c12 (nli_supported · ev=europepmc_fulltext:PMC10374039)  Desiccated C. elegans dauer larvae also manifest enhanced survival rat
+   NLI=SUPPORT: The evidence explicitly states that desiccated C. elegans dauer larvae manifest enhanced survival to heat stress at 34 degrees C and to anoxia generated in a desiccation chamber at 60% RH by flushing nitrogen gas.
+[supported] c13 (nli_supported · ev=europepmc_fulltext:PMC10374039)  By adapting to survive cryptobiosis for short time frames in environme
+   NLI=SUPPORT: The evidence directly states that adapting to cryptobiosis for short timeframes in permafrost allowed nematodes the potential to persist across geological timeframes, limited only by drastic environmental changes.

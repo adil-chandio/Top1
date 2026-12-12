@@ -1,0 +1,53 @@
+{
+ "slate": [
+  {
+   "id": "permafrost-worm-46k",
+   "idea": "How a 46,000-Year-Old Frozen Worm Survived Without Freezing",
+   "format": "Long-form cellular mechanism cryo-doc (16:9, ~175s)",
+   "arbitrage": 0.715,
+   "verdict": "LAUNCH",
+   "blockers": [],
+   "durability": 0.41,
+   "parts": {
+    "P": 0.907,
+    "N": 0.881,
+    "Y": 0.644,
+    "C": 0.302,
+    "K": 3.0,
+    "newton": 2.9
+   },
+   "gates": [
+    {
+     "gate": "G1_demand",
+     "ok": true,
+     "detail": "17,922,454 baseline views (need 500,000)"
+    },
+    {
+     "gate": "G2_novelty",
+     "ok": true,
+     "detail": "1 channels, format 27 days (need <= 6 and <= 120)"
+    },
+    {
+     "gate": "G3_safety",
+     "ok": true,
+     "detail": "clean"
+    },
+    {
+     "gate": "G4_clone",
+     "ok": true,
+     "detail": "distance 0.70 (need >= 0.65)"
+    },
+    {
+     "gate": "G5_truth",
+     "ok": true,
+     "detail": "claim confidence 1.00 (need >= 0.8)"
+    },
+    {
+     "gate": "G6_window",
+     "ok": true,
+     "detail": "3 production days (need <= 5)"
+    }
+   ]
+  }
+ ]
+}

@@ -1,24 +1,51 @@
 {
- "generated_at": "2026-12-01T13:39:25Z",
+ "generated_at": "2026-12-01T15:23:08Z",
  "unit": "script",
  "method": "teardown.py gates + curiosity.py on the draft",
  "gates": {
-  "duration_s": [
-   25,
-   35
-  ],
-  "words": [
-   70,
-   85
-  ],
-  "longest_sentence": [
-   0,
-   12
-  ],
-  "loop_overlap": [
-   0.8,
-   1.0
-  ],
-  "superlatives": 0
+  "short": {
+   "duration_s": [
+    25,
+    35
+   ],
+   "words": [
+    70,
+    85
+   ],
+   "wpm": [
+    150,
+    195
+   ],
+   "longest_sentence": [
+    0,
+    12
+   ],
+   "loop_overlap": [
+    0.8,
+    1.0
+   ],
+   "superlatives": 0,
+   "claims": "bound, none hard-failed"
+  },
+  "long": {
+   "duration_s": [
+    120,
+    360
+   ],
+   "wpm": [
+    120,
+    175
+   ],
+   "longest_sentence": [
+    0,
+    22
+   ],
+   "twist_at_ratio": [
+    0.4,
+    0.8
+   ],
+   "superlatives": 0,
+   "claims": "bound, none hard-failed"
+  }
  }
 }

@@ -1,7 +1,11 @@
-endpoint https://models.github.ai/inference
-  openai/gpt-4o-mini                 REFUSED  not JSON (HTTP 200): OK 
-  openai/gpt-4.1-mini                REFUSED  not JSON (HTTP 200): OK 
-  meta/Llama-3.3-70B-Instruct        REFUSED  not JSON (HTTP 200): OK 
+provider gemini  (https://generativelanguage.googleapis.com/v1beta/openai)
+  gemini-3.5-flash-lite              OK       ready
+  gemini-3.8-flash                   REFUSED  TimeoutError: The read operation timed out
+  gemini-3.6-flash                   REFUSED  TimeoutError: The read operation timed out
+  gemini-4-hydrogen                  REFUSED  TimeoutError: The read operation timed out
+provider groq  (https://api.groq.com/openai/v1)
+  qwen/qwen3.8-27b                   OK       ready
+  openai/gpt-oss-120b                OK       ready
+  openai/gpt-oss-20b                 OK       ready
 
-no model answered — the reasoning layer stays off, and every stage
-that needs it will say so instead of faking it.
+usable (4): gemini/gemini-3.5-flash-lite, groq/qwen/qwen3.8-27b, groq/openai/gpt-oss-120b, groq/openai/gpt-oss-20b

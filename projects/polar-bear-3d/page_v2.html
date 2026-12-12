@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>MONARCH CAM - Polar Bear v2 - 20s Look Test</title>
+<style>html,body{margin:0;padding:0;background:#04070c;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/examples/jsm/":"/node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { loadVerifiedCinemaFonts } from '/tools/monarch-v6-imax-sdk/index.js';
+import { createPolarBearWorld } from '/projects/polar-bear-3d/film_polar_world.js';
+import { createPolarBearDirector20, drawPolarHUD20, FPS24, TOTAL20 } from '/projects/polar-bear-3d/film_polar_v2.js';
+import { drawCinematicGrade, drawLetterbox } from '/projects/polar-bear-3d/cinematic_kit.js';
+
+await loadVerifiedCinemaFonts();
+for (const sp of [
+  { family: 'Montserrat', url: '/@fs/tmp/v6_runtime/node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2', desc: { style: 'normal', weight: '100 900' } },
+]) {
+  const resp = await fetch(sp.url);
+  if (resp.ok) {
+    const ff = new FontFace(sp.family, await resp.arrayBuffer(), sp.desc);
+    await ff.load();
+    document.fonts.add(ff);
+  }
+}
+await document.fonts.ready;
+
+const params = new URLSearchParams(window.location.search);
+const RENDER_W = parseInt(params.get('w') || '1920', 10);
+const RENDER_H = parseInt(params.get('h') || '1080', 10);
+
+const webglCanvas = document.createElement('canvas');
+webglCanvas.width = RENDER_W;
+webglCanvas.height = RENDER_H;
+document.body.appendChild(webglCanvas);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: webglCanvas, antialias: true, alpha: false,
+  powerPreference: 'high-performance', preserveDrawingBuffer: true,
+});
+renderer.setSize(RENDER_W, RENDER_H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.02;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const camera = new THREE.PerspectiveCamera(46, RENDER_W / RENDER_H, 0.1, 120);
+const world = await createPolarBearWorld(renderer);
+// SWIFTSHADER GLITCH FIX: aurora texture planes render BLACK on this renderer -> hide them
+// (sky gradient + stars carry the mood; aurora = optional polish for GPU renderers)
+world.scene.traverse((o) => {
+  if (o.isMesh && o.material && o.material.isMeshBasicMaterial && o.material.map) o.visible = false;
+  // gauntlet silhouettes belong to S03+ (t>=20s) - hide during the 20s look test (S01+S02 only)
+  if (o.name && o.name.includes('Silhouette')) o.visible = false;
+  if (o.name && (o.name.includes('Tusks') || o.name.includes('Claws'))) o.visible = false;
+});
+const director = createPolarBearDirector20(world, camera);
+
+// HUD overlay (2D canvas -> texture -> ortho quad)
+const cap2d = document.createElement('canvas');
+cap2d.width = RENDER_W; cap2d.height = RENDER_H;
+const capCtx = cap2d.getContext('2d');
+const capTex = new THREE.CanvasTexture(cap2d);
+capTex.colorSpace = THREE.SRGBColorSpace;
+const capScene = new THREE.Scene();
+const capCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+capScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: capTex, transparent: true })));
+
+function renderCompleteFrame(frame, hudOpts = { showCaptions: true }) {
+  const state = director.evaluateFrame(frame);
+  // 1) 3D scene first
+  renderer.autoClear = true;
+  renderer.render(world.scene, camera);
+  // 2) bake 3D into the 2D layer, grade blends against the REAL image
+  capCtx.clearRect(0, 0, RENDER_W, RENDER_H);
+  capCtx.drawImage(webglCanvas, 0, 0);
+  drawCinematicGrade(capCtx, state.t, { strength: 1 });
+  // 3) HUD on top = crisp readable type (grade does NOT wash captions)
+  drawPolarHUD20(capCtx, state, hudOpts);
+  // 4) letterbox bars over everything
+  drawLetterbox(capCtx, { barRatio: 0.052 });
+  capTex.needsUpdate = true;
+  renderer.autoClear = false;
+  renderer.render(capScene, capCam);
+  renderer.autoClear = true;
+  return state;
+}
+
+window.renderFramePNG = (frame, hudOpts = { showCaptions: true }) => {
+  renderCompleteFrame(frame, hudOpts);
+  return webglCanvas.toDataURL('image/png');
+};
+window.renderFrame = (frame, hudOpts = { showCaptions: true }) => { renderCompleteFrame(frame, hudOpts); };
+window.renderCoverPNG = () => {
+  renderCompleteFrame(240, { showCaptions: false, coverMode: true });
+  return webglCanvas.toDataURL('image/png');
+};
+
+const gl = renderer.getContext();
+const pixelBuf = new Uint8Array(RENDER_W * RENDER_H * 4);
+let activeWS = null;
+let wsWaitResolve = null;
+
+window.connectRawWS = (wsPort, workerId) => new Promise((resolve, reject) => {
+  const ws = new WebSocket(`ws://127.0.0.1:${wsPort}/?w=${workerId}`);
+  ws.binaryType = 'arraybuffer';
+  ws.onmessage = () => {
+    if (wsWaitResolve) {
+      const r = wsWaitResolve;
+      wsWaitResolve = null;
+      r();
+    }
+  };
+  ws.onopen = () => { activeWS = ws; resolve(true); };
+  ws.onerror = (e) => reject(e);
+});
+
+window.streamFramesWS = async (fStart, fEnd) => {
+  if (fStart > 0) {
+    director.evaluateFrame(fStart - 1);
+  }
+  for (let f = fStart; f < fEnd; f++) {
+    renderCompleteFrame(f, { showCaptions: true });
+    gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, pixelBuf);
+    await new Promise((res) => {
+      wsWaitResolve = res;
+      activeWS.send(pixelBuf);
+    });
+  }
+};
+
+window.__IMAX_READY__ = true;
+window.__TOTAL_FRAMES__ = TOTAL20;
+window.__FPS__ = FPS24;
+window.__DBG__ = () => {
+  const objs = [];
+  world.scene.traverse((o) => { if (o.isMesh) {
+    const m = o.material || {};
+    objs.push({ n: o.name || o.type, p: o.getWorldPosition(new THREE.Vector3()).toArray().map(x=>+x.toFixed(1)),
+      mat: m.type, col: m.color ? m.color.getHexString() : null, map: !!m.map, blend: m.blending, trans: m.transparent, op: m.opacity });
+  }});
+  return objs;
+};
+</script>
+</body>
+</html>

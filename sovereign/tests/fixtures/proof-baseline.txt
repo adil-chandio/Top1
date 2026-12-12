@@ -1,0 +1,27 @@
+
+PROOF · 6 claims · sovereign/tests/fixtures/proof-cache
+
+  [OK  ] c1  Stable isotope analysis places the last meal in anadromous fish habita
+         2026  Retracted: Signatures of de-extinction in Pleistocene canid popula
+         doi:10.1016/j.cub.2026.04.045
+         - checked <TS> — retraction status is a snapshot, not a guarantee
+  [OK  ] c2  Bone proteomes show the prey was migratory fish.
+         2023  Bone proteomes from Pleistocene canids reveal dietary isotopic tur
+         doi:10.1038/s41586-023-06056-7
+         - checked <TS> — retraction status is a snapshot, not a guarantee
+  [FAIL] c3  Populations of Pleistocene canids show signatures of dietary reversal.
+         2021  Populations of Pleistocene canids show signatures of dietary rever
+         doi:10.1126/science.abk3491
+         - retraction on record — this line cannot ship
+  [MISS] c4  The evolutionary history of Pleistocene canids in Eurasia is unresolve
+         - no work matched the title
+  [????] c5  The genome dates to fifty-seven thousand years before present.
+         - could not reach the APIs (no cache entry) — unverified, not wrong
+  [FAIL] c6  This fossil assemblage rewrites the canid lineage.
+         2015  Effects of dietary zinc restriction on hepatic metallothionein in 
+         doi:10.1016/j.ydbio.2015.02.012
+         - DOI 10.1016/j.ydbio.2015.02.012 resolves to a different paper (overlap 0%)
+
+BLOCKED — 2 claim(s) cannot ship: c3, c6
+REVIEW  — 2 claim(s) unresolved or weak: c4, c5
+

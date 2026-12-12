@@ -1,0 +1,227 @@
+{
+ "generated_at": "2026-12-12T21:32:37Z",
+ "format": "long",
+ "teardown": {
+  "id": "permafrost-worm-46k",
+  "title": "How a 46,000-Year-Old Frozen Worm Survived Without Freezing",
+  "channel": "",
+  "format": "long",
+  "duration_s": 420.0,
+  "words": 923,
+  "wpm": 131.9,
+  "asl": 13.78,
+  "punctuation": "present",
+  "asl_note": null,
+  "longest_sentence": 17,
+  "outlier_multiple": null,
+  "hook": {
+   "first_sentence_type": "question",
+   "0_5s": "Why didn't 46,000 years of frozen Siberian ice kill this microscopic worm?",
+   "5_15s": "Look through a microscope at thawed Arctic mud, and you watch an Ice Age animal crawl. Nearly all creatures locked in frozen earth leave only bones, crushed teeth, or faint marks in stone.",
+   "15_30s": "This worm had no mate, no liquid water, and not a single beat of measurable metabolism. Yet without a partner, that thawed female began moving, eating bacteria, and laying viable eggs.",
+   "micro_hook_words": 11,
+   "number_in_first_5s": true,
+   "second_person_by_15s": true,
+   "gap_words_in_30s": 7,
+   "time_to_first_number_s": 0.0,
+   "time_to_first_you_s": 5.0
+  },
+  "gap_density_per_100w": 2.3,
+  "number_density_per_100w": 4.4,
+  "metaphors": 1,
+  "superlatives": 0,
+  "twist": {
+   "at_s": 193.0,
+   "at_ratio": 0.46,
+   "line": "Yet under standard light microscopes, taxonomists hit a brick wall trying to identify this Ice Age worm."
+  },
+  "loop_overlap": 0.04,
+  "quarters": [
+   {
+    "quarter": "Q1",
+    "words": 244,
+    "wpm": 139.4,
+    "gap_words": 9,
+    "numbers": 11
+   },
+   {
+    "quarter": "Q2",
+    "words": 227,
+    "wpm": 129.7,
+    "gap_words": 5,
+    "numbers": 12
+   },
+   {
+    "quarter": "Q3",
+    "words": 227,
+    "wpm": 129.7,
+    "gap_words": 4,
+    "numbers": 9
+   },
+   {
+    "quarter": "Q4",
+    "words": 225,
+    "wpm": 128.6,
+    "gap_words": 3,
+    "numbers": 9
+   }
+  ],
+  "readaloud": {
+   "syllables": 1698,
+   "syllable_rate_per_s": 4.04,
+   "longest_breath_words": 13,
+   "unreadable_numbers": []
+  },
+  "title_stats": {
+   "words": 9,
+   "chars": 59,
+   "over_words": false,
+   "over_chars": true
+  },
+  "fixes": []
+ },
+ "curiosity_band": "OPTIMAL",
+ "curiosity_score": 0.167,
+ "novelty_verdict": "DISTINCT",
+ "novelty_distance": 0.879,
+ "novelty_method": "tfidf+concept",
+ "hooklab": {
+  "text": "Why didn't 46,000 years of frozen Siberian ice kill this microscopic worm?",
+  "words": 12,
+  "curiosity": "OPTIMAL",
+  "concreteness": 0.27,
+  "gap_present": true,
+  "number_in_first_5s": true,
+  "second_person": false,
+  "gap_words": 1,
+  "superlatives": 0
+ },
+ "checks": {
+  "duration 120-1200s": true,
+  "wpm 120-175": true,
+  "longest sentence <=22": true,
+  "twist in 40-80%": true,
+  "zero superlatives": true,
+  "no fixes": true,
+  "claim refs resolve": true,
+  "no hard-failed claim ships": true
+ },
+ "claims": {
+  "bound": {
+   "c2": [
+    0.0,
+    5.0,
+    25.0
+   ],
+   "c1": [
+    11.5,
+    31.5,
+    38.5,
+    45.0,
+    80.0,
+    87.0,
+    94.0,
+    101.0,
+    108.0,
+    115.5,
+    122.0,
+    129.5,
+    137.0
+   ],
+   "c3": [
+    18.5,
+    179.0,
+    186.0,
+    193.0,
+    200.0,
+    206.5,
+    213.5,
+    220.5
+   ],
+   "c9": [
+    52.0,
+    59.0,
+    66.0,
+    73.0,
+    144.0,
+    151.0
+   ],
+   "c6": [
+    158.0,
+    164.5
+   ],
+   "c7": [
+    172.0
+   ],
+   "c5": [
+    227.0,
+    234.0,
+    241.0,
+    248.0,
+    255.0,
+    262.0
+   ],
+   "c10": [
+    268.5,
+    275.0,
+    282.0,
+    289.0,
+    296.0,
+    302.5
+   ],
+   "c4": [
+    309.5,
+    351.0,
+    358.0
+   ],
+   "c11": [
+    316.5,
+    323.5,
+    330.5,
+    337.5,
+    344.5
+   ],
+   "c12": [
+    365.0,
+    372.0
+   ],
+   "c8": [
+    379.0,
+    386.0,
+    392.5,
+    400.0
+   ],
+   "c13": [
+    407.0,
+    414.0
+   ]
+  },
+  "unresolved_refs": [],
+  "hard_failed_bound": [],
+  "unbound_factual": [],
+  "verdicts": {
+   "c1": "supported",
+   "c2": "supported",
+   "c3": "supported",
+   "c4": "supported",
+   "c5": "supported",
+   "c6": "supported",
+   "c7": "supported",
+   "c8": "supported",
+   "c9": "supported",
+   "c10": "supported",
+   "c11": "supported",
+   "c12": "supported",
+   "c13": "supported"
+  },
+  "proof_summary": {
+   "total": 13,
+   "supported": 13,
+   "hard_fail": 0,
+   "unresolved": 0,
+   "offline": true
+  },
+  "note": "offline cache unless SOVEREIGN_LIVE_PROOF=1"
+ },
+ "pass": true
+}

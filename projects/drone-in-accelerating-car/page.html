@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Monarch Cam — Drone in an Accelerating Car</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0b0e16; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { loadVerifiedCinemaFonts, assertSafeLatinGlyphs } from '/tools/monarch-v6-imax-sdk/index.js';
+import { FPS, TOTAL_FRAMES, createDroneCarWorld } from '/projects/drone-in-accelerating-car/film_drone_car_world.js';
+import { createDroneCarDirector, activeCaption, CAPTIONS } from '/projects/drone-in-accelerating-car/film_drone_car.js';
+
+assertSafeLatinGlyphs(CAPTIONS.flatMap((c) => [c.l1, c.l2]), 'Drone-Car-Captions');
+await loadVerifiedCinemaFonts();
+
+const params = new URLSearchParams(window.location.search);
+const RENDER_W = parseInt(params.get('w') || '1080', 10);
+const RENDER_H = parseInt(params.get('h') || '1920', 10);
+
+const webglCanvas = document.createElement('canvas');
+webglCanvas.width = RENDER_W;
+webglCanvas.height = RENDER_H;
+document.body.appendChild(webglCanvas);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: webglCanvas, antialias: true, alpha: false,
+  powerPreference: 'high-performance', preserveDrawingBuffer: true,
+});
+renderer.setSize(RENDER_W, RENDER_H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const camera = new THREE.PerspectiveCamera(54, RENDER_W / RENDER_H, 0.1, 60);
+const world = createDroneCarWorld(renderer);
+const director = createDroneCarDirector(world, camera);
+
+// Caption overlay (2D canvas -> texture -> ortho quad, composited INSIDE webgl canvas)
+const cap2d = document.createElement('canvas');
+cap2d.width = RENDER_W; cap2d.height = RENDER_H;
+const capCtx = cap2d.getContext('2d');
+const capTex = new THREE.CanvasTexture(cap2d);
+capTex.colorSpace = THREE.SRGBColorSpace;
+const capScene = new THREE.Scene();
+const capCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+capScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: capTex, transparent: true })));
+
+function drawCaptions(t) {
+  capCtx.clearRect(0, 0, RENDER_W, RENDER_H);
+  const c = activeCaption(t);
+  if (!c) { capTex.needsUpdate = true; return; }
+  const big = Math.round(RENDER_W * 0.085);
+  const small = Math.round(RENDER_W * 0.055);
+  capCtx.textAlign = 'center';
+  // top accent chip
+  capCtx.fillStyle = c.accent || '#FFD400';
+  capCtx.font = '700 ' + small + 'px sans-serif';
+  capCtx.fillText(c.l1, RENDER_W / 2, RENDER_H * 0.115);
+  capCtx.fillStyle = '#FFFFFF';
+  capCtx.font = '800 ' + big + 'px sans-serif';
+  capCtx.fillText(c.l2, RENDER_W / 2, RENDER_H * 0.115 + big * 1.15);
+  // bottom bar
+  capCtx.fillStyle = 'rgba(8,10,16,0.72)';
+  capCtx.fillRect(0, RENDER_H * 0.86, RENDER_W, RENDER_H * 0.1);
+  capCtx.fillStyle = c.accent || '#FFD400';
+  capCtx.font = '700 ' + small + 'px sans-serif';
+  capCtx.fillText(c.hi, RENDER_W / 2, RENDER_H * 0.86 + RENDER_H * 0.062);
+  capTex.needsUpdate = true;
+}
+
+function renderCompleteFrame(frame) {
+  const state = director.evaluateFrame(frame);
+  drawCaptions(state.t);
+  renderer.autoClear = true;
+  renderer.render(world.scene, camera);
+  renderer.autoClear = false;
+  renderer.render(capScene, capCam);
+  renderer.autoClear = true;
+  return state;
+}
+
+window.renderFrame = (frame) => { renderCompleteFrame(frame); };
+window.renderFramePNG = (frame) => { renderCompleteFrame(frame); return webglCanvas.toDataURL('image/png'); };
+window.MONARCH_READY = true;
+</script>
+</body>
+</html>

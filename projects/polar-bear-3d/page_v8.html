@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>MONARCH CAM - Polar Bear v3 BENCHMARK</title>
+<style>html,body{margin:0;padding:0;background:#04070c;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/examples/jsm/":"/node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { loadVerifiedCinemaFonts } from '/tools/monarch-v6-imax-sdk/index.js';
+import { createPolarBearWorld } from '/projects/polar-bear-3d/film_polar_world.js';
+import { createDirector8, drawHUD8, drawVFX8, drawGrade8, drawKinetic8, drawTitleCard8, drawSpecCard8, drawGradeExtra7, FPS24, TOTAL20, clamp01 } from '/projects/polar-bear-3d/film_polar_v8.js';
+import { drawLetterbox } from '/projects/polar-bear-3d/cinematic_kit.js';
+
+await loadVerifiedCinemaFonts();
+for (const sp of [
+  { family: 'Montserrat', url: '/@fs/tmp/v6_runtime/node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2', desc: { style: 'normal', weight: '100 900' } },
+]) {
+  const resp = await fetch(sp.url);
+  if (resp.ok) {
+    const ff = new FontFace(sp.family, await resp.arrayBuffer(), sp.desc);
+    await ff.load();
+    document.fonts.add(ff);
+  }
+}
+await document.fonts.ready;
+
+const params = new URLSearchParams(window.location.search);
+const RENDER_W = parseInt(params.get('w') || '1920', 10);
+const RENDER_H = parseInt(params.get('h') || '1080', 10);
+
+const webglCanvas = document.createElement('canvas');
+webglCanvas.width = RENDER_W;
+webglCanvas.height = RENDER_H;
+document.body.appendChild(webglCanvas);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas: webglCanvas, antialias: true, alpha: false,
+  powerPreference: 'high-performance', preserveDrawingBuffer: true,
+});
+renderer.setSize(RENDER_W, RENDER_H, false);
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.02;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const camera = new THREE.PerspectiveCamera(46, RENDER_W / RENDER_H, 0.1, 120);
+const world = await createPolarBearWorld(renderer);
+
+// ---- glitch fixes (v2 proven): aurora black planes + per-shot silhouettes ----
+const silhouettes = [];
+world.scene.traverse((o) => {
+  if (o.isMesh && o.material && o.material.isMeshBasicMaterial && o.material.map) o.visible = false;
+  if (o.name && (o.name.includes('Silhouette') || o.name.includes('Tusks') || o.name.includes('Claws'))) silhouettes.push(o);
+});
+
+// ---- LIGHT GRADE: deep mood (dark base, warm key, blue rim) ----
+const lights = [];
+world.scene.traverse((o) => { if (o.isLight) lights.push(o); });
+for (const l of lights) {
+  if (l.isHemisphereLight) { l.intensity = 0.30; }
+  else if (l.isDirectionalLight) {
+    if (l.position.x > 0) { l.intensity = 2.45; l.color.setHex(0xffe4b8); }   // key warm
+    else { l.intensity = 2.10; l.color.setHex(0x5a92ff); }                    // rim cold
+  }
+}
+
+// ==================== NIGHT PBR ENV (plastik-killer!) ====================
+{
+  const envScene = new THREE.Scene();
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(50, 16, 12), new THREE.MeshBasicMaterial({ side: THREE.BackSide, color: 0x0a1428 }));
+  envScene.add(dome);
+  const moon = new THREE.Mesh(new THREE.SphereGeometry(6, 12, 8), new THREE.MeshBasicMaterial({ color: 0x9fc4ff }));
+  moon.position.set(30, 22, -18); envScene.add(moon);
+  const warm = new THREE.Mesh(new THREE.SphereGeometry(4, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffc98a }));
+  warm.position.set(-26, 14, 22); envScene.add(warm);
+  const snowGlow = new THREE.Mesh(new THREE.CircleGeometry(60, 24), new THREE.MeshBasicMaterial({ color: 0x33465f }));
+  snowGlow.rotation.x = -Math.PI / 2; snowGlow.position.y = -8; envScene.add(snowGlow);
+  const pm = new THREE.PMREMGenerator(renderer);
+  world.scene.environment = pm.fromScene(envScene, 0.08).texture;
+}
+
+// ==================== TEXTURES (procedural fur/snow/ice) ====================
+const texLoader = new THREE.TextureLoader();
+function loadTex(url, rep) {
+  const t = texLoader.load(url);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  if (rep) t.repeat.set(rep, rep);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+function loadTexN(url, rep) {
+  const t = texLoader.load(url);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  if (rep) t.repeat.set(rep, rep);
+  return t;
+}
+const furNorm = loadTexN('/assets/tex/fur_norm.jpg', 3);
+const snowNorm = loadTexN('/assets/tex/snow_norm.jpg', 10);
+const furTex = loadTex('/assets/tex/fur_soft.jpg', 3);
+const snowTex = loadTex('/assets/tex/snow_ground.jpg', 10);
+const iceTex = loadTex('/assets/tex/ice_rock.jpg', 2);
+// HIDE the built-in SDF wolf (the Fox.glb is the REAL wolf!)
+world.scene.traverse((o) => {
+  if (!o.isMesh || !o.material) return;
+  const n = o.name || '';
+  if (n.startsWith('Wolf')) { o.visible = false; return; }
+  if (n.startsWith('Bear')) { o.visible = false; return; }
+  if (n.includes('GlacierRidge')) { o.visible = false; return; }
+  if (n.startsWith('Bear') && n !== 'BearEyesNose') {
+    o.material.map = furTex;
+    o.material.roughnessMap = furTex;
+    o.material.normalMap = furNorm;
+    o.material.normalScale.set(0.65, 0.65);
+    o.material.roughness = 0.74;
+    if (n.includes('Leg') || n.includes('Tail')) o.material.color.setHex(0xe9edf4);
+    o.material.needsUpdate = true;
+  } else if (n === 'BearEyesNose') {
+    o.material.color.setHex(0x0c0c10); o.material.roughness = 0.28; o.material.metalness = 0.18;
+  } else if (n.includes('Ridge') || n.includes('Shard')) {
+    o.material.map = iceTex; o.material.roughness = 0.62; o.material.needsUpdate = true;
+  }
+});
+// ground = snow texture
+for (const c of world.scene.children) {
+  if (c.isMesh && c.geometry && c.geometry.type === 'BoxGeometry') {
+    c.material.map = snowTex; c.material.normalMap = snowNorm; c.material.normalScale.set(0.9, 0.9);
+    c.material.roughness = 0.92; c.material.needsUpdate = true;
+  }
+  if (c.isMesh && c.geometry && c.geometry.type === 'SphereGeometry') {
+    c.material.map = snowTex; c.material.normalMap = snowNorm; c.material.normalScale.set(0.9, 0.9);
+    c.material.roughness = 0.92; c.material.needsUpdate = true;
+  }
+}
+
+// ==================== REAL DIRE WOLF = Khronos Fox.glb (rigged + clips!) ====================
+for (const o of world.scene.children.slice()) {
+  if (o.name && o.name.startsWith('Wolf')) world.scene.remove(o);
+}
+const foxGLTF = await new GLTFLoader().loadAsync('/assets/animals/Fox.glb');
+const fox = foxGLTF.scene;
+// normalize scale: target ~1.55m tall
+const bbox0 = new THREE.Box3().setFromObject(fox);
+const h0 = bbox0.max.y - bbox0.min.y;
+const foxScale = 1.78 / h0;   // v7b: dire wolf!
+fox.scale.setScalar(foxScale);
+fox.position.set(7.15, 0.55, 2.55);   // v7b: clear of close-ups!
+fox.rotation.y = Math.PI; // face the bear (-X)
+fox.traverse((o) => {
+  if (o.isMesh) {
+    o.castShadow = true; o.receiveShadow = true;
+    if (o.geometry) { o.geometry.computeVertexNormals(); o.geometry.computeBoundingSphere(); }  // FIX broken GLB normals!
+    const m = o.material.clone();
+    if (m.color) m.color.setHex(0xdde2e8);     // BRIGHT winter white (like bear!)
+    m.map = furTex; m.roughnessMap = furTex;   // fur texture!
+    m.normalMap = null;
+    m.flatShading = true;   // readable stylized facets!
+    m.metalness = 0.0; m.roughness = 0.8;
+    if (m.emissive) { m.emissive.setHex(0x232b35); m.emissiveIntensity = 1.0; }
+    o.material = m;
+  }
+});
+world.scene.add(fox);
+// bear nose/eyes = proper wet black
+world.scene.traverse((o) => {
+  if (o.name === 'BearEyesNose' && o.material) {
+    o.material.color.setHex(0x0c0c10);
+    o.material.roughness = 0.28;
+    o.material.metalness = 0.18;
+  }
+});
+// deterministic clip scrub (Survey = standing alert!)
+const foxMixer = new THREE.AnimationMixer(fox);
+const foxClips = {};
+for (const c of foxGLTF.animations) foxClips[c.name.toLowerCase()] = c;
+const foxAct = foxMixer.clipAction(foxClips['walk'] || foxGLTF.animations[0]);  // WALK = standing wolf!
+foxAct.play();
+const foxDur = (foxClips['walk'] || foxGLTF.animations[0]).duration;
+
+// wolf-area fill light (kills the black-silhouette problem!)
+const wolfFill = new THREE.PointLight(0xbfd4ff, 14, 22, 1.6);
+wolfFill.position.set(5.4, 4.2, 3.6);
+world.scene.add(wolfFill);
+
+// ==================== HERO: PENGCUT POLAR BEAR (RIGGED! Idle/Walk/Run!) ====================
+const bearGLTF = await new GLTFLoader().loadAsync('/assets/animals/pengcut_bear.glb');
+const pBear = bearGLTF.scene;
+pBear.traverse((o) => {
+  if (!o.isMesh) return;
+  const col = o.geometry.getAttribute('color');
+  if (col) {
+    for (let i = 0; i < col.count; i++) {
+      const r = col.getX(i), g = col.getY(i), b = col.getZ(i);
+      const lum = 0.3 * r + 0.6 * g + 0.1 * b;
+      if (lum < 0.16) continue;               // keep dark nose/claws!
+      col.setXYZ(i, r + (0.95 - r) * 0.9, g + (0.965 - g) * 0.9, b + (0.99 - b) * 0.9);
+    }
+    if (col.data) col.data.needsUpdate = true;
+    col.needsUpdate = true;
+  }
+  o.material.vertexColors = false;          // kill dark vColor multiply!
+  o.material.color.setHex(0xf2f5fa);        // POLAR WHITE
+  o.material.emissive.setHex(0x1c222c);     // moonlit lift (reads white in night!)
+  o.material.emissiveIntensity = 1.0;
+  o.material.roughness = 0.72; o.material.metalness = 0.02;
+  o.material.map = furTex; o.material.normalMap = furNorm; o.material.normalScale.set(0.5, 0.5);
+  o.material.needsUpdate = true;
+  o.castShadow = true; o.receiveShadow = true;
+});
+const bbB = new THREE.Box3().setFromObject(pBear);
+const sB = 2.18 / (bbB.max.y - bbB.min.y);   // v7b: balanced!
+pBear.scale.setScalar(sB);
+pBear.position.set(0.45, -bbB.min.y * sB, 0.1);
+pBear.rotation.y = Math.PI / 2;   // face +X (story direction!)
+const bearRig = new THREE.Group(); bearRig.add(pBear); world.scene.add(bearRig);
+const bearMixer = new THREE.AnimationMixer(pBear);
+const bearClips = {};
+for (const c of bearGLTF.animations) bearClips[c.name.toLowerCase()] = c;
+let bearMode = 'idle';
+let bearAct = bearMixer.clipAction(bearClips['idle'] || bearGLTF.animations[0]);
+bearAct.play();
+function setBearMode(mode) {
+  if (mode === bearMode || !bearClips[mode]) return;
+  bearMode = mode;
+  bearMixer.stopAllAction();
+  bearAct = bearMixer.clipAction(bearClips[mode]);
+  bearAct.play();
+}
+
+
+// ==================== V7 ENV: AURORA + MOON + GODRAYS + GOBKIT + WIND ====================
+const auroraMats = [];
+{
+  const auroraVS = `varying vec2 vUv; uniform float uT; uniform float uHue;
+    void main(){ vUv = uv; vec3 p = position;
+      p.z += sin(p.x*0.14 + uT*0.7 + uHue*3.0)*2.4 + sin(p.x*0.066 - uT*0.42)*3.4;
+      p.y += sin(p.x*0.11 + uT*0.5 + uHue)*1.5;
+      gl_Position = projectionMatrix*modelViewMatrix*vec4(p,1.0); }`;
+  const auroraFS = `varying vec2 vUv; uniform float uT; uniform float uHue;
+    void main(){
+      float band = smoothstep(0.0,0.32,vUv.y)*smoothstep(1.0,0.5,vUv.y);
+      float ripple = 0.55 + 0.45*sin(vUv.x*21.0 + uT*1.25 + uHue*5.0);
+      vec3 c1 = vec3(0.10,1.25,0.55); vec3 c2 = vec3(0.18,0.72,1.35); vec3 c3 = vec3(1.05,0.32,1.25);
+      vec3 col = mix(mix(c1,c2,0.5+0.5*sin(vUv.x*4.2+uHue*2.0)), c3, 0.30+0.32*sin(vUv.x*3.1-uT*0.3));
+      gl_FragColor = vec4(col, band*ripple*0.72); }`;
+  for (let i = 0; i < 3; i++) {
+    const g = new THREE.PlaneGeometry(150, 17 + i * 5, 130, 12);
+    const m = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+      uniforms: { uT: { value: 0 }, uHue: { value: i * 1.7 } },
+      vertexShader: auroraVS, fragmentShader: auroraFS
+    });
+    const mesh = new THREE.Mesh(g, m);
+    mesh.position.set(-4 + i * 6, 21 + i * 3.6, -30 - i * 5);
+    mesh.rotation.set(0.12, 0.16 - i * 0.11, 0.02);
+    mesh.frustumCulled = false;
+    world.scene.add(mesh);
+    auroraMats.push(m);
+  }
+}
+{
+  const moonTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d');
+    const rg = g.createRadialGradient(128, 128, 20, 128, 128, 128);
+    rg.addColorStop(0, '#f2f8ff'); rg.addColorStop(0.35, '#d8e8ff'); rg.addColorStop(1, 'rgba(160,200,255,0)');
+    g.fillStyle = rg; g.fillRect(0, 0, 256, 256);
+    return new THREE.CanvasTexture(c);
+  })();
+  const moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: moonTex, transparent: true, depthWrite: false, opacity: 0.95 }));
+  moon.scale.setScalar(13);
+  moon.position.set(-24, 20, -40);
+  world.scene.add(moon);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: moonTex, transparent: true, depthWrite: false, opacity: 0.4, blending: THREE.AdditiveBlending }));
+  glow.scale.setScalar(30);
+  glow.position.copy(moon.position);
+  world.scene.add(glow);
+}
+{
+  const rayTex = (() => {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 256;
+    const g = c.getContext('2d');
+    const lg = g.createLinearGradient(0, 0, 0, 256);
+    lg.addColorStop(0, 'rgba(190,220,255,0.55)'); lg.addColorStop(1, 'rgba(190,220,255,0)');
+    g.fillStyle = lg; g.fillRect(0, 0, 64, 256);
+    return new THREE.CanvasTexture(c);
+  })();
+  for (let i = 0; i < 5; i++) {
+    const ray = new THREE.Mesh(new THREE.PlaneGeometry(2.4 + i * 0.7, 34), new THREE.MeshBasicMaterial({
+      map: rayTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.22 - i * 0.02, side: THREE.DoubleSide
+    }));
+    ray.position.set(-16 + i * 7.5, 9.5, -12 - i * 3.5);
+    ray.rotation.set(0, 0.25, -0.42 + i * 0.06);
+    world.scene.add(ray);
+  }
+}
+{
+  const mkRidge = (w, h, z, col, seed) => {
+    const n = 16, pts = [];
+    for (let i = 0; i <= n; i++) {
+      const x = -w / 2 + (w * i) / n;
+      const y = h * (0.35 + 0.30 * Math.sin(i * 1.7 + seed) + 0.18 * Math.sin(i * 0.83 + seed * 2.2));
+      pts.push(new THREE.Vector2(x, Math.max(y, h * 0.12)));
+    }
+    pts.push(new THREE.Vector2(w / 2, -2), new THREE.Vector2(-w / 2, -2));
+    const g = new THREE.ShapeGeometry(new THREE.Shape(pts));
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.92, depthWrite: true }));
+    m.position.set(0, 0, z);
+    world.scene.add(m);
+  };
+  mkRidge(110, 7.5, -34, 0x0a1526, 1.7);
+  mkRidge(95, 5.6, -27, 0x0e1e33, 4.2);
+}
+{
+  const gl = new GLTFLoader();
+  const snowTint = (obj, hex, flat) => {
+    obj.traverse((o) => {
+      if (o.isMesh) {
+        o.material = o.material.clone();
+        o.material.color.setHex(hex);
+        o.material.roughness = 0.88; o.material.metalness = 0.02;
+        o.material.flatShading = flat !== false;
+        o.material.needsUpdate = true;
+      }
+    });
+  };
+  const place = (url, x, y, z, s, ry, hex, flat) => {
+    gl.load(url, (g) => {
+      const o = g.scene;
+      snowTint(o, hex, flat);
+      o.position.set(x, y, z); o.scale.setScalar(s); o.rotation.y = ry;
+      world.scene.add(o);
+    }, undefined, () => {});
+  };
+  const E = '/assets/env/gobkit/';
+  place(E + 'Cliff001.glb', -12.5, 0, -9, 5.2, 0.6, 0xb9cfe4);
+  place(E + 'Cliff002.glb', 11.8, 0, -11.5, 6.4, -1.2, 0xafc6dd);
+  place(E + 'Cliff003.glb', -7.2, 0, -15.5, 7.2, 2.1, 0x9fb9d2);
+  place(E + 'Hill001.glb', 9.5, 0, -17.5, 11.5, -0.5, 0xcfe2f2);
+  place(E + 'Bush001.glb', -6.4, 0, 2.2, 1.9, 1.4, 0xd8e8f6);
+  place(E + 'Bush002.glb', 8.2, 0, -2.8, 2.3, -0.8, 0xcfe2f2);
+  place(E + 'Cloud001.glb', -14, 14.5, -24, 7.5, 0.3, 0xeef6ff, false);
+  place(E + 'Cloud002.glb', 8, 17.5, -30, 9.5, 1.2, 0xe8f2ff, false);
+  place(E + 'Cloud003.glb', -2, 20, -36, 11, -0.7, 0xf2f8ff, false);
+}
+let windLines = null, windBase = null;
+{
+  const N = 420;
+  const pos = new Float32Array(N * 6);
+  windBase = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    const x = (Math.random() - 0.5) * 34, y = 0.3 + Math.random() * 7, z = (Math.random() - 0.5) * 30;
+    windBase[i * 3] = x; windBase[i * 3 + 1] = y; windBase[i * 3 + 2] = z;
+    pos[i * 6] = x; pos[i * 6 + 1] = y; pos[i * 6 + 2] = z;
+    pos[i * 6 + 3] = x + 0.9 + Math.random() * 0.9; pos[i * 6 + 4] = y + 0.10; pos[i * 6 + 5] = z;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  windLines = new THREE.LineSegments(g, new THREE.LineBasicMaterial({
+    color: 0xaed4ee, transparent: true, opacity: 0.30, depthWrite: false, blending: THREE.AdditiveBlending
+  }));
+  windLines.frustumCulled = false;
+  world.scene.add(windLines);
+}
+{
+  const _wu = world.update.bind(world);
+  world.update = (t) => {
+    _wu(t);
+    for (const m of auroraMats) m.uniforms.uT.value = t;
+    if (windLines) {
+      const arr = windLines.geometry.getAttribute('position').array;
+      const N = windBase.length / 3;
+      for (let i = 0; i < N; i++) {
+        const bx = windBase[i * 3], by = windBase[i * 3 + 1], bz = windBase[i * 3 + 2];
+        const drift = ((t * 7.5 + i * 0.61) % 34) - 17;
+        const x = ((bx + drift + 51) % 34) - 17;
+        arr[i * 6] = x; arr[i * 6 + 1] = by; arr[i * 6 + 2] = bz;
+        arr[i * 6 + 3] = x + 1.35; arr[i * 6 + 4] = by + 0.12; arr[i * 6 + 5] = bz;
+      }
+      windLines.geometry.getAttribute('position').needsUpdate = true;
+    }
+  };
+}
+
+
+// ==================== V8: 3D HERO TEXT PLANES (true in-scene kinetic type!) ====================
+const heroWords = [];
+{
+  const mkWordPlane = (text, sub, colorTop, colorBot, pos, scale, startT, endT) => {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 320;
+    const g = c.getContext('2d');
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    // layered 3D extrude!
+    for (let d = 16; d >= 1; d--) {
+      g.fillStyle = 'rgba(6,12,22,0.72)';
+      g.font = '900 148px "Montserrat Variable", sans-serif';
+      g.fillText(text, 512 + d * 2.2, 132 + d * 2.2);
+    }
+    g.font = '900 148px "Montserrat Variable", sans-serif';
+    const gr = g.createLinearGradient(0, 10, 0, 190);
+    gr.addColorStop(0, colorTop); gr.addColorStop(1, colorBot);
+    g.lineWidth = 14; g.strokeStyle = 'rgba(5,10,18,0.95)';
+    g.strokeText(text, 512, 132);
+    g.fillStyle = gr;
+    g.fillText(text, 512, 132);
+    if (sub) {
+      g.font = '700 54px "IBM Plex Mono", monospace';
+      g.lineWidth = 8; g.strokeStyle = 'rgba(5,10,18,0.9)';
+      g.strokeText(sub, 512, 262);
+      g.fillStyle = '#d8e6f4';
+      g.fillText(sub, 512, 262);
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(scale * 3.2, scale), new THREE.MeshBasicMaterial({
+      map: tex, transparent: true, depthWrite: false, opacity: 0
+    }));
+    m.position.set(pos[0], pos[1], pos[2]);
+    world.scene.add(m);
+    heroWords.push({ m, startT, endT, baseY: pos[1], phase: heroWords.length * 2.1 });
+  };
+  mkWordPlane('700 KG', 'MASS CLASS: ULTRA', '#fffbe8', '#ffb300', [-1.6, 3.1, -1.2], 1.35, 9.2, 13.2);
+  mkWordPlane('APEX', 'PREDATOR INDEX', '#d8fbff', '#28b8ff', [2.9, 2.7, -1.6], 1.05, 10.1, 13.0);
+  mkWordPlane('KING', 'OF THE ARCTIC', '#fffbe8', '#ffd400', [-2.2, 2.9, -2.2], 1.15, 12.2, 15.1);
+}
+{
+  const _wu2 = world.update.bind(world);
+  world.update = (t) => {
+    _wu2(t);
+    for (const hw of heroWords) {
+      const kIn = clamp01((t - hw.startT) / 0.55);
+      const kOut = clamp01((hw.endT - t) / 0.5);
+      const a = Math.min(kIn, kOut);
+      hw.m.material.opacity = a * 0.93;
+      const rise = 1 - Math.pow(1 - kIn, 3);
+      hw.m.position.y = hw.baseY - (1 - rise) * 0.9 + Math.sin(t * 1.15 + hw.phase) * 0.06;
+      hw.m.rotation.y = Math.sin(t * 0.6 + hw.phase) * 0.14;
+      const s = 0.82 + 0.18 * rise;
+      hw.m.scale.setScalar(s);
+    }
+  };
+}
+
+// ==================== THE ANIMATOR (JAAN LAYER) ====================
+const cast = { bear: {}, wolf: {} };
+world.scene.traverse((o) => {
+  const n = o.name || '';
+  if (n === 'BearTorsoSDF') cast.bear.torso = o;
+  else if (n === 'BearHeadSDF') cast.bear.head = o;
+  else if (n === 'BearJawSDF') cast.bear.jaw = o;
+  else if (n === 'BearForeLegL') cast.bear.flL = o;
+  else if (n === 'BearForeLegR') cast.bear.flR = o;
+  else if (n === 'BearHindLegL') cast.bear.hlL = o;
+  else if (n === 'BearHindLegR') cast.bear.hlR = o;
+  else if (n === 'BearTail') cast.bear.tail = o;
+  else if (n === 'WolfTorsoSDF') cast.wolf.torso = o;
+  else if (n === 'WolfHeadSDF') cast.wolf.head = o;
+  else if (n === 'WolfTail') cast.wolf.tail = o;
+});
+
+// ==================== FACE DETAILS (eyes + mouth = readability!) ====================
+function darkMat(hex, rough) {
+  return new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: 0.06, emissive: 0x06080b, emissiveIntensity: 1.0 });
+}
+if (cast.bear.head) {
+  const hp = new THREE.Vector3();
+  cast.bear.head.getWorldPosition(hp);
+  const face = new THREE.Group();
+  const eyeGeo = new THREE.SphereGeometry(0.047, 18, 14);
+  const glintGeo = new THREE.SphereGeometry(0.018, 10, 8);
+  const mouthGeo = new THREE.BoxGeometry(0.235, 0.013, 0.022);
+  for (const s of [-1, 1]) {
+    const eye = new THREE.Mesh(eyeGeo, darkMat(0x0d1115, 0.3));
+    eye.position.set(1.150 - hp.x, 2.402 - hp.y, s * 0.112 - hp.z);
+    face.add(eye);
+    const glint = new THREE.Mesh(glintGeo, new THREE.MeshStandardMaterial({ color: 0xe2ecf6, roughness: 0.18, emissive: 0x9db6d2, emissiveIntensity: 0.7 }));
+    glint.position.set(1.168 - hp.x, 2.426 - hp.y, s * 0.132 - hp.z);
+    face.add(glint);
+    const mouth = new THREE.Mesh(mouthGeo, darkMat(0x12171d, 0.5));
+    mouth.position.set(1.372 - hp.x, 2.182 - hp.y, s * 0.086 - hp.z);
+    mouth.rotation.z = -0.33;
+    face.add(mouth);
+  }
+  cast.bear.head.add(face);
+}
+
+function animateCast(t) {
+  const b = cast.bear;
+  if (b.torso) {
+    const breath = 1 + 0.017 * Math.sin(t * 2 * Math.PI / 3.1);
+    b.torso.scale.set(1, breath, breath * 0.995);
+    b.torso.rotation.z = 0.018 * Math.sin(t * 0.9);
+  }
+  if (b.head) {
+    b.head.rotation.y = 0.17 * Math.sin(t * 0.42 + 1.2) + 0.06 * Math.sin(t * 1.1);
+    b.head.rotation.x = -0.035 + 0.045 * Math.sin(t * 0.55 + 0.6);
+    b.head.rotation.z = 0.03 * Math.sin(t * 0.33 + 2.1);
+  }
+  if (b.jaw) b.jaw.rotation.x = 0.045 + 0.05 * Math.max(0, Math.sin(t * 0.7 + 2));
+  if (b.tail) {
+    b.tail.rotation.y = 0.32 * Math.sin(t * 1.6);
+    b.tail.rotation.x = 0.10 * Math.sin(t * 2.3);
+  }
+  // leg walk cycle (strong in S1 = walking approach, subtle idle otherwise)
+  const inS1 = t < 2.2;
+  const amp = inS1 ? 0.32 : 0.085;
+  const w = 2 * Math.PI * t / 1.35;
+  if (b.flL) {
+    b.flL.rotation.z = amp * Math.sin(w);
+    b.flR.rotation.z = amp * Math.sin(w + Math.PI);
+    b.hlL.rotation.z = amp * Math.sin(w + Math.PI * 0.82);
+    b.hlR.rotation.z = amp * Math.sin(w + Math.PI * 1.82);
+  }
+  // body bob while walking
+  if (b.torso && inS1) b.torso.position.y = 0.042 * Math.abs(Math.sin(w));
+
+  const wf = cast.wolf;
+  if (wf.torso) wf.torso.scale.set(1, 1 + 0.014 * Math.sin(t * 2 * Math.PI / 2.6 + 1.4), 1);
+  if (wf.head) {
+    wf.head.rotation.y = 0.22 * Math.sin(t * 0.5 + 2.6);
+    wf.head.rotation.x = 0.05 * Math.sin(t * 0.8);
+  }
+  if (wf.tail) wf.tail.rotation.y = 0.38 * Math.sin(t * 1.9 + 1);
+}
+// ================================================================
+
+const director = createDirector8(world, camera);
+
+const cap2d = document.createElement('canvas');
+cap2d.width = RENDER_W; cap2d.height = RENDER_H;
+const capCtx = cap2d.getContext('2d');
+const capTex = new THREE.CanvasTexture(cap2d);
+capTex.colorSpace = THREE.SRGBColorSpace;
+const capScene = new THREE.Scene();
+const capCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+capScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: capTex, transparent: true })));
+
+const breathVec = new THREE.Vector3(1.52, 2.30, 0.12); // muzzle front (world)
+
+function renderCompleteFrame(frame, hudOpts = { showCaptions: true }) {
+  const state = director.evaluateFrame(frame);
+  animateCast(state.t);
+  foxMixer.setTime((state.t % foxDur));   // deterministic scrub
+  setBearMode((state.t < 2.6 || (state.t > 12.8 && state.t < 15.6)) ? 'walk' : 'idle');
+  bearMixer.setTime(state.t % ((bearClips[bearMode] || bearGLTF.animations[0]).duration));
+  // silhouettes ONLY during S4 gauntlet tease (6.25-8.58s)
+  const showSil = state.t >= 6.15 && state.t < 8.62;
+  for (const s of silhouettes) {
+    s.visible = showSil;
+    if (s.material && s.material.color) s.material.color.setHex(0x14202a);
+  }
+
+  renderer.autoClear = true;
+  renderer.render(world.scene, camera);
+
+  // breath vapor screen pos
+  const bp = breathVec.clone().project(camera);
+  const breathAt = [
+    (bp.x * 0.5 + 0.5) * RENDER_W,
+    (-bp.y * 0.5 + 0.5) * RENDER_H,
+    bp.z < 1 ? 0.85 : 0,
+  ];
+
+  capCtx.clearRect(0, 0, RENDER_W, RENDER_H);
+  capCtx.drawImage(webglCanvas, 0, 0);
+  drawGrade8(capCtx, state.t);
+  drawGradeExtra7(capCtx, state.t);
+  drawVFX8(capCtx, state, { breathAt });
+  // === V8.1: captions AFTER VFX fog (fog was white-outing the text!!!) + dark scrim ===
+  if (hudOpts.showCaptions !== false) {
+    const scrim = capCtx.createLinearGradient(0, 1080 * 0.58, 0, 1080);
+    scrim.addColorStop(0, 'rgba(4,9,16,0)');
+    scrim.addColorStop(1, 'rgba(4,9,16,0.62)');
+    capCtx.fillStyle = scrim;
+    capCtx.fillRect(0, 1080 * 0.58, 1920, 1080 * 0.42);
+    drawKinetic8(capCtx, state);        // word-level kinetic captions!
+    drawSpecCard8(capCtx, state);       // animated spec card (S5 window!)
+    drawTitleCard8(capCtx, state);      // 3D slam title (S8!)
+  }
+  drawLetterbox(capCtx, { barRatio: 0.052 });
+  capTex.needsUpdate = true;
+  renderer.autoClear = false;
+  renderer.render(capScene, capCam);
+  renderer.autoClear = true;
+  return state;
+}
+
+window.renderFramePNG = (frame, hudOpts = { showCaptions: true }) => {
+  renderCompleteFrame(frame, hudOpts);
+  return webglCanvas.toDataURL('image/png');
+};
+window.renderFrame = (frame, hudOpts = { showCaptions: true }) => { renderCompleteFrame(frame, hudOpts); };
+window.renderCoverPNG = () => {
+  renderCompleteFrame(420, { showCaptions: false, coverMode: true });
+  return webglCanvas.toDataURL('image/png');
+};
+
+const gl = renderer.getContext();
+const pixelBuf = new Uint8Array(RENDER_W * RENDER_H * 4);
+let activeWS = null;
+let wsWaitResolve = null;
+
+window.connectRawWS = (wsPort, workerId) => new Promise((resolve, reject) => {
+  const ws = new WebSocket(`ws://127.0.0.1:${wsPort}/?w=${workerId}`);
+  ws.binaryType = 'arraybuffer';
+  ws.onmessage = () => {
+    if (wsWaitResolve) {
+      const r = wsWaitResolve;
+      wsWaitResolve = null;
+      r();
+    }
+  };
+  ws.onopen = () => { activeWS = ws; resolve(true); };
+  ws.onerror = (e) => reject(e);
+});
+
+window.streamFramesWS = async (fStart, fEnd) => {
+  if (fStart > 0) {
+    director.evaluateFrame(fStart - 1);
+  }
+  for (let f = fStart; f < fEnd; f++) {
+    renderCompleteFrame(f, { showCaptions: true });
+    gl.readPixels(0, 0, RENDER_W, RENDER_H, gl.RGBA, gl.UNSIGNED_BYTE, pixelBuf);
+    await new Promise((res) => {
+      wsWaitResolve = res;
+      activeWS.send(pixelBuf);
+    });
+  }
+};
+
+window.__M = { world, get foxMixer(){ return foxMixer; }, get foxClips(){ return foxClips; }, get fox(){ return fox; } };
+await Promise.all([
+  document.fonts.load('800 76px "Montserrat Variable"'),
+  document.fonts.load('900 150px "Montserrat Variable"'),
+  document.fonts.load('700 25px "IBM Plex Mono"'),
+]).catch(() => {});
+window.__IMAX_READY__ = true;
+window.__TOTAL_FRAMES__ = TOTAL20;
+window.__FPS__ = FPS24;
+window.__DBG__ = () => ({ bear: Object.keys(cast.bear), wolf: Object.keys(cast.wolf), sil: silhouettes.length, lights: lights.length });
+</script>
+</body>
+</html>

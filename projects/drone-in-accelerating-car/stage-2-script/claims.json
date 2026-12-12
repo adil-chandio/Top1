@@ -1,0 +1,51 @@
+[
+  {
+    "id": "c1",
+    "text": "A hovering drone inside an accelerating truck drifts toward the back, but only slightly - the air dragged along by the vehicle pushes it forward until it matches the truck's speed.",
+    "category": "published-finding",
+    "source": "The Action Lab experiment (2024), reported by DroneXL 2024-08-21 and LaughingSquid 2024-08-20",
+    "url": "https://dronexl.co/2024/08/21/drone-experiment-moving-vehicles/"
+  },
+  {
+    "id": "c2",
+    "text": "A neutrally buoyant helium balloon (average density equal to air) does not move at all relative to the vehicle during acceleration.",
+    "category": "published-finding",
+    "source": "Same Action Lab experiment (17 g balloon, weighted to float mid-cabin)",
+    "url": "https://dronexl.co/2024/08/21/drone-experiment-moving-vehicles/"
+  },
+  {
+    "id": "c3",
+    "text": "Acceleration sets up a linear pressure gradient in the cabin air: pressure increases from front to back, like a water column rotated 90 degrees.",
+    "category": "modelled-reconstruction",
+    "source": "Physics Stack Exchange derivation (2013), consistent with WIRED 2014 explainer",
+    "url": "https://physics.stackexchange.com/questions/53475/a-fly-in-an-accelerating-car"
+  },
+  {
+    "id": "c4",
+    "text": "A small object's acceleration relative to the car is (rho_air/rho_object - 1) * a: denser-than-air drifts backward, lighter-than-air drifts forward, equal density does not drift.",
+    "category": "modelled-reconstruction",
+    "source": "Physics Stack Exchange closed-form derivation (boxed result)",
+    "url": "https://physics.stackexchange.com/questions/53475/a-fly-in-an-accelerating-car"
+  },
+  {
+    "id": "c5",
+    "text": "A micro drone with no position sensors slammed the back wall in a Tesla Model X test; a DJI drone's sensors kept it from hitting the wall.",
+    "category": "published-finding",
+    "source": "CarBuzz / Car Advice experiment (2017)",
+    "url": "https://carbuzz.com/news/have-you-ever-wondered-what-would-happen-to-a-drone-in-a-car"
+  },
+  {
+    "id": "c6",
+    "text": "A helium balloon in a car moves opposite to the passengers when braking - same pressure-gradient mechanism, framed via the equivalence principle.",
+    "category": "published-finding",
+    "source": "WIRED 'What's Up With That' (2014)",
+    "url": "https://www.wired.com/2014/06/whats-up-balloon-acceleration-physics/"
+  },
+  {
+    "id": "c7",
+    "text": "Fish in a moving bowl do not slam into the back because their average density matches the water and they move with it.",
+    "category": "illustration",
+    "source": "Analogy stated in the Action Lab explanation (DroneXL report)",
+    "url": "https://dronexl.co/2024/08/21/drone-experiment-moving-vehicles/"
+  }
+]

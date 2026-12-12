@@ -1,0 +1,15 @@
+{
+  "grammar": "y2_vox",
+  "duration": 5.5,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "theme": "paper",
+  "data": { "title": "FAT LAYER: 10 cm", "sub": "saber penetration: 4 cm" },
+  "cues": [
+    { "at": 0.2, "kind": "title", "text": "THE BEAR TANKS IT." },
+    { "at": 1.6, "kind": "point", "text": "10 cm of fat. 4 cm of penetration." },
+    { "at": 3.2, "kind": "highlight", "text": "muscle: UNTOUCHED." },
+    { "at": 4.4, "kind": "point", "text": "POLAR BEAR vs THE ICE AGE" }
+  ]
+}

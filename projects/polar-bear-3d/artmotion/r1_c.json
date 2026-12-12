@@ -1,0 +1,46 @@
+{
+ "grammar": "t3_finance_chart",
+ "duration": 7.5,
+ "fps": 24,
+ "width": 1920,
+ "height": 1080,
+ "theme": "navy",
+ "data": {
+  "title": "BODY MASS (LB)",
+  "series": [
+   {
+    "label": "POLAR BEAR",
+    "value": 1100
+   },
+   {
+    "label": "SMILODON",
+    "value": 700
+   }
+  ]
+ },
+ "cues": [
+  {
+   "at": 0.3,
+   "kind": "title",
+   "text": "AGAINST A BEAR 400 LB HEAVIER?"
+  },
+  {
+   "at": 2.6,
+   "kind": "bar",
+   "data": {
+    "highlight": 0,
+    "text": "It cannot hold him still."
+   }
+  },
+  {
+   "at": 5.2,
+   "kind": "number",
+   "text": "400",
+   "data": {
+    "suffix": " LB",
+    "label": "weight gap decides the grapple"
+   }
+  }
+ ],
+ "finish": "punch"
+}

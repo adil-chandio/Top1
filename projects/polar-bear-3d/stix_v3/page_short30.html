@@ -1,0 +1,144 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>SHORT 30s — THE FAT SHIELD (vertical!)</title>
+<style>html,body{margin:0;background:#0D121A}canvas{display:block}</style></head>
+<body>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<script src="../../../.agents/skills/huashu-art-motion/scripts/engine/lib/util.js"></script>
+<script src="../../../.agents/skills/huashu-art-motion/scripts/engine/lib/paint.js"></script>
+<script src="../../../.agents/skills/huashu-art-motion/scripts/engine/lib/motion.js"></script>
+<script src="../../../.agents/skills/huashu-art-motion/scripts/engine/lib/typo.js"></script>
+<script src="../../../.agents/skills/huashu-art-motion/scripts/engine/lib/toon.js"></script>
+<script src="stix_character.js"></script>
+<script>
+(() => {
+const { clamp, lerp } = U;
+const W = 1080, H = 1920;
+
+const SLAMS = [
+  { at: 0.9, dur: 2.6, lines: [['10 CM', 150, '#EEF3FA', 0.16], ['OF FAT.', 150, '#F7C35F', 0.28]] },
+  { at: 3.7, dur: 2.9, lines: [['vs 11-INCH', 108, '#EEF3FA', 0.15], ['SABER TEETH.', 108, '#E86452', 0.25]] },
+  { at: 21.1, dur: 2.7, lines: [['THE BITE NEVER', 92, '#EEF3FA', 0.15], ['REACHES MUSCLE.', 92, '#3AD4BE', 0.25]] },
+  { at: 24.0, dur: 2.8, lines: [['THE BEAR', 132, '#EEF3FA', 0.16], ['TANKS IT.', 132, '#F7C35F', 0.28]] },
+];
+const TITLE = { at: 27.0, l1: 'POLAR BEAR', l2: 'vs THE ICE AGE' };
+const CAPS = [
+  [0.35, 0.85, 'One shield.'], [6.7, 10.6, 'Watch the physics.'], [27.2, 29.8, 'Follow — part 2: the claw.'],
+];
+const STIXKEYS = [
+  [0.0, 'rest', 'smirk'], [0.4, 'shock', 'shock'], [3.7, 'point', 'talk'],
+  [6.7, 'shock', 'shock'], [21.1, 'point', 'talk'], [24.0, 'eureka', 'grin'], [27.0, 'cross', 'smirk'],
+];
+const BLINKS = [2.9, 5.9, 20.2, 23.2, 26.2];
+
+window.drawShort30 = function (t) {
+  const c = document.getElementById('cv').getContext('2d');
+  c.fillStyle = '#0D121A'; c.fillRect(0, 0, W, H);
+  const g = c.createRadialGradient(W * 0.5, H * 0.34, 60, W * 0.5, H * 0.34, 1100);
+  g.addColorStop(0, 'rgba(20,29,43,0.95)'); g.addColorStop(1, 'rgba(13,18,26,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  // aurora ribbons (top!)!
+  const au = 0.30 + 0.10 * Math.sin(t * 0.9);
+  c.save(); c.globalAlpha = au;
+  for (let i = 0; i < 3; i++) {
+    c.strokeStyle = ['#2E8F7C', '#3AD4BE', '#4F7FD9'][i];
+    c.lineWidth = 40 - i * 10;
+    c.beginPath();
+    for (let x = -80; x <= W + 80; x += 40) {
+      const y = H * 0.10 + i * 36 + Math.sin(x * 0.007 + t * 0.5 + i) * 30;
+      x === -80 ? c.moveTo(x, y) : c.lineTo(x, y);
+    }
+    c.stroke();
+  }
+  c.restore();
+  // snow!
+  c.fillStyle = 'rgba(238,243,250,0.5)';
+  for (let i = 0; i < 46; i++) {
+    const x = (i * 137.5 + t * (14 + i % 5) * 3.2) % (W + 40) - 20;
+    const y = (i * 91.3 + t * (26 + i % 7) * 2.4) % (H + 40) - 20;
+    c.beginPath(); c.arc(x, y, 1.6 + (i % 3), 0, U.TAU); c.fill();
+  }
+  // floor glow!
+  const fg = c.createLinearGradient(0, H * 0.82, 0, H);
+  fg.addColorStop(0, 'rgba(247,195,95,0.14)'); fg.addColorStop(1, 'rgba(247,195,95,0)');
+  c.fillStyle = fg; c.fillRect(0, H * 0.82, W, H * 0.18);
+
+  const ts = MO.step(t, 24);
+  const st = TOON.poseAt(STIXKEYS, ts, STIX_POSES);
+  const cur = STIXKEYS.filter(k => ts >= k[0]).pop();
+  const phrase = cur ? cur[2] : 'smirk';
+  const flap = [0, 1, 2, 1, 0, 1][Math.floor(MO.step(ts, 12) * 12) % 6];
+  const mouth = phrase === 'smirk' ? 0 : phrase === 'shock' ? 2 : phrase === 'grin' || phrase === 'laugh' ? 3 : flap;
+  const eyes = phrase === 'shock' ? 'wide' : phrase === 'laugh' ? 'closed' : 'sharp';
+  const blink = TOON.blinkAt(ts, BLINKS) && eyes === 'sharp';
+  const shT = ts - 6.7;
+  const z = shT >= 0 && shT < 1.3 ? 1 + 0.18 * (1 - MO.springHz(shT, 3, 11)) : 1;
+  const arrive = clamp(t / 0.5);
+  const pop = arrive < 1 ? MO.expoOut(arrive) : 1 + 0.03 * Math.sin((arrive - 1) * 9) * Math.exp(-(arrive - 1) * 4);
+  c.save();
+  c.translate(W * 0.5, H * 0.80); c.scale(pop * z, pop * z); c.translate(-W * 0.5, -H * 0.80);
+  drawStix(c, {
+    x: W * 0.5, y: H * 0.80, s: 158, pose: st.pose, squash: st.squash, mouth, eyes, blink,
+    bob: Math.sin(ts * 2.1) * 4, tilt: Math.sin(ts * 1.3) * 0.02, browUp: phrase === 'shock',
+  });
+  if (shT >= 0.3 && shT < 1.3) {
+    const p = clamp((shT - 0.3) / 0.8);
+    const sx = W * 0.5 + 235, sy = H * 0.58 - p * 26;
+    c.fillStyle = '#9ADCF0'; c.strokeStyle = '#141414'; c.lineWidth = 5;
+    c.beginPath(); c.moveTo(sx, sy - 30); c.quadraticCurveTo(sx + 19, sy, sx, sy + 14); c.quadraticCurveTo(sx - 19, sy, sx, sy - 30); c.closePath(); c.fill(); c.stroke();
+  }
+  c.restore();
+
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  for (const s of SLAMS) {
+    const l = t - s.at, out = s.at + s.dur - t;
+    if (l < 0 || out <= 0) continue;
+    const a = clamp(l / 0.16) * clamp(out / 0.18);
+    const k = MO.expoOut(clamp(l / 0.30));
+    const sc = lerp(1.24, 1, k);
+    c.save(); c.globalAlpha = a;
+    for (const [txt, size, col, yy] of s.lines) {
+      c.save();
+      c.translate(W * 0.5, H * yy);
+      c.scale(sc, sc);
+      c.font = `800 ${size}px system-ui, sans-serif`;
+      c.fillStyle = 'rgba(0,0,0,0.55)';
+      c.fillText(txt, 5, 8);
+      c.fillStyle = col;
+      c.fillText(txt, 0, 0);
+      c.restore();
+    }
+    c.restore();
+  }
+  if (t >= TITLE.at) {
+    const l = t - TITLE.at;
+    const k = MO.expoOut(clamp(l / 0.5));
+    c.save(); c.globalAlpha = clamp(l / 0.2);
+    c.textAlign = 'center';
+    c.font = '900 118px system-ui, sans-serif';
+    c.fillStyle = 'rgba(0,0,0,0.55)'; c.fillText(TITLE.l1, W * 0.5 + 5, H * 0.16 + 8);
+    c.fillStyle = '#EEF3FA'; c.fillText(TITLE.l1, W * 0.5, H * 0.16);
+    c.font = '800 82px system-ui, sans-serif';
+    c.fillStyle = 'rgba(0,0,0,0.55)'; c.fillText(TITLE.l2, W * 0.5 + 4, H * 0.235 + 7);
+    c.fillStyle = '#F7C35F'; c.fillText(TITLE.l2, W * 0.5, H * 0.235);
+    c.fillStyle = '#F7C35F';
+    c.fillRect(W * 0.5 - 180 * k, H * 0.285, 360 * k, 6);
+    c.restore();
+  }
+  const cap = CAPS.find(k => t >= k[0] && t < k[1]);
+  if (cap) {
+    const l = t - cap[0], out = cap[1] - t;
+    c.globalAlpha = clamp(l / 0.2) * clamp(out / 0.2);
+    c.font = '700 34px system-ui, sans-serif'; c.textAlign = 'center';
+    c.fillStyle = '#F7C35F';
+    c.fillText(cap[2], W * 0.5, H * 0.945);
+    c.globalAlpha = 1;
+  }
+};
+})();
+window.renderFramePNG = async function (frame) {
+  drawShort30(frame / 24);
+  return document.getElementById('cv').toDataURL('image/png');
+};
+window.__IMAX_READY__ = true;
+</script>
+</body></html>

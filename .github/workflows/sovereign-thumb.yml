@@ -1,0 +1,41 @@
+name: Sovereign thumbnails
+
+# Thumbnail rotation: needs YT_CLIENT_ID + YT_CLIENT_SECRET + YT_REFRESH_TOKEN.
+# Mint them once with: python3 sovereign/yt_oauth_setup.py steps
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: 'Path to a thumbab plan JSON inside the repo'
+        required: true
+        default: 'sovereign/out/thumbab-plan.json'
+      step:
+        description: 'Which planned variant to rotate to now'
+        required: true
+        default: '1'
+
+jobs:
+  rotate:
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the OAuth secrets are in place
+        run: |
+          missing=""
+          [ -n "$YT_CLIENT_ID" ] || missing="$missing YT_CLIENT_ID"
+          [ -n "$YT_CLIENT_SECRET" ] || missing="$missing YT_CLIENT_SECRET"
+          [ -n "$YT_REFRESH_TOKEN" ] || missing="$missing YT_REFRESH_TOKEN"
+          if [ -n "$missing" ]; then
+            echo "Missing secrets:$missing"
+            echo "Run: python3 sovereign/yt_oauth_setup.py steps"
+            exit 1
+          fi
+          echo "all three OAuth secrets present"
+
+      - name: Rotate thumbnails to the planned variant
+        run: python3 sovereign/thumbab.py rotate --plan "${{ github.event.inputs.plan }}" --step "${{ github.event.inputs.step }}"

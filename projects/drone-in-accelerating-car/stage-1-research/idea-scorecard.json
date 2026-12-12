@@ -1,0 +1,24 @@
+{
+  "idea": "Drone inside an accelerating car — where does it go?",
+  "video_id_source": "SGevDXqYnXs",
+  "scored_at": "2026-12-03T01:20:00Z",
+  "scores": {
+    "promiseClarity": {"max": 18, "got": 18, "why": "one line: car accelerates, drone drifts back but the air catches it"},
+    "visibleProof": {"max": 19, "got": 19, "why": "3D shows drone + colour-coded pressure layers + balloon comparison + density scale"},
+    "novelty": {"max": 11, "got": 9, "why": "Action Lab did the truck test (Aug 2024); nobody shows the invisible pressure wall as cinematic 3D with the formula reveal in desi voice"},
+    "evidence": {"max": 13, "got": 13, "why": "experiment reports (Action Lab 2024, CarBuzz 2017) + closed-form derivation (Phys SE 2013) + WIRED 2014 balloon explainer"},
+    "emotionalStakes": {"max": 8, "got": 6, "why": "curiosity cost only, no harm/save stake"},
+    "formatFit": {"max": 7, "got": 7, "why": "75-80s vertical Short: question -> guess -> experiment -> twist -> formula -> payoff"},
+    "rights": {"max": 5, "got": 5, "why": "100% modelled 3D illustration, zero copyrighted footage"},
+    "feasibility": {"max": 4, "got": 4, "why": "Monarch Cam V6.2 IMAX engine: interior scene + rigid bodies + particles"}
+  },
+  "total": 81,
+  "pass": true,
+  "coverage_audit": {
+    "top_existing": "The Action Lab - drone in accelerating truck (Aug 2024, experiment only, no 3D mechanism reveal)",
+    "our_source_clip": "Kamzor balak (Bengali classroom, relative motion only, 23.5K views, 7.3x outlier)",
+    "gap": "no cinematic 3D pressure-gradient visualisation; no density-scale (drone vs balloon vs fish) story; no desi-voice version"
+  },
+  "differentiation": "We show the INVISIBLE: the linear pressure wall inside the cabin, rendered in 3D, and land the (rho_air/rho_obj - 1)*a formula as the punchline that also explains the helium balloon and the fish bowl.",
+  "saturation_kill": false
+}

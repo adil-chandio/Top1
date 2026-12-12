@@ -1,0 +1,27 @@
+{
+ "generated_at": "2026-12-12T20:43:13Z",
+ "rule": "published_at older than 365 days AND outlier >= 10x",
+ "sort": "outlier",
+ "queries": [
+  "mummified prehistoric animal",
+  "ice age fossil discovered",
+  "prehistoric creature mystery",
+  "ancient skeleton discovery",
+  "mummified prehistoric animal",
+  "ice age fossil discovered",
+  "prehistoric creature mystery",
+  "ancient skeleton discovery",
+  "mummified prehistoric animal",
+  "ice age fossil discovered",
+  "prehistoric creature mystery",
+  "ancient skeleton discovery",
+  "deep sea creature discovered",
+  "ancient cave archaeology",
+  "deep sea creature discovered",
+  "ancient cave archaeology",
+  "deep sea creature discovered",
+  "ancient cave archaeology",
+  "science discovery documentary",
+  "science discovery documentary"
+ ]
+}

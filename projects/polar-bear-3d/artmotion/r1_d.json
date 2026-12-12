@@ -1,0 +1,26 @@
+{
+ "grammar": "y2_vox",
+ "duration": 7.5,
+ "fps": 24,
+ "width": 1920,
+ "height": 1080,
+ "theme": "wood",
+ "cues": [
+  {
+   "at": 0.3,
+   "kind": "title",
+   "text": "BEARS WRESTLE STANDING."
+  },
+  {
+   "at": 2.6,
+   "kind": "point",
+   "text": "The cat needs him still. He will not be still."
+  },
+  {
+   "at": 5.2,
+   "kind": "highlight",
+   "text": "THOSE SABERS? THIN."
+  }
+ ],
+ "finish": "punch"
+}

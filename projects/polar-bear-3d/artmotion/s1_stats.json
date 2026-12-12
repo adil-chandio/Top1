@@ -1,0 +1,17 @@
+{
+  "grammar": "y5_kinetic_type",
+  "duration": 8,
+  "fps": 30,
+  "width": 1280,
+  "height": 720,
+  "theme": "navy",
+  "data": { "palette": ["#3AD4BE", "#F7C35F", "#E86452", "#EEF3FA"] },
+  "cues": [
+    { "at": 0.2, "kind": "title", "text": "THE RESUME" },
+    { "at": 1.2, "kind": "number", "text": "1,100", "data": { "suffix": " LB", "label": "BODY WEIGHT" } },
+    { "at": 2.7, "kind": "number", "text": "400", "data": { "suffix": " MILES", "label": "OPEN-WATER SWIM" } },
+    { "at": 4.2, "kind": "number", "text": "500", "data": { "suffix": " LB", "label": "WHALE DRAG ONTO ICE" } },
+    { "at": 5.7, "kind": "number", "text": "42", "data": { "suffix": " MPH", "label": "TOP SPEED" } }
+  ],
+  "finish": "punch"
+}
