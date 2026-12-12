@@ -325,7 +325,12 @@ def europepmc_fulltext(pmcid, cache, offline):
     url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{urllib.parse.quote(pmcid)}/fullTextXML"
     xml_txt, meta = _fetch_raw(url, cache, f"epmc_full_{pmcid}", offline=offline, retries=1, as_json=False, ext="xml")
     if xml_txt:
-        return clean_abstract(xml_txt), f"europepmc_fulltext:{pmcid}"
+        # Preserve JATS paragraph/section breaks so passage selection scores clean sentences
+        block_broken = re.sub(r"</(?:p|title|sec|abstract|td|th|li|caption|fig)\s*>", "\n\n", xml_txt, flags=re.I)
+        txt = html.unescape(JATS_TAG.sub(" ", block_broken))
+        lines = [" ".join(ln.split()) for ln in txt.splitlines()]
+        clean_blocks = "\n\n".join(ln for ln in lines if ln)
+        return clean_blocks, f"europepmc_fulltext:{pmcid}"
     return "", None
 
 
@@ -367,15 +372,25 @@ def crossref_retraction(doi, cache, offline):
     return {"retracted": False}, meta
 
 
+def _normalize_pmcid(raw):
+    s = str(raw or "").strip()
+    if not s:
+        return ""
+    if s.startswith("http"):
+        s = s.rstrip("/").split("/")[-1]
+    m = re.match(r"^(?:PMC)?(\d+)$", s, re.I)
+    if m:
+        return f"PMC{m.group(1)}"
+    return s.upper() if s.lower().startswith("pmc") else s
+
+
 def _extract_oa_ids(work, epmc_rec):
     ids = (work or {}).get("ids") or {}
     pmid = (epmc_rec or {}).get("pmid") or ids.get("pmid") or ""
     if isinstance(pmid, str) and pmid.startswith("http"):
         pmid = pmid.rstrip("/").split("/")[-1]
-    pmcid = (epmc_rec or {}).get("pmcid") or ids.get("pmcid") or ""
-    if isinstance(pmcid, str) and pmcid.startswith("http"):
-        pmcid = pmcid.rstrip("/").split("/")[-1]
-    return str(pmid or "").strip(), str(pmcid or "").strip()
+    pmcid = _normalize_pmcid((epmc_rec or {}).get("pmcid") or ids.get("pmcid") or "")
+    return str(pmid or "").strip(), pmcid
 
 
 def gather_evidence_text(work, doi, cache, offline):

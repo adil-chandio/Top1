@@ -123,6 +123,17 @@ class TestProofPhase2(unittest.TestCase):
             self.assertEqual(res["evidence_source"], "europepmc_fulltext:PMC9999999")
             self.assertEqual(len(calls), 2)
 
+    def test_openalex_numeric_pmc_url_normalizes_to_pmc_prefix(self):
+        pmid, pmcid = proof._extract_oa_ids(
+            {"ids": {
+                "pmid": "https://pubmed.ncbi.nlm.nih.gov/37498820",
+                "pmcid": "https://www.ncbi.nlm.nih.gov/pmc/articles/10374039",
+            }},
+            None,
+        )
+        self.assertEqual(pmid, "37498820")
+        self.assertEqual(pmcid, "PMC10374039")
+
 
 class TestTeardownPhase2(unittest.TestCase):
     def test_quarters_and_heatmap_alignment(self):
