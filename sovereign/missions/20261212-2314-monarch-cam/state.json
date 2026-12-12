@@ -1,0 +1,77 @@
+{
+ "id": "20261212-2314-monarch-cam",
+ "created_at": "2026-12-12T23:14:30Z",
+ "updated_at": "2026-12-12T23:14:30Z",
+ "niche": "monarch-cam",
+ "channel": "monarch-cam",
+ "format": "long",
+ "use_llm": true,
+ "keywords": [
+  "animal biomechanics mystery",
+  "biological machine mechanism",
+  "extreme insect physics",
+  "hidden engineering in nature"
+ ],
+ "adjacent": [
+  "everyday physics mystery",
+  "how it works cutaway"
+ ],
+ "overall": [
+  "science discovery documentary"
+ ],
+ "mode": "on-demand, approval-gated",
+ "stages": {
+  "S1": {
+   "title": "market scan 60/30/10",
+   "desc": "who grew, on what, small channels first, then the big ones",
+   "status": "done",
+   "artifacts": [
+    "/home/user/Top1/sovereign/missions/20261212-2314-monarch-cam/s1-market.md"
+   ],
+   "blockers": [],
+   "started_at": "2026-12-12T23:14:30Z",
+   "finished_at": "2026-12-12T23:14:30Z",
+   "approved_at": null
+  },
+  "S2": {
+   "title": "evergreen boom",
+   "desc": "old videos that beat the algorithm years later, reverse-engineered",
+   "status": "pending",
+   "artifacts": [],
+   "blockers": [],
+   "started_at": null,
+   "finished_at": null,
+   "approved_at": null
+  },
+  "S3": {
+   "title": "thumbnail + idea",
+   "desc": "packaging only: what is clicked, across every tier and every age",
+   "status": "pending",
+   "artifacts": [],
+   "blockers": [],
+   "started_at": null,
+   "finished_at": null,
+   "approved_at": null
+  },
+  "S4": {
+   "title": "script",
+   "desc": "script mechanics only: how the first 30 seconds and the twist are built",
+   "status": "pending",
+   "artifacts": [],
+   "blockers": [],
+   "started_at": null,
+   "finished_at": null,
+   "approved_at": null
+  },
+  "S5": {
+   "title": "compose the plan",
+   "desc": "one plan: idea, title, thumbnail direction, full script, production notes",
+   "status": "pending",
+   "artifacts": [],
+   "blockers": [],
+   "started_at": null,
+   "finished_at": null,
+   "approved_at": null
+  }
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "generated_at": "2026-12-12T23:14:30Z",
+ "tier_split": {
+  "our_niche": 0.6,
+  "adjacent": 0.3,
+  "overall": 0.1
+ },
+ "queries": [
+  {
+   "tier": "our_niche",
+   "query": "animal biomechanics mystery",
+   "why": "core demand: monarch-cam"
+  },
+  {
+   "tier": "our_niche",
+   "query": "biological machine mechanism",
+   "why": "core demand: monarch-cam"
+  },
+  {
+   "tier": "our_niche",
+   "query": "extreme insect physics",
+   "why": "core demand: monarch-cam"
+  },
+  {
+   "tier": "our_niche",
+   "query": "hidden engineering in nature",
+   "why": "core demand: monarch-cam"
+  },
+  {
+   "tier": "our_niche",
+   "query": "animal biomechanics mystery",
+   "why": "core demand: monarch-cam"
+  },
+  {
+   "tier": "our_niche",
+   "query": "biological machine mechanism",
+   "why": "core demand: monarch-cam"
+  },
+  {
+   "tier": "our_niche",
+   "query": "extreme insect physics",
+   "why": "core demand: monarch-cam"
+  },
+  {
+   "tier": "our_niche",
+   "query": "hidden engineering in nature",
+   "why": "core demand: monarch-cam"
+  },
+  {
+   "tier": "our_niche",
+   "query": "animal biomechanics mystery",
+   "why": "core demand: monarch-cam"
+  },
+  {
+   "tier": "our_niche",
+   "query": "biological machine mechanism",
+   "why": "core demand: monarch-cam"
+  },
+  {
+   "tier": "our_niche",
+   "query": "extreme insect physics",
+   "why": "core demand: monarch-cam"
+  },
+  {
+   "tier": "our_niche",
+   "query": "hidden engineering in nature",
+   "why": "core demand: monarch-cam"
+  },
+  {
+   "tier": "adjacent",
+   "query": "everyday physics mystery",
+   "why": "adjacent niche: everyday physics mystery \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "how it works cutaway",
+   "why": "adjacent niche: how it works cutaway \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "everyday physics mystery",
+   "why": "adjacent niche: everyday physics mystery \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "how it works cutaway",
+   "why": "adjacent niche: how it works cutaway \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "everyday physics mystery",
+   "why": "adjacent niche: everyday physics mystery \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "how it works cutaway",
+   "why": "adjacent niche: how it works cutaway \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "overall",
+   "query": "science discovery documentary",
+   "why": "overall market: science discovery documentary"
+  },
+  {
+   "tier": "overall",
+   "query": "science discovery documentary",
+   "why": "overall market: science discovery documentary"
+  }
+ ],
+ "source": "deterministic"
+}
