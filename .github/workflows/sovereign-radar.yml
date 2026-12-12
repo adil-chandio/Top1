@@ -269,9 +269,28 @@ jobs:
           P="${{ github.event.inputs.proof_path }}"
           python3 sovereign/proof.py "$P" --cache sovereign/data/proof-cache \
             --json > sovereign/data/proof-live.json 2> sovereign/data/proof-live.txt
-          python3 sovereign/proof.py "$P" --cache sovereign/data/proof-cache \
-            > sovereign/data/proof-live.txt 2>&1
-          cat sovereign/data/proof-live.txt
+          python3 - <<'PYEOF'
+          import json
+          with open("sovereign/data/proof-live.json", encoding="utf-8") as fh:
+              d = json.load(fh)
+          s = d.get("summary") or {}
+          lines = [
+              f"PROOF LIVE · {s.get('total', 0)} claims · supported={s.get('supported', 0)} · "
+              f"hard_fail={s.get('hard_fail', 0)} · unresolved={s.get('unresolved', 0)}",
+              "",
+          ]
+          for c in d.get("claims") or []:
+              lines.append(
+                  f"[{c.get('verdict')}] {c.get('id')} ({c.get('reason') or '-'} · "
+                  f"ev={c.get('evidence_source') or 'none'})  {c.get('text','')[:70]}"
+              )
+              if c.get("nli"):
+                  lines.append(f"   NLI={c['nli'].get('verdict')}: {c['nli'].get('reason','')}")
+          txt = "\n".join(lines) + "\n"
+          with open("sovereign/data/proof-live.txt", "w", encoding="utf-8") as fh:
+              fh.write(txt)
+          print(txt)
+          PYEOF
 
       - name: Free signals (no key, no quota)
         if: github.event.inputs.signals_mode != 'none'

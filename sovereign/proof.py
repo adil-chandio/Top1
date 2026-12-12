@@ -45,11 +45,12 @@ from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_CACHE = os.path.join(HERE, "data", "proof-cache")
 UA = "SOVEREIGN-proof/4.0 (research; mailto:sovereign@example.invalid)"
-TIMEOUT = 20
+TIMEOUT = 10
 
 HARD_FAIL = {"retracted", "contradicted"}
 RESOLVE = {"not_found", "unknown", "weak"}
 JATS_TAG = re.compile(r"<[^>]+>")
+_MEM_CACHE = {}
 
 
 def _cache_path(cache_dir, key):
@@ -57,13 +58,18 @@ def _cache_path(cache_dir, key):
     return os.path.join(cache_dir, safe + ".json")
 
 
-def fetch(url, cache_dir, key, offline=False, headers=None, retries=3):
+def fetch(url, cache_dir, key, offline=False, headers=None, retries=2):
     """Return (payload, meta). Never writes secret headers/params into cache keys."""
+    mem_key = (cache_dir, key, offline)
+    if mem_key in _MEM_CACHE:
+        return _MEM_CACHE[mem_key]
     path = _cache_path(cache_dir, key)
     if offline:
         if os.path.exists(path):
             with open(path, encoding="utf-8") as fh:
-                return json.load(fh), {"from": "cache", "offline": True}
+                res = (json.load(fh), {"from": "cache", "offline": True})
+                _MEM_CACHE[mem_key] = res
+                return res
         return None, {"from": "none", "offline": True}
 
     req_headers = {"User-Agent": UA, "Accept": "application/json"}
@@ -78,26 +84,34 @@ def fetch(url, cache_dir, key, offline=False, headers=None, retries=3):
             os.makedirs(cache_dir, exist_ok=True)
             with open(path, "w", encoding="utf-8") as fh:
                 json.dump(payload, fh)
-            return payload, {"from": "live", "offline": False}
+            res = (payload, {"from": "live", "offline": False})
+            _MEM_CACHE[mem_key] = res
+            return res
         except urllib.error.HTTPError as e:
             if e.code == 404:
-                return None, {"from": "live", "offline": False, "http": 404}
+                res = (None, {"from": "live", "offline": False, "http": 404})
+                _MEM_CACHE[mem_key] = res
+                return res
             last = f"HTTP {e.code}"
             if e.code in (401, 403):
                 last += " (auth — OpenAlex needs SOVEREIGN_OPENALEX_KEY)"
             if e.code in (429, 500, 502, 503):
-                time.sleep(2 * (attempt + 1))
+                time.sleep(min(2 * (attempt + 1), 3))
                 continue
             break
         except Exception as e:  # noqa: BLE001
             last = type(e).__name__
             if attempt + 1 < max(retries, 1):
-                time.sleep(1 + attempt)
+                time.sleep(1)
 
     if os.path.exists(path):
         with open(path, encoding="utf-8") as fh:
-            return json.load(fh), {"from": "cache", "offline": False, "error": last}
-    return None, {"from": "none", "offline": False, "error": last}
+            res = (json.load(fh), {"from": "cache", "offline": False, "error": last})
+            _MEM_CACHE[mem_key] = res
+            return res
+    res = (None, {"from": "none", "offline": False, "error": last})
+    _MEM_CACHE[mem_key] = res
+    return res
 
 
 def norm_title(s):

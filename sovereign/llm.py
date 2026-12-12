@@ -257,15 +257,23 @@ def complete(prompt, system=None, json_mode=False, images=None, max_tokens=1200,
             errors.append(f"{p['name']}: skipped (no vision model)")
             continue
         else:
-            candidates = p["models"]
+            candidates = list(p["models"])
+            good = _GOOD_MODEL.get(p["name"])
+            if good and good in candidates:
+                candidates = [good] + [m for m in candidates if m != good]
 
         for m in candidates:
+            if not model and (p["name"], m) in _DEAD_MODELS:
+                continue
             text, usage, err = _post_chat(
                 p, m, messages, max_tokens=max_tokens,
                 temperature=temperature, json_mode=json_mode
             )
             if err is None and text is not None:
+                _GOOD_MODEL[p["name"]] = m
                 return text, {"provider": p["name"], "model": m, "usage": usage}, None
+            if err and (err.startswith("HTTP 404") or err.startswith("HTTP 401") or err.startswith("HTTP 403")):
+                _DEAD_MODELS.add((p["name"], m))
             errors.append(f"{p['name']}/{m}: {err}")
 
     return None, None, " | ".join(errors[-4:])
