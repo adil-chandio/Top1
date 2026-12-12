@@ -1,0 +1,111 @@
+{
+ "generated_at": "2026-12-12T22:13:06Z",
+ "tier_split": {
+  "our_niche": 0.6,
+  "adjacent": 0.3,
+  "overall": 0.1
+ },
+ "queries": [
+  {
+   "tier": "our_niche",
+   "query": "discipline",
+   "why": "core demand: motivational"
+  },
+  {
+   "tier": "our_niche",
+   "query": "mindset",
+   "why": "core demand: motivational"
+  },
+  {
+   "tier": "our_niche",
+   "query": "focus",
+   "why": "core demand: motivational"
+  },
+  {
+   "tier": "our_niche",
+   "query": "motivation",
+   "why": "core demand: motivational"
+  },
+  {
+   "tier": "our_niche",
+   "query": "discipline",
+   "why": "core demand: motivational"
+  },
+  {
+   "tier": "our_niche",
+   "query": "mindset",
+   "why": "core demand: motivational"
+  },
+  {
+   "tier": "our_niche",
+   "query": "focus",
+   "why": "core demand: motivational"
+  },
+  {
+   "tier": "our_niche",
+   "query": "motivation",
+   "why": "core demand: motivational"
+  },
+  {
+   "tier": "our_niche",
+   "query": "discipline",
+   "why": "core demand: motivational"
+  },
+  {
+   "tier": "our_niche",
+   "query": "mindset",
+   "why": "core demand: motivational"
+  },
+  {
+   "tier": "our_niche",
+   "query": "focus",
+   "why": "core demand: motivational"
+  },
+  {
+   "tier": "our_niche",
+   "query": "motivation",
+   "why": "core demand: motivational"
+  },
+  {
+   "tier": "adjacent",
+   "query": "habit science",
+   "why": "adjacent niche: habit science \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "self-control",
+   "why": "adjacent niche: self-control \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "habit science",
+   "why": "adjacent niche: habit science \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "self-control",
+   "why": "adjacent niche: self-control \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "habit science",
+   "why": "adjacent niche: habit science \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "self-control",
+   "why": "adjacent niche: self-control \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "overall",
+   "query": "motivation documentary",
+   "why": "overall market: motivation documentary"
+  },
+  {
+   "tier": "overall",
+   "query": "motivation documentary",
+   "why": "overall market: motivation documentary"
+  }
+ ],
+ "source": "deterministic"
+}
