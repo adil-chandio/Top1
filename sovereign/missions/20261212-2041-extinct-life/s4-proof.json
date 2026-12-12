@@ -1,0 +1,195 @@
+{
+ "summary": {
+  "total": 8,
+  "supported": 8,
+  "hard_fail": 0,
+  "unresolved": 0,
+  "offline": true
+ },
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Panagrolaimus kolymaensis nematodes were recovered from frozen burrow P-1320 in the Duvanny Yar outcrop wall about 40 m below the surface, where AMS radiocarbon dating of plant material gave a calibrated age range of 45,839 to 47,769 cal BP (~46,000 years).",
+   "verdict": "supported",
+   "reason": "abstract_present_nli_skipped",
+   "resolved": {
+    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
+    "year": 2023,
+    "doi": "10.1371/journal.pgen.1010798"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "openalex_abstract",
+   "nli": null,
+   "checked_at": "2026-12-12T21:04:32Z",
+   "source": "openalex",
+   "notes": [
+    "checked 2026-12-12T21:04:32Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "A soil nematode species from late Pleistocene Siberian permafrost remained in cryptobiosis for approximately 46,000 years and resumed reproduction after thawing.",
+   "verdict": "supported",
+   "reason": "abstract_present_nli_skipped",
+   "resolved": {
+    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
+    "year": 2023,
+    "doi": "10.1371/journal.pgen.1010798"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "openalex_abstract",
+   "nli": null,
+   "checked_at": "2026-12-12T21:04:32Z",
+   "source": "openalex",
+   "notes": [
+    "checked 2026-12-12T21:04:32Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "Genome and phylogenetic analyses showed that the revived nematode is a novel triploid, parthenogenetic species named Panagrolaimus kolymaensis.",
+   "verdict": "supported",
+   "reason": "abstract_present_nli_skipped",
+   "resolved": {
+    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
+    "year": 2023,
+    "doi": "10.1371/journal.pgen.1010798"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "openalex_abstract",
+   "nli": null,
+   "checked_at": "2026-12-12T21:04:32Z",
+   "source": "openalex",
+   "notes": [
+    "checked 2026-12-12T21:04:32Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Preconditioning at 98% relative humidity causes both C. elegans dauer larvae and Panagrolaimus kolymaensis to upregulate trehalose biosynthesis up to 20-fold, with P. kolymaensis encoding orthologs of tps-2 and gob-1.",
+   "verdict": "supported",
+   "reason": "abstract_present_nli_skipped",
+   "resolved": {
+    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
+    "year": 2023,
+    "doi": "10.1371/journal.pgen.1010798"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "openalex_abstract",
+   "nli": null,
+   "checked_at": "2026-12-12T21:04:32Z",
+   "source": "openalex",
+   "notes": [
+    "checked 2026-12-12T21:04:32Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "Direct freezing without any cryoprotectants at -80 degrees C leads to instant death of C. elegans dauer larvae, while preconditioning and desiccation enhance freezing survival of P. kolymaensis at -80 degrees C.",
+   "verdict": "supported",
+   "reason": "abstract_present_nli_skipped",
+   "resolved": {
+    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
+    "year": 2023,
+    "doi": "10.1371/journal.pgen.1010798"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "openalex_abstract",
+   "nli": null,
+   "checked_at": "2026-12-12T21:04:32Z",
+   "source": "openalex",
+   "notes": [
+    "checked 2026-12-12T21:04:32Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "In 2018, viable soil nematodes identified as Panagrolaimus aff. detritophagus and Plectus aff. parvus were isolated from Late Pleistocene permafrost deposits of the Kolyma River Lowland aged 30,000 to 40,000 years.",
+   "verdict": "supported",
+   "reason": "abstract_present_nli_skipped",
+   "resolved": {
+    "title": "Viable Nematodes from Late Pleistocene Permafrost of the Kolyma River Lowland",
+    "year": 2018,
+    "doi": "10.1134/s0012496618030079"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "openalex_abstract",
+   "nli": null,
+   "checked_at": "2026-12-12T21:04:32Z",
+   "source": "openalex",
+   "notes": [
+    "checked 2026-12-12T21:04:32Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "In 2021, an obligate parthenogenetic bdelloid rotifer of the genus Adineta was recovered from northeastern Siberian permafrost radiocarbon-dated to approximately 24,000 years BP (23,960 to 24,485 years old).",
+   "verdict": "supported",
+   "reason": "abstract_present_nli_skipped",
+   "resolved": {
+    "title": "A living bdelloid rotifer from 24,000-year-old Arctic permafrost",
+    "year": 2021,
+    "doi": "10.1016/j.cub.2021.04.077"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "europepmc_abstract",
+   "nli": null,
+   "checked_at": "2026-12-12T21:04:32Z",
+   "source": "openalex",
+   "notes": [
+    "checked 2026-12-12T21:04:32Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "While desiccated C. elegans dauer larvae kept at room temperature die rapidly with most dead after almost 10 days, transferring desiccated larvae to -80 degrees C maintained viability after 480 days with normal progeny counts after thawing.",
+   "verdict": "supported",
+   "reason": "abstract_present_nli_skipped",
+   "resolved": {
+    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
+    "year": 2023,
+    "doi": "10.1371/journal.pgen.1010798"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "openalex_abstract",
+   "nli": null,
+   "checked_at": "2026-12-12T21:04:32Z",
+   "source": "openalex",
+   "notes": [
+    "checked 2026-12-12T21:04:32Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "brief_version": "2.0",
+ "created_at": "2026-12-12T21:04:33Z",
+ "mission_id": "20261212-2041-extinct-life",
+ "for": {
+  "channel": "extinct-life-long",
+  "niche": "extinct-life"
+ },
+ "format": {
+  "kind": "long",
+  "aspect": "16:9",
+  "resolution": "1920x1080",
+  "fps": 30,
+  "target_seconds": 145.0,
+  "loop": "none"
+ },
+ "title": "How a 46,000-Year-Old Frozen Worm Survived Without Freezing",
+ "script": {
+  "draft_file": "sovereign/missions/20261212-2041-extinct-life/script-draft.json",
+  "words": 331,
+  "wpm": 137.0,
+  "asl": 13.79,
+  "twist_at_ratio": 0.54,
+  "loop_overlap": 0.0,
+  "superlatives": 0,
+  "lines": [
+   {
+    "t": 0.0,
+    "text": "Why didn't 46,000 years of frozen Siberian ice kill this microscopic worm?"
+   },
+   {
+    "t": 5.0,
+    "text": "Stare through a lens at thawed Arctic mud, and you watch an Ice Age animal crawl awake."
+   },
+   {
+    "t": 11.5,
+    "text": "Forty meters beneath a frozen riverbank, scientists pulled an ancient burrow out of solid permafrost."
+   },
+   {
+    "t": 17.5,
+    "text": "The worm inside had no mate, no liquid water, and not a single metabolic spark."
+   },
+   {
+    "t": 23.5,
+    "text": "Yet once warmed, it never stalled \u2014 without partners, these females started laying viable eggs."
+   },
+   {
+    "t": 29.5,
+    "text": "At Duvanny Yar in northeastern Siberia, field crews drilled forty meters down into undisturbed permafrost."
+   },
+   {
+    "t": 36.0,
+    "text": "Inside burrow P-1320, preserved Arctic ground squirrel plant scraps locked in the exact timeline."
+   },
+   {
+    "t": 42.0,
+    "text": "Radiocarbon dating placed that frozen nest between 45,839 and 47,769 years ago."
+   },
+   {
+    "t": 47.5,
+    "text": "Back in 2018, the same lowland had already yielded living nematodes dated 30,000 to 40,000 years old."
+   },
+   {
+    "t": 54.5,
+    "text": "Then in 2021, another team revived a cloning rotifer, genus Adineta, from 24,000-year-old Arctic ice."
+   },
+   {
+    "t": 61.5,
+    "text": "In 2023, genome sequencing proved the 46,000-year-old burrow worm was a brand-new species."
+   },
+   {
+    "t": 67.5,
+    "text": "Scientists named it Panagrolaimus kolymaensis, carrying three genome sets and reproducing strictly by parthenogenesis."
+   },
+   {
+    "t": 73.5,
+    "text": "At first glance, deep Arctic cold sounds like a natural deep freezer."
+   },
+   {
+    "t": 78.5,
+    "text": "But freezing wet worm larvae straight to minus eighty degrees Celsius, kills them instantly."
+   },
+   {
+    "t": 84.5,
+    "text": "Inside hydrated cells, freezing water expands into razor crystals that shred fragile membranes."
+   },
+   {
+    "t": 90.5,
+    "text": "So cold alone never saved Panagrolaimus kolymaensis across forty-six thousand Siberian winters."
+   },
+   {
+    "t": 96.5,
+    "text": "First, the worm had to dry down, entering a reversible shutdown called cryptobiosis."
+   },
+   {
+    "t": 102.5,
+    "text": "When held at ninety-eight percent relative humidity before drying, ancient survival pathways switch on."
+   },
+   {
+    "t": 108.5,
+    "text": "Two shared nematode genes, tps-2 and gob-1, drive gluconeogenesis and trehalose production."
+   },
+   {
+    "t": 114.5,
+    "text": "Trehalose sugar surges twenty-fold, shielding proteins and membranes while cellular water leaves."
+   },
+   {
+    "t": 120.5,
+    "text": "To verify this trick, researchers tested modern Caenorhabditis elegans dauer larvae in the lab."
+   },
+   {
+    "t": 126.5,
+    "text": "Dried dauer larvae left at room temperature faded fast, with steep losses inside ten days."
+   },
+   {
+    "t": 132.5,
+    "text": "Yet moving preconditioned dry larvae to minus eighty Celsius, kept viability intact after 480 days."
+   },
+   {
+    "t": 139.0,
+    "text": "Once thawed, they grew normally and laid healthy broods \u2014 an ancient sugar switch pausing time."
+   }
+  ]
+ },
+ "gates_passed": [
+  "duration 120-360s",
+  "wpm 120-175",
+  "longest sentence <=22",
+  "twist in 40-80%",
+  "zero superlatives",
+  "no fixes",
+  "claim refs resolve",
+  "no hard-failed claim ships"
+ ],
+ "gates_failed": [],
+ "claims": {
+  "ledger": "sovereign/missions/20261212-2041-extinct-life/claims.json",
+  "verdicts": {
+   "c1": "supported",
+   "c2": "supported",
+   "c3": "supported",
+   "c4": "supported",
+   "c5": "supported",
+   "c6": "supported",
+   "c7": "supported",
+   "c8": "supported"
+  },
+  "proof_summary": {
+   "total": 8,
+   "supported": 8,
+   "hard_fail": 0,
+   "unresolved": 0,
+   "offline": true
+  },
+  "claim_confidence": 1.0
+ },
+ "claim_confidence": 1.0,
+ "packaging": {
+  "curiosity_band": "OPTIMAL",
+  "curiosity_score": 0.167,
+  "novelty_verdict": "DISTINCT",
+  "novelty_distance": 0.879,
+  "novelty_method": "tfidf+concept",
+  "hooklab": {
+   "text": "Why didn't 46,000 years of frozen Siberian ice kill this microscopic worm?",
+   "words": 12,
+   "curiosity": "OPTIMAL",
+   "concreteness": 0.27,
+   "gap_present": true,
+   "number_in_first_5s": true,
+   "second_person": false,
+   "gap_words": 1,
+   "superlatives": 0
+  }
+ },
+ "not_in_scope": [
+  "audio",
+  "tts",
+  "dsp",
+  "3d code",
+  "upload"
+ ],
+ "handoff": "the studio reads this file; it never writes back"
+}

@@ -1,0 +1,175 @@
+{
+ "generated_at": "2026-12-12T21:04:32Z",
+ "format": "long",
+ "teardown": {
+  "id": "permafrost-worm-46k",
+  "title": "How a 46,000-Year-Old Frozen Worm Survived Without Freezing",
+  "channel": "",
+  "format": "long",
+  "duration_s": 145.0,
+  "words": 331,
+  "wpm": 137.0,
+  "asl": 13.79,
+  "punctuation": "present",
+  "asl_note": null,
+  "longest_sentence": 17,
+  "outlier_multiple": null,
+  "hook": {
+   "first_sentence_type": "question",
+   "0_5s": "Why didn't 46,000 years of frozen Siberian ice kill this microscopic worm?",
+   "5_15s": "Stare through a lens at thawed Arctic mud, and you watch an Ice Age animal crawl awake. Forty meters beneath a frozen riverbank, scientists pulled an ancient burrow out of solid permafrost.",
+   "15_30s": "The worm inside had no mate, no liquid water, and not a single metabolic spark. Yet once warmed, it never stalled \u2014 without partners, these females started laying viable eggs. At Duvanny Yar in northeastern Siberia, field crews drilled forty meters down into undisturbed permafrost.",
+   "micro_hook_words": 11,
+   "number_in_first_5s": true,
+   "second_person_by_15s": true,
+   "gap_words_in_30s": 7,
+   "time_to_first_number_s": 0.0,
+   "time_to_first_you_s": 5.0
+  },
+  "gap_density_per_100w": 3.0,
+  "number_density_per_100w": 7.3,
+  "metaphors": 1,
+  "superlatives": 0,
+  "twist": {
+   "at_s": 78.5,
+   "at_ratio": 0.54,
+   "line": "But freezing wet worm larvae straight to minus eighty degrees Celsius, kills them instantly."
+  },
+  "loop_overlap": 0.0,
+  "quarters": [
+   {
+    "quarter": "Q1",
+    "words": 101,
+    "wpm": 167.2,
+    "gap_words": 7,
+    "numbers": 4
+   },
+   {
+    "quarter": "Q2",
+    "words": 67,
+    "wpm": 110.9,
+    "gap_words": 0,
+    "numbers": 10
+   },
+   {
+    "quarter": "Q3",
+    "words": 92,
+    "wpm": 152.3,
+    "gap_words": 2,
+    "numbers": 7
+   },
+   {
+    "quarter": "Q4",
+    "words": 71,
+    "wpm": 117.5,
+    "gap_words": 1,
+    "numbers": 3
+   }
+  ],
+  "readaloud": {
+   "syllables": 575,
+   "syllable_rate_per_s": 3.97,
+   "longest_breath_words": 12,
+   "unreadable_numbers": []
+  },
+  "title_stats": {
+   "words": 9,
+   "chars": 59,
+   "over_words": false,
+   "over_chars": true
+  },
+  "fixes": []
+ },
+ "curiosity_band": "OPTIMAL",
+ "curiosity_score": 0.167,
+ "novelty_verdict": "DISTINCT",
+ "novelty_distance": 0.879,
+ "novelty_method": "tfidf+concept",
+ "hooklab": {
+  "text": "Why didn't 46,000 years of frozen Siberian ice kill this microscopic worm?",
+  "words": 12,
+  "curiosity": "OPTIMAL",
+  "concreteness": 0.27,
+  "gap_present": true,
+  "number_in_first_5s": true,
+  "second_person": false,
+  "gap_words": 1,
+  "superlatives": 0
+ },
+ "checks": {
+  "duration 120-360s": true,
+  "wpm 120-175": true,
+  "longest sentence <=22": true,
+  "twist in 40-80%": true,
+  "zero superlatives": true,
+  "no fixes": true,
+  "claim refs resolve": true,
+  "no hard-failed claim ships": true
+ },
+ "claims": {
+  "bound": {
+   "c2": [
+    0.0,
+    5.0,
+    23.5
+   ],
+   "c1": [
+    11.5,
+    29.5,
+    36.0,
+    42.0
+   ],
+   "c3": [
+    17.5,
+    61.5,
+    67.5
+   ],
+   "c6": [
+    47.5
+   ],
+   "c7": [
+    54.5
+   ],
+   "c5": [
+    73.5,
+    78.5,
+    84.5,
+    90.5
+   ],
+   "c4": [
+    96.5,
+    102.5,
+    108.5,
+    114.5
+   ],
+   "c8": [
+    120.5,
+    126.5,
+    132.5,
+    139.0
+   ]
+  },
+  "unresolved_refs": [],
+  "hard_failed_bound": [],
+  "unbound_factual": [],
+  "verdicts": {
+   "c1": "supported",
+   "c2": "supported",
+   "c3": "supported",
+   "c4": "supported",
+   "c5": "supported",
+   "c6": "supported",
+   "c7": "supported",
+   "c8": "supported"
+  },
+  "proof_summary": {
+   "total": 8,
+   "supported": 8,
+   "hard_fail": 0,
+   "unresolved": 0,
+   "offline": true
+  },
+  "note": "offline cache unless SOVEREIGN_LIVE_PROOF=1"
+ },
+ "pass": true
+}
