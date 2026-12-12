@@ -582,8 +582,9 @@ def stage4(st, mdir):
             "twist identified": bool(td["twist"]["at_s"]),
         })
     else:
+        lo_d, hi_d = SCRIPT_GATES["long"]["duration_s"]
         checks.update({
-            "duration 120-360s": 120 <= td["duration_s"] <= 360,
+            f"duration {lo_d}-{hi_d}s": lo_d <= td["duration_s"] <= hi_d,
             "wpm 120-175": 120 <= td["wpm"] <= 175,
             "longest sentence <=22": td["longest_sentence"] <= 22,
             "twist in 40-80%": bool(td["twist"]["at_s"]) and 0.40 <= td["twist"]["at_ratio"] <= 0.80,

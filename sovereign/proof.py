@@ -320,12 +320,25 @@ def europepmc_by_doi(doi, cache, offline):
 
 
 def _clean_jats_xml(xml_txt):
-    """Extract clean abstract/body paragraphs from JATS XML, stripping back-matter bibliography."""
+    """Extract clean title/abstract/body paragraphs from JATS XML, stripping metadata and back-matter."""
     if not xml_txt:
         return ""
-    body_only = re.sub(r"<back\b[^>]*>.*?</back>", " ", xml_txt, flags=re.S | re.I)
-    body_only = re.sub(r"<ref-list\b[^>]*>.*?</ref-list>", " ", body_only, flags=re.S | re.I)
-    block_broken = re.sub(r"</(?:p|title|sec|abstract|td|th|li|caption|fig)\s*>", "\n\n", body_only, flags=re.I)
+    cleaned = xml_txt
+    for pat in (
+        r"<back\b[^>]*>.*?</back>",
+        r"<ref-list\b[^>]*>.*?</ref-list>",
+        r"<journal-meta\b[^>]*>.*?</journal-meta>",
+        r"<contrib-group\b[^>]*>.*?</contrib-group>",
+        r"<aff\b[^>]*>.*?</aff>",
+        r"<article-categories\b[^>]*>.*?</article-categories>",
+        r"<subj-group\b[^>]*>.*?</subj-group>",
+        r"<funding-group\b[^>]*>.*?</funding-group>",
+        r"<author-notes\b[^>]*>.*?</author-notes>",
+        r"<permissions\b[^>]*>.*?</permissions>",
+        r"<counts\b[^>]*>.*?</counts>",
+    ):
+        cleaned = re.sub(pat, " ", cleaned, flags=re.S | re.I)
+    block_broken = re.sub(r"</(?:p|title|sec|abstract|article-title|td|th|li|caption|fig)\s*>", "\n\n", cleaned, flags=re.I)
     txt = html.unescape(JATS_TAG.sub(" ", block_broken))
     lines = [" ".join(ln.split()) for ln in txt.splitlines()]
     return "\n\n".join(ln for ln in lines if ln)
