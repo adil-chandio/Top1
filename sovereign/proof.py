@@ -56,7 +56,7 @@ def _cache_path(cache_dir, key, ext="json"):
     return os.path.join(cache_dir, f"{safe}.{ext}")
 
 
-def _fetch_raw(url, cache_dir, key, offline=False, headers=None, retries=2, as_json=True, ext="json"):
+def _fetch_raw(url, cache_dir, key, offline=False, headers=None, retries=2, as_json=True, ext="json", timeout=TIMEOUT):
     mem_key = (cache_dir, key, offline, ext)
     if mem_key in _MEM_CACHE:
         return _MEM_CACHE[mem_key]
@@ -77,7 +77,7 @@ def _fetch_raw(url, cache_dir, key, offline=False, headers=None, retries=2, as_j
     last = None
     for attempt in range(max(retries, 1)):
         try:
-            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 raw_txt = r.read().decode("utf-8", "replace")
             payload = json.loads(raw_txt) if as_json else raw_txt
             os.makedirs(cache_dir, exist_ok=True)
@@ -319,18 +319,52 @@ def europepmc_by_doi(doi, cache, offline):
     return fetch(url, cache, f"epmc_doi_{doi}", offline, retries=1)
 
 
+def _clean_jats_xml(xml_txt):
+    """Extract clean abstract/body paragraphs from JATS XML, stripping back-matter bibliography."""
+    if not xml_txt:
+        return ""
+    body_only = re.sub(r"<back\b[^>]*>.*?</back>", " ", xml_txt, flags=re.S | re.I)
+    body_only = re.sub(r"<ref-list\b[^>]*>.*?</ref-list>", " ", body_only, flags=re.S | re.I)
+    block_broken = re.sub(r"</(?:p|title|sec|abstract|td|th|li|caption|fig)\s*>", "\n\n", body_only, flags=re.I)
+    txt = html.unescape(JATS_TAG.sub(" ", block_broken))
+    lines = [" ".join(ln.split()) for ln in txt.splitlines()]
+    return "\n\n".join(ln for ln in lines if ln)
+
+
 def europepmc_fulltext(pmcid, cache, offline):
     if not pmcid:
         return "", None
     url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/{urllib.parse.quote(pmcid)}/fullTextXML"
-    xml_txt, meta = _fetch_raw(url, cache, f"epmc_full_{pmcid}", offline=offline, retries=1, as_json=False, ext="xml")
+    xml_txt, _meta = _fetch_raw(
+        url, cache, f"epmc_full_{pmcid}", offline=offline, retries=1, as_json=False, ext="xml", timeout=25
+    )
     if xml_txt:
-        # Preserve JATS paragraph/section breaks so passage selection scores clean sentences
-        block_broken = re.sub(r"</(?:p|title|sec|abstract|td|th|li|caption|fig)\s*>", "\n\n", xml_txt, flags=re.I)
-        txt = html.unescape(JATS_TAG.sub(" ", block_broken))
-        lines = [" ".join(ln.split()) for ln in txt.splitlines()]
-        clean_blocks = "\n\n".join(ln for ln in lines if ln)
-        return clean_blocks, f"europepmc_fulltext:{pmcid}"
+        return _clean_jats_xml(xml_txt), f"europepmc_fulltext:{pmcid}"
+    return "", None
+
+
+def ncbi_pmc_fulltext(pmcid, cache, offline):
+    digits = re.sub(r"\D", "", str(pmcid or ""))
+    if not digits:
+        return "", None
+    url = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id={digits}&retmode=xml"
+    xml_txt, _meta = _fetch_raw(
+        url, cache, f"ncbi_pmc_full_{pmcid}", offline=offline, retries=1, as_json=False, ext="xml", timeout=25
+    )
+    if xml_txt and "<body" in xml_txt.lower():
+        return _clean_jats_xml(xml_txt), f"ncbi_pmc_fulltext:PMC{digits}"
+    return "", None
+
+
+def plos_fulltext(doi, cache, offline):
+    if not doi or not doi.lower().startswith("10.1371/"):
+        return "", None
+    url = f"https://journals.plos.org/plosgenetics/article/file?id={urllib.parse.quote(doi)}&type=manuscript"
+    xml_txt, _meta = _fetch_raw(
+        url, cache, f"plos_full_{doi}", offline=offline, retries=1, as_json=False, ext="xml", timeout=25
+    )
+    if xml_txt and "<body" in xml_txt.lower():
+        return _clean_jats_xml(xml_txt), f"plos_fulltext:{doi}"
     return "", None
 
 
@@ -453,6 +487,13 @@ def gather_fulltext_deep_dive(doi, extra_meta, cache, offline):
                     break
     if pmcid:
         ft, src = europepmc_fulltext(pmcid, cache, offline)
+        if ft:
+            return ft, src
+        ft, src = ncbi_pmc_fulltext(pmcid, cache, offline)
+        if ft:
+            return ft, src
+    if doi:
+        ft, src = plos_fulltext(doi, cache, offline)
         if ft:
             return ft, src
     return "", None
