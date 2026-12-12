@@ -1,0 +1,111 @@
+{
+ "generated_at": "2026-12-12T20:41:09Z",
+ "tier_split": {
+  "our_niche": 0.6,
+  "adjacent": 0.3,
+  "overall": 0.1
+ },
+ "queries": [
+  {
+   "tier": "our_niche",
+   "query": "mummified prehistoric animal",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "ice age fossil discovered",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "prehistoric creature mystery",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "ancient skeleton discovery",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "mummified prehistoric animal",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "ice age fossil discovered",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "prehistoric creature mystery",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "ancient skeleton discovery",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "mummified prehistoric animal",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "ice age fossil discovered",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "prehistoric creature mystery",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "our_niche",
+   "query": "ancient skeleton discovery",
+   "why": "core demand: extinct-life"
+  },
+  {
+   "tier": "adjacent",
+   "query": "deep sea creature discovered",
+   "why": "adjacent niche: deep sea creature discovered \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "ancient cave archaeology",
+   "why": "adjacent niche: ancient cave archaeology \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "deep sea creature discovered",
+   "why": "adjacent niche: deep sea creature discovered \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "ancient cave archaeology",
+   "why": "adjacent niche: ancient cave archaeology \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "deep sea creature discovered",
+   "why": "adjacent niche: deep sea creature discovered \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "adjacent",
+   "query": "ancient cave archaeology",
+   "why": "adjacent niche: ancient cave archaeology \u2014 same audience, different shelf"
+  },
+  {
+   "tier": "overall",
+   "query": "science discovery documentary",
+   "why": "overall market: science discovery documentary"
+  },
+  {
+   "tier": "overall",
+   "query": "science discovery documentary",
+   "why": "overall market: science discovery documentary"
+  }
+ ],
+ "source": "deterministic"
+}
