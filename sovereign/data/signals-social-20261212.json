@@ -1,230 +1,372 @@
 {
  "kind": "social",
- "topic": "permafrost wolf",
- "fetched_at": "2026-12-12T20:26:19Z",
+ "topic": "permafrost worm revived",
+ "fetched_at": "2026-12-12T20:50:41Z",
  "summary": {
-  "row_count": 16,
+  "row_count": 29,
   "sources_hit": [
+   "gnews",
    "hackernews",
    "openalex",
    "wikipedia"
   ],
   "counts_by_source": {
-   "hackernews": 3,
+   "gnews": 8,
+   "hackernews": 8,
    "wikipedia": 5,
    "openalex": 8
   },
-  "wikipedia_30d_views": 9473,
-  "max_wikipedia_velocity_x": 1.14,
-  "social_engagement_sum": 9
+  "wikipedia_30d_views": 52314,
+  "max_wikipedia_velocity_x": 2.04,
+  "social_engagement_sum": 68
  },
  "rows": [
   {
-   "topic": "permafrost wolf",
+   "topic": "permafrost worm revived",
+   "source": "gnews",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPbG91T3ZVME5oTXE3cElZd3FPazNQcW9scUF0YTN6T3c1NEFscVRlek1mSTQtTGtzZ0JFTVpSc3hNb1l2a0hGb3dXTEFnaFZWY0p1U3VKWHJLYU9zQ0NXWDljUGFDM3oyQ0ZPV29fd1Zzd0JlMlJuQUdkZFFtdm52QXFkWmYtaEpnVUcyN0s5QXBpZWVGOTFaUUltVm91SjFjNDJRRTk4bUZpb3dJU0ZndNIBtgFBVV95cUxNalhmSzFnZXItd1R3VmtZeWMxcllZZGhTaG5od0dnOGs4bndUTlJKNGZDWjY5SFZhcl80ZTJKNWloTXAwZ0wzTW1HamRFdHN2Ri02UHg0Mm5kekp0dnNfSGRYaWNRMDhuck90LWJzRGd2MldjQXFneFlhR1l1TmlFNkUyMmJVX0RpcklZazBGOEZ0ci0tbldEQVlreXJ4ZnJDR19iOFRoTzQ3aFp3c0FiczNOMDlJQQ?oc=5",
+   "title": "Scientists revive ancient 24,000-year-old ‘zombie worm’ from Arctic ice — then it reproduced - Fox News",
+   "author": "",
+   "published_at": "Fri, 24 Apr 2026 07:00:00 GMT",
+   "engagement": {},
+   "fetched_at": "2026-12-12T20:50:39Z"
+  },
+  {
+   "topic": "permafrost worm revived",
+   "source": "gnews",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMWt0RTR3NGg0LXo2VGRINERHT3R6LWhNempwNXdKUXRVdXNUcGIyNnZ5N3k2YlQwWHU4cmhfUVBsOWlCbm11OGJTTHJBYU9WWW43VHRXM0wyejRyeEoxS01OTG9mM1dfdEdDa1FBVDlZekc5emR1aE9yTGlEUXpPbDY5cDBGSkViUE1V?oc=5",
+   "title": "A worm that survived 46,000 years in permafrost wows scientists - NPR",
+   "author": "",
+   "published_at": "Sun, 30 Jul 2023 07:00:00 GMT",
+   "engagement": {},
+   "fetched_at": "2026-12-12T20:50:39Z"
+  },
+  {
+   "topic": "permafrost worm revived",
+   "source": "gnews",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOdzlrZXJkTE9rNlA0RFhoS05sOTlGb3I1Y2lZdzFGVmFJaGhHbFlsejAyUXZPejJJZEpMRllKeUh0NXlVNHNGSzByV3daZjQ2cEpwaFc3U3Jhd3JMdVotNkpoNW9TTXdZeUkxV08tdE11S3lObWpaNWJ6Nmc2TnRGMEVZR0tJdElmRHowVFpSWFFNQUZqdWF1eTVVYmtqREo2V0VLY0ZBcF9yZzlwSV9QTmR1ZUJYb0lUazRhS1I3MHQ0dTBreVpvLU5uSEI?oc=5",
+   "title": "24,000-year-old frozen ‘zombie worm’ thawed by scientists — then it shockingly started reproducing - New York Post",
+   "author": "",
+   "published_at": "Sat, 25 Apr 2026 07:00:00 GMT",
+   "engagement": {},
+   "fetched_at": "2026-12-12T20:50:39Z"
+  },
+  {
+   "topic": "permafrost worm revived",
+   "source": "gnews",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPY0h1RzQxemRNYUExT1VOUk9KN2xWSzhaYUhmb093NW14RE9CV3g5LXp4M0tweG9FZ1piajB2dlI2WnJ5YUVMWnNxVkhIeUtYODB0UEtMeXkybHJpZkRjc00xQ1B2Z3BpRlk5S19wbjd2NHJMMVdhTmlucURVc3EtSEtDVGdDaW1ueGtaMVZYb0x6MDZIbFpFMXlXbnNjQ194N1ZnbC14N0t3QQ?oc=5",
+   "title": "46,000-Year-Old Worm Possibly Revived from Siberian Permafrost - Scientific American",
+   "author": "",
+   "published_at": "Thu, 27 Jul 2023 07:00:00 GMT",
+   "engagement": {},
+   "fetched_at": "2026-12-12T20:50:39Z"
+  },
+  {
+   "topic": "permafrost worm revived",
+   "source": "gnews",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNT2pMdEFwV0U3OERJLW1fanN6d01PZ1ZSd2Z1WUNOOG5odjRpOGNDd25pSlhWYzdsc3h6U2JJV3JURVFaTTdDX0I3Nl9SZHZuODNFd3NaU2VXSjJHREh6T1FqaTF2WHIxWGx4X0F0UEc5YjJlYjRxY0RrNXF2TlpicEc3M0R5NkZUQVJVVXVXMTdfU2pqM0NWejhpNlhPOHQxZWJMVURtSzRqSWPSAbMBQVVfeXFMUDZtRjhKMjUyQ1NhS2tXd1dSVXVWVFV3MFNaVjM2b2dOZjRmUXJiUUhhNFQ4djh5MVkzUGcxSkFHNV9DTnFEUnFDZ1Z5UURZNmVzWFdWTEtNVUJlaXN1UzZBeXQtNFlmWmhLYTE1cEhJN1FTSzhZbDdGNlotanJwNHM2MG5JdW9sdkxqeldyS3dtSDhzVVE2VVBHRE5rNlpNTVFRM0JrZXQ2SzNGdnVfd01IcVE?oc=5",
+   "title": "Ice Age \"Zombie Worm\" Revived After 24,000 Years, Then Began Reproducing - NDTV",
+   "author": "",
+   "published_at": "Sun, 26 Apr 2026 07:00:00 GMT",
+   "engagement": {},
+   "fetched_at": "2026-12-12T20:50:39Z"
+  },
+  {
+   "topic": "permafrost worm revived",
+   "source": "gnews",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNY0hOZlpCZV91V0s1VUY2V3pNRkxwZUxwTDdKSXNyQy02VWg3dkZwQ3BWT0xTRGMzeXVZYlFOazRjMU93MmlBXzhVcFZsQ1ZMSFBZZWtWLVdVd09WRnZGX3BORGpEMkRENU9yZHlXdUJCeWE0OElIWnNBMDRZal92cU9PVDlfUlN0NWlVLWdLZnFIdVNGa2NORHp3?oc=5",
+   "title": "A worm has been revived after 46,000 years in the Siberian permafrost - CNN",
+   "author": "",
+   "published_at": "Fri, 28 Jul 2023 07:00:00 GMT",
+   "engagement": {},
+   "fetched_at": "2026-12-12T20:50:39Z"
+  },
+  {
+   "topic": "permafrost worm revived",
+   "source": "gnews",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNSDNXeWQ5c3R4TWlWTjRDOTh1N2ZxbGNrdl9wNkhFd21MaHN5MVdoVmltVGZlaWxxdmI3NDN0T1RGclpPNUlaZld2bTN4NzlXY3dqUVVlRFJoM2tFaW9sZGFld1NlNnBwY3BWVWp6Z1JsaDF1R1hnUDFZX0diblZFQzhUY2hwUURiZVNnVUhTUDNxTi1wVDFVZnlUY2thbHo0dDVuR1BpQUhqWDhwejFaQjhCeEFkMnJCWk1nOWdB?oc=5",
+   "title": "Scientists Revive 46,000-Year-Old Roundworms From Siberian Permafrost - Smithsonian Magazine",
+   "author": "",
+   "published_at": "Fri, 28 Jul 2023 07:00:00 GMT",
+   "engagement": {},
+   "fetched_at": "2026-12-12T20:50:39Z"
+  },
+  {
+   "topic": "permafrost worm revived",
+   "source": "gnews",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNR01rYTJ4TGVqeVdYaFhyMnkweTlUTXV6bHhpTVVJWEJPckJtY1F6eXR1ZF93cllVNzF5cFRJeXdqOTd2cTduUExlRUl5QVRGVFNVd0xwM01Ib2k1YV9MSG93bXlWWTRZZ0NZM3ZFUVAwaXcwdVZFa3FWUlFtR0dBTDB3VlhMTlkyTWV4SjBQNkRSbGNaVmlxajF1UC1sWHh1WmhXVjlpOHBoQmpiRjFLaElB?oc=5",
+   "title": "Scientists ‘reanimate’ a worm that was frozen in Siberian permafrost for over 46,000 years - Earth.com",
+   "author": "",
+   "published_at": "Sat, 18 Oct 2025 07:00:00 GMT",
+   "engagement": {},
+   "fetched_at": "2026-12-12T20:50:39Z"
+  },
+  {
+   "topic": "permafrost worm revived",
    "source": "hackernews",
-   "url": "https://www.reuters.com/science/russian-scientists-conduct-autopsy-44000-year-old-permafrost-wolf-carcass-2024-06-28/",
-   "title": "Russian Scientists Conduct Autopsy on 44,000-year-old Permafrost Wolf Carcass",
-   "author": "tithe",
-   "published_at": "2024-06-28T15:32:49Z",
+   "url": "https://www.scientificamerican.com/article/46-000-year-old-worm-possibly-revived-from-siberian-permafrost/",
+   "title": "46,000-Year-Old Worm Possibly Revived from Siberian Permafrost",
+   "author": "thunderbong",
+   "published_at": "2026-10-02T16:16:27Z",
    "engagement": {
     "points": 3,
     "comments": 0
    },
-   "fetched_at": "2026-12-12T20:26:17Z"
+   "fetched_at": "2026-12-12T20:50:39Z"
   },
   {
-   "topic": "permafrost wolf",
+   "topic": "permafrost worm revived",
    "source": "hackernews",
-   "url": "https://www.livescience.com/animals/extinct-species/stunning-photos-show-44000-year-old-mummified-wolf-discovered-in-siberian-permafrost",
-   "title": "Photos show 44,000-year-old mummified wolf discovered in Siberian permafrost (2024)",
-   "author": "binning",
-   "published_at": "2025-09-29T18:04:22Z",
+   "url": "https://www.scientificamerican.com/article/46-000-year-old-worm-possibly-revived-from-siberian-permafrost/",
+   "title": "46,000-Year-Old Worm Possibly Revived from Siberian Permafrost",
+   "author": "clouddrover",
+   "published_at": "2023-07-29T05:26:20Z",
    "engagement": {
     "points": 3,
-    "comments": 1
+    "comments": 0
    },
-   "fetched_at": "2026-12-12T20:26:17Z"
+   "fetched_at": "2026-12-12T20:50:39Z"
   },
   {
-   "topic": "permafrost wolf",
+   "topic": "permafrost worm revived",
    "source": "hackernews",
-   "url": "https://www.nationalgeographic.com/science/2020/12/57000-year-old-wolf-puppy-found-frozen-in-yukon-permafrost/",
-   "title": "57,000 year-old wolf puppy found frozen in Yukon permafrost",
-   "author": "CapitalistCartr",
-   "published_at": "2020-12-22T15:25:03Z",
+   "url": "https://kriorus.ru/news/V-Rossii-ozhivili-42-tysyacheletnih-rovesnikov-sherstistyh-mamontov",
+   "title": "42,000-year old nematode worms, frozen in permafrost, revived",
+   "author": "fortran77",
+   "published_at": "2020-10-22T14:36:29Z",
    "engagement": {
     "points": 2,
     "comments": 0
    },
-   "fetched_at": "2026-12-12T20:26:17Z"
+   "fetched_at": "2026-12-12T20:50:39Z"
   },
   {
-   "topic": "permafrost wolf",
-   "source": "wikipedia",
-   "url": "https://en.wikipedia.org/wiki/Pleistocene_wolf",
-   "title": "Pleistocene wolf",
-   "author": "wikipedia",
-   "published_at": "2026-12-11",
+   "topic": "permafrost worm revived",
+   "source": "hackernews",
+   "url": "https://www.wsj.com/articles/its-alive-worms-revived-after-46-000-years-in-siberian-permafrost-96ea3922",
+   "title": "Worms Revived After 46,000 Years in Siberian Permafrost",
+   "author": "cs702",
+   "published_at": "2023-07-27T20:02:24Z",
    "engagement": {
-    "views_30d": 2252,
-    "velocity_x": 0.85
+    "points": 4,
+    "comments": 2
    },
-   "fetched_at": "2026-12-12T20:26:18Z"
+   "fetched_at": "2026-12-12T20:50:39Z"
   },
   {
-   "topic": "permafrost wolf",
-   "source": "wikipedia",
-   "url": "https://en.wikipedia.org/wiki/List_of_Ice_Age_species_preserved_as_permafrost_mummies",
-   "title": "List of Ice Age species preserved as permafrost mummies",
-   "author": "wikipedia",
-   "published_at": "2026-12-11",
+   "topic": "permafrost worm revived",
+   "source": "hackernews",
+   "url": "https://www.nytimes.com/2023/07/29/science/roundworm-nematodes-siberia-permafrost.html",
+   "title": "Worms Revived After 46,000 Years Frozen in Siberian Permafrost",
+   "author": "Brajeshwar",
+   "published_at": "2023-07-30T14:45:30Z",
    "engagement": {
-    "views_30d": 1037,
-    "velocity_x": 1.05
+    "points": 4,
+    "comments": 0
    },
-   "fetched_at": "2026-12-12T20:26:18Z"
+   "fetched_at": "2026-12-12T20:50:39Z"
   },
   {
-   "topic": "permafrost wolf",
-   "source": "wikipedia",
-   "url": "https://en.wikipedia.org/wiki/Pleistocene_Park",
-   "title": "Pleistocene Park",
-   "author": "wikipedia",
-   "published_at": "2026-12-11",
+   "topic": "permafrost worm revived",
+   "source": "hackernews",
+   "url": "https://www.livescience.com/63187-siberian-permafrost-worms-revive.html",
+   "title": "Worms Frozen for 42,000 Years Revived",
+   "author": "henryjones",
+   "published_at": "2018-07-27T19:30:34Z",
    "engagement": {
-    "views_30d": 2448,
-    "velocity_x": 0.6
+    "points": 1,
+    "comments": 1
    },
-   "fetched_at": "2026-12-12T20:26:18Z"
+   "fetched_at": "2026-12-12T20:50:39Z"
   },
   {
-   "topic": "permafrost wolf",
-   "source": "wikipedia",
-   "url": "https://en.wikipedia.org/wiki/Evolution_of_the_wolf",
-   "title": "Evolution of the wolf",
-   "author": "wikipedia",
-   "published_at": "2026-12-11",
+   "topic": "permafrost worm revived",
+   "source": "hackernews",
+   "url": "https://www.cnn.com/2023/07/28/world/worm-resurrected-frozen-siberian-permafrost-intl-scli-scn/index.html",
+   "title": "A worm has been revived after 46,000 years in the Siberian permafrost",
+   "author": "jb1991",
+   "published_at": "2023-07-28T17:50:52Z",
    "engagement": {
-    "views_30d": 3463,
-    "velocity_x": 1.14
+    "points": 33,
+    "comments": 12
    },
-   "fetched_at": "2026-12-12T20:26:18Z"
+   "fetched_at": "2026-12-12T20:50:39Z"
   },
   {
-   "topic": "permafrost wolf",
+   "topic": "permafrost worm revived",
+   "source": "hackernews",
+   "url": "https://www.livescience.com/63187-siberian-permafrost-worms-revive.html",
+   "title": "Worms Frozen for 42,000 Years in Siberian Permafrost Wriggle to Life (2018)",
+   "author": "Elof",
+   "published_at": "2020-02-19T17:34:18Z",
+   "engagement": {
+    "points": 3,
+    "comments": 0
+   },
+   "fetched_at": "2026-12-12T20:50:39Z"
+  },
+  {
+   "topic": "permafrost worm revived",
    "source": "wikipedia",
-   "url": "https://en.wikipedia.org/wiki/Sergey_Zimov",
-   "title": "Sergey Zimov",
+   "url": "https://en.wikipedia.org/wiki/Panagrolaimus_kolymaensis",
+   "title": "Panagrolaimus kolymaensis",
    "author": "wikipedia",
    "published_at": "2026-12-11",
    "engagement": {
-    "views_30d": 273,
+    "views_30d": 658,
+    "velocity_x": 1.08
+   },
+   "fetched_at": "2026-12-12T20:50:40Z"
+  },
+  {
+   "topic": "permafrost worm revived",
+   "source": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Nematode",
+   "title": "Nematode",
+   "author": "wikipedia",
+   "published_at": "2026-12-11",
+   "engagement": {
+    "views_30d": 25522,
+    "velocity_x": 1.01
+   },
+   "fetched_at": "2026-12-12T20:50:40Z"
+  },
+  {
+   "topic": "permafrost worm revived",
+   "source": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Retrogressive_thaw_slump",
+   "title": "Retrogressive thaw slump",
+   "author": "wikipedia",
+   "published_at": "2026-12-11",
+   "engagement": {
+    "views_30d": 402,
+    "velocity_x": 2.04
+   },
+   "fetched_at": "2026-12-12T20:50:40Z"
+  },
+  {
+   "topic": "permafrost worm revived",
+   "source": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_longest-living_organisms",
+   "title": "List of longest-living organisms",
+   "author": "wikipedia",
+   "published_at": "2026-12-11",
+   "engagement": {
+    "views_30d": 24341,
+    "velocity_x": 1.16
+   },
+   "fetched_at": "2026-12-12T20:50:41Z"
+  },
+  {
+   "topic": "permafrost worm revived",
+   "source": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Psychrophile",
+   "title": "Psychrophile",
+   "author": "wikipedia",
+   "published_at": "2026-12-11",
+   "engagement": {
+    "views_30d": 1391,
     "velocity_x": 0.96
    },
-   "fetched_at": "2026-12-12T20:26:18Z"
+   "fetched_at": "2026-12-12T20:50:41Z"
   },
   {
-   "topic": "permafrost wolf",
+   "topic": "permafrost worm revived",
    "source": "openalex",
-   "url": "https://openalex.org/W7204676868",
-   "title": "Permafrost-preserved Late Pleistocene wolf from Yakutia: palaeogenomic and metagenomic perspectives",
-   "author": "Alina Guliaeva",
+   "url": "https://doi.org/10.5281/zenodo.18809803",
+   "title": "Extinction, Climate and Food Security, or Simply Soil and Worms: Heart of the Issue, Source of the Problem… and the Solution (albeit Land is no Longer a Carbon Sink)",
+   "author": "Robert John Blakemore",
+   "published_at": "2026-02-28",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-12T20:50:41Z"
+  },
+  {
+   "topic": "permafrost worm revived",
+   "source": "openalex",
+   "url": "https://doi.org/10.55905/edicon.978-65-83115-45-4_2",
+   "title": "CRYOSPHERE COLLAPSE: ANTARCTIC CLIMATE CHANGE AND THWAITES GLACIER INSTABILITY",
+   "author": "Janevane Silva de Castro",
    "published_at": "2026-01-01",
    "engagement": {
     "cited_by_count": 0
    },
-   "fetched_at": "2026-12-12T20:26:19Z"
+   "fetched_at": "2026-12-12T20:50:41Z"
   },
   {
-   "topic": "permafrost wolf",
+   "topic": "permafrost worm revived",
    "source": "openalex",
-   "url": "https://doi.org/10.64898/2026.09.17.746571",
-   "title": "AI-Powered Discovery of Novel RNA Viruses from the Permafrost of a 14,300-Year-Old Pleistocene Wolf",
-   "author": "Syed Zaheer ud-Din",
-   "published_at": "2026-09-18",
-   "engagement": {
-    "cited_by_count": 0
-   },
-   "fetched_at": "2026-12-12T20:26:19Z"
-  },
-  {
-   "topic": "permafrost wolf",
-   "source": "openalex",
-   "url": "https://openalex.org/W7225289362",
-   "title": "Eukaryotic “zombie” viruses revived from ancient permafrost",
-   "author": "Elena Gutiérrez Velasco",
-   "published_at": "2026-05-29",
-   "engagement": {
-    "cited_by_count": 0
-   },
-   "fetched_at": "2026-12-12T20:26:19Z"
-  },
-  {
-   "topic": "permafrost wolf",
-   "source": "openalex",
-   "url": "https://doi.org/10.5194/essd-18-7515-2026",
-   "title": "A standardized permafrost ground temperature collection for Canada 2025",
-   "author": "Olivia Meier-Legault",
-   "published_at": "2026-10-15",
-   "engagement": {
-    "cited_by_count": 0
-   },
-   "fetched_at": "2026-12-12T20:26:19Z"
-  },
-  {
-   "topic": "permafrost wolf",
-   "source": "openalex",
-   "url": "https://doi.org/10.71548/24425",
-   "title": "The influence of permafrost extent on rainfall-runoff response across a range of catchments",
-   "author": "Calvin Newbery",
+   "url": "https://doi.org/10.55905/edicon.978-65-83115-45-4_1",
+   "title": "DEVELOPMENT AND CHARACTERIZATION OF MEAL FROM GIANT MEALWORM (ZOPHOBAS MORIO) LARVAE AIMING FOR ITS USE IN THE FOOD INDUSTRY",
+   "author": "Ícaro Gonçalves Azevedo Vinhal Borges",
    "published_at": "2026-01-01",
    "engagement": {
     "cited_by_count": 0
    },
-   "fetched_at": "2026-12-12T20:26:19Z"
+   "fetched_at": "2026-12-12T20:50:41Z"
   },
   {
-   "topic": "permafrost wolf",
+   "topic": "permafrost worm revived",
    "source": "openalex",
-   "url": "https://doi.org/10.5194/tc-20-4681-2026",
-   "title": "Modeling the Distribution of Mountain Permafrost in Chile",
-   "author": "Alexander Brenning",
-   "published_at": "2026-08-24",
+   "url": "https://doi.org/10.55905/edicon.978-65-83115-45-4",
+   "title": "Ecology: A Study of Urban and Rural Environments",
+   "author": "Dariane Cristina Catapan",
+   "published_at": "2026-01-01",
    "engagement": {
     "cited_by_count": 0
    },
-   "fetched_at": "2026-12-12T20:26:19Z"
+   "fetched_at": "2026-12-12T20:50:41Z"
   },
   {
-   "topic": "permafrost wolf",
+   "topic": "permafrost worm revived",
    "source": "openalex",
-   "url": "https://doi.org/10.1016/j.accre.2026.09.003",
-   "title": "Plant dominated ecosystem respiration of alpine meadow in permafrost region under experimental warming",
-   "author": "Yu Qin",
-   "published_at": "2026-09-01",
+   "url": "https://doi.org/10.55905/edicon.978-65-83115-45-4_3",
+   "title": "IN VITRO PRE-CONDITIONING IN SUGARCANE (SACCHARUM OFFICINARUM L.) WITH SALICYLIC ACID FOR SALT STRESS TOLERANCE",
+   "author": "Letícia Yuri Matsunaga",
+   "published_at": "2026-01-01",
    "engagement": {
     "cited_by_count": 0
    },
-   "fetched_at": "2026-12-12T20:26:19Z"
+   "fetched_at": "2026-12-12T20:50:41Z"
   },
   {
-   "topic": "permafrost wolf",
+   "topic": "permafrost worm revived",
    "source": "openalex",
-   "url": "https://doi.org/10.1038/s41598-026-37305-4",
-   "title": "Microbial communities and biomineralization potential within mountain permafrost of the Devaux ice cave in the Central Pyrenees",
-   "author": "Víctor Muñoz-Hisado",
-   "published_at": "2026-01-26",
+   "url": "https://doi.org/10.5281/zenodo.19504923",
+   "title": "L2. Vijay's Law: Everything in the Universe Is Alive and Conscious: Life and Consciousness as Fundamental Properties of Matter",
+   "author": "Vijay Shankar Sharma",
+   "published_at": "2026-04-11",
    "engagement": {
-    "cited_by_count": 3
+    "cited_by_count": 0
    },
-   "fetched_at": "2026-12-12T20:26:19Z"
-  }
- ],
- "failures": [
+   "fetched_at": "2026-12-12T20:50:41Z"
+  },
   {
-   "source": "gnews",
-   "error": "HTTPError: HTTP Error 503: Service Unavailable"
+   "topic": "permafrost worm revived",
+   "source": "openalex",
+   "url": "https://doi.org/10.3390/life16101718",
+   "title": "The Unresolved Paradox of Viable Microorganisms in Ancient Halite",
+   "author": "Colby Renshaw",
+   "published_at": "2026-10-14",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-12T20:50:41Z"
+  },
+  {
+   "topic": "permafrost worm revived",
+   "source": "openalex",
+   "url": "https://doi.org/10.1093/ismejo/wrag023",
+   "title": "Phage infection fronts trigger early sporulation and viral entrapment in bacterial populations",
+   "author": "Andreea Măgălie",
+   "published_at": "2026-01-01",
+   "engagement": {
+    "cited_by_count": 8
+   },
+   "fetched_at": "2026-12-12T20:50:41Z"
   }
  ],
+ "failures": [],
  "honesty": "every row is a fetched response; failures are listed, never fabricated"
 }
