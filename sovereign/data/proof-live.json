@@ -26,13 +26,13 @@
    "nli": {
     "verdict": "SUPPORT",
     "quote": "She lived approximately 57,000 years ago",
-    "reason": "The abstract explicitly states that Zh\u00f9r lived approximately 57,000 years ago, which matches the claim."
+    "reason": "The evidence explicitly states that the wolf pup lived approximately 57,000 years ago, which matches the claim."
    },
-   "checked_at": "2026-12-12T19:38:59Z",
+   "checked_at": "2026-12-12T20:12:20Z",
    "source": "openalex",
    "notes": [
-    "NLI supported (europepmc_abstract): The abstract explicitly states that Zh\u00f9r lived approximately 57,000 years ago, which matches the claim.",
-    "checked 2026-12-12T19:38:59Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI supported (europepmc_abstract): The evidence explicitly states that the wolf pup lived approximately 57,000 years ago, which matches the claim.",
+    "checked 2026-12-12T20:12:20Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
@@ -53,14 +53,14 @@
    "evidence_source": "europepmc_abstract",
    "nli": {
     "verdict": "SUPPORT",
-    "quote": "In July 2016, a mummified carcass of an ancient wolf (Canis lupus) pup... was discovered in thawing permafrost in the Klondike goldfields, near Dawson City, Yukon, Canada",
-    "reason": "The abstract explicitly confirms that the mummified wolf pup was found in permafrost near Dawson City in 2016."
+    "quote": "In July 2016, a mummified carcass of an ancient wolf (Canis lupus) pup (specimen YG 648.1) was discovered in thawing permafrost in the Klondike goldfields, near Dawson City, Yukon, Canada",
+    "reason": "The evidence confirms that a mummified female wolf pup was found in thawing permafrost near Dawson City in July 2016."
    },
-   "checked_at": "2026-12-12T19:39:03Z",
+   "checked_at": "2026-12-12T20:12:28Z",
    "source": "openalex",
    "notes": [
-    "NLI supported (europepmc_abstract): The abstract explicitly confirms that the mummified wolf pup was found in permafrost near Dawson City in 2016.",
-    "checked 2026-12-12T19:39:03Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI supported (europepmc_abstract): The evidence confirms that a mummified female wolf pup was found in thawing permafrost near Dawson City in July 2016.",
+    "checked 2026-12-12T20:12:28Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
@@ -82,13 +82,13 @@
    "nli": {
     "verdict": "SUPPORT",
     "quote": "During her short life, she ate aquatic resources",
-    "reason": "The abstract explicitly states that analysis of the wolf pup revealed she ate aquatic resources during her short life."
+    "reason": "The evidence explicitly states that isotopes and analyses revealed she ate aquatic resources during her short life."
    },
-   "checked_at": "2026-12-12T19:39:04Z",
+   "checked_at": "2026-12-12T20:12:29Z",
    "source": "openalex",
    "notes": [
-    "NLI supported (europepmc_abstract): The abstract explicitly states that analysis of the wolf pup revealed she ate aquatic resources during her short life.",
-    "checked 2026-12-12T19:39:04Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI supported (europepmc_abstract): The evidence explicitly states that isotopes and analyses revealed she ate aquatic resources during her short life.",
+    "checked 2026-12-12T20:12:29Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
@@ -110,13 +110,13 @@
    "nli": {
     "verdict": "CONTRADICT",
     "quote": "she died in her den during a collapse of the sediments",
-    "reason": "The paper states the wolf pup died during a den collapse, contradicting the claim that she died shortly after eating based on the remains of her last meal."
+    "reason": "The evidence states the wolf pup died during a sediment collapse in her den, whereas the claim asserts she died shortly after eating with her last meal still in her stomach."
    },
-   "checked_at": "2026-12-12T19:39:04Z",
+   "checked_at": "2026-12-12T20:12:29Z",
    "source": "openalex",
    "notes": [
-    "NLI contradicted by europepmc_abstract: The paper states the wolf pup died during a den collapse, contradicting the claim that she died shortly after eating based on the remains of her last meal.",
-    "checked 2026-12-12T19:39:04Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI contradicted by europepmc_abstract: The evidence states the wolf pup died during a sediment collapse in her den, whereas the claim asserts she died shortly after eating with her last meal still in her stomach.",
+    "checked 2026-12-12T20:12:29Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
@@ -138,13 +138,13 @@
    "nli": {
     "verdict": "NOT_MENTION",
     "quote": "",
-    "reason": "The abstract mentions the wolf pup is a mummified and complete mummy, but does not explicitly state that fur, lips, and internal organs survive intact."
+    "reason": "The evidence does not mention whether soft tissue such as fur, lips, and internal organs survived."
    },
-   "checked_at": "2026-12-12T19:39:05Z",
+   "checked_at": "2026-12-12T20:12:30Z",
    "source": "openalex",
    "notes": [
-    "NLI unmentioned in europepmc_abstract: The abstract mentions the wolf pup is a mummified and complete mummy, but does not explicitly state that fur, lips, and internal organs survive intact.",
-    "checked 2026-12-12T19:39:05Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI unmentioned in europepmc_abstract: The evidence does not mention whether soft tissue such as fur, lips, and internal organs survived.",
+    "checked 2026-12-12T20:12:30Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   }
  ]
