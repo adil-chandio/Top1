@@ -1,7 +1,7 @@
 {
  "id": "20261212-2314-monarch-cam",
  "created_at": "2026-12-12T23:14:30Z",
- "updated_at": "2026-12-13T12:50:24Z",
+ "updated_at": "2026-12-13T13:00:10Z",
  "niche": "monarch-cam",
  "channel": "monarch-cam",
  "format": "long",
@@ -65,22 +65,28 @@
   "S4": {
    "title": "script",
    "desc": "script mechanics only: how the first 30 seconds and the twist are built",
-   "status": "pending",
-   "artifacts": [],
+   "status": "done",
+   "artifacts": [
+    "/home/user/Top1/sovereign/missions/20261212-2314-monarch-cam/s4-audit.md",
+    "/home/user/Top1/sovereign/missions/20261212-2314-monarch-cam/s4-audit.json"
+   ],
    "blockers": [],
-   "started_at": null,
-   "finished_at": null,
-   "approved_at": null
+   "started_at": "2026-12-13T13:00:09Z",
+   "finished_at": "2026-12-13T13:00:10Z",
+   "approved_at": "2026-12-13T13:00:10Z"
   },
   "S5": {
    "title": "compose the plan",
    "desc": "one plan: idea, title, thumbnail direction, full script, production notes",
-   "status": "pending",
-   "artifacts": [],
+   "status": "done",
+   "artifacts": [
+    "/home/user/Top1/sovereign/missions/20261212-2314-monarch-cam/plan.md",
+    "/home/user/Top1/sovereign/out/2026-12-13-mantis-shrimp-1500n-punch.brief.json"
+   ],
    "blockers": [],
-   "started_at": null,
-   "finished_at": null,
-   "approved_at": null
+   "started_at": "2026-12-13T13:00:10Z",
+   "finished_at": "2026-12-13T13:00:10Z",
+   "approved_at": "2026-12-13T13:00:10Z"
   }
  }
 }

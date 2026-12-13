@@ -1,0 +1,51 @@
+{
+ "generated_at": "2026-12-13T13:00:09Z",
+ "unit": "script",
+ "method": "teardown.py gates + curiosity.py + novelty.py + proof.py",
+ "gates": {
+  "short": {
+   "duration_s": [
+    25,
+    35
+   ],
+   "words": [
+    70,
+    85
+   ],
+   "wpm": [
+    150,
+    195
+   ],
+   "longest_sentence": [
+    0,
+    12
+   ],
+   "loop_overlap": [
+    0.8,
+    1.0
+   ],
+   "superlatives": 0,
+   "claims": "bound, none hard-failed"
+  },
+  "long": {
+   "duration_s": [
+    120,
+    1200
+   ],
+   "wpm": [
+    120,
+    175
+   ],
+   "longest_sentence": [
+    0,
+    22
+   ],
+   "twist_at_ratio": [
+    0.4,
+    0.8
+   ],
+   "superlatives": 0,
+   "claims": "bound, none hard-failed"
+  }
+ }
+}
