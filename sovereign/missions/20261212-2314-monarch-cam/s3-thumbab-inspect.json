@@ -1,0 +1,100 @@
+{
+ "kind": "thumbab-inspect",
+ "variants": [
+  {
+   "width": 1672,
+   "height": 941,
+   "aspect": 1.777,
+   "contrast": 64.3,
+   "contrast_168x94": 58.9,
+   "bright": 40.2,
+   "saturation": 0.428,
+   "colour": 52.0,
+   "edges": 8.11,
+   "edges_168x94": 16.43,
+   "legibility_ratio": 2.027,
+   "near_white": 4.9,
+   "focal_x": 0.293,
+   "focal_y": 0.33,
+   "focal_isolation": 11.31,
+   "rule_of_thirds_dist": 0.04,
+   "hue_contrast_bg_fg": 38.5,
+   "ts_badge_conflict": 0.004,
+   "mobile_pass": true,
+   "issues": [],
+   "file": "sovereign/missions/20261212-2314-monarch-cam/thumb-a.png"
+  },
+  {
+   "width": 1672,
+   "height": 941,
+   "aspect": 1.777,
+   "contrast": 68.5,
+   "contrast_168x94": 63.1,
+   "bright": 46.5,
+   "saturation": 0.417,
+   "colour": 31.9,
+   "edges": 8.3,
+   "edges_168x94": 18.98,
+   "legibility_ratio": 2.287,
+   "near_white": 5.9,
+   "focal_x": 0.297,
+   "focal_y": 0.26,
+   "focal_isolation": 9.43,
+   "rule_of_thirds_dist": 0.082,
+   "hue_contrast_bg_fg": 35.1,
+   "ts_badge_conflict": 0.001,
+   "mobile_pass": true,
+   "issues": [],
+   "file": "sovereign/missions/20261212-2314-monarch-cam/thumb-b.png"
+  }
+ ],
+ "titles": [
+  {
+   "text": "How a Mantis Shrimp Survives Its Own 1,500-Newton Punch",
+   "concreteness": 0.167,
+   "verdict": "OPTIMAL",
+   "correction": "none",
+   "distance_to_band": 0.0,
+   "gap_present": true,
+   "words": 9,
+   "signals": {
+    "concrete": 0,
+    "abstract": 0,
+    "vague": 0,
+    "number": 1,
+    "unit": 0,
+    "superlative": 0,
+    "tech_token": 0
+   },
+   "band": [
+    0.05,
+    0.3
+   ],
+   "notes": []
+  },
+  {
+   "text": "Why Doesn't a Mantis Shrimp's Punch Shatter Its Arm?",
+   "concreteness": 0.111,
+   "verdict": "OPTIMAL",
+   "correction": "none",
+   "distance_to_band": 0.0,
+   "gap_present": true,
+   "words": 9,
+   "signals": {
+    "concrete": 1,
+    "abstract": 0,
+    "vague": 0,
+    "number": 0,
+    "unit": 0,
+    "superlative": 0,
+    "tech_token": 0
+   },
+   "band": [
+    0.05,
+    0.3
+   ],
+   "notes": []
+  }
+ ],
+ "ready_for_test": true
+}

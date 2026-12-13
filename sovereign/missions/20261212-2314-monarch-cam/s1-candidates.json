@@ -1,0 +1,62 @@
+{
+  "cycle": "2026-12-12",
+  "source_ingest": "sovereign/data/ingest-monarch-cam-20261212.json",
+  "candidates": [
+    {
+      "id": "mantis-shrimp-helicoidal-club",
+      "idea": "How a Mantis Shrimp Survives Its Own 1,500-Newton Punch",
+      "format": "3D cross-section biomechanical documentary (7-min long)",
+      "channel": "monarch-cam",
+      "baseline_views": 17370075,
+      "baseline_age_months": 13,
+      "format_age_days": 34,
+      "channels_using": 2,
+      "format_top_views": 17939400,
+      "claim_confidence": 1.0,
+      "clone_distance": 0.878,
+      "production_days": 2,
+      "triggers": {
+        "cognitive_violation": 5,
+        "threat": 2,
+        "curiosity": 5,
+        "pattern_break": 4,
+        "loss_aversion": 1,
+        "identity_threat": 1,
+        "awe": 5,
+        "social_proof": 3,
+        "unfinished_action": 4,
+        "taboo_proximity": 1,
+        "recognition": 4,
+        "justice": 2
+      }
+    },
+    {
+      "id": "bael-fruit-impact-shell",
+      "idea": "Why Nature's Hardest Wood-Apple Shell Refuses to Crack Under Impact",
+      "format": "3D cross-section biomechanical documentary (7-min long)",
+      "channel": "monarch-cam",
+      "baseline_views": 217475,
+      "baseline_age_months": 2,
+      "format_age_days": 58,
+      "channels_using": 3,
+      "format_top_views": 1243274,
+      "claim_confidence": 0.85,
+      "clone_distance": 0.72,
+      "production_days": 3,
+      "triggers": {
+        "cognitive_violation": 4,
+        "threat": 1,
+        "curiosity": 4,
+        "pattern_break": 3,
+        "loss_aversion": 1,
+        "identity_threat": 1,
+        "awe": 4,
+        "social_proof": 2,
+        "unfinished_action": 3,
+        "taboo_proximity": 1,
+        "recognition": 4,
+        "justice": 1
+      }
+    }
+  ]
+}

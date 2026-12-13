@@ -1,0 +1,64 @@
+{
+ "ranked": [
+  {
+   "image": "/home/user/Top1/sovereign/missions/20261212-2314-monarch-cam/thumb-a.png",
+   "title": "Why Doesn't a Mantis Shrimp's Punch Shatter Its Arm?",
+   "parts": {
+    "title": 4.525,
+    "thumb": 5.239
+   },
+   "predicted_log2_outlier": 4.882,
+   "predicted_outlier_x": 29.49,
+   "curiosity": {
+    "concreteness": 0.111,
+    "gap_present": true
+   },
+   "mobile_168x94": {
+    "pass": true,
+    "contrast_168": 58.9,
+    "issues": []
+   },
+   "gate": "INPUT ONLY \u2014 must clear curiosity.py, mobile 168x94, and safety vetoes"
+  },
+  {
+   "image": "/home/user/Top1/sovereign/missions/20261212-2314-monarch-cam/thumb-a.png",
+   "title": "How a Mantis Shrimp Fires a 1,500-Newton Underwater Punch",
+   "parts": {
+    "title": 4.312,
+    "thumb": 4.758
+   },
+   "predicted_log2_outlier": 4.535,
+   "predicted_outlier_x": 23.18,
+   "curiosity": {
+    "concreteness": 0.167,
+    "gap_present": true
+   },
+   "mobile_168x94": {
+    "pass": true,
+    "contrast_168": 58.9,
+    "issues": []
+   },
+   "gate": "INPUT ONLY \u2014 must clear curiosity.py, mobile 168x94, and safety vetoes"
+  },
+  {
+   "image": "/home/user/Top1/sovereign/missions/20261212-2314-monarch-cam/thumb-a.png",
+   "title": "How a Mantis Shrimp Survives Its Own 1,500-Newton Punch",
+   "parts": {
+    "title": 4.245,
+    "thumb": 4.743
+   },
+   "predicted_log2_outlier": 4.494,
+   "predicted_outlier_x": 22.53,
+   "curiosity": {
+    "concreteness": 0.167,
+    "gap_present": true
+   },
+   "mobile_168x94": {
+    "pass": true,
+    "contrast_168": 58.9,
+    "issues": []
+   },
+   "gate": "INPUT ONLY \u2014 must clear curiosity.py, mobile 168x94, and safety vetoes"
+  }
+ ]
+}
