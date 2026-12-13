@@ -1,77 +1,67 @@
 {
  "summary": {
-  "total": 13,
-  "supported": 13,
-  "hard_fail": 0,
-  "unresolved": 0,
+  "total": 12,
+  "supported": 9,
+  "hard_fail": 1,
+  "unresolved": 2,
   "offline": false
  },
  "claims": [
   {
    "id": "c1",
-   "text": "Panagrolaimus kolymaensis nematodes were recovered from frozen rodent burrow P-1320 in the Duvanny Yar outcrop wall about 40 m below the surface, where AMS radiocarbon dating of plant material gave a calibrated age range of 45,839 to 47,769 cal BP (~46,000 years).",
+   "text": "The peacock mantis shrimp (Odontodactylus scyllarus) strikes with its raptorial appendages at speeds up to 23 m/s and accelerations around 10,400 g (102,000 m/s2).",
    "verdict": "supported",
-   "reason": "nli_supported",
+   "reason": "metadata_only_no_abstract",
    "resolved": {
-    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
-    "year": 2023,
-    "doi": "10.1371/journal.pgen.1010798"
+    "title": "Deadly strike mechanism of a mantis shrimp",
+    "year": 2004,
+    "doi": "10.1038/428819a"
    },
    "retraction": {
     "retracted": false,
     "by": null,
     "type": null
    },
-   "evidence_source": "openalex_abstract",
-   "nli": {
-    "verdict": "SUPPORT",
-    "quote": "precise radiocarbon dating indicating that the Panagrolaimus individuals have remained in cryptobiosis since the late Pleistocene (~46,000 years).",
-    "reason": "The evidence confirms that Panagrolaimus individuals were dated to approximately 46,000 years ago from Siberian permafrost, matching the claim's details."
-   },
-   "checked_at": "2026-12-12T21:31:00Z",
+   "evidence_source": null,
+   "nli": null,
+   "checked_at": "2026-12-13T12:52:52Z",
    "source": "openalex",
    "notes": [
-    "NLI supported (openalex_abstract): The evidence confirms that Panagrolaimus individuals were dated to approximately 46,000 years ago from Siberian permafrost, matching the claim's details.",
-    "checked 2026-12-12T21:31:00Z \u2014 retraction status is a snapshot, not a guarantee"
+    "checked 2026-12-13T12:52:52Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
    "id": "c2",
-   "text": "A soil nematode species from late Pleistocene Siberian permafrost remained in cryptobiosis for approximately 46,000 years and resumed reproduction after thawing.",
+   "text": "A saddle-shaped exoskeletal spring (hyperbolic paraboloid) on the merus of Odontodactylus scyllarus stores elastic energy to power the rapid raptorial strike.",
    "verdict": "supported",
-   "reason": "nli_supported",
+   "reason": "metadata_only_no_abstract",
    "resolved": {
-    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
-    "year": 2023,
-    "doi": "10.1371/journal.pgen.1010798"
+    "title": "Deadly strike mechanism of a mantis shrimp",
+    "year": 2004,
+    "doi": "10.1038/428819a"
    },
    "retraction": {
     "retracted": false,
     "by": null,
     "type": null
    },
-   "evidence_source": "openalex_abstract",
-   "nli": {
-    "verdict": "SUPPORT",
-    "quote": "precise radiocarbon dating indicating that the Panagrolaimus individuals have remained in cryptobiosis since the late Pleistocene (~46,000 years).",
-    "reason": "The evidence explicitly states that Panagrolaimus nematodes from the Siberian permafrost remained in cryptobiosis for approximately 46,000 years since the late Pleistocene and were successfully reanimated."
-   },
-   "checked_at": "2026-12-12T21:31:01Z",
+   "evidence_source": null,
+   "nli": null,
+   "checked_at": "2026-12-13T12:53:06Z",
    "source": "openalex",
    "notes": [
-    "NLI supported (openalex_abstract): The evidence explicitly states that Panagrolaimus nematodes from the Siberian permafrost remained in cryptobiosis for approximately 46,000 years since the late Pleistocene and were successfully reanimated.",
-    "checked 2026-12-12T21:31:01Z \u2014 retraction status is a snapshot, not a guarantee"
+    "checked 2026-12-13T12:53:06Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
    "id": "c3",
-   "text": "Genome and phylogenetic analyses using PacBio HiFi sequencing showed a roughly 266 Mb triploid genome assembly and established the revived nematode as a novel parthenogenetic species named Panagrolaimus kolymaensis.",
+   "text": "The peacock mantis shrimp Odontodactylus scyllarus delivers peak strike impact forces exceeding 1,500 N (ranging from 400 N to over 1,500 N), more than a thousand times its own body weight.",
    "verdict": "supported",
    "reason": "nli_supported",
    "resolved": {
-    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
-    "year": 2023,
-    "doi": "10.1371/journal.pgen.1010798"
+    "title": "Extreme impact and cavitation forces of a biological hammer: strike forces of the peacock mantis shrimp Odontodactylus scyllarus",
+    "year": 2005,
+    "doi": "10.1242/jeb.01831"
    },
    "retraction": {
     "retracted": false,
@@ -81,81 +71,25 @@
    "evidence_source": "openalex_abstract",
    "nli": {
     "verdict": "SUPPORT",
-    "quote": "Phylogenetic inference based on our genome assembly and a detailed morphological analysis demonstrate that they belong to an undescribed species, which we named Panagrolaimus kolymaensis.",
-    "reason": "The evidence confirms the phylogenetic analysis of the genome assembly and the naming of the new nematode species Panagrolaimus kolymaensis."
+    "quote": "Peak limb impact forces range from 400 to 1501 N",
+    "reason": "The evidence excerpt explicitly confirms that the peak limb impact forces for Odontodactylus scyllarus range from 400 to 1501 N and are thousands of times their body weight, matching the claim."
    },
-   "checked_at": "2026-12-12T21:31:02Z",
+   "checked_at": "2026-12-13T12:53:06Z",
    "source": "openalex",
    "notes": [
-    "NLI supported (openalex_abstract): The evidence confirms the phylogenetic analysis of the genome assembly and the naming of the new nematode species Panagrolaimus kolymaensis.",
-    "checked 2026-12-12T21:31:02Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI supported (openalex_abstract): The evidence excerpt explicitly confirms that the peak limb impact forces for Odontodactylus scyllarus range from 400 to 1501 N and are thousands of times their body weight, matching the claim.",
+    "checked 2026-12-13T12:53:06Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
    "id": "c4",
-   "text": "Preconditioning at 98% relative humidity causes both C. elegans dauer larvae and Panagrolaimus kolymaensis to upregulate trehalose biosynthesis up to 20-fold, with P. kolymaensis encoding orthologs of tps-2 and gob-1.",
+   "text": "Following the initial physical impact of the dactyl club in Odontodactylus scyllarus, the collapse of cavitation vapor bubbles produces a second high-magnitude force peak against the prey surface within less than a millisecond.",
    "verdict": "supported",
    "reason": "nli_supported",
    "resolved": {
-    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
-    "year": 2023,
-    "doi": "10.1371/journal.pgen.1010798"
-   },
-   "retraction": {
-    "retracted": false,
-    "by": null,
-    "type": null
-   },
-   "evidence_source": "europepmc_fulltext:PMC10374039",
-   "nli": {
-    "verdict": "SUPPORT",
-    "quote": "P . kolymaensis nematodes and daf-2(e1370) dauer larvae upregulate trehalose levels upon preconditioning at 98%RH... P . kolymaensis upregulates trehalose levels up to 20-fold upon preconditioning... ",
-    "reason": "The evidence explicitly confirms that both C. elegans dauer larvae and P. kolymaensis upregulate trehalose biosynthesis up to 20-fold upon preconditioning at 98% relative humidity, and that P. kolymaensis encodes orthologs of tps-2 and gob-"
-   },
-   "checked_at": "2026-12-12T21:31:02Z",
-   "source": "openalex",
-   "notes": [
-    "NLI supported (europepmc_fulltext:PMC10374039): The evidence explicitly confirms that both C. elegans dauer larvae and P. kolymaensis upregulate trehalose biosynthesis up to 20-fold upon preconditioning at 98% relative humidity, and that P. kolymaensis encodes orthologs of tps-2 and gob-",
-    "checked 2026-12-12T21:31:02Z \u2014 retraction status is a snapshot, not a guarantee"
-   ]
-  },
-  {
-   "id": "c5",
-   "text": "Direct freezing without any cryoprotectants at -80 degrees C leads to instant death of C. elegans dauer larvae, while preconditioning and desiccation enhance freezing survival of P. kolymaensis at -80 degrees C.",
-   "verdict": "supported",
-   "reason": "nli_supported",
-   "resolved": {
-    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
-    "year": 2023,
-    "doi": "10.1371/journal.pgen.1010798"
-   },
-   "retraction": {
-    "retracted": false,
-    "by": null,
-    "type": null
-   },
-   "evidence_source": "europepmc_fulltext:PMC10374039",
-   "nli": {
-    "verdict": "SUPPORT",
-    "quote": "Direct freezing without any cryoprotectants at -80 \u00b0C leads to instant death of the animals.",
-    "reason": "The evidence explicitly states that direct freezing at -80 degrees C without cryoprotectants leads to instant death of C. elegans dauer larvae, and discusses freezing survival and preconditioning in the context of P. kolymaensis."
-   },
-   "checked_at": "2026-12-12T21:31:29Z",
-   "source": "openalex",
-   "notes": [
-    "NLI supported (europepmc_fulltext:PMC10374039): The evidence explicitly states that direct freezing at -80 degrees C without cryoprotectants leads to instant death of C. elegans dauer larvae, and discusses freezing survival and preconditioning in the context of P. kolymaensis.",
-    "checked 2026-12-12T21:31:29Z \u2014 retraction status is a snapshot, not a guarantee"
-   ]
-  },
-  {
-   "id": "c6",
-   "text": "In 2018, viable soil nematodes identified as Panagrolaimus aff. detritophagus and Plectus aff. parvus were isolated from Late Pleistocene permafrost deposits of the Kolyma River Lowland aged 30,000 to 40,000 years.",
-   "verdict": "supported",
-   "reason": "nli_supported",
-   "resolved": {
-    "title": "Viable Nematodes from Late Pleistocene Permafrost of the Kolyma River Lowland",
-    "year": 2018,
-    "doi": "10.1134/s0012496618030079"
+    "title": "Extreme impact and cavitation forces of a biological hammer: strike forces of the peacock mantis shrimp Odontodactylus scyllarus",
+    "year": 2005,
+    "doi": "10.1242/jeb.01831"
    },
    "retraction": {
     "retracted": false,
@@ -165,25 +99,165 @@
    "evidence_source": "openalex_abstract",
    "nli": {
     "verdict": "SUPPORT",
-    "quote": "The viable soil nematodes Panagrolaimus aff. detritophagus (Rhabditida) and Plectus aff. parvus (Plectida) were isolated from the samples of Pleistocene permafrost deposits of the Kolyma River Lowland",
-    "reason": "The evidence excerpt explicitly confirms the isolation of the specified nematode species from Pleistocene permafrost deposits of the Kolyma River Lowland aged 30,000 to 40,000 years."
+    "quote": "it is evident that the first force peak is caused by the limb's impact and the second force peak is due to the collapse of cavitation bubbles",
+    "reason": "The evidence explicitly confirms that the first force peak comes from the limb impact and the second is caused by the collapse of cavitation bubbles occurring within a rapid succession of 390-480 microseconds (less than a millisecond)."
    },
-   "checked_at": "2026-12-12T21:31:30Z",
+   "checked_at": "2026-12-13T12:53:07Z",
    "source": "openalex",
    "notes": [
-    "NLI supported (openalex_abstract): The evidence excerpt explicitly confirms the isolation of the specified nematode species from Pleistocene permafrost deposits of the Kolyma River Lowland aged 30,000 to 40,000 years.",
-    "checked 2026-12-12T21:31:30Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI supported (openalex_abstract): The evidence explicitly confirms that the first force peak comes from the limb impact and the second is caused by the collapse of cavitation bubbles occurring within a rapid succession of 390-480 microseconds (less than a millisecond).",
+    "checked 2026-12-13T12:53:07Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "The raptorial appendage of mantis shrimp uses a four-bar linkage mechanism and sclerites that act as a mechanical latch to hold the elastic spring cocked until release.",
+   "verdict": "supported",
+   "reason": "nli_supported",
+   "resolved": {
+    "title": "Linkage mechanics and power amplification of the mantis shrimp's strike",
+    "year": 2007,
+    "doi": "10.1242/jeb.006486"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "openalex_abstract",
+   "nli": {
+    "verdict": "SUPPORT",
+    "quote": "The results of the morphological, kinematic and mechanical analyses suggest a multi-faceted mechanical system that integrates latches, linkages and lever arms and is powered by multiple sites of cutic",
+    "reason": "The evidence excerpt supports the claim that the raptorial appendage utilizes a four-bar linkage and latch mechanism for power amplification through cuticular energy storage."
+   },
+   "checked_at": "2026-12-13T12:53:08Z",
+   "source": "openalex",
+   "notes": [
+    "NLI supported (openalex_abstract): The evidence excerpt supports the claim that the raptorial appendage utilizes a four-bar linkage and latch mechanism for power amplification through cuticular energy storage.",
+    "checked 2026-12-13T12:53:08Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "The stomatopod dactyl club of Odontodactylus scyllarus is a multi-regional composite composed of a hard crystalline hydroxyapatite outer impact region, an underlying periodic region of mineralized chitin fibers, and a striated region.",
+   "verdict": "contradicted",
+   "reason": "nli_contradicted",
+   "resolved": {
+    "title": "The Stomatopod Dactyl Club: A Formidable Damage-Tolerant Biological Hammer",
+    "year": 2012,
+    "doi": "10.1126/science.1218764"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "openalex_abstract",
+   "nli": {
+    "verdict": "CONTRADICT",
+    "quote": "Consisting of a multiphase composite of oriented crystalline hydroxyapatite and amorphous calcium phosphate and carbonate, in conjunction with a highly expanded helicoidal organization of the fibrilla",
+    "reason": "The evidence states the club consists of crystalline hydroxyapatite combined with amorphous calcium phosphate and carbonate and a helicoidal chitinous matrix, contradicting the claim of distinct outer, periodic, and striated regions compose"
+   },
+   "checked_at": "2026-12-13T12:53:09Z",
+   "source": "openalex",
+   "notes": [
+    "NLI contradicted by openalex_abstract: The evidence states the club consists of crystalline hydroxyapatite combined with amorphous calcium phosphate and carbonate and a helicoidal chitinous matrix, contradicting the claim of distinct outer, periodic, and striated regions compose",
+    "checked 2026-12-13T12:53:09Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
    "id": "c7",
-   "text": "In 2021, an obligate parthenogenetic bdelloid rotifer of the genus Adineta was recovered from northeastern Siberian permafrost radiocarbon-dated to approximately 24,000 years BP (23,960 to 24,485 years old).",
+   "text": "In the periodic region of the stomatopod dactyl club, mineralized alpha-chitin fibers are arranged in a helicoidal (Bouligand) architecture that deflects and twists advancing microcracks.",
    "verdict": "supported",
    "reason": "nli_supported",
    "resolved": {
-    "title": "A living bdelloid rotifer from 24,000-year-old Arctic permafrost",
-    "year": 2021,
-    "doi": "10.1016/j.cub.2021.04.077"
+    "title": "The Stomatopod Dactyl Club: A Formidable Damage-Tolerant Biological Hammer",
+    "year": 2012,
+    "doi": "10.1126/science.1218764"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "openalex_abstract",
+   "nli": {
+    "verdict": "SUPPORT",
+    "quote": "highly expanded helicoidal organization of the fibrillar chitinous organic matrix",
+    "reason": "The evidence confirms that the dactyl club structure utilizes a helicoidal organization of a chitinous organic matrix."
+   },
+   "checked_at": "2026-12-13T12:53:10Z",
+   "source": "openalex",
+   "notes": [
+    "NLI supported (openalex_abstract): The evidence confirms that the dactyl club structure utilizes a helicoidal organization of a chitinous organic matrix.",
+    "checked 2026-12-13T12:53:10Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "The striated region of the stomatopod dactyl club consists of aligned circumferential chitin fibers that wrap around the sides of the club to provide compression and prevent radial expansion during impact.",
+   "verdict": "weak",
+   "reason": "nli_not_mentioned",
+   "resolved": {
+    "title": "The Stomatopod Dactyl Club: A Formidable Damage-Tolerant Biological Hammer",
+    "year": 2012,
+    "doi": "10.1126/science.1218764"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "openalex_abstract",
+   "nli": {
+    "verdict": "NOT_MENTION",
+    "quote": "",
+    "reason": "The evidence excerpt mentions the helicoidal organization of the chitinous matrix in stomatopod dactyl clubs, but it does not contain any information about a striated region with aligned circumferential chitin fibers that wrap around the si"
+   },
+   "checked_at": "2026-12-13T12:53:11Z",
+   "source": "openalex",
+   "notes": [
+    "NLI unmentioned in openalex_abstract: The evidence excerpt mentions the helicoidal organization of the chitinous matrix in stomatopod dactyl clubs, but it does not contain any information about a striated region with aligned circumferential chitin fibers that wrap around the si",
+    "checked 2026-12-13T12:53:11Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "The Elastic modulus mismatch between the stiff crystalline hydroxyapatite impact surface and the softer underlying periodic region in the stomatopod dactyl club reflects and attenuates compressive shock waves.",
+   "verdict": "weak",
+   "reason": "nli_not_mentioned",
+   "resolved": {
+    "title": "The Stomatopod Dactyl Club: A Formidable Damage-Tolerant Biological Hammer",
+    "year": 2012,
+    "doi": "10.1126/science.1218764"
+   },
+   "retraction": {
+    "retracted": false,
+    "by": null,
+    "type": null
+   },
+   "evidence_source": "openalex_abstract",
+   "nli": {
+    "verdict": "NOT_MENTION",
+    "quote": "",
+    "reason": "The evidence excerpt mentions the composition and structure of the stomatopod dactyl club, but does not discuss the Elastic modulus mismatch or its role in reflecting and attenuating compressive shock waves."
+   },
+   "checked_at": "2026-12-13T12:53:11Z",
+   "source": "openalex",
+   "notes": [
+    "NLI unmentioned in openalex_abstract: The evidence excerpt mentions the composition and structure of the stomatopod dactyl club, but does not discuss the Elastic modulus mismatch or its role in reflecting and attenuating compressive shock waves.",
+    "checked 2026-12-13T12:53:11Z \u2014 retraction status is a snapshot, not a guarantee"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "The outer impact region of the stomatopod dactyl club exhibits quasi-plastic deformation and micro-cracking of fluorapatite/hydroxyapatite nanorods under high contact stress, dissipating impact energy without catastrophic fracture.",
+   "verdict": "supported",
+   "reason": "nli_supported",
+   "resolved": {
+    "title": "The role of quasi-plasticity in the extreme contact damage tolerance of the stomatopod dactyl club",
+    "year": 2015,
+    "doi": "10.1038/nmat4309"
    },
    "retraction": {
     "retracted": false,
@@ -193,182 +267,70 @@
    "evidence_source": "europepmc_abstract",
    "nli": {
     "verdict": "SUPPORT",
-    "quote": "Here, we report the survival of an obligate parthenogenetic bdelloid rotifer, recovered from northeastern Siberian permafrost radiocarbon-dated to \u223c24,000 years BP.",
-    "reason": "The evidence excerpt explicitly confirms that an obligate parthenogenetic bdelloid rotifer was recovered from northeastern Siberian permafrost dated to approximately 24,000 years BP and belongs to the genus Adineta (via morphological and mo"
+    "quote": "the impact surface region of the dactyl club exhibits a quasi-plastic contact response associated with the interfacial sliding and rotation of fluorapatite nanorods",
+    "reason": "The evidence explicitly confirms that the impact surface region undergoes a quasi-plastic response involving fluorapatite nanorods to provide impact tolerance."
    },
-   "checked_at": "2026-12-12T21:31:31Z",
+   "checked_at": "2026-12-13T12:53:12Z",
    "source": "openalex",
    "notes": [
-    "NLI supported (europepmc_abstract): The evidence excerpt explicitly confirms that an obligate parthenogenetic bdelloid rotifer was recovered from northeastern Siberian permafrost dated to approximately 24,000 years BP and belongs to the genus Adineta (via morphological and mo",
-    "checked 2026-12-12T21:31:31Z \u2014 retraction status is a snapshot, not a guarantee"
-   ]
-  },
-  {
-   "id": "c8",
-   "text": "While desiccated C. elegans dauer larvae kept at room temperature die rapidly with most dead after almost 10 days, transferring desiccated larvae to -80 degrees C maintained viability after 480 days with normal progeny counts after thawing.",
-   "verdict": "supported",
-   "reason": "nli_supported",
-   "resolved": {
-    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
-    "year": 2023,
-    "doi": "10.1371/journal.pgen.1010798"
-   },
-   "retraction": {
-    "retracted": false,
-    "by": null,
-    "type": null
-   },
-   "evidence_source": "europepmc_fulltext:PMC10374039",
-   "nli": {
-    "verdict": "SUPPORT",
-    "quote": "the survival ability of desiccated dauer larvae at room temperature declines very rapidly, with most larvae dead after almost 10 days... we transferred the desiccated larvae to -80 \u00b0C. Remarkably, und",
-    "reason": "The evidence explicitly confirms that desiccated C. elegans dauer larvae die rapidly at room temperature (most dead after 10 days) and that transferring them to -80 degrees C maintains viability after 480 days with normal progeny counts upo"
-   },
-   "checked_at": "2026-12-12T21:31:33Z",
-   "source": "openalex",
-   "notes": [
-    "NLI supported (europepmc_fulltext:PMC10374039): The evidence explicitly confirms that desiccated C. elegans dauer larvae die rapidly at room temperature (most dead after 10 days) and that transferring them to -80 degrees C maintains viability after 480 days with normal progeny counts upo",
-    "checked 2026-12-12T21:31:33Z \u2014 retraction status is a snapshot, not a guarantee"
-   ]
-  },
-  {
-   "id": "c9",
-   "text": "Viable nematode individuals were found in two of more than 300 permafrost samples studied by researchers of the Soil Cryology Lab in Pushchino, and the revived P. kolymaensis animal was cultivated on E. coli NA22 agar at 20 degrees C for over 100 generations.",
-   "verdict": "supported",
-   "reason": "nli_supported",
-   "resolved": {
-    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
-    "year": 2023,
-    "doi": "10.1371/journal.pgen.1010798"
-   },
-   "retraction": {
-    "retracted": false,
-    "by": null,
-    "type": null
-   },
-   "evidence_source": "europepmc_fulltext:PMC10374039",
-   "nli": {
-    "verdict": "SUPPORT",
-    "quote": "Several viable nematode individuals were found in two of the more than 300 studied samples of permafrost deposits... Samples were collected by researchers of the Soil Cryology Lab, Pushchino, Russia..",
-    "reason": "The evidence directly supports that viable nematodes were found in two of over 300 permafrost samples by researchers from the Soil Cryology Lab in Pushchino, and that the revived animal was cultivated for over 100 generations."
-   },
-   "checked_at": "2026-12-12T21:31:34Z",
-   "source": "openalex",
-   "notes": [
-    "NLI supported (europepmc_fulltext:PMC10374039): The evidence directly supports that viable nematodes were found in two of over 300 permafrost samples by researchers from the Soil Cryology Lab in Pushchino, and that the revived animal was cultivated for over 100 generations.",
-    "checked 2026-12-12T21:31:34Z \u2014 retraction status is a snapshot, not a guarantee"
-   ]
-  },
-  {
-   "id": "c10",
-   "text": "Unlike C. elegans, where only the dauer larva stage enters cryptobiosis during low nutrients and high population density, Panagrolaimus lacks a dauer stage, yet mixed larval and adult populations of P. kolymaensis survive harsh desiccation and freezing after 98% relative humidity preconditioning.",
-   "verdict": "supported",
-   "reason": "nli_supported",
-   "resolved": {
-    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
-    "year": 2023,
-    "doi": "10.1371/journal.pgen.1010798"
-   },
-   "retraction": {
-    "retracted": false,
-    "by": null,
-    "type": null
-   },
-   "evidence_source": "europepmc_fulltext:PMC10374039",
-   "nli": {
-    "verdict": "SUPPORT",
-    "quote": "As there is no dauer stage in the Panagrolaimus life cycle, we performed our experiments with a population of all the larval stages and adults. Although a small proportion of P . kolymaensis individua",
-    "reason": "The evidence explicitly states that Panagrolaimus lacks a dauer stage, features mixed larval and adult populations surviving desiccation and freezing, and undergoes preconditioning."
-   },
-   "checked_at": "2026-12-12T21:31:36Z",
-   "source": "openalex",
-   "notes": [
-    "NLI supported (europepmc_fulltext:PMC10374039): The evidence explicitly states that Panagrolaimus lacks a dauer stage, features mixed larval and adult populations surviving desiccation and freezing, and undergoes preconditioning.",
-    "checked 2026-12-12T21:31:36Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI supported (europepmc_abstract): The evidence explicitly confirms that the impact surface region undergoes a quasi-plastic response involving fluorapatite nanorods to provide impact tolerance.",
+    "checked 2026-12-13T12:53:12Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
    "id": "c11",
-   "text": "Upon preconditioning at 98% relative humidity, P. kolymaensis reduces triacylglycerols (TAGs), accumulates trehalose-6-phosphate, uses the glyoxylate shunt and gluconeogenesis, and encodes orthologs of C. elegans dauer signaling components including insulin (DAF-2, DAF-16), TGF-beta (DAF-7), and steroid (DAF-9, DAF-12) pathways.",
+   "text": "The impact region of the stomatopod dactyl club features a sinusoidally architected herringbone structure of mineralized fibers that enhances compressive strength and out-of-plane stiffness under high-velocity impact.",
    "verdict": "supported",
    "reason": "nli_supported",
    "resolved": {
-    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
-    "year": 2023,
-    "doi": "10.1371/journal.pgen.1010798"
+    "title": "A Sinusoidally Architected Helicoidal Biocomposite",
+    "year": 2016,
+    "doi": "10.1002/adma.201600786"
    },
    "retraction": {
     "retracted": false,
     "by": null,
     "type": null
    },
-   "evidence_source": "europepmc_fulltext:PMC10374039",
+   "evidence_source": "openalex_abstract",
    "nli": {
     "verdict": "SUPPORT",
-    "quote": "Upon preconditioning, we found that triacylglyceride (TAG) levels are significantly decreased in P . kolymaensis ... accumulate substantial levels of trehalose-6-phosphate ... P . kolymaensis utilizes",
-    "reason": "The evidence explicitly confirms every part of the claim regarding P. kolymaensis reducing TAGs, accumulating trehalose-6-phosphate, using the glyoxylate shunt and gluconeogenesis, and encoding the specified dauer signaling orthologs upon p"
+    "quote": "A fibrous herringbone-modified helicoidal architecture is identified within the exocuticle of an impact-resistant crustacean appendage.",
+    "reason": "The evidence excerpt confirms the presence of a fibrous herringbone-modified architecture in an impact-resistant crustacean appendage that provides enhanced performance under compressive loading."
    },
-   "checked_at": "2026-12-12T21:31:37Z",
+   "checked_at": "2026-12-13T12:53:19Z",
    "source": "openalex",
    "notes": [
-    "NLI supported (europepmc_fulltext:PMC10374039): The evidence explicitly confirms every part of the claim regarding P. kolymaensis reducing TAGs, accumulating trehalose-6-phosphate, using the glyoxylate shunt and gluconeogenesis, and encoding the specified dauer signaling orthologs upon p",
-    "checked 2026-12-12T21:31:37Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI supported (openalex_abstract): The evidence excerpt confirms the presence of a fibrous herringbone-modified architecture in an impact-resistant crustacean appendage that provides enhanced performance under compressive loading.",
+    "checked 2026-12-13T12:53:19Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   },
   {
    "id": "c12",
-   "text": "Desiccated C. elegans dauer larvae also manifest enhanced survival rate to heat stress (34 degrees C) and anoxia generated in a desiccation chamber at 60% RH by flushing nitrogen gas.",
+   "text": "Biomimetic carbon-fiber and aerospace composite panels engineered with helicoidal Bouligand and herringbone fiber architectures inspired by the mantis shrimp dactyl club exhibit superior impact resistance and damage tolerance compared to standard laminates.",
    "verdict": "supported",
    "reason": "nli_supported",
    "resolved": {
-    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
-    "year": 2023,
-    "doi": "10.1371/journal.pgen.1010798"
+    "title": "A Sinusoidally Architected Helicoidal Biocomposite",
+    "year": 2016,
+    "doi": "10.1002/adma.201600786"
    },
    "retraction": {
     "retracted": false,
     "by": null,
     "type": null
    },
-   "evidence_source": "europepmc_fulltext:PMC10374039",
+   "evidence_source": "openalex_abstract",
    "nli": {
     "verdict": "SUPPORT",
-    "quote": "Desiccated dauer larvae manifest enhanced survival rate to heat stress (34\u00b0C). ... B) Desiccated dauer larvae display enhances survival rate to anoxia. Anoxic environment was generated in a desiccatio",
-    "reason": "The evidence explicitly states that desiccated C. elegans dauer larvae manifest enhanced survival to heat stress at 34 degrees C and to anoxia generated in a desiccation chamber at 60% RH by flushing nitrogen gas."
+    "quote": "A fibrous herringbone-modified helicoidal architecture is identified within the exocuticle of an impact-resistant crustacean appendage.",
+    "reason": "The evidence confirms the existence of the herringbone-modified helicoidal architecture in the impact-resistant appendage of a crustacean (the mantis shrimp), which inspires the biomimetic panels in the claim."
    },
-   "checked_at": "2026-12-12T21:31:39Z",
+   "checked_at": "2026-12-13T12:53:20Z",
    "source": "openalex",
    "notes": [
-    "NLI supported (europepmc_fulltext:PMC10374039): The evidence explicitly states that desiccated C. elegans dauer larvae manifest enhanced survival to heat stress at 34 degrees C and to anoxia generated in a desiccation chamber at 60% RH by flushing nitrogen gas.",
-    "checked 2026-12-12T21:31:39Z \u2014 retraction status is a snapshot, not a guarantee"
-   ]
-  },
-  {
-   "id": "c13",
-   "text": "By adapting to survive cryptobiosis for short time frames in environments like permafrost, some nematode species gained the potential to remain in cryptobiosis for geological timeframes unless drastic changes occur in the environment.",
-   "verdict": "supported",
-   "reason": "nli_supported",
-   "resolved": {
-    "title": "A novel nematode species from the Siberian permafrost shares adaptive mechanisms for cryptobiotic survival with C. elegans dauer larva",
-    "year": 2023,
-    "doi": "10.1371/journal.pgen.1010798"
-   },
-   "retraction": {
-    "retracted": false,
-    "by": null,
-    "type": null
-   },
-   "evidence_source": "europepmc_fulltext:PMC10374039",
-   "nli": {
-    "verdict": "SUPPORT",
-    "quote": "by adapting to survive cryptobiotic state for short time frames in environments like permafrost, some nematode species gained the potential for individual worms to remain in the state for geological t",
-    "reason": "The evidence directly states that adapting to cryptobiosis for short timeframes in permafrost allowed nematodes the potential to persist across geological timeframes, limited only by drastic environmental changes."
-   },
-   "checked_at": "2026-12-12T21:31:40Z",
-   "source": "openalex",
-   "notes": [
-    "NLI supported (europepmc_fulltext:PMC10374039): The evidence directly states that adapting to cryptobiosis for short timeframes in permafrost allowed nematodes the potential to persist across geological timeframes, limited only by drastic environmental changes.",
-    "checked 2026-12-12T21:31:40Z \u2014 retraction status is a snapshot, not a guarantee"
+    "NLI supported (openalex_abstract): The evidence confirms the existence of the herringbone-modified helicoidal architecture in the impact-resistant appendage of a crustacean (the mantis shrimp), which inspires the biomimetic panels in the claim.",
+    "checked 2026-12-13T12:53:20Z \u2014 retraction status is a snapshot, not a guarantee"
    ]
   }
  ]
