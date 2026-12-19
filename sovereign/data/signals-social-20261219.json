@@ -1,0 +1,359 @@
+{
+ "kind": "social",
+ "topic": "extinct animals",
+ "fetched_at": "2026-12-19T18:57:15Z",
+ "summary": {
+  "row_count": 28,
+  "sources_hit": [
+   "gnews",
+   "hackernews",
+   "openalex",
+   "wikipedia"
+  ],
+  "counts_by_source": {
+   "gnews": 8,
+   "hackernews": 8,
+   "wikipedia": 4,
+   "openalex": 8
+  },
+  "wikipedia_30d_views": 193,
+  "max_wikipedia_velocity_x": 1.01,
+  "social_engagement_sum": 501
+ },
+ "rows": [
+  {
+   "topic": "extinct animals",
+   "source": "gnews",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNV2ptb0ZhWWs0Sm1JbkI2YlhOc0NwRzlMb0F2WE5qVHBSa3VmSUxzQzB5b0xyMjl4dWFzMlpRekZGeFdoMVlzWUNJQTdTVjdWdXcxcXlneTRYcU1BSFVBUWJkMXVCNW44NzNXRjBRQlJ3Q1dpRUlMUWs2bDl4eXV0NExBdkV6anN2ZmpDTDNnSmJBWjJEb1pHZHQwVllnamx5eS1j?oc=5",
+   "title": "Can scientists bring extinct species back to life? - Horizons - PBS",
+   "author": "",
+   "published_at": "Sat, 19 Dec 2026 00:00:15 GMT",
+   "engagement": {},
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "gnews",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPcTZia0VMa0ZFRUkyWW1DSnl5dk9kdmQwYUxyLXNhaHBsRHNZOHgwSVVPRzVIR3FHUFBxV3RTeUZ5RC1JTjhrRmR6czlNc0xRR0gxYmVzQVFrUTdtOExqSE1LNjNKYVgyZW5RNjRTOGw3YzJHMFd5VWFmeGRmOXJhODZ2QXRCazVfUDRzYS1sTE11U2o2?oc=5",
+   "title": "Inside Colossal Biosciences’ Push to Revive Extinct Species - The New York Times",
+   "author": "",
+   "published_at": "Fri, 18 Dec 2026 10:01:04 GMT",
+   "engagement": {},
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "gnews",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMVBjMzVUZTZxcF9wRFlZaHJzenlaZFN2d0dCT1hzWEtHaXJGUjJWSWhTU2xuUm4xSzA3d2FoUHZ2VllZeEFtblhGaXp5emx3cWY1T3ctaGtWbE5RNXdQaFJZVFpJb3VzY3Q2MmxiUnktdkJ3Tm1GOVVtaHllTlM3ZGNmM0hrZDFBci1Mck1zTmpodlhmRExFMU5TTGJXWFB2WGxXSWQ0RmNIMWxGSE9VSjlZOA?oc=5",
+   "title": "Can scientists bring extinct species back to life? - THIRTEEN - New York Public Media",
+   "author": "",
+   "published_at": "Sat, 19 Dec 2026 00:24:52 GMT",
+   "engagement": {},
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "gnews",
+   "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPaXRfUVlFZlkxeG5yRTVFSVlmdTFnajlENTVIb1p1N3R4V0tOWTI4N05NeEtrdVJnNUtMNTZBTTVCUVpsQ1hNUG5xTmZkaUVFdUktb2xWMlJRRzFma0lVWnJXcmZxTktBdy10X0FMMGl2bmgxYlluOHhIb1hIX2ZPUA?oc=5",
+   "title": "There's no way to 'de‑extinct' lost species—and it distracts from the urgency of saving living ones - Phys.org",
+   "author": "",
+   "published_at": "Fri, 18 Dec 2026 03:00:03 GMT",
+   "engagement": {},
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "gnews",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQMkxrUmhmNlRNT3F2dllCNXQzSWl1SFZJelFWeXBEYU1uOFI1ZVdUSGxxeEV2SFVIRENlNjBNenh3Q2hVQ2x1QXBFaW9GN0EyaHNmZ1ZvTnF6SVdWcnpTbS1Vd2Q5R1lfYWdHNjhha1NFcEVOVW9kUy1jd1NQclNPUkhsSnlhZFE?oc=5",
+   "title": "Tim Cernak: Meet the chemists saving endangered animals - TED",
+   "author": "",
+   "published_at": "Wed, 16 Dec 2026 15:41:34 GMT",
+   "engagement": {},
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "gnews",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNMnFUblVCczVTWTNpelpFRjgtVTBlODhaWmtGUkRFVzZ4Uk96WE01TGFoOExWMFQ4cUxHZEY2elIzYXdldk41M3NsUmh3ZXRUX3d2ZENZd3BGbjlyd3d0RnpFRExLaU1hNlBMbEdMTHAyUV9fZHhiTktwbktEWUF5Y3l0dFZwaG0tX1U1bU8wWXN1NHA5TnJ3d1dqSHJOa1pGOWVwekRzQ240RGRaWC00dzlHekRub3BlWnYtdFNpLUdhWG1RNU5zSXpB?oc=5",
+   "title": "Canada declares first bird species extinct in more than a century - Scripps News",
+   "author": "",
+   "published_at": "Wed, 16 Dec 2026 17:59:14 GMT",
+   "engagement": {},
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "gnews",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOYS1Ka2RXTDFsZldpUzA2QmxreW9tWnlFaF9CUEFmbkUtREhtOFdlWjV5cUJOSTBGRmpHMzlZcXZmRmV5NzdSaFRlX0E5TUpETHZJaFFDXzNVdk5yOEdoLXlXemM0el9CTzBhN3lFV2JTM3ROWGx5cnlvU2tFRUY1Q0Vmc0o3c2tSUk5mLVJUY1I2UTB1ZkZWNGtIUQ?oc=5",
+   "title": "Tom Brady To Narrate ‘Escape From Extinction: Regenesis’ Documentary From Global Humane Society - Deadline",
+   "author": "",
+   "published_at": "Thu, 17 Dec 2026 17:00:00 GMT",
+   "engagement": {},
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "gnews",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQaVo3YV9JMTlORktfd09MMnJkVkxZU3BDcmowZzBjQlBOY2Rubkl0NW1vb094ZGVlcEhBVWxKMXg5RjJ0OWt1QkFubzVQTzRYOXdiSjVHUi0yeVdFZmkyLXJkTWZqWXZEOFpYQVhac01QRFoyQkhLUTRtc3hqVHl1TVRHY0VhbFdCejNlN3NKSTg?oc=5",
+   "title": "Canadian bird Eskimo curlew declared globally extinct - ABC11 News",
+   "author": "",
+   "published_at": "Wed, 16 Dec 2026 16:35:02 GMT",
+   "engagement": {},
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "hackernews",
+   "url": "https://www.wsj.com/science/biology/quagga-woolly-mammoth-extinct-zebra-africa-dabce258",
+   "title": "Did scientists revive an extinct animal or just breed a less stripey zebra?",
+   "author": "sbuttgereit",
+   "published_at": "2024-11-11T14:52:36Z",
+   "engagement": {
+    "points": 85,
+    "comments": 156
+   },
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "hackernews",
+   "url": "http://www.bbc.co.uk/news/world-australia-37283793",
+   "title": "Tasmanian tiger: The enduring belief in an extinct animal",
+   "author": "jackgavigan",
+   "published_at": "2016-09-08T10:30:47Z",
+   "engagement": {
+    "points": 56,
+    "comments": 35
+   },
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "hackernews",
+   "url": "http://news.nationalgeographic.com/2015/09/150920-book-talk-simon-worrall-genetic-engineering-passenger-pigeon-resurrection-science-neanderthals/",
+   "title": "Can Genetic Engineering Bring Back Extinct Animals?",
+   "author": "sethbannon",
+   "published_at": "2015-09-20T20:28:34Z",
+   "engagement": {
+    "points": 44,
+    "comments": 28
+   },
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "hackernews",
+   "url": "https://thewalrus.ca/can-science-bring-extinct-animals-back-to-life/",
+   "title": "Bringing Extinct Animals Back to Life?",
+   "author": "mstats",
+   "published_at": "2018-11-08T22:55:03Z",
+   "engagement": {
+    "points": 41,
+    "comments": 6
+   },
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "hackernews",
+   "url": "http://www.gq.com/story/inside-the-frozen-zoo-that-could-bring-extinct-animals-back-to-life",
+   "title": "Inside the Frozen Zoo That Could Bring Extinct Animals Back to Life",
+   "author": "Hooke",
+   "published_at": "2016-10-29T16:50:19Z",
+   "engagement": {
+    "points": 31,
+    "comments": 5
+   },
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "hackernews",
+   "url": "http://zombal.com/zomb/scientific-question/can-we-clone-extinct-animals",
+   "title": " Can we clone extinct animals?",
+   "author": "eam",
+   "published_at": "2011-07-17T19:52:46Z",
+   "engagement": {
+    "points": 4,
+    "comments": 2
+   },
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "hackernews",
+   "url": "https://www.visualcapitalist.com/explaining-resurrection-biology/",
+   "title": "Is It Possible to Bring Back Extinct Animal Species?",
+   "author": "mdp2021",
+   "published_at": "2022-07-14T19:11:08Z",
+   "engagement": {
+    "points": 4,
+    "comments": 1
+   },
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "hackernews",
+   "url": "https://www.vice.com/en/article/n7e397/scientists-resurrected-an-extinct-animal-frozen-for-46000-years-in-siberia",
+   "title": "Scientists Resurrected an Extinct Animal Frozen for 46,000 Years in Siberia",
+   "author": "thunderbong",
+   "published_at": "2023-07-28T13:07:29Z",
+   "engagement": {
+    "points": 3,
+    "comments": 0
+   },
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Extinct_animals",
+   "title": "Extinct animals",
+   "author": "wikipedia",
+   "published_at": "2026-12-18",
+   "engagement": {
+    "views_30d": 132,
+    "velocity_x": 1.01
+   },
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Extinct_animals_from_the_isle_of_man",
+   "title": "Extinct animals from the isle of man",
+   "author": "wikipedia",
+   "published_at": "2026-12-18",
+   "engagement": {
+    "views_30d": 6,
+    "velocity_x": null
+   },
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Extinct_animals_from_the_Isle_of_Man",
+   "title": "Extinct animals from the Isle of Man",
+   "author": "wikipedia",
+   "published_at": "2026-12-18",
+   "engagement": {
+    "views_30d": 46,
+    "velocity_x": 0.82
+   },
+   "fetched_at": "2026-12-19T18:57:14Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Extinct_animals_of_Australia",
+   "title": "Extinct animals of Australia",
+   "author": "wikipedia",
+   "published_at": "2026-12-18",
+   "engagement": {
+    "views_30d": 9,
+    "velocity_x": null
+   },
+   "fetched_at": "2026-12-19T18:57:15Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "openalex",
+   "url": "https://doi.org/10.4324/9781003775096-11",
+   "title": "The Geographical Distribution of Animals, with a Study of the Relations of Living and Extinct Faunas … (Extract)",
+   "author": "Alfred Russel Wallace",
+   "published_at": "2026-06-30",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-19T18:57:15Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "openalex",
+   "url": "https://doi.org/10.1177/01461079261420745",
+   "title": "Lethal Agents or Locally Extinct: Wild Animals and Divine Violence in the Hebrew Bible",
+   "author": "Peter Joshua Atkins",
+   "published_at": "2026-02-01",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-19T18:57:15Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "openalex",
+   "url": "https://doi.org/10.1098/rsif.2025.0858",
+   "title": "Allometric scales underlying animal flight: a mechanics-based approach",
+   "author": "Dilip Prasad",
+   "published_at": "2026-02-25",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-19T18:57:15Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "openalex",
+   "url": "https://doi.org/10.1119/5.0259930",
+   "title": "Tall Animals Are Endothermic: Height, Blood Pressure, and an Animal’s Thermal Regulation Mechanism",
+   "author": "Scott A. Lee",
+   "published_at": "2026-09-28",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-19T18:57:15Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "openalex",
+   "url": "https://doi.org/10.6084/m9.figshare.c.8265732",
+   "title": "Supplementary material from \"Allometric Scales Underlying Animal Flight: A Mechanics-Based Approach\"",
+   "author": "Dilip Prasad",
+   "published_at": "2026-01-01",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-19T18:57:15Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "openalex",
+   "url": "https://doi.org/10.1016/s0262-4079(26)01615-5",
+   "title": "“There is a gradient between definitely not extinct, definitely extinct and everything in between”",
+   "author": "Penny Sarchet",
+   "published_at": "2026-10-01",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-19T18:57:15Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "openalex",
+   "url": "https://openalex.org/W7235823630",
+   "title": "Arguments and evidence in rock art research: an assessment of two geomythological cases",
+   "author": "D Witelson",
+   "published_at": "2026-01-01",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-19T18:57:15Z"
+  },
+  {
+   "topic": "extinct animals",
+   "source": "openalex",
+   "url": "https://openalex.org/W7239637434",
+   "title": "Cultural Biology: A novel transdisciplinary approach to researching human-animal interfaces",
+   "author": "Malene Friis Hansen",
+   "published_at": "2026-11-01",
+   "engagement": {
+    "cited_by_count": 0
+   },
+   "fetched_at": "2026-12-19T18:57:15Z"
+  }
+ ],
+ "failures": [],
+ "honesty": "every row is a fetched response; failures are listed, never fabricated"
+}
